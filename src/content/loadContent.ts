@@ -1,0 +1,139 @@
+import type {
+  ActorDefinition, CombatantDefinition, Content, Effect, Result,
+} from './types.js';
+
+class InvalidContent extends Error {
+  constructor(readonly path: string, message: string) {
+    super(message);
+  }
+}
+
+function fail(path: string, message: string): never {
+  throw new InvalidContent(path, message);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function record(value: unknown, path: string, keys: readonly string[]): Record<string, unknown> {
+  if (!isRecord(value)) fail(path || '$', 'Expected an object');
+  for (const key of Object.keys(value)) {
+    if (!keys.includes(key)) fail(path ? `${path}.${key}` : key, 'Unknown field');
+  }
+  return value;
+}
+
+function text(value: unknown, path: string): string {
+  if (typeof value !== 'string' || !value.trim()) fail(path, 'Expected a non-empty string');
+  return value;
+}
+
+function id(value: unknown, path: string): string {
+  const result = text(value, path);
+  if (!/^[a-z][a-z0-9-]*$/.test(result)) fail(path, 'Expected a lowercase kebab-case ID');
+  return result;
+}
+
+function integer(value: unknown, path: string, minimum = 1, maximum = Number.MAX_SAFE_INTEGER): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < minimum || value > maximum) {
+    fail(path, `Expected an integer between ${minimum} and ${maximum}`);
+  }
+  return value;
+}
+
+function list<T>(value: unknown, path: string, decode: (entry: unknown, path: string) => T): readonly T[] {
+  if (!Array.isArray(value) || value.length === 0) fail(path, 'Expected a non-empty array');
+  return Object.freeze(value.map((entry: unknown, index) => decode(entry, `${path}[${index}]`)));
+}
+
+function unique(values: readonly string[], path: (index: number) => string): void {
+  const seen = new Set<string>();
+  values.forEach((value, index) => {
+    if (seen.has(value)) fail(path(index), `Duplicate value: ${value}`);
+    seen.add(value);
+  });
+}
+
+function effect(value: unknown, path: string): Effect {
+  const row = record(value, path, ['type', 'amount']);
+  if (row.type !== 'damage' && row.type !== 'heal') fail(`${path}.type`, 'Unsupported effect type');
+  return Object.freeze({ type: row.type, amount: integer(row.amount, `${path}.amount`) });
+}
+
+function actor(value: unknown, path: string): ActorDefinition {
+  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds']);
+  const abilityIds = list(row.abilityIds, `${path}.abilityIds`, id);
+  unique(abilityIds, (index) => `${path}.abilityIds[${index}]`);
+  return Object.freeze({
+    id: id(row.id, `${path}.id`),
+    name: text(row.name, `${path}.name`),
+    maxHp: integer(row.maxHp, `${path}.maxHp`),
+    speed: integer(row.speed, `${path}.speed`),
+    abilityIds,
+  });
+}
+
+function combatant(value: unknown, path: string): CombatantDefinition {
+  const row = record(value, path, ['id', 'actorId', 'side', 'position']);
+  if (row.side !== 'ally' && row.side !== 'enemy') fail(`${path}.side`, 'Expected ally or enemy');
+  return Object.freeze({
+    id: id(row.id, `${path}.id`),
+    actorId: id(row.actorId, `${path}.actorId`),
+    side: row.side,
+    position: integer(row.position, `${path}.position`, 0, 3),
+  });
+}
+
+function decode(value: unknown): Content {
+  const root = record(value, '', ['schemaVersion', 'abilities', 'actors', 'encounters']);
+  if (root.schemaVersion !== 1) fail('schemaVersion', 'Only content schema version 1 is supported');
+  const abilities = list(root.abilities, 'abilities', (value, path) => {
+    const row = record(value, path, ['id', 'name', 'effects']);
+    return Object.freeze({
+      id: id(row.id, `${path}.id`),
+      name: text(row.name, `${path}.name`),
+      effects: list(row.effects, `${path}.effects`, effect),
+    });
+  });
+  unique(abilities.map((row) => row.id), (index) => `abilities[${index}].id`);
+  const abilityIds = new Set(abilities.map((row) => row.id));
+  const actors = list(root.actors, 'actors', actor);
+  unique(actors.map((row) => row.id), (index) => `actors[${index}].id`);
+  actors.forEach((row, index) => row.abilityIds.forEach((ref, refIndex) => {
+    if (!abilityIds.has(ref)) fail(`actors[${index}].abilityIds[${refIndex}]`, `Unknown ability: ${ref}`);
+  }));
+  const actorIds = new Set(actors.map((row) => row.id));
+  const encounters = list(root.encounters, 'encounters', (value, path) => {
+    const row = record(value, path, ['id', 'combatants']);
+    const combatants = list(row.combatants, `${path}.combatants`, combatant);
+    unique(combatants.map((entry) => entry.id), (index) => `${path}.combatants[${index}].id`);
+    unique(combatants.map((entry) => `${entry.side}:${entry.position}`), (index) => `${path}.combatants[${index}].position`);
+    combatants.forEach((entry, index) => {
+      if (!actorIds.has(entry.actorId)) fail(`${path}.combatants[${index}].actorId`, `Unknown actor: ${entry.actorId}`);
+    });
+    if (!combatants.some((entry) => entry.side === 'ally') || !combatants.some((entry) => entry.side === 'enemy')) {
+      fail(`${path}.combatants`, 'An encounter requires both sides');
+    }
+    return Object.freeze({ id: id(row.id, `${path}.id`), combatants });
+  });
+  unique(encounters.map((row) => row.id), (index) => `encounters[${index}].id`);
+  return Object.freeze({ schemaVersion: 1, abilities, actors, encounters });
+}
+
+/** Load untrusted JSON. Structural and reference errors report the first failing path. */
+export function loadContent(source: string): Result<Content> {
+  let input: unknown;
+  try {
+    input = JSON.parse(source);
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    return { ok: false, error: { code: 'invalid-json', path: '$', message: 'Invalid JSON syntax' } };
+  }
+  try {
+    return { ok: true, value: decode(input) };
+  } catch (error) {
+    if (!(error instanceof InvalidContent)) throw error;
+    return { ok: false, error: { code: 'invalid-content', path: error.path, message: error.message } };
+  }
+}

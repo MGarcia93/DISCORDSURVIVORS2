@@ -1,0 +1,46 @@
+export type Effect =
+  | { readonly type: 'damage'; readonly amount: number }
+  | { readonly type: 'heal'; readonly amount: number };
+
+export interface AbilityDefinition {
+  readonly id: string;
+  readonly name: string;
+  readonly effects: readonly Effect[];
+}
+
+export interface ActorDefinition {
+  readonly id: string;
+  readonly name: string;
+  readonly maxHp: number;
+  readonly speed: number;
+  readonly abilityIds: readonly string[];
+}
+
+export interface CombatantDefinition {
+  readonly id: string;
+  readonly actorId: string;
+  readonly side: 'ally' | 'enemy';
+  readonly position: number;
+}
+
+export interface EncounterDefinition {
+  readonly id: string;
+  readonly combatants: readonly CombatantDefinition[];
+}
+
+export interface Content {
+  readonly schemaVersion: 1;
+  readonly abilities: readonly AbilityDefinition[];
+  readonly actors: readonly ActorDefinition[];
+  readonly encounters: readonly EncounterDefinition[];
+}
+
+export interface ContentError {
+  readonly code: 'invalid-json' | 'invalid-content' | 'unknown-encounter';
+  readonly path: string;
+  readonly message: string;
+}
+
+export type Result<T> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: ContentError };
