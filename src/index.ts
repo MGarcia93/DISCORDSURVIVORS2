@@ -12,3 +12,5 @@ export { applyDamage } from './combat/applyDamage.js';
 export type { DamageError, DamageResult } from './combat/applyDamage.js';
 export { attackTarget } from './combat/attackTarget.js';
 export type { AttackTargetError, AttackTargetInput, AttackTargetResult } from './combat/attackTarget.js';
+export { createConditionCombat, inflictCondition, beginCombatTurn, endCombatTurn, combatAttack } from './combat/conditionCombat.js';
+export type { ConditionInput, ActiveCondition, ConditionCombat, ConditionResult } from './combat/conditionCombat.js';

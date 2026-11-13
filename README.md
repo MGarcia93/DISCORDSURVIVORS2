@@ -2,6 +2,29 @@
 
 Motor de combate en desarrollo, primero por consola. **T1 carga contenido y crea encuentros; T2 calcula turnos por velocidad; la primera parte de T3 resuelve ataques con d20 y aplica ese daño al HP. Todavía no permite jugar una batalla.** No incluye gráficos, sistemas de campaña ni habilidades definitivas de personajes.
 
+## Estados y turnos del prototipo
+
+La API `createConditionCombat(encounter, random)` agrega una capa de turnos y condiciones sin cambiar las APIs anteriores ni el formato JSON de contenido. Sus resultados usan `ok`, `value` o `error`. Los estados devueltos son copias independientes; se debe continuar siempre desde el último estado exitoso.
+
+| Operación | Comportamiento |
+|---|---|
+| `inflictCondition(state, actorId, condition)` | Aplica una condición a un combatiente vivo. Reaplicarla suma duración, no intensidad. |
+| `beginCombatTurn(state)` | Selecciona al siguiente actor con el planificador existente y aplica el veneno una vez. Rechaza iniciar otro turno mientras haya uno abierto. |
+| `combatAttack(state, targetId, { attackBonus, defense, baseDamage })` | Usa el actor del turno, modifica los valores base por condiciones y resuelve el ataque. Solo permite un ataque exitosamente procesado por turno; un fallo del dado también consume esa acción. |
+| `endCombatTurn(state)` | Cierra el turno y reduce solo las duraciones de su actor, incluso si estuvo bloqueado. Permite pasar sin atacar. |
+
+Condiciones configuradas mediante datos de la API:
+
+- `{ type: 'poisoned', turns: 3, damage: 2 }`: pierde 2 HP al inicio de cada turno propio, incluso aturdido. No reduce defensa. El daño puede configurarse; mezclar venenos de distinta potencia se rechaza explícitamente hasta definir esa regla.
+- `{ type: 'stunned', turns: 1 }`: no puede atacar. El turno bloqueado cuenta para su duración.
+- `{ type: 'prone', turns: 2 }`: puede actuar con −2 ataque, −2 defensa y velocidad a la mitad. La velocidad se deriva de la base, sin multiplicar penalizaciones al reaplicar. Conserva preparación acumulada y recupera su velocidad base al expirar.
+
+Si quedan 2 turnos y se aplican otros 3, quedan 5. Una condición nueva aplicada durante el turno propio no pierde duración al cerrarlo ni aplica veneno retroactivamente. Una condición que ya existía sigue contando el turno actual aunque se extienda. Expirar una condición no elimina las restricciones de otras.
+
+Daño letal conserva las reglas existentes (aliado caído, enemigo muerto), impide actuar y excluye al afectado de futuros turnos y previsiones. `previewTurns(state.timeline)` sigue mostrando diez turnos con las velocidades actuales; no anticipa futuras expiraciones ni daño de veneno. No se ha implementado rescate/reincorporación, victoria/derrota, costos, ejecución de habilidades desde JSON ni interfaz de consola. Esta capa recibe estados tipados creados por sus funciones; no sustituye la futura validación de partidas guardadas.
+
+Prueba focalizada: `npm test -- tests/conditions.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.
