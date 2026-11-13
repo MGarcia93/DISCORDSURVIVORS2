@@ -1,6 +1,6 @@
 # Discord Survivors 2 — motor de combate
 
-Motor de combate en desarrollo, primero por consola. **T1 carga contenido y crea encuentros; T2 calcula turnos por velocidad; la primera parte de T3 resuelve ataques con d20 y aplica ese daño al HP. Todavía no permite jugar una batalla.** No incluye gráficos, sistemas de campaña ni habilidades definitivas de personajes.
+Motor de combate modular, jugable por consola con datos de prueba 4 contra 2. **Para jugar: `npm run play -- --seed 2`.** Incluye acciones, turnos por velocidad, IA configurable y guardado/carga del combate. No incluye gráficos, sistemas de campaña ni habilidades definitivas de personajes.
 
 ## Estados y turnos del prototipo
 
@@ -21,7 +21,7 @@ Condiciones configuradas mediante datos de la API:
 
 Si quedan 2 turnos y se aplican otros 3, quedan 5. Una condición nueva aplicada durante el turno propio no pierde duración al cerrarlo ni aplica veneno retroactivamente. Una condición que ya existía sigue contando el turno actual aunque se extienda. Expirar una condición no elimina las restricciones de otras.
 
-Daño letal conserva las reglas existentes (aliado caído, enemigo muerto), impide actuar y excluye al afectado de futuros turnos y previsiones. `previewTurns(state.timeline)` sigue mostrando diez turnos con las velocidades actuales; no anticipa futuras expiraciones ni daño de veneno. Rescate, resultado, cargas y habilidades desde JSON tienen sus propias APIs, descritas abajo. Esta capa recibe estados tipados; para cargar JSON guardado se debe usar `importCombatSnapshot`. La interfaz de consola sigue pendiente.
+Daño letal conserva las reglas existentes (aliado caído, enemigo muerto), impide actuar y excluye al afectado de futuros turnos y previsiones. `previewTurns(state.timeline)` sigue mostrando diez turnos con las velocidades actuales; no anticipa futuras expiraciones ni daño de veneno. Rescate, resultado, cargas y habilidades desde JSON tienen sus propias APIs, descritas abajo. Esta capa recibe estados tipados; para cargar JSON guardado se debe usar `importCombatSnapshot`. La consola utiliza estas mismas APIs.
 
 Prueba focalizada: `npm test -- tests/conditions.test.ts`.
 
@@ -144,7 +144,7 @@ Se guardan HP, caídos y muertos, condiciones y su duración/frescura, reloj y p
 
 El cargador rechaza JSON corrupto, versiones no soportadas, campos desconocidos, IDs duplicados, referencias rotas y contradicciones entre HP/estado, condiciones/velocidad, actores vivos/línea temporal o límites/cargas. Un rechazo no modifica la partida activa. El contenido restaurado queda congelado y las instancias son independientes de las originales y de otras cargas. Los registros de usos de integrantes ausentes se conservan; cada habilidad equipada en el encuentro debe tener su registro.
 
-Esta es la **capa de dominio**: produce y consume JSON, sin escribir ni sobrescribir archivos. El adaptador de consola será quien lo persista entre ejecuciones. El guardado completo de campaña incluirá también dónde quedó la historia cuando exista ese sistema; no se simula ese progreso ahora. No hay migración de partidas antiguas: es el primer formato.
+Esta es la **capa de dominio**: produce y consume JSON, sin escribir ni sobrescribir archivos. El adaptador de persistencia lo guarda entre ejecuciones. El guardado completo de campaña incluirá también dónde quedó la historia cuando exista ese sistema; no se simula ese progreso ahora. No hay migración de partidas antiguas: es el primer formato.
 
 Prueba focalizada: `npm test -- tests/snapshot.test.ts`. Comprueba continuación determinista con guardados repetidos, cargas gastadas, estados, rescates, muertes y datos corruptos.
 
@@ -183,7 +183,7 @@ Devuelve `{ abilityId, random }`; `abilityId: null` significa que ninguna regla 
 
 Las reglas cuya política de objetivo no tiene candidatos se descartan **antes** de calcular la prioridad máxima, igual que una habilidad agotada. Si hay un solo oponente posible tampoco se consume azar por el objetivo. Un perfil sin `target` sigue siendo válido para `chooseEnemyAbility`, pero `chooseEnemyAction` lo rechaza con `missing-target-policy` en vez de suponer un objetivo. No se implementa la propuesta descartada de atacar siempre al personaje con menos HP ni la curación automática a aliados.
 
-**Ninguna de las dos APIs ejecuta la acción.** El adaptador debe pasar `abilityId` y `targetId` a `useContentAttack`, `useContentMultiAttack` o `useContentHeal` con el RNG devuelto. La consola y su ejecución automática siguen pendientes.
+**Ninguna de las dos APIs ejecuta la acción.** `executeEnemyAction` consume su elección y pasa los IDs y el RNG a los ejecutores compartidos; la consola usa ese adaptador.
 
 Pruebas focalizadas: `npm test -- tests/enemyAi.test.ts tests/enemyTargets.test.ts`.
 
@@ -233,15 +233,31 @@ Inicia una pelea de prueba 4 contra 2, sin contenido canónico. La consola muest
 | `rescue ally-2` | Intentar levantar a un aliado caído. |
 | `pass` | Dejar pasar el turno. |
 | `status`, `preview`, `help` | Consultar sin gastar turno ni azar. |
-| `quit` o fin de entrada | Pausar. Todavía no escribe un archivo de partida. |
+| `quit` o fin de entrada | Pausar; guarda al salir únicamente si se indicó `--save`. |
 
 Los errores de órdenes conservan el turno. Los enemigos actúan automáticamente; un error en su configuración detiene la sesión en vez de inventar una acción. Los turnos bloqueados cuentan y el veneno se procesa al inicio, usando las APIs existentes. Al terminar se informa victoria/derrota y se aplica el cierre de aliados caídos.
 
 Opciones: `--content <json-path>`, `--encounter <id>`, `--seed <1..4294967295>`, `--help`. Por defecto usa `data/prototype/console.json`, `test-4v2` y semilla 1. El ejemplo independiente incorpora el perfil enemigo mediante datos; no altera el fixture histórico `content.json`. También acepta órdenes por entrada estándar, para reproducir la misma pelea sin interacción.
 
-La UI y la IA comparten `useContentAbility(content, combat, uses, { abilityId, targetId })`; el dominio no importa la consola. **Pendiente:** guardar/cargar la sesión desde archivos y la campaña.
+La UI y la IA comparten `useContentAbility(content, combat, uses, { abilityId, targetId })`; el dominio no importa la consola. La campaña sigue fuera de alcance.
 
 Pruebas: `npm test -- tests/console.test.ts tests/consoleCli.test.ts`.
+
+### Guardar y continuar
+
+```sh
+npm run play -- --seed 2 --save partida-1.json
+# Después de escribir quit, o al finalizar la entrada o la pelea:
+npm run play -- --load partida-1.json --save partida-2.json
+```
+
+`--load <path>` restaura el combate exacto (incluidos el turno abierto, RNG, condiciones y cargas). No se puede combinar con `--content`, `--encounter` o `--seed`, porque esos datos ya están en la partida. El archivo de entrada nunca se modifica.
+
+`--save <new-path>` escribe al salir, incluso si la sesión informa un error de configuración. **Nunca sobrescribe** un archivo, directorio o enlace existente: elegí otro nombre para el siguiente guardado. Primero valida el snapshot y escribe un temporal privado junto al destino; publica el archivo completo mediante un enlace exclusivo y limpia el temporal. Si el sistema de archivos no soporta esa operación, falla sin recurrir a una escritura destructiva. No crea carpetas faltantes ni guarda automáticamente sin la opción. No garantiza recuperación tras corte de energía del directorio.
+
+Los archivos corruptos o incompatibles se rechazan antes de iniciar la sesión. Un error de lectura/escritura produce salida no cero y un mensaje; no se informa un guardado exitoso si falla. El formato continúa en versión 1; no hay migraciones ni campaña.
+
+Pruebas: `npm test -- tests/combatFiles.test.ts tests/consoleCli.test.ts`.
 
 ## Desarrollo
 
@@ -295,7 +311,9 @@ Prueba focalizada: `npm test -- tests/timeline.test.ts`. La suite comprueba empa
 ## Responsabilidades y próximos pasos
 
 - `src/content/`: valida definiciones externas; no realiza entrada/salida ni presentación.
-- `src/combat/`: crea instancias, calcula turnos, ejecuta ataques simples/múltiples y curación, administra cargas, estados, rescate y resultado; selección automática e interfaz jugable siguen pendientes.
+- `src/combat/`: instancias, turnos, acciones, cargas, estados, rescate, resultado y selección/ejecución enemiga.
+- `src/console/`: entrada/salida textual y orquestación; sin fórmulas de combate.
+- `src/persistence/`: lectura/escritura local de snapshots; sin decisiones de combate.
 - `src/index.ts`: API pública utilizada por pruebas y futuros adaptadores.
 
 El dominio usa RNG explícito con semilla; no contiene reloj real, estado global mutable, importaciones de Phaser ni acceso a archivos. No crear módulos especulativos de campaña. Ejecutar pruebas focalizadas antes de ampliar el motor y mantener separados definiciones, instancias y estado guardado.
@@ -311,7 +329,7 @@ El dominio usa RNG explícito con semilla; no contiene reloj real, estado global
 
 `createRandomState(seed)` acepta enteros de 1 a 4294967295. El algoritmo está identificado como `xorshift32-v1`: genera dados reproducibles para el juego, **no es un generador criptográfico**. El muestreo descarta el extremo superior que no forma grupos completos de veinte para evitar sesgo al convertir los valores a caras del dado. `rollD20(random)` expone esta misma operación por separado.
 
-Las funciones no modifican sus entradas. Para continuar la secuencia se debe conservar el `random` devuelto; reutilizar el anterior repite la misma tirada. Los ataques inválidos no devuelven un estado aleatorio avanzado. Los snapshots de combate conservan el RNG; la persistencia en archivos y el progreso de campaña pertenecen a sus adaptadores futuros.
+Las funciones no modifican sus entradas. Para continuar la secuencia se debe conservar el `random` devuelto; reutilizar el anterior repite la misma tirada. Los ataques inválidos no devuelven un estado aleatorio avanzado. Los snapshots y el adaptador de archivos conservan el RNG; el progreso de campaña sigue pendiente.
 
 Ejemplo con valores exclusivamente de prueba, después de `npm run build`:
 
