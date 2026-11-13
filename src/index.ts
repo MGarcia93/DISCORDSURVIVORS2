@@ -18,3 +18,5 @@ export { createAbilityUses, useAttackAbility, restoreAbilityUses } from './comba
 export type { AbilityLimit, AbilityUse, AbilityUses, AbilityAttack } from './combat/abilityUses.js';
 export { combatOutcome, finalizeCombat } from './combat/outcome.js';
 export type { CombatOutcome, OutcomeError, OutcomeResult, FinalizeResult } from './combat/outcome.js';
+export { useContentAttack } from './combat/useContentAttack.js';
+export type { ContentAttackCommand } from './combat/useContentAttack.js';

@@ -66,6 +66,16 @@ El rescate no cura por sí mismo, no revive fichas muertas y no decide qué pasa
 
 Prueba focalizada: `npm test -- tests/rescue.test.ts`.
 
+## Ataques definidos en JSON
+
+`useContentAttack(content, combat, uses, { abilityId, targetId, attackBonus, defense })` ejecuta una habilidad con **un único efecto `damage`** del contenido validado por `loadContent`. El daño base sale de `effects[0].amount`; no se acepta que el comando lo reemplace. El bono y la defensa siguen siendo entradas explícitas, porque el esquema actual no define esas estadísticas.
+
+Devuelve `{ combat, uses, attack }` y reutiliza la misma ejecución de tiradas, condiciones, HP, turnos y cargas. Permite cualquier posición del objetivo. Un cambio de nombre/ID o daño en el JSON no requiere lógica específica del personaje. Los errores no alteran el contenido, combate ni contadores.
+
+Las habilidades de curación o con varios efectos devuelven `unsupported-effects` sin ejecutar una parte ni gastar usos: este adaptador todavía no es el ejecutor general de habilidades. Tampoco aplica condiciones desde JSON ni agrega estadísticas al esquema. Las funciones anteriores conservan su comportamiento.
+
+Prueba focalizada: `npm test -- tests/contentAttack.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.
