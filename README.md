@@ -1,6 +1,6 @@
 # Discord Survivors 2 — motor de combate
 
-Motor de combate en desarrollo, primero por consola. **T1 carga contenido y crea encuentros; T2 calcula turnos por velocidad; la primera parte de T3 resuelve ataques con d20. Todavía no permite jugar una batalla.** No incluye gráficos, sistemas de campaña ni habilidades definitivas de personajes.
+Motor de combate en desarrollo, primero por consola. **T1 carga contenido y crea encuentros; T2 calcula turnos por velocidad; la primera parte de T3 resuelve ataques con d20 y aplica ese daño al HP. Todavía no permite jugar una batalla.** No incluye gráficos, sistemas de campaña ni habilidades definitivas de personajes.
 
 ## Desarrollo
 
@@ -54,7 +54,7 @@ Prueba focalizada: `npm test -- tests/timeline.test.ts`. La suite comprueba empa
 ## Responsabilidades y próximos pasos
 
 - `src/content/`: valida definiciones externas; no realiza entrada/salida ni presentación.
-- `src/combat/`: crea instancias, calcula la línea temporal y resuelve tiradas de ataque; la aplicación de acciones al combate está pendiente.
+- `src/combat/`: crea instancias, calcula la línea temporal, resuelve tiradas de ataque y aplica daño al HP; la ejecución de acciones con recursos, condiciones y objetivos está pendiente.
 - `src/index.ts`: API pública utilizada por pruebas y futuros adaptadores.
 
 El dominio usa RNG explícito con semilla; no contiene reloj real, estado global mutable, importaciones de Phaser ni acceso a archivos. No crear módulos especulativos de campaña. Ejecutar pruebas focalizadas antes de ampliar el motor y mantener separados definiciones, instancias y estado guardado.
@@ -85,5 +85,20 @@ console.log(result.value);
 ```
 
 Prueba focalizada: `npm test -- tests/attack.test.ts`. Esta entrega calcula resultados; **no resta HP, valida objetivos, gasta recursos, avanza turnos ni aplica condiciones**. Esa integración pertenece al resto de T3/T4. La carga de contenido de T1 permanece sin cambios; no agregar estos parámetros como campos nuevos de sus JSON hasta implementar su integración explícita.
+
+## Aplicación de daño
+
+`applyDamage(encounter, targetId, amount)` resta el daño ya resuelto a un único combatiente y devuelve un encuentro nuevo. `targetId` es el ID de la instancia (`ally-1`, `enemy-2`), no el de la definición.
+
+- El HP nunca queda negativo: el daño excedente se descarta.
+- Un **aliado** que llega a 0 HP queda `downed`; no muere en ese instante.
+- Un **enemigo** que llega a 0 HP queda `dead`.
+- `amount` debe ser un entero seguro no negativo; `0` es un no-op válido para un objetivo vivo, útil cuando la tirada falla.
+- Solo se puede dañar a un combatiente `alive`. Volver a dañar a un `downed` o `dead` se rechaza con `invalid-target`; las reglas de rescate y de remate pertenecen a T4.
+- Un ID inexistente devuelve `unknown-combatant` y un encuentro malformado `invalid-damage`, sin modificar la entrada.
+
+La función no elige objetivos, no tira dados, no gasta recursos, no aplica condiciones y no decide victoria ni derrota. El estado devuelto es una copia: mutar el resultado no altera la entrada. `status: 'dead'` todavía no retira al combatiente de la línea temporal; quién puede actuar es parte de T4.
+
+Prueba focalizada: `npm test -- tests/damage.test.ts`.
 
 El [plan aprobado](context/documentos/09_PLAN_MOTOR_COMBATE.md) define el alcance y las decisiones jugables pendientes. El [registro de implementación](odd/tasks/combat-engine.md) contiene el avance real y sus verificaciones. El trabajo pendiente no representa una función completada.

@@ -8,3 +8,5 @@ export { createRandomState, rollD20 } from './combat/random.js';
 export type { RandomState, D20Roll, RandomResult } from './combat/random.js';
 export { resolveAttack } from './combat/resolveAttack.js';
 export type { AttackInput, AttackResolution, AttackResult } from './combat/resolveAttack.js';
+export { applyDamage } from './combat/applyDamage.js';
+export type { DamageError, DamageResult } from './combat/applyDamage.js';
