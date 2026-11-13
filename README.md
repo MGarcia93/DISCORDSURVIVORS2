@@ -25,6 +25,18 @@ Daño letal conserva las reglas existentes (aliado caído, enemigo muerto), impi
 
 Prueba focalizada: `npm test -- tests/conditions.test.ts`.
 
+## Usos de habilidades
+
+Las habilidades son repetibles por defecto. `createAbilityUses(encounter, [{ abilityId: 'special', maxUses: 2 }])` limita solo las indicadas y crea contadores independientes por combatiente, aunque compartan definición. El ejemplo es provisional, no un kit de personaje. En el registro, `null` significa ilimitado; cero significa agotado.
+
+`useAttackAbility(combat, uses, abilityId, targetId, attackInput)` comprueba que el actor tenga la habilidad y cargas disponibles, luego reutiliza `combatAttack`. Devuelve `{ combat, uses, attack }`; conservar ambos estados devueltos. Una tirada fallida consume acción y uso; un rechazo (objetivo inválido, aturdimiento, parámetros incorrectos o falta de cargas) no modifica HP, RNG, turno ni contadores. Las habilidades repetibles también consumen la acción del turno.
+
+**Crear el registro una sola vez para el grupo y conservarlo entre peleas.** No reinicializarlo al crear cada encuentro. Las claves son IDs de instancias estables, no IDs de definiciones. La campaña todavía no asigna ni traduce esas identidades. `restoreAbilityUses(uses, encounter)` es el punto explícito de recuperación que usará el descanso de la historia: repone solo a aliados vivos presentes; no cura, revive ni repone a caídos, muertos o enemigos. No hay recuperación automática al comenzar/terminar turnos o peleas.
+
+Esta capa integra límites con ataques. Todavía recibe estadísticas de ataque explícitas; no interpreta los efectos de habilidades del JSON ni agrega maná, enfriamientos, política de descanso o guardado. Las funciones anteriores siguen siendo primitivas sin control de cargas: un adaptador que use límites debe ejecutar sus ataques con `useAttackAbility`, no saltarse esta capa llamando directamente a `combatAttack`.
+
+Prueba focalizada: `npm test -- tests/abilityUses.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.
