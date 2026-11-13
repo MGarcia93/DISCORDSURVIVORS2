@@ -86,6 +86,33 @@ Aturdimiento, turno ya usado, habilidad no equipada, cargas agotadas, ID inexist
 
 Prueba focalizada: `npm test -- tests/healing.test.ts`.
 
+## Ataques de varios golpes
+
+`useContentMultiAttack(content, combat, uses, { abilityId, targetId, attackBonus, defense })` ejecuta una lista de efectos `damage` del JSON, en orden. Cada efecto es un golpe con su propia tirada de d20 y crítico independiente. Por ejemplo:
+
+```json
+{
+  "id": "test-double-strike",
+  "name": "Test Double Strike",
+  "effects": [
+    { "type": "damage", "amount": 2 },
+    { "type": "damage", "amount": 3 }
+  ]
+}
+```
+
+Es contenido de prueba, no una habilidad canónica. La definición debe estar incluida en contenido válido y equipada por el actor, como cualquier otra habilidad.
+
+- **Una sola acción y una sola carga** para toda la secuencia, aunque fallen todos los golpes. Sin límites configurados sigue siendo repetible.
+- Un fallo no interrumpe los golpes siguientes. Si el objetivo queda caído o muerto, la secuencia termina: no cambia de objetivo ni consume más tiradas.
+- No avanza el reloj ni cuenta un turno por golpe. Las condiciones solo pierden duración al cerrar el turno y el veneno solo se aplica al iniciarlo.
+- Devuelve `{ combat, uses, attacks }` con las resoluciones de los golpes realmente ejecutados. Continuar desde los estados devueltos, no desde los anteriores.
+- Valida todos los efectos antes de actuar; curación mezclada con daño, cantidades inválidas y campos desconocidos se rechazan sin publicar estados parciales ni gastar cargas.
+
+También admite una definición de un solo golpe. `useContentAttack` y `useContentHeal` mantienen su contrato anterior; no se convierten silenciosamente en ejecutores de efectos múltiples. Mezclas de daño/curación o aplicación de condiciones desde JSON siguen pendientes.
+
+Prueba focalizada: `npm test -- tests/multiAttack.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.
