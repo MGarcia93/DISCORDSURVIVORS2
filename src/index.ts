@@ -4,3 +4,7 @@ export type { Content, ContentError, Result, Effect } from './content/types.js';
 export type { Combatant, EncounterState } from './combat/createEncounter.js';
 export { createTimeline, advanceTimeline, previewTurns, changeSpeed } from './combat/timeline.js';
 export type { TimelineActorInput, TimelineActor, TimelineState, TurnSlot, TimelineStep, TimelineResult } from './combat/timeline.js';
+export { createRandomState, rollD20 } from './combat/random.js';
+export type { RandomState, D20Roll, RandomResult } from './combat/random.js';
+export { resolveAttack } from './combat/resolveAttack.js';
+export type { AttackInput, AttackResolution, AttackResult } from './combat/resolveAttack.js';

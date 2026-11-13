@@ -1,6 +1,6 @@
 # Discord Survivors 2 — motor de combate
 
-Motor de combate en desarrollo, primero por consola. **T1 carga contenido y crea encuentros; T2 calcula turnos por velocidad y una previsión de diez turnos. Todavía no permite jugar una batalla.** No incluye gráficos, sistemas de campaña ni habilidades definitivas de personajes.
+Motor de combate en desarrollo, primero por consola. **T1 carga contenido y crea encuentros; T2 calcula turnos por velocidad; la primera parte de T3 resuelve ataques con d20. Todavía no permite jugar una batalla.** No incluye gráficos, sistemas de campaña ni habilidades definitivas de personajes.
 
 ## Desarrollo
 
@@ -54,9 +54,36 @@ Prueba focalizada: `npm test -- tests/timeline.test.ts`. La suite comprueba empa
 ## Responsabilidades y próximos pasos
 
 - `src/content/`: valida definiciones externas; no realiza entrada/salida ni presentación.
-- `src/combat/`: crea instancias y calcula la línea temporal; la ejecución de acciones está pendiente.
+- `src/combat/`: crea instancias, calcula la línea temporal y resuelve tiradas de ataque; la aplicación de acciones al combate está pendiente.
 - `src/index.ts`: API pública utilizada por pruebas y futuros adaptadores.
 
-El dominio no contiene RNG, reloj real, estado global mutable, importaciones de Phaser ni acceso a archivos. No crear módulos especulativos de campaña. Ejecutar pruebas focalizadas antes de ampliar el motor y mantener separados definiciones, instancias y estado guardado.
+El dominio usa RNG explícito con semilla; no contiene reloj real, estado global mutable, importaciones de Phaser ni acceso a archivos. No crear módulos especulativos de campaña. Ejecutar pruebas focalizadas antes de ampliar el motor y mantener separados definiciones, instancias y estado guardado.
+
+## Resolución de ataques con d20
+
+`resolveAttack({ attackBonus, defense, baseDamage }, random)` recibe los valores como datos y devuelve la tirada natural, el total, acierto, crítico, daño resuelto y el nuevo estado aleatorio. No busca personajes por nombre ni fija sus estadísticas.
+
+- Un **1 natural** siempre falla y produce daño cero.
+- Un **20 natural** siempre acierta y duplica el daño base.
+- En cualquier otra tirada, `naturalRoll + attackBonus >= defense` acierta. Obtener 20 mediante un bono no produce un crítico.
+- El bono y la defensa son enteros seguros; el daño base es un entero positivo. Se rechazan valores cuyo total o daño crítico no se pueda representar exactamente. No se descartan campos desconocidos ni se aplican valores predeterminados ocultos.
+
+`createRandomState(seed)` acepta enteros de 1 a 4294967295. El algoritmo está identificado como `xorshift32-v1`: genera dados reproducibles para el juego, **no es un generador criptográfico**. El muestreo descarta el extremo superior que no forma grupos completos de veinte para evitar sesgo al convertir los valores a caras del dado. `rollD20(random)` expone esta misma operación por separado.
+
+Las funciones no modifican sus entradas. Para continuar la secuencia se debe conservar el `random` devuelto; reutilizar el anterior repite la misma tirada. Los ataques inválidos no devuelven un estado aleatorio avanzado. El guardado de partidas completo sigue pendiente de T5.
+
+Ejemplo con valores exclusivamente de prueba, después de `npm run build`:
+
+```js
+import { createRandomState, resolveAttack } from './dist/index.js';
+
+const random = createRandomState(42);
+if (!random.ok) throw new Error(random.error.message);
+const result = resolveAttack({ attackBonus: 3, defense: 12, baseDamage: 5 }, random.value);
+if (!result.ok) throw new Error(result.error.message);
+console.log(result.value);
+```
+
+Prueba focalizada: `npm test -- tests/attack.test.ts`. Esta entrega calcula resultados; **no resta HP, valida objetivos, gasta recursos, avanza turnos ni aplica condiciones**. Esa integración pertenece al resto de T3/T4. La carga de contenido de T1 permanece sin cambios; no agregar estos parámetros como campos nuevos de sus JSON hasta implementar su integración explícita.
 
 El [plan aprobado](context/documentos/09_PLAN_MOTOR_COMBATE.md) define el alcance y las decisiones jugables pendientes. El [registro de implementación](odd/tasks/combat-engine.md) contiene el avance real y sus verificaciones. El trabajo pendiente no representa una función completada.
