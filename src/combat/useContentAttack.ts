@@ -2,6 +2,7 @@ import type { Content } from '../content/types.js';
 import type { ConditionCombat, ConditionResult } from './conditionCombat.js';
 import type { AbilityAttack, AbilityUses } from './abilityUses.js';
 import { useAttackAbility } from './abilityUses.js';
+import { applyOnHit } from './applyOnHit.js';
 
 export interface ContentAttackCommand {
   readonly abilityId: string;
@@ -32,9 +33,13 @@ export function useContentAttack(
       code: 'unsupported-effects', path: 'effects', message: 'Expected exactly one damage effect; healing and multi-effect execution are not supported here',
     } };
   }
-  return useAttackAbility(combat, uses, ability.id, command.targetId, {
+  const result = useAttackAbility(combat, uses, ability.id, command.targetId, {
     attackBonus: command.attackBonus,
     defense: command.defense,
     baseDamage: effect.amount,
   });
+  if (!result.ok) return result;
+  const applied = applyOnHit(result.value.combat, command.targetId, ability.onHit ?? [], result.value.attack.hit);
+  if (!applied.ok) return applied;
+  return { ok: true, value: { ...result.value, combat: applied.value } };
 }

@@ -7,9 +7,8 @@ import { attackTarget } from './attackTarget.js';
 import { rollD20 } from './random.js';
 import { createTimeline, advanceTimeline, changeSpeed } from './timeline.js';
 
-export type ConditionInput =
-  | { readonly type: 'stunned' | 'prone'; readonly turns: number }
-  | { readonly type: 'poisoned'; readonly turns: number; readonly damage: number };
+export type { ConditionDefinition as ConditionInput } from '../content/types.js';
+import type { ConditionDefinition as ConditionInput } from '../content/types.js';
 export type ActiveCondition = ConditionInput & { readonly actorId: string; readonly fresh: boolean };
 export interface ConditionCombat {
   readonly encounter: EncounterState;

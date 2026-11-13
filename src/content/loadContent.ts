@@ -1,5 +1,5 @@
 import type {
-  ActorDefinition, CombatantDefinition, Content, Effect, Result,
+  ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, Result,
 } from './types.js';
 
 class InvalidContent extends Error {
@@ -61,6 +61,16 @@ function effect(value: unknown, path: string): Effect {
   return Object.freeze({ type: row.type, amount: integer(row.amount, `${path}.amount`) });
 }
 
+function condition(value: unknown, path: string): ConditionDefinition {
+  // Keep the content boundary strict; runtime effects share this same discriminated type.
+  if (!isRecord(value)) fail(path, 'Expected an object');
+  const row = record(value, path, value.type === 'poisoned' ? ['type', 'turns', 'damage'] : ['type', 'turns']);
+  const turns = integer(row.turns, `${path}.turns`);
+  if (row.type === 'poisoned') return Object.freeze({ type: row.type, turns, damage: integer(row.damage, `${path}.damage`) });
+  if (row.type === 'stunned' || row.type === 'prone') return Object.freeze({ type: row.type, turns });
+  return fail(`${path}.type`, 'Unsupported condition type');
+}
+
 function actor(value: unknown, path: string): ActorDefinition {
   const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds']);
   const abilityIds = list(row.abilityIds, `${path}.abilityIds`, id);
@@ -89,11 +99,19 @@ function decode(value: unknown): Content {
   const root = record(value, '', ['schemaVersion', 'abilities', 'actors', 'encounters']);
   if (root.schemaVersion !== 1) fail('schemaVersion', 'Only content schema version 1 is supported');
   const abilities = list(root.abilities, 'abilities', (value, path) => {
-    const row = record(value, path, ['id', 'name', 'effects']);
+    const row = record(value, path, ['id', 'name', 'effects', 'onHit']);
+    const abilityId = id(row.id, `${path}.id`);
+    const name = text(row.name, `${path}.name`);
+    const effects = list(row.effects, `${path}.effects`, effect);
+    const onHit = Object.hasOwn(row, 'onHit') ? list(row.onHit, `${path}.onHit`, condition) : undefined;
+    if (onHit && effects.some((entry) => entry.type !== 'damage')) {
+      fail(`${path}.onHit`, 'On-hit conditions require only damage effects');
+    }
     return Object.freeze({
-      id: id(row.id, `${path}.id`),
-      name: text(row.name, `${path}.name`),
-      effects: list(row.effects, `${path}.effects`, effect),
+      id: abilityId,
+      name,
+      effects,
+      ...(onHit ? { onHit } : {}),
     });
   });
   unique(abilities.map((row) => row.id), (index) => `abilities[${index}].id`);

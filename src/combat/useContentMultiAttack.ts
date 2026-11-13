@@ -5,6 +5,7 @@ import type { ContentAttackCommand } from './useContentAttack.js';
 import type { AttackResolution } from './resolveAttack.js';
 import { prepareAbilityUse } from './abilityUses.js';
 import { combatAttack } from './conditionCombat.js';
+import { applyOnHit } from './applyOnHit.js';
 
 export interface AbilityMultiAttack {
   readonly combat: ConditionCombat;
@@ -46,7 +47,9 @@ export function useContentMultiAttack(
     });
     if (!result.ok) return result;
     attacks.push(result.value.attack);
-    current = result.value.state;
+    const applied = applyOnHit(result.value.state, command.targetId, ability.onHit ?? [], result.value.attack.hit);
+    if (!applied.ok) return applied;
+    current = applied.value;
     const target = current.encounter.combatants.find((actor) => actor.id === command.targetId);
     if (target?.status !== 'alive') break;
     current = { ...current, turn: { actorId: combat.turn.actorId, acted: false } };

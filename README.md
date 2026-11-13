@@ -72,7 +72,7 @@ Prueba focalizada: `npm test -- tests/rescue.test.ts`.
 
 Devuelve `{ combat, uses, attack }` y reutiliza la misma ejecución de tiradas, condiciones, HP, turnos y cargas. Permite cualquier posición del objetivo. Un cambio de nombre/ID o daño en el JSON no requiere lógica específica del personaje. Los errores no alteran el contenido, combate ni contadores.
 
-Las habilidades de curación o con varios efectos devuelven `unsupported-effects` sin ejecutar una parte ni gastar usos: este adaptador todavía no es el ejecutor general de habilidades. Tampoco aplica condiciones desde JSON ni agrega estadísticas al esquema. Las funciones anteriores conservan su comportamiento.
+Las habilidades de curación o con varios efectos devuelven `unsupported-effects` sin ejecutar una parte ni gastar usos: este adaptador todavía no es el ejecutor general de habilidades. Los estados asociados al impacto se configuran mediante `onHit`, explicado más adelante. No agrega estadísticas de ataque/defensa al esquema.
 
 Prueba focalizada: `npm test -- tests/contentAttack.test.ts`.
 
@@ -109,9 +109,32 @@ Es contenido de prueba, no una habilidad canónica. La definición debe estar in
 - Devuelve `{ combat, uses, attacks }` con las resoluciones de los golpes realmente ejecutados. Continuar desde los estados devueltos, no desde los anteriores.
 - Valida todos los efectos antes de actuar; curación mezclada con daño, cantidades inválidas y campos desconocidos se rechazan sin publicar estados parciales ni gastar cargas.
 
-También admite una definición de un solo golpe. `useContentAttack` y `useContentHeal` mantienen su contrato anterior; no se convierten silenciosamente en ejecutores de efectos múltiples. Mezclas de daño/curación o aplicación de condiciones desde JSON siguen pendientes.
+También admite una definición de un solo golpe. `useContentAttack` y `useContentHeal` mantienen su contrato anterior; no se convierten silenciosamente en ejecutores de efectos múltiples. Mezclas de daño/curación siguen pendientes; los estados de impacto se configuran mediante `onHit`.
 
 Prueba focalizada: `npm test -- tests/multiAttack.test.ts`.
+
+## Estados asociados a un impacto
+
+Las habilidades de daño pueden declarar `onHit` opcional en JSON:
+
+```json
+{
+  "id": "test-poison-strike",
+  "name": "Test Poison Strike",
+  "effects": [{ "type": "damage", "amount": 3 }],
+  "onHit": [{ "type": "poisoned", "turns": 2, "damage": 2 }]
+}
+```
+
+Es un ejemplo provisional. `useContentAttack` y `useContentMultiAttack` aplican los estados **solo si el golpe acierta y el objetivo sigue vivo**. Un fallo natural o por defensa no aplica ninguno; el golpe letal tampoco intenta aplicar estados a una ficha caída o muerta. Los críticos duplican el daño del golpe, no la duración ni el daño del veneno.
+
+`onHit` admite los estados ya implementados: `poisoned` con `turns` y `damage`, o `stunned`/`prone` con `turns`. En varios golpes se evalúa cada impacto: dos aciertos extienden duración dos veces; un acierto y un fallo solo una. El siguiente golpe observa los estados del anterior, incluida la defensa reducida por derribo. No genera tiradas extra para aplicar condiciones.
+
+El cargador valida y congela estos datos, rechaza campos desconocidos y no permite `onHit` en habilidades que contengan curación. La ausencia de `onHit` conserva exactamente el comportamiento anterior. Si una aplicación falla —por ejemplo, dos venenos de potencia distinta, cuya combinación aún no está definida— se rechaza toda la acción sin publicar daño, estados, RNG ni cargas parciales.
+
+Las APIs primitivas `inflictCondition` y `combatAttack` siguen disponibles para composición interna: los efectos automáticos del JSON se ejecutan mediante los adaptadores de contenido. No se agrega una comprobación de acierto a la curación o al rescate, que no son ataques.
+
+Prueba focalizada: `npm test -- tests/onHit.test.ts`.
 
 ## Desarrollo
 
@@ -165,7 +188,7 @@ Prueba focalizada: `npm test -- tests/timeline.test.ts`. La suite comprueba empa
 ## Responsabilidades y próximos pasos
 
 - `src/content/`: valida definiciones externas; no realiza entrada/salida ni presentación.
-- `src/combat/`: crea instancias, calcula la línea temporal, resuelve tiradas de ataque, aplica daño al HP y ejecuta una acción de ataque completa; recursos, condiciones y objetivos automáticos siguen pendientes.
+- `src/combat/`: crea instancias, calcula turnos, ejecuta ataques simples/múltiples y curación, administra cargas, estados, rescate y resultado; selección automática e interfaz jugable siguen pendientes.
 - `src/index.ts`: API pública utilizada por pruebas y futuros adaptadores.
 
 El dominio usa RNG explícito con semilla; no contiene reloj real, estado global mutable, importaciones de Phaser ni acceso a archivos. No crear módulos especulativos de campaña. Ejecutar pruebas focalizadas antes de ampliar el motor y mantener separados definiciones, instancias y estado guardado.

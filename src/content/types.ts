@@ -1,3 +1,7 @@
+export type ConditionDefinition =
+  | { readonly type: 'stunned' | 'prone'; readonly turns: number }
+  | { readonly type: 'poisoned'; readonly turns: number; readonly damage: number };
+
 export type Effect =
   | { readonly type: 'damage'; readonly amount: number }
   | { readonly type: 'heal'; readonly amount: number };
@@ -6,6 +10,7 @@ export interface AbilityDefinition {
   readonly id: string;
   readonly name: string;
   readonly effects: readonly Effect[];
+  readonly onHit?: readonly ConditionDefinition[];
 }
 
 export interface ActorDefinition {
