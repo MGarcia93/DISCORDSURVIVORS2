@@ -1,5 +1,5 @@
 import type {
-  ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, Result,
+  ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition, EnemyActionRule, Result,
 } from './types.js';
 
 class InvalidContent extends Error {
@@ -71,17 +71,40 @@ function condition(value: unknown, path: string): ConditionDefinition {
   return fail(`${path}.type`, 'Unsupported condition type');
 }
 
+function actionCondition(value: unknown, path: string): EnemyActionCondition {
+  if (!isRecord(value)) fail(path, 'Expected an object');
+  const row = record(value, path, value.type === 'hp' ? ['type', 'min', 'max'] : value.type === 'state' ? ['type', 'state'] : ['type']);
+  if (row.type === 'always') return Object.freeze({ type: row.type });
+  if (row.type === 'state' && (row.state === 'poisoned' || row.state === 'prone' || row.state === 'stunned')) {
+    return Object.freeze({ type: row.type, state: row.state });
+  }
+  if (row.type === 'hp') {
+    if (typeof row.min !== 'number' || typeof row.max !== 'number' || !Number.isFinite(row.min) || !Number.isFinite(row.max)
+      || row.min < 0 || row.max > 1 || row.min > row.max) fail(path, 'Expected an inclusive HP ratio range within 0..1');
+    return Object.freeze({ type: row.type, min: row.min, max: row.max });
+  }
+  return fail(path, 'Unsupported enemy action condition');
+}
+
 function actor(value: unknown, path: string): ActorDefinition {
-  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds']);
+  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai']);
   const abilityIds = list(row.abilityIds, `${path}.abilityIds`, id);
   unique(abilityIds, (index) => `${path}.abilityIds[${index}]`);
-  return Object.freeze({
+  const definition = {
     id: id(row.id, `${path}.id`),
     name: text(row.name, `${path}.name`),
     maxHp: integer(row.maxHp, `${path}.maxHp`),
     speed: integer(row.speed, `${path}.speed`),
     abilityIds,
-  });
+  };
+  const ai = Object.hasOwn(row, 'ai') ? list(row.ai, `${path}.ai`, (entry, actionPath): EnemyActionRule => {
+    const action = record(entry, actionPath, ['abilityId', 'rating', 'condition']);
+    const abilityId = id(action.abilityId, `${actionPath}.abilityId`);
+    if (!abilityIds.includes(abilityId)) fail(`${actionPath}.abilityId`, 'AI ability must be equipped');
+    return Object.freeze({ abilityId, rating: integer(action.rating, `${actionPath}.rating`, 1, 9),
+      condition: actionCondition(action.condition, `${actionPath}.condition`) });
+  }) : undefined;
+  return Object.freeze({ ...definition, ...(ai ? { ai } : {}) });
 }
 
 function combatant(value: unknown, path: string): CombatantDefinition {

@@ -26,3 +26,6 @@ export { useContentMultiAttack } from './combat/useContentMultiAttack.js';
 export type { AbilityMultiAttack } from './combat/useContentMultiAttack.js';
 export { exportCombatSnapshot, importCombatSnapshot } from './combat/combatSnapshot.js';
 export type { CombatSnapshot, SnapshotResult } from './combat/combatSnapshot.js';
+export { chooseEnemyAbility } from './combat/chooseEnemyAbility.js';
+export type { EnemyAbilityChoice } from './combat/chooseEnemyAbility.js';
+export type { EnemyActionCondition, EnemyActionRule } from './content/types.js';

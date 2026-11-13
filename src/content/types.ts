@@ -13,12 +13,24 @@ export interface AbilityDefinition {
   readonly onHit?: readonly ConditionDefinition[];
 }
 
+export type EnemyActionCondition =
+  | { readonly type: 'always' }
+  | { readonly type: 'hp'; readonly min: number; readonly max: number }
+  | { readonly type: 'state'; readonly state: ConditionDefinition['type'] };
+
+export interface EnemyActionRule {
+  readonly abilityId: string;
+  readonly rating: number;
+  readonly condition: EnemyActionCondition;
+}
+
 export interface ActorDefinition {
   readonly id: string;
   readonly name: string;
   readonly maxHp: number;
   readonly speed: number;
   readonly abilityIds: readonly string[];
+  readonly ai?: readonly EnemyActionRule[];
 }
 
 export interface CombatantDefinition {

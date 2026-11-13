@@ -148,6 +148,33 @@ Esta es la **capa de dominio**: produce y consume JSON, sin escribir ni sobrescr
 
 Prueba focalizada: `npm test -- tests/snapshot.test.ts`. Comprueba continuación determinista con guardados repetidos, cargas gastadas, estados, rescates, muertes y datos corruptos.
 
+## Selección de habilidades enemigas
+
+La selección por prioridades está adaptada de **RPG Maker MV**, con licencia MIT y procedencia en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No importa sus fórmulas de combate, gráficos ni dependencias.
+
+Una definición de actor puede incluir `ai` opcional, por ejemplo:
+
+```json
+"ai": [
+  { "abilityId": "test-strike", "rating": 5, "condition": { "type": "always" } },
+  { "abilityId": "test-heal", "rating": 9, "condition": { "type": "hp", "min": 0, "max": 0.3 } }
+]
+```
+
+Ambas habilidades deben estar equipadas por ese actor. Los ejemplos no son kits definitivos. También se admite `{ "type": "state", "state": "poisoned" }` para elegir según un estado propio (`poisoned`, `prone` o `stunned`). Los intervalos de HP son fracciones inclusivas entre 0 y 1. No se implementan todavía condiciones periódicas de turno, MP, nivel de grupo ni interruptores: declararlas se rechaza.
+
+`chooseEnemyAbility(content, combat, uses)` requiere un turno enemigo vivo, no gastado ni aturdido. Filtra condiciones y habilidades equipadas con cargas disponibles, usando la validación de recursos existente. Considera los efectos que el ejecutor ya soporta: solo daño o una curación simple. Después aplica el selector original:
+
+1. Encuentra el mayor `rating` entre acciones disponibles (valores de 1 a 9).
+2. Descarta las que estén tres o más puntos por debajo.
+3. Elige al azar con peso `rating - (máximo - 3)`: prioridades 6, 5 y 4 pesan 3, 2 y 1.
+
+Devuelve `{ abilityId, random }`; `abilityId: null` significa que ninguna regla permite actuar y no consume RNG. Sin perfil devuelve `missing-ai-profile`, sin inventar un ataque por defecto. La selección usa el RNG explícito con muestreo sin sesgo, separado de la tirada de ataque; el contenido guardado conserva el perfil. No modifica HP, condiciones, turnos ni cargas.
+
+**Esta API elige la habilidad, no el objetivo ni la ejecuta.** El adaptador deberá elegir un objetivo legal y ejecutar la orden con el RNG devuelto a través de las APIs existentes. No se implementa la propuesta descartada de atacar siempre al personaje con menos HP. La consola y su ejecución automática siguen pendientes.
+
+Prueba focalizada: `npm test -- tests/enemyAi.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.
