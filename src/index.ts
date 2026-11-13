@@ -31,3 +31,5 @@ export type { EnemyAbilityChoice } from './combat/chooseEnemyAbility.js';
 export type { EnemyActionCondition, EnemyActionRule, EnemyTargetPolicy } from './content/types.js';
 export { chooseEnemyAction } from './combat/chooseEnemyAction.js';
 export type { EnemyActionChoice } from './combat/chooseEnemyAction.js';
+export { executeEnemyAction } from './combat/executeEnemyAction.js';
+export type { EnemyActionExecution } from './combat/executeEnemyAction.js';

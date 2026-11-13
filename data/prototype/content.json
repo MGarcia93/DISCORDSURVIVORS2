@@ -5,8 +5,8 @@
     { "id": "test-heal", "name": "Test Heal", "effects": [{ "type": "heal", "amount": 2 }] }
   ],
   "actors": [
-    { "id": "test-ally", "name": "Test Ally", "maxHp": 20, "speed": 10, "abilityIds": ["test-strike", "test-heal"] },
-    { "id": "test-enemy", "name": "Test Enemy", "maxHp": 12, "speed": 8, "abilityIds": ["test-strike"] }
+    { "id": "test-ally", "name": "Test Ally", "maxHp": 20, "speed": 10, "attackBonus": 3, "defense": 12, "abilityIds": ["test-strike", "test-heal"] },
+    { "id": "test-enemy", "name": "Test Enemy", "maxHp": 12, "speed": 8, "attackBonus": 2, "defense": 11, "abilityIds": ["test-strike"] }
   ],
   "encounters": [
     {

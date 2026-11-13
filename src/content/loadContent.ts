@@ -96,15 +96,21 @@ function targetPolicy(value: unknown, path: string): EnemyTargetPolicy {
 }
 
 function actor(value: unknown, path: string): ActorDefinition {
-  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai']);
+  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai', 'attackBonus', 'defense']);
   const abilityIds = list(row.abilityIds, `${path}.abilityIds`, id);
   unique(abilityIds, (index) => `${path}.abilityIds[${index}]`);
+  // Stats stay optional so previously valid content keeps loading; execution rejects a missing value instead of assuming 0.
+  const attackBonus = Object.hasOwn(row, 'attackBonus')
+    ? integer(row.attackBonus, `${path}.attackBonus`, -999, 999) : undefined;
+  const defense = Object.hasOwn(row, 'defense') ? integer(row.defense, `${path}.defense`, 0, 999) : undefined;
   const definition = {
     id: id(row.id, `${path}.id`),
     name: text(row.name, `${path}.name`),
     maxHp: integer(row.maxHp, `${path}.maxHp`),
     speed: integer(row.speed, `${path}.speed`),
     abilityIds,
+    ...(attackBonus === undefined ? {} : { attackBonus }),
+    ...(defense === undefined ? {} : { defense }),
   };
   const ai = Object.hasOwn(row, 'ai') ? list(row.ai, `${path}.ai`, (entry, actionPath): EnemyActionRule => {
     const action = record(entry, actionPath, ['abilityId', 'rating', 'condition', 'target']);

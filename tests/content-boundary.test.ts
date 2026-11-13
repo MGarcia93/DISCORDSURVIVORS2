@@ -77,7 +77,7 @@ describe('independent verification regressions', () => {
     data.abilities.push({ id: 'combo', name: 'Combination', effects: [
       { type: 'damage', amount: 1 }, { type: 'heal', amount: 2 },
     ] });
-    data.actors.push({ id: 'new-enemy', name: 'Renamed display', maxHp: 5, speed: 1, abilityIds: ['combo'] });
+    data.actors.push({ id: 'new-enemy', name: 'Renamed display', maxHp: 5, speed: 1, attackBonus: 1, defense: 5, abilityIds: ['combo'] });
     data.encounters[0]!.combatants[4]!.actorId = 'new-enemy';
     const loaded = loadContent(JSON.stringify(data));
     if (!loaded.ok) throw new Error(loaded.error.message);

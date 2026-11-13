@@ -37,6 +37,10 @@ export interface ActorDefinition {
   readonly speed: number;
   readonly abilityIds: readonly string[];
   readonly ai?: readonly EnemyActionRule[];
+  /** Base attack bonus; conditions such as prone are applied at the action boundary, never here. */
+  readonly attackBonus?: number;
+  /** Base defense used when this actor is the target of an attack. */
+  readonly defense?: number;
 }
 
 export interface CombatantDefinition {

@@ -187,6 +187,37 @@ Las reglas cuya política de objetivo no tiene candidatos se descartan **antes**
 
 Pruebas focalizadas: `npm test -- tests/enemyAi.test.ts tests/enemyTargets.test.ts`.
 
+## Estadísticas de combate
+
+Un actor puede declarar dos datos opcionales:
+
+| Campo | Rango | Uso |
+| --- | --- | --- |
+| `attackBonus` | entero −999..999 | Bono propio al atacar: `d20 + attackBonus` contra la defensa del objetivo. |
+| `defense` | entero 0..999 | Defensa propia cuando otro lo ataca. |
+
+```json
+{ "id": "test-enemy", "name": "Test Enemy", "maxHp": 12, "speed": 8,
+  "attackBonus": 2, "defense": 11, "abilityIds": ["test-strike"] }
+```
+
+Son opcionales para no invalidar contenido anterior, pero **no hay valores por defecto**: si una habilidad de daño las necesita y faltan, la ejecución falla con `missing-combat-stats` y el campo exacto. Las penalizaciones por estado (por ejemplo `prone`) siguen aplicándose una sola vez en el límite de acción; los datos guardan el valor base. Los números del prototipo son de prueba, no kits canónicos.
+
+## Ejecución automática enemiga
+
+`executeEnemyAction(content, combat, uses)` elige con `chooseEnemyAction` y ejecuta con las APIs existentes:
+
+| Habilidad elegida | Ejecutor | Resultado |
+| --- | --- | --- |
+| Un efecto de daño | `useContentAttack` | `kind: 'attack'` |
+| Varios efectos de daño | `useContentMultiAttack` | `kind: 'multi-attack'` |
+| Una curación | `useContentHeal` | `kind: 'heal'` |
+| Ninguna regla disponible | — | `kind: 'idle'`, sin tocar el estado |
+
+Lee `attackBonus` del atacante y `defense` **del objetivo**, gastando una acción y las cargas que correspondan. No cierra el turno ni decide el siguiente actor: eso es política de la consola. Si la elección no aplica, devuelve el mismo `combat` y `uses` sin cambios.
+
+Pruebas focalizadas: `npm test -- tests/enemyAi.test.ts tests/enemyTargets.test.ts tests/enemyExecution.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.
