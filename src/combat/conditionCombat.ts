@@ -148,6 +148,27 @@ export function rescueAlly(state: ConditionCombat, targetId: string): ConditionR
   });
 }
 
+/** Fixed healing is an action, never a rescue; it neither rolls dice nor changes condition durations. */
+export function combatHeal(state: ConditionCombat, targetId: string, amount: number): ConditionResult<{ state: ConditionCombat; healed: number }> {
+  if (!state.turn || state.turn.acted) return reject('turn', 'Expected an unused active turn', 'invalid-turn');
+  const actorId = state.turn.actorId;
+  const healer = state.encounter.combatants.find((actor) => actor.id === actorId);
+  if (!healer || healer.status !== 'alive') return reject('actorId', 'Expected a living healer', 'invalid-target');
+  if (has(state, actorId, 'stunned')) return reject('actorId', 'Stunned actors cannot act', 'incapacitated');
+  if (!Number.isSafeInteger(amount) || amount <= 0) return reject('amount', 'Expected positive safe integer healing', 'invalid-healing');
+  const target = state.encounter.combatants.find((actor) => actor.id === targetId);
+  if (!target) return reject('targetId', `Unknown combatant: ${String(targetId)}`, 'unknown-combatant');
+  if (target.status !== 'alive') return reject('targetId', 'Healing cannot revive downed or dead combatants', 'invalid-target');
+  const healed = Math.min(amount, target.maxHp - target.hp);
+  const encounter: EncounterState = {
+    ...state.encounter,
+    combatants: state.encounter.combatants.map((actor) => actor.id === targetId ? { ...actor, hp: actor.hp + healed } : actor),
+  };
+  const result = finish({ ...state, encounter, turn: { actorId, acted: true } });
+  if (!result.ok) return result;
+  return { ok: true, value: { state: result.value, healed } };
+}
+
 /** Base attack/defense are explicit; condition modifiers are applied once at the action boundary. */
 export function combatAttack(state: ConditionCombat, targetId: string, input: AttackInput): ConditionResult<{ state: ConditionCombat; attack: AttackResolution }> {
   if (!state.turn || state.turn.acted) return reject('turn', 'Expected an unused active turn', 'invalid-turn');

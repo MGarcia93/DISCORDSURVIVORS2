@@ -76,6 +76,16 @@ Las habilidades de curación o con varios efectos devuelven `unsupported-effects
 
 Prueba focalizada: `npm test -- tests/contentAttack.test.ts`.
 
+## Curación definida en JSON
+
+`useContentHeal(content, combat, uses, { abilityId, targetId })` ejecuta una habilidad con un único efecto `heal`. Recupera su `amount` fijo del JSON, sin tirada ni consumo del RNG. Devuelve `{ combat, uses, healed }`, donde `healed` es la recuperación real después de limitarla al HP máximo.
+
+Solo pueden curar y recibir curación los combatientes `alive`: no levanta caídos ni muertos. No cambia condiciones, preparación ni velocidad. La posición no restringe el alcance. Usarla consume una acción y una carga si la habilidad tiene límite; sobre un objetivo a vida completa cura 0, pero sigue consumiendo la acción y el uso. Los rechazos no gastan nada.
+
+Aturdimiento, turno ya usado, habilidad no equipada, cargas agotadas, ID inexistente o campos desconocidos se rechazan. Las habilidades con daño o varios efectos devuelven `unsupported-effects`, sin ejecución parcial. Ataques y curaciones comparten la misma función de validación y gasto de cargas, sin alterar la API de ataques existente. El rescate continúa siendo una acción distinta.
+
+Prueba focalizada: `npm test -- tests/healing.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.

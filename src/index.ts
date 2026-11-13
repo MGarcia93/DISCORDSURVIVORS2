@@ -20,3 +20,5 @@ export { combatOutcome, finalizeCombat } from './combat/outcome.js';
 export type { CombatOutcome, OutcomeError, OutcomeResult, FinalizeResult } from './combat/outcome.js';
 export { useContentAttack } from './combat/useContentAttack.js';
 export type { ContentAttackCommand } from './combat/useContentAttack.js';
+export { useContentHeal } from './combat/useContentHeal.js';
+export type { ContentHealCommand, AbilityHeal } from './combat/useContentHeal.js';

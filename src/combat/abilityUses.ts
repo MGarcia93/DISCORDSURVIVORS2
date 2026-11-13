@@ -57,18 +57,25 @@ export function createAbilityUses(encounter: EncounterState, limits: readonly Ab
   }))) };
 }
 
-/** Commit the charge and combat result together, only after the existing action API succeeds. */
-export function useAttackAbility(combat: ConditionCombat, uses: AbilityUses, abilityId: string, targetId: string, input: AttackInput): ConditionResult<AbilityAttack> {
+/** Prepare an independent ledger; callers publish it only when their action succeeds. */
+export function prepareAbilityUse(combat: ConditionCombat, uses: AbilityUses, abilityId: string): ConditionResult<AbilityUses> {
   const actor = combat.encounter.combatants.find((entry) => entry.id === combat.turn?.actorId);
   if (!actor || !actor.abilityIds.includes(abilityId)) return reject('abilityId', 'No active actor with this ability', 'unavailable-ability');
   const entry = uses.find((item) => item.actorId === actor.id && item.abilityId === abilityId);
   if (!entry) return reject('abilityId', 'Ability missing from the initialized ledger', 'unavailable-ability');
   if (entry.remaining === 0) return reject('abilityId', 'Ability uses exhausted until recovery', 'uses-exhausted');
-  const result = combatAttack(combat, targetId, input);
-  if (!result.ok) return result;
   const next = snapshot(uses.map((item) => item === entry && item.remaining !== null
     ? { ...item, remaining: item.remaining - 1 } : item));
-  return { ok: true, value: { combat: result.value.state, uses: next, attack: result.value.attack } };
+  return { ok: true, value: next };
+}
+
+/** Commit the charge and combat result together, only after the existing action API succeeds. */
+export function useAttackAbility(combat: ConditionCombat, uses: AbilityUses, abilityId: string, targetId: string, input: AttackInput): ConditionResult<AbilityAttack> {
+  const prepared = prepareAbilityUse(combat, uses, abilityId);
+  if (!prepared.ok) return prepared;
+  const result = combatAttack(combat, targetId, input);
+  if (!result.ok) return result;
+  return { ok: true, value: { combat: result.value.state, uses: prepared.value, attack: result.value.attack } };
 }
 
 /** Explicit story-rest resource hook, not a rest scheduler or a healing/revival operation. */
