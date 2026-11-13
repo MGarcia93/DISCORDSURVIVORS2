@@ -54,7 +54,7 @@ Prueba focalizada: `npm test -- tests/timeline.test.ts`. La suite comprueba empa
 ## Responsabilidades y próximos pasos
 
 - `src/content/`: valida definiciones externas; no realiza entrada/salida ni presentación.
-- `src/combat/`: crea instancias, calcula la línea temporal, resuelve tiradas de ataque y aplica daño al HP; la ejecución de acciones con recursos, condiciones y objetivos está pendiente.
+- `src/combat/`: crea instancias, calcula la línea temporal, resuelve tiradas de ataque, aplica daño al HP y ejecuta una acción de ataque completa; recursos, condiciones y objetivos automáticos siguen pendientes.
 - `src/index.ts`: API pública utilizada por pruebas y futuros adaptadores.
 
 El dominio usa RNG explícito con semilla; no contiene reloj real, estado global mutable, importaciones de Phaser ni acceso a archivos. No crear módulos especulativos de campaña. Ejecutar pruebas focalizadas antes de ampliar el motor y mantener separados definiciones, instancias y estado guardado.
@@ -100,5 +100,16 @@ Prueba focalizada: `npm test -- tests/attack.test.ts`. Esta entrega calcula resu
 La función no elige objetivos, no tira dados, no gasta recursos, no aplica condiciones y no decide victoria ni derrota. El estado devuelto es una copia: mutar el resultado no altera la entrada. `status: 'dead'` todavía no retira al combatiente de la línea temporal; quién puede actuar es parte de T4.
 
 Prueba focalizada: `npm test -- tests/damage.test.ts`.
+
+## Acción de ataque
+
+`attackTarget(encounter, { attackerId, targetId, attackBonus, defense, baseDamage }, random)` compone las dos piezas anteriores: valida a los implicados, tira el d20 y aplica el daño resuelto. Devuelve `{ encounter, attack }`, donde `encounter` es una copia nueva y `attack` es la resolución completa con el estado aleatorio avanzado.
+
+- Tanto el atacante como el objetivo deben existir y estar `alive`. Un atacante caído o muerto y un objetivo no vivo se rechazan con `invalid-target`; un ID inexistente con `unknown-combatant`.
+- Un fallo devuelve un encuentro equivalente sin cambios de HP: el daño cero es un no-op válido, no un error.
+- No impone reglas de bando: el llamador elige el objetivo. Tampoco avanza la línea temporal, gasta recursos, aplica condiciones ni decide el final del combate.
+- Los errores de la tirada y del daño se propagan con su código original (`invalid-attack`, `invalid-random-state`, `invalid-damage`); los campos desconocidos de la acción devuelven `invalid-action` antes de tirar dados.
+
+Prueba focalizada: `npm test -- tests/attackTarget.test.ts`.
 
 El [plan aprobado](context/documentos/09_PLAN_MOTOR_COMBATE.md) define el alcance y las decisiones jugables pendientes. El [registro de implementación](odd/tasks/combat-engine.md) contiene el avance real y sus verificaciones. El trabajo pendiente no representa una función completada.

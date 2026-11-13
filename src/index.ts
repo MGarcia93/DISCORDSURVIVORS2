@@ -10,3 +10,5 @@ export { resolveAttack } from './combat/resolveAttack.js';
 export type { AttackInput, AttackResolution, AttackResult } from './combat/resolveAttack.js';
 export { applyDamage } from './combat/applyDamage.js';
 export type { DamageError, DamageResult } from './combat/applyDamage.js';
+export { attackTarget } from './combat/attackTarget.js';
+export type { AttackTargetError, AttackTargetInput, AttackTargetResult } from './combat/attackTarget.js';
