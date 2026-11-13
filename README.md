@@ -156,8 +156,8 @@ Una definición de actor puede incluir `ai` opcional, por ejemplo:
 
 ```json
 "ai": [
-  { "abilityId": "test-strike", "rating": 5, "condition": { "type": "always" } },
-  { "abilityId": "test-heal", "rating": 9, "condition": { "type": "hp", "min": 0, "max": 0.3 } }
+  { "abilityId": "test-strike", "rating": 5, "condition": { "type": "always" }, "target": { "type": "random-opponent" } },
+  { "abilityId": "test-heal", "rating": 9, "condition": { "type": "hp", "min": 0, "max": 0.3 }, "target": { "type": "self" } }
 ]
 ```
 
@@ -171,9 +171,21 @@ Ambas habilidades deben estar equipadas por ese actor. Los ejemplos no son kits 
 
 Devuelve `{ abilityId, random }`; `abilityId: null` significa que ninguna regla permite actuar y no consume RNG. Sin perfil devuelve `missing-ai-profile`, sin inventar un ataque por defecto. La selección usa el RNG explícito con muestreo sin sesgo, separado de la tirada de ataque; el contenido guardado conserva el perfil. No modifica HP, condiciones, turnos ni cargas.
 
-**Esta API elige la habilidad, no el objetivo ni la ejecuta.** El adaptador deberá elegir un objetivo legal y ejecutar la orden con el RNG devuelto a través de las APIs existentes. No se implementa la propuesta descartada de atacar siempre al personaje con menos HP. La consola y su ejecución automática siguen pendientes.
+## Objetivos enemigos
 
-Prueba focalizada: `npm test -- tests/enemyAi.test.ts`.
+`chooseEnemyAction(content, combat, uses)` elige habilidad **y** objetivo con el mismo selector, y devuelve `{ abilityId, targetId, random }`. Cada regla declara su `target`:
+
+| `target.type` | Objetivo |
+| --- | --- |
+| `self` | El propio actor. No consume azar. |
+| `random-opponent` | Combatiente vivo del bando contrario, elegido al azar con el RNG con semilla. |
+| `wounded-companion` | Compañero vivo con menor fracción `hp / maxHp`, sin incluirse a sí mismo; los empates siguen el orden del encuentro. No consume azar. |
+
+Las reglas cuya política de objetivo no tiene candidatos se descartan **antes** de calcular la prioridad máxima, igual que una habilidad agotada. Si hay un solo oponente posible tampoco se consume azar por el objetivo. Un perfil sin `target` sigue siendo válido para `chooseEnemyAbility`, pero `chooseEnemyAction` lo rechaza con `missing-target-policy` en vez de suponer un objetivo. No se implementa la propuesta descartada de atacar siempre al personaje con menos HP ni la curación automática a aliados.
+
+**Ninguna de las dos APIs ejecuta la acción.** El adaptador debe pasar `abilityId` y `targetId` a `useContentAttack`, `useContentMultiAttack` o `useContentHeal` con el RNG devuelto. La consola y su ejecución automática siguen pendientes.
+
+Pruebas focalizadas: `npm test -- tests/enemyAi.test.ts tests/enemyTargets.test.ts`.
 
 ## Desarrollo
 

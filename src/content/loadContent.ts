@@ -1,5 +1,6 @@
 import type {
-  ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition, EnemyActionRule, Result,
+  ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition, EnemyActionRule,
+  EnemyTargetPolicy, Result,
 } from './types.js';
 
 class InvalidContent extends Error {
@@ -86,6 +87,14 @@ function actionCondition(value: unknown, path: string): EnemyActionCondition {
   return fail(path, 'Unsupported enemy action condition');
 }
 
+function targetPolicy(value: unknown, path: string): EnemyTargetPolicy {
+  const row = record(value, path, ['type']);
+  if (row.type === 'self' || row.type === 'random-opponent' || row.type === 'wounded-companion') {
+    return Object.freeze({ type: row.type });
+  }
+  return fail(`${path}.type`, 'Expected self, random-opponent or wounded-companion');
+}
+
 function actor(value: unknown, path: string): ActorDefinition {
   const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai']);
   const abilityIds = list(row.abilityIds, `${path}.abilityIds`, id);
@@ -98,11 +107,12 @@ function actor(value: unknown, path: string): ActorDefinition {
     abilityIds,
   };
   const ai = Object.hasOwn(row, 'ai') ? list(row.ai, `${path}.ai`, (entry, actionPath): EnemyActionRule => {
-    const action = record(entry, actionPath, ['abilityId', 'rating', 'condition']);
+    const action = record(entry, actionPath, ['abilityId', 'rating', 'condition', 'target']);
     const abilityId = id(action.abilityId, `${actionPath}.abilityId`);
     if (!abilityIds.includes(abilityId)) fail(`${actionPath}.abilityId`, 'AI ability must be equipped');
+    const target = Object.hasOwn(action, 'target') ? targetPolicy(action.target, `${actionPath}.target`) : undefined;
     return Object.freeze({ abilityId, rating: integer(action.rating, `${actionPath}.rating`, 1, 9),
-      condition: actionCondition(action.condition, `${actionPath}.condition`) });
+      condition: actionCondition(action.condition, `${actionPath}.condition`), ...(target ? { target } : {}) });
   }) : undefined;
   return Object.freeze({ ...definition, ...(ai ? { ai } : {}) });
 }

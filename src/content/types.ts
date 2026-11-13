@@ -18,10 +18,16 @@ export type EnemyActionCondition =
   | { readonly type: 'hp'; readonly min: number; readonly max: number }
   | { readonly type: 'state'; readonly state: ConditionDefinition['type'] };
 
+export type EnemyTargetPolicy =
+  | { readonly type: 'self' }
+  | { readonly type: 'random-opponent' }
+  | { readonly type: 'wounded-companion' };
+
 export interface EnemyActionRule {
   readonly abilityId: string;
   readonly rating: number;
   readonly condition: EnemyActionCondition;
+  readonly target?: EnemyTargetPolicy;
 }
 
 export interface ActorDefinition {
