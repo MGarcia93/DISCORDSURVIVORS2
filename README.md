@@ -37,6 +37,20 @@ Esta capa integra límites con ataques. Todavía recibe estadísticas de ataque 
 
 Prueba focalizada: `npm test -- tests/abilityUses.test.ts`.
 
+## Resultado del combate
+
+`combatOutcome(encounter)` devuelve `ongoing`, `victory` o `defeat` sin modificar el encuentro.
+
+- **Victoria:** no queda ningún enemigo `alive`.
+- **Derrota:** no queda ningún aliado capaz de actuar (`alive`).
+- Si ambos lados quedan sin combatientes vivos, devuelve `ambiguous-outcome`: esa simultaneidad todavía no tiene regla y no se adivina.
+
+`finalizeCombat(encounter)` cierra un combate ya decidido: los aliados que sigan `downed` pasan a `dead` de forma permanente. No cura, no revive y no cambia HP, enemigos ni habilidades. Rechaza con `combat-ongoing` un combate sin terminar, de modo que nada se cierra ni se modifica por error.
+
+Este cierre permite continuar una campaña con las fichas correctas, pero **no implementa rescate, reincorporación al orden ni política de campaña**. El motor informa el resultado; qué ocurre después no es su decisión.
+
+Prueba focalizada: `npm test -- tests/outcome.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.

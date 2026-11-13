@@ -16,3 +16,5 @@ export { createConditionCombat, inflictCondition, beginCombatTurn, endCombatTurn
 export type { ConditionInput, ActiveCondition, ConditionCombat, ConditionResult } from './combat/conditionCombat.js';
 export { createAbilityUses, useAttackAbility, restoreAbilityUses } from './combat/abilityUses.js';
 export type { AbilityLimit, AbilityUse, AbilityUses, AbilityAttack } from './combat/abilityUses.js';
+export { combatOutcome, finalizeCombat } from './combat/outcome.js';
+export type { CombatOutcome, OutcomeError, OutcomeResult, FinalizeResult } from './combat/outcome.js';
