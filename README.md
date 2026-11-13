@@ -218,6 +218,31 @@ Lee `attackBonus` del atacante y `defense` **del objetivo**, gastando una acció
 
 Pruebas focalizadas: `npm test -- tests/enemyAi.test.ts tests/enemyTargets.test.ts tests/enemyExecution.test.ts`.
 
+## Jugar por consola
+
+```sh
+npm run play -- --seed 2
+```
+
+Inicia una pelea de prueba 4 contra 2, sin contenido canónico. La consola muestra HP, estados, habilidades/cargas y los próximos diez turnos bajo las velocidades actuales. La previsión no adivina acciones futuras ni la expiración de condiciones.
+
+| Orden | Acción |
+| --- | --- |
+| `use test-strike enemy-1` | Usar una habilidad equipada sobre un ID explícito. |
+| `use test-heal ally-1` | Curar con las mismas reglas del motor. |
+| `rescue ally-2` | Intentar levantar a un aliado caído. |
+| `pass` | Dejar pasar el turno. |
+| `status`, `preview`, `help` | Consultar sin gastar turno ni azar. |
+| `quit` o fin de entrada | Pausar. Todavía no escribe un archivo de partida. |
+
+Los errores de órdenes conservan el turno. Los enemigos actúan automáticamente; un error en su configuración detiene la sesión en vez de inventar una acción. Los turnos bloqueados cuentan y el veneno se procesa al inicio, usando las APIs existentes. Al terminar se informa victoria/derrota y se aplica el cierre de aliados caídos.
+
+Opciones: `--content <json-path>`, `--encounter <id>`, `--seed <1..4294967295>`, `--help`. Por defecto usa `data/prototype/console.json`, `test-4v2` y semilla 1. El ejemplo independiente incorpora el perfil enemigo mediante datos; no altera el fixture histórico `content.json`. También acepta órdenes por entrada estándar, para reproducir la misma pelea sin interacción.
+
+La UI y la IA comparten `useContentAbility(content, combat, uses, { abilityId, targetId })`; el dominio no importa la consola. **Pendiente:** guardar/cargar la sesión desde archivos y la campaña.
+
+Pruebas: `npm test -- tests/console.test.ts tests/consoleCli.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.
@@ -229,7 +254,7 @@ npm test
 npm run build
 ```
 
-TypeScript realiza comprobaciones estáticas estrictas; Vitest ejecuta pruebas deterministas. `build` genera ESM y declaraciones en `dist/`, pero no inicia un juego. No existe un comando `play` hasta implementar la interfaz de consola.
+TypeScript realiza comprobaciones estáticas estrictas; Vitest ejecuta pruebas deterministas. `build` genera ESM y declaraciones en `dist/`, pero no inicia un juego. `play` compila e inicia la interfaz de consola.
 
 ## Entrada de contenido
 

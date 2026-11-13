@@ -33,3 +33,5 @@ export { chooseEnemyAction } from './combat/chooseEnemyAction.js';
 export type { EnemyActionChoice } from './combat/chooseEnemyAction.js';
 export { executeEnemyAction } from './combat/executeEnemyAction.js';
 export type { EnemyActionExecution } from './combat/executeEnemyAction.js';
+export { useContentAbility } from './combat/useContentAbility.js';
+export type { ContentAbilityCommand, ContentAbilityExecution } from './combat/useContentAbility.js';
