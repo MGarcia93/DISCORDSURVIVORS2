@@ -51,6 +51,21 @@ Este cierre permite continuar una campaña con las fichas correctas, pero **no i
 
 Prueba focalizada: `npm test -- tests/outcome.test.ts`.
 
+## Rescate
+
+`rescueAlly(state, targetId)` levanta a un aliado `downed` durante el combate.
+
+- Consume el turno del rescatista, como atacar.
+- El aliado vuelve con **25 % de su vida máxima**, redondeado hacia abajo, con un mínimo de 1 HP.
+- Vuelve a la línea temporal con preparación **0**, así que espera su ciclo completo antes de actuar.
+- Cada personaje puede rescatar **una vez por combate**; el registro vive en el estado del combate y no se guarda en el encuentro.
+- No rescata muertos, aliados vivos, enemigos ni IDs inexistentes. Un aturdido no puede rescatar.
+- Los rechazos no gastan el rescate ni alteran HP, turnos o preparación.
+
+El rescate no cura por sí mismo, no revive fichas muertas y no decide qué pasa después del combate. El cierre de combate (`finalizeCombat`) sigue matando a quien quedó caído.
+
+Prueba focalizada: `npm test -- tests/rescue.test.ts`.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.

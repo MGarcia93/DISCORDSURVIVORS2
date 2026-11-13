@@ -17,6 +17,7 @@ export interface ConditionCombat {
   readonly timeline: TimelineState;
   readonly conditions: readonly ActiveCondition[];
   readonly turn: { readonly actorId: string; readonly acted: boolean } | null;
+  readonly rescuedBy: readonly string[];
 }
 export type ConditionResult<T> =
   | { readonly ok: true; readonly value: T }
@@ -30,12 +31,18 @@ function has(state: ConditionCombat, actorId: string, type: ConditionInput['type
   return state.conditions.some((entry) => entry.actorId === actorId && entry.type === type);
 }
 
-/** Derive effective speeds from base stats, never from already penalized timeline speeds. */
+/**
+ * Derive effective speeds from base stats, never from already penalized timeline speeds.
+ * The encounter is authoritative: revived actors re-enter at zero readiness in encounter order.
+ */
 function finish(state: ConditionCombat): ConditionResult<ConditionCombat> {
   const living = state.encounter.combatants.filter((actor) => actor.status === 'alive');
   let timeline: TimelineState = {
     ...state.timeline,
-    actors: state.timeline.actors.filter((entry) => living.some((actor) => actor.id === entry.id)),
+    actors: living.map((actor) => {
+      const existing = state.timeline.actors.find((entry) => entry.id === actor.id);
+      return existing ?? { id: actor.id, speed: actor.speed, readiness: 0 };
+    }),
   };
   for (const actor of living) {
     const speed = actor.speed * (has(state, actor.id, 'prone') ? 0.5 : 1);
@@ -53,7 +60,7 @@ export function createConditionCombat(encounter: EncounterState, random: RandomS
   if (!checked.ok) return checked;
   const timeline = createTimeline(encounter.combatants.filter((actor) => actor.status === 'alive'));
   if (!timeline.ok) return timeline;
-  return finish({ encounter, random, timeline: timeline.value, conditions: [], turn: null });
+  return finish({ encounter, random, timeline: timeline.value, conditions: [], turn: null, rescuedBy: [] });
 }
 
 /** Apply effects separately from ability execution; reapplication adds duration only. */
@@ -111,6 +118,34 @@ export function endCombatTurn(state: ConditionCombat): ConditionResult<Condition
     ? { ...entry, turns: entry.turns - (entry.fresh ? 0 : 1), fresh: false }
     : entry).filter((entry) => entry.turns > 0);
   return finish({ ...state, conditions, turn: null });
+}
+
+/** Rescue spends the rescuer turn and returns the ally with 25% max HP, waiting a full cycle. */
+export function rescueAlly(state: ConditionCombat, targetId: string): ConditionResult<ConditionCombat> {
+  if (!state.turn || state.turn.acted) return reject('turn', 'Expected an unused active turn', 'invalid-turn');
+  const actorId = state.turn.actorId;
+  if (state.rescuedBy.includes(actorId)) {
+    return reject('targetId', 'This combatant already rescued someone in this combat', 'rescue-exhausted');
+  }
+  if (has(state, actorId, 'stunned')) return reject('attackerId', 'Stunned actors cannot act', 'incapacitated');
+  const target = state.encounter.combatants.find((entry) => entry?.id === targetId);
+  if (!target) return reject('targetId', `Unknown combatant: ${String(targetId)}`, 'unknown-combatant');
+  if (target.side !== 'ally' || target.status !== 'downed') {
+    return reject('targetId', `Cannot rescue ${target.id}: status is ${target.status}`, 'invalid-target');
+  }
+  const hp = Math.max(1, Math.floor(target.maxHp / 4));
+  const encounter: EncounterState = {
+    ...state.encounter,
+    combatants: state.encounter.combatants.map((entry) => entry.id === target.id
+      ? { ...entry, hp, status: 'alive' as const }
+      : { ...entry }),
+  };
+  return finish({
+    ...state,
+    encounter,
+    turn: { actorId, acted: true },
+    rescuedBy: [...state.rescuedBy, actorId],
+  });
 }
 
 /** Base attack/defense are explicit; condition modifiers are applied once at the action boundary. */
