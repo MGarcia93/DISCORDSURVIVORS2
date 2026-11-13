@@ -24,3 +24,5 @@ export { useContentHeal } from './combat/useContentHeal.js';
 export type { ContentHealCommand, AbilityHeal } from './combat/useContentHeal.js';
 export { useContentMultiAttack } from './combat/useContentMultiAttack.js';
 export type { AbilityMultiAttack } from './combat/useContentMultiAttack.js';
+export { exportCombatSnapshot, importCombatSnapshot } from './combat/combatSnapshot.js';
+export type { CombatSnapshot, SnapshotResult } from './combat/combatSnapshot.js';

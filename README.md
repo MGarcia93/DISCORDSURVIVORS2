@@ -21,7 +21,7 @@ Condiciones configuradas mediante datos de la API:
 
 Si quedan 2 turnos y se aplican otros 3, quedan 5. Una condición nueva aplicada durante el turno propio no pierde duración al cerrarlo ni aplica veneno retroactivamente. Una condición que ya existía sigue contando el turno actual aunque se extienda. Expirar una condición no elimina las restricciones de otras.
 
-Daño letal conserva las reglas existentes (aliado caído, enemigo muerto), impide actuar y excluye al afectado de futuros turnos y previsiones. `previewTurns(state.timeline)` sigue mostrando diez turnos con las velocidades actuales; no anticipa futuras expiraciones ni daño de veneno. No se ha implementado rescate/reincorporación, victoria/derrota, costos, ejecución de habilidades desde JSON ni interfaz de consola. Esta capa recibe estados tipados creados por sus funciones; no sustituye la futura validación de partidas guardadas.
+Daño letal conserva las reglas existentes (aliado caído, enemigo muerto), impide actuar y excluye al afectado de futuros turnos y previsiones. `previewTurns(state.timeline)` sigue mostrando diez turnos con las velocidades actuales; no anticipa futuras expiraciones ni daño de veneno. Rescate, resultado, cargas y habilidades desde JSON tienen sus propias APIs, descritas abajo. Esta capa recibe estados tipados; para cargar JSON guardado se debe usar `importCombatSnapshot`. La interfaz de consola sigue pendiente.
 
 Prueba focalizada: `npm test -- tests/conditions.test.ts`.
 
@@ -136,6 +136,18 @@ Las APIs primitivas `inflictCondition` y `combatAttack` siguen disponibles para 
 
 Prueba focalizada: `npm test -- tests/onHit.test.ts`.
 
+## Guardado y restauración del combate
+
+`exportCombatSnapshot(content, combat, uses)` devuelve un resultado con un texto JSON de versión 1. `importCombatSnapshot(text)` valida ese texto y devuelve `{ schemaVersion, content, combat, uses }`. Se conserva el contenido completo usado en la pelea, para no depender de que los archivos de habilidades hayan cambiado entre sesiones.
+
+Se guardan HP, caídos y muertos, condiciones y su duración/frescura, reloj y preparación, turno abierto y acción gastada, RNG, cargas y rescates usados. Cargar **no empieza un combate nuevo**, no tira dados, no aplica veneno, no cierra el turno ni recupera recursos. Se puede guardar antes o después de la acción de un turno, o después de terminar la pelea.
+
+El cargador rechaza JSON corrupto, versiones no soportadas, campos desconocidos, IDs duplicados, referencias rotas y contradicciones entre HP/estado, condiciones/velocidad, actores vivos/línea temporal o límites/cargas. Un rechazo no modifica la partida activa. El contenido restaurado queda congelado y las instancias son independientes de las originales y de otras cargas. Los registros de usos de integrantes ausentes se conservan; cada habilidad equipada en el encuentro debe tener su registro.
+
+Esta es la **capa de dominio**: produce y consume JSON, sin escribir ni sobrescribir archivos. El adaptador de consola será quien lo persista entre ejecuciones. El guardado completo de campaña incluirá también dónde quedó la historia cuando exista ese sistema; no se simula ese progreso ahora. No hay migración de partidas antiguas: es el primer formato.
+
+Prueba focalizada: `npm test -- tests/snapshot.test.ts`. Comprueba continuación determinista con guardados repetidos, cargas gastadas, estados, rescates, muertes y datos corruptos.
+
 ## Desarrollo
 
 Usar Node 24.x y npm. Las dependencias son locales y tienen versiones fijadas en el lockfile; no se requieren dependencias de ejecución.
@@ -153,7 +165,7 @@ TypeScript realiza comprobaciones estáticas estrictas; Vitest ejecuta pruebas d
 
 `loadContent(jsonText)` valida sintaxis JSON, versión de esquema, estructuras, campos admitidos, rangos numéricos, IDs únicos y referencias. Devuelve `{ ok: true, value }` o `{ ok: false, error: { code, path, message } }`. Las definiciones se congelan recursivamente. Los errores indican la primera ubicación inválida; los campos no se descartan ni reciben valores predeterminados silenciosamente.
 
-`createEncounter(content, encounterId)` recibe definiciones devueltas por `loadContent` y crea instancias mutables independientes de combatientes. **No carga partidas guardadas**: no usarla para restaurar una batalla ni resucitar un personaje muerto. La restauración de partidas tendrá una entrada separada.
+`createEncounter(content, encounterId)` recibe definiciones devueltas por `loadContent` y crea instancias mutables independientes de combatientes. **No carga partidas guardadas**: no usarla para restaurar una batalla ni resucitar un personaje muerto. Para restaurar una pelea, usar `importCombatSnapshot`.
 
 Esquema de contenido actual (`schemaVersion: 1`):
 
@@ -204,7 +216,7 @@ El dominio usa RNG explícito con semilla; no contiene reloj real, estado global
 
 `createRandomState(seed)` acepta enteros de 1 a 4294967295. El algoritmo está identificado como `xorshift32-v1`: genera dados reproducibles para el juego, **no es un generador criptográfico**. El muestreo descarta el extremo superior que no forma grupos completos de veinte para evitar sesgo al convertir los valores a caras del dado. `rollD20(random)` expone esta misma operación por separado.
 
-Las funciones no modifican sus entradas. Para continuar la secuencia se debe conservar el `random` devuelto; reutilizar el anterior repite la misma tirada. Los ataques inválidos no devuelven un estado aleatorio avanzado. El guardado de partidas completo sigue pendiente de T5.
+Las funciones no modifican sus entradas. Para continuar la secuencia se debe conservar el `random` devuelto; reutilizar el anterior repite la misma tirada. Los ataques inválidos no devuelven un estado aleatorio avanzado. Los snapshots de combate conservan el RNG; la persistencia en archivos y el progreso de campaña pertenecen a sus adaptadores futuros.
 
 Ejemplo con valores exclusivamente de prueba, después de `npm run build`:
 
