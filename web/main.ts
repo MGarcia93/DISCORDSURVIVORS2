@@ -141,9 +141,9 @@ function mount(): void {
       if (next.ok) for (const [index, turn] of next.value.entries()) {
         const actor = snapshot.combat.encounter.combatants.find((entry) => entry.id === turn.actorId)!;
         const portrait = node('img'); portrait.src = portraitSource(actor.side, variantOf(actor)); portrait.alt = '';
-        const item = node('li'); item.className = actor.side;
-        item.append(node('small', String(index + 1)), portrait, node('span', turn.actorId), node('em', String(definitionOf(actor.actorId).speed)));
-        item.title = `Virtual time ${turn.time.toFixed(2)}`;
+        const item = node('li'); item.className = index === 0 ? `${actor.side} current` : actor.side;
+        item.append(portrait, node('span', turn.actorId));
+        item.title = `${turn.actorId} · speed ${definitionOf(actor.actorId).speed} · virtual time ${turn.time.toFixed(2)}`;
         forecast.append(item);
       }
     }
@@ -163,9 +163,9 @@ function mount(): void {
       plate.append(node('strong', definition.name), node('small', actor.id, 'actor-id'));
       const vitality = node('span', '', 'target-vital');
       const heart = node('img'); heart.src = healthIcon(actor.side === 'enemy'); heart.alt = ''; heart.className = 'hp-icon';
-      const readout = node('span', '', 'hp-readout');
-      readout.append(heart, document.createTextNode(`${actor.hp} / ${actor.maxHp}`));
-      vitality.append(bar, readout);
+      const meter = node('span', '', 'meter');
+      meter.append(bar, node('span', `${actor.hp} / ${actor.maxHp}`, 'hp-readout'));
+      vitality.append(heart, meter);
       card.append(plate, vitality, node('small', conditions || actor.status, `conditions ${conditions ? 'afflicted' : actor.status}`));
       targets.append(card);
     }

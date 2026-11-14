@@ -144,7 +144,7 @@ test('shows engine-backed combat detail instead of a bare dashboard', async ({ p
   const ally = target(page, 'ally-1');
   await expect(ally).toContainText('Test Ally');
   await expect(ally.locator('.conditions')).toHaveClass(/alive/);
-  await expect(page.getByTestId('timeline').locator('li').first()).toContainText('10');
+  await expect(page.getByTestId('timeline').locator('li').first()).toHaveClass(/current/);
   const portraits = await page.getByTestId('timeline').locator('img').evaluateAll((images) =>
     new Set(images.map((image) => (image as HTMLImageElement).src)).size);
   expect(portraits).toBeGreaterThanOrEqual(5);
