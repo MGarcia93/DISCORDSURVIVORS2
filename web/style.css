@@ -190,6 +190,7 @@ h1, h2, p { margin: 0; }
 .battle-hud {
   position: relative; height: 202px; margin: 0 8px 8px;
   display: grid; grid-template-columns: 312px 172px minmax(250px, .92fr) minmax(300px, 1.18fr);
+  column-gap: 9px; padding: 0 9px;
   border: 5px double #c88c78; border-radius: 18px;
   background:
     linear-gradient(180deg, #ffffff10, transparent 20%),
@@ -217,17 +218,21 @@ h1, h2, p { margin: 0; }
     radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #ffe9b8 0 2px, #8a5a3588 2.5px, transparent 3.5px);
 }
 .battle-hud > section, .battle-hud > nav {
-  position: relative; min-width: 0; margin: 7px 0; padding: 7px 12px;
-  background: linear-gradient(180deg, #ffffff0b, #00000000 26%, #00000021 100%);
-  box-shadow: inset 0 1px 0 #ffffff17, inset 0 -1px 0 #0000005c;
+  position: relative; min-width: 0; margin: 8px 0; padding: 7px 11px;
+  border: 1px solid #7b4c63; border-radius: 7px;
+  background:
+    linear-gradient(180deg, #ffffff0f, transparent 20%),
+    linear-gradient(180deg, #2c1b3f, #170f23 62%, #100a19);
+  box-shadow:
+    0 3px 8px #000000b3,
+    inset 0 1px 0 #ffffff21,
+    inset 0 -2px 0 #0000008c,
+    inset 0 0 20px #00000059;
 }
-.active-character { display: grid; grid-template-rows: auto minmax(0, 1fr); border-right: 1px solid #6d4459; }
-.battle-hud > section::after, .battle-hud > nav::after {
-  content: ''; position: absolute; right: -5px; top: 50%; width: 8px; height: 8px;
-  transform: translate(50%, -50%) rotate(45deg);
-  background: linear-gradient(135deg, #fbe6b4, #9a6a3c);
-  border: 1px solid #2a1730; box-shadow: 0 0 9px #f5c46a66;
-}
+.active-character { display: grid; grid-template-rows: auto minmax(0, 1fr); border-color: #a9766c; }
+.action-menu { border-color: #8a5f7c; }
+.ability-tray { border-color: #96629c; }
+.ability-detail { border-color: #7d5b8f; }
 .panel-label {
   display: flex; align-items: center; gap: 7px; margin-bottom: 6px;
   color: #e6cbf7; font: 800 9px/1 system-ui, sans-serif; letter-spacing: .24em; text-transform: uppercase;
@@ -402,15 +407,17 @@ footer { text-align: center; font: 10px/20px system-ui, sans-serif; color: #9d89
   .combat-journal { right: 10px; bottom: 6px; max-width: 60%; }
   .battle-hud {
     height: auto; display: grid; grid-template-columns: minmax(0, 1fr) 132px;
-    margin: 2px 6px 8px;
+    margin: 2px 6px 8px; padding: 0 4px; column-gap: 6px;
   }
+  .battle-hud > section, .battle-hud > nav { margin: 5px 0; }
   .active-character { min-height: 152px; }
   .active-body { gap: 8px; }
   #active-portrait { width: 74px; height: 100px; }
   .character-info h2 { font-size: 18px; }
-  .action-menu { border-right: 0; }
-  .ability-tray { grid-column: 1 / -1; border-right: 0; border-top: 1px solid #6d4459; }
-  .ability-detail { grid-column: 1 / -1; border-top: 1px solid #6d4459; padding-bottom: 14px; }
+  .stat-row { flex-wrap: wrap; }
+  .ability-detail::before { display: none; }
+  .ability-tray { grid-column: 1 / -1; }
+  .ability-detail { grid-column: 1 / -1; padding-bottom: 14px; }
   .ability img { max-height: 48px; }
   footer { padding: 5px 12px; line-height: 1.4; }
 }
