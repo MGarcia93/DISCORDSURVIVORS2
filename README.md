@@ -17,7 +17,9 @@ La pantalla usa Phaser 4 y el mismo motor probado por consola, sin cambiar el ba
 
 También hay rescate, pasar turno, estados con duración, previsión de diez turnos bajo las velocidades actuales y registro de acciones/resultado. Los botones admiten teclado; los actos inválidos no gastan turno ni azar. Al finalizar se deshabilitan las acciones. **New battle** inicia otra pelea deliberadamente: no conserva esta sesión ni revive fichas dentro de la misma pelea.
 
-La composición sigue la referencia visual suministrada: escenario dominante, retratos de turnos arriba, vida bajo las figuras y un HUD inferior de personaje activo, menú, iconos y descripción. El registro completo se abre con **Combat log**, sin sustituir el escenario por una tabla lateral. Los retratos/iconos y el fondo son genéricos y locales; no se publica ni se usa la captura como un fondo con botones o estadísticas falsas.
+La composición sigue la referencia visual suministrada: escenario dominante, retratos de turnos arriba, vida bajo las figuras y un HUD inferior de personaje activo, menú, iconos y descripción. El fondo del escenario cubre todo el lienzo en cualquier tamaño de ventana (sin franjas vacías alrededor) y cada combatiente tiene una variante genérica propia de silueta, paleta, arma y retrato para distinguirlo de sus compañeros; no son kits canónicos. El registro completo se abre con **Combat log**, sin sustituir el escenario por una tabla lateral. Los retratos/iconos y el fondo son genéricos y locales; no se publica ni se usa la captura como un fondo con botones o estadísticas falsas.
+
+El HUD muestra solo datos reales del contenido y del estado del combate: vida, ataque, defensa, velocidad, condiciones activas y usos restantes de cada habilidad.
 
 La UI está en inglés y se adapta a pantallas estrechas. **Attack** selecciona una habilidad de daño disponible; la ejecución siempre requiere elegir objetivo y confirmar. **Defend** e **Items** están deshabilitados porque todavía no existen en el motor; no simulan acciones. Se conservan rescate, curación y pasar turno. La referencia no incorpora por sí sola maná, rondas globales ni sus habilidades ilustradas.
 

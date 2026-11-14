@@ -4,7 +4,7 @@ import { loadContent, previewTurns } from '../src/index.js';
 import { createBattle, performBattleAction } from '../src/presentation/battleSession.js';
 import type { BattleCommand, BattleView } from '../src/presentation/battleSession.js';
 import { BattleScene } from './BattleScene.js';
-import { ARENA_WIDTH, ARENA_HEIGHT, actorX } from './layout.js';
+import { ARENA_WIDTH, ARENA_HEIGHT, FLOOR_Y, actorX, stageTransform } from './layout.js';
 import { portraitSource, abilityIcon } from './portraits.js';
 import './style.css';
 
@@ -35,11 +35,17 @@ function mount(): void {
   const game = new Phaser.Game({
     type: Phaser.CANVAS, parent: 'stage', width: ARENA_WIDTH, height: ARENA_HEIGHT, scene: [scene], banner: false,
     audio: { noAudio: true }, render: { pixelArt: true, antialias: false },
-    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    scale: { mode: Phaser.Scale.RESIZE },
   });
   window.addEventListener('pagehide', () => game.destroy(true), { once: true });
   element('new-battle').addEventListener('click', () => location.reload());
 
+  function definitionOf(actorId: string) {
+    return view.snapshot.content.actors.find((actor) => actor.id === actorId)!;
+  }
+  function variantOf(actor: { side: 'ally' | 'enemy'; position: number }): number {
+    return actor.position % (actor.side === 'ally' ? 4 : 2);
+  }
   function record(events: readonly string[]): void {
     for (const event of events) log.append(node('li', event));
     log.scrollTop = log.scrollHeight;
@@ -49,14 +55,21 @@ function mount(): void {
     selectedAbility = id; rescueMode = false; selectedTarget = null;
     element('message').textContent = ''; render();
   }
+  /** Anchors every health card to its figure using the same cover fit the canvas paints with. */
   function alignTargetCards(canvas: HTMLCanvasElement): void {
-    if (matchMedia('(max-width: 700px)').matches) return;
     const bounds = canvas.getBoundingClientRect();
     const container = element('targets').getBoundingClientRect();
+    const compact = matchMedia('(max-width: 700px)').matches;
+    const transform = stageTransform(bounds.width, bounds.height);
     for (const actor of view.snapshot.combat.encounter.combatants) {
       const card = document.getElementById(`target-${actor.id}`);
-      const x = bounds.left - container.left + bounds.width * actorX(actor.side, actor.position) / ARENA_WIDTH;
-      card?.style.setProperty('--actor-x', `${x}px`);
+      if (!card) continue;
+      if (compact || bounds.width < 40) {
+        card.style.removeProperty('--actor-x'); card.style.removeProperty('--actor-y');
+        continue;
+      }
+      card.style.setProperty('--actor-x', `${bounds.left - container.left + transform.offsetX + actorX(actor.side, actor.position) * transform.zoom}px`);
+      card.style.setProperty('--actor-y', `${bounds.top - container.top + transform.offsetY + FLOOR_Y * transform.zoom + 12 * transform.zoom}px`);
     }
   }
   function eligibleTarget(id: string): boolean {
@@ -91,18 +104,29 @@ function mount(): void {
       render();
     } finally { busy = false; }
   }
+  function renderActive(owner: (typeof view.snapshot.combat.encounter.combatants)[number] | undefined): void {
+    const actor = owner ?? view.snapshot.combat.encounter.combatants.find((entry) => entry.side === 'ally')!;
+    const definition = definitionOf(actor.actorId);
+    element<HTMLImageElement>('active-portrait').src = portraitSource(actor.side, variantOf(actor));
+    element('active-name').textContent = definition.name;
+    element('active-id').textContent = `${actor.id} · ${actor.side === 'ally' ? 'ally' : 'enemy'}`;
+    element('actor-health').textContent = `${actor.hp} / ${actor.maxHp} HP`;
+    element('actor-vital').style.width = `${(actor.hp / actor.maxHp) * 100}%`;
+    element('actor-vital').parentElement?.classList.toggle('is-enemy', actor.side === 'enemy');
+    element('stat-atk').textContent = `ATK +${definition.attackBonus ?? 0}`;
+    element('stat-def').textContent = `DEF ${definition.defense ?? '—'}`;
+    element('stat-spd').textContent = `SPD ${definition.speed}`;
+    const conditions = view.snapshot.combat.conditions.filter((entry) => entry.actorId === actor.id);
+    element('actor-stats').textContent = conditions.length
+      ? conditions.map((entry) => `${entry.type} · ${entry.turns} turn${entry.turns === 1 ? '' : 's'}`).join('  ')
+      : `Status: ${actor.status}`;
+  }
   function render(): void {
     const focused = document.activeElement?.id;
     revision++;
     const { snapshot } = view;
     const owner = snapshot.combat.encounter.combatants.find((actor) => actor.id === snapshot.combat.turn?.actorId);
-    const portraitActor = owner ?? snapshot.combat.encounter.combatants.find((actor) => actor.side === 'ally')!;
-    const portraitDefinition = snapshot.content.actors.find((actor) => actor.id === portraitActor.actorId)!;
-    element<HTMLImageElement>('active-portrait').src = portraitSource(portraitActor.side);
-    element('active-name').textContent = portraitDefinition.name;
-    element('active-id').textContent = portraitActor.id;
-    element('actor-health').textContent = `${portraitActor.hp} / ${portraitActor.maxHp} HP · ${portraitActor.status}`;
-    element('actor-stats').textContent = `ATK ${portraitDefinition.attackBonus ?? '—'} · DEF ${portraitDefinition.defense ?? '—'}`;
+    renderActive(owner);
     element('turn-label').textContent = view.phase === 'player' ? `Turn: ${owner?.id}` : view.phase === 'finished' ? 'Battle finished' : 'Battle blocked';
     element('outcome').textContent = view.outcome === 'victory' ? 'Victory' : view.outcome === 'defeat' ? 'Defeat' : 'Battle in progress';
     element('message').textContent = view.error ?? element('message').textContent;
@@ -111,18 +135,18 @@ function mount(): void {
       const next = previewTurns(snapshot.combat.timeline);
       if (next.ok) for (const [index, turn] of next.value.entries()) {
         const actor = snapshot.combat.encounter.combatants.find((entry) => entry.id === turn.actorId)!;
-        const portrait = node('img'); portrait.src = portraitSource(actor.side); portrait.alt = '';
+        const portrait = node('img'); portrait.src = portraitSource(actor.side, variantOf(actor)); portrait.alt = '';
         const item = node('li'); item.className = actor.side;
-        item.append(node('small', String(index + 1)), portrait, node('span', turn.actorId));
-        item.title = `Virtual time ${turn.time.toFixed(2)}`; forecast.append(item);
+        item.append(node('small', String(index + 1)), portrait, node('span', turn.actorId), node('em', String(definitionOf(actor.actorId).speed)));
+        item.title = `Virtual time ${turn.time.toFixed(2)}`;
+        forecast.append(item);
       }
     }
     const targets = element('targets'); targets.replaceChildren();
     for (const actor of snapshot.combat.encounter.combatants) {
-      const definition = snapshot.content.actors.find((entry) => entry.id === actor.actorId)!;
+      const definition = definitionOf(actor.actorId);
       const card = button('', () => chooseTarget(actor.id), !eligibleTarget(actor.id));
       card.id = `target-${actor.id}`; card.className = `target ${actor.side}`;
-      card.style.setProperty('--actor-x', `${actorX(actor.side, actor.position) / ARENA_WIDTH * 100}%`);
       card.setAttribute('aria-label', `Target ${actor.id}, ${definition.name}, ${actor.hp} of ${actor.maxHp} HP, ${actor.status}`);
       card.setAttribute('aria-pressed', String(selectedTarget === actor.id));
       if (actor.id === owner?.id && view.phase === 'player') card.classList.add('active');
@@ -130,8 +154,11 @@ function mount(): void {
       bar.dataset.testid = `hp-${actor.id}`; bar.setAttribute('aria-label', `${actor.id} health`);
       const conditions = snapshot.combat.conditions.filter((entry) => entry.actorId === actor.id)
         .map((entry) => `${entry.type} (${entry.turns})`).join(', ');
-      card.append(node('strong', actor.id), node('small', definition.name), bar,
-        node('span', `${actor.hp} / ${actor.maxHp} HP`), node('small', conditions || actor.status));
+      const plate = node('span', '', 'target-plate');
+      plate.append(node('strong', definition.name), node('small', actor.id, 'actor-id'));
+      const vitality = node('span', '', 'target-vital');
+      vitality.append(bar, node('span', `${actor.hp} / ${actor.maxHp}`, 'hp-readout'));
+      card.append(plate, vitality, node('small', conditions || actor.status, `conditions ${conditions ? 'afflicted' : actor.status}`));
       targets.append(card);
     }
     const abilities = element('abilities'); abilities.replaceChildren();
@@ -144,7 +171,9 @@ function mount(): void {
       const effects = ability.effects.map((effect) => `${effect.amount} ${effect.type === 'damage' ? 'damage' : 'healing'}`).join(' + ');
       const states = ability.onHit?.map((condition) => `${condition.type} ${condition.turns} turns on hit`).join(', ');
       const icon = node('img'); icon.src = abilityIcon(ability.effects.every((effect) => effect.type === 'heal')); icon.alt = '';
-      action.append(icon, node('strong', ability.name), node('small', `${effects} · ${uses?.remaining === null ? 'unlimited' : `${uses?.remaining ?? 0} uses`}${states ? ` · ${states}` : ''}`));
+      const badge = node('b', uses?.remaining === null ? '∞' : String(uses?.remaining ?? 0), 'uses-badge');
+      action.append(icon, node('strong', ability.name), badge,
+        node('small', `${effects}${states ? ` · ${states}` : ''}`, 'ability-effects'));
       abilities.append(action);
     }
     while (abilities.children.length < 4) {
@@ -177,7 +206,7 @@ function mount(): void {
     skills.setAttribute('aria-pressed', String(!rescueMode && selected !== undefined && selected.effects.some((effect) => effect.type !== 'damage')));
     const defend = button('Defend', () => {}, true); defend.title = 'Not implemented in the current combat engine';
     const items = button('Items', () => {}, true); items.title = 'Not implemented in the current combat engine';
-    element('action-menu').replaceChildren(attack, skills, defend, items, rescue, pass);
+    element('action-list').replaceChildren(attack, skills, defend, items, rescue, pass);
     element('commands').replaceChildren(confirm);
     element('target-summary').textContent = selectedTarget ? `Selected target: ${selectedTarget}` : 'No target selected';
     scene.present(view, selectedTarget);

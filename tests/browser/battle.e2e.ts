@@ -88,7 +88,11 @@ test('selects an enemy through the actual Phaser canvas pointer hit area', async
   const canvas = page.locator('canvas');
   const box = await canvas.boundingBox();
   expect(box).not.toBeNull();
-  await canvas.click({ position: { x: box!.width * 770 / 1100, y: box!.height * 200 / 360 } });
+  // The arena is cover-fitted, so the authored point is mapped through the same transform.
+  const zoom = Math.max(box!.width / 1440, box!.height / 650);
+  const offsetX = (box!.width - 1440 * zoom) / 2;
+  const offsetY = (box!.height - 650 * zoom) / 2;
+  await canvas.click({ position: { x: offsetX + 1010 * zoom, y: offsetY + 360 * zoom } });
   await expect(target(page, 'enemy-1')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Use Test Strike', exact: true })).toBeEnabled();
 });
@@ -126,6 +130,27 @@ test('shows on-hit status durations supplied through content and updates the for
   expect(errors).toEqual([]);
 });
 
+test('shows engine-backed combat detail instead of a bare dashboard', async ({ page }, info) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?seed=2');
+  const active = page.getByTestId('active-character');
+  await expect(active).toContainText('SPD');
+  await expect(active.locator('.stat-chip')).toHaveCount(3);
+  await expect(active.locator('.vital-bar')).toHaveCount(1);
+  await expect(page.getByTestId('action-menu')).toContainText('Commands');
+  await expect(page.getByTestId('ability-tray')).toContainText('Abilities');
+  await expect(page.getByTestId('ability-detail')).toContainText('Details');
+  await expect(page.locator('.ability img')).toHaveCount(2);
+  const ally = target(page, 'ally-1');
+  await expect(ally).toContainText('Test Ally');
+  await expect(ally.locator('.conditions')).toHaveClass(/alive/);
+  await expect(page.getByTestId('timeline').locator('li').first()).toContainText('10');
+  const portraits = await page.getByTestId('timeline').locator('img').evaluateAll((images) =>
+    new Set(images.map((image) => (image as HTMLImageElement).src)).size);
+  expect(portraits).toBeGreaterThanOrEqual(5);
+  await page.screenshot({ path: info.outputPath('detail.png'), fullPage: true });
+});
+
 test('uses the reference composition: dominant arena, top portraits and one bottom HUD', async ({ page }, info) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?seed=2');
@@ -153,7 +178,9 @@ test('uses the reference composition: dominant arena, top portraits and one bott
   await expect.poll(async () => {
     const canvas = await page.locator('canvas').boundingBox();
     const card = await target(page, 'enemy-1').boundingBox();
-    return Math.abs(card!.x + card!.width / 2 - (canvas!.x + canvas!.width * 1010 / 1440));
+    const zoom = Math.max(canvas!.width / 1440, canvas!.height / 650);
+    const expected = canvas!.x + (canvas!.width - 1440 * zoom) / 2 + 1010 * zoom;
+    return Math.abs(card!.x + card!.width / 2 - expected);
   }).toBeLessThan(3);
   await page.screenshot({ path: info.outputPath('reference-wide.png'), fullPage: true });
 });
