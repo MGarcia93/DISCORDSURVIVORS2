@@ -1,4 +1,7 @@
 node_modules/
+dist-web/
+playwright-report/
+test-results/
 dist/
 .vitest/
 coverage/

@@ -1,0 +1,127 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const target = (page: Page, id: string) => page.getByRole('button', { name: new RegExp(`^Target ${id},`) });
+const hp = async (page: Page, id: string) => Number(await page.getByTestId(`hp-${id}`).getAttribute('value'));
+async function attack(page: Page, id: string) {
+  await page.getByRole('button', { name: /^Test Strike/ }).click();
+  await target(page, id).click();
+  await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
+}
+
+test('renders the 4v2 battle and commits exactly one selected ability/target action', async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/?seed=2');
+  await expect(page.getByRole('heading', { name: 'Discord Survivors 2', exact: true })).toBeVisible();
+  await expect(page.getByTestId('turn-label')).toContainText('ally-1');
+  await expect(page.locator('canvas')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Target / })).toHaveCount(6);
+  await expect(page.getByTestId('timeline').locator('li')).toHaveCount(10);
+  await expect(page.getByRole('button', { name: 'Choose an ability', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Test Strike/ })).toContainText('3 damage');
+  await page.screenshot({ path: info.outputPath('initial.png'), fullPage: true });
+  await page.getByRole('button', { name: /^Test Strike/ }).click();
+  await expect(page.getByRole('button', { name: 'Use Test Strike', exact: true })).toBeDisabled();
+  await target(page, 'enemy-1').click();
+  // Two click events on the same old control must not issue an action for the next actor.
+  await page.getByRole('button', { name: 'Use Test Strike', exact: true }).evaluate((button) => {
+    (button as HTMLButtonElement).click(); (button as HTMLButtonElement).click();
+  });
+  await expect(page.getByTestId('turn-label')).toContainText('ally-2');
+  expect(await hp(page, 'enemy-1')).toBe(9);
+  await expect(page.getByTestId('battle-log')).toContainText('ally-1 uses test-strike on enemy-1');
+  await expect(page.getByTestId('battle-log').locator('li')).toHaveCount(1);
+  await page.screenshot({ path: info.outputPath('after-attack.png'), fullPage: true });
+  expect(errors).toEqual([]);
+});
+
+test('automates enemy actions, heals through the engine, and keeps ten future turns visible', async ({ page }) => {
+  await page.goto('/?seed=2');
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+  await expect(page.getByTestId('battle-log')).toContainText('enemy-1 uses test-strike');
+  await expect(page.getByTestId('battle-log')).toContainText('enemy-2 uses test-strike');
+  const allies = ['ally-1', 'ally-2', 'ally-3', 'ally-4'];
+  let injured: string | undefined;
+  for (const id of allies) if (await hp(page, id) < 20) { injured = id; break; }
+  expect(injured).toBeTruthy();
+  const before = await hp(page, injured!);
+  await page.getByRole('button', { name: /^Test Heal/ }).click();
+  await target(page, injured!).click();
+  await page.getByRole('button', { name: 'Use Test Heal', exact: true }).click();
+  expect(await hp(page, injured!)).toBe(Math.min(20, before + 2));
+  await expect(page.getByTestId('battle-log')).toContainText('heals 2 HP');
+  await expect(page.getByTestId('timeline').locator('li')).toHaveCount(10);
+});
+
+test('reaches victory by real controls and disables further combat actions', async ({ page }, info) => {
+  await page.goto('/?seed=2');
+  for (let i = 0; i < 60 && await page.getByTestId('outcome').textContent() !== 'Victory'; i++) {
+    await attack(page, await hp(page, 'enemy-1') > 0 ? 'enemy-1' : 'enemy-2');
+  }
+  await expect(page.getByTestId('outcome')).toHaveText('Victory');
+  expect(await hp(page, 'enemy-1')).toBe(0);
+  expect(await hp(page, 'enemy-2')).toBe(0);
+  await expect(page.getByRole('button', { name: 'Pass turn', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Target enemy-1,/ })).toBeDisabled();
+  await expect(page.getByTestId('battle-log')).toContainText('Outcome: victory');
+  await page.screenshot({ path: info.outputPath('victory.png'), fullPage: true });
+});
+
+test('fits a narrow viewport and supports keyboard target selection', async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?seed=2');
+  await page.getByRole('button', { name: /^Test Strike/ }).focus();
+  await page.keyboard.press('Enter');
+  await target(page, 'enemy-1').focus();
+  await page.keyboard.press('Enter');
+  await expect(target(page, 'enemy-1')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('mobile.png'), fullPage: true });
+});
+
+test('selects an enemy through the actual Phaser canvas pointer hit area', async ({ page }) => {
+  await page.goto('/?seed=2');
+  await page.getByRole('button', { name: /^Test Strike/ }).click();
+  const canvas = page.locator('canvas');
+  const box = await canvas.boundingBox();
+  expect(box).not.toBeNull();
+  await canvas.click({ position: { x: box!.width * 770 / 1100, y: box!.height * 200 / 360 } });
+  await expect(target(page, 'enemy-1')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Use Test Strike', exact: true })).toBeEnabled();
+});
+
+test('shows defeat and starts a new battle only on an explicit new-battle click', async ({ page }) => {
+  await page.goto('/?seed=2');
+  for (let i = 0; i < 160 && await page.getByTestId('outcome').textContent() !== 'Defeat'; i++) {
+    await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+  }
+  await expect(page.getByTestId('outcome')).toHaveText('Defeat');
+  await expect(page.getByRole('button', { name: 'Pass turn', exact: true })).toBeDisabled();
+  await expect(page.getByTestId('battle-log')).toContainText('Outcome: defeat');
+  await page.getByRole('button', { name: 'New battle', exact: true }).click();
+  await expect(page.getByTestId('turn-label')).toContainText('ally-1');
+  expect(await hp(page, 'ally-1')).toBe(20);
+  await expect(page.getByTestId('battle-log').locator('li')).toHaveCount(0);
+});
+
+test('shows on-hit status durations supplied through content and updates the forecast', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  const fixture = JSON.parse(readFileSync('data/prototype/console.json', 'utf8'));
+  fixture.abilities[0].onHit = [{ type: 'prone', turns: 2 }];
+  let routed = 0;
+  await page.route('**/data/prototype/console.json*', (route) => {
+    routed++;
+    return route.fulfill({ contentType: 'application/javascript', body: `export default ${JSON.stringify(fixture)}` });
+  });
+  await page.goto('/?seed=2');
+  await attack(page, 'enemy-1');
+  expect(routed).toBeGreaterThan(0);
+  await expect(target(page, 'enemy-1')).toContainText('prone (2)');
+  await expect(page.getByTestId('timeline').locator('li')).toHaveCount(10);
+  expect(errors).toEqual([]);
+});

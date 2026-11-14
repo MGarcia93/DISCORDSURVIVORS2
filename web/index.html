@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Discord Survivors 2 — Battle prototype</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div><p class="eyebrow">Battle sandbox / Noncanonical prototype</p><h1>Discord Survivors 2</h1></div>
+        <button id="new-battle" class="secondary" type="button" title="Discard this prototype run and start a new battle">New battle</button>
+      </header>
+      <section class="forecast panel" aria-label="Upcoming turns">
+        <div class="section-heading"><h2>Next ten turns</h2><span>Current speeds · future actions not predicted</span></div>
+        <ol id="timeline" data-testid="timeline"></ol>
+      </section>
+      <div class="battle-layout">
+        <section class="battlefield panel" aria-label="Battlefield">
+          <div class="section-heading"><h2>Training encounter</h2><span id="outcome" data-testid="outcome">Loading</span></div>
+          <div id="stage" class="stage"></div>
+          <p class="hint">Select a figure or a target card. All artwork and stats are placeholders.</p>
+          <div id="targets" class="targets" aria-label="Combatant targets"></div>
+        </section>
+        <section class="actions panel" aria-label="Player actions">
+          <p class="eyebrow">Your move</p><h2 id="turn-label" data-testid="turn-label">Loading battle…</h2>
+          <p class="hint">Choose an ability, then a target. Nothing happens until you confirm.</p>
+          <div id="abilities" class="abilities" aria-label="Available abilities"></div>
+          <div id="target-summary" class="target-summary">No target selected</div>
+          <div id="commands" class="commands"></div>
+          <p id="message" class="message" role="alert"></p>
+          <p class="hint">Rescue restores a downed ally once per rescuer per combat. Healing never revives.</p>
+        </section>
+      </div>
+      <section class="log panel" aria-label="Combat events">
+        <div class="section-heading"><h2>Combat log</h2><span id="seed-label"></span></div>
+        <ol id="battle-log" data-testid="battle-log" aria-live="polite" aria-relevant="additions"></ol>
+      </section>
+      <footer>Same combat engine as the console · no campaign or browser autosave · provisional balance</footer>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

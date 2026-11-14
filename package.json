@@ -3,16 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
-    "play": "npm run build --silent && node dist/console/main.js"
+    "play": "npm run build --silent && node dist/console/main.js",
+    "dev": "vite",
+    "build:web": "vite build",
+    "preview:web": "vite preview",
+    "typecheck:web": "tsc -p tsconfig.web.json",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/node": "24.19.2",
     "typescript": "7.0.2",
+    "vite": "8.3.8",
     "vitest": "5.1.0"
+  },
+  "dependencies": {
+    "phaser": "4.2.1"
   }
 }

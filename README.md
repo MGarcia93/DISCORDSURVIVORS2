@@ -1,6 +1,45 @@
 # Discord Survivors 2 — motor de combate
 
-Motor de combate modular, jugable por consola con datos de prueba 4 contra 2. **Para jugar: `npm run play -- --seed 2`.** Incluye acciones, turnos por velocidad, IA configurable y guardado/carga del combate. No incluye gráficos, sistemas de campaña ni habilidades definitivas de personajes.
+Motor de combate modular, jugable por navegador y consola con datos de prueba 4 contra 2. **Pantalla visual: `npm run dev`. Consola: `npm run play -- --seed 2`.** Incluye acciones, turnos por velocidad, IA configurable y guardado/carga del combate por consola. No incluye campaña ni habilidades o arte definitivos de personajes.
+
+## Pantalla visual de combate
+
+```sh
+npm run dev
+# Abrir la URL local que muestra Vite; por ejemplo http://127.0.0.1:5173/?seed=2
+```
+
+La pantalla usa Phaser 4 y el mismo motor probado por consola, sin cambiar el balance. Los cuatro aliados y dos enemigos son figuras genéricas creadas para este prototipo, no arte ni kits canónicos.
+
+1. Elegir una habilidad: se muestran sus efectos y usos disponibles.
+2. Elegir objetivo mediante la figura o la tarjeta de HP.
+3. Confirmar con **Use…**. Los enemigos actúan automáticamente y se muestra el siguiente turno aliado.
+
+También hay rescate, pasar turno, estados con duración, previsión de diez turnos bajo las velocidades actuales y registro de acciones/resultado. Los botones admiten teclado; los actos inválidos no gastan turno ni azar. Al finalizar se deshabilitan las acciones. **New battle** inicia otra pelea deliberadamente: no conserva esta sesión ni revive fichas dentro de la misma pelea.
+
+La UI está en inglés y se adapta a pantallas estrechas. No incluye animación compleja, campaña, ajuste de balance ni guardado automático del navegador; guardar/cargar archivos sigue disponible por consola. La previsión no anticipa acciones futuras ni expiraciones de estados. Si los datos requieren más de 1.000 transiciones automáticas sin volver al jugador, la pantalla informa un bloqueo en lugar de colgarse.
+
+### Compilar y verificar la pantalla
+
+```sh
+npm run typecheck:web
+npm run build:web
+npm run preview:web
+```
+
+La salida web va a `dist-web/`; no sustituye `dist/` ni el comando de consola. `npm test`, `npm run typecheck` y `npm run build` conservan sus funciones anteriores. Vite avisa por el tamaño del paquete de Phaser (~1,4 MB minificado, ~369 KB comprimido); no se considera un error de compilación ni se oculta el aviso.
+
+Pruebas de navegador, en un contexto nuevo y sin usar el perfil personal:
+
+```sh
+# Solo si no hay navegador compatible instalado para Playwright:
+npx playwright install chromium
+npm run test:browser
+```
+
+Las pruebas inician su propio servidor en `127.0.0.1:4173` y fallan si ese puerto ya está ocupado. Se puede elegir un Chromium existente con `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/ruta/al/chrome`. Capturas y resultados se guardan fuera del repositorio, en el directorio temporal del sistema; `PLAYWRIGHT_OUTPUT_DIR` permite seleccionar otra carpeta temporal. No reutilizar un perfil de navegador personal para estas pruebas.
+
+Arquitectura: `src/presentation/battleSession.ts` compone APIs públicas de turnos, acciones y resultado; `web/` solo representa el estado y recoge selección. Phaser no entra en el dominio. Los imports del motor no dependen del navegador, del disco ni de Vite.
 
 ## Estados y turnos del prototipo
 
