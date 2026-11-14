@@ -7,37 +7,43 @@
     <title>Discord Survivors 2 — Battle prototype</title>
   </head>
   <body>
-    <main class="app">
-      <header class="topbar">
-        <div><p class="eyebrow">Battle sandbox / Noncanonical prototype</p><h1>Discord Survivors 2</h1></div>
-        <button id="new-battle" class="secondary" type="button" title="Discard this prototype run and start a new battle">New battle</button>
-      </header>
-      <section class="forecast panel" aria-label="Upcoming turns">
-        <div class="section-heading"><h2>Next ten turns</h2><span>Current speeds · future actions not predicted</span></div>
-        <ol id="timeline" data-testid="timeline"></ol>
+    <main class="game-shell">
+      <section class="battlefield" aria-label="Battlefield">
+        <div id="stage" class="stage"></div>
+        <header class="topbar">
+          <div class="brand"><h1>Discord Survivors 2</h1><p class="parchment">Training encounter</p></div>
+          <section class="forecast" aria-label="Upcoming turns">
+            <h2 class="sr-only">Next ten individual turns at current speeds</h2>
+            <ol id="timeline" data-testid="timeline"></ol>
+            <p id="turn-label" class="turn-badge" data-testid="turn-label">Loading battle…</p>
+          </section>
+          <div class="battle-tools"><button id="new-battle" type="button" title="Discard this prototype run and start a new battle">New battle</button><p id="outcome" data-testid="outcome">Loading</p></div>
+        </header>
+        <div id="targets" class="targets" aria-label="Combatant targets"></div>
+        <p id="latest-event" class="combat-feed" role="status"></p>
+        <details class="combat-journal">
+          <summary>Combat log</summary>
+          <ol id="battle-log" data-testid="battle-log" aria-live="polite" aria-relevant="additions"></ol>
+        </details>
       </section>
-      <div class="battle-layout">
-        <section class="battlefield panel" aria-label="Battlefield">
-          <div class="section-heading"><h2>Training encounter</h2><span id="outcome" data-testid="outcome">Loading</span></div>
-          <div id="stage" class="stage"></div>
-          <p class="hint">Select a figure or a target card. All artwork and stats are placeholders.</p>
-          <div id="targets" class="targets" aria-label="Combatant targets"></div>
+      <section class="battle-hud" data-testid="battle-hud" aria-label="Player actions">
+        <section class="active-character" data-testid="active-character" aria-label="Active character">
+          <img id="active-portrait" alt="Active combatant placeholder portrait">
+          <div class="character-info"><h2 id="active-name">Loading</h2><p id="active-id"></p><p id="actor-health"></p><p id="actor-stats"></p><small>Provisional character</small></div>
         </section>
-        <section class="actions panel" aria-label="Player actions">
-          <p class="eyebrow">Your move</p><h2 id="turn-label" data-testid="turn-label">Loading battle…</h2>
-          <p class="hint">Choose an ability, then a target. Nothing happens until you confirm.</p>
-          <div id="abilities" class="abilities" aria-label="Available abilities"></div>
-          <div id="target-summary" class="target-summary">No target selected</div>
-          <div id="commands" class="commands"></div>
-          <p id="message" class="message" role="alert"></p>
-          <p class="hint">Rescue restores a downed ally once per rescuer per combat. Healing never revives.</p>
+        <nav id="action-menu" class="action-menu" data-testid="action-menu" aria-label="Action menu"></nav>
+        <section class="ability-tray" data-testid="ability-tray" aria-label="Available abilities">
+          <h2 class="sr-only">Abilities and remaining uses</h2>
+          <div id="abilities" class="abilities"></div>
         </section>
-      </div>
-      <section class="log panel" aria-label="Combat events">
-        <div class="section-heading"><h2>Combat log</h2><span id="seed-label"></span></div>
-        <ol id="battle-log" data-testid="battle-log" aria-live="polite" aria-relevant="additions"></ol>
+        <section class="ability-detail" data-testid="ability-detail" aria-label="Ability description">
+          <h2 id="ability-title">Choose an ability</h2><p id="ability-kind"></p>
+          <p id="ability-description">Choose an ability, then select a figure or its health bar. Confirm to act.</p>
+          <p id="target-summary">No target selected</p>
+          <div id="commands"></div><p id="message" class="message" role="alert"></p>
+        </section>
       </section>
-      <footer>Same combat engine as the console · no campaign or browser autosave · provisional balance</footer>
+      <footer>Noncanonical prototype · current-speed forecast, not future effects · same engine as the console · no browser autosave</footer>
     </main>
     <script type="module" src="/main.ts"></script>
   </body>

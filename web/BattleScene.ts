@@ -1,12 +1,16 @@
 import Phaser from 'phaser';
 import type { BattleView } from '../src/presentation/battleSession.js';
+import { ARENA_WIDTH, ARENA_HEIGHT, FLOOR_Y, actorX } from './layout.js';
 
 /** Rendering only: generated generic silhouettes, no character-specific logic or combat rules. */
 export class BattleScene extends Phaser.Scene {
   private view: BattleView | undefined;
   private selected: string | null = null;
   private ready = false;
-  constructor(private readonly chooseTarget: (id: string) => void) { super('battle'); }
+  constructor(
+    private readonly chooseTarget: (id: string) => void,
+    private readonly alignHud: (canvas: HTMLCanvasElement) => void,
+  ) { super('battle'); }
 
   create(): void {
     for (const [key, color] of [['ally', 0x739dc4], ['enemy', 0xc66b68]] as const) {
@@ -24,6 +28,8 @@ export class BattleScene extends Phaser.Scene {
     this.game.canvas.setAttribute('aria-label', 'Provisional battle figures. Use the target buttons below for keyboard controls.');
     this.ready = true;
     this.paint();
+    this.alignHud(this.game.canvas);
+    this.scale.on('resize', () => this.alignHud(this.game.canvas));
   }
 
   present(view: BattleView, selected: string | null): void {
@@ -35,31 +41,45 @@ export class BattleScene extends Phaser.Scene {
     if (!this.view) return;
     this.children.removeAll(true);
     const background = this.add.graphics();
-    background.fillStyle(0x191727).fillRect(0, 0, 1100, 360);
-    background.fillStyle(0x262033).fillRect(0, 220, 1100, 140);
-    background.lineStyle(1, 0x5b4960, 0.45);
-    for (let x = 0; x < 1100; x += 90) background.strokeRect(x, 25, 60, 185);
-    background.fillStyle(0x3a2d3d).fillRect(0, 245, 1100, 5);
-    this.add.text(100, 35, 'ALLIES', { fontFamily: 'sans-serif', fontSize: '16px', color: '#c1d8ed' });
-    this.add.text(770, 35, 'ENEMIES', { fontFamily: 'sans-serif', fontSize: '16px', color: '#edb5ae' });
-    this.add.text(555, 160, 'VS', { fontFamily: 'serif', fontSize: '24px', color: '#b59a75' }).setOrigin(0.5);
+    background.fillStyle(0x25182f).fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
+    for (let row = 0; row < 9; row++) for (let column = -1; column < 15; column++) {
+      const x = column * 106 + (row % 2) * 53;
+      background.fillStyle([0x392440, 0x322038, 0x402744][(row + column + 18) % 3]!)
+        .fillRect(x + 3, row * 52 + 2, 100, 46);
+    }
+    for (const x of [110, 530, 1090]) {
+      background.fillStyle(0x150f21).fillRoundedRect(x, 115, 230, 365, 90).fillRect(x, 210, 230, 270);
+      background.lineStyle(16, 0x54314b).strokeRoundedRect(x - 8, 108, 246, 370, 100);
+      this.add.rectangle(x + 115, 210, 235, 20, 0x634034).setRotation(-0.09);
+      this.add.rectangle(x + 85, 320, 20, 240, 0x402836).setRotation(0.15);
+    }
+    for (const x of [385, 1320]) {
+      for (let glow = 4; glow > 0; glow--) background.fillStyle(0xee8b38, 0.035).fillCircle(x, 150, glow * 28);
+      background.fillStyle(0xd17a36).fillTriangle(x - 14, 163, x + 14, 163, x, 110);
+      background.fillStyle(0xf7c25c).fillTriangle(x - 8, 160, x + 8, 160, x + 3, 125);
+      background.fillStyle(0x201521).fillRect(x - 22, 165, 44, 9).fillRect(x - 4, 172, 8, 50);
+    }
+    background.fillStyle(0x2b1c3a).fillRect(0, 435, ARENA_WIDTH, 215);
+    background.lineStyle(2, 0x765063, 0.4);
+    for (let y = 450; y < 650; y += 44) {
+      background.lineBetween(0, y, ARENA_WIDTH, y);
+      for (let x = (y % 3) * 35; x < ARENA_WIDTH; x += 145) background.lineBetween(x, y, x - 22, y + 44);
+    }
+    background.fillStyle(0x392b42).fillRect(740, 355, 135, 75);
+    background.lineStyle(4, 0x6d4b59).strokeRect(740, 355, 135, 75);
+    for (let i = 0; i < 3; i++) background.fillStyle([0xa47bd6, 0x7255b4, 0xc6a4ec][i]!)
+      .fillTriangle(752 + i * 30, 352, 780 + i * 30, 352, 770 + i * 30, 304 - i * 8);
     for (const actor of this.view.snapshot.combat.encounter.combatants) {
-      const x = actor.side === 'ally' ? 125 + actor.position * 105 : 770 + actor.position * 125;
+      const x = actorX(actor.side, actor.position);
       const active = this.view.phase === 'player' && actor.id === this.view.snapshot.combat.turn?.actorId;
       const ring = this.add.graphics();
-      ring.fillStyle(actor.id === this.selected ? 0xdcb870 : active ? 0x74b6d7 : 0x100e1a, active || actor.id === this.selected ? 0.65 : 0.8);
-      ring.fillEllipse(x, 250, 86, 18);
-      const figure = this.add.image(x, 245, actor.side).setOrigin(0.5, 1);
+      ring.fillStyle(0x100b19, 0.7).fillEllipse(x, FLOOR_Y + 7, 135, 20);
+      if (active || actor.id === this.selected) ring.lineStyle(4, 0xf9d57e, 0.95).strokeEllipse(x, FLOOR_Y + 7, 137, 22);
+      const figure = this.add.image(x, FLOOR_Y, actor.side).setOrigin(0.5, 1).setScale(1.65);
       figure.setFlipX(actor.side === 'enemy');
       if (actor.status !== 'alive') figure.setAlpha(0.35).setTint(0x777777);
       if (actor.status === 'downed') figure.setAngle(75);
       figure.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.chooseTarget(actor.id));
-      this.add.text(x, 275, `${actor.id}\n${actor.hp} / ${actor.maxHp} HP`, {
-        fontFamily: 'sans-serif', fontSize: '15px', color: active ? '#f7d99a' : '#e3deea', align: 'center',
-      }).setOrigin(0.5, 0);
-      const health = this.add.graphics();
-      health.fillStyle(0x100e1a).fillRect(x - 37, 262, 74, 6);
-      health.fillStyle(actor.side === 'ally' ? 0x83b896 : 0xc77976).fillRect(x - 37, 262, 74 * actor.hp / actor.maxHp, 6);
     }
   }
 }

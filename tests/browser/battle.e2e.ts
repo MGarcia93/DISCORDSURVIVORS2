@@ -125,3 +125,35 @@ test('shows on-hit status durations supplied through content and updates the for
   await expect(page.getByTestId('timeline').locator('li')).toHaveCount(10);
   expect(errors).toEqual([]);
 });
+
+test('uses the reference composition: dominant arena, top portraits and one bottom HUD', async ({ page }, info) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?seed=2');
+  await expect(page.getByTestId('battle-hud')).toBeVisible();
+  const arena = await page.locator('.battlefield').boundingBox();
+  const hud = await page.getByTestId('battle-hud').boundingBox();
+  const timeline = await page.getByTestId('timeline').boundingBox();
+  expect(arena!.width).toBeGreaterThan(1400);
+  expect(arena!.height).toBeGreaterThan(550);
+  expect(hud!.y).toBeGreaterThan(600);
+  expect(hud!.width).toBeGreaterThan(1400);
+  expect(hud!.height).toBeLessThan(240);
+  expect(timeline!.y).toBeLessThan(100);
+  await expect(page.getByTestId('timeline').locator('img')).toHaveCount(10);
+  for (const section of ['active-character', 'action-menu', 'ability-tray', 'ability-detail']) {
+    const box = await page.getByTestId(section).boundingBox();
+    expect(box!.y).toBeGreaterThanOrEqual(hud!.y);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(hud!.y + hud!.height + 1);
+  }
+  const health = await page.getByTestId('hp-ally-1').boundingBox();
+  expect(health!.y).toBeLessThan(hud!.y);
+  expect(health!.y).toBeGreaterThan(arena!.height * 0.6);
+  await page.screenshot({ path: info.outputPath('reference-layout.png'), fullPage: true });
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await expect.poll(async () => {
+    const canvas = await page.locator('canvas').boundingBox();
+    const card = await target(page, 'enemy-1').boundingBox();
+    return Math.abs(card!.x + card!.width / 2 - (canvas!.x + canvas!.width * 1010 / 1440));
+  }).toBeLessThan(3);
+  await page.screenshot({ path: info.outputPath('reference-wide.png'), fullPage: true });
+});
