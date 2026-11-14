@@ -175,8 +175,15 @@ export class BattleScene extends Phaser.Scene {
     const width = this.scale.width;
     const height = this.scale.height;
     const transform = stageTransform(width, height);
-    // Full-bleed base: no uncovered band survives around the arena at any viewport size.
-    this.add.graphics().fillStyle(0x191024, 1).fillRect(0, 0, width, height);
+    // Full-bleed backdrop in canvas pixels: the arena always spans the width and the floor meets the bottom.
+    const base = this.add.graphics();
+    const wallBands = [0x2f1e3e, 0x2b1b39, 0x2f1e3e, 0x2a1a37, 0x2d1d3b, 0x281834, 0x2b1b39];
+    const band = Math.max(18, 34 * transform.zoom);
+    const floorTop = Math.max(0, Math.min(height, transform.offsetY + 460 * transform.zoom));
+    for (let y = 0, row = 0; y < floorTop; y += band, row++) {
+      base.fillStyle(wallBands[row % wallBands.length]!, 1).fillRect(0, y, width, Math.min(band, floorTop - y));
+    }
+    base.fillStyle(0x221633, 1).fillRect(0, floorTop, width, height - floorTop);
     const stage = this.add.container(transform.offsetX, transform.offsetY).setScale(transform.zoom);
     const arena = this.add.graphics();
     stage.add(arena);

@@ -88,10 +88,10 @@ test('selects an enemy through the actual Phaser canvas pointer hit area', async
   const canvas = page.locator('canvas');
   const box = await canvas.boundingBox();
   expect(box).not.toBeNull();
-  // The arena is cover-fitted, so the authored point is mapped through the same transform.
-  const zoom = Math.max(box!.width / 1440, box!.height / 650);
-  const offsetX = (box!.width - 1440 * zoom) / 2;
-  const offsetY = (box!.height - 650 * zoom) / 2;
+  // The arena is width-fitted and bottom-anchored, so the authored point maps through that transform.
+  const zoom = box!.width / 1440;
+  const offsetX = 0;
+  const offsetY = box!.height - 650 * zoom;
   await canvas.click({ position: { x: offsetX + 1010 * zoom, y: offsetY + 360 * zoom } });
   await expect(target(page, 'enemy-1')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Use Test Strike', exact: true })).toBeEnabled();
@@ -178,8 +178,8 @@ test('uses the reference composition: dominant arena, top portraits and one bott
   await expect.poll(async () => {
     const canvas = await page.locator('canvas').boundingBox();
     const card = await target(page, 'enemy-1').boundingBox();
-    const zoom = Math.max(canvas!.width / 1440, canvas!.height / 650);
-    const expected = canvas!.x + (canvas!.width - 1440 * zoom) / 2 + 1010 * zoom;
+    const zoom = canvas!.width / 1440;
+    const expected = canvas!.x + 1010 * zoom;
     return Math.abs(card!.x + card!.width / 2 - expected);
   }).toBeLessThan(3);
   await page.screenshot({ path: info.outputPath('reference-wide.png'), fullPage: true });

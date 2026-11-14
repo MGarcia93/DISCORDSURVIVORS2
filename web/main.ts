@@ -6,6 +6,7 @@ import type { BattleCommand, BattleView } from '../src/presentation/battleSessio
 import { BattleScene } from './BattleScene.js';
 import { ARENA_WIDTH, ARENA_HEIGHT, FLOOR_Y, actorX, stageTransform } from './layout.js';
 import { portraitSource, abilityIcon } from './portraits.js';
+import { actionIcon, healthIcon, gemIcon } from './icons.js';
 import './style.css';
 
 function element<T extends HTMLElement>(id: string): T {
@@ -81,9 +82,13 @@ function mount(): void {
     if (busy || !eligibleTarget(id)) return;
     selectedTarget = id; render();
   }
-  function button(label: string, callback: () => void, disabled = false): HTMLButtonElement {
+  function button(label: string, callback: () => void, disabled = false, icon?: string): HTMLButtonElement {
     const result = node('button', label);
     result.type = 'button'; result.disabled = disabled;
+    if (icon) {
+      const mark = node('img'); mark.src = icon; mark.alt = ''; mark.className = 'action-icon';
+      result.prepend(mark);
+    }
     const version = revision;
     result.addEventListener('click', (event) => {
       if (!busy && version === revision && event.detail <= 1) callback();
@@ -157,7 +162,10 @@ function mount(): void {
       const plate = node('span', '', 'target-plate');
       plate.append(node('strong', definition.name), node('small', actor.id, 'actor-id'));
       const vitality = node('span', '', 'target-vital');
-      vitality.append(bar, node('span', `${actor.hp} / ${actor.maxHp}`, 'hp-readout'));
+      const heart = node('img'); heart.src = healthIcon(actor.side === 'enemy'); heart.alt = ''; heart.className = 'hp-icon';
+      const readout = node('span', '', 'hp-readout');
+      readout.append(heart, document.createTextNode(`${actor.hp} / ${actor.maxHp}`));
+      vitality.append(bar, readout);
       card.append(plate, vitality, node('small', conditions || actor.status, `conditions ${conditions ? 'afflicted' : actor.status}`));
       targets.append(card);
     }
@@ -182,6 +190,8 @@ function mount(): void {
     const selected = snapshot.content.abilities.find((ability) => ability.id === selectedAbility);
     element('ability-title').textContent = rescueMode ? 'Rescue' : selected?.name ?? (view.phase === 'player' ? 'Choose an ability' : 'Battle finished');
     element('ability-kind').textContent = rescueMode ? 'Recovery action' : selected?.effects.every((effect) => effect.type === 'damage') ? 'Attack' : selected ? 'Ability' : 'Awaiting selection';
+    element<HTMLImageElement>('ability-icon').src = rescueMode ? actionIcon('rescue')
+      : selected ? abilityIcon(selected.effects.every((effect) => effect.type === 'heal')) : gemIcon();
     element('ability-description').textContent = rescueMode ? 'Restore a downed ally to 25% HP. Once per rescuer per combat; never revives the dead.'
       : selected ? selected.effects.map((effect) => `${effect.type === 'damage' ? 'Deal' : 'Restore'} ${effect.amount} ${effect.type === 'damage' ? 'damage per hit' : 'HP'}.`).join(' ')
         : view.phase === 'player' ? 'Choose an ability, then select a figure or its health bar. Confirm to act.' : 'This battle is no longer accepting actions.';
@@ -192,20 +202,20 @@ function mount(): void {
         : { type: 'ability', abilityId: selectedAbility!, targetId: selectedTarget });
     }, view.phase !== 'player' || !selectedTarget || (!selectedAbility && !rescueMode));
     confirm.id = 'confirm-action'; confirm.className = 'confirm';
-    const rescue = button('Rescue ally', () => { rescueMode = true; selectedAbility = null; selectedTarget = null; render(); }, view.phase !== 'player');
+    const rescue = button('Rescue ally', () => { rescueMode = true; selectedAbility = null; selectedTarget = null; render(); }, view.phase !== 'player', actionIcon('rescue'));
     rescue.setAttribute('aria-pressed', String(rescueMode)); rescue.className = 'secondary';
-    const pass = button('Pass turn', () => act({ type: 'pass' }), view.phase !== 'player'); pass.className = 'secondary';
+    const pass = button('Pass turn', () => act({ type: 'pass' }), view.phase !== 'player', actionIcon('pass')); pass.className = 'secondary';
     const attackId = owner?.abilityIds.find((id) => {
       const ability = snapshot.content.abilities.find((entry) => entry.id === id)!;
       const uses = snapshot.uses.find((entry) => entry.actorId === owner.id && entry.abilityId === id);
       return ability.effects.every((effect) => effect.type === 'damage') && uses !== undefined && uses.remaining !== 0;
     });
-    const attack = button('Attack', () => { if (attackId) chooseAbility(attackId); }, view.phase !== 'player' || !attackId);
+    const attack = button('Attack', () => { if (attackId) chooseAbility(attackId); }, view.phase !== 'player' || !attackId, actionIcon('attack'));
     attack.setAttribute('aria-pressed', String(!rescueMode && selected?.effects.every((effect) => effect.type === 'damage') === true));
-    const skills = button('Abilities', () => { selectedAbility = null; selectedTarget = null; rescueMode = false; render(); }, view.phase !== 'player');
+    const skills = button('Abilities', () => { selectedAbility = null; selectedTarget = null; rescueMode = false; render(); }, view.phase !== 'player', actionIcon('ability'));
     skills.setAttribute('aria-pressed', String(!rescueMode && selected !== undefined && selected.effects.some((effect) => effect.type !== 'damage')));
-    const defend = button('Defend', () => {}, true); defend.title = 'Not implemented in the current combat engine';
-    const items = button('Items', () => {}, true); items.title = 'Not implemented in the current combat engine';
+    const defend = button('Defend', () => {}, true, actionIcon('defend')); defend.title = 'Not implemented in the current combat engine';
+    const items = button('Items', () => {}, true, actionIcon('items')); items.title = 'Not implemented in the current combat engine';
     element('action-list').replaceChildren(attack, skills, defend, items, rescue, pass);
     element('commands').replaceChildren(confirm);
     element('target-summary').textContent = selectedTarget ? `Selected target: ${selectedTarget}` : 'No target selected';
