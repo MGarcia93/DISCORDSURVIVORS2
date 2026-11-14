@@ -19,7 +19,7 @@ Branch: `feat/combat-engine`. Route: inline (one coupled behavior, no writer tri
 ## Tasks
 
 - T1 [S1–S6] inline — COMPLETE, reference-aligned correction `3f07c1f`: original `2e33257` functional proof preserved; rejected dashboard replaced by dominant arena/top portraits/under-figure HP/bottom HUD. 341 general tests and8 real-browser tests, both typechecks/builds pass. Inline presentation-only correction, no writer trigger or dependency/engine/console/balance changes. Risk: none (requested UI controls/layout, browser regressions and screenshot readback). User visual acceptance remains human feedback, not inferred from tests.
-- T4 [S9] inline — COMPLETE, `$(git rev-parse --short HEAD)`: each HUD zone is its own bordered panel with a gutter and its own accent; mobile chips wrap instead of clipping. Layout, sizes, controls and text unchanged.
+- T4 [S9] inline — COMPLETE, `4ec7a79`: each HUD zone is its own bordered panel with a gutter and its own accent; mobile chips wrap instead of clipping. Layout, sizes, controls and text unchanged.
 - T3 [S8] inline — COMPLETE, `ba395df`: layered chrome for the interface itself (bevelled plates, inset tracks, engraved labels, gold dividers, gem studs, raised buttons and ability tiles, brass plaques). CSS-only depth pass; no layout, mechanics, data or test change.
 - T2 [S7] inline — COMPLETE, `ef2fa54`: cover-fit arena shared by the canvas and the health-card alignment, procedural scenery depth, per-combatant art/portrait variants and richer engine-backed HUD. Browser detail regression observed RED before the DOM/detail implementation. Inline, no writer trigger; no mechanics, data, balance, dependency or stored-format change.
 
