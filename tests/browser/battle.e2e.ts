@@ -5,18 +5,30 @@ import { readFileSync } from 'node:fs';
 const target = (page: Page, id: string) => page.getByRole('button', { name: new RegExp(`^Target ${id},`) });
 const hp = async (page: Page, id: string) => Number(await page.getByTestId(`hp-${id}`).getAttribute('value'));
 
-test('gives the HUD layered silhouettes without clipping controls or narrow layouts', async ({ page }, info) => {
+test('uses the reference HTML chrome and keeps square portraits in the HUD and turn strip', async ({ page }, info) => {
   await page.goto('/?seed=2');
   await expect(page.locator('.target').first()).toBeVisible();
   await page.screenshot({ path: info.outputPath('hud-desktop.png'), fullPage: true });
-  const silhouette = await page.locator('.target').first().evaluate((card) => ({
-    clip: getComputedStyle(card).clipPath,
-    frame: getComputedStyle(card, '::before').clipPath,
-    plate: getComputedStyle(card.querySelector('.target-plate')!).clipPath,
-  }));
-  expect(silhouette.clip).toBe('none');
-  expect(silhouette.frame).toContain('polygon');
-  expect(silhouette.plate).toContain('polygon');
+  const chrome = await page.evaluate(() => {
+    const card = document.querySelector('.target')!;
+    const hud = document.querySelector('.battle-hud')!;
+    const panel = document.querySelector('.active-character')!;
+    const style = getComputedStyle(card);
+    return {
+      cardBorder: style.borderTopWidth,
+      cardRadius: style.borderTopLeftRadius,
+      cardShadow: style.boxShadow,
+      hudTop: getComputedStyle(hud).borderTopWidth,
+      panelBorder: getComputedStyle(panel).borderTopWidth,
+      panelRadius: getComputedStyle(panel).borderTopLeftRadius,
+    };
+  });
+  expect(chrome.cardBorder).toBe('2px');
+  expect(chrome.cardRadius).toBe('5px');
+  expect(chrome.cardShadow).toContain('2px 3px');
+  expect(chrome.hudTop).toBe('5px');
+  expect(chrome.panelBorder).toBe('3px');
+  expect(chrome.panelRadius).toBe('7px');
   // Both HUD portraits are square-ish: the same art at two sizes, never a tall rectangle.
   for (const selector of ['#active-portrait', '#timeline img']) {
     const ratio = await page.locator(selector).first().evaluate((image) => {
@@ -28,6 +40,13 @@ test('gives the HUD layered silhouettes without clipping controls or narrow layo
   }
   const turnPortrait = await page.getByTestId('timeline').locator('img').first().boundingBox();
   expect(turnPortrait!.width).toBeGreaterThanOrEqual(50);
+  // Ally portraits are the shared character expression sprites, not generated placeholders.
+  const allySources = await page.getByTestId('timeline').locator('li.ally img').evaluateAll((images) =>
+    images.map((image) => (image as HTMLImageElement).src));
+  expect(new Set(allySources).size).toBe(4);
+  for (const source of allySources) expect(source).toMatch(/\.png$/);
+  const activePortrait = await page.locator('#active-portrait').evaluate((image) => (image as HTMLImageElement).src);
+  expect(allySources).toContain(activePortrait);
   for (const width of [900, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(page.getByTestId('battle-hud')).toBeVisible();
@@ -84,6 +103,12 @@ test('animates a resolved action and moves the turn carousel', async ({ page }, 
   const floater = page.locator('.floater').first();
   await expect(floater).toBeVisible();
   await expect(floater).toContainText('-3');
+  const pacing = await page.evaluate(() => ({
+    floater: getComputedStyle(document.querySelector('.floater')!).animationDuration,
+    carousel: getComputedStyle(document.querySelector('#timeline li')!).transitionDuration,
+  }));
+  expect(parseFloat(pacing.floater)).toBeGreaterThanOrEqual(1.4);
+  expect(parseFloat(pacing.carousel)).toBeGreaterThanOrEqual(0.5);
   await expect(page.locator('.portrait-frame.swap')).toHaveCount(1);
   const transition = await page.getByTestId('timeline').locator('li').first()
     .evaluate((item) => getComputedStyle(item).transitionProperty);
