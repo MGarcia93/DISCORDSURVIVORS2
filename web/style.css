@@ -134,48 +134,55 @@ h1, h2, p { margin: 0; }
 .target {
   position: absolute; top: var(--actor-y, 70%); left: var(--actor-x, 50%);
   translate: -50% 0;
-  width: 152px; min-height: 84px; pointer-events: auto;
-  padding: 4px 7px 7px; text-align: left;
-  background: #1b1225;
-  border: 2px solid #a87871; border-radius: 5px;
-  box-shadow: 2px 3px #080611;
+  width: 172px; pointer-events: auto;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 0; border: 0; background: none; box-shadow: none;
+  filter: drop-shadow(0 4px 7px #000000b3);
 }
-.target-plate {
-  display: block; margin: -4px -7px 4px; padding: 2px 7px 3px;
-  text-align: center;
-  background: #241a30;
-  border-bottom: 2px solid #835767;
-  border-radius: 3px 3px 0 0;
+.target-vital { display: block; }
+.meter {
+  position: relative; display: block; height: 22px; overflow: hidden;
+  border: 2px solid var(--gold); border-radius: 4px;
+  background: linear-gradient(#120c1c, #241533);
+  box-shadow: inset 0 2px 6px #000000d9, 0 0 0 2px #2a1730, 0 2px 0 #000000a6;
 }
-.target strong { display: block; font-size: 16px; line-height: 1.15; color: #fff0d9; }
-.target .actor-id { display: block; color: var(--ds2-muted); font: 8px/1.2 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
-.target-vital { display: flex; align-items: center; gap: 5px; margin: 4px 0 3px; }
-.meter { position: relative; flex: 1; display: block; min-width: 0; }
+.meter::after {
+  content: ''; position: absolute; inset: 1px 2px 55% 2px; border-radius: 2px;
+  background: linear-gradient(#ffffff33, #ffffff05); pointer-events: none;
+}
 .target progress {
-  display: block; height: 12px; border: 1px solid #0a0612; border-radius: 1px;
-  background: #241632; overflow: hidden; appearance: none;
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; border: 0; border-radius: 0; appearance: none; background: #241632;
 }
 .target progress::-webkit-progress-bar { background: #241632; }
-.target progress::-webkit-progress-value { background: linear-gradient(#b7f59a, #3f9f57 60%, #2c7a42); }
-.target.enemy progress::-webkit-progress-value { background: linear-gradient(#ff8f8a, #bb2740 60%, #8c1a30); }
+.target progress::-webkit-progress-value { background: linear-gradient(#dcffbc, #5cc46f 46%, #2f8a49); }
+.target.enemy progress::-webkit-progress-value { background: linear-gradient(#ffc0b6, #d0405a 46%, #8c1a30); }
 .target progress::-moz-progress-bar { background: #63b977; }
 .target.enemy progress::-moz-progress-bar { background: #cf4358; }
-.meter progress { width: 100%; }
 .hp-readout {
   position: absolute; inset: 0; display: grid; place-items: center;
-  font: 800 9px/1 ui-monospace, monospace; color: #ffffff;
-  text-shadow: 0 1px 2px #000000, 0 0 4px #000000; white-space: nowrap; pointer-events: none;
+  font: 800 11px/1 ui-monospace, monospace; color: #ffffff;
+  text-shadow: 0 1px 2px #000000, 0 0 5px #000000; white-space: nowrap; pointer-events: none;
 }
 .conditions {
-  display: inline-block; padding: 1px 6px;
-  font: 700 8px/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
-  color: #b6e7bd; background: #1b3427; border: 1px solid #3f6d4d; border-radius: 2px;
+  align-self: center; padding: 1px 6px;
+  font: 700 8px/1.5 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  color: #ffc6bd; background: #3a1820e6; border: 1px solid #7e3b45; border-radius: 2px;
 }
-.conditions.afflicted { color: #ffc6bd; background: #3a1820; border-color: #7e3b45; }
-.target.active { border-color: #ffcd55; box-shadow: 2px 3px #080611, 0 0 12px #f9a44488; }
-@keyframes plate-hit {
+.target:hover:not(:disabled) .meter { border-color: #ffe08a; box-shadow: 0 0 10px #f0cb85a6, inset 0 2px 5px #000000c4; }
+.target[aria-pressed=true] .meter { border-color: #d475ff; box-shadow: 0 0 12px #d475ffb3, inset 0 2px 5px #000000c4; }
+.target.active .meter { border-color: #ffe08a; box-shadow: 0 0 12px #f9a44499, inset 0 2px 5px #000000c4; }
+.target.hit { animation: bar-shake .52s ease-in-out; }
+.target.hit .meter { animation: bar-hit .52s ease-out; }
+@keyframes bar-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  55% { transform: translateX(5px); }
+  78% { transform: translateX(-3px); }
+}
+@keyframes bar-hit {
   0%, 100% { filter: none; }
-  30% { filter: brightness(1.9) saturate(1.5); }
+  30% { filter: brightness(1.8) saturate(1.4); }
 }
 .floaters { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
 .floater {
@@ -201,7 +208,7 @@ h1, h2, p { margin: 0; }
   100% { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #timeline li, #timeline li.current, .target.hit, .target.hit .target-plate,
+  #timeline li, #timeline li.current, .target.hit, .target.hit .meter,
   .floater, .portrait-frame.swap, .vital-bar span { animation: none !important; transition: none !important; }
 }
 .combat-feed {
@@ -341,7 +348,6 @@ h1, h2, p { margin: 0; }
 .detail-icon img { width: 40px; height: 40px; display: block; }
 .detail-titles { min-width: 0; }
 .action-icon { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; filter: drop-shadow(0 1px 0 #000000a6); }
-.hp-icon { width: 14px; height: 14px; flex: 0 0 auto; margin-right: 0; }
 #ability-title { font-size: 20px; line-height: 1.05; color: #fff1d8; text-shadow: 0 1px 0 #000000, 0 -1px 0 #ffffff24, 0 0 20px #ffcf8a2e; }
 #ability-kind {
   display: inline-block; margin: 2px 0 0; padding: 1px 8px;
@@ -412,8 +418,7 @@ footer { text-align: center; font: 10px/20px system-ui, sans-serif; color: #9d89
   .stage { position: relative; aspect-ratio: 1440 / 650; height: auto; }
   .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
   .targets { position: relative; inset: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 10px 10px 42px; }
-  .target { position: relative; top: auto; left: auto; translate: none; width: auto; min-height: 0; }
-  .target strong { font-size: 13px; }
+  .target { position: relative; top: auto; left: auto; translate: none; width: auto; }
   .combat-feed { display: none; }
   .combat-journal { right: 10px; bottom: 6px; max-width: 60%; }
   .battle-hud {

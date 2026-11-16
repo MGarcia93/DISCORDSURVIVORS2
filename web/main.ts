@@ -6,7 +6,7 @@ import type { BattleCommand, BattleView } from '../src/presentation/battleSessio
 import { BattleScene } from './BattleScene.js';
 import { ARENA_WIDTH, ARENA_HEIGHT, FLOOR_Y, actorX, stageTransform } from './layout.js';
 import { portraitSource, abilityIcon } from './portraits.js';
-import { actionIcon, healthIcon, gemIcon } from './icons.js';
+import { actionIcon, gemIcon } from './icons.js';
 import './style.css';
 
 function element<T extends HTMLElement>(id: string): T {
@@ -101,7 +101,7 @@ function mount(): void {
         continue;
       }
       card.style.setProperty('--actor-x', `${bounds.left - container.left + transform.offsetX + actorX(actor.side, actor.position) * transform.zoom}px`);
-      card.style.setProperty('--actor-y', `${bounds.top - container.top + transform.offsetY + FLOOR_Y * transform.zoom + 12 * transform.zoom}px`);
+      card.style.setProperty('--actor-y', `${bounds.top - container.top + transform.offsetY + FLOOR_Y * transform.zoom + 8 * transform.zoom}px`);
     }
   }
   function eligibleTarget(id: string): boolean {
@@ -212,14 +212,13 @@ function mount(): void {
       bar.dataset.testid = `hp-${actor.id}`; bar.setAttribute('aria-label', `${actor.id} health`);
       const conditions = snapshot.combat.conditions.filter((entry) => entry.actorId === actor.id)
         .map((entry) => `${entry.type} (${entry.turns})`).join(', ');
-      const plate = node('span', '', 'target-plate');
-      plate.append(node('strong', definition.name), node('small', actor.id, 'actor-id'));
       const vitality = node('span', '', 'target-vital');
-      const heart = node('img'); heart.src = healthIcon(actor.side === 'enemy'); heart.alt = ''; heart.className = 'hp-icon';
       const meter = node('span', '', 'meter');
       meter.append(bar, node('span', `${actor.hp} / ${actor.maxHp}`, 'hp-readout'));
-      vitality.append(heart, meter);
-      card.append(plate, vitality, node('small', conditions || actor.status, `conditions ${conditions ? 'afflicted' : actor.status}`));
+      vitality.append(meter);
+      if (conditions) card.append(node('small', conditions, 'conditions afflicted'));
+      else if (actor.status !== 'alive') card.append(node('small', actor.status, 'conditions'));
+      card.append(vitality);
       targets.append(card);
     }
     const abilities = element('abilities'); abilities.replaceChildren();

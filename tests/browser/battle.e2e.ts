@@ -13,19 +13,24 @@ test('uses the reference HTML chrome and keeps square portraits in the HUD and t
     const card = document.querySelector('.target')!;
     const hud = document.querySelector('.battle-hud')!;
     const panel = document.querySelector('.active-character')!;
+    const meter = card.querySelector('.meter')!;
     const style = getComputedStyle(card);
+    const bar = getComputedStyle(meter);
     return {
       cardBorder: style.borderTopWidth,
-      cardRadius: style.borderTopLeftRadius,
       cardShadow: style.boxShadow,
+      meterBorder: bar.borderTopWidth,
+      meterRadius: bar.borderTopLeftRadius,
       hudTop: getComputedStyle(hud).borderTopWidth,
       panelBorder: getComputedStyle(panel).borderTopWidth,
       panelRadius: getComputedStyle(panel).borderTopLeftRadius,
     };
   });
-  expect(chrome.cardBorder).toBe('2px');
-  expect(chrome.cardRadius).toBe('5px');
-  expect(chrome.cardShadow).toContain('2px 3px');
+  // Only the health bar is drawn under each figure, so the frame lives on the meter.
+  expect(chrome.cardBorder).toBe('0px');
+  expect(chrome.cardShadow).toBe('none');
+  expect(chrome.meterBorder).toBe('2px');
+  expect(chrome.meterRadius).toBe('4px');
   expect(chrome.hudTop).toBe('5px');
   expect(chrome.panelBorder).toBe('3px');
   expect(chrome.panelRadius).toBe('7px');
@@ -243,8 +248,8 @@ test('shows engine-backed combat detail instead of a bare dashboard', async ({ p
   await expect(page.getByTestId('ability-detail')).toContainText('Details');
   await expect(page.locator('.ability img')).toHaveCount(2);
   const ally = target(page, 'ally-1');
-  await expect(ally).toContainText('Test Ally');
-  await expect(ally.locator('.conditions')).toHaveClass(/alive/);
+  await expect(ally).toHaveAttribute('aria-label', /Test Ally/);
+  await expect(ally.locator('.conditions')).toHaveCount(0);
   await expect(page.getByTestId('timeline').locator('li').first()).toHaveClass(/current/);
   const portraits = await page.getByTestId('timeline').locator('img').evaluateAll((images) =>
     new Set(images.map((image) => (image as HTMLImageElement).src)).size);
