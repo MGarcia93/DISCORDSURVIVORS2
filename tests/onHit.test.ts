@@ -37,7 +37,7 @@ describe('attack-attached conditions require a hit', () => {
     expect(Object.isFrozen(ability.onHit?.[0])).toBe(true);
     const original = value(loadContent(JSON.stringify(prototype)));
     expect(original).toEqual(prototype);
-    expect(Object.keys(original.abilities[0]!)).toEqual(['id', 'name', 'effects']);
+    expect(Object.keys(original.abilities[0]!)).toEqual(['id', 'name', 'effects', 'target']);
   });
   it.each(conditions)('applies $type on a hit, never on a natural-one miss', (condition) => {
     for (const [seed, hit] of [[1, true], [4071982377, false]] as const) {

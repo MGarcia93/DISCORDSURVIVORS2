@@ -1,4 +1,4 @@
-import type { Content } from '../content/types.js';
+import type { AbilityTarget, Content } from '../content/types.js';
 import type { AbilityUses } from './abilityUses.js';
 import type { Combatant } from './createEncounter.js';
 import type { ConditionCombat, ConditionResult } from './conditionCombat.js';
@@ -27,6 +27,13 @@ function missingStats(actor: Combatant, content: Content, field: 'attackBonus' |
   const index = content.actors.findIndex((entry) => entry.id === actor.actorId);
   return reject(`actors[${index}].${field}`, `Actor ${actor.actorId} has no base ${field} in content`, 'missing-combat-stats');
 }
+/** Relative targeting: allies include the actor itself, enemies never do. */
+function targetAllowed(policy: AbilityTarget, actor: Combatant, target: Combatant): boolean {
+  if (policy === 'any') return true;
+  if (policy === 'self') return target.id === actor.id;
+  if (policy === 'ally') return target.side === actor.side;
+  return target.side !== actor.side;
+}
 
 /** One data-backed dispatch path for player commands and automatic enemy actions. */
 export function useContentAbility(
@@ -39,13 +46,17 @@ export function useContentAbility(
   const { abilityId, targetId } = command;
   const ability = content.abilities.find((entry) => entry.id === abilityId);
   if (!ability) return reject('abilityId', `Unknown ability: ${abilityId}`, 'unknown-ability');
+  const owner = combat.encounter.combatants.find((actor) => actor.id === combat.turn?.actorId);
+  const target = combat.encounter.combatants.find((actor) => actor.id === targetId);
+  const policy = ability.target ?? 'any';
+  if (owner && target && !targetAllowed(policy, owner, target)) {
+    return reject('targetId', `Ability ${abilityId} cannot target ${target.id}: its target policy is ${policy}`, 'invalid-target');
+  }
   if (ability.effects.length === 1 && ability.effects[0]?.type === 'heal') {
     const result = useContentHeal(content, combat, uses, command);
     return result.ok ? { ok: true, value: { kind: 'heal', combat: result.value.combat, uses: result.value.uses,
       abilityId, targetId, healed: result.value.healed } } : result;
   }
-  const owner = combat.encounter.combatants.find((actor) => actor.id === combat.turn?.actorId);
-  const target = combat.encounter.combatants.find((actor) => actor.id === targetId);
   if (!owner) return reject('actorId', 'Expected an active combatant', 'invalid-target');
   if (!target) return reject('targetId', `Unknown combatant: ${targetId}`, 'unknown-combatant');
   const attackBonus = content.actors.find((entry) => entry.id === owner.actorId)?.attackBonus;

@@ -6,11 +6,16 @@ export type Effect =
   | { readonly type: 'damage'; readonly amount: number }
   | { readonly type: 'heal'; readonly amount: number };
 
+/** Whom an ability may target, relative to the acting combatant. */
+export type AbilityTarget = 'enemy' | 'ally' | 'self' | 'any';
+
 export interface AbilityDefinition {
   readonly id: string;
   readonly name: string;
   readonly effects: readonly Effect[];
   readonly onHit?: readonly ConditionDefinition[];
+  /** Optional for backward compatibility; omitted means 'any', the pre-policy behaviour. */
+  readonly target?: AbilityTarget;
 }
 
 export type EnemyActionCondition =

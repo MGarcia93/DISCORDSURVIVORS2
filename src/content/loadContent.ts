@@ -1,6 +1,6 @@
 import type {
-  ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition, EnemyActionRule,
-  EnemyTargetPolicy, Result,
+  AbilityTarget, ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition,
+  EnemyActionRule, EnemyTargetPolicy, Result,
 } from './types.js';
 
 class InvalidContent extends Error {
@@ -95,6 +95,11 @@ function targetPolicy(value: unknown, path: string): EnemyTargetPolicy {
   return fail(`${path}.type`, 'Expected self, random-opponent or wounded-companion');
 }
 
+function abilityTarget(value: unknown, path: string): AbilityTarget {
+  if (value === 'enemy' || value === 'ally' || value === 'self' || value === 'any') return value;
+  return fail(path, 'Expected enemy, ally, self or any');
+}
+
 function actor(value: unknown, path: string): ActorDefinition {
   const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai', 'attackBonus', 'defense']);
   const abilityIds = list(row.abilityIds, `${path}.abilityIds`, id);
@@ -138,11 +143,12 @@ function decode(value: unknown): Content {
   const root = record(value, '', ['schemaVersion', 'abilities', 'actors', 'encounters']);
   if (root.schemaVersion !== 1) fail('schemaVersion', 'Only content schema version 1 is supported');
   const abilities = list(root.abilities, 'abilities', (value, path) => {
-    const row = record(value, path, ['id', 'name', 'effects', 'onHit']);
+    const row = record(value, path, ['id', 'name', 'effects', 'onHit', 'target']);
     const abilityId = id(row.id, `${path}.id`);
     const name = text(row.name, `${path}.name`);
     const effects = list(row.effects, `${path}.effects`, effect);
     const onHit = Object.hasOwn(row, 'onHit') ? list(row.onHit, `${path}.onHit`, condition) : undefined;
+    const target = Object.hasOwn(row, 'target') ? abilityTarget(row.target, `${path}.target`) : undefined;
     if (onHit && effects.some((entry) => entry.type !== 'damage')) {
       fail(`${path}.onHit`, 'On-hit conditions require only damage effects');
     }
@@ -151,6 +157,7 @@ function decode(value: unknown): Content {
       name,
       effects,
       ...(onHit ? { onHit } : {}),
+      ...(target ? { target } : {}),
     });
   });
   unique(abilities.map((row) => row.id), (index) => `abilities[${index}].id`);

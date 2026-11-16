@@ -106,8 +106,15 @@ function mount(): void {
   }
   function eligibleTarget(id: string): boolean {
     const actor = view.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
-    if (!actor || view.phase !== 'player') return false;
-    return rescueMode ? actor.side === 'ally' && actor.status === 'downed' : actor.status === 'alive';
+    const owner = view.snapshot.combat.encounter.combatants.find((entry) => entry.id === view.snapshot.combat.turn?.actorId);
+    if (!actor || !owner || view.phase !== 'player') return false;
+    if (rescueMode) return actor.side === 'ally' && actor.status === 'downed';
+    if (!selectedAbility || actor.status !== 'alive') return false;
+    const policy = view.snapshot.content.abilities.find((ability) => ability.id === selectedAbility)?.target ?? 'any';
+    if (policy === 'self') return actor.id === owner.id;
+    if (policy === 'ally') return actor.side === owner.side;
+    if (policy === 'enemy') return actor.side !== owner.side;
+    return true;
   }
   function chooseTarget(id: string): void {
     if (busy || !eligibleTarget(id)) return;

@@ -74,7 +74,7 @@ describe('independent verification regressions', () => {
   it('freezes definitions recursively and accepts a data-only extension', () => {
     const before = hashFixture();
     const data = structuredClone(prototype);
-    data.abilities.push({ id: 'combo', name: 'Combination', effects: [
+    data.abilities.push({ id: 'combo', name: 'Combination', target: 'any', effects: [
       { type: 'damage', amount: 1 }, { type: 'heal', amount: 2 },
     ] });
     data.actors.push({ id: 'new-enemy', name: 'Renamed display', maxHp: 5, speed: 1, attackBonus: 1, defense: 5, abilityIds: ['combo'] });

@@ -125,6 +125,20 @@ test('animates a resolved action and moves the turn carousel', async ({ page }, 
   expect(centering).toContain('-50%');
 });
 
+test('limits targets to the ability policy declared in content', async ({ page }) => {
+  await page.goto('/?seed=2');
+  const card = (id: string) => page.locator(`#target-${id}`);
+  for (const id of ['ally-1', 'ally-2', 'ally-3', 'ally-4']) await expect(card(id)).toBeDisabled();
+  await page.getByRole('button', { name: /^Test Strike/ }).click();
+  for (const id of ['ally-1', 'ally-2', 'ally-3', 'ally-4']) await expect(card(id)).toBeDisabled();
+  for (const id of ['enemy-1', 'enemy-2']) await expect(card(id)).toBeEnabled();
+  await page.getByRole('button', { name: /^Test Heal/ }).click();
+  for (const id of ['enemy-1', 'enemy-2']) await expect(card(id)).toBeDisabled();
+  for (const id of ['ally-1', 'ally-2', 'ally-3', 'ally-4']) await expect(card(id)).toBeEnabled();
+  await page.getByRole('button', { name: 'Rescue ally', exact: true }).click();
+  for (const id of ['enemy-1', 'enemy-2', 'ally-1']) await expect(card(id)).toBeDisabled();
+});
+
 test('automates enemy actions, heals through the engine, and keeps ten future turns visible', async ({ page }) => {
   await page.goto('/?seed=2');
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
