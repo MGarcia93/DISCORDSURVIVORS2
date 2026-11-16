@@ -223,7 +223,8 @@ h1, h2, p { margin: 0; }
 /* ---------- Bottom HUD ---------- */
 .battle-hud {
   position: relative; height: 236px; margin: 0; padding: 11px;
-  display: grid; grid-template-columns: 26% 20% 26% 28%;
+  display: grid;
+  grid-template-columns: minmax(0, 26fr) minmax(0, 20fr) minmax(0, 26fr) minmax(0, 28fr);
   column-gap: 10px;
   border: 0; border-top: 5px solid #cc8b80; border-radius: 0;
   background: #100c1a;

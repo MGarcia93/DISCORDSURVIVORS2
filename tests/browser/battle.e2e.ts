@@ -29,6 +29,14 @@ test('uses the reference HTML chrome and keeps square portraits in the HUD and t
   expect(chrome.hudTop).toBe('5px');
   expect(chrome.panelBorder).toBe('3px');
   expect(chrome.panelRadius).toBe('7px');
+  // Track sizes must include the gaps, so the last panel cannot push past the HUD.
+  const fit = await page.evaluate(() => {
+    const hud = document.querySelector('.battle-hud') as HTMLElement;
+    const detail = document.querySelector('[data-testid=ability-detail]')!.getBoundingClientRect();
+    return { scroll: hud.scrollWidth, client: hud.clientWidth, detailRight: detail.right, hudRight: hud.getBoundingClientRect().right };
+  });
+  expect(fit.scroll).toBeLessThanOrEqual(fit.client + 1);
+  expect(fit.detailRight).toBeLessThanOrEqual(fit.hudRight + 1);
   // Both HUD portraits are square-ish: the same art at two sizes, never a tall rectangle.
   for (const selector of ['#active-portrait', '#timeline img']) {
     const ratio = await page.locator(selector).first().evaluate((image) => {
