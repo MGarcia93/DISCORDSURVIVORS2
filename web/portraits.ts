@@ -45,33 +45,35 @@ export function portraitSource(side: 'ally' | 'enemy', variant = 0): string {
   const shield = ally && index === 0
     ? `<path d="M12 88c14-4 22 6 22 22 0 16-10 26-22 30-12-4-22-14-22-30 0-16 8-26 22-22Z" fill="${palette.clothDark}" stroke="#1a1024" stroke-width="3"/><circle cx="12" cy="116" r="6" fill="${palette.trim}"/>`
     : '';
-  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
     <defs>
       <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a4c"/><stop offset="1" stop-color="#191024"/></linearGradient>
       <linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${palette.clothLight}"/><stop offset="1" stop-color="${palette.clothDark}"/></linearGradient>
-      <radialGradient id="halo" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="${palette.clothLight}" stop-opacity="0.42"/><stop offset="1" stop-color="#120c1c" stop-opacity="0"/></radialGradient>
+      <radialGradient id="halo" cx="50%" cy="50%" r="62%"><stop offset="0" stop-color="${palette.clothLight}" stop-opacity="0.42"/><stop offset="1" stop-color="#120c1c" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect width="120" height="150" fill="url(#wall)"/>
-    <path d="M6 96V40C6 20 30 8 60 8s54 12 54 32v56Z" fill="#241733" stroke="#6a4a5c" stroke-width="3"/>
-    <path d="M14 92V44c0-12 20-22 46-22s46 10 46 22v48Z" fill="#2e1c40"/>
-    <rect width="120" height="150" fill="url(#halo)"/>
-    <path d="M12 150c4-26 14-42 30-48l18-6 18 6c16 6 26 22 30 48Z" fill="url(#cloak)" stroke="#1a1024" stroke-width="3"/>
-    <path d="M40 106 52 150M80 106 68 150M32 126l56 4" stroke="${palette.clothDark}" stroke-width="3" opacity="0.7"/>
-    <path d="M28 150c2-18 10-30 22-34l10-3 10 3c12 4 20 16 22 34Z" fill="${palette.cloth}" stroke="#1a1024" stroke-width="2"/>
-    <path d="M44 112h32l-4 38H48Z" fill="${palette.steel}" stroke="#1a1024" stroke-width="2"/>
-    <path d="M48 118h24M48 130h24M60 112v38" stroke="${palette.steelShade}" stroke-width="2"/>
-    <path d="M34 106 44 96 44 114Z" fill="${palette.steel}" stroke="#1a1024" stroke-width="2"/>
-    <path d="M86 106 76 96 76 114Z" fill="${palette.steel}" stroke="#1a1024" stroke-width="2"/>
-    <rect x="50" y="88" width="20" height="16" rx="5" fill="${palette.skin}"/>
-    <path d="M34 46c0-14 8-24 26-24s26 10 26 24v22c0 18-12 30-26 30S34 86 34 68Z" fill="${palette.skin}" stroke="#1a1024" stroke-width="3"/>
-    <path d="M34 62c4 2 8 2 12-2M86 62c-4 2-8 2-12-2" stroke="#00000044" stroke-width="4"/>
-    ${face}
-    ${headgear}
-    ${shield}
-    ${weapon}
-    <path d="M42 78h36" stroke="${palette.trim}" stroke-width="3" opacity="0.55"/>
-    <rect x="4" y="4" width="112" height="142" fill="none" stroke="${palette.trim}" stroke-width="2" opacity="0.55"/>
-    <path d="M4 26 16 4 4 4M116 26 104 4h12M4 124l12 22H4M116 124l-12 22h12" fill="${palette.trim}" opacity="0.7"/>
+    <rect width="128" height="128" fill="url(#wall)"/>
+    <path d="M8 118V44C8 22 32 8 64 8s56 14 56 36v74Z" fill="#241733" stroke="#6a4a5c" stroke-width="3"/>
+    <path d="M18 118V48c0-13 20-24 46-24s46 11 46 24v70Z" fill="#2e1c40"/>
+    <rect width="128" height="128" fill="url(#halo)"/>
+    <g transform="translate(-4 -3) scale(1.13)">
+      <path d="M12 150c4-26 14-42 30-48l18-6 18 6c16 6 26 22 30 48Z" fill="url(#cloak)" stroke="#1a1024" stroke-width="3"/>
+      <path d="M40 106 52 150M80 106 68 150M32 126l56 4" stroke="${palette.clothDark}" stroke-width="3" opacity="0.7"/>
+      <path d="M28 150c2-18 10-30 22-34l10-3 10 3c12 4 20 16 22 34Z" fill="${palette.cloth}" stroke="#1a1024" stroke-width="2"/>
+      <path d="M44 112h32l-4 38H48Z" fill="${palette.steel}" stroke="#1a1024" stroke-width="2"/>
+      <path d="M48 118h24M48 130h24M60 112v38" stroke="${palette.steelShade}" stroke-width="2"/>
+      <path d="M34 106 44 96 44 114Z" fill="${palette.steel}" stroke="#1a1024" stroke-width="2"/>
+      <path d="M86 106 76 96 76 114Z" fill="${palette.steel}" stroke="#1a1024" stroke-width="2"/>
+      <rect x="50" y="88" width="20" height="16" rx="5" fill="${palette.skin}"/>
+      <path d="M34 46c0-14 8-24 26-24s26 10 26 24v22c0 18-12 30-26 30S34 86 34 68Z" fill="${palette.skin}" stroke="#1a1024" stroke-width="3"/>
+      <path d="M34 62c4 2 8 2 12-2M86 62c-4 2-8 2-12-2" stroke="#00000044" stroke-width="4"/>
+      ${face}
+      ${headgear}
+      ${shield}
+      ${weapon}
+      <path d="M42 78h36" stroke="${palette.trim}" stroke-width="3" opacity="0.55"/>
+    </g>
+    <rect x="3" y="3" width="122" height="122" fill="none" stroke="${palette.trim}" stroke-width="2" opacity="0.55"/>
+    <path d="M3 24 15 3 3 3M125 24 113 3h12M3 104l12 21H3M125 104l-12 21h12" fill="${palette.trim}" opacity="0.7"/>
   </svg>`)}`;
 }
 

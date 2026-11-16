@@ -4,6 +4,42 @@ import { readFileSync } from 'node:fs';
 
 const target = (page: Page, id: string) => page.getByRole('button', { name: new RegExp(`^Target ${id},`) });
 const hp = async (page: Page, id: string) => Number(await page.getByTestId(`hp-${id}`).getAttribute('value'));
+
+test('gives the HUD layered silhouettes without clipping controls or narrow layouts', async ({ page }, info) => {
+  await page.goto('/?seed=2');
+  await expect(page.locator('.target').first()).toBeVisible();
+  await page.screenshot({ path: info.outputPath('hud-desktop.png'), fullPage: true });
+  const silhouette = await page.locator('.target').first().evaluate((card) => ({
+    clip: getComputedStyle(card).clipPath,
+    frame: getComputedStyle(card, '::before').clipPath,
+    plate: getComputedStyle(card.querySelector('.target-plate')!).clipPath,
+  }));
+  expect(silhouette.clip).toBe('none');
+  expect(silhouette.frame).toContain('polygon');
+  expect(silhouette.plate).toContain('polygon');
+  // Both HUD portraits are square-ish: the same art at two sizes, never a tall rectangle.
+  for (const selector of ['#active-portrait', '#timeline img']) {
+    const ratio = await page.locator(selector).first().evaluate((image) => {
+      const bounds = image.getBoundingClientRect();
+      return bounds.width / bounds.height;
+    });
+    expect(ratio).toBeGreaterThan(0.85);
+    expect(ratio).toBeLessThan(1.15);
+  }
+  const turnPortrait = await page.getByTestId('timeline').locator('img').first().boundingBox();
+  expect(turnPortrait!.width).toBeGreaterThanOrEqual(50);
+  for (const width of [900, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.getByTestId('battle-hud')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const id of ['active-character', 'action-menu', 'ability-tray', 'ability-detail']) {
+      const panel = page.getByTestId(id);
+      expect(await panel.evaluate((node) => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+    }
+    await page.screenshot({ path: info.outputPath(`hud-${width}.png`), fullPage: true });
+  }
+});
+
 async function attack(page: Page, id: string) {
   await page.getByRole('button', { name: /^Test Strike/ }).click();
   await target(page, id).click();
