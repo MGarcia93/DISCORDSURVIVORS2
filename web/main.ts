@@ -6,7 +6,6 @@ import type { BattleCommand, BattleView } from '../src/presentation/battleSessio
 import { BattleScene } from './BattleScene.js';
 import { ARENA_WIDTH, ARENA_HEIGHT, FLOOR_Y, actorX, stageTransform } from './layout.js';
 import { portraitSource, abilityIcon } from './portraits.js';
-import { expressionFor } from './characters.js';
 import { actionIcon, healthIcon, gemIcon } from './icons.js';
 import './style.css';
 
@@ -154,7 +153,7 @@ function mount(): void {
   function renderActive(owner: (typeof view.snapshot.combat.encounter.combatants)[number] | undefined): void {
     const actor = owner ?? view.snapshot.combat.encounter.combatants.find((entry) => entry.side === 'ally')!;
     const definition = definitionOf(actor.actorId);
-    element<HTMLImageElement>('active-portrait').src = portraitSource(actor.side, variantOf(actor), expressionFor(actor));
+    element<HTMLImageElement>('active-portrait').src = portraitSource(actor.side, variantOf(actor));
     element('active-name').textContent = definition.name;
     element('active-id').textContent = `${actor.id} · ${actor.side === 'ally' ? 'ally' : 'enemy'}`;
     element('actor-health').textContent = `${actor.hp} / ${actor.maxHp} HP`;
@@ -187,7 +186,7 @@ function mount(): void {
         : [];
       for (const [index, turn] of slots.entries()) {
         const actor = snapshot.combat.encounter.combatants.find((entry) => entry.id === turn.actorId)!;
-        const portrait = node('img'); portrait.src = portraitSource(actor.side, variantOf(actor), expressionFor(actor)); portrait.alt = '';
+        const portrait = node('img'); portrait.src = portraitSource(actor.side, variantOf(actor)); portrait.alt = '';
         const item = node('li'); item.className = index === 0 ? `${actor.side} current` : actor.side;
         item.append(portrait, node('span', turn.actorId));
         item.title = `${turn.actorId} · speed ${definitionOf(actor.actorId).speed} · virtual time ${turn.time.toFixed(2)}`;

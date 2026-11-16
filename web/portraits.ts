@@ -1,11 +1,9 @@
 import { characterAt, portraitArt } from './characters.js';
-import type { PortraitExpression } from './characters.js';
 
 /**
- * Ally portraits are the shared character sprite set, one expression artwork per character.
- * Enemy portraits are authored generic UI art while no enemy sprite set exists. Neither bakes
- * statistics into the image: every number shown in the interface comes from the loaded content
- * or the combat snapshot.
+ * Ally portraits are the shared character faces. Enemy portraits are authored generic UI art while
+ * no enemy sprite set exists. Neither bakes statistics into the image: every number shown in the
+ * interface comes from the loaded content or the combat snapshot.
  */
 const ENEMY_PALETTES = [
   { cloth: '#7a3a44', clothLight: '#a85a63', clothDark: '#4a1f2b', trim: '#b08150', steel: '#7d7a83', steelShade: '#4c4a54', skin: '#8d9a72' },
@@ -17,8 +15,8 @@ function enemyHeadgear(variant: number, palette: typeof ENEMY_PALETTES[number]):
   return `<path d="M30 26C18 12 16 2 26 2c8 0 12 8 14 16Z" fill="#d9cbb2" stroke="#2a1a20" stroke-width="2"/><path d="M90 26c12-14 14-24 4-24-8 0-12 8-14 16Z" fill="#d9cbb2" stroke="#2a1a20" stroke-width="2"/>`;
 }
 
-export function portraitSource(side: 'ally' | 'enemy', variant = 0, expression: PortraitExpression = 'neutral'): string {
-  if (side === 'ally') return portraitArt(characterAt(variant), expression);
+export function portraitSource(side: 'ally' | 'enemy', variant = 0): string {
+  if (side === 'ally') return portraitArt(characterAt(variant));
   const palette = ENEMY_PALETTES[Math.abs(variant) % ENEMY_PALETTES.length]!;
   const index = Math.abs(variant) % ENEMY_PALETTES.length;
   const headgear = enemyHeadgear(index, palette);
