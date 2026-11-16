@@ -6,3 +6,5 @@ dist/
 .vitest/
 coverage/
 *.tsbuildinfo
+# Local AI runtime state
+.atl/
