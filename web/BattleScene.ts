@@ -23,6 +23,7 @@ export class BattleScene extends Phaser.Scene {
   private view: BattleView | undefined;
   private selected: string | null = null;
   private ready = false;
+  private readonly figures = new Map<string, Phaser.GameObjects.Image>();
   constructor(
     private readonly chooseTarget: (id: string) => void,
     private readonly alignHud: (canvas: HTMLCanvasElement) => void,
@@ -44,6 +45,25 @@ export class BattleScene extends Phaser.Scene {
   present(view: BattleView, selected: string | null): void {
     this.view = view; this.selected = selected;
     if (this.ready) this.paint();
+  }
+
+  /** Short reaction to a resolved action. Visual only: it never changes state. */
+  react(actorId: string, kind: 'hit' | 'heal' | 'miss'): void {
+    const figure = this.figures.get(actorId);
+    if (!figure) return;
+    if (kind === 'heal') {
+      figure.setTint(0x9dffb0);
+      this.tweens.add({ targets: figure, scaleX: figure.scaleX * 1.06, scaleY: figure.scaleY * 1.06, duration: 130, yoyo: true });
+      this.time.delayedCall(320, () => figure.clearTint());
+      return;
+    }
+    if (kind === 'miss') {
+      this.tweens.add({ targets: figure, x: figure.x + 6, duration: 70, yoyo: true });
+      return;
+    }
+    figure.setTint(0xff8f7a);
+    this.tweens.add({ targets: figure, x: figure.x + 8, duration: 55, yoyo: true, repeat: 2 });
+    this.time.delayedCall(300, () => figure.clearTint());
   }
 
   /** Generic armour-and-cape silhouette, 96x150. Variants differ in palette, headgear and weapon. */
@@ -172,6 +192,7 @@ export class BattleScene extends Phaser.Scene {
   private paint(): void {
     if (!this.view) return;
     this.children.removeAll(true);
+    this.figures.clear();
     const width = this.scale.width;
     const height = this.scale.height;
     const transform = stageTransform(width, height);
@@ -212,6 +233,7 @@ export class BattleScene extends Phaser.Scene {
       if (actor.status !== 'alive') figure.setAlpha(0.35).setTint(0x777777);
       if (actor.status === 'downed') figure.setAngle(75).setY(FLOOR_Y + 6);
       figure.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.chooseTarget(actor.id));
+      this.figures.set(actor.id, figure);
       stage.add(figure);
     }
     const frame = this.add.graphics();

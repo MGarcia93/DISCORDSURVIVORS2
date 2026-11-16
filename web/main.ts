@@ -31,6 +31,7 @@ function mount(): void {
   let selectedTarget: string | null = null;
   let revision = 0;
   let busy = false;
+  let lastOwnerId: string | null = null;
   const log = element<HTMLOListElement>('battle-log');
   const scene = new BattleScene((id) => chooseTarget(id), (canvas) => alignTargetCards(canvas));
   const game = new Phaser.Game({
@@ -51,6 +52,36 @@ function mount(): void {
     for (const event of events) log.append(node('li', event));
     log.scrollTop = log.scrollHeight;
     if (events.length) element('latest-event').textContent = events.at(-1)!;
+  }
+  interface Feedback { deltas: readonly { actorId: string; delta: number }[]; misses: readonly string[]; turnChanged: boolean; }
+  function floatOn(actorId: string, text: string, kind: 'damage' | 'heal' | 'miss'): void {
+    const card = document.getElementById(`target-${actorId}`);
+    const layer = element('floaters');
+    if (!card) return;
+    const cardBox = card.getBoundingClientRect();
+    const layerBox = layer.getBoundingClientRect();
+    const mark = node('span', text, `floater ${kind}`);
+    mark.style.left = `${cardBox.left - layerBox.left + cardBox.width / 2}px`;
+    mark.style.top = `${cardBox.top - layerBox.top - 44}px`;
+    layer.append(mark);
+    mark.addEventListener('animationend', () => mark.remove(), { once: true });
+  }
+  function animateCarousel(): void {
+    const items = Array.from(element('timeline').children) as HTMLElement[];
+    if (items.length < 2) return;
+    const step = items[0]!.offsetWidth + 7;
+    for (const item of items) item.style.transform = `translateX(${step}px)`;
+    void element('timeline').offsetWidth;
+    requestAnimationFrame(() => { for (const item of items) item.style.transform = ''; });
+  }
+  function animatePortrait(ownerId: string | null): void {
+    if (ownerId === lastOwnerId) return;
+    lastOwnerId = ownerId;
+    const frame = element('active-portrait').closest('.portrait-frame');
+    if (!frame) return;
+    frame.classList.remove('swap');
+    void (frame as HTMLElement).offsetWidth;
+    frame.classList.add('swap');
   }
   function chooseAbility(id: string): void {
     selectedAbility = id; rescueMode = false; selectedTarget = null;
@@ -99,14 +130,24 @@ function mount(): void {
     if (busy || view.phase !== 'player') return;
     busy = true;
     try {
+      const beforeHp = new Map(view.snapshot.combat.encounter.combatants.map((actor) => [actor.id, actor.hp]));
+      const beforeActor = view.snapshot.combat.turn?.actorId ?? null;
       const result = performBattleAction(view, command);
+      let feedback: Feedback | undefined;
       if (!result.ok) element('message').textContent = `${result.error.code}: ${result.error.message}`;
       else {
         view = result.value; selectedAbility = null; selectedTarget = null; rescueMode = false;
         element('message').textContent = view.error ?? '';
         record(view.events);
+        const deltas = view.snapshot.combat.encounter.combatants
+          .map((actor) => ({ actorId: actor.id, delta: actor.hp - (beforeHp.get(actor.id) ?? actor.hp) }))
+          .filter((entry) => entry.delta !== 0);
+        const misses = view.events
+          .map((event) => /on ([\w-]+): .*\bmiss\b/.exec(event)?.[1])
+          .filter((id): id is string => typeof id === 'string');
+        feedback = { deltas, misses, turnChanged: (view.snapshot.combat.turn?.actorId ?? null) !== beforeActor };
       }
-      render();
+      render(feedback);
     } finally { busy = false; }
   }
   function renderActive(owner: (typeof view.snapshot.combat.encounter.combatants)[number] | undefined): void {
@@ -126,19 +167,24 @@ function mount(): void {
       ? conditions.map((entry) => `${entry.type} · ${entry.turns} turn${entry.turns === 1 ? '' : 's'}`).join('  ')
       : `Status: ${actor.status}`;
   }
-  function render(): void {
+  function render(feedback?: Feedback): void {
     const focused = document.activeElement?.id;
     revision++;
     const { snapshot } = view;
     const owner = snapshot.combat.encounter.combatants.find((actor) => actor.id === snapshot.combat.turn?.actorId);
     renderActive(owner);
+    animatePortrait(owner?.id ?? null);
     element('turn-label').textContent = view.phase === 'player' ? `Turn: ${owner?.id}` : view.phase === 'finished' ? 'Battle finished' : 'Battle blocked';
     element('outcome').textContent = view.outcome === 'victory' ? 'Victory' : view.outcome === 'defeat' ? 'Defeat' : 'Battle in progress';
     element('message').textContent = view.error ?? element('message').textContent;
     const forecast = element('timeline'); forecast.replaceChildren();
     if (view.phase === 'player') {
       const next = previewTurns(snapshot.combat.timeline);
-      if (next.ok) for (const [index, turn] of next.value.entries()) {
+      const active = snapshot.combat.turn;
+      const slots = next.ok
+        ? (active ? [{ actorId: active.actorId, time: snapshot.combat.timeline.time }, ...next.value.slice(0, 9)] : next.value.slice(0, 10))
+        : [];
+      for (const [index, turn] of slots.entries()) {
         const actor = snapshot.combat.encounter.combatants.find((entry) => entry.id === turn.actorId)!;
         const portrait = node('img'); portrait.src = portraitSource(actor.side, variantOf(actor)); portrait.alt = '';
         const item = node('li'); item.className = index === 0 ? `${actor.side} current` : actor.side;
@@ -221,6 +267,21 @@ function mount(): void {
     element('target-summary').textContent = selectedTarget ? `Selected target: ${selectedTarget}` : 'No target selected';
     scene.present(view, selectedTarget);
     alignTargetCards(game.canvas);
+    if (feedback) {
+      if (feedback.turnChanged) animateCarousel();
+      for (const entry of feedback.deltas) {
+        const card = document.getElementById(`target-${entry.actorId}`);
+        card?.classList.remove('hit');
+        if (card) { void card.offsetWidth; card.classList.add('hit'); }
+        floatOn(entry.actorId, entry.delta > 0 ? `+${entry.delta}` : String(entry.delta), entry.delta > 0 ? 'heal' : 'damage');
+        scene.react(entry.actorId, entry.delta > 0 ? 'heal' : 'hit');
+      }
+      for (const actorId of feedback.misses) {
+        if (feedback.deltas.some((entry) => entry.actorId === actorId)) continue;
+        floatOn(actorId, 'Miss', 'miss');
+        scene.react(actorId, 'miss');
+      }
+    }
     if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   }
   record(view.events); render();

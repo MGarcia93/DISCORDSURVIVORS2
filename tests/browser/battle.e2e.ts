@@ -74,6 +74,24 @@ test('renders the 4v2 battle and commits exactly one selected ability/target act
   expect(errors).toEqual([]);
 });
 
+test('animates a resolved action and moves the turn carousel', async ({ page }, info) => {
+  await page.goto('/?seed=2');
+  await page.getByRole('button', { name: /^Test Strike/ }).click();
+  await target(page, 'enemy-1').click();
+  await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: info.outputPath('action-feedback.png'), fullPage: true });
+  const floater = page.locator('.floater').first();
+  await expect(floater).toBeVisible();
+  await expect(floater).toContainText('-3');
+  await expect(page.locator('.portrait-frame.swap')).toHaveCount(1);
+  const transition = await page.getByTestId('timeline').locator('li').first()
+    .evaluate((item) => getComputedStyle(item).transitionProperty);
+  expect(transition).toContain('transform');
+  const centering = await target(page, 'ally-1').evaluate((card) => getComputedStyle(card).translate);
+  expect(centering).toContain('-50%');
+});
+
 test('automates enemy actions, heals through the engine, and keeps ten future turns visible', async ({ page }) => {
   await page.goto('/?seed=2');
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
