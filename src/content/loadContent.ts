@@ -143,12 +143,13 @@ function decode(value: unknown): Content {
   const root = record(value, '', ['schemaVersion', 'abilities', 'actors', 'encounters']);
   if (root.schemaVersion !== 1) fail('schemaVersion', 'Only content schema version 1 is supported');
   const abilities = list(root.abilities, 'abilities', (value, path) => {
-    const row = record(value, path, ['id', 'name', 'effects', 'onHit', 'target']);
+    const row = record(value, path, ['id', 'name', 'effects', 'onHit', 'target', 'uses']);
     const abilityId = id(row.id, `${path}.id`);
     const name = text(row.name, `${path}.name`);
     const effects = list(row.effects, `${path}.effects`, effect);
     const onHit = Object.hasOwn(row, 'onHit') ? list(row.onHit, `${path}.onHit`, condition) : undefined;
     const target = Object.hasOwn(row, 'target') ? abilityTarget(row.target, `${path}.target`) : undefined;
+    const uses = Object.hasOwn(row, 'uses') ? integer(row.uses, `${path}.uses`, 1, 99) : undefined;
     if (onHit && effects.some((entry) => entry.type !== 'damage')) {
       fail(`${path}.onHit`, 'On-hit conditions require only damage effects');
     }
@@ -158,6 +159,7 @@ function decode(value: unknown): Content {
       effects,
       ...(onHit ? { onHit } : {}),
       ...(target ? { target } : {}),
+      ...(uses === undefined ? {} : { uses }),
     });
   });
   unique(abilities.map((row) => row.id), (index) => `abilities[${index}].id`);

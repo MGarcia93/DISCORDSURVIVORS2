@@ -1,5 +1,5 @@
 import type { CombatSnapshot, ConditionResult, Content } from '../index.js';
-import { createEncounter, createRandomState, createConditionCombat, createAbilityUses, beginCombatTurn, endCombatTurn,
+import { createEncounter, createRandomState, createConditionCombat, createAbilityUses, contentAbilityLimits, beginCombatTurn, endCombatTurn,
   useContentAbility, executeEnemyAction, rescueAlly, combatOutcome, finalizeCombat } from '../index.js';
 import type { ContentAbilityExecution } from '../index.js';
 
@@ -37,7 +37,7 @@ export function createBattle(content: Content, encounterId: string, seed: number
   if (!random.ok) return random;
   const combat = createConditionCombat(encounter.value, random.value);
   if (!combat.ok) return combat;
-  const uses = createAbilityUses(encounter.value);
+  const uses = createAbilityUses(encounter.value, contentAbilityLimits(content));
   if (!uses.ok) return uses;
   return { ok: true, value: openBattle({ schemaVersion: 1, content, combat: combat.value, uses: uses.value }) };
 }

@@ -144,6 +144,25 @@ test('limits targets to the ability policy declared in content', async ({ page }
   for (const id of ['enemy-1', 'enemy-2', 'ally-1']) await expect(card(id)).toBeDisabled();
 });
 
+test('shows spell charges as pips and keeps cantrips unlimited', async ({ page }) => {
+  await page.goto('/?seed=2');
+  const heal = page.getByRole('button', { name: /^Test Heal/ });
+  const strike = page.getByRole('button', { name: /^Test Strike/ });
+  await expect(heal.locator('.pip')).toHaveCount(3);
+  await expect(heal.locator('.pip.filled')).toHaveCount(3);
+  await expect(heal.locator('.uses-badge')).toHaveText('3');
+  await expect(strike.locator('.pip')).toHaveCount(0);
+  await expect(strike.locator('.uses-badge')).toHaveText('∞');
+  await strike.click();
+  await expect(page.locator('#ability-kind')).toContainText('cantrip');
+  await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+  await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+  await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+  await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+  await heal.click();
+  await expect(page.locator('#ability-kind')).toContainText('3 uses');
+});
+
 test('automates enemy actions, heals through the engine, and keeps ten future turns visible', async ({ page }) => {
   await page.goto('/?seed=2');
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Pass turn', exact: true }).click();

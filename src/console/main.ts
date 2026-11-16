@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 import { createEncounter } from '../combat/createEncounter.js';
 import { createConditionCombat } from '../combat/conditionCombat.js';
 import { createRandomState } from '../combat/random.js';
-import { createAbilityUses } from '../combat/abilityUses.js';
+import { createAbilityUses, contentAbilityLimits } from '../combat/abilityUses.js';
 import { loadContent } from '../content/loadContent.js';
 import type { ConditionResult } from '../combat/conditionCombat.js';
 import { CONSOLE_HELP, runCombatConsole } from './runCombatConsole.js';
@@ -41,7 +41,7 @@ async function main(): Promise<void> {
     const content = value(loadContent(await readFile(path, 'utf8')));
     const encounter = value(createEncounter(content, values.encounter ?? 'test-4v2'));
     snapshot = { schemaVersion: 1, content,
-      combat: value(createConditionCombat(encounter, random)), uses: value(createAbilityUses(encounter)) };
+      combat: value(createConditionCombat(encounter, random)), uses: value(createAbilityUses(encounter, contentAbilityLimits(content))) };
   }
   // Create the iterator immediately: piped lines can otherwise arrive before the consumer subscribes.
   const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });

@@ -234,6 +234,15 @@ function mount(): void {
       const badge = node('b', uses?.remaining === null ? '∞' : String(uses?.remaining ?? 0), 'uses-badge');
       action.append(icon, node('strong', ability.name), badge,
         node('small', `${effects}${states ? ` · ${states}` : ''}`, 'ability-effects'));
+      if (ability.uses !== undefined) {
+        const pips = node('span', '', 'pips');
+        for (let pip = 0; pip < ability.uses; pip++) {
+          const dot = node('i', '', 'pip');
+          if ((uses?.remaining ?? 0) > pip) dot.classList.add('filled');
+          pips.append(dot);
+        }
+        action.append(pips);
+      }
       abilities.append(action);
     }
     while (abilities.children.length < 4) {
@@ -241,7 +250,10 @@ function mount(): void {
     }
     const selected = snapshot.content.abilities.find((ability) => ability.id === selectedAbility);
     element('ability-title').textContent = rescueMode ? 'Rescue' : selected?.name ?? (view.phase === 'player' ? 'Choose an ability' : 'Battle finished');
-    element('ability-kind').textContent = rescueMode ? 'Recovery action' : selected?.effects.every((effect) => effect.type === 'damage') ? 'Attack' : selected ? 'Ability' : 'Awaiting selection';
+    const usage = selected ? (selected.uses === undefined ? 'cantrip' : `${selected.uses} uses`) : '';
+    element('ability-kind').textContent = rescueMode ? 'Recovery action'
+      : selected ? `${selected.effects.every((effect) => effect.type === 'damage') ? 'Attack' : 'Ability'} · ${usage}`
+        : 'Awaiting selection';
     element<HTMLImageElement>('ability-icon').src = rescueMode ? actionIcon('rescue')
       : selected ? abilityIcon(selected.effects.every((effect) => effect.type === 'heal')) : gemIcon();
     element('ability-description').textContent = rescueMode ? 'Restore a downed ally to 25% HP. Once per rescuer per combat; never revives the dead.'

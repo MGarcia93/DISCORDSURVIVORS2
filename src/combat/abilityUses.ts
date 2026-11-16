@@ -1,3 +1,4 @@
+import type { Content } from '../content/types.js';
 import type { EncounterState } from './createEncounter.js';
 import type { ConditionCombat, ConditionResult } from './conditionCombat.js';
 import type { AttackInput, AttackResolution } from './resolveAttack.js';
@@ -55,6 +56,12 @@ export function createAbilityUses(encounter: EncounterState, limits: readonly Ab
     const maxUses = maximums.get(abilityId) ?? null;
     return { actorId: actor.id, abilityId, maxUses, remaining: maxUses };
   }))) };
+}
+
+/** Content-declared charges: abilities with `uses` are spells, the rest are cantrips. */
+export function contentAbilityLimits(content: Content): readonly AbilityLimit[] {
+  return content.abilities.flatMap((ability) => ability.uses === undefined
+    ? [] : [{ abilityId: ability.id, maxUses: ability.uses }]);
 }
 
 /** Prepare an independent ledger; callers publish it only when their action succeeds. */

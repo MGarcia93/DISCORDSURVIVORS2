@@ -16,6 +16,8 @@ export interface AbilityDefinition {
   readonly onHit?: readonly ConditionDefinition[];
   /** Optional for backward compatibility; omitted means 'any', the pre-policy behaviour. */
   readonly target?: AbilityTarget;
+  /** Per-combat charges. Omitted means a cantrip: usable every turn, like a basic attack. */
+  readonly uses?: number;
 }
 
 export type EnemyActionCondition =

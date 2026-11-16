@@ -21,7 +21,9 @@ La composición sigue la referencia visual suministrada: escenario dominante, re
 
 El HUD muestra solo datos reales del contenido y del estado del combate: vida, ataque, defensa, velocidad, condiciones activas y usos restantes de cada habilidad.
 
-La UI está en inglés y se adapta a pantallas estrechas. **Attack** selecciona una habilidad de daño disponible; la ejecución siempre requiere elegir objetivo y confirmar. Cada habilidad declara a quién puede apuntar (`enemy`, `ally`, `self` o `any`): la pantalla deshabilita las figuras ilegales y el motor rechaza el objetivo antes de gastar la acción, los usos o la tirada. **Defend** e **Items** están deshabilitados porque todavía no existen en el motor; no simulan acciones. Se conservan rescate, curación y pasar turno. La referencia no incorpora por sí sola maná, rondas globales ni sus habilidades ilustradas.
+La UI está en inglés y se adapta a pantallas estrechas. **Attack** selecciona una habilidad de daño disponible; la ejecución siempre requiere elegir objetivo y confirmar. Cada habilidad declara a quién puede apuntar (`enemy`, `ally`, `self` o `any`): la pantalla deshabilita las figuras ilegales y el motor rechaza el objetivo antes de gastar la acción, los usos o la tirada.
+
+Las habilidades con `uses` son **spells** con esa cantidad de cargas por combate; las que lo omiten son **cantrips** ilimitados. Las cargas se muestran como puntos bajo el icono y se agotan hasta el próximo combate. **Defend** e **Items** están deshabilitados porque todavía no existen en el motor; no simulan acciones. Se conservan rescate, curación y pasar turno. La referencia no incorpora por sí sola maná, rondas globales ni sus habilidades ilustradas.
 
 No incluye animación compleja, campaña, ajuste de balance ni guardado automático del navegador; guardar/cargar archivos sigue disponible por consola. La previsión no anticipa acciones futuras ni expiraciones de estados. Si los datos requieren más de 1.000 transiciones automáticas sin volver al jugador, la pantalla informa un bloqueo en lugar de colgarse.
 

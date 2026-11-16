@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "abilities": [
     { "id": "test-strike", "name": "Test Strike", "target": "enemy", "effects": [{ "type": "damage", "amount": 3 }] },
-    { "id": "test-heal", "name": "Test Heal", "target": "ally", "effects": [{ "type": "heal", "amount": 2 }] }
+    { "id": "test-heal", "name": "Test Heal", "target": "ally", "uses": 3, "effects": [{ "type": "heal", "amount": 2 }] }
   ],
   "actors": [
     { "id": "test-ally", "name": "Test Ally", "maxHp": 20, "speed": 10, "attackBonus": 3, "defense": 12, "abilityIds": ["test-strike", "test-heal"] },
