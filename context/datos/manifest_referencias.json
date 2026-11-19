@@ -1,0 +1,182 @@
+[
+  {
+    "personaje": "Maxi",
+    "archivo": "referencias/Maxi/maxi_foto_referencia.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "image(20261111-141022).png",
+    "rol": "foto de Maxi, programador",
+    "estado": "referencia",
+    "sha256": "f28d87da407c9e806c8fbc9f9c3b0e580cdd8f90205f0ce34229ce976e759fe0"
+  },
+  {
+    "personaje": "Maxi",
+    "archivo": "referencias/Maxi/maxi_pixel_ds1.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "image(20261111-141043).png",
+    "rol": "versión pixel art de Maxi DS1",
+    "estado": "referencia",
+    "sha256": "a5203455493f5304e3059f7d10055ddaf20c1db226e9f1fa3b292f8510b16d77"
+  },
+  {
+    "personaje": "Maxi",
+    "archivo": "referencias/Maxi/maxi_autognomo_dnd.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "image(20261111-141502).png",
+    "rol": "autognomo original de D&D: metal esférico, núcleo violeta",
+    "estado": "referencia_prioritaria",
+    "sha256": "93a833c3fc46d33189a4f8d92a2d9fa364e502c8b5f6b48ba0965d07ac6e66b6"
+  },
+  {
+    "personaje": "Maxi",
+    "archivo": "referencias/Maxi/maxi_concepto_ds2.png",
+    "fuente": "generada por IA durante la conversación",
+    "archivo_fuente": "a_detailed_game_character_design_sheet_in_a_pixel.png",
+    "rol": "hoja IA autognomo reimaginado con rasgos humanos",
+    "estado": "concepto_no_aprobacion_final",
+    "sha256": "70732ea173188b4b045f0c0bf94f2a7593736085319534931713036776b71b1a"
+  },
+  {
+    "personaje": "Negro",
+    "archivo": "referencias/Negro/negro_foto_real.webp",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34338.jpg",
+    "rol": "foto buzo amarillo; contextura y rostro del Negro",
+    "estado": "referencia_prioritaria",
+    "sha256": "d6cbce637b0ca26f125182314517af370b97cb170806bcba9db019f7d77cc4fe"
+  },
+  {
+    "personaje": "Negro",
+    "archivo": "referencias/Negro/negro_pixel_ds1.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "image(20261111-142925).png",
+    "rol": "sprite de El Negro con anteojos y piercings",
+    "estado": "referencia_prioritaria",
+    "sha256": "708ee7a04fe0e55dfd2d78db9db7a9cd951cdd30ed1631d592510334ce436fd0"
+  },
+  {
+    "personaje": "Negro",
+    "archivo": "referencias/Negro/negro_kenku_dnd.webp",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34335.webp",
+    "rol": "personaje ave/kenku de D&D",
+    "estado": "referencia",
+    "sha256": "cfdbcc9d24d17efedf5809753be61d0fab15c0790fc5be9a9419782ed30f77b4"
+  },
+  {
+    "personaje": "Negro",
+    "archivo": "referencias/Negro/negro_concepto_ds2_ultimo.png",
+    "fuente": "generada por IA durante la conversación",
+    "archivo_fuente": "a_detailed_pixel_art_character_sheet_in_the_same_l.png",
+    "rol": "hoja de diseño con barba reducida; revisar que no se pierda semejanza",
+    "estado": "concepto_ultimo",
+    "sha256": "4aba30fcfd315568c2cbe931f4dcaa7ce8f79a17e15f607b4455ec06a250d176"
+  },
+  {
+    "personaje": "Jhony",
+    "archivo": "referencias/Jhony/jhony_foto_real.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "image(20261111-145055).png",
+    "rol": "foto real de Jhony; piercings barba y anteojos",
+    "estado": "referencia_prioritaria",
+    "sha256": "839f636a5fd298aa675db22f06a010d1d5a0aa0f1b27718bce826400da5fc74c"
+  },
+  {
+    "personaje": "Jhony",
+    "archivo": "referencias/Jhony/jhony_estilizado.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "image(20261111-145101).png",
+    "rol": "retrato estilizado enviado por usuario",
+    "estado": "referencia",
+    "sha256": "4a82ad529a71571b34fa64422388d6d860e0650bee7c7411912489949267633c"
+  },
+  {
+    "personaje": "Jhony",
+    "archivo": "referencias/Jhony/jhony_dnd.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34344.png",
+    "rol": "personaje D&D tatuado robusto, montaña",
+    "estado": "referencia_prioritaria",
+    "sha256": "54b7b9c259d795c7d8181d4f2eb667b09985377ffa745db84e9c39f43d112dab"
+  },
+  {
+    "personaje": "Jhony",
+    "archivo": "referencias/Jhony/jhony_concepto_ds2.png",
+    "fuente": "generada por IA durante la conversación",
+    "archivo_fuente": "a_detailed_comic_pixel_art_character_profile_she.png",
+    "rol": "hoja IA bárbaro/superviviente",
+    "estado": "concepto_no_confirmar_clase",
+    "sha256": "9c1a4509ea340a0805f4dd8570d70382fbeb71c544593b63a363c1948b57c33a"
+  },
+  {
+    "personaje": "Papafrita",
+    "archivo": "referencias/Papafrita/papafrita_foto_real.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34364.png",
+    "rol": "foto real de Papafrita, ropa negra",
+    "estado": "referencia_prioritaria",
+    "sha256": "113c3c16ae5de8169d27ee5a8f08527093b5165ca850beab468b9caa432e11f6"
+  },
+  {
+    "personaje": "Papafrita",
+    "archivo": "referencias/Papafrita/papafrita_pixel_ds1.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34366.png",
+    "rol": "sprite del primer juego y criatura sobre su cabeza",
+    "estado": "referencia",
+    "sha256": "263ddf3cd541f8bada5adc5f27d0184956fb276e0a5030e5b5c9513ef090b6ec"
+  },
+  {
+    "personaje": "Papafrita",
+    "archivo": "referencias/Papafrita/papafrita_enano_bostero_dnd.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34363.png",
+    "rol": "enano bostero D&D, gorra blanca Boca hacha",
+    "estado": "referencia_prioritaria",
+    "sha256": "350f12d3a397269370fcfacba1b3ae65b8b6338720614e0fcfde56ec4cae344a"
+  },
+  {
+    "personaje": "Papafrita",
+    "archivo": "referencias/Papafrita/papafrita_concepto_ds2.png",
+    "fuente": "generada por IA durante la conversación",
+    "archivo_fuente": "a_detailed_pixel_art_game_character_profile_sheet.png",
+    "rol": "hoja pixel art enano bostero",
+    "estado": "concepto",
+    "sha256": "851ad05ccd4c8a73d5d589eda2229fd8bbbbdf9dc2298181cb6a63f0ad8b3fa5"
+  },
+  {
+    "personaje": "Papasito",
+    "archivo": "referencias/Papasito/papasito_foto_real.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34369.png",
+    "rol": "foto real sentado con taza",
+    "estado": "referencia_prioritaria",
+    "sha256": "fe6f0de09cc5edf8fab9fe49ab271b3b92f269096a524f335d1ce9867dd6cd11"
+  },
+  {
+    "personaje": "Papasito",
+    "archivo": "referencias/Papasito/papasito_pixel_ds1.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34368.png",
+    "rol": "sprite realista caricaturizado y chaleco naranja DS1",
+    "estado": "referencia_prioritaria",
+    "sha256": "1448f60ae53a78728d6e295111b0fed9e7811a13f3c18bb6360b4a1da453d17f"
+  },
+  {
+    "personaje": "Papasito",
+    "archivo": "referencias/Papasito/papasito_dnd_referencia.png",
+    "fuente": "aportada por usuario",
+    "archivo_fuente": "34367.png",
+    "rol": "ficha D&D proporcionada en Phandalin, no copiar pelo rubio a cara real",
+    "estado": "referencia_con_advertencia",
+    "sha256": "e49c68da88bfcb1b5e8d5aeaa7c7c15adf1fbde213003f197e347a548ead5fc9"
+  },
+  {
+    "personaje": "Papasito",
+    "archivo": "referencias/Papasito/papasito_concepto_ds2_aasimar_bardo.png",
+    "fuente": "generada por IA durante la conversación",
+    "archivo_fuente": "a_highly_detailed_pixel_art_rpg_character_profile.png",
+    "rol": "última hoja IA, ojos blancos, bardo, capa violeta",
+    "estado": "concepto_actual",
+    "sha256": "7bc2a44644972ce7d715a649aa4007015c37793ce6f428df2cd382b24e1b3efa"
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "game_title": "Discord Survivors 2 - La Campaña Perdida",
+  "design_status": "preproduction / vertical slice",
+  "combat_reference": "Darkest Dungeon (side-view 4-slot party), with DnD-inspired mechanics",
+  "hero_roster_for_prototype": [
+    "negro",
+    "jhony",
+    "papasito",
+    "papafrita"
+  ],
+  "hero_roster_status": "design direction, not all original sheets confirmed",
+  "characters": [
+    {
+      "id": "maxi_programador",
+      "name": "Maxi (programador)",
+      "status": "DnD race confirmed",
+      "race": "Autognome",
+      "class": "pending (arcanist/artificer was AI proposal)",
+      "key_visuals": [
+        "round metal head",
+        "purple optical/core glow",
+        "arcane tech",
+        "grey-and-blue hoodie recognition proposed"
+      ],
+      "do_not_confuse_with": "negro"
+    },
+    {
+      "id": "negro",
+      "name": "Maxi Negro / El Negro",
+      "status": "hybrid Kenku visuals confirmed",
+      "race": "Kenku hybrid for visual adaptation",
+      "class": "pending (rogue/explorer is concept-art suggestion)",
+      "key_visuals": [
+        "yellow hoodie",
+        "glasses",
+        "open normally directed eyes",
+        "rounded stocky belly",
+        "minimal facial hair",
+        "bun",
+        "piercings",
+        "dark feathered cape",
+        "avian taloned feet",
+        "hanging beak mask"
+      ],
+      "key_personality": [
+        "lazy",
+        "otaku",
+        "humorous interruptions"
+      ]
+    },
+    {
+      "id": "jhony",
+      "name": "Jhony",
+      "status": "DnD image supplied; class unverified",
+      "race": "pending (human suggested by AI sheet)",
+      "class": "pending (barbarian suggested by image and AI sheet)",
+      "key_visuals": [
+        "tattooed muscular chest/arms in DnD image",
+        "long hair/braids",
+        "beard",
+        "lip piercing",
+        "mountain survival gear"
+      ],
+      "key_personality": [
+        "tryhard PZ",
+        "metalhead",
+        "anger",
+        "drinks and smokes"
+      ]
+    },
+    {
+      "id": "papafrita",
+      "name": "Papafrita",
+      "status": "DnD dwarf and Boca theme confirmed",
+      "race": "Dwarf",
+      "class": "pending (hunter/collector suggested by AI sheet)",
+      "key_visuals": [
+        "short stout build",
+        "white cap",
+        "beard",
+        "Boca blue and yellow jersey",
+        "fur cape",
+        "fantasy axe"
+      ],
+      "key_personality": [
+        "talkative",
+        "Monster Hunter fan",
+        "collector/completionist",
+        "farms everything"
+      ]
+    },
+    {
+      "id": "papasito",
+      "name": "Papasito",
+      "status": "race+role confirmed via correction",
+      "race": "Aasimar",
+      "class": "Bard / Trovador",
+      "key_visuals": [
+        "short dark hair and rounded face from real photos",
+        "white pupil-less eyes in DnD version",
+        "musical instrument",
+        "purple bard cloak",
+        "orange vest as optional identity cue"
+      ],
+      "key_personality": [
+        "polite Paraguayan",
+        "can sell things",
+        "fond of Tomi",
+        "only insults if genuinely angry"
+      ]
+    },
+    {
+      "id": "solago",
+      "name": "Solago",
+      "status": "DS1 playable; DnD sheet pending",
+      "race": null,
+      "class": null
+    },
+    {
+      "id": "warrior",
+      "name": "Warrior",
+      "status": "DS1 playable; DnD sheet pending",
+      "race": null,
+      "class": null
+    },
+    {
+      "id": "tomi",
+      "name": "Tomi",
+      "status": "narrative DM confirmed",
+      "race": null,
+      "class": "Dungeon Master / programmer"
+    }
+  ]
+}

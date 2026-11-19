@@ -1,0 +1,21 @@
+{
+  "id": "warrior",
+  "name": "Warrior",
+  "race": "Firbolg",
+  "class": "Druida (Círculo de las Esporas)",
+  "role": "Healer principal, control, estados y hongos",
+  "identity": [
+    "Vincha roja, ojos rojizos, pelo oscuro y rasgos firbolg",
+    "Hongos y humo, Jujuy/Pachamama; dice ura",
+    "No usar discapacidad del habla como remate",
+    "Tomi DM adapta el Círculo de las Esporas para que TAMBIÉN CURE",
+    "OJO: documentos anteriores decían Círculo de los Sueños; fueron superados por esta corrección posterior"
+  ],
+  "equipment": [
+    "Bastón con hongos; estilo conceptual, no arma definitiva"
+  ],
+  "image_priority": [
+    "Guerrero Firbolg: Espíritu de Esporas.png"
+  ],
+  "status": "Círculo de Esporas con curación personalizada confirmado en conversación posterior"
+}

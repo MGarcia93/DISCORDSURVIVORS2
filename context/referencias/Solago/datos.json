@@ -1,0 +1,22 @@
+{
+  "id": "solago",
+  "name": "Solago",
+  "race": "Goblin",
+  "class": "Paladín (Juramento de Devoción)",
+  "role": "Tanque, protección, curación secundaria",
+  "identity": [
+    "Petiso y con dos dientes frontales exagerados",
+    "Jermu como broma sobre su juramento (no altera la subclase oficial)",
+    "Stand/mujer con tijeras como efecto especial, no personaje jugable",
+    "Morder, reír y desconcertarse al activar habilidades"
+  ],
+  "equipment": [
+    "Espada",
+    "Escudo",
+    "Armadura de paladín"
+  ],
+  "image_priority": [
+    "Ficha de personaje: Solago, Paladín Goblin(1).png"
+  ],
+  "status": "raza, clase y rol confirmados; habilidades precisas aún por balancear"
+}
