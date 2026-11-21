@@ -26,6 +26,7 @@ export interface Outcome { id: string; blocks: string[]; next?: Target; sequence
 export type EffectCommand = 'setFlag' | 'recordChoice' | 'selectRoute' | 'grantReward' | 'exchangeInventory'
   | 'confirmRest' | 'markConsumed' | 'completeStep' | 'completeStage' | 'completeCampaign';
 export type Cue = CueBase & (
+  | { type: 'scene'; blocks: string[] }
   | { type: 'branch'; condition: Condition; thenBlocks: string[]; elseBlocks: string[]; thenSequence?: string[]; elseSequence?: string[] }
   | { type: 'choice'; options: (Outcome & { label: string; when?: Condition })[] }
   | { type: 'check'; skills: string[]; binding: Binding; outcomes: Outcome[] }
@@ -43,6 +44,7 @@ export interface StoryDocument {
   blocks: StoryBlock[];
   cues: Cue[];
   issues: Issue[];
+  entry?: string[];
 }
 export interface StoryValidation {
   ok: boolean;
@@ -92,7 +94,7 @@ function unique(values: string[], path: string): void {
 export function validateStoryDocument(input: unknown): StoryValidation {
   const pendingIssues: string[] = [];
   try {
-    const doc = object(input, '$', ['schemaVersion', 'id', 'kind', 'title', 'source', 'blocks', 'cues', 'issues']);
+    const doc = object(input, '$', ['schemaVersion', 'id', 'kind', 'title', 'source', 'blocks', 'cues', 'issues'], ['entry']);
     if (doc.schemaVersion !== 1) fail('$.schemaVersion', 'Unsupported story version');
     const documentId = id(doc.id, '$.id');
     enumeration(doc.kind, ['step', 'stage-index', 'global-scene'], '$.kind');
@@ -160,6 +162,7 @@ export function validateStoryDocument(input: unknown): StoryValidation {
       for (const key of entries) if (!cueIds.has(key)) fail(at, `Unknown cue ${key}`);
       graph.set(owner, [...(graph.get(owner) ?? []), ...entries]);
     };
+    if (Object.hasOwn(doc, 'entry')) sequence(doc.entry, '$.entry');
     const condition = (inputCondition: unknown, at: string): void => {
       // Authoring validation never executes trusted application callbacks.
       // Typechecking and behavior tests establish their synchronous boolean contract.
@@ -208,7 +211,10 @@ export function validateStoryDocument(input: unknown): StoryValidation {
       refs(raw.sourceBlocks, `${at}.sourceBlocks`, 1);
       if (Object.hasOwn(raw, 'when')) condition(raw.when, `${at}.when`);
       if (Object.hasOwn(raw, 'sequence')) sequence(raw.sequence, `${at}.sequence`);
-      if (raw.type === 'branch') {
+      if (raw.type === 'scene') {
+        const row = object(raw, at, [...base, 'blocks'], common);
+        refs(row.blocks, `${at}.blocks`, 1);
+      } else if (raw.type === 'branch') {
         const row = object(raw, at, [...base, 'condition', 'thenBlocks', 'elseBlocks'], [...common, 'thenSequence', 'elseSequence']);
         condition(row.condition, `${at}.condition`); refs(row.thenBlocks, `${at}.thenBlocks`); refs(row.elseBlocks, `${at}.elseBlocks`);
         if (Object.hasOwn(row, 'thenSequence')) sequence(row.thenSequence, `${at}.thenSequence`);

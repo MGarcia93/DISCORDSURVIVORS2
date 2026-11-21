@@ -112,4 +112,12 @@ describe('story authoring contract', () => {
     expect(validateStoryDocument({ ...fixture(), cues: [trigger] }).ok).toBe(false);
     expect(validateStoryDocument({ ...fixture(), cues: [{ ...trigger, event: 'turn.ended', sequence: [trigger.id] }] }).ok).toBe(false);
   });
+  it('declares a playable entry sequence separately from source-only blocks', () => {
+    const doc = fixture();
+    doc.cues.push({ id: 'test.scene.opening', type: 'scene', sourceBlocks: ['test.scene.b002'], blocks: ['test.scene.b002'] });
+    doc.entry = ['test.scene.opening'];
+    expect(validateStoryDocument(doc).ok).toBe(true);
+    doc.entry = ['test.scene.missing'];
+    expect(validateStoryDocument(doc).ok).toBe(false);
+  });
 });

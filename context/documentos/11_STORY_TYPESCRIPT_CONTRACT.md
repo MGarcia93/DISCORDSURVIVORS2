@@ -46,10 +46,11 @@ This deliberately does not treat releasing the spectator as defeating it. A runt
 
 ## Document and cue semantics
 
-`StoryDocument` has `schemaVersion`, `id`, `kind`, `title`, `source`, `blocks`, `cues`, `issues`. Stage indexes are metadata, not playable steps. Blocks preserve contiguous original source lines, including final empty lines and original speaker labels. SHA-256 checks reconstruction; integration tests separately compare it against the actual source file.
+`StoryDocument` has `schemaVersion`, `id`, `kind`, `title`, `source`, `blocks`, `cues`, `issues` and optional `entry`. `entry` is an ordered list of local cues for starting a step or global scene. Source blocks alone never imply playback: notes/indexes/alternative branches must not be shown unconditionally. Stage indexes are metadata, not playable steps. Blocks preserve contiguous original source lines, including final empty lines and original speaker labels. SHA-256 checks reconstruction; integration tests separately compare it against the actual source file.
 
 | Cue | Meaning |
 | --- | --- |
+| `scene` | Present the listed dialogue/direction blocks in order; omit source-only author notes |
 | `branch` | Evaluate `condition`; select `thenBlocks`/`elseBlocks` and optional ordered `thenSequence`/`elseSequence` |
 | `choice` | Present authored options, each with optional eligibility callback, blocks, ordered sequence and explicit `next` |
 | `check` | Refer to an actual check binding and declared outcomes; scripted dice jokes stay source blocks |
