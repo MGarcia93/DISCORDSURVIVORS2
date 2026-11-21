@@ -151,16 +151,7 @@ const document = {
       }
     ],
     "cues": [],
-    "issues": [
-      {
-        "id": "c4.s2.index.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
-        "sourceBlocks": [
-          "c4.s2.index.b0001"
-        ]
-      }
-    ]
+    "issues": []
   } satisfies StoryDocument;
 
 export default document;

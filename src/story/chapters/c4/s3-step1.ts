@@ -2492,16 +2492,304 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s3.step1.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s3.step1.last-sector",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step1.b0013",
+          "c4.s3.step1.b0015",
+          "c4.s3.step1.b0017",
+          "c4.s3.step1.b0019",
+          "c4.s3.step1.b0021",
+          "c4.s3.step1.b0023",
+          "c4.s3.step1.b0025",
+          "c4.s3.step1.b0027",
+          "c4.s3.step1.b0029",
+          "c4.s3.step1.b0031",
+          "c4.s3.step1.b0033"
+        ],
         "sourceBlocks": [
-          "c4.s3.step1.b0001"
+          "c4.s3.step1.b0011",
+          "c4.s3.step1.b0013",
+          "c4.s3.step1.b0015"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.temple",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step1.b0039",
+          "c4.s3.step1.b0041",
+          "c4.s3.step1.b0043",
+          "c4.s3.step1.b0045",
+          "c4.s3.step1.b0047",
+          "c4.s3.step1.b0049",
+          "c4.s3.step1.b0051",
+          "c4.s3.step1.b0053",
+          "c4.s3.step1.b0055",
+          "c4.s3.step1.b0057"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step1.b0037",
+          "c4.s3.step1.b0039",
+          "c4.s3.step1.b0041"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.closed-door",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step1.b0063",
+          "c4.s3.step1.b0065",
+          "c4.s3.step1.b0067",
+          "c4.s3.step1.b0069",
+          "c4.s3.step1.b0071",
+          "c4.s3.step1.b0073",
+          "c4.s3.step1.b0075",
+          "c4.s3.step1.b0077"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step1.b0061",
+          "c4.s3.step1.b0063",
+          "c4.s3.step1.b0077"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.exploration",
+        "type": "activity",
+        "activityType": "exploration",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s3.step1.exploration-binding"
+        },
+        "sourceBlocks": [
+          "c4.s3.step1.b0011",
+          "c4.s3.step1.b0013",
+          "c4.s3.step1.b0061"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.rescue-decision",
+        "type": "choice",
+        "options": [
+          {
+            "id": "c4.s3.step1.rescue-secretly",
+            "label": "Intentar abrir la puerta discretamente",
+            "blocks": [
+              "c4.s3.step1.b0083"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s3.step1.b0205"
+            },
+            "sequence": [
+              "c4.s3.step1.rescue-check"
+            ]
+          },
+          {
+            "id": "c4.s3.step1.fight-first",
+            "label": "Enfrentar primero a Nezznar",
+            "blocks": [
+              "c4.s3.step1.b0085"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s3.step1.b0205"
+            }
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s3.step1.b0081",
+          "c4.s3.step1.b0083",
+          "c4.s3.step1.b0085"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.rescue-check",
+        "type": "check",
+        "skills": [
+          "Thieves tools"
+        ],
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s3.step1.rescue-check-binding"
+        },
+        "outcomes": [
+          {
+            "id": "c4.s3.step1.rescue-success",
+            "blocks": [
+              "c4.s3.step1.b0103",
+              "c4.s3.step1.b0105",
+              "c4.s3.step1.b0107",
+              "c4.s3.step1.b0109",
+              "c4.s3.step1.b0111",
+              "c4.s3.step1.b0113",
+              "c4.s3.step1.b0115",
+              "c4.s3.step1.b0117",
+              "c4.s3.step1.b0119",
+              "c4.s3.step1.b0121",
+              "c4.s3.step1.b0123"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s3.step1.b0205"
+            },
+            "sequence": [
+              "c4.s3.step1.gundren-branch",
+              "c4.s3.step1.rescue-summary"
+            ]
+          },
+          {
+            "id": "c4.s3.step1.rescue-failure",
+            "blocks": [
+              "c4.s3.step1.b0159",
+              "c4.s3.step1.b0161",
+              "c4.s3.step1.b0163",
+              "c4.s3.step1.b0165",
+              "c4.s3.step1.b0167",
+              "c4.s3.step1.b0169",
+              "c4.s3.step1.b0171",
+              "c4.s3.step1.b0173",
+              "c4.s3.step1.b0175",
+              "c4.s3.step1.b0177",
+              "c4.s3.step1.b0179",
+              "c4.s3.step1.b0181"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s3.step1.b0205"
+            }
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s3.step1.b0095",
+          "c4.s3.step1.b0097",
+          "c4.s3.step1.b0101"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.gundren-branch",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step1.gundren-outcome"
+        },
+        "thenBlocks": [
+          "c4.s3.step1.b0125",
+          "c4.s3.step1.b0127",
+          "c4.s3.step1.b0129",
+          "c4.s3.step1.b0131"
+        ],
+        "elseBlocks": [
+          "c4.s3.step1.b0133",
+          "c4.s3.step1.b0135",
+          "c4.s3.step1.b0137",
+          "c4.s3.step1.b0139",
+          "c4.s3.step1.b0141"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step1.b0125",
+          "c4.s3.step1.b0133"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.rescue-summary",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step1.b0143",
+          "c4.s3.step1.b0145",
+          "c4.s3.step1.b0147",
+          "c4.s3.step1.b0149",
+          "c4.s3.step1.b0151",
+          "c4.s3.step1.b0153",
+          "c4.s3.step1.b0155"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step1.b0143",
+          "c4.s3.step1.b0145"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.nezznar-front",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step1.b0207",
+          "c4.s3.step1.b0209",
+          "c4.s3.step1.b0211",
+          "c4.s3.step1.b0213",
+          "c4.s3.step1.b0215",
+          "c4.s3.step1.b0217",
+          "c4.s3.step1.b0219",
+          "c4.s3.step1.b0221",
+          "c4.s3.step1.b0223",
+          "c4.s3.step1.b0225",
+          "c4.s3.step1.b0227",
+          "c4.s3.step1.b0229",
+          "c4.s3.step1.b0231",
+          "c4.s3.step1.b0233",
+          "c4.s3.step1.b0235",
+          "c4.s3.step1.b0237",
+          "c4.s3.step1.b0239",
+          "c4.s3.step1.b0241",
+          "c4.s3.step1.b0243",
+          "c4.s3.step1.b0245"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step1.b0205",
+          "c4.s3.step1.b0207",
+          "c4.s3.step1.b0209"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s3.step1.exploration-binding",
+        "category": "binding",
+        "description": "The final mine sector and temple approach are authored as exploration, not combat; no exploration activity identifier or handler exists yet.",
+        "sourceBlocks": [
+          "c4.s3.step1.b0011",
+          "c4.s3.step1.b0061"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.rescue-check-binding",
+        "category": "binding",
+        "description": "Opening Nundro's door is one stealth check resolved once. The source allows thieves' tools or an appropriate magical solution but gives no difficulty or exact tool/ability predicate; none was invented.",
+        "sourceBlocks": [
+          "c4.s3.step1.b0095",
+          "c4.s3.step1.b0097",
+          "c4.s3.step1.b0099",
+          "c4.s3.step1.b0101"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.gundren-outcome",
+        "category": "decision",
+        "description": "Gundren's survival from the Cragmaw Castle outcome has no shared flag key or producer yet; both authored Nundro reactions remain conditional.",
+        "sourceBlocks": [
+          "c4.s3.step1.b0125",
+          "c4.s3.step1.b0133"
+        ]
+      },
+      {
+        "id": "c4.s3.step1.nundro-outcome",
+        "category": "binding",
+        "description": "Nundro is either rescued before the fight or remains a prisoner for later rescue; a discovered attempt also alerts Nezznar. These persistent outcome flags and their producers are pending.",
+        "sourceBlocks": [
+          "c4.s3.step1.b0145",
+          "c4.s3.step1.b0173",
+          "c4.s3.step1.b0195"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s3.step1.last-sector",
+      "c4.s3.step1.temple",
+      "c4.s3.step1.closed-door",
+      "c4.s3.step1.exploration",
+      "c4.s3.step1.rescue-decision",
+      "c4.s3.step1.nezznar-front"
     ]
   } satisfies StoryDocument;
 

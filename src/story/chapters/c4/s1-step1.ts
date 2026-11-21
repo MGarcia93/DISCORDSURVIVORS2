@@ -1692,16 +1692,208 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s1.step1.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s1.step1.exploration",
+        "type": "activity",
+        "activityType": "exploration",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step1.exploration-binding"
+        },
         "sourceBlocks": [
-          "c4.s1.step1.b0001"
+          "c4.s1.step1.b0011",
+          "c4.s1.step1.b0013",
+          "c4.s1.step1.b0015"
+        ]
+      },
+      {
+        "id": "c4.s1.step1.interior",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step1.b0013",
+          "c4.s1.step1.b0015",
+          "c4.s1.step1.b0017",
+          "c4.s1.step1.b0019",
+          "c4.s1.step1.b0021",
+          "c4.s1.step1.b0023",
+          "c4.s1.step1.b0025",
+          "c4.s1.step1.b0027",
+          "c4.s1.step1.b0029",
+          "c4.s1.step1.b0031",
+          "c4.s1.step1.b0033",
+          "c4.s1.step1.b0035",
+          "c4.s1.step1.b0037",
+          "c4.s1.step1.b0039",
+          "c4.s1.step1.b0041",
+          "c4.s1.step1.b0043",
+          "c4.s1.step1.b0045"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step1.b0011",
+          "c4.s1.step1.b0013",
+          "c4.s1.step1.b0015",
+          "c4.s1.step1.b0017"
+        ]
+      },
+      {
+        "id": "c4.s1.step1.dead-dwarf",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step1.b0051",
+          "c4.s1.step1.b0053",
+          "c4.s1.step1.b0055",
+          "c4.s1.step1.b0057",
+          "c4.s1.step1.b0059",
+          "c4.s1.step1.b0061",
+          "c4.s1.step1.b0063",
+          "c4.s1.step1.b0065",
+          "c4.s1.step1.b0067",
+          "c4.s1.step1.b0069",
+          "c4.s1.step1.b0071",
+          "c4.s1.step1.b0073",
+          "c4.s1.step1.b0075",
+          "c4.s1.step1.b0077",
+          "c4.s1.step1.b0079"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step1.b0049",
+          "c4.s1.step1.b0051",
+          "c4.s1.step1.b0053"
+        ]
+      },
+      {
+        "id": "c4.s1.step1.belongings",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step1.b0085",
+          "c4.s1.step1.b0087",
+          "c4.s1.step1.b0089"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step1.b0083",
+          "c4.s1.step1.b0085",
+          "c4.s1.step1.b0087"
+        ]
+      },
+      {
+        "id": "c4.s1.step1.gundren-branch",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step1.gundren-outcome"
+        },
+        "thenBlocks": [
+          "c4.s1.step1.b0091",
+          "c4.s1.step1.b0093",
+          "c4.s1.step1.b0095"
+        ],
+        "elseBlocks": [
+          "c4.s1.step1.b0097",
+          "c4.s1.step1.b0099",
+          "c4.s1.step1.b0101"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step1.b0091",
+          "c4.s1.step1.b0097"
+        ]
+      },
+      {
+        "id": "c4.s1.step1.both-cases",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step1.b0103",
+          "c4.s1.step1.b0105",
+          "c4.s1.step1.b0107",
+          "c4.s1.step1.b0109",
+          "c4.s1.step1.b0111"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step1.b0103",
+          "c4.s1.step1.b0105",
+          "c4.s1.step1.b0111"
+        ]
+      },
+      {
+        "id": "c4.s1.step1.well",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step1.b0117",
+          "c4.s1.step1.b0119",
+          "c4.s1.step1.b0121",
+          "c4.s1.step1.b0123",
+          "c4.s1.step1.b0125",
+          "c4.s1.step1.b0127",
+          "c4.s1.step1.b0129",
+          "c4.s1.step1.b0131",
+          "c4.s1.step1.b0133",
+          "c4.s1.step1.b0135",
+          "c4.s1.step1.b0137",
+          "c4.s1.step1.b0139",
+          "c4.s1.step1.b0141",
+          "c4.s1.step1.b0143",
+          "c4.s1.step1.b0145",
+          "c4.s1.step1.b0147",
+          "c4.s1.step1.b0149"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step1.b0115",
+          "c4.s1.step1.b0117",
+          "c4.s1.step1.b0119"
+        ]
+      },
+      {
+        "id": "c4.s1.step1.summary",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step1.b0155",
+          "c4.s1.step1.b0157",
+          "c4.s1.step1.b0159",
+          "c4.s1.step1.b0161",
+          "c4.s1.step1.b0163",
+          "c4.s1.step1.b0165",
+          "c4.s1.step1.b0167",
+          "c4.s1.step1.b0169",
+          "c4.s1.step1.b0171",
+          "c4.s1.step1.b0173",
+          "c4.s1.step1.b0175"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step1.b0153",
+          "c4.s1.step1.b0155",
+          "c4.s1.step1.b0157"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s1.step1.exploration-binding",
+        "category": "binding",
+        "description": "The camp and well node is authored as exploration with no combat, but it has no exploration activity identifier or handler yet.",
+        "sourceBlocks": [
+          "c4.s1.step1.b0013",
+          "c4.s1.step1.b0169"
+        ]
+      },
+      {
+        "id": "c4.s1.step1.gundren-outcome",
+        "category": "decision",
+        "description": "Gundren's survival from the Cragmaw Castle outcome has no shared flag key or producer yet; both authored belongings variants remain conditional.",
+        "sourceBlocks": [
+          "c4.s1.step1.b0091",
+          "c4.s1.step1.b0097"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s1.step1.exploration",
+      "c4.s1.step1.interior",
+      "c4.s1.step1.dead-dwarf",
+      "c4.s1.step1.belongings",
+      "c4.s1.step1.gundren-branch",
+      "c4.s1.step1.both-cases",
+      "c4.s1.step1.well",
+      "c4.s1.step1.summary"
     ]
   } satisfies StoryDocument;
 

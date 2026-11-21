@@ -2525,16 +2525,438 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s1.step5.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s1.step5.office",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step5.b0013",
+          "c4.s1.step5.b0015",
+          "c4.s1.step5.b0017",
+          "c4.s1.step5.b0019",
+          "c4.s1.step5.b0021",
+          "c4.s1.step5.b0023",
+          "c4.s1.step5.b0025",
+          "c4.s1.step5.b0027",
+          "c4.s1.step5.b0029",
+          "c4.s1.step5.b0031",
+          "c4.s1.step5.b0033",
+          "c4.s1.step5.b0035",
+          "c4.s1.step5.b0037",
+          "c4.s1.step5.b0039",
+          "c4.s1.step5.b0041",
+          "c4.s1.step5.b0043"
+        ],
         "sourceBlocks": [
-          "c4.s1.step5.b0001"
+          "c4.s1.step5.b0011",
+          "c4.s1.step5.b0013",
+          "c4.s1.step5.b0015"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.documents",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step5.b0049",
+          "c4.s1.step5.b0051",
+          "c4.s1.step5.b0053",
+          "c4.s1.step5.b0055",
+          "c4.s1.step5.b0057",
+          "c4.s1.step5.b0059",
+          "c4.s1.step5.b0061",
+          "c4.s1.step5.b0063",
+          "c4.s1.step5.b0065",
+          "c4.s1.step5.b0067",
+          "c4.s1.step5.b0069",
+          "c4.s1.step5.b0071",
+          "c4.s1.step5.b0073",
+          "c4.s1.step5.b0075"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step5.b0047",
+          "c4.s1.step5.b0049"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.chest",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step5.b0081",
+          "c4.s1.step5.b0083",
+          "c4.s1.step5.b0085",
+          "c4.s1.step5.b0087",
+          "c4.s1.step5.b0089",
+          "c4.s1.step5.b0091",
+          "c4.s1.step5.b0093",
+          "c4.s1.step5.b0095",
+          "c4.s1.step5.b0097",
+          "c4.s1.step5.b0099",
+          "c4.s1.step5.b0101",
+          "c4.s1.step5.b0103",
+          "c4.s1.step5.b0105",
+          "c4.s1.step5.b0107"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step5.b0079",
+          "c4.s1.step5.b0081",
+          "c4.s1.step5.b0083"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.chest-choice",
+        "type": "choice",
+        "options": [
+          {
+            "id": "c4.s1.step5.try-open",
+            "label": "Intentar abrir el cofre",
+            "blocks": [
+              "c4.s1.step5.b0103",
+              "c4.s1.step5.b0105",
+              "c4.s1.step5.b0107"
+            ],
+            "when": {
+              "op": "pending",
+              "issueId": "c4.s1.step5.chest-eligibility"
+            },
+            "next": {
+              "kind": "block",
+              "id": "c4.s1.step5.b0109"
+            },
+            "sequence": [
+              "c4.s1.step5.chest-check"
+            ]
+          },
+          {
+            "id": "c4.s1.step5.leave-closed",
+            "label": "Dejar el cofre cerrado",
+            "blocks": [
+              "c4.s1.step5.b0107"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s1.step5.b0137"
+            }
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s1.step5.b0099",
+          "c4.s1.step5.b0101",
+          "c4.s1.step5.b0107"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.chest-check",
+        "type": "check",
+        "skills": [
+          "Thieves tools"
+        ],
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step5.chest-check-binding"
+        },
+        "outcomes": [
+          {
+            "id": "c4.s1.step5.chest-open",
+            "blocks": [
+              "c4.s1.step5.b0109",
+              "c4.s1.step5.b0111",
+              "c4.s1.step5.b0113",
+              "c4.s1.step5.b0115",
+              "c4.s1.step5.b0117",
+              "c4.s1.step5.b0119",
+              "c4.s1.step5.b0121",
+              "c4.s1.step5.b0123",
+              "c4.s1.step5.b0125",
+              "c4.s1.step5.b0127",
+              "c4.s1.step5.b0129",
+              "c4.s1.step5.b0131",
+              "c4.s1.step5.b0133"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s1.step5.b0137"
+            },
+            "sequence": [
+              "c4.s1.step5.chest-reward"
+            ]
+          },
+          {
+            "id": "c4.s1.step5.chest-stays-closed",
+            "blocks": [
+              "c4.s1.step5.b0107"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s1.step5.b0137"
+            }
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s1.step5.b0097",
+          "c4.s1.step5.b0103"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.chest-reward",
+        "type": "effect",
+        "command": "grantReward",
+        "parameters": {
+          "copper": 600,
+          "silver": 180,
+          "electrum": 90,
+          "gold": 60
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step5.chest-reward-handler"
+        },
+        "sourceBlocks": [
+          "c4.s1.step5.b0129",
+          "c4.s1.step5.b0131"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.warehouse",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step5.b0139",
+          "c4.s1.step5.b0141",
+          "c4.s1.step5.b0143",
+          "c4.s1.step5.b0145",
+          "c4.s1.step5.b0147",
+          "c4.s1.step5.b0149",
+          "c4.s1.step5.b0151",
+          "c4.s1.step5.b0153",
+          "c4.s1.step5.b0155",
+          "c4.s1.step5.b0157",
+          "c4.s1.step5.b0159",
+          "c4.s1.step5.b0161",
+          "c4.s1.step5.b0163",
+          "c4.s1.step5.b0165",
+          "c4.s1.step5.b0167",
+          "c4.s1.step5.b0169"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step5.b0137",
+          "c4.s1.step5.b0139",
+          "c4.s1.step5.b0169"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.pause",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step5.b0175",
+          "c4.s1.step5.b0177",
+          "c4.s1.step5.b0179",
+          "c4.s1.step5.b0181",
+          "c4.s1.step5.b0183",
+          "c4.s1.step5.b0185",
+          "c4.s1.step5.b0187",
+          "c4.s1.step5.b0189",
+          "c4.s1.step5.b0191",
+          "c4.s1.step5.b0193",
+          "c4.s1.step5.b0195",
+          "c4.s1.step5.b0197",
+          "c4.s1.step5.b0199",
+          "c4.s1.step5.b0201",
+          "c4.s1.step5.b0203"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step5.b0173",
+          "c4.s1.step5.b0175"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.stage-rest",
+        "type": "activity",
+        "activityType": "rest",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step5.stage1-rest"
+        },
+        "sourceBlocks": [
+          "c4.s1.step5.b0207",
+          "c4.s1.step5.b0209",
+          "c4.s1.step5.b0211",
+          "c4.s1.step5.b0232"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.confirm-rest",
+        "type": "effect",
+        "command": "confirmRest",
+        "parameters": {
+          "restId": "c4.s1.stage-rest"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step5.stage1-rest"
+        },
+        "sourceBlocks": [
+          "c4.s1.step5.b0232",
+          "c4.s1.step5.b0234",
+          "c4.s1.step5.b0235",
+          "c4.s1.step5.b0236",
+          "c4.s1.step5.b0237"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.stage-summary",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step5.b0209",
+          "c4.s1.step5.b0211",
+          "c4.s1.step5.b0213",
+          "c4.s1.step5.b0214",
+          "c4.s1.step5.b0215",
+          "c4.s1.step5.b0216",
+          "c4.s1.step5.b0218",
+          "c4.s1.step5.b0219",
+          "c4.s1.step5.b0220",
+          "c4.s1.step5.b0221",
+          "c4.s1.step5.b0222",
+          "c4.s1.step5.b0223",
+          "c4.s1.step5.b0224",
+          "c4.s1.step5.b0226",
+          "c4.s1.step5.b0227",
+          "c4.s1.step5.b0228",
+          "c4.s1.step5.b0229",
+          "c4.s1.step5.b0230",
+          "c4.s1.step5.b0232",
+          "c4.s1.step5.b0234",
+          "c4.s1.step5.b0235",
+          "c4.s1.step5.b0236",
+          "c4.s1.step5.b0237",
+          "c4.s1.step5.b0238",
+          "c4.s1.step5.b0240"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step5.b0207",
+          "c4.s1.step5.b0209",
+          "c4.s1.step5.b0211"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.complete-stage",
+        "type": "effect",
+        "command": "completeStage",
+        "parameters": {
+          "stageId": "c4.s1"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step5.stage-transition"
+        },
+        "sourceBlocks": [
+          "c4.s1.step5.b0211",
+          "c4.s1.step5.b0240"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.complete-step",
+        "type": "effect",
+        "command": "completeStep",
+        "parameters": {
+          "nextDocument": "c4.s2.step1"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step5.stage-transition"
+        },
+        "sourceBlocks": [
+          "c4.s1.step5.b0240",
+          "c4.s1.step5.b0264"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.closing-cinematic",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step5.b0246",
+          "c4.s1.step5.b0248",
+          "c4.s1.step5.b0250",
+          "c4.s1.step5.b0252",
+          "c4.s1.step5.b0254",
+          "c4.s1.step5.b0256",
+          "c4.s1.step5.b0258",
+          "c4.s1.step5.b0260",
+          "c4.s1.step5.b0262",
+          "c4.s1.step5.b0263",
+          "c4.s1.step5.b0264",
+          "c4.s1.step5.b0266"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step5.b0244",
+          "c4.s1.step5.b0246",
+          "c4.s1.step5.b0264"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s1.step5.chest-eligibility",
+        "category": "decision",
+        "description": "The optional chest allows a living hero with thieves' tools or an appropriate tool or ability to try. The exact eligible-hero and tool predicates are unresolved, including the Negro-alive and Negro-dead branches.",
+        "sourceBlocks": [
+          "c4.s1.step5.b0103",
+          "c4.s1.step5.b0105",
+          "c4.s1.step5.b0107"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.chest-check-binding",
+        "category": "binding",
+        "description": "The chest check has no authored difficulty or skill-check binding. The source names thieves' tools and an appropriate magical solution; no DC or magic-specific rule was invented.",
+        "sourceBlocks": [
+          "c4.s1.step5.b0097",
+          "c4.s1.step5.b0103"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.chest-reward-handler",
+        "category": "binding",
+        "description": "The authored chest reward is 600 copper, 180 silver, 90 electrum and 60 gold into the shared inventory. The grant and inventory transaction handlers are not implemented.",
+        "sourceBlocks": [
+          "c4.s1.step5.b0129",
+          "c4.s1.step5.b0131"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.stage1-rest",
+        "category": "binding",
+        "description": "The mandatory end-of-stage rest has no authored rest identifier or confirmRest handler yet. Authored recovery: living heroes recover life and abilities, spent consumables and dead sheets do not.",
+        "sourceBlocks": [
+          "c4.s1.step5.b0232",
+          "c4.s1.step5.b0234",
+          "c4.s1.step5.b0235",
+          "c4.s1.step5.b0236",
+          "c4.s1.step5.b0237"
+        ]
+      },
+      {
+        "id": "c4.s1.step5.stage-transition",
+        "category": "binding",
+        "description": "Stage 1 completion and the cross-document handoff to c4.s2.step1 are authored, but completeStage/completeStep handlers are not implemented.",
+        "sourceBlocks": [
+          "c4.s1.step5.b0240",
+          "c4.s1.step5.b0264"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s1.step5.office",
+      "c4.s1.step5.documents",
+      "c4.s1.step5.chest",
+      "c4.s1.step5.chest-choice",
+      "c4.s1.step5.warehouse",
+      "c4.s1.step5.pause",
+      "c4.s1.step5.stage-rest",
+      "c4.s1.step5.confirm-rest",
+      "c4.s1.step5.stage-summary",
+      "c4.s1.step5.complete-stage",
+      "c4.s1.step5.complete-step",
+      "c4.s1.step5.closing-cinematic"
     ]
   } satisfies StoryDocument;
 

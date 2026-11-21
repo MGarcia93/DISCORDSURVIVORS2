@@ -1836,16 +1836,227 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s2.step2.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s2.step2.voices",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step2.b0013",
+          "c4.s2.step2.b0015",
+          "c4.s2.step2.b0017",
+          "c4.s2.step2.b0019",
+          "c4.s2.step2.b0021",
+          "c4.s2.step2.b0023",
+          "c4.s2.step2.b0025",
+          "c4.s2.step2.b0027",
+          "c4.s2.step2.b0029",
+          "c4.s2.step2.b0031",
+          "c4.s2.step2.b0033",
+          "c4.s2.step2.b0035"
+        ],
         "sourceBlocks": [
-          "c4.s2.step2.b0001"
+          "c4.s2.step2.b0011",
+          "c4.s2.step2.b0013",
+          "c4.s2.step2.b0015"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.soldiers",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step2.b0041",
+          "c4.s2.step2.b0043",
+          "c4.s2.step2.b0045",
+          "c4.s2.step2.b0047",
+          "c4.s2.step2.b0049",
+          "c4.s2.step2.b0051",
+          "c4.s2.step2.b0053",
+          "c4.s2.step2.b0055",
+          "c4.s2.step2.b0057",
+          "c4.s2.step2.b0059",
+          "c4.s2.step2.b0061",
+          "c4.s2.step2.b0063",
+          "c4.s2.step2.b0065",
+          "c4.s2.step2.b0067",
+          "c4.s2.step2.b0069",
+          "c4.s2.step2.b0071"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step2.b0039",
+          "c4.s2.step2.b0041",
+          "c4.s2.step2.b0045"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.bugbear-combat",
+        "type": "activity",
+        "activityType": "combat",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step2.bugbear-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s2.step2.b0075",
+          "c4.s2.step2.b0077",
+          "c4.s2.step2.b0078"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.solago-veteran",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step2.b0102",
+          "c4.s2.step2.b0104",
+          "c4.s2.step2.b0106",
+          "c4.s2.step2.b0108",
+          "c4.s2.step2.b0110"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step2.b0100",
+          "c4.s2.step2.b0102"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.inspiration-critical",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step2.inspiration-critical-provenance"
+        },
+        "blocks": [
+          "c4.s2.step2.b0116"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step2.b0114",
+          "c4.s2.step2.b0116"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.after-combat",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step2.b0122",
+          "c4.s2.step2.b0124",
+          "c4.s2.step2.b0126",
+          "c4.s2.step2.b0128",
+          "c4.s2.step2.b0130",
+          "c4.s2.step2.b0132",
+          "c4.s2.step2.b0134",
+          "c4.s2.step2.b0136",
+          "c4.s2.step2.b0138",
+          "c4.s2.step2.b0140",
+          "c4.s2.step2.b0142",
+          "c4.s2.step2.b0144",
+          "c4.s2.step2.b0145",
+          "c4.s2.step2.b0146",
+          "c4.s2.step2.b0148"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step2.b0120",
+          "c4.s2.step2.b0122",
+          "c4.s2.step2.b0140"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.veteran-loot",
+        "type": "effect",
+        "command": "grantReward",
+        "parameters": {
+          "copper": 15,
+          "electrum": 13,
+          "potionOfVitality": 1
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step2.veteran-loot-handler"
+        },
+        "sourceBlocks": [
+          "c4.s2.step2.b0144",
+          "c4.s2.step2.b0145",
+          "c4.s2.step2.b0146",
+          "c4.s2.step2.b0148"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.foundry-road",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step2.b0154",
+          "c4.s2.step2.b0156",
+          "c4.s2.step2.b0158",
+          "c4.s2.step2.b0160",
+          "c4.s2.step2.b0162",
+          "c4.s2.step2.b0164",
+          "c4.s2.step2.b0166",
+          "c4.s2.step2.b0168",
+          "c4.s2.step2.b0170",
+          "c4.s2.step2.b0172",
+          "c4.s2.step2.b0174"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step2.b0152",
+          "c4.s2.step2.b0154",
+          "c4.s2.step2.b0172"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s2.step2.bugbear-encounter",
+        "category": "binding",
+        "description": "The three bugbears plus veteran combat has no authored encounter identifier or combat handler binding yet.",
+        "sourceBlocks": [
+          "c4.s2.step2.b0075",
+          "c4.s2.step2.b0078",
+          "c4.s2.step2.b0079"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed attacker, target, action and ability bindings that the combat engine does not publish yet.",
+        "sourceBlocks": [
+          "c4.s2.step2.b0098",
+          "c4.s2.step2.b0100"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.inspiration-critical-provenance",
+        "category": "binding",
+        "description": "The authored critical hit boosted by Papasito's Bardic Inspiration requires buff-provenance and critical-result facts. The current event contract has no producer for that provenance, so no trigger condition was guessed.",
+        "sourceBlocks": [
+          "c4.s2.step2.b0114",
+          "c4.s2.step2.b0116"
+        ]
+      },
+      {
+        "id": "c4.s2.step2.veteran-loot-handler",
+        "category": "binding",
+        "description": "The authored veteran loot is 15 copper, 13 electrum and one potion of vitality. The reward and inventory handlers are not implemented.",
+        "sourceBlocks": [
+          "c4.s2.step2.b0144",
+          "c4.s2.step2.b0145",
+          "c4.s2.step2.b0146"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s2.step2.voices",
+      "c4.s2.step2.soldiers",
+      "c4.s2.step2.bugbear-combat",
+      "c4.s2.step2.after-combat",
+      "c4.s2.step2.veteran-loot",
+      "c4.s2.step2.foundry-road"
     ]
   } satisfies StoryDocument;
 

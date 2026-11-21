@@ -2679,16 +2679,301 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s1.step3.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s1.step3.battle-remains",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step3.b0013",
+          "c4.s1.step3.b0015",
+          "c4.s1.step3.b0017",
+          "c4.s1.step3.b0019",
+          "c4.s1.step3.b0021",
+          "c4.s1.step3.b0023",
+          "c4.s1.step3.b0025",
+          "c4.s1.step3.b0027",
+          "c4.s1.step3.b0029",
+          "c4.s1.step3.b0031",
+          "c4.s1.step3.b0033",
+          "c4.s1.step3.b0035",
+          "c4.s1.step3.b0037",
+          "c4.s1.step3.b0039"
+        ],
         "sourceBlocks": [
-          "c4.s1.step3.b0001"
+          "c4.s1.step3.b0011",
+          "c4.s1.step3.b0013",
+          "c4.s1.step3.b0015"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.ceiling",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step3.b0045",
+          "c4.s1.step3.b0047",
+          "c4.s1.step3.b0049",
+          "c4.s1.step3.b0051",
+          "c4.s1.step3.b0053",
+          "c4.s1.step3.b0055",
+          "c4.s1.step3.b0057",
+          "c4.s1.step3.b0059",
+          "c4.s1.step3.b0061",
+          "c4.s1.step3.b0063",
+          "c4.s1.step3.b0065",
+          "c4.s1.step3.b0067",
+          "c4.s1.step3.b0069",
+          "c4.s1.step3.b0071",
+          "c4.s1.step3.b0073",
+          "c4.s1.step3.b0075",
+          "c4.s1.step3.b0077",
+          "c4.s1.step3.b0079",
+          "c4.s1.step3.b0081",
+          "c4.s1.step3.b0083",
+          "c4.s1.step3.b0085"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step3.b0043",
+          "c4.s1.step3.b0045",
+          "c4.s1.step3.b0085"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.stirge-combat",
+        "type": "activity",
+        "activityType": "combat",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step3.stirge-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s1.step3.b0089",
+          "c4.s1.step3.b0091",
+          "c4.s1.step3.b0092"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.stirge-negro",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step3.b0117",
+          "c4.s1.step3.b0119",
+          "c4.s1.step3.b0121",
+          "c4.s1.step3.b0123",
+          "c4.s1.step3.b0125",
+          "c4.s1.step3.b0127"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step3.b0115",
+          "c4.s1.step3.b0117"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.stirge-papafrita",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step3.b0133",
+          "c4.s1.step3.b0135",
+          "c4.s1.step3.b0137",
+          "c4.s1.step3.b0139",
+          "c4.s1.step3.b0141"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step3.b0131",
+          "c4.s1.step3.b0133"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.solago-damage",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step3.b0147",
+          "c4.s1.step3.b0149",
+          "c4.s1.step3.b0151",
+          "c4.s1.step3.b0153",
+          "c4.s1.step3.b0155"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step3.b0145",
+          "c4.s1.step3.b0147"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.jhony-defeat",
+        "type": "trigger",
+        "event": "actor.defeated",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step3.b0161",
+          "c4.s1.step3.b0163",
+          "c4.s1.step3.b0165"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step3.b0159",
+          "c4.s1.step3.b0161"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.papasito-inspiration",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step3.b0171",
+          "c4.s1.step3.b0173",
+          "c4.s1.step3.b0175"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step3.b0169",
+          "c4.s1.step3.b0171"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.warrior-heal",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step3.b0181",
+          "c4.s1.step3.b0183"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step3.b0179",
+          "c4.s1.step3.b0181"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.maxi-defeat",
+        "type": "trigger",
+        "event": "actor.defeated",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step3.b0189",
+          "c4.s1.step3.b0191"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step3.b0187",
+          "c4.s1.step3.b0189"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.after-combat",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step3.b0197",
+          "c4.s1.step3.b0199",
+          "c4.s1.step3.b0201",
+          "c4.s1.step3.b0203",
+          "c4.s1.step3.b0205",
+          "c4.s1.step3.b0207",
+          "c4.s1.step3.b0209",
+          "c4.s1.step3.b0211",
+          "c4.s1.step3.b0213",
+          "c4.s1.step3.b0215",
+          "c4.s1.step3.b0217"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step3.b0195",
+          "c4.s1.step3.b0197",
+          "c4.s1.step3.b0199"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.guard-room",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step3.b0223",
+          "c4.s1.step3.b0225",
+          "c4.s1.step3.b0227",
+          "c4.s1.step3.b0229",
+          "c4.s1.step3.b0231",
+          "c4.s1.step3.b0233",
+          "c4.s1.step3.b0235",
+          "c4.s1.step3.b0237",
+          "c4.s1.step3.b0239",
+          "c4.s1.step3.b0241",
+          "c4.s1.step3.b0243",
+          "c4.s1.step3.b0245",
+          "c4.s1.step3.b0247",
+          "c4.s1.step3.b0249",
+          "c4.s1.step3.b0251",
+          "c4.s1.step3.b0253",
+          "c4.s1.step3.b0255",
+          "c4.s1.step3.b0257"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step3.b0221",
+          "c4.s1.step3.b0223",
+          "c4.s1.step3.b0257"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s1.step3.stirge-encounter",
+        "category": "binding",
+        "description": "The four-stirge combat has no authored encounter identifier or combat handler binding yet.",
+        "sourceBlocks": [
+          "c4.s1.step3.b0089",
+          "c4.s1.step3.b0092"
+        ]
+      },
+      {
+        "id": "c4.s1.step3.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed attacker, target, action and defeat bindings that the combat engine does not publish yet; each authored variant is once per encounter.",
+        "sourceBlocks": [
+          "c4.s1.step3.b0113",
+          "c4.s1.step3.b0115"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s1.step3.battle-remains",
+      "c4.s1.step3.ceiling",
+      "c4.s1.step3.stirge-combat",
+      "c4.s1.step3.after-combat",
+      "c4.s1.step3.guard-room"
     ]
   } satisfies StoryDocument;
 

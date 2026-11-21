@@ -2971,16 +2971,487 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s3.step3.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s3.step3.abandoning-cave",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step3.b0013",
+          "c4.s3.step3.b0015",
+          "c4.s3.step3.b0017",
+          "c4.s3.step3.b0019",
+          "c4.s3.step3.b0021",
+          "c4.s3.step3.b0023",
+          "c4.s3.step3.b0025",
+          "c4.s3.step3.b0027",
+          "c4.s3.step3.b0029",
+          "c4.s3.step3.b0031",
+          "c4.s3.step3.b0033",
+          "c4.s3.step3.b0035",
+          "c4.s3.step3.b0037"
+        ],
         "sourceBlocks": [
-          "c4.s3.step3.b0001"
+          "c4.s3.step3.b0011",
+          "c4.s3.step3.b0013",
+          "c4.s3.step3.b0015"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.gundren-return",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step3.gundren-outcome"
+        },
+        "thenBlocks": [
+          "c4.s3.step3.b0043",
+          "c4.s3.step3.b0045",
+          "c4.s3.step3.b0047",
+          "c4.s3.step3.b0049",
+          "c4.s3.step3.b0051",
+          "c4.s3.step3.b0053",
+          "c4.s3.step3.b0055",
+          "c4.s3.step3.b0057",
+          "c4.s3.step3.b0059",
+          "c4.s3.step3.b0061",
+          "c4.s3.step3.b0063",
+          "c4.s3.step3.b0065",
+          "c4.s3.step3.b0067",
+          "c4.s3.step3.b0069"
+        ],
+        "elseBlocks": [
+          "c4.s3.step3.b0073",
+          "c4.s3.step3.b0075",
+          "c4.s3.step3.b0077",
+          "c4.s3.step3.b0079",
+          "c4.s3.step3.b0081",
+          "c4.s3.step3.b0083",
+          "c4.s3.step3.b0085",
+          "c4.s3.step3.b0087",
+          "c4.s3.step3.b0089"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0041",
+          "c4.s3.step3.b0043",
+          "c4.s3.step3.b0073"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.phandalin",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step3.b0095",
+          "c4.s3.step3.b0097",
+          "c4.s3.step3.b0099",
+          "c4.s3.step3.b0101"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0093",
+          "c4.s3.step3.b0095",
+          "c4.s3.step3.b0101"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.gundren-future",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step3.gundren-outcome"
+        },
+        "thenBlocks": [
+          "c4.s3.step3.b0103",
+          "c4.s3.step3.b0105"
+        ],
+        "elseBlocks": [
+          "c4.s3.step3.b0107",
+          "c4.s3.step3.b0109"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0103",
+          "c4.s3.step3.b0107"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.nezznar-fate",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step3.nezznar-fate-flags"
+        },
+        "thenBlocks": [
+          "c4.s3.step3.b0111",
+          "c4.s3.step3.b0113"
+        ],
+        "elseBlocks": [
+          "c4.s3.step3.b0115",
+          "c4.s3.step3.b0117"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0111",
+          "c4.s3.step3.b0115"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.spectator-future",
+        "type": "branch",
+        "condition": (context) =>
+          context.flags['c4.spectator.defeated'] === true || context.flags['c4.spectator.released'] === true,
+        "thenBlocks": [
+          "c4.s3.step3.b0123",
+          "c4.s3.step3.b0125"
+        ],
+        "elseBlocks": [
+          "c4.s3.step3.b0119",
+          "c4.s3.step3.b0121"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0119",
+          "c4.s3.step3.b0123"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.harbin-reward",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step3.harbin-reward-flags"
+        },
+        "thenBlocks": [
+          "c4.s3.step3.b0131",
+          "c4.s3.step3.b0133",
+          "c4.s3.step3.b0135",
+          "c4.s3.step3.b0137",
+          "c4.s3.step3.b0139"
+        ],
+        "elseBlocks": [],
+        "thenSequence": [
+          "c4.s3.step3.harbin-flag"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0131",
+          "c4.s3.step3.b0133"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.harbin-flag",
+        "type": "effect",
+        "command": "setFlag",
+        "parameters": {
+          "flag": "harbin_recompensa_cobrada",
+          "value": true
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s3.step3.harbin-reward-flags"
+        },
+        "sourceBlocks": [
+          "c4.s3.step3.b0137"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.mirna-collar",
+        "type": "branch",
+        "condition": (context) => context.flags['thundertree_collar_recogido'] === true,
+        "thenBlocks": [
+          "c4.s3.step3.b0141",
+          "c4.s3.step3.b0143"
+        ],
+        "elseBlocks": [],
+        "sourceBlocks": [
+          "c4.s3.step3.b0141",
+          "c4.s3.step3.b0143"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.campaign-end",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step3.b0151",
+          "c4.s3.step3.b0153",
+          "c4.s3.step3.b0155",
+          "c4.s3.step3.b0157",
+          "c4.s3.step3.b0159",
+          "c4.s3.step3.b0161",
+          "c4.s3.step3.b0163",
+          "c4.s3.step3.b0165",
+          "c4.s3.step3.b0167",
+          "c4.s3.step3.b0169",
+          "c4.s3.step3.b0171",
+          "c4.s3.step3.b0173",
+          "c4.s3.step3.b0175",
+          "c4.s3.step3.b0177",
+          "c4.s3.step3.b0179"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0149",
+          "c4.s3.step3.b0151",
+          "c4.s3.step3.b0153"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.stage-rest",
+        "type": "activity",
+        "activityType": "rest",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s3.step3.stage3-rest"
+        },
+        "sourceBlocks": [
+          "c4.s3.step3.b0183",
+          "c4.s3.step3.b0185",
+          "c4.s3.step3.b0197"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.confirm-rest",
+        "type": "effect",
+        "command": "confirmRest",
+        "parameters": {
+          "restId": "c4.s3.stage-rest"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s3.step3.stage3-rest"
+        },
+        "sourceBlocks": [
+          "c4.s3.step3.b0197",
+          "c4.s3.step3.b0198",
+          "c4.s3.step3.b0199",
+          "c4.s3.step3.b0200"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.stage-summary",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step3.b0185",
+          "c4.s3.step3.b0187",
+          "c4.s3.step3.b0189",
+          "c4.s3.step3.b0191",
+          "c4.s3.step3.b0193",
+          "c4.s3.step3.b0195",
+          "c4.s3.step3.b0197",
+          "c4.s3.step3.b0198",
+          "c4.s3.step3.b0199",
+          "c4.s3.step3.b0200",
+          "c4.s3.step3.b0202"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0183",
+          "c4.s3.step3.b0185",
+          "c4.s3.step3.b0187"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.complete-stage",
+        "type": "effect",
+        "command": "completeStage",
+        "parameters": {
+          "stageId": "c4.s3"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s3.step3.campaign-completion"
+        },
+        "sourceBlocks": [
+          "c4.s3.step3.b0187",
+          "c4.s3.step3.b0202"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.complete-campaign",
+        "type": "effect",
+        "command": "completeCampaign",
+        "parameters": {
+          "campaign": "discord-survivors-2",
+          "outcome": "completed"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s3.step3.campaign-completion"
+        },
+        "sourceBlocks": [
+          "c4.s3.step3.b0202",
+          "c4.s3.step3.b0301",
+          "c4.s3.step3.b0311"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.world-cinematic",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step3.b0208",
+          "c4.s3.step3.b0210",
+          "c4.s3.step3.b0212",
+          "c4.s3.step3.b0214",
+          "c4.s3.step3.b0216",
+          "c4.s3.step3.b0218",
+          "c4.s3.step3.b0220",
+          "c4.s3.step3.b0222",
+          "c4.s3.step3.b0224",
+          "c4.s3.step3.b0226",
+          "c4.s3.step3.b0228",
+          "c4.s3.step3.b0230",
+          "c4.s3.step3.b0232"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0206",
+          "c4.s3.step3.b0208",
+          "c4.s3.step3.b0232"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.discord-cinematic",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step3.b0238",
+          "c4.s3.step3.b0240",
+          "c4.s3.step3.b0242",
+          "c4.s3.step3.b0244",
+          "c4.s3.step3.b0246",
+          "c4.s3.step3.b0248",
+          "c4.s3.step3.b0250",
+          "c4.s3.step3.b0252",
+          "c4.s3.step3.b0254",
+          "c4.s3.step3.b0256",
+          "c4.s3.step3.b0258",
+          "c4.s3.step3.b0260",
+          "c4.s3.step3.b0262",
+          "c4.s3.step3.b0264",
+          "c4.s3.step3.b0266",
+          "c4.s3.step3.b0268",
+          "c4.s3.step3.b0270",
+          "c4.s3.step3.b0272",
+          "c4.s3.step3.b0274",
+          "c4.s3.step3.b0276",
+          "c4.s3.step3.b0278",
+          "c4.s3.step3.b0280",
+          "c4.s3.step3.b0282"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0236",
+          "c4.s3.step3.b0238",
+          "c4.s3.step3.b0242"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.final-portraits",
+        "type": "scene",
+        "when": (context) => context.members['member.negro']?.present === true,
+        "blocks": [
+          "c4.s3.step3.b0288",
+          "c4.s3.step3.b0290",
+          "c4.s3.step3.b0291",
+          "c4.s3.step3.b0293",
+          "c4.s3.step3.b0295",
+          "c4.s3.step3.b0297",
+          "c4.s3.step3.b0299",
+          "c4.s3.step3.b0301",
+          "c4.s3.step3.b0302",
+          "c4.s3.step3.b0303",
+          "c4.s3.step3.b0304",
+          "c4.s3.step3.b0305",
+          "c4.s3.step3.b0306",
+          "c4.s3.step3.b0307",
+          "c4.s3.step3.b0309",
+          "c4.s3.step3.b0311"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step3.b0286",
+          "c4.s3.step3.b0288",
+          "c4.s3.step3.b0293"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s3.step3.gundren-outcome",
+        "category": "decision",
+        "description": "Gundren's survival from the Cragmaw Castle outcome has no shared flag key or producer yet; the authored Rockseeker reunion and future branches remain conditional.",
+        "sourceBlocks": [
+          "c4.s3.step3.b0043",
+          "c4.s3.step3.b0073",
+          "c4.s3.step3.b0103",
+          "c4.s3.step3.b0107"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.nezznar-fate-flags",
+        "category": "binding",
+        "description": "The epilogue distinguishes a captured Nezznar from a dead one. The persistent outcome flags and their producer are pending; both outcomes remain distinct.",
+        "sourceBlocks": [
+          "c4.s3.step3.b0111",
+          "c4.s3.step3.b0115"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.spectator-fate",
+        "category": "binding",
+        "description": "The epilogue distinguishes a spectator still guarding the forge from one released or defeated. Those flags and their producers are pending.",
+        "sourceBlocks": [
+          "c4.s3.step3.b0119",
+          "c4.s3.step3.b0123"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.harbin-reward-flags",
+        "category": "binding",
+        "description": "Harbin's reward applies only after completing Wyvern Tor and only once. The route/paid flags and producer are pending. The source says the amount is unspecified, so no figure was invented and the encounter loot is not reused.",
+        "sourceBlocks": [
+          "c4.s3.step3.b0131",
+          "c4.s3.step3.b0137",
+          "c4.s3.step3.b0139"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.mirna-collar-flag",
+        "category": "binding",
+        "description": "The Mirna collar result is preserved, not granted again: a recovered collar stays with the party and no second copy is awarded. The source flag producer is pending.",
+        "sourceBlocks": [
+          "c4.s3.step3.b0141",
+          "c4.s3.step3.b0143"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.stage3-rest",
+        "category": "binding",
+        "description": "The final mandatory rest has no authored rest identifier or confirmRest handler yet. It never revives dead sheets and never restores spent consumables.",
+        "sourceBlocks": [
+          "c4.s3.step3.b0197",
+          "c4.s3.step3.b0198",
+          "c4.s3.step3.b0199",
+          "c4.s3.step3.b0200"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.campaign-completion",
+        "category": "binding",
+        "description": "Stage 3 completion and campaign completion are authored as effects, but completeStage/completeCampaign handlers and the ending outcome persistence are pending. There is no Chapter 5.",
+        "sourceBlocks": [
+          "c4.s3.step3.b0202",
+          "c4.s3.step3.b0301",
+          "c4.s3.step3.b0311"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s3.step3.abandoning-cave",
+      "c4.s3.step3.gundren-return",
+      "c4.s3.step3.phandalin",
+      "c4.s3.step3.gundren-future",
+      "c4.s3.step3.nezznar-fate",
+      "c4.s3.step3.spectator-future",
+      "c4.s3.step3.harbin-reward",
+      "c4.s3.step3.mirna-collar",
+      "c4.s3.step3.campaign-end",
+      "c4.s3.step3.stage-rest",
+      "c4.s3.step3.confirm-rest",
+      "c4.s3.step3.stage-summary",
+      "c4.s3.step3.complete-stage",
+      "c4.s3.step3.world-cinematic",
+      "c4.s3.step3.discord-cinematic",
+      "c4.s3.step3.final-portraits",
+      "c4.s3.step3.complete-campaign"
     ]
   } satisfies StoryDocument;
 

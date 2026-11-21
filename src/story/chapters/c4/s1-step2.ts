@@ -2642,16 +2642,294 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s1.step2.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s1.step2.tunnels",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step2.b0013",
+          "c4.s1.step2.b0015",
+          "c4.s1.step2.b0017",
+          "c4.s1.step2.b0019",
+          "c4.s1.step2.b0021",
+          "c4.s1.step2.b0023",
+          "c4.s1.step2.b0025",
+          "c4.s1.step2.b0027",
+          "c4.s1.step2.b0029",
+          "c4.s1.step2.b0031",
+          "c4.s1.step2.b0033",
+          "c4.s1.step2.b0035",
+          "c4.s1.step2.b0037",
+          "c4.s1.step2.b0039",
+          "c4.s1.step2.b0041",
+          "c4.s1.step2.b0043"
+        ],
         "sourceBlocks": [
-          "c4.s1.step2.b0001"
+          "c4.s1.step2.b0011",
+          "c4.s1.step2.b0013",
+          "c4.s1.step2.b0015"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.darkness",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step2.b0049",
+          "c4.s1.step2.b0051",
+          "c4.s1.step2.b0053",
+          "c4.s1.step2.b0055",
+          "c4.s1.step2.b0057",
+          "c4.s1.step2.b0059",
+          "c4.s1.step2.b0061",
+          "c4.s1.step2.b0063",
+          "c4.s1.step2.b0065",
+          "c4.s1.step2.b0067",
+          "c4.s1.step2.b0069",
+          "c4.s1.step2.b0071",
+          "c4.s1.step2.b0073",
+          "c4.s1.step2.b0075",
+          "c4.s1.step2.b0077",
+          "c4.s1.step2.b0079",
+          "c4.s1.step2.b0081",
+          "c4.s1.step2.b0083",
+          "c4.s1.step2.b0085",
+          "c4.s1.step2.b0087"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step2.b0047",
+          "c4.s1.step2.b0049",
+          "c4.s1.step2.b0085"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.gelatinous-combat",
+        "type": "activity",
+        "activityType": "combat",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step2.gelatinous-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s1.step2.b0089",
+          "c4.s1.step2.b0091",
+          "c4.s1.step2.b0093"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.papafrita-division",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step2.gelatinous-split"
+        },
+        "blocks": [
+          "c4.s1.step2.b0119",
+          "c4.s1.step2.b0121",
+          "c4.s1.step2.b0123",
+          "c4.s1.step2.b0125",
+          "c4.s1.step2.b0127",
+          "c4.s1.step2.b0129",
+          "c4.s1.step2.b0131",
+          "c4.s1.step2.b0133"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step2.b0117",
+          "c4.s1.step2.b0119"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.negro-division",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step2.gelatinous-split"
+        },
+        "blocks": [
+          "c4.s1.step2.b0139",
+          "c4.s1.step2.b0141",
+          "c4.s1.step2.b0143",
+          "c4.s1.step2.b0145",
+          "c4.s1.step2.b0147",
+          "c4.s1.step2.b0149",
+          "c4.s1.step2.b0151"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step2.b0137",
+          "c4.s1.step2.b0139"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.jhony-hit",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step2.b0157",
+          "c4.s1.step2.b0159",
+          "c4.s1.step2.b0161",
+          "c4.s1.step2.b0163"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step2.b0155",
+          "c4.s1.step2.b0157"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.solago-corrosive",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step2.b0169",
+          "c4.s1.step2.b0171",
+          "c4.s1.step2.b0173"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step2.b0167",
+          "c4.s1.step2.b0169"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.warrior-spores",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step2.b0179",
+          "c4.s1.step2.b0181",
+          "c4.s1.step2.b0183",
+          "c4.s1.step2.b0185"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step2.b0177",
+          "c4.s1.step2.b0179"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.papasito-inspiration",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step2.b0191",
+          "c4.s1.step2.b0193"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step2.b0189",
+          "c4.s1.step2.b0191"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.after-combat",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step2.b0199",
+          "c4.s1.step2.b0201",
+          "c4.s1.step2.b0203",
+          "c4.s1.step2.b0205",
+          "c4.s1.step2.b0207",
+          "c4.s1.step2.b0209",
+          "c4.s1.step2.b0211",
+          "c4.s1.step2.b0213",
+          "c4.s1.step2.b0215",
+          "c4.s1.step2.b0217"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step2.b0197",
+          "c4.s1.step2.b0199",
+          "c4.s1.step2.b0201"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.ancient-access",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step2.b0223",
+          "c4.s1.step2.b0225",
+          "c4.s1.step2.b0227",
+          "c4.s1.step2.b0229",
+          "c4.s1.step2.b0231",
+          "c4.s1.step2.b0233",
+          "c4.s1.step2.b0235",
+          "c4.s1.step2.b0237",
+          "c4.s1.step2.b0239",
+          "c4.s1.step2.b0241",
+          "c4.s1.step2.b0243",
+          "c4.s1.step2.b0245",
+          "c4.s1.step2.b0247",
+          "c4.s1.step2.b0249",
+          "c4.s1.step2.b0251",
+          "c4.s1.step2.b0253"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step2.b0221",
+          "c4.s1.step2.b0223",
+          "c4.s1.step2.b0253"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s1.step2.gelatinous-encounter",
+        "category": "binding",
+        "description": "The ochre jelly combat has no authored encounter identifier or combat handler binding yet.",
+        "sourceBlocks": [
+          "c4.s1.step2.b0091",
+          "c4.s1.step2.b0093"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.gelatinous-split",
+        "category": "binding",
+        "description": "Gelatinous division is authored once per encounter on qualifying cutting or electric damage, with the remaining hit points conserved between the resulting jellies. The qualifying-damage threshold and division handler are unresolved; no numbers were invented.",
+        "sourceBlocks": [
+          "c4.s1.step2.b0101",
+          "c4.s1.step2.b0102",
+          "c4.s1.step2.b0103"
+        ]
+      },
+      {
+        "id": "c4.s1.step2.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed attacker, action, ability and damage-type bindings that the combat engine does not publish yet.",
+        "sourceBlocks": [
+          "c4.s1.step2.b0115",
+          "c4.s1.step2.b0117"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s1.step2.tunnels",
+      "c4.s1.step2.darkness",
+      "c4.s1.step2.gelatinous-combat",
+      "c4.s1.step2.after-combat",
+      "c4.s1.step2.ancient-access"
     ]
   } satisfies StoryDocument;
 

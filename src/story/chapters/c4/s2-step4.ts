@@ -2967,16 +2967,461 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s2.step4.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s2.step4.starry-cavern",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step4.b0013",
+          "c4.s2.step4.b0015",
+          "c4.s2.step4.b0017",
+          "c4.s2.step4.b0019",
+          "c4.s2.step4.b0021",
+          "c4.s2.step4.b0023",
+          "c4.s2.step4.b0025",
+          "c4.s2.step4.b0027",
+          "c4.s2.step4.b0029",
+          "c4.s2.step4.b0031",
+          "c4.s2.step4.b0033",
+          "c4.s2.step4.b0035"
+        ],
         "sourceBlocks": [
-          "c4.s2.step4.b0001"
+          "c4.s2.step4.b0011",
+          "c4.s2.step4.b0013",
+          "c4.s2.step4.b0015"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.quarters",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step4.b0041",
+          "c4.s2.step4.b0043",
+          "c4.s2.step4.b0045",
+          "c4.s2.step4.b0047",
+          "c4.s2.step4.b0049",
+          "c4.s2.step4.b0051",
+          "c4.s2.step4.b0053",
+          "c4.s2.step4.b0055",
+          "c4.s2.step4.b0057",
+          "c4.s2.step4.b0059",
+          "c4.s2.step4.b0061",
+          "c4.s2.step4.b0063",
+          "c4.s2.step4.b0065",
+          "c4.s2.step4.b0067",
+          "c4.s2.step4.b0069",
+          "c4.s2.step4.b0071",
+          "c4.s2.step4.b0073"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step4.b0039",
+          "c4.s2.step4.b0041",
+          "c4.s2.step4.b0073"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-decision",
+        "type": "choice",
+        "options": [
+          {
+            "id": "c4.s2.step4.negotiate",
+            "label": "Intentar negociar",
+            "blocks": [
+              "c4.s2.step4.b0079"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step4.b0105"
+            },
+            "sequence": [
+              "c4.s2.step4.mormesk-negotiation"
+            ]
+          },
+          {
+            "id": "c4.s2.step4.fight",
+            "label": "Enfrentarlo",
+            "blocks": [
+              "c4.s2.step4.b0081"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step4.b0159"
+            },
+            "sequence": [
+              "c4.s2.step4.mormesk-combat"
+            ]
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s2.step4.b0077",
+          "c4.s2.step4.b0079",
+          "c4.s2.step4.b0081"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-negotiation",
+        "type": "check",
+        "skills": [
+          "Persuasion"
+        ],
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step4.persuasion-check"
+        },
+        "outcomes": [
+          {
+            "id": "c4.s2.step4.negotiation-success",
+            "blocks": [
+              "c4.s2.step4.b0119",
+              "c4.s2.step4.b0121",
+              "c4.s2.step4.b0123",
+              "c4.s2.step4.b0125",
+              "c4.s2.step4.b0127",
+              "c4.s2.step4.b0129",
+              "c4.s2.step4.b0131",
+              "c4.s2.step4.b0133",
+              "c4.s2.step4.b0135",
+              "c4.s2.step4.b0137",
+              "c4.s2.step4.b0139",
+              "c4.s2.step4.b0141",
+              "c4.s2.step4.b0143",
+              "c4.s2.step4.b0145",
+              "c4.s2.step4.b0147",
+              "c4.s2.step4.b0149",
+              "c4.s2.step4.b0151",
+              "c4.s2.step4.b0153",
+              "c4.s2.step4.b0155"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step4.b0242"
+            },
+            "sequence": [
+              "c4.s2.step4.mormesk-quest-choice"
+            ]
+          },
+          {
+            "id": "c4.s2.step4.negotiation-failure",
+            "blocks": [
+              "c4.s2.step4.b0115",
+              "c4.s2.step4.b0117"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step4.b0159"
+            }
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s2.step4.b0105",
+          "c4.s2.step4.b0111",
+          "c4.s2.step4.b0113"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-quest-choice",
+        "type": "choice",
+        "options": [
+          {
+            "id": "c4.s2.step4.accept-quest",
+            "label": "Aceptar el encargo",
+            "blocks": [
+              "c4.s2.step4.b0147",
+              "c4.s2.step4.b0149",
+              "c4.s2.step4.b0151",
+              "c4.s2.step4.b0155"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step4.b0242"
+            },
+            "sequence": [
+              "c4.s2.step4.mormesk-quest-effect"
+            ]
+          },
+          {
+            "id": "c4.s2.step4.reject-quest",
+            "label": "Rechazar el encargo",
+            "blocks": [
+              "c4.s2.step4.b0155"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step4.b0242"
+            }
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s2.step4.b0145",
+          "c4.s2.step4.b0149",
+          "c4.s2.step4.b0155"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-quest-effect",
+        "type": "effect",
+        "command": "setFlag",
+        "parameters": {
+          "flag": "c4.mormesk.questAccepted",
+          "value": true
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step4.mormesk-quest-flag"
+        },
+        "sourceBlocks": [
+          "c4.s2.step4.b0147",
+          "c4.s2.step4.b0149"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-combat",
+        "type": "activity",
+        "activityType": "boss",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step4.mormesk-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s2.step4.b0167",
+          "c4.s2.step4.b0171",
+          "c4.s2.step4.b0174"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.necrotic-dialogue",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step4.b0196",
+          "c4.s2.step4.b0198",
+          "c4.s2.step4.b0200",
+          "c4.s2.step4.b0202"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step4.b0194",
+          "c4.s2.step4.b0196"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.solago-smite",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step4.b0208",
+          "c4.s2.step4.b0210",
+          "c4.s2.step4.b0212",
+          "c4.s2.step4.b0214"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step4.b0206",
+          "c4.s2.step4.b0208"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-defeated",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step4.mormesk-outcome-flags"
+        },
+        "thenBlocks": [
+          "c4.s2.step4.b0220",
+          "c4.s2.step4.b0222",
+          "c4.s2.step4.b0224",
+          "c4.s2.step4.b0226",
+          "c4.s2.step4.b0228",
+          "c4.s2.step4.b0230",
+          "c4.s2.step4.b0232",
+          "c4.s2.step4.b0234",
+          "c4.s2.step4.b0236",
+          "c4.s2.step4.b0238"
+        ],
+        "elseBlocks": [],
+        "sourceBlocks": [
+          "c4.s2.step4.b0218",
+          "c4.s2.step4.b0220"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-books",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step4.mormesk-outcome-flags"
+        },
+        "thenBlocks": [
+          "c4.s2.step4.b0244",
+          "c4.s2.step4.b0246",
+          "c4.s2.step4.b0248",
+          "c4.s2.step4.b0250",
+          "c4.s2.step4.b0252",
+          "c4.s2.step4.b0254",
+          "c4.s2.step4.b0256",
+          "c4.s2.step4.b0258",
+          "c4.s2.step4.b0260",
+          "c4.s2.step4.b0262"
+        ],
+        "elseBlocks": [],
+        "thenSequence": [
+          "c4.s2.step4.investigation"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step4.b0242",
+          "c4.s2.step4.b0244"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.investigation",
+        "type": "check",
+        "skills": [
+          "Investigation"
+        ],
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step4.investigation-check"
+        },
+        "outcomes": [
+          {
+            "id": "c4.s2.step4.map-found",
+            "blocks": [
+              "c4.s2.step4.b0252",
+              "c4.s2.step4.b0254",
+              "c4.s2.step4.b0256",
+              "c4.s2.step4.b0258",
+              "c4.s2.step4.b0260"
+            ]
+          },
+          {
+            "id": "c4.s2.step4.map-not-found",
+            "blocks": []
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s2.step4.b0252",
+          "c4.s2.step4.b0254"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-retreat",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step4.mormesk-outcome-flags"
+        },
+        "thenBlocks": [
+          "c4.s2.step4.b0268",
+          "c4.s2.step4.b0270",
+          "c4.s2.step4.b0272"
+        ],
+        "elseBlocks": [],
+        "sourceBlocks": [
+          "c4.s2.step4.b0266",
+          "c4.s2.step4.b0268"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.forge-front",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step4.b0278",
+          "c4.s2.step4.b0280",
+          "c4.s2.step4.b0282",
+          "c4.s2.step4.b0284",
+          "c4.s2.step4.b0286",
+          "c4.s2.step4.b0288",
+          "c4.s2.step4.b0290",
+          "c4.s2.step4.b0292",
+          "c4.s2.step4.b0294",
+          "c4.s2.step4.b0296"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step4.b0276",
+          "c4.s2.step4.b0278",
+          "c4.s2.step4.b0296"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s2.step4.persuasion-check",
+        "category": "binding",
+        "description": "The negotiation calls for a living hero to offer a genuinely owned magical object, scroll, spellbook or concrete arcane knowledge, followed by a Persuasion check. The offering eligibility and check binding, including any difficulty, are unresolved; no DC was invented.",
+        "sourceBlocks": [
+          "c4.s2.step4.b0105",
+          "c4.s2.step4.b0107",
+          "c4.s2.step4.b0111"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-quest-flag",
+        "category": "binding",
+        "description": "Accepting Mormesk's optional errand must persist a quest-accepted flag. No flag producer or command handler exists yet.",
+        "sourceBlocks": [
+          "c4.s2.step4.b0147",
+          "c4.s2.step4.b0149",
+          "c4.s2.step4.b0155"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-encounter",
+        "category": "binding",
+        "description": "The optional Mormesk boss combat has no authored encounter identifier or combat handler binding yet.",
+        "sourceBlocks": [
+          "c4.s2.step4.b0171",
+          "c4.s2.step4.b0174"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.mormesk-outcome-flags",
+        "category": "binding",
+        "description": "Negotiated, defeated and retreated outcomes for Mormesk need explicit persistent flags or results; their producers are pending. This document does not infer victory from merely leaving the quarters.",
+        "sourceBlocks": [
+          "c4.s2.step4.b0218",
+          "c4.s2.step4.b0266",
+          "c4.s2.step4.b0268"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.investigation-check",
+        "category": "binding",
+        "description": "The optional hidden map calls for an Investigation check. The check binding and any difficulty are unresolved; the map remains possible future content and is not a campaign requirement.",
+        "sourceBlocks": [
+          "c4.s2.step4.b0252",
+          "c4.s2.step4.b0254",
+          "c4.s2.step4.b0256"
+        ]
+      },
+      {
+        "id": "c4.s2.step4.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed attacker, action and target bindings that the combat engine does not publish yet.",
+        "sourceBlocks": [
+          "c4.s2.step4.b0192",
+          "c4.s2.step4.b0194"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s2.step4.starry-cavern",
+      "c4.s2.step4.quarters",
+      "c4.s2.step4.mormesk-decision",
+      "c4.s2.step4.mormesk-defeated",
+      "c4.s2.step4.mormesk-books",
+      "c4.s2.step4.mormesk-retreat",
+      "c4.s2.step4.forge-front"
     ]
   } satisfies StoryDocument;
 

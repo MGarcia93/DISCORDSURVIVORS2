@@ -2488,16 +2488,297 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s1.step4.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s1.step4.guard-room",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step4.b0013",
+          "c4.s1.step4.b0015",
+          "c4.s1.step4.b0017",
+          "c4.s1.step4.b0019",
+          "c4.s1.step4.b0021",
+          "c4.s1.step4.b0023",
+          "c4.s1.step4.b0025",
+          "c4.s1.step4.b0027",
+          "c4.s1.step4.b0029",
+          "c4.s1.step4.b0031",
+          "c4.s1.step4.b0033",
+          "c4.s1.step4.b0035",
+          "c4.s1.step4.b0037",
+          "c4.s1.step4.b0039",
+          "c4.s1.step4.b0041",
+          "c4.s1.step4.b0043",
+          "c4.s1.step4.b0045"
+        ],
         "sourceBlocks": [
-          "c4.s1.step4.b0001"
+          "c4.s1.step4.b0011",
+          "c4.s1.step4.b0013",
+          "c4.s1.step4.b0015"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.skeleton-combat",
+        "type": "activity",
+        "activityType": "combat",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s1.step4.skeleton-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s1.step4.b0047",
+          "c4.s1.step4.b0049",
+          "c4.s1.step4.b0052"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.jhony-blunt",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step4.b0078",
+          "c4.s1.step4.b0080",
+          "c4.s1.step4.b0082",
+          "c4.s1.step4.b0084",
+          "c4.s1.step4.b0086"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step4.b0076",
+          "c4.s1.step4.b0078"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.negro-bow",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step4.b0092",
+          "c4.s1.step4.b0094",
+          "c4.s1.step4.b0096",
+          "c4.s1.step4.b0098",
+          "c4.s1.step4.b0100"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step4.b0090",
+          "c4.s1.step4.b0092"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.solago-smite",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step4.b0106",
+          "c4.s1.step4.b0108",
+          "c4.s1.step4.b0110",
+          "c4.s1.step4.b0112",
+          "c4.s1.step4.b0114",
+          "c4.s1.step4.b0116"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step4.b0104",
+          "c4.s1.step4.b0106"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.papafrita-fury",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step4.b0122",
+          "c4.s1.step4.b0124",
+          "c4.s1.step4.b0126",
+          "c4.s1.step4.b0128"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step4.b0120",
+          "c4.s1.step4.b0122"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.papasito-arrow",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step4.b0134",
+          "c4.s1.step4.b0136",
+          "c4.s1.step4.b0138"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step4.b0132",
+          "c4.s1.step4.b0134"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.warrior-heal",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step4.b0144",
+          "c4.s1.step4.b0146",
+          "c4.s1.step4.b0148"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step4.b0142",
+          "c4.s1.step4.b0144"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.maxi-defeat",
+        "type": "trigger",
+        "event": "actor.defeated",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s1.step4.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s1.step4.b0154",
+          "c4.s1.step4.b0156",
+          "c4.s1.step4.b0158",
+          "c4.s1.step4.b0160",
+          "c4.s1.step4.b0162"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s1.step4.b0152",
+          "c4.s1.step4.b0154"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.after-combat",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step4.b0168",
+          "c4.s1.step4.b0170",
+          "c4.s1.step4.b0172",
+          "c4.s1.step4.b0174",
+          "c4.s1.step4.b0176",
+          "c4.s1.step4.b0178",
+          "c4.s1.step4.b0180",
+          "c4.s1.step4.b0182",
+          "c4.s1.step4.b0184",
+          "c4.s1.step4.b0186"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step4.b0166",
+          "c4.s1.step4.b0168"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.old-guards",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step4.b0192",
+          "c4.s1.step4.b0194",
+          "c4.s1.step4.b0196",
+          "c4.s1.step4.b0198",
+          "c4.s1.step4.b0200",
+          "c4.s1.step4.b0202",
+          "c4.s1.step4.b0204",
+          "c4.s1.step4.b0206",
+          "c4.s1.step4.b0208",
+          "c4.s1.step4.b0210",
+          "c4.s1.step4.b0212",
+          "c4.s1.step4.b0214",
+          "c4.s1.step4.b0216"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step4.b0190",
+          "c4.s1.step4.b0192"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.records",
+        "type": "scene",
+        "blocks": [
+          "c4.s1.step4.b0222",
+          "c4.s1.step4.b0224",
+          "c4.s1.step4.b0226",
+          "c4.s1.step4.b0228",
+          "c4.s1.step4.b0230",
+          "c4.s1.step4.b0232",
+          "c4.s1.step4.b0234",
+          "c4.s1.step4.b0236",
+          "c4.s1.step4.b0238",
+          "c4.s1.step4.b0240"
+        ],
+        "sourceBlocks": [
+          "c4.s1.step4.b0220",
+          "c4.s1.step4.b0222"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s1.step4.skeleton-encounter",
+        "category": "binding",
+        "description": "The four skeletal-guard combat has no authored encounter identifier or combat handler binding yet.",
+        "sourceBlocks": [
+          "c4.s1.step4.b0049",
+          "c4.s1.step4.b0052"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed attacker, action, ability, target and defeat bindings that the combat engine does not publish yet.",
+        "sourceBlocks": [
+          "c4.s1.step4.b0074",
+          "c4.s1.step4.b0076"
+        ]
+      },
+      {
+        "id": "c4.s1.step4.defeat-policy",
+        "category": "decision",
+        "description": "The source states that if all active heroes fall, victory does not activate. The total-party defeat rule remains an open product decision.",
+        "sourceBlocks": [
+          "c4.s1.step4.b0068"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s1.step4.guard-room",
+      "c4.s1.step4.skeleton-combat",
+      "c4.s1.step4.after-combat",
+      "c4.s1.step4.old-guards",
+      "c4.s1.step4.records"
     ]
   } satisfies StoryDocument;
 

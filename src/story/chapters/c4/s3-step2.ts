@@ -3215,16 +3215,441 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s3.step2.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s3.step2.cinematic",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step2.b0013",
+          "c4.s3.step2.b0015",
+          "c4.s3.step2.b0017",
+          "c4.s3.step2.b0019",
+          "c4.s3.step2.b0021",
+          "c4.s3.step2.b0023",
+          "c4.s3.step2.b0025",
+          "c4.s3.step2.b0027",
+          "c4.s3.step2.b0029",
+          "c4.s3.step2.b0031",
+          "c4.s3.step2.b0033",
+          "c4.s3.step2.b0035"
+        ],
         "sourceBlocks": [
-          "c4.s3.step2.b0001"
+          "c4.s3.step2.b0011",
+          "c4.s3.step2.b0013",
+          "c4.s3.step2.b0015"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nundro-branch",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.nundro-outcome"
+        },
+        "thenBlocks": [
+          "c4.s3.step2.b0041",
+          "c4.s3.step2.b0043",
+          "c4.s3.step2.b0045",
+          "c4.s3.step2.b0047",
+          "c4.s3.step2.b0049",
+          "c4.s3.step2.b0051",
+          "c4.s3.step2.b0053"
+        ],
+        "elseBlocks": [
+          "c4.s3.step2.b0057",
+          "c4.s3.step2.b0059",
+          "c4.s3.step2.b0061",
+          "c4.s3.step2.b0063",
+          "c4.s3.step2.b0065",
+          "c4.s3.step2.b0067",
+          "c4.s3.step2.b0069",
+          "c4.s3.step2.b0071"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step2.b0039",
+          "c4.s3.step2.b0041",
+          "c4.s3.step2.b0057"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.true-spider",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step2.b0077",
+          "c4.s3.step2.b0079",
+          "c4.s3.step2.b0081",
+          "c4.s3.step2.b0083",
+          "c4.s3.step2.b0085",
+          "c4.s3.step2.b0087",
+          "c4.s3.step2.b0089",
+          "c4.s3.step2.b0091"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step2.b0075",
+          "c4.s3.step2.b0077",
+          "c4.s3.step2.b0091"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nezznar-combat",
+        "type": "activity",
+        "activityType": "boss",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s3.step2.nezznar-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s3.step2.b0095",
+          "c4.s3.step2.b0097",
+          "c4.s3.step2.b0098",
+          "c4.s3.step2.b0099"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nezznar-preparation",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.nezznar-preparation-flag"
+        },
+        "thenBlocks": [
+          "c4.s3.step2.b0131",
+          "c4.s3.step2.b0133",
+          "c4.s3.step2.b0135"
+        ],
+        "elseBlocks": [
+          "c4.s3.step2.b0137",
+          "c4.s3.step2.b0139",
+          "c4.s3.step2.b0141"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step2.b0129",
+          "c4.s3.step2.b0131",
+          "c4.s3.step2.b0137"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.darkness",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s3.step2.b0157",
+          "c4.s3.step2.b0159",
+          "c4.s3.step2.b0161",
+          "c4.s3.step2.b0163",
+          "c4.s3.step2.b0165"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s3.step2.b0155",
+          "c4.s3.step2.b0157"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.solago-webbed",
+        "type": "trigger",
+        "event": "status.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s3.step2.b0171",
+          "c4.s3.step2.b0173",
+          "c4.s3.step2.b0175",
+          "c4.s3.step2.b0177",
+          "c4.s3.step2.b0179",
+          "c4.s3.step2.b0181"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s3.step2.b0169",
+          "c4.s3.step2.b0171"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.negro-sneak",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s3.step2.b0187",
+          "c4.s3.step2.b0189"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s3.step2.b0185",
+          "c4.s3.step2.b0187"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.papafrita-fury",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s3.step2.b0195",
+          "c4.s3.step2.b0197",
+          "c4.s3.step2.b0199"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s3.step2.b0193",
+          "c4.s3.step2.b0195"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.warrior-heal",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s3.step2.b0205",
+          "c4.s3.step2.b0207"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s3.step2.b0203",
+          "c4.s3.step2.b0205"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.papasito-hit",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s3.step2.b0213"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s3.step2.b0211"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nezznar-can-speak",
+        "type": "branch",
+        "condition": (context) => {
+          const allDisabled = ['nezznar', 'giant-spider-1', 'giant-spider-2'].every((id) => {
+            const actor = context.actors[id];
+            return actor !== undefined && (actor.status !== 'alive' || actor.active === false);
+          });
+          const nezznar = context.actors['nezznar'];
+          return allDisabled && nezznar?.status === 'alive' && nezznar.canSpeak === true;
+        },
+        "thenBlocks": [
+          "c4.s3.step2.b0223",
+          "c4.s3.step2.b0225",
+          "c4.s3.step2.b0227",
+          "c4.s3.step2.b0229",
+          "c4.s3.step2.b0231",
+          "c4.s3.step2.b0233",
+          "c4.s3.step2.b0235",
+          "c4.s3.step2.b0237"
+        ],
+        "elseBlocks": [
+          "c4.s3.step2.b0239",
+          "c4.s3.step2.b0241"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step2.b0223",
+          "c4.s3.step2.b0225",
+          "c4.s3.step2.b0239"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.all-enemies-disabled",
+        "type": "trigger",
+        "event": "encounter.completed",
+        "condition": (context, event) => {
+          if (event.type !== 'encounter.completed') return false;
+          return ['nezznar', 'giant-spider-1', 'giant-spider-2'].every((id) => {
+            const actor = context.actors[id];
+            return actor !== undefined && (actor.status !== 'alive' || actor.active === false);
+          });
+        },
+        "blocks": [
+          "c4.s3.step2.b0243",
+          "c4.s3.step2.b0245",
+          "c4.s3.step2.b0247"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s3.step2.b0217",
+          "c4.s3.step2.b0219",
+          "c4.s3.step2.b0243"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.plans",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step2.b0253",
+          "c4.s3.step2.b0255",
+          "c4.s3.step2.b0257",
+          "c4.s3.step2.b0259",
+          "c4.s3.step2.b0261",
+          "c4.s3.step2.b0263",
+          "c4.s3.step2.b0265",
+          "c4.s3.step2.b0266",
+          "c4.s3.step2.b0267",
+          "c4.s3.step2.b0268",
+          "c4.s3.step2.b0270"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step2.b0251",
+          "c4.s3.step2.b0253",
+          "c4.s3.step2.b0255"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nundro-after",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s3.step2.nundro-outcome"
+        },
+        "thenBlocks": [
+          "c4.s3.step2.b0276",
+          "c4.s3.step2.b0278",
+          "c4.s3.step2.b0280"
+        ],
+        "elseBlocks": [
+          "c4.s3.step2.b0284",
+          "c4.s3.step2.b0286",
+          "c4.s3.step2.b0288",
+          "c4.s3.step2.b0290",
+          "c4.s3.step2.b0292",
+          "c4.s3.step2.b0294",
+          "c4.s3.step2.b0296",
+          "c4.s3.step2.b0298",
+          "c4.s3.step2.b0300",
+          "c4.s3.step2.b0302",
+          "c4.s3.step2.b0304",
+          "c4.s3.step2.b0306"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step2.b0274",
+          "c4.s3.step2.b0276",
+          "c4.s3.step2.b0284"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.closing-cinematic",
+        "type": "scene",
+        "blocks": [
+          "c4.s3.step2.b0338",
+          "c4.s3.step2.b0340",
+          "c4.s3.step2.b0342",
+          "c4.s3.step2.b0344",
+          "c4.s3.step2.b0346",
+          "c4.s3.step2.b0348",
+          "c4.s3.step2.b0350",
+          "c4.s3.step2.b0352",
+          "c4.s3.step2.b0353",
+          "c4.s3.step2.b0354",
+          "c4.s3.step2.b0356"
+        ],
+        "sourceBlocks": [
+          "c4.s3.step2.b0336",
+          "c4.s3.step2.b0338",
+          "c4.s3.step2.b0354"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s3.step2.nezznar-encounter",
+        "category": "binding",
+        "description": "The final Nezznar and two giant-spider boss combat has no authored encounter identifier or combat handler binding yet. The authored cap is three simultaneous enemies.",
+        "sourceBlocks": [
+          "c4.s3.step2.b0095",
+          "c4.s3.step2.b0098",
+          "c4.s3.step2.b0099"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nezznar-actor-bindings",
+        "category": "binding",
+        "description": "The terminal scene and the all-enemies-disabled rule need stable actor identities for Nezznar and both giant spiders. Their encounter-actor bindings are pending; no combat actor was inferred from visual order.",
+        "sourceBlocks": [
+          "c4.s3.step2.b0217",
+          "c4.s3.step2.b0219",
+          "c4.s3.step2.b0223"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nundro-outcome",
+        "category": "binding",
+        "description": "Whether Nundro was rescued before the fight is a persistent outcome flag with no producer yet. Nezznar cannot kill him automatically as a result of this combat.",
+        "sourceBlocks": [
+          "c4.s3.step2.b0039",
+          "c4.s3.step2.b0071",
+          "c4.s3.step2.b0274"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nezznar-preparation-flag",
+        "category": "binding",
+        "description": "Nezznar's temporary magical protection depends on a failed and discovered rescue attempt in Step 1. The condition flag and its producer are pending; the protection adds no enemies.",
+        "sourceBlocks": [
+          "c4.s3.step2.b0129",
+          "c4.s3.step2.b0131",
+          "c4.s3.step2.b0137"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.nezznar-fate",
+        "category": "binding",
+        "description": "The ending distinguishes a captured Nezznar from a dead one. The persistent outcome flags and their producer are pending; death and capture are not merged.",
+        "sourceBlocks": [
+          "c4.s3.step2.b0239",
+          "c4.s3.step2.b0247"
+        ]
+      },
+      {
+        "id": "c4.s3.step2.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed status, attacker, target, action and healing bindings that the combat engine does not publish yet.",
+        "sourceBlocks": [
+          "c4.s3.step2.b0153",
+          "c4.s3.step2.b0155"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s3.step2.cinematic",
+      "c4.s3.step2.nundro-branch",
+      "c4.s3.step2.true-spider",
+      "c4.s3.step2.nezznar-combat",
+      "c4.s3.step2.nezznar-preparation",
+      "c4.s3.step2.nezznar-can-speak",
+      "c4.s3.step2.plans",
+      "c4.s3.step2.nundro-after",
+      "c4.s3.step2.closing-cinematic"
     ]
   } satisfies StoryDocument;
 

@@ -1936,16 +1936,189 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s2.step3.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s2.step3.foundry",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step3.b0013",
+          "c4.s2.step3.b0015",
+          "c4.s2.step3.b0017",
+          "c4.s2.step3.b0019",
+          "c4.s2.step3.b0021",
+          "c4.s2.step3.b0023",
+          "c4.s2.step3.b0025",
+          "c4.s2.step3.b0027",
+          "c4.s2.step3.b0029",
+          "c4.s2.step3.b0031",
+          "c4.s2.step3.b0033",
+          "c4.s2.step3.b0035",
+          "c4.s2.step3.b0037",
+          "c4.s2.step3.b0039",
+          "c4.s2.step3.b0041",
+          "c4.s2.step3.b0043",
+          "c4.s2.step3.b0045",
+          "c4.s2.step3.b0047",
+          "c4.s2.step3.b0049",
+          "c4.s2.step3.b0051",
+          "c4.s2.step3.b0053",
+          "c4.s2.step3.b0055",
+          "c4.s2.step3.b0057"
+        ],
         "sourceBlocks": [
-          "c4.s2.step3.b0001"
+          "c4.s2.step3.b0011",
+          "c4.s2.step3.b0013",
+          "c4.s2.step3.b0015"
+        ]
+      },
+      {
+        "id": "c4.s2.step3.flameskull-combat",
+        "type": "activity",
+        "activityType": "combat",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step3.flameskull-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s2.step3.b0059",
+          "c4.s2.step3.b0061",
+          "c4.s2.step3.b0064"
+        ]
+      },
+      {
+        "id": "c4.s2.step3.flameskull-aoe",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step3.b0100",
+          "c4.s2.step3.b0102",
+          "c4.s2.step3.b0104",
+          "c4.s2.step3.b0106",
+          "c4.s2.step3.b0108",
+          "c4.s2.step3.b0110",
+          "c4.s2.step3.b0112"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step3.b0098",
+          "c4.s2.step3.b0100"
+        ]
+      },
+      {
+        "id": "c4.s2.step3.solago-zombie",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step3.b0118",
+          "c4.s2.step3.b0120",
+          "c4.s2.step3.b0122",
+          "c4.s2.step3.b0124"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step3.b0116",
+          "c4.s2.step3.b0118"
+        ]
+      },
+      {
+        "id": "c4.s2.step3.maxi-skull",
+        "type": "trigger",
+        "event": "actor.defeated",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step3.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step3.b0130",
+          "c4.s2.step3.b0132",
+          "c4.s2.step3.b0134"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step3.b0128",
+          "c4.s2.step3.b0130"
+        ]
+      },
+      {
+        "id": "c4.s2.step3.after-combat",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step3.b0140",
+          "c4.s2.step3.b0142",
+          "c4.s2.step3.b0144",
+          "c4.s2.step3.b0146",
+          "c4.s2.step3.b0148",
+          "c4.s2.step3.b0150",
+          "c4.s2.step3.b0152",
+          "c4.s2.step3.b0154",
+          "c4.s2.step3.b0156",
+          "c4.s2.step3.b0158"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step3.b0138",
+          "c4.s2.step3.b0140"
+        ]
+      },
+      {
+        "id": "c4.s2.step3.forge-road",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step3.b0164",
+          "c4.s2.step3.b0166",
+          "c4.s2.step3.b0168",
+          "c4.s2.step3.b0170",
+          "c4.s2.step3.b0172",
+          "c4.s2.step3.b0174",
+          "c4.s2.step3.b0176",
+          "c4.s2.step3.b0178",
+          "c4.s2.step3.b0180",
+          "c4.s2.step3.b0182",
+          "c4.s2.step3.b0184"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step3.b0162",
+          "c4.s2.step3.b0164",
+          "c4.s2.step3.b0184"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s2.step3.flameskull-encounter",
+        "category": "binding",
+        "description": "The flaming skull and two-zombie combat has no authored encounter identifier or combat handler binding yet. The authored adaptation disables skull regeneration and eliminates it permanently.",
+        "sourceBlocks": [
+          "c4.s2.step3.b0061",
+          "c4.s2.step3.b0064",
+          "c4.s2.step3.b0090"
+        ]
+      },
+      {
+        "id": "c4.s2.step3.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed attacker, target, action and defeat bindings that the combat engine does not publish yet.",
+        "sourceBlocks": [
+          "c4.s2.step3.b0096",
+          "c4.s2.step3.b0098"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s2.step3.foundry",
+      "c4.s2.step3.flameskull-combat",
+      "c4.s2.step3.after-combat",
+      "c4.s2.step3.forge-road"
     ]
   } satisfies StoryDocument;
 

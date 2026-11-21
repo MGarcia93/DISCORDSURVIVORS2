@@ -3295,16 +3295,609 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s2.step5.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s2.step5.forge",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step5.b0013",
+          "c4.s2.step5.b0015",
+          "c4.s2.step5.b0017",
+          "c4.s2.step5.b0019",
+          "c4.s2.step5.b0021",
+          "c4.s2.step5.b0023",
+          "c4.s2.step5.b0025",
+          "c4.s2.step5.b0027",
+          "c4.s2.step5.b0029",
+          "c4.s2.step5.b0031",
+          "c4.s2.step5.b0033",
+          "c4.s2.step5.b0035",
+          "c4.s2.step5.b0037",
+          "c4.s2.step5.b0039",
+          "c4.s2.step5.b0041"
+        ],
         "sourceBlocks": [
-          "c4.s2.step5.b0001"
+          "c4.s2.step5.b0011",
+          "c4.s2.step5.b0013",
+          "c4.s2.step5.b0015"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.guardian",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step5.b0047",
+          "c4.s2.step5.b0049",
+          "c4.s2.step5.b0051",
+          "c4.s2.step5.b0053",
+          "c4.s2.step5.b0055",
+          "c4.s2.step5.b0057",
+          "c4.s2.step5.b0059",
+          "c4.s2.step5.b0061",
+          "c4.s2.step5.b0063",
+          "c4.s2.step5.b0065",
+          "c4.s2.step5.b0067"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0045",
+          "c4.s2.step5.b0047",
+          "c4.s2.step5.b0067"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.spectator-decision",
+        "type": "choice",
+        "options": [
+          {
+            "id": "c4.s2.step5.deceive",
+            "label": "Convencer al espectador de que terminó su servicio",
+            "blocks": [
+              "c4.s2.step5.b0073"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step5.b0083"
+            },
+            "sequence": [
+              "c4.s2.step5.deception-check"
+            ]
+          },
+          {
+            "id": "c4.s2.step5.fight",
+            "label": "Enfrentar al guardián",
+            "blocks": [
+              "c4.s2.step5.b0075"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step5.b0149"
+            },
+            "sequence": [
+              "c4.s2.step5.spectator-combat"
+            ]
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0071",
+          "c4.s2.step5.b0073",
+          "c4.s2.step5.b0075"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.deception-check",
+        "type": "check",
+        "skills": [
+          "Deception"
+        ],
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.deception-check-binding"
+        },
+        "outcomes": [
+          {
+            "id": "c4.s2.step5.deception-success",
+            "blocks": [
+              "c4.s2.step5.b0111",
+              "c4.s2.step5.b0113",
+              "c4.s2.step5.b0115",
+              "c4.s2.step5.b0117",
+              "c4.s2.step5.b0119",
+              "c4.s2.step5.b0121",
+              "c4.s2.step5.b0123",
+              "c4.s2.step5.b0125",
+              "c4.s2.step5.b0127",
+              "c4.s2.step5.b0129",
+              "c4.s2.step5.b0131",
+              "c4.s2.step5.b0133",
+              "c4.s2.step5.b0135"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step5.b0214"
+            },
+            "sequence": [
+              "c4.s2.step5.spectator-released-flag"
+            ]
+          },
+          {
+            "id": "c4.s2.step5.deception-failure",
+            "blocks": [
+              "c4.s2.step5.b0137",
+              "c4.s2.step5.b0139",
+              "c4.s2.step5.b0141",
+              "c4.s2.step5.b0143",
+              "c4.s2.step5.b0145"
+            ],
+            "next": {
+              "kind": "block",
+              "id": "c4.s2.step5.b0149"
+            }
+          }
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0103",
+          "c4.s2.step5.b0105",
+          "c4.s2.step5.b0107"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.spectator-released-flag",
+        "type": "effect",
+        "command": "setFlag",
+        "parameters": {
+          "flag": "c4.spectator.released",
+          "value": true
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.spectator-flags"
+        },
+        "sourceBlocks": [
+          "c4.s2.step5.b0129",
+          "c4.s2.step5.b0135"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.spectator-combat",
+        "type": "activity",
+        "activityType": "boss",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.spectator-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s2.step5.b0149",
+          "c4.s2.step5.b0161",
+          "c4.s2.step5.b0164"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.paralysis-dialogue",
+        "type": "trigger",
+        "event": "status.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step5.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step5.b0184",
+          "c4.s2.step5.b0186",
+          "c4.s2.step5.b0188",
+          "c4.s2.step5.b0190"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step5.b0182",
+          "c4.s2.step5.b0184"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.spectator-defeated",
+        "type": "trigger",
+        "event": "encounter.completed",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step5.spectator-encounter"
+        },
+        "blocks": [
+          "c4.s2.step5.b0196",
+          "c4.s2.step5.b0198",
+          "c4.s2.step5.b0200",
+          "c4.s2.step5.b0202",
+          "c4.s2.step5.b0204",
+          "c4.s2.step5.b0206",
+          "c4.s2.step5.b0208",
+          "c4.s2.step5.b0210"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sequence": [
+          "c4.s2.step5.spectator-defeated-flag"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0194",
+          "c4.s2.step5.b0196"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.spectator-defeated-flag",
+        "type": "effect",
+        "command": "setFlag",
+        "parameters": {
+          "flag": "c4.spectator.defeated",
+          "value": true
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.spectator-flags"
+        },
+        "sourceBlocks": [
+          "c4.s2.step5.b0204",
+          "c4.s2.step5.b0206",
+          "c4.s2.step5.b0210"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.forge-access",
+        "type": "branch",
+        "condition": (context) =>
+          context.flags['c4.spectator.defeated'] === true || context.flags['c4.spectator.released'] === true,
+        "thenBlocks": [
+          "c4.s2.step5.b0216",
+          "c4.s2.step5.b0218",
+          "c4.s2.step5.b0220",
+          "c4.s2.step5.b0222",
+          "c4.s2.step5.b0224",
+          "c4.s2.step5.b0226",
+          "c4.s2.step5.b0228",
+          "c4.s2.step5.b0230",
+          "c4.s2.step5.b0232",
+          "c4.s2.step5.b0234",
+          "c4.s2.step5.b0238",
+          "c4.s2.step5.b0240",
+          "c4.s2.step5.b0242",
+          "c4.s2.step5.b0244",
+          "c4.s2.step5.b0246",
+          "c4.s2.step5.b0248",
+          "c4.s2.step5.b0250",
+          "c4.s2.step5.b0252",
+          "c4.s2.step5.b0254",
+          "c4.s2.step5.b0256",
+          "c4.s2.step5.b0258"
+        ],
+        "elseBlocks": [
+          "c4.s2.step5.b0260"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0214",
+          "c4.s2.step5.b0216",
+          "c4.s2.step5.b0260"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.mormesk-reward",
+        "type": "branch",
+        "condition": (context, event) =>
+          event.type === 'encounter.completed' &&
+          event.outcome === 'victory' &&
+          context.flags['c4.mormesk.exists'] === true &&
+          context.flags['c4.mormesk.questAccepted'] === true &&
+          context.flags['c4.spectator.defeated'] === true &&
+          context.flags['c4.spectator.released'] !== true,
+        "thenBlocks": [
+          "c4.s2.step5.b0266",
+          "c4.s2.step5.b0268",
+          "c4.s2.step5.b0270",
+          "c4.s2.step5.b0272",
+          "c4.s2.step5.b0274",
+          "c4.s2.step5.b0276",
+          "c4.s2.step5.b0278",
+          "c4.s2.step5.b0280",
+          "c4.s2.step5.b0282",
+          "c4.s2.step5.b0284",
+          "c4.s2.step5.b0286"
+        ],
+        "elseBlocks": [],
+        "thenSequence": [
+          "c4.s2.step5.mormesk-reward-effect"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0264",
+          "c4.s2.step5.b0266",
+          "c4.s2.step5.b0286"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.mormesk-reward-effect",
+        "type": "effect",
+        "command": "grantReward",
+        "parameters": {
+          "diamonds": 3,
+          "coins": "from-mormesk-chest",
+          "pipeStaysWithMormesk": true
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.mormesk-reward-handler"
+        },
+        "sourceBlocks": [
+          "c4.s2.step5.b0278",
+          "c4.s2.step5.b0280",
+          "c4.s2.step5.b0282"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.nezznar-road",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step5.b0292",
+          "c4.s2.step5.b0294",
+          "c4.s2.step5.b0296",
+          "c4.s2.step5.b0298"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0290",
+          "c4.s2.step5.b0292"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.gundren-branch",
+        "type": "branch",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step5.gundren-outcome"
+        },
+        "thenBlocks": [
+          "c4.s2.step5.b0300",
+          "c4.s2.step5.b0302"
+        ],
+        "elseBlocks": [
+          "c4.s2.step5.b0304",
+          "c4.s2.step5.b0306"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0300",
+          "c4.s2.step5.b0304"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.nezznar-close",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step5.b0308",
+          "c4.s2.step5.b0310"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0308",
+          "c4.s2.step5.b0310"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.stage-rest",
+        "type": "activity",
+        "activityType": "rest",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.stage2-rest"
+        },
+        "sourceBlocks": [
+          "c4.s2.step5.b0314",
+          "c4.s2.step5.b0316",
+          "c4.s2.step5.b0318",
+          "c4.s2.step5.b0331"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.confirm-rest",
+        "type": "effect",
+        "command": "confirmRest",
+        "parameters": {
+          "restId": "c4.s2.stage-rest"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.stage2-rest"
+        },
+        "sourceBlocks": [
+          "c4.s2.step5.b0331",
+          "c4.s2.step5.b0333",
+          "c4.s2.step5.b0334",
+          "c4.s2.step5.b0335",
+          "c4.s2.step5.b0336"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.stage-summary",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step5.b0316",
+          "c4.s2.step5.b0318",
+          "c4.s2.step5.b0320",
+          "c4.s2.step5.b0321",
+          "c4.s2.step5.b0322",
+          "c4.s2.step5.b0323",
+          "c4.s2.step5.b0324",
+          "c4.s2.step5.b0325",
+          "c4.s2.step5.b0327",
+          "c4.s2.step5.b0329",
+          "c4.s2.step5.b0331",
+          "c4.s2.step5.b0333",
+          "c4.s2.step5.b0334",
+          "c4.s2.step5.b0335",
+          "c4.s2.step5.b0336",
+          "c4.s2.step5.b0338"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0314",
+          "c4.s2.step5.b0316",
+          "c4.s2.step5.b0318"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.complete-stage",
+        "type": "effect",
+        "command": "completeStage",
+        "parameters": {
+          "stageId": "c4.s2"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.stage-transition"
+        },
+        "sourceBlocks": [
+          "c4.s2.step5.b0318",
+          "c4.s2.step5.b0338"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.complete-step",
+        "type": "effect",
+        "command": "completeStep",
+        "parameters": {
+          "nextDocument": "c4.s3.step1"
+        },
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step5.stage-transition"
+        },
+        "sourceBlocks": [
+          "c4.s2.step5.b0338",
+          "c4.s2.step5.b0364"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.closing-cinematic",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step5.b0344",
+          "c4.s2.step5.b0346",
+          "c4.s2.step5.b0348",
+          "c4.s2.step5.b0350",
+          "c4.s2.step5.b0352",
+          "c4.s2.step5.b0354",
+          "c4.s2.step5.b0356",
+          "c4.s2.step5.b0358",
+          "c4.s2.step5.b0360",
+          "c4.s2.step5.b0362",
+          "c4.s2.step5.b0363",
+          "c4.s2.step5.b0364",
+          "c4.s2.step5.b0366"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step5.b0342",
+          "c4.s2.step5.b0344",
+          "c4.s2.step5.b0364"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s2.step5.deception-check-binding",
+        "category": "binding",
+        "description": "The spectator deception calls for one living hero, one group resolution and an authored reference difficulty of 15. The check binding and handler are pending; the authored DC is preserved without adding a second attempt.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0103",
+          "c4.s2.step5.b0105",
+          "c4.s2.step5.b0107",
+          "c4.s2.step5.b0109"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.spectator-encounter",
+        "category": "binding",
+        "description": "The optional spectator boss combat has no authored encounter identifier or combat handler binding yet.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0161",
+          "c4.s2.step5.b0164"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.spectator-flags",
+        "category": "binding",
+        "description": "Released and defeated spectator outcomes need persistent flags or results with producers. The authored semantics keep them distinct: release does not satisfy the demand to destroy the guardian.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0129",
+          "c4.s2.step5.b0135",
+          "c4.s2.step5.b0206",
+          "c4.s2.step5.b0210"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.mormesk-reward-flags",
+        "category": "binding",
+        "description": "The compound Mormesk reward needs Mormesk still existing, the errand accepted and the spectator defeated, not released. The flag producers for those identities are pending; no encounter result is inferred from narration.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0264",
+          "c4.s2.step5.b0266",
+          "c4.s2.step5.b0286"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.mormesk-reward-handler",
+        "category": "binding",
+        "description": "The authored reward is the coins and gems from Mormesk's chest, with the platinum-decorated pipe remaining with the spectre. No coin or gem amount is authored here; the reward handler is pending.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0278",
+          "c4.s2.step5.b0280",
+          "c4.s2.step5.b0282"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.gundren-outcome",
+        "category": "decision",
+        "description": "Gundren's survival from the Cragmaw Castle outcome has no shared flag key or producer yet; both authored farewell variants remain conditional.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0300",
+          "c4.s2.step5.b0304"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed status, participant and action bindings that the combat engine does not publish yet.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0182",
+          "c4.s2.step5.b0184"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.stage2-rest",
+        "category": "binding",
+        "description": "The mandatory end-of-stage rest has no authored rest identifier or confirmRest handler yet. Authored recovery: living heroes recover life and abilities, spent consumables and dead sheets do not.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0331",
+          "c4.s2.step5.b0333",
+          "c4.s2.step5.b0334",
+          "c4.s2.step5.b0335",
+          "c4.s2.step5.b0336"
+        ]
+      },
+      {
+        "id": "c4.s2.step5.stage-transition",
+        "category": "binding",
+        "description": "Stage 2 completion and the cross-document handoff to c4.s3.step1 are authored, but completeStage/completeStep handlers are not implemented.",
+        "sourceBlocks": [
+          "c4.s2.step5.b0338",
+          "c4.s2.step5.b0364"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s2.step5.forge",
+      "c4.s2.step5.guardian",
+      "c4.s2.step5.spectator-decision",
+      "c4.s2.step5.forge-access",
+      "c4.s2.step5.mormesk-reward",
+      "c4.s2.step5.nezznar-road",
+      "c4.s2.step5.gundren-branch",
+      "c4.s2.step5.nezznar-close",
+      "c4.s2.step5.stage-rest",
+      "c4.s2.step5.confirm-rest",
+      "c4.s2.step5.stage-summary",
+      "c4.s2.step5.complete-stage",
+      "c4.s2.step5.complete-step",
+      "c4.s2.step5.closing-cinematic"
     ]
   } satisfies StoryDocument;
 

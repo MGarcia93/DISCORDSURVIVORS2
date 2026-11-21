@@ -2116,16 +2116,242 @@ const document = {
         ]
       }
     ],
-    "cues": [],
-    "issues": [
+    "cues": [
       {
-        "id": "c4.s2.step1.semantics",
-        "category": "decision",
-        "description": "Semantic cues (activities, choices, conditions, routing) have not been annotated for this document yet.",
+        "id": "c4.s2.step1.tunnels",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step1.b0013",
+          "c4.s2.step1.b0015",
+          "c4.s2.step1.b0017",
+          "c4.s2.step1.b0019",
+          "c4.s2.step1.b0021",
+          "c4.s2.step1.b0023",
+          "c4.s2.step1.b0025",
+          "c4.s2.step1.b0027",
+          "c4.s2.step1.b0029",
+          "c4.s2.step1.b0031",
+          "c4.s2.step1.b0033",
+          "c4.s2.step1.b0035",
+          "c4.s2.step1.b0037"
+        ],
         "sourceBlocks": [
-          "c4.s2.step1.b0001"
+          "c4.s2.step1.b0011",
+          "c4.s2.step1.b0013",
+          "c4.s2.step1.b0015"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.barracks",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step1.b0043",
+          "c4.s2.step1.b0045",
+          "c4.s2.step1.b0047",
+          "c4.s2.step1.b0049",
+          "c4.s2.step1.b0051",
+          "c4.s2.step1.b0053",
+          "c4.s2.step1.b0055",
+          "c4.s2.step1.b0057",
+          "c4.s2.step1.b0059",
+          "c4.s2.step1.b0061",
+          "c4.s2.step1.b0063",
+          "c4.s2.step1.b0065",
+          "c4.s2.step1.b0067",
+          "c4.s2.step1.b0069",
+          "c4.s2.step1.b0071"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step1.b0041",
+          "c4.s2.step1.b0043",
+          "c4.s2.step1.b0045"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.ghoul-combat",
+        "type": "activity",
+        "activityType": "combat",
+        "binding": {
+          "status": "pending",
+          "issueId": "c4.s2.step1.ghoul-encounter"
+        },
+        "sourceBlocks": [
+          "c4.s2.step1.b0075",
+          "c4.s2.step1.b0077",
+          "c4.s2.step1.b0078"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.jhony-paralysis",
+        "type": "trigger",
+        "event": "status.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step1.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step1.b0101",
+          "c4.s2.step1.b0103",
+          "c4.s2.step1.b0105",
+          "c4.s2.step1.b0107",
+          "c4.s2.step1.b0109",
+          "c4.s2.step1.b0111",
+          "c4.s2.step1.b0113"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step1.b0099",
+          "c4.s2.step1.b0101"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.papafrita-paralysis",
+        "type": "trigger",
+        "event": "status.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step1.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step1.b0119",
+          "c4.s2.step1.b0121",
+          "c4.s2.step1.b0123",
+          "c4.s2.step1.b0125"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step1.b0117",
+          "c4.s2.step1.b0119"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.solago-smite",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step1.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step1.b0131",
+          "c4.s2.step1.b0133",
+          "c4.s2.step1.b0135",
+          "c4.s2.step1.b0137",
+          "c4.s2.step1.b0139",
+          "c4.s2.step1.b0141"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step1.b0129",
+          "c4.s2.step1.b0131"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.papasito-hit",
+        "type": "trigger",
+        "event": "damage.applied",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step1.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step1.b0147"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step1.b0145"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.warrior-heal",
+        "type": "trigger",
+        "event": "action.resolved",
+        "condition": {
+          "op": "pending",
+          "issueId": "c4.s2.step1.combat-dialogue-bindings"
+        },
+        "blocks": [
+          "c4.s2.step1.b0153",
+          "c4.s2.step1.b0155",
+          "c4.s2.step1.b0157",
+          "c4.s2.step1.b0159"
+        ],
+        "once": true,
+        "scope": "encounter",
+        "sourceBlocks": [
+          "c4.s2.step1.b0151",
+          "c4.s2.step1.b0153"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.after-combat",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step1.b0165",
+          "c4.s2.step1.b0167",
+          "c4.s2.step1.b0169",
+          "c4.s2.step1.b0171",
+          "c4.s2.step1.b0173",
+          "c4.s2.step1.b0175",
+          "c4.s2.step1.b0177"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step1.b0163",
+          "c4.s2.step1.b0165"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.tracks",
+        "type": "scene",
+        "blocks": [
+          "c4.s2.step1.b0183",
+          "c4.s2.step1.b0185",
+          "c4.s2.step1.b0187",
+          "c4.s2.step1.b0189",
+          "c4.s2.step1.b0191",
+          "c4.s2.step1.b0193",
+          "c4.s2.step1.b0195",
+          "c4.s2.step1.b0197",
+          "c4.s2.step1.b0199",
+          "c4.s2.step1.b0201"
+        ],
+        "sourceBlocks": [
+          "c4.s2.step1.b0181",
+          "c4.s2.step1.b0183"
         ]
       }
+    ],
+    "issues": [
+      {
+        "id": "c4.s2.step1.ghoul-encounter",
+        "category": "binding",
+        "description": "The three-ghoul combat has no authored encounter identifier or combat handler binding yet.",
+        "sourceBlocks": [
+          "c4.s2.step1.b0075",
+          "c4.s2.step1.b0078"
+        ]
+      },
+      {
+        "id": "c4.s2.step1.combat-dialogue-bindings",
+        "category": "binding",
+        "description": "Conditional combat dialogue needs typed status, attacker, target and healing-action bindings; paralysis duration and turn effects remain combat-owned and unresolved for narration.",
+        "sourceBlocks": [
+          "c4.s2.step1.b0097",
+          "c4.s2.step1.b0099",
+          "c4.s2.step1.b0155"
+        ]
+      }
+    ],
+    "entry": [
+      "c4.s2.step1.tunnels",
+      "c4.s2.step1.barracks",
+      "c4.s2.step1.ghoul-combat",
+      "c4.s2.step1.after-combat",
+      "c4.s2.step1.tracks"
     ]
   } satisfies StoryDocument;
 
