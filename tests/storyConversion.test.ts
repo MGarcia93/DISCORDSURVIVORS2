@@ -51,10 +51,9 @@ describe('authored campaign conversion', () => {
         expect(document.source.path).toBe(entry.source);
         expect(document.id).toBe(entry.id);
         expect(document.kind).toBe(entry.kind);
-        // A document is either still an unannotated scaffold or fully annotated.
-        const placeholder = `${entry.id}.semantics`;
-        if (document.entry && document.entry.length > 0) expect(result.pendingIssues).not.toContain(placeholder);
-        else if (document.kind === 'step') expect(result.pendingIssues).toContain(placeholder);
+        // Every authored document must be annotated, not left as a scaffold.
+        expect(result.pendingIssues).not.toContain(`${entry.id}.semantics`);
+        if (document.kind === 'step') expect(document.entry?.length).toBeGreaterThan(0);
         if (document.kind === 'stage-index') expect(document.entry).toBeUndefined();
       }
     }
@@ -143,5 +142,18 @@ describe('authored campaign conversion', () => {
     for (const entry of all.filter((item) => item.kind !== 'global-scene')) expect(documented.has(entry.id)).toBe(true);
     expect(globalScenes).toEqual([{ id: 'global.first-death', trigger: 'sheet.died', scope: 'campaign' }]);
     expect(docs.get('global.first-death')?.kind).toBe('global-scene');
+  });
+
+  it('plays the first-death explanation once per campaign and keeps sheet death separate', async () => {
+    const document = await createStoryCatalog(global).load('global.first-death');
+    const trigger = document.cues.find((cue) => cue.type === 'trigger');
+    expect(trigger).toMatchObject({ event: 'sheet.died', scope: 'campaign', once: true });
+    expect(document.entry).toEqual(trigger ? [trigger.id] : []);
+    expect(document.cues.filter((cue) => cue.type === 'scene')).toHaveLength(5);
+    const source = readFileSync(join(process.cwd(), docs.get('global.first-death')!.source), 'utf8');
+    expect(document.blocks.flatMap((block) => block.lines).join('\n')).toBe(source);
+    expect(source).toContain('queda excluido permanentemente de los combates');
+    expect(source).toContain('Las fichas muertas siguen apareciendo y actuando en todas las cinemáticas');
+    expect(document.issues.map((issue) => issue.category)).toContain('source-conflict');
   });
 });
