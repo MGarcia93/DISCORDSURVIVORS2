@@ -51,7 +51,11 @@ describe('authored campaign conversion', () => {
         expect(document.source.path).toBe(entry.source);
         expect(document.id).toBe(entry.id);
         expect(document.kind).toBe(entry.kind);
-        expect(result.pendingIssues).toContain(`${entry.id}.semantics`);
+        // A document is either still an unannotated scaffold or fully annotated.
+        const placeholder = `${entry.id}.semantics`;
+        if (document.entry && document.entry.length > 0) expect(result.pendingIssues).not.toContain(placeholder);
+        else if (document.kind === 'step') expect(result.pendingIssues).toContain(placeholder);
+        if (document.kind === 'stage-index') expect(document.entry).toBeUndefined();
       }
     }
   });
