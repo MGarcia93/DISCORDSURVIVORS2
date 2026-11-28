@@ -14,7 +14,7 @@ Contiene 7 steps en Markdown, un archivo por nodo, más este índice.
 
 ## Cambios incorporados de la conversación
 
-- Step 1: chiste del desalojo con Jhony, Negro, Papafrita y Tomy, incluyendo «No, pará, eso es un montón».
+- Step 1: chiste del desalojo con Jhony, Negro, Papafrita y Tomy, incluyendo «No, pará, eso es una banda».
 - Step 4: lectura de mente del Negro sin referencia a «buitre»; en su lugar anime y juegos sin terminar.
 - Step 4: Papafrita definido por coleccionismo, sin referencias a Boca ni en lectura de mente ni en combate.
 - Step 4: se conserva la modificación hecha al diálogo de la mirada putrefacta.

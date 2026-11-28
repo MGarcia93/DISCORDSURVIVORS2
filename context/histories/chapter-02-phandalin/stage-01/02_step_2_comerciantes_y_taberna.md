@@ -103,6 +103,24 @@
 
 ---
 
+### EVENTO CONDICIONAL — LA RECOMPENSA DE SILDAR
+
+*Solo si `sildar_estado = rescatado` y su recompensa todavía no fue cobrada. Si Sildar murió, se omite la escena y no se concede este pago.*
+
+**Tomy:** Antes de que sigan, Sildar se acerca a la mesa.
+
+**Sildar:** Les debía una recompensa por sacarme de aquella cueva. Aquí tienen.
+
+**Jhony:** Ah, bien. Pensé que te habías olvidado.
+
+**Negro:** Vos no te ibas a olvidar nunca.
+
+*Sildar entrega el pago prometido por su rescate. Es independiente de las diez monedas por aventurero que pagó Barthen por las provisiones.*
+
+**SISTEMA:** registrar `sildar_recompensa_cobrada = true` al entregar el pago una sola vez; volver a la taberna o releer la escena no lo repite. El importe de esta recompensa no está especificado en el guion existente y queda pendiente de definición económica antes de implementarla; no reutilizar el importe de Barthen ni inventar una cifra.
+
+---
+
 ### LOS RUMORES DEL PUEBLO
 
 *Mientras el grupo está en la taberna, escucha a varios habitantes hablando en voz baja.*
@@ -134,6 +152,8 @@
 > Provisiones entregadas.
 >
 > Recompensa: 10 monedas de oro por aventurero elegible.
+>
+> Recompensa de Sildar por su rescate: cobrada únicamente si llegó rescatado y se resolvió su escena de pago. Es un pago separado del de Barthen.
 >
 > Tienda de Barthen desbloqueada.
 >

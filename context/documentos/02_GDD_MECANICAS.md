@@ -19,11 +19,13 @@
 
 - Los usos limitados de habilidades se conservan entre combates y nodos de campaña. **Solo confirmar un descanso explícito definido por la historia permite restablecerlos**; ganar una pelea, cambiar de stage o capítulo, abrir el mapa y cargar una partida no son descansos.
 - Al confirmar el descanso, restablecer los usos limitados de las habilidades de los personajes vivos hasta sus máximos configurados. Las habilidades sin límite de usos no cambian; las fichas muertas no recuperan usos ni vuelven al combate.
-- **Si la historia indica que duermen**, los supervivientes recuperan toda su vida y los usos limitados de habilidades; es la regla de recuperación completa ya aprobada. Un descanso corto sin sueño no implica automáticamente curación total. Los demás recursos siguen sus reglas específicas y ninguna modalidad resucita fichas muertas.
+- **Al confirmar el descanso de cierre de stage**, los supervivientes recuperan toda su vida y todos los usos limitados de habilidades; el siguiente stage comienza con ellos recuperados por completo. Es una simplificación explícita del usuario: no distinguir descansos cortos/largos ni gastar dados de golpe, y no exigir que la escena mencione sueño para curar. Las fichas muertas no recuperan vida/usos ni resucitan.
+- Entre combates, los supervivientes conservan la vida restante. Ganar una pelea no cura automáticamente; la recuperación requiere una curación explícita o un descanso según sus reglas aprobadas.
+- Los estados temporales del encuentro, como veneno, aturdimiento y derribo, no se transfieren al siguiente combate. Su limpieza al cerrar el encuentro no recupera vida ni usos, no resucita fichas y no introduce un reloj de daño fuera del combate.
 - Registrar la confirmación y su recuperación una sola vez. Reabrir el nodo, su resumen o una partida guardada después de confirmarlo no concede otra recarga. La transición al siguiente stage ocurre después de resolver el descanso, no en lugar de él.
 - Los cierres de stage deben identificar el descanso y su confirmación. Una referencia narrativa como «preparar el grupo» o una noche en la taberna no sustituye esa declaración; el comienzo del siguiente stage no agrega una segunda recuperación.
 
-**Alcance técnico:** esta es la regla de campaña y de sus guiones. El motor dispone de una operación explícita de recuperación de usos, pero el planificador de descansos y su integración persistente con la campaña siguen pendientes; este documento no los implementa.
+**Alcance técnico:** T8 implementa esta recuperación con confirmación explícita, publicación coordinada de recursos/progreso y guardado de campaña. Se verifica con un circuito de desarrollo independiente; la vinculación de los descansos de la historia real sigue siendo trabajo de integración posterior. No se modifican las mecánicas del combate.
 
 ## Loop propuesto para prototipar (todavía no aprobado como reglas finales)
 
@@ -58,7 +60,8 @@ Las habilidades deben ser **datos + ejecutor común**, no 50 implementaciones de
 
 ## Muerte permanente — requisito especial
 
-- Guardar la **muerte de la ficha** en el estado persistente y mostrar que ya no está disponible en siguientes expediciones.
+- Guardar la **muerte de la ficha** en el estado persistente y mostrar que ya no está disponible para combatir en siguientes expediciones.
+- **Cinemáticas:** las fichas muertas siguen apareciendo, hablando y realizando las acciones de escena escritas durante toda la campaña. No se requieren variantes por muerte para esas escenas. La explicación del final no inicia esa presencia ni las devuelve al combate; el registro de muerte permanece intacto. Esto no habilita habilidades de combate ni pruebas jugables reservadas a héroes vivos.
 - No permitir que la UI o una escena recargada cree una copia del personaje fallecido por defecto.
 - Tener versión de esquema de guardado (`saveVersion`) y mecanismo de migraciones; proteger datos contra corrupción.
 - Determinar con Tomi cómo funcionan **nuevas fichas/reemplazos**, derrotas totales, sacerdotes, resurrecciones mágicas y partidas nuevas. No habilitar resurrecciones ni reset por conveniencia sin decisión explícita.

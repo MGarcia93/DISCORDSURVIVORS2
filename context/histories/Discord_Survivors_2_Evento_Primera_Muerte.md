@@ -63,5 +63,6 @@
 - La escena debe adaptarse al personaje que muera primero; las líneas de quienes estén presentes se pueden tratar como comentarios de jugadores del Discord.
 - No se crea otra ficha ni se revive al personaje.
 - El integrante sigue presente fuera de combate, pero queda excluido permanentemente de los combates.
+- Las fichas muertas siguen apareciendo y actuando en todas las cinemáticas, no solo hablando desde Discord ni únicamente al final. Se conservan las acciones de escena sin variantes por muerte; esta presencia no resucita la ficha para combatir ni permite habilidades de combate o pruebas jugables reservadas a héroes vivos.
 - Registrar quién murió, cuándo y por qué, para futuros diálogos condicionales.
 - Solo **Tomy** llama «Don» a Maxi Blanco, ocasionalmente y con respeto; cuando se enoja, lo llama Maxi.

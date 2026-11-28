@@ -52,7 +52,7 @@
 
 **Negro:** ¡SÍ, A PEGARLE A NEGROS Y VILLEROS!
 
-**Jhony:** No, pará, eso es un montón.
+**Jhony:** No, pará, eso es una banda.
 
 **Papafrita:** ¡DALE! ¡ASÍ LE PEGO AL NEGRO!
 
