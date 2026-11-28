@@ -22,7 +22,7 @@ const VIEW_W = 1000;
 const VIEW_H = 640;
 const ORIGIN_X = VIEW_W / 2;
 const ORIGIN_Y = 170;
-const SPRITE_SCALE = 0.82;
+const SPRITE_SCALE = 0.7;
 const SPRITE_W = 135 * SPRITE_SCALE;
 const SPRITE_H = 95 * SPRITE_SCALE;
 const SPRITE_BASELINE = 88 * SPRITE_SCALE;
@@ -30,11 +30,11 @@ const SEGMENT_MS = 140;
 
 const HEIGHTS: readonly (readonly number[])[] = [
   [0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 1, 1, 1, 1, 1, 0],
-  [0, 0, 1, 1, 1, 1, 1, 0],
   [0, 0, 0, 0, 0, 0, 1, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 1, 1, 2, 1, 0],
+  [0, 0, 1, 2, 3, 2, 1, 0],
+  [0, 0, 0, 1, 2, 2, 1, 0],
+  [0, 0, 0, 0, 1, 1, 1, 0],
   [0, 0, 0, 0, 0, 0, 0, 0],
   [0, 0, 0, 0, 0, 0, 0, 0],
 ];
@@ -45,11 +45,12 @@ interface Unit {
   hp: number;
   maxHp: number;
   moveLeft: number;
+  maxStep: number;
   state: SpriteState;
 }
 
-const player: Unit = { pos: { col: 2, row: 6 }, hp: 20, maxHp: 20, moveLeft: 5, state: 'idle' };
-const enemy: Unit = { pos: { col: 4, row: 2 }, hp: 12, maxHp: 12, moveLeft: 0, state: 'idle' };
+const player: Unit = { pos: { col: 1, row: 6 }, hp: 20, maxHp: 20, moveLeft: 5, maxStep: 1, state: 'idle' };
+const enemy: Unit = { pos: { col: 4, row: 3 }, hp: 12, maxHp: 12, moveLeft: 0, maxStep: 1, state: 'idle' };
 
 let mode: Mode = 'idle';
 let busy = false;
@@ -71,7 +72,8 @@ const messageEl = document.querySelector<HTMLElement>('#message');
 const hpEl = document.querySelector<HTMLElement>('#hp');
 const moveEl = document.querySelector<HTMLElement>('#move-left');
 const enemyHpEl = document.querySelector<HTMLElement>('#enemy-hp');
-if (!canvas || !messageEl || !hpEl || !moveEl || !enemyHpEl) throw new Error('Missing prototype markup');
+const climbEl = document.querySelector<HTMLElement>('#climb');
+if (!canvas || !messageEl || !hpEl || !moveEl || !enemyHpEl || !climbEl) throw new Error('Missing prototype markup');
 const maybeCtx = canvas.getContext('2d');
 if (!maybeCtx) throw new Error('Canvas 2D unavailable');
 const ctx = maybeCtx;
@@ -84,6 +86,8 @@ ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 const LEVEL_PALETTES = [
   { top: '#8d7c63', left: '#5d5040', right: '#786950', edge: '#4a3f31' },
   { top: '#a8926e', left: '#6f6049', right: '#8b7758', edge: '#594b36' },
+  { top: '#bfa87e', left: '#7c6a4f', right: '#9d8963', edge: '#5f5038' },
+  { top: '#d4bd92', left: '#8d7a58', right: '#b09a6f', edge: '#6b5a3f' },
 ] as const;
 
 // ---------- grid helpers ----------
@@ -146,7 +150,7 @@ function cellAt(x: number, y: number): Cell | null {
 
 // ---------- movement and attacks ----------
 
-function bfs(from: Cell, budget: number): { dist: Map<string, number>; parent: Map<string, Cell> } {
+function bfs(from: Cell, budget: number, maxStep: number): { dist: Map<string, number>; parent: Map<string, Cell> } {
   const dist = new Map<string, number>([[key(from), 0]]);
   const parent = new Map<string, Cell>();
   const queue: Cell[] = [from];
@@ -156,7 +160,7 @@ function bfs(from: Cell, budget: number): { dist: Map<string, number>; parent: M
     if (distance >= budget) continue;
     for (const next of neighbors(current)) {
       if (isBlocked(next)) continue;
-      if (Math.abs(heightAt(next) - heightAt(current)) > 1) continue;
+      if (Math.abs(heightAt(next) - heightAt(current)) > maxStep) continue;
       const nextKey = key(next);
       if (dist.has(nextKey)) continue;
       dist.set(nextKey, distance + 1);
@@ -168,7 +172,7 @@ function bfs(from: Cell, budget: number): { dist: Map<string, number>; parent: M
 }
 
 function findPath(target: Cell): Cell[] | null {
-  const { dist, parent } = bfs(player.pos, player.moveLeft);
+  const { dist, parent } = bfs(player.pos, player.moveLeft, player.maxStep);
   if (!dist.has(key(target))) return null;
   const path: Cell[] = [target];
   let cursor = key(target);
@@ -316,6 +320,7 @@ function setMessage(text: string): void {
 function updateHud(): void {
   hpEl!.textContent = `${player.hp} / ${player.maxHp}`;
   moveEl!.textContent = `${player.moveLeft}`;
+  climbEl!.textContent = `${player.maxStep}`;
   enemyHpEl!.textContent = `${enemy.hp} / ${enemy.maxHp}`;
   document.querySelectorAll<HTMLButtonElement>('button[data-action]').forEach((button) => {
     const action = button.dataset['action'];
@@ -332,7 +337,7 @@ function refreshSelection(): void {
 function setMode(next: Mode): void {
   if (busy || player.hp <= 0) return;
   mode = next;
-  reachable = next === 'move' ? bfs(player.pos, player.moveLeft).dist : new Map();
+  reachable = next === 'move' ? bfs(player.pos, player.moveLeft, player.maxStep).dist : new Map();
   attackable = next === 'attack' ? attackTargets() : new Set();
   refreshSelection();
   setMessage(next === 'move' ? 'Click a highlighted tile to move.' : next === 'attack' ? 'Click the highlighted enemy tile to attack.' : 'Choose Move, Attack or Wait.');
