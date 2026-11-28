@@ -1,17 +1,37 @@
 /**
- * Playable tactical prototype: isometric board, four-direction movement and melee attacks.
- *
- * Standalone sandbox for evaluating the battle feel. It uses the traced sprite set and contains
- * no campaign, persistence or engine wiring. Values below are clearly provisional.
+ * Playable tactical prototype: isometric board, movement with elevation, and data-driven abilities
+ * with distinct procedural effects. Standalone sandbox for evaluating battle feel; no campaign or
+ * engine wiring, and the values are provisional.
  */
 
 import { SPRITE_STATES, spriteArt } from './sprites.js';
 import type { SpriteState } from './sprites.js';
 
 type Cell = { readonly col: number; readonly row: number };
-type Mode = 'idle' | 'move' | 'attack' | 'busy';
+type Mode = 'idle' | 'move' | 'target' | 'busy';
+type AbilityKind = 'melee' | 'projectile' | 'beam' | 'heal';
+type AbilityTarget = 'enemy' | 'self';
+
+interface Ability {
+  readonly id: string;
+  readonly name: string;
+  readonly kind: AbilityKind;
+  readonly range: number;
+  readonly maxElevation: number;
+  readonly color: string;
+  readonly damage: number;
+  readonly target: AbilityTarget;
+}
+
+const ABILITIES: readonly Ability[] = [
+  { id: 'strike', name: 'Strike', kind: 'melee', range: 1, maxElevation: 1, color: '#c08cff', damage: 4, target: 'enemy' },
+  { id: 'fireball', name: 'Fireball', kind: 'projectile', range: 4, maxElevation: 99, color: '#ff8a3d', damage: 5, target: 'enemy' },
+  { id: 'ray', name: 'Ray', kind: 'beam', range: 5, maxElevation: 99, color: '#7fd4ff', damage: 3, target: 'enemy' },
+  { id: 'heal', name: 'Heal', kind: 'heal', range: 3, maxElevation: 99, color: '#6ee7a0', damage: 5, target: 'self' },
+];
 
 const key = (cell: Cell): string => `${cell.col},${cell.row}`;
+const distance = (a: Cell, b: Cell): number => Math.abs(a.col - b.col) + Math.abs(a.row - b.row);
 
 const COLS = 8;
 const ROWS = 8;
@@ -27,6 +47,8 @@ const SPRITE_W = 135 * SPRITE_SCALE;
 const SPRITE_H = 95 * SPRITE_SCALE;
 const SPRITE_BASELINE = 88 * SPRITE_SCALE;
 const SEGMENT_MS = 140;
+const PLAYER_ATTACK_BONUS = 4;
+const ENEMY_DEFENSE = 12;
 
 const HEIGHTS: readonly (readonly number[])[] = [
   [0, 0, 0, 0, 0, 0, 0, 0],
@@ -50,20 +72,32 @@ interface Unit {
 }
 
 const player: Unit = { pos: { col: 1, row: 6 }, hp: 20, maxHp: 20, moveLeft: 5, maxStep: 1, state: 'idle' };
-const enemy: Unit = { pos: { col: 4, row: 3 }, hp: 12, maxHp: 12, moveLeft: 0, maxStep: 1, state: 'idle' };
+const enemy: Unit = { pos: { col: 4, row: 3 }, hp: 24, maxHp: 24, moveLeft: 0, maxStep: 1, state: 'idle' };
 
 let mode: Mode = 'idle';
 let busy = false;
 let hovered: Cell | null = null;
 let reachable = new Map<string, number>();
-let attackable = new Set<string>();
+let targets = new Set<string>();
+let activeAbility: Ability | null = null;
 
 interface MoveAnim { readonly path: readonly Cell[]; index: number; start: number; resolve: () => void }
 let moveAnim: MoveAnim | null = null;
 let nowMs = 0;
+let lastMs = 0;
 
-interface FloatText { x: number; y: number; text: string; start: number }
-const floats: FloatText[] = [];
+interface VfxProjectile { kind: 'projectile'; from: { x: number; y: number }; to: { x: number; y: number }; start: number; duration: number; color: string }
+interface VfxBeam { kind: 'beam'; from: { x: number; y: number }; to: { x: number; y: number }; start: number; duration: number; color: string }
+interface VfxBurst { kind: 'burst'; at: { x: number; y: number }; start: number; duration: number; color: string }
+interface VfxHeal { kind: 'heal'; at: { x: number; y: number }; start: number; duration: number; color: string }
+type Vfx = VfxProjectile | VfxBeam | VfxBurst | VfxHeal;
+const effects: Vfx[] = [];
+
+interface Particle { x: number; y: number; vx: number; vy: number; start: number; delay: number; maxLife: number; size: number; color: string }
+const particles: Particle[] = [];
+
+interface RollDisplay { x: number; y: number; text: string; result: string; color: string; start: number }
+const rolls: RollDisplay[] = [];
 
 const sprites = new Map<SpriteState, HTMLImageElement>();
 
@@ -148,7 +182,25 @@ function cellAt(x: number, y: number): Cell | null {
   return null;
 }
 
-// ---------- movement and attacks ----------
+function hasLineOfSight(from: Cell, to: Cell): boolean {
+  let x = from.col;
+  let y = from.row;
+  const dx = Math.abs(to.col - x);
+  const dy = Math.abs(to.row - y);
+  const sx = x < to.col ? 1 : -1;
+  const sy = y < to.row ? 1 : -1;
+  let error = dx - dy;
+  while (x !== to.col || y !== to.row) {
+    const e2 = 2 * error;
+    if (e2 > -dy) { error -= dy; x += sx; }
+    if (e2 < dx) { error += dx; y += sy; }
+    if (x === to.col && y === to.row) break;
+    if (isBlocked({ col: x, row: y })) return false;
+  }
+  return true;
+}
+
+// ---------- movement ----------
 
 function bfs(from: Cell, budget: number, maxStep: number): { dist: Map<string, number>; parent: Map<string, Cell> } {
   const dist = new Map<string, number>([[key(from), 0]]);
@@ -156,14 +208,14 @@ function bfs(from: Cell, budget: number, maxStep: number): { dist: Map<string, n
   const queue: Cell[] = [from];
   while (queue.length) {
     const current = queue.shift()!;
-    const distance = dist.get(key(current))!;
-    if (distance >= budget) continue;
+    const currentDistance = dist.get(key(current))!;
+    if (currentDistance >= budget) continue;
     for (const next of neighbors(current)) {
       if (isBlocked(next)) continue;
       if (Math.abs(heightAt(next) - heightAt(current)) > maxStep) continue;
       const nextKey = key(next);
       if (dist.has(nextKey)) continue;
-      dist.set(nextKey, distance + 1);
+      dist.set(nextKey, currentDistance + 1);
       parent.set(nextKey, current);
       queue.push(next);
     }
@@ -185,14 +237,23 @@ function findPath(target: Cell): Cell[] | null {
   return path;
 }
 
-function attackTargets(): Set<string> {
-  const targets = new Set<string>();
-  for (const next of neighbors(player.pos)) {
-    if (isBlocked(next)) continue;
-    if (Math.abs(heightAt(next) - heightAt(player.pos)) > 1) continue;
-    targets.add(key(next));
+// ---------- ability targeting ----------
+
+function abilityTargets(ability: Ability): Set<string> {
+  const result = new Set<string>();
+  if (ability.target === 'self') {
+    result.add(key(player.pos));
+    return result;
   }
-  return targets;
+  for (const cell of allCells()) {
+    if (isBlocked(cell)) continue;
+    const steps = distance(player.pos, cell);
+    if (steps === 0 || steps > ability.range) continue;
+    if (Math.abs(heightAt(cell) - heightAt(player.pos)) > ability.maxElevation) continue;
+    if (!hasLineOfSight(player.pos, cell)) continue;
+    result.add(key(cell));
+  }
+  return result;
 }
 
 // ---------- rendering ----------
@@ -274,15 +335,97 @@ function movingPlayerPos(): { x: number; y: number } {
   return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t - Math.sin(Math.PI * t) * 10 };
 }
 
-function drawFloats(): void {
-  for (const item of floats) {
-    const age = (nowMs - item.start) / 900;
+function drawEffects(): void {
+  for (const effect of effects) {
+    const age = (nowMs - effect.start) / effect.duration;
     if (age < 0 || age > 1) continue;
-    ctx.globalAlpha = 1 - age;
-    ctx.fillStyle = '#ffd76e';
-    ctx.font = 'bold 24px system-ui, sans-serif';
+    if (effect.kind === 'projectile') {
+      const x = effect.from.x + (effect.to.x - effect.from.x) * age;
+      const y = effect.from.y + (effect.to.y - effect.from.y) * age - Math.sin(Math.PI * age) * 24;
+      ctx.save();
+      ctx.shadowColor = effect.color;
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = effect.color;
+      ctx.beginPath();
+      ctx.arc(x, y, 9 - age * 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else if (effect.kind === 'beam') {
+      ctx.save();
+      ctx.globalAlpha = 1 - age;
+      ctx.strokeStyle = effect.color;
+      ctx.shadowColor = effect.color;
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = 7 - age * 4;
+      ctx.beginPath();
+      ctx.moveTo(effect.from.x, effect.from.y - 34);
+      ctx.lineTo(effect.to.x, effect.to.y - 34);
+      ctx.stroke();
+      ctx.restore();
+    } else if (effect.kind === 'burst') {
+      ctx.save();
+      ctx.globalAlpha = 1 - age;
+      ctx.strokeStyle = effect.color;
+      ctx.fillStyle = effect.color;
+      ctx.shadowColor = effect.color;
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.arc(effect.at.x, effect.at.y - 20, 10 + age * 34, 0, Math.PI * 2);
+      ctx.globalAlpha = (1 - age) * 0.3;
+      ctx.fill();
+      ctx.globalAlpha = 1 - age;
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.globalAlpha = (1 - age) * 0.5;
+      ctx.fillStyle = effect.color;
+      ctx.beginPath();
+      ctx.ellipse(effect.at.x, effect.at.y - 16, 26 + age * 10, 12 + age * 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+function drawParticles(): void {
+  for (const particle of particles) {
+    if (nowMs - particle.start < particle.delay) continue;
+    const life = nowMs - particle.start - particle.delay;
+    if (life > particle.maxLife) continue;
+    const alpha = 1 - life / particle.maxLife;
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = particle.color;
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+function drawRolls(): void {
+  for (const item of rolls) {
+    const age = (nowMs - item.start) / 1400;
+    if (age < 0 || age > 1) continue;
+    ctx.globalAlpha = age > 0.75 ? (1 - age) / 0.25 : 1;
+    ctx.font = 'bold 14px ui-monospace, monospace';
+    const label = item.text;
+    const verdict = item.result;
+    const width = Math.max(ctx.measureText(label).width, ctx.measureText(verdict).width) + 20;
+    const boxX = item.x - width / 2;
+    const boxY = item.y - 34;
+    ctx.fillStyle = 'rgba(12,7,20,0.9)';
+    ctx.strokeStyle = item.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(boxX, boxY - 26, width, 46, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#f5ead9';
     ctx.textAlign = 'center';
-    ctx.fillText(item.text, item.x, item.y - age * 34);
+    ctx.fillText(label, item.x, boxY - 8);
+    ctx.fillStyle = item.color;
+    ctx.fillText(verdict, item.x, boxY + 11);
     ctx.globalAlpha = 1;
   }
 }
@@ -299,16 +442,46 @@ function draw(): void {
     drawTile(cell);
     const cellKey = key(cell);
     if (mode === 'move' && reachable.has(cellKey) && !livingUnitAt(cell)) drawOverlay(cell, 'rgba(124,106,255,0.4)', 'rgba(190,176,255,0.9)');
-    if (mode === 'attack' && attackable.has(cellKey)) drawOverlay(cell, 'rgba(255,84,84,0.4)', 'rgba(255,168,168,0.9)');
+    if (mode === 'target' && targets.has(cellKey)) {
+      const self = activeAbility?.target === 'self';
+      drawOverlay(cell, self ? 'rgba(110,231,160,0.35)' : 'rgba(255,84,84,0.32)', self ? 'rgba(150,255,190,0.85)' : 'rgba(255,168,168,0.8)');
+    }
     if (hovered && key(hovered) === cellKey) {
-      const valid = (mode === 'move' && reachable.has(cellKey)) || (mode === 'attack' && attackable.has(cellKey));
+      const valid = (mode === 'move' && reachable.has(cellKey)) || (mode === 'target' && targets.has(cellKey));
       if (valid) drawOutline(cell);
     }
     const unit = unitAt(cell);
     if (unit && !(unit === player && moveAnim)) drawUnit(unit, unit === enemy);
   }
   if (moveAnim) drawUnitAt(movingPlayerPos().x, movingPlayerPos().y, player, false);
-  drawFloats();
+  if (mode === 'target') {
+    for (const cell of allCells()) {
+      if (!targets.has(key(cell))) continue;
+      const target = unitAt(cell);
+      if (!target || target.hp <= 0) continue;
+      const pos = cellPos(cell);
+      const marker = activeAbility?.target === 'self' ? '#7dffb0' : '#ff6060';
+      ctx.save();
+      ctx.strokeStyle = marker;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(pos.x, pos.y + 7, 32, 12, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      const unit = unitAt(cell);
+      const topY = unit ? pos.y - 92 : pos.y - 40;
+      ctx.fillStyle = marker;
+      ctx.beginPath();
+      ctx.moveTo(pos.x - 9, topY);
+      ctx.lineTo(pos.x + 9, topY);
+      ctx.lineTo(pos.x, topY + 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  drawEffects();
+  drawParticles();
+  drawRolls();
 }
 
 // ---------- state and interaction ----------
@@ -324,28 +497,61 @@ function updateHud(): void {
   enemyHpEl!.textContent = `${enemy.hp} / ${enemy.maxHp}`;
   document.querySelectorAll<HTMLButtonElement>('button[data-action]').forEach((button) => {
     const action = button.dataset['action'];
-    const dead = player.hp <= 0 || enemy.hp <= 0;
-    button.disabled = busy || player.hp <= 0 || (action === 'attack' && enemy.hp <= 0) || (dead && action !== 'wait');
-    button.dataset['active'] = String((action === 'move' && mode === 'move') || (action === 'attack' && mode === 'attack'));
+    const enemyDead = enemy.hp <= 0;
+    const damaging = action !== 'move' && action !== 'wait' && action !== 'heal';
+    button.disabled = busy || player.hp <= 0 || (damaging && enemyDead);
+    const active = (action === 'move' && mode === 'move') || (activeAbility !== null && action === activeAbility.id);
+    button.dataset['active'] = String(active);
   });
 }
 
 function refreshSelection(): void {
-  player.state = player.hp <= 0 ? 'dead' : (mode === 'move' || mode === 'attack' ? 'selected' : 'idle');
+  player.state = player.hp <= 0 ? 'dead' : (mode === 'move' || mode === 'target' ? 'selected' : 'idle');
 }
 
 function setMode(next: Mode): void {
   if (busy || player.hp <= 0) return;
   mode = next;
+  activeAbility = null;
   reachable = next === 'move' ? bfs(player.pos, player.moveLeft, player.maxStep).dist : new Map();
-  attackable = next === 'attack' ? attackTargets() : new Set();
+  targets = new Set();
   refreshSelection();
-  setMessage(next === 'move' ? 'Click a highlighted tile to move.' : next === 'attack' ? 'Click the highlighted enemy tile to attack.' : 'Choose Move, Attack or Wait.');
+  setMessage(next === 'move' ? 'Click a highlighted tile to move.' : 'Choose an ability.');
+  updateHud();
+}
+
+function setAbility(ability: Ability): void {
+  if (busy || player.hp <= 0) return;
+  if (ability.target === 'enemy' && enemy.hp <= 0) return;
+  mode = 'target';
+  activeAbility = ability;
+  reachable = new Map();
+  targets = abilityTargets(ability);
+  refreshSelection();
+  setMessage(ability.target === 'self' ? `${ability.name}: click the caster.` : `${ability.name}: click a highlighted tile.`);
   updateHud();
 }
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => { window.setTimeout(resolve, ms); });
+}
+
+function spawnParticles(at: { x: number; y: number }, color: string, delay: number, rising: boolean): void {
+  for (let index = 0; index < 16; index++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = rising ? 0.25 : 1.4;
+    particles.push({
+      x: at.x + (Math.random() - 0.5) * 22,
+      y: at.y - 18 + (Math.random() - 0.5) * 14,
+      vx: rising ? (Math.random() - 0.5) * 0.5 : Math.cos(angle) * speed,
+      vy: rising ? -0.8 - Math.random() * 0.7 : Math.sin(angle) * speed,
+      start: performance.now(),
+      delay,
+      maxLife: 480 + Math.random() * 380,
+      size: 1.8 + Math.random() * 2.6,
+      color,
+    });
+  }
 }
 
 function startMove(path: readonly Cell[]): Promise<void> {
@@ -357,12 +563,14 @@ function startMove(path: readonly Cell[]): Promise<void> {
 function endTurn(): void {
   player.moveLeft = 5;
   mode = 'idle';
+  activeAbility = null;
+  targets = new Set();
   busy = false;
   refreshSelection();
   updateHud();
   if (player.hp <= 0) setMessage('You were defeated.');
   else if (enemy.hp <= 0) setMessage('Enemy defeated. Prototype complete.');
-  else setMessage('Choose Move, Attack or Wait.');
+  else setMessage('Choose Move, an ability, or Wait.');
 }
 
 async function doMove(target: Cell): Promise<void> {
@@ -373,7 +581,6 @@ async function doMove(target: Cell): Promise<void> {
   const cost = path.length - 1;
   player.state = 'selected';
   reachable = new Map();
-  attackable = new Set();
   updateHud();
   await startMove(path);
   player.moveLeft = Math.max(0, player.moveLeft - cost);
@@ -381,29 +588,65 @@ async function doMove(target: Cell): Promise<void> {
   busy = false;
   refreshSelection();
   updateHud();
-  setMessage('Choose Move, Attack or Wait.');
+  setMessage('Choose Move, an ability, or Wait.');
 }
 
-async function doAttack(): Promise<void> {
+async function castAbility(ability: Ability): Promise<void> {
   busy = true;
   mode = 'busy';
   reachable = new Map();
-  attackable = new Set();
+  targets = new Set();
   player.state = 'prepare';
   updateHud();
-  await sleep(200);
-  player.state = 'attack';
-  await sleep(280);
-  const damage = 3 + Math.floor(Math.random() * 4);
-  enemy.hp = Math.max(0, enemy.hp - damage);
-  const pos = cellPos(enemy.pos);
-  floats.push({ x: pos.x, y: pos.y - 78, text: `-${damage}`, start: performance.now() });
-  enemy.state = enemy.hp === 0 ? 'dead' : 'hurt';
+  await sleep(180);
+
+  const from = cellPos(player.pos);
+  const to = cellPos(enemy.pos);
+  const start = performance.now();
+  const melee = ability.kind === 'melee';
+  if (melee) {
+    player.state = 'attack';
+  } else if (ability.kind === 'projectile') {
+    effects.push({ kind: 'projectile', from, to, start, duration: 320, color: ability.color });
+    effects.push({ kind: 'burst', at: to, start: start + 320, duration: 420, color: ability.color });
+    spawnParticles(to, ability.color, 320, false);
+  } else if (ability.kind === 'beam') {
+    effects.push({ kind: 'beam', from, to, start, duration: 300, color: ability.color });
+    effects.push({ kind: 'burst', at: to, start: start + 120, duration: 360, color: ability.color });
+    spawnParticles(to, ability.color, 120, false);
+  } else {
+    effects.push({ kind: 'heal', at: from, start, duration: 650, color: ability.color });
+    spawnParticles(from, ability.color, 0, true);
+  }
+
+  await sleep(ability.kind === 'projectile' ? 340 : 220);
+
+  if (ability.target === 'self') {
+    const healed = Math.min(player.maxHp - player.hp, ability.damage);
+    player.hp += healed;
+    rolls.push({ x: from.x, y: from.y - 86, text: `heal ${healed}`, result: 'RESTORED', color: ability.color, start: performance.now() });
+  } else {
+    const roll = 1 + Math.floor(Math.random() * 20);
+    const total = roll + PLAYER_ATTACK_BONUS;
+    const critical = roll === 20;
+    const hit = critical || total >= ENEMY_DEFENSE;
+    const damage = hit ? ability.damage * (critical ? 2 : 1) : 0;
+    if (hit) enemy.hp = Math.max(0, enemy.hp - damage);
+    rolls.push({
+      x: to.x,
+      y: to.y - 86,
+      text: `d20 ${roll} + ${PLAYER_ATTACK_BONUS} = ${total}`,
+      result: hit ? (critical ? 'CRITICAL' : `HIT  -${damage}`) : 'MISS',
+      color: hit ? ability.color : '#a99bbd',
+      start: performance.now(),
+    });
+    if (hit) enemy.state = enemy.hp === 0 ? 'dead' : 'hurt';
+  }
   updateHud();
-  await sleep(430);
+  await sleep(460);
   if (enemy.hp > 0) {
     enemy.state = 'idle';
-    await counterAttack();
+    if (melee) await counterAttack();
   }
   player.state = player.hp <= 0 ? 'dead' : 'idle';
   endTurn();
@@ -420,7 +663,7 @@ async function counterAttack(): Promise<void> {
   const damage = 2;
   player.hp = Math.max(0, player.hp - damage);
   const pos = cellPos(player.pos);
-  floats.push({ x: pos.x, y: pos.y - 78, text: `-${damage}`, start: performance.now() });
+  rolls.push({ x: pos.x, y: pos.y - 86, text: 'enemy strike', result: `-${damage}`, color: '#ff6b6b', start: performance.now() });
   player.state = 'hurt';
   updateHud();
   await sleep(400);
@@ -438,10 +681,16 @@ canvas.addEventListener('pointerdown', (event) => {
     if (!reachable.has(key(cell))) return;
     if (livingUnitAt(cell)) { setMessage('That tile is occupied.'); return; }
     void doMove(cell);
-  } else if (mode === 'attack') {
-    if (!attackable.has(key(cell))) return;
-    if (enemy.hp > 0 && key(enemy.pos) === key(cell)) void doAttack();
-    else setMessage('No enemy on that tile.');
+  } else if (mode === 'target' && activeAbility) {
+    const cellKey = key(cell);
+    if (activeAbility.target === 'self') {
+      if (cellKey === key(player.pos)) void castAbility(activeAbility);
+      else setMessage('That ability targets the caster.');
+    } else if (cellKey === key(enemy.pos) && targets.has(cellKey)) {
+      void castAbility(activeAbility);
+    } else {
+      setMessage('No valid target there.');
+    }
   }
 });
 
@@ -449,9 +698,8 @@ canvas.addEventListener('pointermove', (event) => {
   const rect = canvas.getBoundingClientRect();
   const x = (event.clientX - rect.left) * (VIEW_W / rect.width);
   const y = (event.clientY - rect.top) * (VIEW_H / rect.height);
-  const cell = cellAt(x, y);
-  hovered = cell;
-  canvas.style.cursor = cell && (mode === 'move' || mode === 'attack') ? 'pointer' : 'default';
+  hovered = cellAt(x, y);
+  canvas.style.cursor = hovered && (mode === 'move' || mode === 'target') ? 'pointer' : 'default';
 });
 
 canvas.addEventListener('pointerleave', () => { hovered = null; });
@@ -459,15 +707,18 @@ canvas.addEventListener('pointerleave', () => { hovered = null; });
 document.querySelectorAll<HTMLButtonElement>('button[data-action]').forEach((button) => {
   button.addEventListener('click', () => {
     const action = button.dataset['action'];
-    if (action === 'move') setMode('move');
-    else if (action === 'attack') setMode('attack');
-    else if (action === 'wait') { setMessage('Turn passed.'); endTurn(); }
+    if (action === 'move') { setMode('move'); return; }
+    if (action === 'wait') { setMessage('Turn passed.'); endTurn(); return; }
+    const ability = ABILITIES.find((entry) => entry.id === action);
+    if (ability) setAbility(ability);
   });
 });
 
 // ---------- loop ----------
 
 function update(now: number): void {
+  const delta = lastMs ? Math.min(48, now - lastMs) : 16;
+  lastMs = now;
   nowMs = now;
   if (moveAnim) {
     if (now - moveAnim.start >= SEGMENT_MS) {
@@ -481,8 +732,19 @@ function update(now: number): void {
       }
     }
   }
-  for (let index = floats.length - 1; index >= 0; index--) {
-    if (now - floats[index]!.start > 900) floats.splice(index, 1);
+  for (const particle of particles) {
+    if (now - particle.start < particle.delay) continue;
+    particle.x += particle.vx * (delta / 16);
+    particle.y += particle.vy * (delta / 16);
+  }
+  for (let index = particles.length - 1; index >= 0; index--) {
+    if (now - particles[index]!.start > particles[index]!.delay + particles[index]!.maxLife) particles.splice(index, 1);
+  }
+  for (let index = effects.length - 1; index >= 0; index--) {
+    if (now - effects[index]!.start > effects[index]!.duration) effects.splice(index, 1);
+  }
+  for (let index = rolls.length - 1; index >= 0; index--) {
+    if (now - rolls[index]!.start > 1400) rolls.splice(index, 1);
   }
 }
 

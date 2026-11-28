@@ -42,7 +42,10 @@
         <aside class="panel">
           <h2>Menu</h2>
           <button type="button" data-action="move">Move</button>
-          <button type="button" data-action="attack">Attack</button>
+          <button type="button" data-action="strike">Strike <small>(melee)</small></button>
+          <button type="button" data-action="fireball">Fireball <small>(projectile)</small></button>
+          <button type="button" data-action="ray">Ray <small>(beam)</small></button>
+          <button type="button" data-action="heal">Heal <small>(self)</small></button>
           <button type="button" data-action="wait">Wait</button>
           <div class="vitals">
             <div class="row"><span>HP</span><b id="hp">20 / 20</b></div>
@@ -50,7 +53,7 @@
             <div class="row"><span>Climb</span><b id="climb">1</b></div>
             <div class="row"><span>Enemy HP</span><b id="enemy-hp">12 / 12</b></div>
           </div>
-          <p class="hint">Move, then click a lit tile. The mage climbs only one level per step: use the stairs.</p>
+          <p class="hint">Move first, then pick an ability and a highlighted target. Each ability has its own effect.</p>
         </aside>
       </div>
     </main>
