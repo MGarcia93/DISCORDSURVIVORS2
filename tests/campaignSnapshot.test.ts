@@ -1,0 +1,89 @@
+import { expect, test } from 'vitest';
+import data from '../data/prototype/console.json' with { type: 'json' };
+import { loadContent } from '../src/index.js';
+import { initializeRunResources } from '../src/integration/campaignBattle.js';
+import { createCampaign } from '../src/campaign/campaignState.js';
+import { decodeCampaignSnapshot, encodeCampaignSnapshot } from '../src/persistence/campaignSnapshot.js';
+import { appFixtures } from '../web/app/fixtures.js';
+import type { CampaignSaveContext, CampaignSnapshot } from '../src/persistence/campaignSnapshot.js';
+
+const fixture = appFixtures[0]!;
+const content = loadContent(JSON.stringify(data));
+if (!content.ok) throw new Error(content.error.message);
+const initial = initializeRunResources(content.value, 'test-4v2', [1, 2, 3, 4].map((i) => ({
+  actorInstanceId: `ally-${i}`, actorDefinitionId: 'test-ally', sheetId: `sheet-${i}`, memberId: `member-${i}`,
+})));
+if (!initial.ok) throw new Error(initial.error.message);
+const initialResources = initial.value;
+const context: CampaignSaveContext = { definition: fixture.definition, references: fixture.references,
+  initialResources: initial.value, sceneIds: Object.values(fixture.scenes).map((s) => s.id), choices: {} };
+const resolve = (id: string) => id === fixture.id ? context : undefined;
+function setup() {
+  const created = createCampaign(fixture.definition, fixture.references, { instanceId: 'run' });
+  if (!created.ok) throw new Error(created.error.message);
+  const owner = created.value;
+  const start = () => {
+    const v = owner.view();
+    const transition = owner.startHandler.prepare({ schemaVersion: 1, id: `s-${v.revision}`, sessionId: 'test', type: 'activity.start',
+      target: { owner: 'campaign', instanceId: 'run', expectedRevision: v.revision }, payload: { nodeId: v.availableStepId! } });
+    if (!transition.ok) throw new Error(transition.message);
+    transition.commit();
+  };
+  const finish = (method: 'completed' | 'defeat' | 'victory') => {
+    const v = owner.view();
+    const transition = owner.prepareResult({ instanceId: 'run', expectedRevision: v.revision,
+      activityInstanceId: v.activeActivity!.id, method,
+      ...(method === 'defeat' ? { deaths: initialResources.map((s) => ({ sheetId: s.sheetId, memberId: s.memberId })) } : {}) });
+    if (!transition.ok) throw new Error(transition.message);
+    transition.commit();
+  };
+  const snapshot = (): CampaignSnapshot => ({ saveVersion: 1, fixtureId: fixture.id,
+    campaign: owner.checkpoint()!, resources: initialResources, consumedScenes: [] });
+  return { owner, start, finish, snapshot };
+}
+test('round trip preserves remaining HP/uses and restores without executing routes', () => {
+  const s = setup(); s.start(); s.finish('completed');
+  const snapshot = s.snapshot();
+  const resources = snapshot.resources.map((sheet) => ({ ...sheet, hp: 2,
+    uses: sheet.uses.map((use) => ({ ...use, remaining: use.maxUses === null ? null : 0 })) }));
+  const raw = encodeCampaignSnapshot({ ...snapshot, resources }, resolve);
+  const decoded = decodeCampaignSnapshot(raw, resolve);
+  expect(decoded.ok).toBe(true);
+  if (!decoded.ok) return;
+  expect(decoded.snapshot.resources).toEqual(resources);
+  expect(decoded.owner.view()).toEqual(s.owner.view());
+  expect(decoded.owner.checkpoint()).toEqual(snapshot.campaign);
+});
+test('terminal defeat with no living sheets and completion both restore', () => {
+  for (const outcome of ['defeat', 'victory'] as const) {
+    const s = setup(); s.start(); s.finish('completed'); s.start(); s.finish(outcome);
+    if (outcome === 'victory') { s.start(); s.finish('completed'); }
+    const snapshot = s.snapshot();
+    const resources = outcome === 'defeat' ? initial.value.map((sheet) => ({ ...sheet, hp: 0, status: 'dead' as const })) : initial.value;
+    const decoded = decodeCampaignSnapshot(encodeCampaignSnapshot({ ...snapshot, resources }, resolve), resolve);
+    expect(decoded.ok).toBe(true);
+    if (decoded.ok) expect(decoded.owner.view().phase).toBe(outcome === 'defeat' ? 'defeated' : 'completed');
+  }
+});
+test('rejects missing, malformed, incompatible, active and resource/death/ledger corruption without mutations', () => {
+  const s = setup();
+  const before = JSON.stringify(s.owner.view());
+  const base = JSON.stringify(s.snapshot());
+  for (const mutate of [
+    (v: any) => { v.saveVersion = 2; },
+    (v: any) => { v.fixtureId = 'missing'; },
+    (v: any) => { v.campaign.view.contentRevision = 'old'; },
+    (v: any) => { v.campaign.view.phase = 'active'; },
+    (v: any) => { v.resources[0].hp = 9999; },
+    (v: any) => { v.resources[0].status = 'dead'; },
+    (v: any) => { v.resources[0].uses[0].remaining = -1; },
+    (v: any) => { v.resources[0].sheetId = v.resources[1].sheetId; },
+    (v: any) => { v.consumedScenes = ['missing']; },
+  ]) {
+    const candidate = JSON.parse(base); mutate(candidate);
+    expect(decodeCampaignSnapshot(JSON.stringify(candidate), resolve).ok).toBe(false);
+    expect(JSON.stringify(s.owner.view())).toBe(before);
+    expect(JSON.stringify(s.snapshot())).toBe(base);
+  }
+  for (const raw of ['', 'null', '{}', '{', '[]']) expect(decodeCampaignSnapshot(raw, resolve).ok).toBe(false);
+});

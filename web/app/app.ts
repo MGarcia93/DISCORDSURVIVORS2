@@ -1,0 +1,584 @@
+import data from '../../data/prototype/console.json';
+import { loadContent } from '../../src/index.js';
+import type { ConditionResult, Content } from '../../src/index.js';
+import { createCampaign } from '../../src/campaign/campaignState.js';
+import type { CampaignOwner } from '../../src/campaign/campaignState.js';
+import { createDispatcher } from '../../src/application/events/dispatcher.js';
+import type { Command, CommandResult } from '../../src/application/events/dispatcher.js';
+import { createEncounterController } from '../../src/application/encounters/encounterController.js';
+import type { EncounterCommands, EncounterEvents } from '../../src/application/encounters/encounterController.js';
+import { initializeRunResources } from '../../src/integration/campaignBattle.js';
+import type { ActorBinding, RunResources } from '../../src/integration/campaignBattle.js';
+import { createNarrativePlayer } from '../../src/narrative/narrativeSession.js';
+import type { NarrativePlayer, NarrativeSession } from '../../src/narrative/narrativeSession.js';
+import { projectCampaignMap } from '../campaign/mapModel.js';
+import { openCampaignMap } from '../campaign/mapScreen.js';
+import { openDialogueScreen } from '../narrative/dialogueScreen.js';
+import { openBattleScreen } from './battleScreen.js';
+import { createAppShell } from './shell.js';
+import { openMenuScreen } from './menuScreen.js';
+import { shellFixtures as appFixtures } from './fixtures.js';
+import type { AppFixture } from './fixtures.js';
+import { activityScreen, resultMessage } from './flow.js';
+import type { BattleCommand, BattleView } from '../../src/presentation/battleSession.js';
+import { decodeCampaignSnapshot, encodeCampaignSnapshot } from '../../src/persistence/campaignSnapshot.js';
+import type { CampaignSnapshot, CampaignSaveContext } from '../../src/persistence/campaignSnapshot.js';
+import { campaignSlots, createCampaignStorage } from '../persistence/campaignStorage.js';
+import type { CampaignSlot } from '../persistence/campaignStorage.js';
+import { openRestScreen } from '../rest/restScreen.js';
+import { createBattleDialogue } from '../../src/narrative/battleDialogue.js';
+import { openBattleDialogueOverlay } from '../narrative/battleDialogueOverlay.js';
+
+import { openDeathScene } from '../../src/narrative/deathScene.js';
+
+const BINDINGS: readonly ActorBinding[] = [1, 2, 3, 4].map((index) => ({
+  actorInstanceId: `ally-${index}`, actorDefinitionId: 'test-ally',
+  sheetId: `sheet-${index}`, memberId: `member-${index}`,
+}));
+
+interface CommandBus {
+  readonly dispatch: (command: Command<EncounterCommands>) => Promise<CommandResult>;
+  readonly dispose: () => void;
+}
+
+interface ActiveRun {
+  readonly slot: CampaignSlot;
+  savedBytes: string | null;
+  readonly fixture: AppFixture;
+  readonly generation: number;
+  readonly campaign: CampaignOwner;
+  readonly controller: ReturnType<typeof createEncounterController>;
+  readonly bus: CommandBus;
+  readonly player: NarrativePlayer;
+  readonly content: Content;
+  readonly resources: RunResources;
+  sequence: number;
+  selectedMapStageId: string | null;
+  readonly dialogue: { readonly consumer: ReturnType<typeof createBattleDialogue>;
+    notify: (() => void) | null; unsubscribe: () => void } | null;
+}
+
+const messageOf = (error: unknown): string => error instanceof Error ? error.message : String(error);
+const failure = (message: string, code = 'invalid-command'): ConditionResult<never> =>
+  ({ ok: false, error: { code, path: 'command', message } });
+
+function saveContext(id: string): CampaignSaveContext | undefined {
+  const fixture = appFixtures.find((entry) => entry.id === id);
+  if (!fixture) return undefined;
+  const content = loadContent(JSON.stringify(data));
+  if (!content.ok) throw new Error(content.error.message);
+  const resources = initializeRunResources(content.value, 'test-4v2', BINDINGS);
+  if (!resources.ok) throw new Error(resources.error.message);
+  const choices: Record<string, readonly string[]> = Object.create(null);
+  for (const scene of Object.values(fixture.scenes)) for (const step of scene.steps) {
+    if (step.kind === 'choice') choices[step.choiceId] = step.options.map((option) => option.id);
+  }
+  return { definition: fixture.definition, references: fixture.references, initialResources: resources.value,
+    sceneIds: [...Object.values(fixture.scenes).map((scene) => scene.id), ...(fixture.sceneIds ?? []),
+      ...(fixture.firstDeath ? [fixture.firstDeath.id] : [])], choices };
+}
+
+function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, savedBytes: string | null,
+  restored?: { readonly snapshot: CampaignSnapshot; readonly owner: CampaignOwner }): ActiveRun {
+  const loaded = loadContent(JSON.stringify(data));
+  if (!loaded.ok) throw new Error(loaded.error.message);
+  const created = restored ? { ok: true as const, value: restored.owner }
+    : createCampaign(fixture.definition, fixture.references, { instanceId: `${fixture.id}-run-${generation}` });
+  if (!created.ok) throw new Error(created.error.message);
+  const resources = restored ? { ok: true as const, value: restored.snapshot.resources }
+    : initializeRunResources(loaded.value, 'test-4v2', BINDINGS);
+  if (!resources.ok) throw new Error(resources.error.message);
+  const controller = createEncounterController({ campaign: created.value, resources: resources.value,
+    roster: () => ({ content: loaded.value, seed: 2, bindings: BINDINGS }), rests: fixture.rests ?? new Set<string>() });
+  const dispatcher = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: `shell-${generation}`,
+    streamId: `shell-stream-${generation}`, onSubscriberError: () => {} });
+  dispatcher.registerHandler('activity.start', controller.startHandler);
+  dispatcher.registerHandler('combat.open', controller.openHandler);
+  dispatcher.registerHandler('combat.act', controller.actionHandler);
+  dispatcher.registerHandler('rest.confirm', controller.restHandler);
+  const dialogue: ActiveRun['dialogue'] = fixture.battleDialogue ? {
+    consumer: createBattleDialogue(fixture.battleDialogue), notify: null, unsubscribe: () => {},
+  } : null;
+  if (dialogue) dialogue.unsubscribe = dispatcher.subscribe('combat.transition', (event) => {
+    const battle = controller.view()?.battle;
+    if (!battle) return;
+    const actors = battle.snapshot.combat.encounter.combatants;
+    const currentResources = controller.resources();
+    const speakers = BINDINGS.map((binding, index) => {
+      const actor = actors.find((entry) => entry.id === binding.actorInstanceId);
+      const sheet = currentResources.find((entry) => entry.sheetId === binding.sheetId);
+      return { memberId: binding.memberId,
+        label: `${loaded.value.actors.find((entry) => entry.id === binding.actorDefinitionId)?.name ?? 'Companion'} ${index + 1}`,
+        present: true, sheetAlive: sheet?.status === 'alive' && actor?.status !== 'dead',
+        combatActorId: actor?.id ?? null, combatAlive: actor?.status === 'alive' };
+    });
+    dialogue.consumer.accept({ id: event.id, sequence: event.sequence, streamId: event.streamId,
+      encounterId: event.payload.encounterId, activityInstanceId: event.activityInstanceId ?? '', fact: event.payload.fact }, speakers);
+    dialogue.notify?.();
+  });
+  return { fixture, generation, slot, savedBytes, campaign: created.value, controller, bus: dispatcher,
+    player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
+    content: loaded.value, resources: resources.value, sequence: 0, selectedMapStageId: null, dialogue };
+}
+
+/** Development application composition: menu → map → dialogue or battle → result → map. */
+export function startApplication(root: HTMLElement, battleHost: HTMLElement): { readonly dispose: () => void } {
+  const shell = createAppShell(root);
+  let run: ActiveRun | null = null;
+  let generation = 0;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let battleScreen: ReturnType<typeof openBattleScreen> | null = null;
+  let dialogueOverlay: ReturnType<typeof openBattleDialogueOverlay> | null = null;
+  let dialogueSession: NarrativeSession | null = null;
+  let disposed = false;
+  const storage = createCampaignStorage(() => window.localStorage);
+  let selectedSlot: CampaignSlot = 1;
+  let saveError = '';
+  let deathSceneToken = 0;
+  let storySceneToken = 0;
+
+  function autosave(active: ActiveRun): void {
+    if (disposed || run !== active || active.generation !== generation) return;
+    const checkpoint = active.campaign.checkpoint();
+    if (!checkpoint) return;
+    try {
+      const bytes = encodeCampaignSnapshot({ saveVersion: 1, fixtureId: active.fixture.id, campaign: checkpoint,
+        resources: active.controller.resources(), consumedScenes: active.player.consumedScenes() }, saveContext);
+      const result = storage.write(active.slot, bytes, active.savedBytes);
+      if (!result.ok) throw new Error(result.message);
+      active.savedBytes = bytes;
+      saveError = '';
+    } catch (error) { saveError = `Autosave failed for slot ${active.slot}: ${messageOf(error)}`; }
+    shell.setMessage(saveError);
+  }
+
+  function clearTimer(): void {
+    if (timer !== null) clearTimeout(timer);
+    timer = null;
+  }
+  function disposeRun(): void {
+    deathSceneToken++;
+    storySceneToken++;
+    clearTimer();
+    dialogueOverlay?.dispose();
+    dialogueOverlay = null;
+    run?.dialogue?.unsubscribe();
+    run?.dialogue?.consumer.dispose();
+    dialogueSession?.dispose();
+    dialogueSession = null;
+    battleScreen?.dispose();
+    battleScreen = null;
+    battleHost.dataset.active = 'false';
+    run?.controller.dispose();
+    run?.bus.dispose();
+    run = null;
+  }
+  function showMenu(): void {
+    if (disposed) return;
+    generation++;
+    disposeRun();
+    shell.setTitle('Discord Survivors 2');
+    shell.setMenuVisible(false);
+    shell.setMessage(saveError);
+    shell.show(openMenuScreen(shell.content, {
+      fixtures: appFixtures.map(({ id, label }) => ({ id, label })),
+      onStart: (fixtureId) => startRun(fixtureId),
+      selectedSlot,
+      slots: campaignSlots.map((id) => {
+        const stored = storage.read(id);
+        if (!stored.ok) return { id, label: stored.message, loadable: false };
+        if (stored.value === null) return { id, label: 'Empty', loadable: false };
+        const decoded = decodeCampaignSnapshot(stored.value, saveContext);
+        return { id, label: decoded.ok ? `${decoded.snapshot.fixtureId} · ${decoded.owner.view().phase}`
+          : `${decoded.code}: ${decoded.message}`, loadable: decoded.ok };
+      }),
+      onSelectSlot(slot) { selectedSlot = slot; showMenu(); },
+      onLoad: loadRun,
+    }));
+  }
+  function loadRun(): void {
+    const stored = storage.read(selectedSlot);
+    if (!stored.ok) { shell.setMessage(stored.message); return; }
+    if (stored.value === null) { shell.setMessage('Save slot is empty'); return; }
+    const decoded = decodeCampaignSnapshot(stored.value, saveContext);
+    if (!decoded.ok) { shell.setMessage(decoded.message); return; }
+    const fixture = appFixtures.find((entry) => entry.id === decoded.snapshot.fixtureId)!;
+    try {
+      const candidate = createRun(fixture, generation + 1, selectedSlot, stored.value, decoded);
+      generation++;
+      disposeRun();
+      run = candidate;
+      saveError = '';
+      if (!showDeathScene(candidate, showMap)) showMap();
+    } catch (error) { shell.setMessage(messageOf(error)); }
+  }
+  function confirmReplacement(fixtureId: string, slot: CampaignSlot, bytes: string): void {
+    const lifetime = new AbortController();
+    const section = document.createElement('section');
+    section.className = 'app-result';
+    const heading = document.createElement('h1');
+    heading.textContent = `Replace save in slot ${slot}?`;
+    const detail = document.createElement('p');
+    detail.textContent = 'Starting a new run replaces this saved campaign permanently. Cancel keeps it unchanged.';
+    const confirm = document.createElement('button');
+    confirm.textContent = 'Replace save and start';
+    confirm.dataset.testid = 'save-overwrite-confirm';
+    const cancel = document.createElement('button');
+    cancel.textContent = 'Cancel';
+    cancel.dataset.testid = 'save-overwrite-cancel';
+    confirm.addEventListener('click', () => startRun(fixtureId, { slot, bytes }), { signal: lifetime.signal });
+    cancel.addEventListener('click', showMenu, { signal: lifetime.signal });
+    section.append(heading, detail, confirm, cancel);
+    shell.content.replaceChildren(section);
+    shell.show({ dispose() { lifetime.abort(); section.remove(); } });
+  }
+  function startRun(fixtureId: string, confirmation?: { slot: CampaignSlot; bytes: string }): void {
+    if (disposed) return;
+    const fixture = appFixtures.find((entry) => entry.id === fixtureId);
+    if (!fixture) { shell.setMessage(`Unknown fixture: ${fixtureId}`); return; }
+    const stored = storage.read(selectedSlot);
+    if (!stored.ok) { shell.setMessage(stored.message); return; }
+    if (confirmation && (confirmation.slot !== selectedSlot || confirmation.bytes !== stored.value)) {
+      shell.setMessage('Save slot changed; cancel and try again'); return;
+    }
+    if (stored.value !== null && !confirmation) { confirmReplacement(fixtureId, selectedSlot, stored.value); return; }
+    try {
+      const candidate = createRun(fixture, generation + 1, selectedSlot, stored.value);
+      generation++;
+      disposeRun();
+      run = candidate;
+      autosave(candidate);
+    } catch (error) {
+      shell.setMessage(messageOf(error));
+      showMenu();
+      return;
+    }
+    showMap();
+  }
+  function showMap(): void {
+    deathSceneToken++;
+    storySceneToken++;
+    const active = run;
+    if (disposed || !active) { showMenu(); return; }
+    shell.setTitle(active.fixture.label);
+    shell.setMenuVisible(true);
+    shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
+    if (active.selectedMapStageId !== active.campaign.view().stageId) active.selectedMapStageId = null;
+    const screen = openCampaignMap(shell.content, {
+      initialLevel: active.selectedMapStageId ? 'stage' : 'overview',
+      onLevelChange(_level, stageId) {
+        if (!disposed && run === active && active.generation === generation) active.selectedMapStageId = stageId;
+      },
+      onStart(nodeId) { void startNode(nodeId); },
+    });
+    screen.present(projectCampaignMap(active.fixture.definition, active.campaign.view()));
+    shell.show(screen);
+  }
+  function showDeathScene(active: ActiveRun, continuation: () => void): boolean {
+    const binding = active.fixture.firstDeath;
+    const deaths = active.campaign.view().deaths;
+    if (!binding || deaths.length === 0 || active.player.consumedScenes().includes(binding.id)) return false;
+    const token = ++deathSceneToken;
+    const isCurrent = () => !disposed && run === active && generation === active.generation && token === deathSceneToken;
+    shell.setTitle(`${active.fixture.label} · ${deaths[0]!.sheetId}`);
+    shell.setMenuVisible(false);
+    const loading = document.createElement('p');
+    loading.textContent = 'Loading scene…';
+    shell.content.replaceChildren(loading);
+    shell.show({ dispose() { loading.remove(); } });
+    void openDeathScene({ binding, deaths, player: active.player,
+      context: { ...active.fixture.context, flags: active.campaign.view().flags }, isCurrent }).then((opened) => {
+      if (!isCurrent()) return;
+      if (!opened) { continuation(); return; }
+      if (!opened.ok) {
+        loading.textContent = 'Unable to load the death scene. Return to the menu to retry from the saved boundary.';
+        shell.setMenuVisible(true);
+        shell.setMessage(opened.message);
+        return;
+      }
+      const session = opened.value;
+      dialogueSession = session;
+      let live = true;
+      const screen = openDialogueScreen(shell.content, session.view(), {
+        advance() {
+          if (!live || !isCurrent()) return { ok: false, message: 'Scene replaced' };
+          const result = session.advance();
+          if (!result.ok) return { ok: false, message: result.message };
+          if (result.value.phase === 'finished') { autosave(active); continuation(); }
+          return { ok: true, view: result.value };
+        },
+        choose() { return { ok: false, message: 'This scene has no campaign choices' }; },
+      });
+      shell.show({ dispose() {
+        live = false;
+        session.dispose();
+        if (dialogueSession === session) dialogueSession = null;
+        screen.dispose();
+      } });
+    });
+    return true;
+  }
+  function finishEvent(active: ActiveRun): string | null {
+    const view = active.campaign.view();
+    if (!view.activeActivity) return 'No active activity';
+    const result = active.campaign.prepareResult({ instanceId: view.instanceId, expectedRevision: view.revision,
+      activityInstanceId: view.activeActivity.id, method: 'completed' });
+    if (!result.ok) return result.message;
+    result.commit();
+    autosave(active);
+    return null;
+  }
+  function leaveDialogue(active: ActiveRun): void {
+    dialogueSession?.dispose();
+    dialogueSession = null;
+    const rejection = finishEvent(active);
+    if (rejection) shell.setMessage(rejection);
+    showMap();
+  }
+  function openDialogue(active: ActiveRun, gen: number): void {
+    const activity = active.campaign.view().activeActivity;
+    if (!activity) { shell.setMessage('No active activity'); return; }
+    if (active.fixture.loadScene) {
+      void playStoryScene(active, gen, activity.definitionId, () => leaveDialogue(active));
+      return;
+    }
+    const scene = active.fixture.scenes[activity.definitionId];
+    if (!scene) { shell.setMessage(`Unresolved dialogue scene: ${activity.definitionId}`); return; }
+    const opened = active.player.open(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
+    if (!opened.ok) { shell.setMessage(opened.message); return; }
+    dialogueSession = opened.value;
+    shell.setMenuVisible(false);
+    shell.setMessage(saveError);
+    const screen = openDialogueScreen(shell.content, opened.value.view(), {
+      advance() {
+        if (gen !== generation) return { ok: false, message: 'Run replaced' };
+        const result = opened.value.advance();
+        if (!result.ok) return { ok: false, message: result.message };
+        if (result.value.phase === 'finished') leaveDialogue(active);
+        return { ok: true, view: result.value };
+      },
+      choose(optionId) {
+        if (gen !== generation) return { ok: false, message: 'Run replaced' };
+        const narrative = opened.value.prepareChoice(optionId);
+        if (!narrative.ok) return { ok: false, message: narrative.message };
+        const view = active.campaign.view();
+        const campaign = active.campaign.prepareChoice({ instanceId: view.instanceId, expectedRevision: view.revision,
+          choiceId: narrative.value.proposal.choiceId, optionId,
+          ...(narrative.value.proposal.flags === undefined ? {} : { flags: narrative.value.proposal.flags }) });
+        if (!campaign.ok) return { ok: false, message: campaign.message };
+        campaign.commit();
+        narrative.value.commit();
+        const next = opened.value.view();
+        if (next.phase === 'finished') leaveDialogue(active);
+        return { ok: true, view: next };
+      },
+    });
+    shell.show(screen);
+  }
+  async function playStoryScene(active: ActiveRun, gen: number, id: string, continuation: () => void): Promise<void> {
+    const token = ++storySceneToken;
+    const isCurrent = () => !disposed && run === active && gen === generation && token === storySceneToken;
+    const loading = document.createElement('p');
+    loading.textContent = 'Loading story…';
+    shell.content.replaceChildren(loading);
+    shell.setMenuVisible(true);
+    shell.show({ dispose() { loading.remove(); } });
+    try {
+      const scene = await active.fixture.loadScene!(id);
+      if (!isCurrent()) return;
+      if (scene.id !== id || scene.oneShot || scene.steps.some((step) => step.kind === 'choice')) {
+        throw new Error('Authored stage scene must match its non-choice presentation binding');
+      }
+      dialogueSession?.dispose();
+      const opened = active.player.open(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
+      if (!opened.ok) throw new Error(opened.message);
+      const session = opened.value;
+      dialogueSession = session;
+      let finished = false;
+      shell.setMenuVisible(false);
+      shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
+      const screen = openDialogueScreen(shell.content, session.view(), {
+        advance() {
+          if (!isCurrent() || finished) return { ok: false, message: 'Story scene replaced' };
+          const result = session.advance();
+          if (!result.ok) return { ok: false, message: result.message };
+          if (result.value.phase === 'finished') {
+            finished = true;
+            session.dispose();
+            if (dialogueSession === session) dialogueSession = null;
+            continuation();
+          }
+          return { ok: true, view: result.value };
+        },
+        choose() { return { ok: false, message: 'No choice is bound in this scene' }; },
+      });
+      shell.show(screen);
+    } catch (error) {
+      if (!isCurrent()) return;
+      shell.setMenuVisible(true);
+      shell.setMessage(`Unable to load the story. Return to the menu to retry from the saved boundary. ${messageOf(error)}`);
+    }
+  }
+  function resolvedAfterScene(active: ActiveRun): string | undefined {
+    const id = active.campaign.view().resolutions.at(-1)?.stepId;
+    return active.fixture.definition.chapters.flatMap((chapter) => chapter.stages)
+      .flatMap((stage) => stage.steps).find((step) => step.id === id)?.afterSceneId;
+  }
+  async function openBattle(active: ActiveRun, gen: number): Promise<void> {
+    const encounter = active.controller.view();
+    if (encounter) active.dialogue?.consumer.begin({ encounterId: encounter.instanceId,
+      activityInstanceId: encounter.activityInstanceId, streamId: `shell-stream-${gen}` });
+    if (!encounter || encounter.phase === 'opening') {
+      const opened = await active.bus.dispatch({ schemaVersion: 1, id: `${active.fixture.id}-cmd-${++active.sequence}`,
+        type: 'combat.open', sessionId: `shell-${gen}`,
+        target: { owner: 'encounter', instanceId: encounter?.instanceId ?? 'missing',
+          expectedRevision: encounter?.revision ?? 0 }, payload: {} });
+      if (gen !== generation) return;
+      if (!opened.ok) { shell.setMessage(`${opened.code}: ${opened.message}`); return; }
+    }
+    const battle = active.controller.view()?.battle;
+    if (!battle) { shell.setMessage('The encounter did not open'); return; }
+    if (battle.phase === 'finished') { active.dialogue?.consumer.end(); autosave(active); scheduleResult(gen); return; }
+    battleHost.dataset.active = 'true';
+    const screen = openBattleScreen({ initial: battle, submit(command) { return submitBattle(active, gen, command); } });
+    battleScreen = screen;
+    const overlay = active.dialogue ? openBattleDialogueOverlay(battleHost, active.dialogue.consumer) : null;
+    dialogueOverlay = overlay;
+    if (active.dialogue) active.dialogue.notify = overlay?.pump ?? null;
+    shell.setMenuVisible(false);
+    shell.setMessage(saveError);
+    shell.show({
+      dispose() {
+        overlay?.dispose();
+        if (dialogueOverlay === overlay) dialogueOverlay = null;
+        if (active.dialogue) { active.dialogue.notify = null; active.dialogue.consumer.end(); }
+        screen.dispose();
+        if (battleScreen === screen) battleScreen = null;
+        battleHost.dataset.active = 'false';
+      },
+    });
+  }
+  function openRest(active: ActiveRun, gen: number): void {
+    const view = active.campaign.view();
+    const activity = view.activeActivity;
+    if (!activity || activity.kind !== 'rest') { shell.setMessage('No current rest'); return; }
+    shell.setMenuVisible(false);
+    shell.setMessage(saveError);
+    shell.show(openRestScreen(shell.content, { resources: active.controller.resources(),
+      async confirm() {
+        if (disposed || gen !== generation || run !== active) return { ok: false, message: 'Run replaced' };
+        const result = await active.bus.dispatch({ schemaVersion: 1, id: `${active.fixture.id}-cmd-${++active.sequence}`,
+          type: 'rest.confirm', sessionId: `shell-${gen}`,
+          target: { owner: 'campaign', instanceId: view.instanceId, expectedRevision: view.revision },
+          payload: { activityInstanceId: activity.id } });
+        if (disposed || gen !== generation || run !== active) return { ok: false, message: 'Run replaced' };
+        if (!result.ok) return { ok: false, message: result.message };
+        autosave(active);
+        const afterScene = resolvedAfterScene(active);
+        if (afterScene && active.fixture.loadScene) void playStoryScene(active, gen, afterScene, showMap);
+        else showMap();
+        return { ok: true };
+      },
+      cancel() { if (!disposed && gen === generation && run === active) showMenu(); },
+    }));
+  }
+  async function startNode(nodeId: string): Promise<void> {
+    const active = run;
+    if (!active || disposed) return;
+    const unavailable = active.fixture.unavailableSteps?.[nodeId];
+    if (unavailable) { showMap(); shell.setMessage(unavailable); return; }
+    const gen = generation;
+    const view = active.campaign.view();
+    const result = await active.bus.dispatch({ schemaVersion: 1, id: `${active.fixture.id}-cmd-${++active.sequence}`,
+      type: 'activity.start', sessionId: `shell-${gen}`,
+      target: { owner: 'campaign', instanceId: view.instanceId, expectedRevision: view.revision }, payload: { nodeId } });
+    if (gen !== generation) return;
+    if (!result.ok) { shell.setMessage(`${result.code}: ${result.message}`); return; }
+    const activity = active.campaign.view().activeActivity;
+    if (!activity) { shell.setMessage('No activity was started'); showMap(); return; }
+    const startActivityScreen = () => {
+      if (disposed || gen !== generation || run !== active) return;
+      const screen = activityScreen(activity.kind);
+      if (screen === 'dialogue') openDialogue(active, gen);
+      else if (screen === 'battle') void openBattle(active, gen);
+      else if (screen === 'rest') openRest(active, gen);
+      else shell.setMessage(`Activity type is not implemented in this fixture: ${activity.kind}`);
+    };
+    const step = active.fixture.definition.chapters.flatMap((chapter) => chapter.stages)
+      .flatMap((stage) => stage.steps).find((entry) => entry.id === nodeId);
+    if (step?.beforeSceneId && active.fixture.loadScene) void playStoryScene(active, gen, step.beforeSceneId, startActivityScreen);
+    else startActivityScreen();
+  }
+  async function submitBattle(active: ActiveRun, gen: number, command: BattleCommand): Promise<ConditionResult<BattleView>> {
+    const encounter = active.controller.view();
+    if (!encounter) return failure('No active encounter');
+    const result = await active.bus.dispatch({ schemaVersion: 1, id: `${active.fixture.id}-cmd-${++active.sequence}`,
+      type: 'combat.act', sessionId: `shell-${gen}`,
+      target: { owner: 'encounter', instanceId: encounter.instanceId, expectedRevision: encounter.revision },
+      payload: { action: command } });
+    if (gen !== generation) return failure('Run replaced');
+    if (!result.ok) return failure(result.message, result.code);
+    const view = active.controller.view()?.battle;
+    if (!view) return failure('No active battle');
+    if (view.phase === 'finished') { autosave(active); scheduleResult(gen); }
+    return { ok: true, value: view };
+  }
+  function scheduleResult(gen: number): void {
+    clearTimer();
+    timer = setTimeout(() => {
+      timer = null;
+      if (gen === generation) {
+        const active = run;
+        if (!active || !showDeathScene(active, () => showResult(gen))) showResult(gen);
+      }
+    }, 700);
+  }
+  function showResult(gen: number): void {
+    const active = run;
+    if (disposed || !active || gen !== generation) return;
+    const battle = active.controller.view()?.battle;
+    const outcome = battle?.phase === 'finished' ? battle.outcome : null;
+    const message = resultMessage(active.campaign.view().phase, outcome);
+    shell.setMenuVisible(false);
+    shell.setMessage(saveError);
+    const lifetime = new AbortController();
+    const section = document.createElement('section');
+    section.className = 'app-result';
+    section.dataset.testid = 'app-result';
+    const heading = document.createElement('h1');
+    heading.textContent = message.title;
+    heading.dataset.testid = 'app-result-title';
+    const detail = document.createElement('p');
+    detail.textContent = message.detail;
+    detail.dataset.testid = 'app-result-detail';
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'app-result-return';
+    back.textContent = 'Return to map';
+    back.dataset.action = 'return-map';
+    back.dataset.testid = 'app-return-map';
+    section.append(heading, detail, back);
+    section.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('button[data-action="return-map"]')) {
+        const afterScene = outcome === 'victory' ? resolvedAfterScene(active) : undefined;
+        if (afterScene && active.fixture.loadScene) void playStoryScene(active, gen, afterScene, showMap);
+        else showMap();
+      }
+    }, { signal: lifetime.signal });
+    shell.content.replaceChildren(section);
+    shell.show({ dispose() { lifetime.abort(); section.remove(); } });
+  }
+
+  shell.onMenu(() => showMenu());
+  showMenu();
+
+  return {
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      disposeRun();
+      shell.dispose();
+    },
+  };
+}

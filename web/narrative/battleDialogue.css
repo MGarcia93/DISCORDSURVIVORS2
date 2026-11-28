@@ -1,0 +1,21 @@
+.battle-comments {
+  position: fixed; z-index: 35; top: 128px; right: 16px;
+  width: min(320px, calc(100vw - 32px)); box-sizing: border-box;
+  padding: 10px 12px; border: 2px solid #ab746f; border-radius: 5px;
+  color: #fff0d9; background: #160f22; box-shadow: 0 3px #090510;
+  font-size: .9rem; overflow-wrap: anywhere;
+}
+.battle-comments[hidden] { display: none; }
+.battle-comments[data-kind="warning"] { border-color: #f1bb67; }
+.battle-comments p { margin: 6px 0; }
+.battle-comments small { display: block; color: #c4acc0; margin-bottom: 8px; }
+.battle-comments button {
+  padding: 5px 8px; margin: 0 6px 3px 0; border: 2px solid #835767;
+  border-radius: 3px; color: #fff0d9; background: #281a30;
+}
+.battle-comments button:focus-visible { outline: 2px solid #f1bb67; outline-offset: 2px; }
+.battle-comments button:disabled { opacity: .5; }
+@media (max-width: 1000px) {
+  .battle-comments[data-docked="true"] { position: static; grid-column: 1 / -1; width: 100%; font-size: .82rem; }
+  .battle-comments:not([data-docked="true"]) { top: 144px; right: 10px; width: min(280px, calc(100vw - 20px)); font-size: .82rem; }
+}

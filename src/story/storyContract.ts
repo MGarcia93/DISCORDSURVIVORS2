@@ -1,51 +1,8 @@
 /** Authoring data only. This module never executes commands or imports combat. */
 import { createHash } from 'node:crypto';
-import { STORY_EVENTS, type StoryEvent, type StoryPredicate } from './storyTypes.js';
-
-export type Scalar = string | number | boolean | null;
-export type Condition = StoryPredicate | { op: 'pending'; issueId: string };
-export type Binding = { status: 'pending'; issueId: string } | { status: 'specified'; key: string };
-export type Target = { kind: 'block' | 'step' | 'stage'; id: string } | { kind: 'end' }
-  | { kind: 'pending'; issueId: string };
-export interface StoryBlock {
-  id: string;
-  kind: 'heading' | 'dialogue' | 'direction' | 'system' | 'text' | 'separator' | 'blank';
-  startLine: number;
-  lines: string[];
-  speaker?: { id: string; label: string };
-  text?: string;
-}
-export interface Issue {
-  id: string;
-  category: 'binding' | 'decision' | 'source-conflict';
-  description: string;
-  sourceBlocks: string[];
-}
-interface CueBase { id: string; sourceBlocks: string[]; when?: Condition; sequence?: string[] }
-export interface Outcome { id: string; blocks: string[]; next?: Target; sequence?: string[] }
-export type EffectCommand = 'setFlag' | 'recordChoice' | 'selectRoute' | 'grantReward' | 'exchangeInventory'
-  | 'confirmRest' | 'markConsumed' | 'completeStep' | 'completeStage' | 'completeCampaign';
-export type Cue = CueBase & (
-  | { type: 'scene'; blocks: string[] }
-  | { type: 'branch'; condition: Condition; thenBlocks: string[]; elseBlocks: string[]; thenSequence?: string[]; elseSequence?: string[] }
-  | { type: 'choice'; options: (Outcome & { label: string; when?: Condition })[] }
-  | { type: 'check'; skills: string[]; binding: Binding; outcomes: Outcome[] }
-  | { type: 'activity'; activityType: 'combat' | 'boss' | 'rest' | 'shop' | 'exploration'; binding: Binding; outcomes?: Outcome[] }
-  | { type: 'effect'; command: EffectCommand; parameters: Record<string, Scalar>; binding?: Binding }
-  | { type: 'trigger'; event: StoryEvent['type']; condition?: Condition; blocks: string[];
-      once: boolean; scope: 'campaign' | 'stage' | 'visit' | 'encounter'; binding?: Binding }
-);
-export interface StoryDocument {
-  schemaVersion: 1;
-  id: string;
-  kind: 'step' | 'stage-index' | 'global-scene';
-  title: string;
-  source: { path: string; sha256: string; lineCount: number };
-  blocks: StoryBlock[];
-  cues: Cue[];
-  issues: Issue[];
-  entry?: string[];
-}
+import { STORY_EVENTS } from './storyTypes.js';
+import type { EffectCommand, Scalar } from './storyDocument.js';
+export type { Scalar, Condition, Binding, Target, StoryBlock, Issue, Outcome, EffectCommand, Cue, StoryDocument } from './storyDocument.js';
 export interface StoryValidation {
   ok: boolean;
   errors: string[];

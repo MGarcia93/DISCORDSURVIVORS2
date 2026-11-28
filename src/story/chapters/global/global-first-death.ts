@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/Discord_Survivors_2_Evento_Primera_Muerte.md
 // Source blocks are preserved exactly; the generator refuses to overwrite this file.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
   "schemaVersion": 1,

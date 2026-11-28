@@ -1,0 +1,73 @@
+import { createCampaign } from '../campaign/campaignState.js';
+import type { CampaignOwner } from '../campaign/campaignState.js';
+import type { CampaignCheckpoint } from '../campaign/campaignCheckpoint.js';
+import type { CampaignDefinition, CampaignReferences } from '../campaign/campaignDefinition.js';
+import type { RunResources } from '../integration/campaignBattle.js';
+
+export interface CampaignSnapshot {
+  readonly saveVersion: 1;
+  readonly fixtureId: string;
+  readonly campaign: CampaignCheckpoint;
+  readonly resources: RunResources;
+  readonly consumedScenes: readonly string[];
+}
+export interface CampaignSaveContext {
+  readonly definition: CampaignDefinition;
+  readonly references: CampaignReferences;
+  readonly initialResources: RunResources;
+  readonly sceneIds: readonly string[];
+  readonly choices: Readonly<Record<string, readonly string[]>>;
+}
+export type CampaignLoadResult = { readonly ok: true; readonly snapshot: CampaignSnapshot; readonly owner: CampaignOwner }
+  | { readonly ok: false; readonly code: 'invalid' | 'incompatible'; readonly message: string };
+const record = (v: unknown): v is Record<string, any> => v !== null && typeof v === 'object' && !Array.isArray(v);
+const keys = (v: object, expected: readonly string[]) => JSON.stringify(Object.keys(v).sort()) === JSON.stringify([...expected].sort());
+
+/** Data validation only: no browser, command replay, route evaluation, encounter opening or resource initialization. */
+export function decodeCampaignSnapshot(raw: string, resolve: (id: string) => CampaignSaveContext | undefined): CampaignLoadResult {
+  const invalid = (message: string, code: 'invalid' | 'incompatible' = 'invalid'): CampaignLoadResult => ({ ok: false, code, message });
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!record(value)) return invalid('Invalid campaign save');
+    if (value.saveVersion !== 1) return invalid('Unsupported campaign save version', 'incompatible');
+    if (!keys(value, ['saveVersion', 'fixtureId', 'campaign', 'resources', 'consumedScenes']) || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
+    const context = resolve(value.fixtureId);
+    if (!context) return invalid('Saved content is unavailable', 'incompatible');
+    if (!record(value.campaign) || !record(value.campaign.view)) return invalid('Invalid campaign state');
+    if (value.campaign.view.contentRevision !== context.definition.contentRevision) return invalid('Saved content revision is incompatible', 'incompatible');
+    const created = createCampaign(context.definition, context.references,
+      { instanceId: value.campaign.view.instanceId, checkpoint: value.campaign });
+    if (!created.ok) return invalid(created.error.message);
+    const view = created.value.view();
+    if (!Object.entries(view.choices).every(([id, option]) => option !== undefined && context.choices[id]?.includes(option))) return invalid('Unknown saved choice');
+    if (!Array.isArray(value.consumedScenes) || !value.consumedScenes.every((id: unknown) => typeof id === 'string' && context.sceneIds.includes(id))
+      || new Set(value.consumedScenes).size !== value.consumedScenes.length) return invalid('Invalid narrative consumption');
+    if (!Array.isArray(value.resources) || value.resources.length !== context.initialResources.length
+      || new Set(value.resources.map((sheet: any) => sheet?.sheetId)).size !== value.resources.length) return invalid('Invalid persistent roster');
+    for (const sheet of value.resources) {
+      if (!record(sheet) || !keys(sheet, ['sheetId', 'memberId', 'actorDefinitionId', 'hp', 'maxHp', 'status', 'uses'])) return invalid('Invalid sheet fields');
+      const initial = context.initialResources.find((entry) => entry.sheetId === sheet.sheetId);
+      if (!initial || sheet.memberId !== initial.memberId || sheet.actorDefinitionId !== initial.actorDefinitionId
+        || sheet.maxHp !== initial.maxHp || !Number.isSafeInteger(sheet.hp) || sheet.hp < 0 || sheet.hp > sheet.maxHp
+        || sheet.status !== (sheet.hp === 0 ? 'dead' : 'alive') || !Array.isArray(sheet.uses)
+        || sheet.uses.length !== initial.uses.length || new Set(sheet.uses.map((use: any) => use?.abilityId)).size !== sheet.uses.length) return invalid('Invalid sheet resources');
+      const death = view.deaths.find((entry) => entry.sheetId === sheet.sheetId);
+      if ((sheet.status === 'dead') !== !!death || (death && death.memberId !== sheet.memberId)) return invalid('Death record conflicts with resources');
+      for (const use of sheet.uses) {
+        if (!record(use) || !keys(use, ['abilityId', 'maxUses', 'remaining'])) return invalid('Invalid ability use fields');
+        const expected = initial.uses.find((entry) => entry.abilityId === use.abilityId);
+        if (!expected || use.maxUses !== expected.maxUses || (expected.maxUses === null ? use.remaining !== null
+          : !Number.isSafeInteger(use.remaining) || use.remaining < 0 || use.remaining > expected.maxUses)) return invalid('Invalid ability ledger');
+      }
+    }
+    if (view.deaths.some((death) => !value.resources.some((sheet: any) => sheet.sheetId === death.sheetId))) return invalid('Unknown dead sheet');
+    return { ok: true, snapshot: value as unknown as CampaignSnapshot, owner: created.value };
+  } catch { return invalid('Invalid campaign save data'); }
+}
+
+export function encodeCampaignSnapshot(snapshot: CampaignSnapshot, resolve: (id: string) => CampaignSaveContext | undefined): string {
+  const raw = JSON.stringify(snapshot);
+  const result = decodeCampaignSnapshot(raw, resolve);
+  if (!result.ok) throw new Error(result.message);
+  return raw;
+}

@@ -1,0 +1,9 @@
+import { expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+/** Explicit overview boundary; never hides navigation inside an activity helper. */
+export async function enterCurrentStage(page: Page): Promise<void> {
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
+  await page.getByTestId('map-enter-stage').click();
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
+}

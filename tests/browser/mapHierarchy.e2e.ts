@@ -1,0 +1,71 @@
+import { expect, test } from '@playwright/test';
+
+test('chapter terrain leads into only the current stage; entry/back never advance or save', async ({ page }, testInfo) => {
+  await page.goto('/shell.html');
+  await page.getByTestId('menu-start-app-rest').click();
+  const map = page.getByTestId('campaign-map');
+  await expect(map).toHaveAttribute('data-level', 'overview');
+  await expect(page.locator('button[data-stage-id]')).toHaveCount(2);
+  await expect(page.locator('button[data-node-id]')).toHaveCount(0);
+  await expect(page.getByTestId('map-landscape')).toBeVisible();
+  const saved = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
+  await page.locator('button[data-stage-id][data-enterable="false"]').dispatchEvent('click');
+  await expect(map).toHaveAttribute('data-level', 'overview');
+  const staleStage = await page.getByTestId('map-enter-stage').elementHandle();
+  await page.screenshot({ path: testInfo.outputPath('chapter-map.png') });
+  await page.getByTestId('map-enter-stage').click();
+  await expect(map).toHaveAttribute('data-level', 'stage');
+  await expect(page.locator('button[data-node-id]')).toHaveCount(2);
+  await expect(page.locator('[data-node-id="app-rest.next-battle"]')).toHaveCount(0);
+  await expect(page.getByTestId('map-phase')).toHaveText('Choose an available node');
+  await expect(page.locator('canvas')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBe(saved);
+  await staleStage!.evaluate((element) => (element as HTMLElement).click());
+  await expect(map).toHaveAttribute('data-level', 'stage');
+  const staleStep = await page.locator('[data-node-id="app-rest.skirmish"]').elementHandle();
+  await page.getByTestId('map-back-overview').click();
+  await expect(map).toHaveAttribute('data-level', 'overview');
+  await staleStep!.evaluate((element) => (element as HTMLElement).click());
+  expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBe(saved);
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: testInfo.outputPath('chapter-map-narrow.png') });
+  await page.getByTestId('map-enter-stage').click();
+  await expect(page.getByTestId('map-phase')).toHaveText('Choose an available node');
+  await page.screenshot({ path: testInfo.outputPath('stage-route-narrow.png') });
+});
+
+test('overview shows real stage forks and terminal detail remains read-only', async ({ page }, testInfo) => {
+  await page.goto('/map.html?fixture=alpha&state=ready');
+  await expect(page.locator('button[data-stage-id]')).toHaveCount(6);
+  await expect(page.getByTestId('map-paths').locator('path[data-from="alpha.stage.trail"]')).toHaveCount(2);
+  await page.screenshot({ path: testInfo.outputPath('chapter-fork-map.png') });
+  await page.goto('/map.html?fixture=alpha&state=completed');
+  await page.getByTestId('map-enter-stage').click();
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
+  await expect(page.locator('button[data-node-id]')).toHaveCount(1);
+  await expect(page.locator('button[data-node-id][data-available="true"]')).toHaveCount(0);
+});
+
+test('loaded and replaced runs reject detached map controls', async ({ page }) => {
+  await page.goto('/shell.html');
+  await page.getByTestId('menu-start-app-rest').click();
+  await page.getByTestId('map-enter-stage').click();
+  const step = await page.locator('[data-node-id="app-rest.skirmish"]').elementHandle();
+  const back = await page.getByTestId('map-back-overview').elementHandle();
+  const read = () => page.evaluate(() => ({ ...localStorage }));
+  const before = await read();
+  await page.getByTestId('app-menu').click();
+  await page.getByTestId('menu-load').click();
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
+  await step!.evaluate((element) => (element as HTMLButtonElement).click());
+  await back!.evaluate((element) => (element as HTMLButtonElement).click());
+  expect(await read()).toEqual(before);
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('button[data-node-id]')).toHaveCount(0);
+  await page.getByTestId('map-enter-stage').click();
+  await page.getByTestId('app-menu').click();
+  await page.getByTestId('menu-start-app-rest').click();
+  await page.getByTestId('save-overwrite-confirm').click();
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
+});

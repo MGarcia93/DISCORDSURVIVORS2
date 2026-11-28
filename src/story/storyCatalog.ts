@@ -1,4 +1,4 @@
-import type { StoryDocument } from './storyContract.js';
+import type { StoryDocument } from './storyDocument.js';
 
 export type StoryLoader = () => Promise<{ default: StoryDocument }>;
 

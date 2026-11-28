@@ -20,6 +20,10 @@ export class BattleScene extends Phaser.Scene {
   private view: BattleView | undefined;
   private selected: string | null = null;
   private ready = false;
+  private disposed = false;
+  private readonly resize = () => {
+    if (!this.disposed && this.ready) { this.paint(); this.alignHud(this.game.canvas); }
+  };
   private readonly figures = new Map<string, Phaser.GameObjects.Image>();
   constructor(
     private readonly chooseTarget: (id: string) => void,
@@ -31,28 +35,42 @@ export class BattleScene extends Phaser.Scene {
   }
 
   create(): void {
+    if (this.disposed) return;
     for (let variant = 0; variant < ENEMY_PALETTES.length; variant++) this.drawFigure(variant);
     this.game.canvas.setAttribute('role', 'img');
     this.game.canvas.setAttribute('aria-label', 'Provisional battle figures. Use the target buttons below for keyboard controls.');
     this.ready = true;
     this.paint();
     this.alignHud(this.game.canvas);
-    this.scale.on('resize', () => { this.paint(); this.alignHud(this.game.canvas); });
+    this.scale.on('resize', this.resize);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.disposePresentation, this);
+    this.events.once(Phaser.Scenes.Events.DESTROY, this.disposePresentation, this);
+  }
+
+  disposePresentation(): void {
+    if (this.disposed) return;
+    this.disposed = true; this.ready = false;
+    this.scale?.off('resize', this.resize);
+    this.tweens?.killAll(); this.time?.removeAllEvents();
+    if (this.input) this.input.enabled = false;
+    this.figures.clear(); this.view = undefined;
   }
 
   present(view: BattleView, selected: string | null): void {
+    if (this.disposed) return;
     this.view = view; this.selected = selected;
     if (this.ready) this.paint();
   }
 
   /** Short reaction to a resolved action. Visual only: it never changes state. */
   react(actorId: string, kind: 'hit' | 'heal' | 'miss'): void {
+    if (this.disposed) return;
     const figure = this.figures.get(actorId);
     if (!figure) return;
     if (kind === 'heal') {
       figure.setTint(0x9dffb0);
       this.tweens.add({ targets: figure, scaleX: figure.scaleX * 1.08, scaleY: figure.scaleY * 1.08, duration: 260, yoyo: true });
-      this.time.delayedCall(560, () => figure.clearTint());
+      this.time.delayedCall(560, () => { if (!this.disposed) figure.clearTint(); });
       return;
     }
     if (kind === 'miss') {
@@ -61,7 +79,7 @@ export class BattleScene extends Phaser.Scene {
     }
     figure.setTint(0xff8f7a);
     this.tweens.add({ targets: figure, x: figure.x + 12, duration: 95, yoyo: true, repeat: 3 });
-    this.time.delayedCall(620, () => figure.clearTint());
+    this.time.delayedCall(620, () => { if (!this.disposed) figure.clearTint(); });
   }
 
   /** Generic enemy silhouette, 96x150. Variants differ in palette, horns and weapon. */

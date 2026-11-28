@@ -68,7 +68,7 @@ describe('authored campaign conversion', () => {
       expect(text).not.toContain('storySource');
       expect(text).not.toMatch(/from '\.\.\/(c[1-4]|global)\//);
       expect(text.match(/^import /gm)).toHaveLength(1);
-      expect(text).toMatch(/^import type \{ StoryDocument \} from '\.\.\/\.\.\/storyContract\.js';$/m);
+      expect(text).toMatch(/^import type \{ StoryDocument \} from '\.\.\/\.\.\/story(?:Contract|Document)\.js';$/m);
     }
   });
 

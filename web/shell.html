@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Discord Survivors 2 — Campaign fixture shell</title>
+  </head>
+  <body>
+    <div id="battle-view" data-active="false">
+      <main class="game-shell">
+        <section class="battlefield" aria-label="Battlefield">
+          <div id="stage" class="stage"></div>
+          <div class="arena-frame" aria-hidden="true"></div>
+          <header class="topbar">
+            <div class="brand">
+              <h1>Discord Survivors 2</h1>
+              <p class="parchment">Training encounter</p>
+            </div>
+            <section class="forecast" aria-label="Upcoming turns">
+              <h2 class="strip-label">Turn order · current speeds</h2>
+              <ol id="timeline" data-testid="timeline"></ol>
+              <p id="turn-label" class="turn-badge" data-testid="turn-label">Loading battle…</p>
+            </section>
+            <div class="battle-tools">
+              <button id="new-battle" type="button" title="Discard this prototype run and start a new battle">New battle</button>
+              <p id="outcome" data-testid="outcome">Loading</p>
+            </div>
+          </header>
+          <div id="targets" class="targets" aria-label="Combatant targets"></div>
+          <div id="floaters" class="floaters" aria-hidden="true"></div>
+          <p id="latest-event" class="combat-feed" role="status"></p>
+          <details class="combat-journal">
+            <summary>Combat log</summary>
+            <ol id="battle-log" data-testid="battle-log" aria-live="polite" aria-relevant="additions"></ol>
+          </details>
+        </section>
+        <section class="battle-hud" data-testid="battle-hud" aria-label="Player actions">
+          <section class="active-character" data-testid="active-character" aria-label="Active character">
+            <p class="panel-label">Active</p>
+            <div class="active-body">
+              <div class="portrait-frame"><img id="active-portrait" alt="Active combatant placeholder portrait"></div>
+              <div class="character-info">
+                <h2 id="active-name">Loading</h2>
+                <p id="active-id" class="actor-id"></p>
+                <div class="vital">
+                  <div class="vital-bar"><span id="actor-vital"></span></div>
+                  <p id="actor-health" class="vital-text"></p>
+                </div>
+                <p class="stat-row">
+                  <span class="stat-chip" id="stat-atk"></span>
+                  <span class="stat-chip" id="stat-def"></span>
+                  <span class="stat-chip" id="stat-spd"></span>
+                </p>
+                <p id="actor-stats" class="status-line"></p>
+              </div>
+            </div>
+          </section>
+          <nav id="action-menu" class="action-menu" data-testid="action-menu" aria-label="Action menu">
+            <p class="panel-label">Commands</p>
+            <div id="action-list" class="action-list"></div>
+          </nav>
+          <section class="ability-tray" data-testid="ability-tray" aria-label="Available abilities">
+            <p class="panel-label">Abilities</p>
+            <div id="abilities" class="abilities"></div>
+          </section>
+          <section class="ability-detail" data-testid="ability-detail" aria-label="Ability description">
+            <p class="panel-label">Details</p>
+            <div class="detail-head">
+              <span class="detail-icon"><img id="ability-icon" alt=""></span>
+              <div class="detail-titles">
+                <h2 id="ability-title">Choose an ability</h2>
+                <p id="ability-kind"></p>
+              </div>
+            </div>
+            <p id="ability-description">Choose an ability, then select a figure or its health bar. Confirm to act.</p>
+            <p id="target-summary">No target selected</p>
+            <div id="commands"></div><p id="message" class="message" role="alert"></p>
+          </section>
+        </section>
+        <footer>Noncanonical prototype · campaign fixture shell · same engine as the console · no browser autosave</footer>
+      </main>
+    </div>
+    <div id="app-screen"></div>
+    <script type="module" src="/shell.ts"></script>
+  </body>
+</html>
