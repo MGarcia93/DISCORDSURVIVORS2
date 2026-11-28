@@ -419,37 +419,102 @@ function drawParticles(): void {
 function drawRolls(): void {
   for (const item of rolls) {
     const elapsed = nowMs - item.start;
-    if (elapsed < 0 || elapsed > 1600) continue;
-    ctx.globalAlpha = elapsed > 1200 ? Math.max(0, 1 - (elapsed - 1200) / 400) : 1;
+    if (elapsed < 0 || elapsed > 1800) continue;
+    ctx.globalAlpha = elapsed > 1400 ? Math.max(0, 1 - (elapsed - 1400) / 400) : 1;
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     if (item.dice) {
-      const rolling = elapsed < 380;
+      const rolling = elapsed < 450;
+      const settle = Math.min(1, Math.max(0, (elapsed - 450) / 180));
       const shown = rolling ? 1 + Math.floor(Math.random() * 20) : item.roll;
       const cx = item.x;
       const cy = item.y;
-      const radius = 17;
-      ctx.beginPath();
-      for (let point = 0; point < 6; point++) {
-        const angle = (Math.PI / 3) * point - Math.PI / 6;
-        const px = cx + Math.cos(angle) * radius;
-        const py = cy + Math.sin(angle) * radius;
-        if (point === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      const radius = (28 + (rolling ? Math.sin(elapsed / 45) * 1.6 : (1 - settle) * 7)) * (1 + (rolling ? 0 : settle * 0.04));
+      const rotation = rolling ? Math.sin(elapsed / 35) * 0.22 : Math.sin(settle * Math.PI) * 0.18;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotation);
+      ctx.shadowColor = item.color;
+      ctx.shadowBlur = rolling ? 12 : 26;
+      const points: [number, number][] = [];
+      for (let index = 0; index < 6; index++) {
+        const angle = -Math.PI / 2 + (Math.PI / 3) * index;
+        points.push([Math.cos(angle) * radius, Math.sin(angle) * radius]);
       }
+      ctx.beginPath();
+      points.forEach(([px, py], index) => { if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
       ctx.closePath();
-      ctx.fillStyle = 'rgba(20,12,32,0.95)';
+      const fill = ctx.createLinearGradient(0, -radius, 0, radius);
+      fill.addColorStop(0, '#3a2458');
+      fill.addColorStop(1, '#170e24');
+      ctx.fillStyle = fill;
       ctx.fill();
+      ctx.lineWidth = 3;
       ctx.strokeStyle = item.color;
-      ctx.lineWidth = 2.5;
       ctx.stroke();
-      ctx.fillStyle = '#fff4dc';
-      ctx.font = 'bold 17px ui-monospace, monospace';
-      ctx.fillText(String(shown), cx, cy + 6);
-      ctx.font = 'bold 11px ui-monospace, monospace';
-      ctx.fillStyle = '#d9c9b4';
-      ctx.fillText(rolling ? `+ ${item.bonus}` : `+ ${item.bonus} = ${item.total}`, cx, cy - 25);
+      ctx.shadowBlur = 0;
+      for (let index = 0; index < 6; index++) {
+        const a = points[index]!;
+        const b = points[(index + 1) % 6]!;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.closePath();
+        ctx.fillStyle = index % 2 === 0 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.2)';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.moveTo(points[0]![0], points[0]![1]);
+      ctx.lineTo(points[2]![0], points[2]![1]);
+      ctx.lineTo(points[4]![0], points[4]![1]);
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.font = `bold ${Math.round(radius * 0.95)}px ui-monospace, monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(8,4,14,0.95)';
+      ctx.strokeText(String(shown), 0, 1);
+      ctx.fillStyle = '#fff7e6';
+      ctx.fillText(String(shown), 0, 1);
+      ctx.restore();
+
       if (!rolling) {
+        const ring = (elapsed - 450) / 260;
+        if (ring < 1) {
+          ctx.save();
+          ctx.globalAlpha = (1 - ring) * 0.55 * ctx.globalAlpha;
+          ctx.strokeStyle = item.color;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius + ring * 26, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      ctx.font = 'bold 12px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#e3d4c2';
+      ctx.fillText(rolling ? `d20 + ${item.bonus}` : `d20 ${item.roll} + ${item.bonus} = ${item.total}`, cx, cy - radius - 12);
+      if (!rolling) {
+        const label = item.result;
+        const width = Math.max(44, ctx.measureText(label).width + 18);
+        ctx.fillStyle = 'rgba(12,7,20,0.92)';
+        ctx.strokeStyle = item.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(cx - width / 2, cy + radius + 2, width, 22, 4);
+        ctx.fill();
+        ctx.stroke();
         ctx.fillStyle = item.color;
-        ctx.fillText(item.result, cx, cy + 33);
+        ctx.font = 'bold 13px ui-monospace, monospace';
+        ctx.fillText(label, cx, cy + radius + 13);
       }
     } else {
       ctx.fillStyle = 'rgba(12,7,20,0.92)';
@@ -460,6 +525,7 @@ function drawRolls(): void {
       ctx.fill();
       ctx.stroke();
       ctx.font = 'bold 13px ui-monospace, monospace';
+      ctx.textAlign = 'center';
       ctx.fillStyle = '#f5ead9';
       ctx.fillText(item.text, item.x, item.y + 5);
       ctx.fillStyle = item.color;
@@ -674,17 +740,20 @@ async function castAbility(ability: Ability, center: Cell): Promise<void> {
     player.hp += healed;
     rolls.push({ x: from.x, y: from.y - 86, text: `heal ${healed}`, result: 'RESTORED', color: ability.color, start: performance.now(), dice: false, roll: 0, bonus: 0, total: 0 });
   } else {
-    affected.forEach((target) => {
+    const anchors = affected.map((target) => cellPos(target.pos));
+    const averageX = anchors.length ? anchors.reduce((sum, point) => sum + point.x, 0) / anchors.length : to.x;
+    const highestY = anchors.length ? Math.min(...anchors.map((point) => point.y)) : to.y;
+    const spacing = 120;
+    affected.forEach((target, index) => {
       const roll = 1 + Math.floor(Math.random() * 20);
       const total = roll + PLAYER_ATTACK_BONUS;
       const critical = roll === 20;
       const hit = critical || total >= ENEMY_DEFENSE;
       const damage = hit ? ability.damage * (critical ? 2 : 1) : 0;
       if (hit) target.hp = Math.max(0, target.hp - damage);
-      const pos = cellPos(target.pos);
       rolls.push({
-        x: pos.x,
-        y: pos.y - 96,
+        x: averageX + (index - (affected.length - 1) / 2) * spacing,
+        y: highestY - 120,
         text: '',
         result: hit ? (critical ? 'CRITICAL' : `HIT  -${damage}`) : 'MISS',
         color: hit ? ability.color : '#a99bbd',
