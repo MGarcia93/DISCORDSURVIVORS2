@@ -73,8 +73,8 @@ it('runs a campaign encounter through the tactical battle and returns the same r
   for (let turn = 0; turn < 12 && controller.view()!.battle!.phase === 'player'; turn++) {
     const battle = controller.view()!.battle!;
     const combat = battle.snapshot.combat;
-    const brute = battle.kind === 'tactical'
-      ? battle.session.snapshot.board.units.find((unit) => unit.id === 'brute')!.cell
+    const brute = 'kind' in battle && battle.kind === 'tactical'
+      ? battle.session.snapshot.board.units.find((unit: { id: string; cell: { x: number; y: number } }) => unit.id === 'brute')!.cell
       : { x: 4, y: 0 };
     const action = combat.turn?.acted
       ? { type: 'wait' as const }
