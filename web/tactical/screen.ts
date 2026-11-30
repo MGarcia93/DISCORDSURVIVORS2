@@ -70,7 +70,7 @@ const LEVEL_H = 34;
 let ORIGIN_X = VIEW_W / 2;
 const ORIGIN_Y = 110;
 /** Camera zoom: the board may overflow the viewport instead of shrinking into it. */
-const CAMERA_COVER = 1;
+const CAMERA_COVER = 1.2;
 const CAMERA_FIT_MIN = 0.55;
 const FIGURE_H = 160;
 const FIGURE_FEET_OFFSET = 10;
