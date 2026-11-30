@@ -1,5 +1,6 @@
 import { createEncounter, createConditionCombat, createRandomState, createAbilityUses, contentAbilityLimits } from '../index.js';
-import type { Content, CombatSnapshot, ConditionResult, AbilityUse } from '../index.js';
+import type { Content, CombatSnapshot, ConditionResult } from '../index.js';
+import type { AbilityUse } from '../combat/abilityUses.js';
 import type { CampaignDeath } from '../campaign/campaignState.js';
 import type { BattleView, TracedBattle } from '../presentation/battleSession.js';
 import { BattleFacts, isolated } from '../presentation/battleFacts.js';
