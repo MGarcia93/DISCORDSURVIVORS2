@@ -1004,7 +1004,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
           const rect = frameRect(map, index!);
-          const scale = 0.62;
+          const scale = 0.52;
           if (!facing.has(unit.id)) facing.set(unit.id, 1);
           const flip = facing.get(unit.id) ?? 1;
           const anchorX = map.anchorPixels.x * scale;
