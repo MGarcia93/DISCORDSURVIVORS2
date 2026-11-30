@@ -35,7 +35,7 @@
   position: relative; flex: 1 1 auto; min-width: 0; height: calc(100dvh - 96px);
   display: flex; align-items: center; justify-content: center;
   border: 3px solid var(--tactical-copper);
-  border-radius: 6px; background: #120b1e; box-shadow: 0 0 0 2px #2c1d3d inset, 0 14px 40px rgba(0,0,0,0.5);
+  border-radius: 6px; background: linear-gradient(180deg, #241735 0%, #0b0712 100%); box-shadow: 0 0 0 2px #2c1d3d inset, 0 14px 40px rgba(0,0,0,0.5);
   overflow: hidden;
 }
 .tactical-board-wrap canvas { display: block; width: auto; height: 100%; max-width: 100%; aspect-ratio: auto; touch-action: manipulation; image-rendering: pixelated; }

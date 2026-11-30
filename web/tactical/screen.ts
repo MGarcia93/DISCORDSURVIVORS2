@@ -91,6 +91,7 @@ const MARKUP = `
     <span class="tactical-tag">Tactical battle</span>
     <span class="tactical-turn" id="turn" data-ref="turn">Advancing turn</span>
     <span class="tactical-message" data-ref="message" role="status"></span>
+    <button type="button" class="tactical-restart" id="center" data-ref="center">Center</button>
     <button type="button" class="tactical-restart" id="restart" data-ref="restart" hidden>Restart</button>
   </header>
   <div class="tactical-stage">
@@ -167,11 +168,13 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const unitMoveEl = ref<HTMLElement>('unit-move');
   const unitActedEl = ref<HTMLElement>('unit-acted');
   const restartEl = ref<HTMLButtonElement>('restart');
+  const centerEl = ref<HTMLButtonElement>('center');
   const panelEl = ref<HTMLElement>('panel');
   restartEl.hidden = options.restart === undefined;
   if (options.restart) {
     restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
   }
+  centerEl.addEventListener('click', () => { panX = 0; panY = 0; }, { signal: lifetime.signal });
 
   const allySprites = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
   const sheetImages = new Map<string, HTMLImageElement>();
@@ -228,6 +231,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let frame = 0;
   let unlockTimer: number | null = null;
   let revealTimer: number | null = null;
+  let panX = 0;
+  let panY = 0;
+  let suppressClick = false;
   const marks: DiceMark[] = [];
   const vfx: Vfx[] = [];
   const hits: HitMark[] = [];
@@ -252,7 +258,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const elevation = tileAt(session.snapshot.board, cell)?.elevation ?? 0;
     const baseX = ORIGIN_X + (cell.x - cell.y) * (TILE_W / 2);
     const baseY = ORIGIN_Y + (cell.x + cell.y) * (TILE_H / 2) - elevation * LEVEL_H;
-    return { x: ORIGIN_X + (baseX - ORIGIN_X) * CAMERA, y: VIEW_H / 2 + (baseY - VIEW_H / 2) * CAMERA };
+    return { x: ORIGIN_X + (baseX - ORIGIN_X) * CAMERA + panX, y: VIEW_H / 2 + (baseY - VIEW_H / 2) * CAMERA + panY };
   }
   function diamond(cell: Cell): { x: number; y: number }[] {
     const center = project(cell);
@@ -1273,6 +1279,15 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         return;
       }
     }
+    if (battleMenuEl.hidden && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      event.preventDefault();
+      const step = 42;
+      if (event.key === 'ArrowLeft') panX += step;
+      if (event.key === 'ArrowRight') panX -= step;
+      if (event.key === 'ArrowUp') panY += step;
+      if (event.key === 'ArrowDown') panY -= step;
+      return;
+    }
     if (event.key === 'Escape' || event.key === 'Backspace') {
       event.preventDefault();
       if (!battleMenuEl.hidden && menu === 'items') { menu = 'action'; cursor = 0; renderActions(); return; }
@@ -1281,13 +1296,36 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       cancelMode();
     }
   }, { signal: lifetime.signal });
+  canvas.style.cursor = 'grab';
   canvas.addEventListener('contextmenu', (event) => { event.preventDefault(); cancelMode(); }, { signal: lifetime.signal });
+  let drag: { x: number; y: number; panX: number; panY: number; moved: boolean } | null = null;
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    suppressClick = false;
+    drag = { x: event.clientX, y: event.clientY, panX, panY, moved: false };
+    canvas.style.cursor = 'grabbing';
+  }, { signal: lifetime.signal });
   canvas.addEventListener('pointermove', (event) => {
+    if (drag) {
+      const bounds = canvas.getBoundingClientRect();
+      const dx = (event.clientX - drag.x) * (VIEW_W / Math.max(1, bounds.width));
+      const dy = (event.clientY - drag.y) * (VIEW_H / Math.max(1, bounds.height));
+      if (Math.abs(event.clientX - drag.x) + Math.abs(event.clientY - drag.y) > 3) drag.moved = true;
+      panX = drag.panX + dx;
+      panY = drag.panY + dy;
+      return;
+    }
     hover = cellFromEvent(event);
     renderHover();
   }, { signal: lifetime.signal });
-  canvas.addEventListener('pointerleave', () => { hover = null; area = []; }, { signal: lifetime.signal });
+  canvas.addEventListener('pointerup', () => {
+    if (drag?.moved) suppressClick = true;
+    drag = null;
+    canvas.style.cursor = 'grab';
+  }, { signal: lifetime.signal });
+  canvas.addEventListener('pointerleave', () => { hover = null; area = []; drag = null; canvas.style.cursor = 'grab'; }, { signal: lifetime.signal });
   canvas.addEventListener('click', (event) => {
+    if (suppressClick) { suppressClick = false; return; }
     const cell = cellFromEvent(event);
     if (cell) clickCell(cell);
   }, { signal: lifetime.signal });

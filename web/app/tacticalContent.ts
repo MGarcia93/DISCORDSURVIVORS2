@@ -13,15 +13,18 @@ export const TACTICAL_SEED = 2;
 
 export const TACTICAL_AI_PROFILE: TacticalAiProfile = Object.freeze({ ...DEFAULT_TACTICAL_AI_PROFILE, slack: 2 });
 
-const WIDTH = 6;
-const HEIGHT = 6;
+const WIDTH = 9;
+const HEIGHT = 9;
 const HEIGHTS: readonly (readonly number[])[] = [
-  [0, 0, 1, 1, 0, 0],
-  [0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0],
-  [0, 0, 1, 0, 0, 0],
-  [0, 1, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0],
+  [0, 0, 1, 1, 0, 0, 0, 1, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 1, 0, 0, 0, 1, 0, 0],
+  [0, 1, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 1, 0],
+  [0, 0, 0, 0, 1, 0, 0, 0, 0],
+  [0, 0, 1, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0],
 ];
 const BLOCKED: readonly { x: number; y: number }[] = [{ x: 3, y: 2 }];
 

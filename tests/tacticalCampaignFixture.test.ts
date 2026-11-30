@@ -34,7 +34,7 @@ describe('tactical campaign fixture', () => {
       resources.value, [], tacticalSetup);
     expect(prepared.ok).toBe(true);
     if (!prepared.ok) return;
-    expect(prepared.value.session.snapshot.board.tiles).toHaveLength(36);
+    expect(prepared.value.session.snapshot.board.tiles).toHaveLength(81);
     expect(prepared.value.session.snapshot.board.units).toHaveLength(6);
     const opened = openTacticalBattle(prepared.value.session, TACTICAL_AI_PROFILE);
     expect(opened.view.phase).toBe('player');
