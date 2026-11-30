@@ -14,7 +14,8 @@ import { previewTacticalAbility, tacticalTargetableCells } from '../../src/comba
 import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
-import { SPRITE_STATES, spriteArt, type SpriteState } from '../sprites.js';
+import { ALLY_CHARACTERS, characterAt, figureArt } from '../characters.js';
+import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import './screen.css';
 
@@ -65,9 +66,8 @@ const TILE_H = 52;
 const LEVEL_H = 30;
 const ORIGIN_X = VIEW_W / 2;
 const ORIGIN_Y = 168;
-const SPRITE_SCALE = 0.78;
-const SPRITE_W = 135 * SPRITE_SCALE;
-const SPRITE_H = 95 * SPRITE_SCALE;
+const FIGURE_H = 96;
+const ENEMY_FIGURE_H = 88;
 const DICE_LIFE = 2600;
 const DICE_ROLL = 420;
 const ENEMY_COLORS = ['#c0605a', '#8f6bb5'];
@@ -165,12 +165,17 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
   }
 
-  const sprites = new Map<SpriteState, HTMLImageElement>();
-  for (const state of SPRITE_STATES) {
+  const allySprites = new Map<string, HTMLImageElement>();
+  for (const character of ALLY_CHARACTERS) {
     const image = new Image();
-    image.src = spriteArt(state);
-    sprites.set(state, image);
+    image.src = figureArt(character);
+    allySprites.set(character, image);
   }
+  const enemySprites = Array.from({ length: ENEMY_FIGURE_VARIANTS }, (_unused, index) => {
+    const image = new Image();
+    image.src = enemyFigureArt(index);
+    return image;
+  });
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = (ms: number): number => reducedMotion ? 0 : ms;
 
@@ -744,16 +749,35 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     ctx.beginPath(); ctx.arc(point.x, point.y - 20, 34, 0, Math.PI * 2); ctx.fill();
   }
 
-  function drawStepDust(index: number): void {
-    for (const anim of moveAnims.values()) {
-      if (anim.path.length < 2) continue;
-      const cell = anim.path[Math.max(0, Math.min(index, anim.path.length - 2))]!;
-      const point = project(cell);
-      ctx.fillStyle = 'rgba(200,180,150,0.20)';
-      ctx.beginPath();
-      ctx.ellipse(point.x, point.y + 2, 15, 6, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
+  function drawStepDust(anim: MoveAnim, index: number, phase: number): void {
+    if (anim.path.length < 2) return;
+    const cell = anim.path[Math.max(0, Math.min(index, anim.path.length - 2))]!;
+    const point = project(cell);
+    const opacity = Math.max(0, 0.22 * (1 - phase));
+    if (opacity <= 0) return;
+    ctx.fillStyle = `rgba(200,180,150,${opacity})`;
+    ctx.beginPath();
+    ctx.ellipse(point.x, point.y + 2, 15 + phase * 6, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawShadow(center: { x: number; y: number }, gait: number): void {
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(center.x, center.y + 3, 22 + Math.abs(gait) * 2, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  /** Feet-anchored figure with the shared walk gait: lift, lean and squash per grid step. */
+  function drawFigure(image: HTMLImageElement, feet: { x: number; y: number }, height: number,
+    alpha: number, tilt: number): void {
+    const width = height * (image.naturalWidth / Math.max(1, image.naturalHeight));
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(feet.x, feet.y + 4);
+    ctx.rotate(tilt);
+    ctx.drawImage(image, -width / 2, -height, width, height);
+    ctx.restore();
   }
 
   function drawUnits(now: number): void {
@@ -763,29 +787,32 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === unit.id);
       if (!actor) continue;
       const walk = walkProgress(unit.id, unit.cell, now);
+      const gait = walk.moving ? Math.sin(walk.phase * Math.PI) : 0;
+      const bob = walk.moving ? -Math.abs(gait) * 4 : 0;
+      const tilt = walk.moving ? gait * 0.055 : 0;
       const center = { x: walk.x, y: walk.y };
-      const bob = walk.moving ? -Math.abs(Math.sin(walk.phase * Math.PI)) * 3.4 : 0;
-      const spritePoint = { x: center.x, y: center.y + bob };
+      const feet = { x: center.x, y: center.y + bob };
       const hit = recentlyHit(unit.id, now);
-      if (walk.moving) drawStepDust(walk.index);
+      const moving = moveAnims.get(unit.id);
+      if (walk.moving && moving) drawStepDust(moving, walk.index, walk.phase);
+      const dead = actor.status === 'dead';
+      const alpha = dead ? deathAlpha(unit.id, now) : 1;
       if (actor.side === 'enemy') {
-        const alpha = actor.status === 'dead' ? deathAlpha(unit.id, now) : 1;
-        drawEnemy(spritePoint, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id),
-          actor.status === 'dead' ? 'dead' : hit ? 'hurt' : 'idle', alpha);
+        const image = enemySprites[Math.abs(actor.position) % enemySprites.length];
+        if (image?.complete) {
+          drawShadow(center, gait);
+          drawFigure(image, feet, ENEMY_FIGURE_H, alpha, dead ? -1.15 : tilt);
+        } else {
+          drawEnemy(feet, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id),
+            dead ? 'dead' : hit ? 'hurt' : 'idle', alpha);
+        }
         if (hit) drawHitFlash(center);
       } else {
+        const image = allySprites.get(characterAt(actor.position));
         const active = activeId() === unit.id && mode !== 'over';
-        const state: SpriteState = actor.status === 'dead' ? 'dead'
-          : actor.status === 'downed' || hit ? 'hurt' : active ? 'selected' : 'idle';
-        const image = sprites.get(state);
-        const alpha = actor.status === 'dead' ? deathAlpha(unit.id, now) : 1;
-        if (image) {
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = 'rgba(0,0,0,0.35)';
-          ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 22, 9, 0, 0, Math.PI * 2); ctx.fill();
-          if (image.complete) ctx.drawImage(image, spritePoint.x - SPRITE_W / 2, spritePoint.y - SPRITE_H + 8, SPRITE_W, SPRITE_H);
-          ctx.restore();
+        if (image?.complete) {
+          drawShadow(center, gait);
+          drawFigure(image, feet, FIGURE_H, alpha, dead ? -1.15 : tilt);
         }
         if (hit) drawHitFlash(center);
         if (active) {
@@ -793,8 +820,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 26, 12, 0, 0, Math.PI * 2); ctx.stroke();
         }
       }
-      if (actor.status === 'alive') drawHpBar(center, actor.hp, actor.maxHp, actor.side === 'enemy' ? 40 : SPRITE_H + 2);
-      else if (actor.status === 'downed') {
+      if (actor.status === 'alive') {
+        drawHpBar(center, actor.hp, actor.maxHp, actor.side === 'enemy' ? ENEMY_FIGURE_H + 6 : FIGURE_H + 6);
+      } else if (actor.status === 'downed') {
         ctx.fillStyle = '#c9a2a2'; ctx.font = 'bold 11px ui-monospace, monospace'; ctx.textAlign = 'center';
         ctx.fillText('DOWN', center.x, center.y - 44);
       }

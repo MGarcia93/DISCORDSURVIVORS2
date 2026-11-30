@@ -51,3 +51,5 @@ tactical panel on narrow screens.
 L4. User: "dale". Finished the removal: deleted the slot presentation adapter and campaign bridge,
 made tactical setup mandatory for combat activities, ported the dialogue integration probe and the
 application flow probe, and kept 673 unit / 61 browser tests green.
+L5. User: "ok dale" (W10). Allies now draw the four approved figures, enemies have two authored
+procedural figures, and walking uses a lift/lean/dust gait with feet-anchored shadows and HP bars.

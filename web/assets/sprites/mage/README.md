@@ -8,5 +8,6 @@ Six battle states traced from the user-provided tactical reference sheet: `idle`
 - Presentation only: the files carry no combat rules or statistics.
 
 Provenance: derived from the reference image supplied by the project owner, not from a third-party
-asset pack. Mapping this sprite to a specific character is still undecided, so treat it as a
-reference-faithful placeholder until final artwork is approved.
+asset pack. The tactical board now maps allies to the four approved character figures
+(`web/assets/figures`) and drives walking procedurally; this mage set remains a reference/preview
+asset until approved per-character pose sheets exist.

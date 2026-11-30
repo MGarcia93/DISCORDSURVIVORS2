@@ -5,7 +5,7 @@ import { characterAt, portraitArt } from './characters.js';
  * no enemy sprite set exists. Neither bakes statistics into the image: every number shown in the
  * interface comes from the loaded content or the combat snapshot.
  */
-const ENEMY_PALETTES = [
+export const ENEMY_PALETTES = [
   { cloth: '#7a3a44', clothLight: '#a85a63', clothDark: '#4a1f2b', trim: '#b08150', steel: '#7d7a83', steelShade: '#4c4a54', skin: '#8d9a72' },
   { cloth: '#4f4258', clothLight: '#77697f', clothDark: '#2c2533', trim: '#b4566a', steel: '#6a6470', steelShade: '#3d3944', skin: '#8a6d7a' },
 ] as const;

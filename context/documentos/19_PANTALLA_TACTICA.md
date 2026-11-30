@@ -18,7 +18,10 @@ Open `http://127.0.0.1:5173/tactical-battle.html` with `npm run dev` for the dem
 ## What is demonstration only
 
 - Names, HP, damages, ranges, uses and the enemy AI `slack: 4` are provisional values, not balance.
-- Enemy pawns are procedural shapes; final enemy art is W10.
+- Allies use the four approved character figures (`web/assets/figures`); enemies use two authored
+  procedural figures (`web/enemies.ts`) that share the portrait palettes. Walking is a procedural
+  gait (lift, lean, dust) until approved per-pose sheets exist; the traced mage set remains a
+  reference/preview asset.
 - The demo page has no campaign entry, no save/load UI and no persistence across reloads.
 - Multi-effect and self-damaging abilities remain unsupported, as in W6/W7.
 - Hidden information is not modeled.
