@@ -17,6 +17,7 @@ import type { TacticalBattleView, TacticalCommand } from '../../src/presentation
 import { ALLY_CHARACTERS, characterAt } from '../characters.js';
 import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
 import { characterSheet, frameRect } from '../characterSheets.js';
+import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import './screen.css';
@@ -198,6 +199,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     image.src = enemyFigureArt(index);
     return image;
   });
+  const enemySheetImages = new Map<number, HTMLImageElement>();
+  for (let variant = 0; variant < ENEMY_SHEET_VARIANTS; variant++) {
+    const sheet = enemySheet(variant);
+    if (!sheet) continue;
+    const image = new Image();
+    image.src = sheet.image;
+    enemySheetImages.set(variant, image);
+  }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = (ms: number): number => reducedMotion ? 0 : ms;
 
@@ -952,13 +961,56 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const dead = actor.status === 'dead';
       const alpha = dead ? deathAlpha(unit.id, now) : 1;
       if (actor.side === 'enemy') {
-        const image = enemySprites[Math.abs(actor.position) % enemySprites.length];
-        if (image?.complete) {
+        const sheet = enemySheet(actor.position);
+        const sheetImage = sheet ? enemySheetImages.get(Math.abs(actor.position) % ENEMY_SHEET_VARIANTS) : null;
+        if (sheet && sheetImage?.complete) {
+          const map = sheet.map;
+          const fallen = actor.status !== 'alive';
+          if (fallen && !deadSince.has(unit.id)) deadSince.set(unit.id, now);
+          if (!fallen) deadSince.delete(unit.id);
+          const attackStart = attackFx.get(unit.id);
+          const attacking = attackStart !== undefined && now >= attackStart && now - attackStart < 620;
+          let anim = (map.animations.idle ?? Object.values(map.animations)[0])!;
+          let frameIndex = 0;
+          if (fallen) {
+            anim = map.animations.death ?? anim;
+            frameIndex = Math.min(anim.frames - 1, Math.floor((now - (deadSince.get(unit.id) ?? now)) / 110));
+          } else if (hit) {
+            anim = map.animations.hurt ?? anim;
+            const hitStart = hits.find((mark) => mark.unitId === unit.id)?.start ?? now;
+            frameIndex = Math.min(anim.frames - 1, Math.floor((now - hitStart) / 90));
+          } else if (attacking) {
+            anim = map.animations.attack ?? anim;
+            frameIndex = Math.min(anim.frames - 1, Math.floor((now - attackStart!) / 80));
+          } else if (walk.moving) {
+            anim = map.animations.walk ?? anim;
+            frameIndex = Math.min(anim.frames - 1, Math.floor(walk.phase * anim.frames));
+          }
+          const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
+          const rect = frameRect(map, index!);
+          const scale = 0.52;
+          if (!facing.has(unit.id)) facing.set(unit.id, -1);
+          const flip = facing.get(unit.id) ?? -1;
+          const anchorX = map.anchorPixels.x * scale;
+          const anchorY = map.anchorPixels.y * scale;
           drawShadow(center, gait);
-          drawFigure(image, feet, ENEMY_FIGURE_H, alpha, dead ? -1.15 : tilt);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.imageSmoothingEnabled = true;
+          ctx.translate(Math.round(feet.x), Math.round(feet.y + 4));
+          ctx.scale(flip, 1);
+          ctx.drawImage(sheetImage, rect.x, rect.y, rect.w, rect.h,
+            -Math.round(anchorX), -Math.round(anchorY), Math.round(rect.w * scale), Math.round(rect.h * scale));
+          ctx.restore();
         } else {
-          drawEnemy(feet, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id),
-            dead ? 'dead' : hit ? 'hurt' : 'idle', alpha);
+          const image = enemySprites[Math.abs(actor.position) % enemySprites.length];
+          if (image?.complete) {
+            drawShadow(center, gait);
+            drawFigure(image, feet, ENEMY_FIGURE_H, alpha, dead ? -1.15 : tilt);
+          } else {
+            drawEnemy(feet, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id),
+              dead ? 'dead' : hit ? 'hurt' : 'idle', alpha);
+          }
         }
         if (hit) drawHitFlash(center);
       } else {
