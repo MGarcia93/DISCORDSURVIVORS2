@@ -7,11 +7,11 @@ function projected(cell: { x: number; y: number }, elevation: number) {
   const baseY = VIEW.originY + (cell.x + cell.y) * VIEW.halfH - elevation * VIEW.level;
   return { x: baseX, y: baseY };
 }
-async function clickCell(page: Page, cell: { x: number; y: number }, elevation = 0) {
+async function clickCell(page: Page, cell: { x: number; y: number }, _elevation = 0) {
   const box = await page.locator('#board').boundingBox();
   if (!box) throw new Error('Missing board');
-  const point = projected(cell, elevation);
-  await page.mouse.click(box.x + point.x * (box.width / VIEW.w), box.y + point.y * (box.height / VIEW.h));
+  const point = await page.evaluate((target) => (window as any).__tacticalProject(target), cell);
+  await page.mouse.click(box.x + point.x, box.y + point.y);
 }
 async function action(page: Page, name: RegExp) {
   await page.getByRole('button', { name }).first().click();

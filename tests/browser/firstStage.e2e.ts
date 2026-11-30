@@ -36,6 +36,7 @@ test('real first stage preserves boundary saves, plays authored scenes and unloc
     await expect(page.locator('canvas')).toHaveCount(1);
     expect(await saved(page)).toBe(before);
     await winTacticalBattle(page);
+    if (await page.getByTestId('dialogue-continue').count()) await readScene(page);
     await expect(page.getByTestId('app-result-title')).toHaveText('Victory');
     const closed = await saved(page);
     await page.getByTestId('app-return-map').click();

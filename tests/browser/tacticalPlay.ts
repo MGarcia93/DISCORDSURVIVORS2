@@ -10,11 +10,11 @@ export function projected(cell: { x: number; y: number }, elevation: number) {
   return { x: baseX, y: baseY };
 }
 
-export async function clickTacticalCell(page: Page, cell: { x: number; y: number }, elevation = 0) {
+export async function clickTacticalCell(page: Page, cell: { x: number; y: number }, _elevation = 0) {
   const box = await page.locator('#board').boundingBox();
   if (!box) throw new Error('Missing tactical board');
-  const point = projected(cell, elevation);
-  await page.mouse.click(box.x + point.x * (box.width / VIEW.w), box.y + point.y * (box.height / VIEW.h));
+  const point = await page.evaluate((target) => (window as any).__tacticalProject(target), cell);
+  await page.mouse.click(box.x + point.x, box.y + point.y);
 }
 
 export interface TacticalUnit {
@@ -73,7 +73,9 @@ async function waitForMenu(page: Page): Promise<boolean> {
 
 async function strike(page: Page, cell: { x: number; y: number }, elevation: number): Promise<'acted' | 'done' | 'rejected'> {
   await page.getByRole('button', { name: 'Action', exact: true }).click();
-  await page.getByRole('button', { name: /^Test Strike/ }).click();
+  const ability = page.locator('.tactical-actions button')
+    .filter({ hasNotText: /^(Items|Inspect|Back)/ }).first();
+  await ability.click();
   await clickTacticalCell(page, cell, elevation);
   for (let attempt = 0; attempt < 250; attempt++) {
     if (await battleFinished(page)) return 'done';
@@ -126,11 +128,15 @@ export async function winTacticalBattle(page: Page, maxMs = 60_000): Promise<voi
       let target = enemies.find((enemy) => distance(active.cell, enemy.cell) === 1);
       if (!target) {
         const nearest = [...enemies].sort((a, b) => distance(active.cell, a.cell) - distance(active.cell, b.cell))[0]!;
-        const free = neighbors(nearest.cell).filter((cell) => !units.some((unit) => same(unit.cell, cell)));
-        const next = free.find((cell) => distance(active.cell, cell) <= 2) ?? free[0];
-        if (next && await walkTo(page, next)) {
+        const stepX = { x: active.cell.x + Math.sign(nearest.cell.x - active.cell.x), y: active.cell.y };
+        const stepY = { x: active.cell.x, y: active.cell.y + Math.sign(nearest.cell.y - active.cell.y) };
+        const free = [stepX, stepY].filter((cell) => !same(cell, active.cell)
+          && !units.some((unit) => same(unit.cell, cell)));
+        for (const next of free) {
+          if (!(await walkTo(page, next))) continue;
           const moved = (await readTacticalUnits(page)).find((unit) => unit.active);
           target = enemies.find((enemy) => moved && distance(moved.cell, enemy.cell) === 1);
+          break;
         }
       }
       if (target) {

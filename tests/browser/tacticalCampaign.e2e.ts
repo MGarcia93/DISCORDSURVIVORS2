@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
+import { winTacticalBattle } from './tacticalPlay.js';
 
 const VIEW = { w: 980, h: 600, halfW: 66, halfH: 33, level: 34, originX: 490, originY: 110 };
 function projected(cell: { x: number; y: number }, elevation: number) {
@@ -48,20 +49,7 @@ test('plays a campaign encounter on the tactical board and closes the stage', as
   await expect(page.locator('#turn')).toContainText('Squire · move 4/4 · action ready');
   await expect(page.locator('#vitals')).toContainText('Raider: 6/6');
 
-  for (let turn = 0; turn < 16; turn++) {
-    if (await page.getByTestId('app-result').isVisible()) break;
-    await expect(page.locator('#battle-menu')).toBeVisible({ timeout: 20_000 });
-    const target = (await units(page)).find((unit) => unit.id.startsWith('enemy-') && unit.hp > 0);
-    expect(target).toBeDefined();
-    await page.getByRole('button', { name: 'Action', exact: true }).click();
-    await page.getByRole('button', { name: /^Bow/ }).click();
-    await clickCell(page, target!.cell, target!.elevation);
-    const result = await settle(page);
-    if (result === 'done') break;
-    await page.getByRole('button', { name: 'Wait', exact: true }).click();
-    await expect.poll(async () => (await page.getByTestId('app-result').isVisible())
-      || !(await page.locator('#battle-menu').isHidden()), { timeout: 20_000 }).toBe(true);
-  }
+  await winTacticalBattle(page);
 
   await expect(page.getByTestId('app-result')).toBeVisible({ timeout: 20_000 });
   await expect(page.getByTestId('app-result-title')).toHaveText('Campaign complete');

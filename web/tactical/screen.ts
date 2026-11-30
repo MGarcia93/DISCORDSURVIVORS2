@@ -62,12 +62,12 @@ interface Vfx {
 }
 interface HitMark { readonly unitId: string; readonly start: number }
 
-const VIEW_W = 980;
-const VIEW_H = 600;
+let VIEW_W = 980;
+let VIEW_H = 600;
 const TILE_W = 132;
 const TILE_H = 66;
 const LEVEL_H = 34;
-const ORIGIN_X = VIEW_W / 2;
+let ORIGIN_X = VIEW_W / 2;
 const ORIGIN_Y = 110;
 /** Camera zoom: the board may overflow the viewport instead of shrinking into it. */
 const CAMERA_COVER = 1;
@@ -254,6 +254,15 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let panY = 0;
   let camera = CAMERA_COVER;
   let hudHidden = false;
+  {
+    const box = canvas.getBoundingClientRect();
+    VIEW_W = Math.max(640, Math.round(box.width));
+    VIEW_H = Math.max(400, Math.round(box.height));
+    ORIGIN_X = VIEW_W / 2;
+    canvas.width = VIEW_W * dpr;
+    canvas.height = VIEW_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   let suppressClick = false;
   const marks: DiceMark[] = [];
   const vfx: Vfx[] = [];
@@ -1368,6 +1377,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }
 
+  (window as unknown as { __tacticalProject?: (cell: Cell) => { x: number; y: number } }).__tacticalProject = (cell) => {
+    const point = project(cell);
+    const bounds = canvas.getBoundingClientRect();
+    return { x: point.x * (bounds.width / VIEW_W), y: point.y * (bounds.height / VIEW_H) };
+  };
   appendEvents(view.events);
   finish(view);
   if (view.phase === 'blocked' && view.error) setMessage(view.error);
@@ -1392,6 +1406,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (frame) cancelAnimationFrame(frame);
       if (unlockTimer !== null) clearTimeout(unlockTimer);
       if (revealTimer !== null) clearTimeout(revealTimer);
+      delete (window as unknown as { __tacticalProject?: unknown }).__tacticalProject;
       root.remove();
     },
   };
