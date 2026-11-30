@@ -53,12 +53,13 @@ function tacticalRoster(content: Content, encounterId: string, bindings: readonl
   const allies = encounter.combatants.filter((actor) => actor.side === 'ally');
   const rejected = validateBindings(allies, bindings);
   if (rejected) return rejected;
-  const combatants: Combatant[] = encounter.combatants.map((entry) => {
+  const combatants: Combatant[] = [];
+  for (const entry of encounter.combatants) {
     const actor = content.actors.find((definition) => definition.id === entry.actorId);
-    if (!actor) throw new Error(`Unknown actor: ${entry.actorId}`);
-    return { id: entry.id, actorId: entry.actorId, side: entry.side, position: entry.position,
-      hp: actor.maxHp, maxHp: actor.maxHp, speed: actor.speed, abilityIds: [...actor.abilityIds], status: 'alive' as const };
-  });
+    if (!actor) return invalid(`Unknown actor: ${entry.actorId}`);
+    combatants.push({ id: entry.id, actorId: entry.actorId, side: entry.side, position: entry.position,
+      hp: actor.maxHp, maxHp: actor.maxHp, speed: actor.speed, abilityIds: [...actor.abilityIds], status: 'alive' as const });
+  }
   return { ok: true as const, value: { encounterId, combatants } };
 }
 

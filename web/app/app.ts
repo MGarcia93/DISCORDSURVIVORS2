@@ -554,10 +554,12 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   async function submitBattle(active: ActiveRun, gen: number, command: BattleCommand): Promise<ConditionResult<BattleView>> {
     const encounter = active.controller.view();
     if (!encounter) return failure('No active encounter');
-    const result = await active.bus.dispatch({ schemaVersion: 1, id: `${active.fixture.id}-cmd-${++active.sequence}`,
+    const id = `${active.fixture.id}-cmd-${++active.sequence}`;
+    const result = await active.bus.dispatch({ schemaVersion: 1, id,
       type: 'combat.act', sessionId: `shell-${gen}`,
       target: { owner: 'encounter', instanceId: encounter.instanceId, expectedRevision: encounter.revision },
       payload: { action: command } });
+    active.factBuffer.delete(id);
     if (gen !== generation) return failure('Run replaced');
     if (!result.ok) return failure(result.message, result.code);
     const view = active.controller.view()?.battle;
