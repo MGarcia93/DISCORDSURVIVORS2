@@ -72,6 +72,8 @@ const FIGURE_H = 134;
 const FIGURE_FEET_OFFSET = 10;
 const ENEMY_FIGURE_H = 112;
 const DICE_LIFE = 2600;
+const DICE_LIFT = 168;
+const DICE_MIN_Y = 58;
 const DICE_ROLL = 420;
 const ENEMY_COLORS = ['#c0605a', '#8f6bb5'];
 const ABILITY_COLORS: Record<string, string> = {
@@ -312,7 +314,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (action.kind === 'heal') {
         const point = project(cellOf(action.targetId));
         vfx.push({ kind: 'heal', from: null, to: point, start, duration: anim(620), color: '#7fe0a8' });
-        marks.push({ kind: 'plate', x: point.x, y: point.y - 108, roll: 0, bonus: 0, total: 0,
+        marks.push({ kind: 'plate', x: point.x, y: Math.max(DICE_MIN_Y + 30, point.y - DICE_LIFT + 18), roll: 0, bonus: 0, total: 0,
           label: `+${action.healed}`, result: 'CURED', color: '#7fe0a8', start: start + anim(120) });
         pushLog(`${actorName(fact.actorId)} used ${action.abilityId}`);
         pushLog(`${actorName(fact.actorId)} → ${actorName(action.targetId)}: +${action.healed} HP`);
@@ -342,7 +344,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const highestY = anchors.length ? Math.min(...anchors.map((point) => point.y)) : from.y;
       group.entries.forEach((entry, index) => {
         const targetPoint = project(cellOf(entry.targetId));
-        const anchor = { x: averageX + (index - (group.entries.length - 1) / 2) * 124, y: highestY - 118 };
+        const anchor = { x: averageX + (index - (group.entries.length - 1) / 2) * 124,
+          y: Math.max(DICE_MIN_Y, highestY - DICE_LIFT) };
         const delay = start + index * anim(70);
         vfx.push({ kind, from: kind === 'bolt' ? from : null, to: targetPoint, start: delay,
           duration: anim(kind === 'burst' ? 680 : 460), color });
@@ -373,7 +376,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const search = session.searches.find((entry) => entry.id === match[1]);
     const point = project(search?.cell ?? cellOf(activeId() ?? ''));
     const success = match[3] === 'success';
-    marks.push({ kind: 'plate', x: point.x, y: point.y - 108, roll: 0, bonus: 0, total: 0,
+    marks.push({ kind: 'plate', x: point.x, y: Math.max(DICE_MIN_Y + 30, point.y - DICE_LIFT + 18), roll: 0, bonus: 0, total: 0,
       label: `d20 ${match[2]}`, result: success ? '+1 POTION' : 'NOTHING',
       color: success ? '#f0c07a' : '#9d8ab3', start });
     pushLog(success ? 'Chest: potion found.' : 'Chest: nothing this time.');
