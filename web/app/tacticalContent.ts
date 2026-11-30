@@ -16,17 +16,19 @@ export const TACTICAL_AI_PROFILE: TacticalAiProfile = Object.freeze({ ...DEFAULT
 const WIDTH = 9;
 const HEIGHT = 9;
 const HEIGHTS: readonly (readonly number[])[] = [
-  [0, 0, 1, 1, 0, 0, 0, 1, 0],
   [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 1, 0, 0, 0, 1, 0, 0],
-  [0, 1, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 1, 0],
+  [0, 0, 0, 1, 1, 1, 0, 0, 0],
+  [0, 0, 1, 2, 2, 2, 1, 0, 0],
+  [0, 0, 1, 2, 3, 2, 1, 0, 0],
+  [0, 0, 0, 1, 2, 1, 0, 0, 0],
   [0, 0, 0, 0, 1, 0, 0, 0, 0],
-  [0, 0, 1, 0, 0, 0, 0, 0, 0],
+  [0, 1, 0, 0, 0, 0, 0, 1, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0],
   [0, 0, 0, 0, 0, 0, 0, 0, 0],
 ];
-const BLOCKED: readonly { x: number; y: number }[] = [{ x: 3, y: 2 }];
+const BLOCKED: readonly { x: number; y: number }[] = [
+  { x: 3, y: 2 }, { x: 5, y: 2 }, { x: 3, y: 4 }, { x: 5, y: 4 },
+];
 
 const SELF = [{ x: 0, y: 0 }];
 
@@ -52,12 +54,12 @@ export const tacticalFixtureContent = {
   encounters: [{
     id: TACTICAL_ENCOUNTER_ID,
     combatants: [
-      { id: 'ally-1', actorId: 'test-ally', side: 'ally', position: 0, cell: { x: 0, y: 5 }, elevation: 0 },
-      { id: 'ally-2', actorId: 'test-ally', side: 'ally', position: 1, cell: { x: 1, y: 5 }, elevation: 0 },
-      { id: 'ally-3', actorId: 'test-ally', side: 'ally', position: 2, cell: { x: 2, y: 5 }, elevation: 0 },
-      { id: 'ally-4', actorId: 'test-ally', side: 'ally', position: 3, cell: { x: 3, y: 5 }, elevation: 0 },
-      { id: 'enemy-1', actorId: 'test-enemy', side: 'enemy', position: 0, cell: { x: 4, y: 5 }, elevation: 0 },
-      { id: 'enemy-2', actorId: 'test-enemy', side: 'enemy', position: 1, cell: { x: 5, y: 5 }, elevation: 0 },
+      { id: 'ally-1', actorId: 'test-ally', side: 'ally', position: 0, cell: { x: 2, y: 8 }, elevation: 0 },
+      { id: 'ally-2', actorId: 'test-ally', side: 'ally', position: 1, cell: { x: 3, y: 8 }, elevation: 0 },
+      { id: 'ally-3', actorId: 'test-ally', side: 'ally', position: 2, cell: { x: 4, y: 8 }, elevation: 0 },
+      { id: 'ally-4', actorId: 'test-ally', side: 'ally', position: 3, cell: { x: 5, y: 8 }, elevation: 0 },
+      { id: 'enemy-1', actorId: 'test-enemy', side: 'enemy', position: 0, cell: { x: 3, y: 1 }, elevation: 1 },
+      { id: 'enemy-2', actorId: 'test-enemy', side: 'enemy', position: 1, cell: { x: 5, y: 1 }, elevation: 1 },
     ],
   }],
 } as const;
