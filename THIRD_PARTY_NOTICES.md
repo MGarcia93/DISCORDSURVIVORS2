@@ -37,3 +37,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Yuka — design reference
+
+The evaluator-plus-arbitration structure in `src/combat/planEnemyTurn.ts` is
+inspired by Yuka's `GoalEvaluator` and `Think` classes.
+
+Source: https://github.com/Mugen87/yuka/blob/0.7.8/src/goal/Think.js
+
+License at that revision: MIT
+
+Adaptations: no Yuka runtime dependency or copied implementation. This project
+supplies its own legal-plan enumeration, integer scoring, seeded tie-breaking,
+domain state and snapshot persistence. Yuka's entity UUID serialization,
+navigation mesh and steering systems are not used.
