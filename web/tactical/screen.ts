@@ -412,25 +412,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }
 
-  function commitResult(next: TacticalBattleView, beforeActor: string | null, moved: readonly string[],
-    facts: readonly BattleFact[], start: number): void {
-    session = next.session;
-    view = next;
-    for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
-    applyFacts(facts, start, { dice: false });
-    settleScreen(beforeActor);
-    renderAll();
-    busy = false;
-    mode = view.phase === 'player' ? 'idle' : 'over';
-    renderAll();
-  }
-
-  function applyResult(before: Snapshot, result: TacticalTurnResult, beforeActor: string | null): number {
-    const next = result.view;
-    const after = next.session.snapshot;
-    const facts = result.facts ?? [];
-    const hasAction = facts.some((fact) => fact.type === 'action.resolved'
-      && fact.action.kind !== 'pass' && fact.action.kind !== 'idle');
+  function startMoves(before: Snapshot, after: Snapshot): { travel: number; moved: string[] } {
     let travel = 0;
     const moved: string[] = [];
     for (const unit of after.board.units) {
@@ -443,9 +425,44 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       moveAnims.set(unit.id, { unitId: unit.id, path, start: performance.now(), step: anim(WALK_STEP), move: anim(WALK_MOVE) });
       travel = Math.max(travel, anim(WALK_STEP) * (path.length - 1));
     }
-    const start = performance.now() + travel + anim(120);
-    // Dice first: hold the previous state until the roll settles, then apply HP, death and log.
+    return { travel, moved };
+  }
+
+  function commitResult(next: TacticalBattleView, before: Snapshot, beforeActor: string | null,
+    facts: readonly BattleFact[], start: number): void {
+    session = next.session;
+    view = next;
+    const { travel, moved } = startMoves(before, next.session.snapshot);
+    for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
+    applyFacts(facts, start, { dice: false });
+    settleScreen(beforeActor);
+    renderAll();
+    if (travel > 0 && !disposed) {
+      const at = session;
+      if (unlockTimer !== null) clearTimeout(unlockTimer);
+      unlockTimer = window.setTimeout(() => {
+        unlockTimer = null;
+        if (disposed || session !== at) return;
+        busy = false;
+        mode = view.phase === 'player' ? 'idle' : 'over';
+        renderAll();
+      }, travel + anim(80));
+    } else {
+      busy = false;
+      mode = view.phase === 'player' ? 'idle' : 'over';
+      renderAll();
+    }
+  }
+
+  function applyResult(before: Snapshot, result: TacticalTurnResult, beforeActor: string | null): number {
+    const next = result.view;
+    const after = next.session.snapshot;
+    const facts = result.facts ?? [];
+    const hasAction = facts.some((fact) => fact.type === 'action.resolved'
+      && fact.action.kind !== 'pass' && fact.action.kind !== 'idle');
+    // Dice first: hold the previous state (and movement) until the roll settles.
     if (hasAction) {
+      const start = performance.now() + anim(120);
       applyFacts(facts, start, { log: false, hits: false });
       renderAll();
       if (revealTimer !== null) clearTimeout(revealTimer);
@@ -454,10 +471,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       revealTimer = window.setTimeout(() => {
         revealTimer = null;
         if (disposed || session !== at) return;
-        commitResult(next, beforeActor, moved, facts, start);
+        commitResult(next, before, beforeActor, facts, start);
       }, delay);
       return 0;
     }
+    const { travel, moved } = startMoves(before, after);
+    const start = performance.now() + travel + anim(120);
     session = next.session;
     view = next;
     for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
