@@ -254,6 +254,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let busy = false;
   let disposed = false;
   let frame = 0;
+  let lastDrawOrder: readonly { label: string; depth: number }[] = [];
   let unlockTimer: number | null = null;
   let revealTimer: number | null = null;
   let panX = 0;
@@ -981,22 +982,34 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     ctx.restore();
   }
 
-  /** Step per orthogonal cell: arrives, rests briefly, then starts the next cell. */
-  function walkProgress(unitId: string, cell: Cell, now: number): { x: number; y: number; moving: boolean; phase: number; index: number } {
-    const idle = { ...project(cell), moving: false, phase: 1, index: 0 };
+  /**
+   * Step per orthogonal cell: arrives, rests briefly, then starts the next cell.
+   * `depth` is the painter key of the drawn position, interpolated along the same path as the
+   * sprite: the snapshot cell already holds the destination, so keying the sprite there makes a
+   * unit walking away from the camera sink under the floor tiles it is still crossing.
+   */
+  function walkProgress(unitId: string, cell: Cell, now: number):
+  { x: number; y: number; moving: boolean; phase: number; index: number; depth: number } {
+    const idle = { ...project(cell), moving: false, phase: 1, index: 0, depth: cell.x + cell.y };
     const anim = moveAnims.get(unitId);
     if (!anim || anim.path.length < 2 || anim.step === 0) return idle;
     const age = now - anim.start;
-    if (age <= 0) return { ...project(anim.path[0]!), moving: true, phase: 0, index: 0 };
+    const first = anim.path[0]!;
+    if (age <= 0) return { ...project(first), moving: true, phase: 0, index: 0, depth: first.x + first.y };
     const total = anim.step * (anim.path.length - 1);
     if (age >= total) { moveAnims.delete(unitId); return idle; }
     const index = Math.min(Math.floor(age / anim.step), anim.path.length - 2);
     const local = age - index * anim.step;
     const phase = anim.move <= 0 ? 1 : Math.min(1, local / anim.move);
     const eased = phase * phase * (3 - 2 * phase);
-    const a = project(anim.path[index]!);
-    const b = project(anim.path[index + 1]!);
-    return { x: a.x + (b.x - a.x) * eased, y: a.y + (b.y - a.y) * eased, moving: true, phase, index };
+    const from = anim.path[index]!;
+    const to = anim.path[index + 1]!;
+    const a = project(from);
+    const b = project(to);
+    const fromDepth = from.x + from.y;
+    const toDepth = to.x + to.y;
+    return { x: a.x + (b.x - a.x) * eased, y: a.y + (b.y - a.y) * eased, moving: true, phase, index,
+      depth: fromDepth + (toDepth - fromDepth) * eased };
   }
 
   function recentlyHit(unitId: string, now: number): boolean {
@@ -1419,9 +1432,15 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const items: { depth: number; order: number; cell?: Cell; unit?: { id: string; cell: Cell; maxStep: number }; prop?: BoardProp }[] = [
       ...cells.map((cell) => ({ depth: cell.x + cell.y, order: 0, cell })),
       ...(options.props ?? []).map((prop) => ({ depth: prop.cell.x + prop.cell.y, order: 1, prop })),
-      ...session.snapshot.board.units.map((unit) => ({ depth: unit.cell.x + unit.cell.y, order: 2, unit })),
+      ...session.snapshot.board.units.map((unit) =>
+        ({ depth: walkProgress(unit.id, unit.cell, now).depth, order: 2, unit })),
     ];
     items.sort((a, b) => a.depth - b.depth || a.order - b.order);
+    lastDrawOrder = items.map((item) => item.unit
+      ? { label: `unit:${item.unit.id}`, depth: item.depth }
+      : item.prop
+        ? { label: `prop:${item.prop.cell.x},${item.prop.cell.y}`, depth: item.depth }
+        : { label: `tile:${item.cell!.x},${item.cell!.y}`, depth: item.depth });
     for (const item of items) {
       if (item.cell) drawTile(item.cell);
       else if (item.prop) drawProp(item.prop);
@@ -1521,6 +1540,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const bounds = canvas.getBoundingClientRect();
     return { x: point.x * (bounds.width / VIEW_W), y: point.y * (bounds.height / VIEW_H) };
   };
+  // Read-only painter evidence for the browser regressions: same labels the frame painted.
+  (window as unknown as { __tacticalDrawOrder?: () => readonly { label: string; depth: number }[] })
+    .__tacticalDrawOrder = () => lastDrawOrder;
   appendEvents(view.events);
   finish(view);
   if (view.phase === 'blocked' && view.error) setMessage(view.error);
@@ -1546,6 +1568,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (unlockTimer !== null) clearTimeout(unlockTimer);
       if (revealTimer !== null) clearTimeout(revealTimer);
       delete (window as unknown as { __tacticalProject?: unknown }).__tacticalProject;
+      delete (window as unknown as { __tacticalDrawOrder?: unknown }).__tacticalDrawOrder;
       root.remove();
     },
   };
