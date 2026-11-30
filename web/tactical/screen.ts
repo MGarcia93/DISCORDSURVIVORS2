@@ -15,7 +15,7 @@ import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
 import { ALLY_CHARACTERS, characterAt } from '../characters.js';
-import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
+import { CHARACTER_SPRITE_STATES, characterSprite, characterWalk, type CharacterSpriteState } from '../characterSprites.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import './screen.css';
@@ -168,6 +168,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   const allySprites = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
+  const walkSprites = new Map<string, HTMLImageElement[]>();
   for (const character of ALLY_CHARACTERS) {
     const states = new Map<CharacterSpriteState, HTMLImageElement>();
     for (const state of CHARACTER_SPRITE_STATES) {
@@ -176,6 +177,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       states.set(state, image);
     }
     allySprites.set(character, states);
+    const walk = characterWalk(character);
+    if (walk) {
+      walkSprites.set(character, walk.map((url) => { const image = new Image(); image.src = url; return image; }));
+    }
   }
   const enemySprites = Array.from({ length: ENEMY_FIGURE_VARIANTS }, (_unused, index) => {
     const image = new Image();
@@ -870,9 +875,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         }
         if (hit) drawHitFlash(center);
       } else {
-        const states = allySprites.get(characterAt(actor.position));
+        const character = characterAt(actor.position);
+        const states = allySprites.get(character);
         const state: CharacterSpriteState = dead ? 'idle' : hit ? 'hurt' : activeId() === unit.id && mode !== 'over' ? 'selected' : 'idle';
-        const image = states?.get(state);
+        const walkFrames = walkSprites.get(character);
+        const walkFrame = walkFrames && walk.moving && !dead && !hit
+          ? walkFrames[Math.min(walkFrames.length - 1, Math.floor(walk.phase * walkFrames.length))]
+          : null;
+        const image = walkFrame ?? states?.get(state);
         if (image?.complete) {
           drawShadow(center, gait);
           drawFigure(image, { x: feet.x, y: feet.y + FIGURE_FEET_OFFSET }, FIGURE_H, alpha, dead ? -1.15 : tilt * 0.4);
