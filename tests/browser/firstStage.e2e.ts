@@ -12,7 +12,7 @@ async function readScene(page: Page) {
 }
 
 test('real first stage preserves boundary saves, plays authored scenes and unlocks next stage only after rest', async ({ page }, testInfo) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   await page.goto('/shell.html');
   await page.getByTestId('menu-start-story-c1-stage1').click();
   await expect(page.getByTestId('app-title')).toContainText('prototype combat');

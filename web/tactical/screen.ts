@@ -216,6 +216,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let disposed = false;
   let frame = 0;
   let unlockTimer: number | null = null;
+  let revealTimer: number | null = null;
   const marks: DiceMark[] = [];
   const vfx: Vfx[] = [];
   const hits: HitMark[] = [];
@@ -304,20 +305,28 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   };
   const isStrike = (action: Extract<BattleFact, { type: 'action.resolved' }>['action']): action is StrikeAction =>
     action.kind === 'attack' || action.kind === 'multi-attack';
-  function applyFacts(facts: readonly BattleFact[], start: number): void {
+  function applyFacts(facts: readonly BattleFact[], start: number,
+    options: { dice?: boolean; log?: boolean; hits?: boolean } = {}): void {
+    const showDice = options.dice !== false;
+    const showLog = options.log !== false;
+    const showHits = options.hits !== false;
     const groups = new Map<string, { readonly actorId: string; readonly abilityId: string; readonly entries: GroupEntry[] }>();
     for (const fact of facts) {
       if (fact.type !== 'action.resolved') continue;
       const action = fact.action;
-      if (action.kind === 'pass' || action.kind === 'idle') { pushLog(`${actorName(fact.actorId)} waits`); continue; }
-      if (action.kind === 'rescue') { pushLog(`${actorName(fact.actorId)} rescues ${actorName(action.targetId)}`); continue; }
+      if (action.kind === 'pass' || action.kind === 'idle') { if (showLog) pushLog(`${actorName(fact.actorId)} waits`); continue; }
+      if (action.kind === 'rescue') { if (showLog) pushLog(`${actorName(fact.actorId)} rescues ${actorName(action.targetId)}`); continue; }
       if (action.kind === 'heal') {
         const point = project(cellOf(action.targetId));
-        vfx.push({ kind: 'heal', from: null, to: point, start, duration: anim(620), color: '#7fe0a8' });
-        marks.push({ kind: 'plate', x: point.x, y: Math.max(DICE_MIN_Y + 30, point.y - DICE_LIFT + 18), roll: 0, bonus: 0, total: 0,
-          label: `+${action.healed}`, result: 'CURED', color: '#7fe0a8', start: start + anim(120) });
-        pushLog(`${actorName(fact.actorId)} used ${action.abilityId}`);
-        pushLog(`${actorName(fact.actorId)} → ${actorName(action.targetId)}: +${action.healed} HP`);
+        if (showDice) {
+          vfx.push({ kind: 'heal', from: null, to: point, start, duration: anim(620), color: '#7fe0a8' });
+          marks.push({ kind: 'plate', x: point.x, y: Math.max(DICE_MIN_Y + 30, point.y - DICE_LIFT + 18), roll: 0, bonus: 0, total: 0,
+            label: `+${action.healed}`, result: 'CURED', color: '#7fe0a8', start: start + anim(120) });
+        }
+        if (showLog) {
+          pushLog(`${actorName(fact.actorId)} used ${action.abilityId}`);
+          pushLog(`${actorName(fact.actorId)} → ${actorName(action.targetId)}: +${action.healed} HP`);
+        }
         continue;
       }
       if (!isStrike(action)) continue;
@@ -327,12 +336,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       groups.set(key, group);
     }
     for (const group of groups.values()) {
-      attackFx.set(group.actorId, start);
+      if (showDice) attackFx.set(group.actorId, start);
       const actorCell = cellOf(group.actorId);
       const targetCell = cellOf(group.entries[0]?.targetId ?? group.actorId);
       if (targetCell.x !== actorCell.x) facing.set(group.actorId, targetCell.x < actorCell.x ? -1 : 1);
       unitView.set(group.actorId, targetCell.y < actorCell.y ? 'back' : 'front');
-      pushLog(`${actorName(group.actorId)} used ${group.abilityId}`);
+      if (showLog) pushLog(`${actorName(group.actorId)} used ${group.abilityId}`);
       const ability = session.snapshot.content.abilities.find((entry) => entry.id === group.abilityId);
       const color = ABILITY_COLORS[group.abilityId] ?? '#ffb066';
       const ranged = (ability?.tactical?.range ?? 1) > 1;
@@ -347,20 +356,20 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const anchor = { x: averageX + (index - (group.entries.length - 1) / 2) * 124,
           y: Math.max(DICE_MIN_Y, highestY - DICE_LIFT) };
         const delay = start + index * anim(70);
-        vfx.push({ kind, from: kind === 'bolt' ? from : null, to: targetPoint, start: delay,
+        if (showDice) vfx.push({ kind, from: kind === 'bolt' ? from : null, to: targetPoint, start: delay,
           duration: anim(kind === 'burst' ? 680 : 460), color });
         entry.attacks.forEach((attack, attackIndex) => {
           const at = delay + anim(120) + attackIndex * anim(110);
-          if (attack.hit) hits.push({ unitId: entry.targetId, start: at + anim(140) });
-          marks.push({ kind: 'dice', x: anchor.x, y: anchor.y - attackIndex * 54, roll: attack.naturalRoll,
+          if (showHits && attack.hit) hits.push({ unitId: entry.targetId, start: at + anim(140) });
+          if (showDice) marks.push({ kind: 'dice', x: anchor.x, y: anchor.y - attackIndex * 54, roll: attack.naturalRoll,
             bonus: attack.total - attack.naturalRoll, total: attack.total, label: '',
             result: attack.critical ? `CRIT -${attack.damage}` : attack.hit ? `HIT -${attack.damage}` : 'MISS',
             color: attack.hit ? color : '#9d8ab3', start: at });
-          pushLog(`${actorName(group.actorId)} → ${actorName(entry.targetId)}: ${attack.hit ? `${attack.damage} damage` : 'miss'}`);
+          if (showLog) pushLog(`${actorName(group.actorId)} → ${actorName(entry.targetId)}: ${attack.hit ? `${attack.damage} damage` : 'miss'}`);
         });
       });
     }
-    for (const fact of facts) {
+    if (showLog) for (const fact of facts) {
       if (fact.type === 'actor.defeated') pushLog(`${actorName(fact.actorId)} is ${fact.status}`);
       if (fact.type === 'damage.applied' && fact.cause === 'turn-start') {
         pushLog(`${actorName(fact.actorId)}: ${fact.amount} start-of-turn damage`);
@@ -390,24 +399,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     setMessage(view.outcome === 'victory' ? 'The enemies are down.' : 'The party has fallen.');
   }
 
-  function applyResult(before: Snapshot, result: TacticalTurnResult, beforeActor: string | null): number {
-    session = result.view.session;
-    view = result.view;
-    let travel = 0;
-    const moved: string[] = [];
-    for (const unit of session.snapshot.board.units) {
-      const previous = before.board.units.find((entry) => entry.id === unit.id);
-      if (!previous || same(previous.cell, unit.cell)) continue;
-      moved.push(unit.id);
-      const existing = moveAnims.get(unit.id);
-      if (existing) { travel = Math.max(travel, existing.step * (existing.path.length - 1)); continue; }
-      const path = pathFor(before, unit.id, unit.cell);
-      moveAnims.set(unit.id, { unitId: unit.id, path, start: performance.now(), step: anim(WALK_STEP), move: anim(WALK_MOVE) });
-      travel = Math.max(travel, anim(WALK_STEP) * (path.length - 1));
-    }
-    for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
-    applyFacts(result.facts ?? [], performance.now() + travel + anim(120));
-    for (const event of view.events) showInspect(event, performance.now() + travel + anim(120));
+  function settleScreen(beforeActor: string | null): void {
     resetSelection();
     if (view.phase === 'finished') finish(view);
     else if (view.phase === 'blocked') { mode = 'over'; setMessage(view.error ?? 'Battle blocked'); }
@@ -418,6 +410,60 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       else if (session.snapshot.combat.turn?.acted) setMessage(remaining > 0 ? `Action used. ${remaining} movement left.` : 'Action used.');
       else setMessage(remaining > 0 ? `Moved. ${remaining} movement left.` : 'Movement spent. The action remains.');
     }
+  }
+
+  function commitResult(next: TacticalBattleView, beforeActor: string | null, moved: readonly string[],
+    facts: readonly BattleFact[], start: number): void {
+    session = next.session;
+    view = next;
+    for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
+    applyFacts(facts, start, { dice: false });
+    settleScreen(beforeActor);
+    renderAll();
+    busy = false;
+    mode = view.phase === 'player' ? 'idle' : 'over';
+    renderAll();
+  }
+
+  function applyResult(before: Snapshot, result: TacticalTurnResult, beforeActor: string | null): number {
+    const next = result.view;
+    const after = next.session.snapshot;
+    const facts = result.facts ?? [];
+    const hasAction = facts.some((fact) => fact.type === 'action.resolved'
+      && fact.action.kind !== 'pass' && fact.action.kind !== 'idle');
+    let travel = 0;
+    const moved: string[] = [];
+    for (const unit of after.board.units) {
+      const previous = before.board.units.find((entry) => entry.id === unit.id);
+      if (!previous || same(previous.cell, unit.cell)) continue;
+      moved.push(unit.id);
+      const existing = moveAnims.get(unit.id);
+      if (existing) { travel = Math.max(travel, existing.step * (existing.path.length - 1)); continue; }
+      const path = pathFor(before, unit.id, unit.cell);
+      moveAnims.set(unit.id, { unitId: unit.id, path, start: performance.now(), step: anim(WALK_STEP), move: anim(WALK_MOVE) });
+      travel = Math.max(travel, anim(WALK_STEP) * (path.length - 1));
+    }
+    const start = performance.now() + travel + anim(120);
+    // Dice first: hold the previous state until the roll settles, then apply HP, death and log.
+    if (hasAction) {
+      applyFacts(facts, start, { log: false, hits: false });
+      renderAll();
+      if (revealTimer !== null) clearTimeout(revealTimer);
+      const at = session;
+      const delay = Math.max(0, start + DICE_ROLL + 260 - performance.now());
+      revealTimer = window.setTimeout(() => {
+        revealTimer = null;
+        if (disposed || session !== at) return;
+        commitResult(next, beforeActor, moved, facts, start);
+      }, delay);
+      return 0;
+    }
+    session = next.session;
+    view = next;
+    for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
+    applyFacts(facts, start);
+    for (const event of view.events) showInspect(event, start);
+    settleScreen(beforeActor);
     renderAll();
     return travel;
   }
@@ -447,6 +493,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         return;
       }
       const travel = applyResult(before, result.value, actorId);
+      if (revealTimer !== null) return;
       if (travel > 0) {
         const at = session;
         if (unlockTimer !== null) clearTimeout(unlockTimer);
@@ -1201,6 +1248,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       lifetime.abort();
       if (frame) cancelAnimationFrame(frame);
       if (unlockTimer !== null) clearTimeout(unlockTimer);
+      if (revealTimer !== null) clearTimeout(revealTimer);
       root.remove();
     },
   };

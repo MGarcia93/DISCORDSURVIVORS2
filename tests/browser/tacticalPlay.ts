@@ -53,6 +53,11 @@ export async function battleFinished(page: Page): Promise<boolean> {
 async function boardMounted(page: Page): Promise<void> {
   await expect(page.locator('#board')).toHaveCount(1, { timeout: 20_000 });
 }
+async function messageText(page: Page): Promise<string> {
+  const locator = page.locator('.tactical-message');
+  if (!(await locator.count())) return '';
+  try { return (await locator.textContent({ timeout: 500 })) ?? ''; } catch { return ''; }
+}
 async function menuReady(page: Page): Promise<boolean> {
   const menu = page.locator('#battle-menu');
   return (await menu.count()) > 0 && !(await menu.isHidden());
@@ -75,7 +80,7 @@ async function strike(page: Page, cell: { x: number; y: number }, elevation: num
     if (await battleFinished(page)) return 'done';
     const turn = (await page.locator('#turn').textContent()) ?? '';
     if (turn.includes('acted')) return 'acted';
-    const message = (await page.locator('.tactical-message').textContent()) ?? '';
+    const message = await messageText(page);
     if (message.includes('out of range') || message.includes('invalid')) {
       await page.keyboard.press('Escape');
       return 'rejected';
@@ -92,7 +97,7 @@ async function walkTo(page: Page, cell: { x: number; y: number }): Promise<boole
   for (let attempt = 0; attempt < 250; attempt++) {
     if (await battleFinished(page)) return false;
     if (await menuReady(page)) return true;
-    const message = (await page.locator('.tactical-message').textContent()) ?? '';
+    const message = await messageText(page);
     if (message.includes('not reachable') || message.includes('invalid')) {
       await page.keyboard.press('Escape');
       return false;
@@ -110,9 +115,10 @@ async function endTurn(page: Page): Promise<void> {
  * Fight until the campaign result or dialogue takes over. Each ready turn strikes an adjacent
  * living enemy, otherwise walks next to one, otherwise waits. Returns when the board is gone.
  */
-export async function winTacticalBattle(page: Page, maxTurns = 120): Promise<void> {
+export async function winTacticalBattle(page: Page, maxMs = 60_000): Promise<void> {
   await boardMounted(page);
-  for (let turn = 0; turn < maxTurns; turn++) {
+  const deadline = Date.now() + maxMs;
+  while (Date.now() < deadline) {
     if (!(await waitForMenu(page))) return;
     const units = await readTacticalUnits(page);
     const active = units.find((unit) => unit.active);
@@ -148,9 +154,10 @@ export async function passTurn(page: Page): Promise<void> {
 }
 
 /** Pass every player turn until the campaign leaves the board (used for defeat/death flows). */
-export async function waitOutBattle(page: Page, maxTurns = 120): Promise<void> {
+export async function waitOutBattle(page: Page, maxMs = 40_000): Promise<void> {
   await boardMounted(page);
-  for (let turn = 0; turn < maxTurns; turn++) {
+  const deadline = Date.now() + maxMs;
+  while (Date.now() < deadline) {
     if (await battleFinished(page)) return;
     if (await menuReady(page)) await endTurn(page);
     await page.waitForTimeout(120);
