@@ -16,6 +16,10 @@ export interface BoardTheme {
   readonly detail: string;
   readonly pebble: string;
   readonly pebbleShade: string;
+  readonly skyTop: string;
+  readonly skyBottom: string;
+  readonly horizon: string;
+  readonly silhouette: string;
 }
 
 export type BoardThemeName = 'stone' | 'forest';
@@ -34,6 +38,10 @@ const STONE: BoardTheme = {
   detail: 'rgba(200, 165, 235, 0.38)',
   pebble: 'rgba(160, 130, 200, 0.55)',
   pebbleShade: 'rgba(16, 9, 24, 0.55)',
+  skyTop: '#241735',
+  skyBottom: '#0b0712',
+  horizon: 'rgba(130, 90, 170, 0.22)',
+  silhouette: '#0d0714',
 };
 
 const FOREST: BoardTheme = {
@@ -50,6 +58,10 @@ const FOREST: BoardTheme = {
   detail: 'rgba(150, 190, 110, 0.35)',
   pebble: 'rgba(130, 125, 100, 0.6)',
   pebbleShade: 'rgba(12, 14, 10, 0.6)',
+  skyTop: '#16241c',
+  skyBottom: '#070c08',
+  horizon: 'rgba(90, 150, 95, 0.22)',
+  silhouette: '#0a120b',
 };
 
 export const BOARD_THEMES: Record<BoardThemeName, BoardTheme> = { stone: STONE, forest: FOREST };

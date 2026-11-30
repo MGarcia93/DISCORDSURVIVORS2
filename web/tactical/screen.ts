@@ -1332,14 +1332,42 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }
 
+  function drawBackdrop(): void {
+    const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+    sky.addColorStop(0, theme.skyTop);
+    sky.addColorStop(1, theme.skyBottom);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    const glow = ctx.createRadialGradient(VIEW_W / 2, VIEW_H * 0.5, 20, VIEW_W / 2, VIEW_H * 0.5, VIEW_W * 0.7);
+    glow.addColorStop(0, theme.horizon);
+    glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    ctx.fillStyle = theme.silhouette;
+    const trees = Math.max(10, Math.round(VIEW_W / 110));
+    for (let index = 0; index < trees; index++) {
+      const x = (index + 0.5) * (VIEW_W / trees) + ((index * 37) % 24) - 12;
+      const height = 55 + ((index * 53) % 70);
+      const base = 34 + ((index * 17) % 18);
+      const bottom = VIEW_H - 6;
+      ctx.beginPath();
+      ctx.moveTo(x, bottom - height);
+      ctx.lineTo(x + base / 2, bottom);
+      ctx.lineTo(x - base / 2, bottom);
+      ctx.closePath();
+      ctx.fill();
+    }
+    const vignette = ctx.createRadialGradient(VIEW_W / 2, VIEW_H / 2, VIEW_H * 0.3, VIEW_W / 2, VIEW_H / 2, VIEW_W * 0.75);
+    vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    vignette.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  }
+
   function draw(now: number): void {
     if (disposed) return;
     ctx.clearRect(0, 0, VIEW_W, VIEW_H);
-    const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-    sky.addColorStop(0, '#241735');
-    sky.addColorStop(1, '#0b0712');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    drawBackdrop();
     const cells = sortedCells();
     const items: { depth: number; order: number; cell?: Cell; unit?: { id: string; cell: Cell; maxStep: number } }[] = [
       ...cells.map((cell) => ({ depth: cell.x + cell.y, order: 0, cell })),
