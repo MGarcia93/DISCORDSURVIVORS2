@@ -16,7 +16,7 @@ import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
 import { ALLY_CHARACTERS, characterAt } from '../characters.js';
 import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
-import { characterSheet } from '../characterSheets.js';
+import { characterSheet, frameRect } from '../characterSheets.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import './screen.css';
@@ -213,6 +213,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const hits: HitMark[] = [];
   const deadSince = new Map<string, number>();
   const moveAnims = new Map<string, MoveAnim>();
+  const facing = new Map<string, 1 | -1>();
+  const attackFx = new Map<string, number>();
   const log: string[] = [];
 
   const isAlly = (id: string): boolean =>
@@ -316,6 +318,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       groups.set(key, group);
     }
     for (const group of groups.values()) {
+      attackFx.set(group.actorId, start);
       pushLog(`${actorName(group.actorId)} used ${group.abilityId}`);
       const ability = session.snapshot.content.abilities.find((entry) => entry.id === group.abilityId);
       const color = ABILITY_COLORS[group.abilityId] ?? '#ffb066';
@@ -884,24 +887,46 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const sheet = characterSheet(character);
         const sheetImage = sheetImages.get(character);
         if (sheet && sheetImage?.complete) {
-          const rows = sheet.map.rows;
-          const frames = dead ? rows.dead : hit ? rows.hurt : walk.moving ? rows.walk : rows.idle;
-          const list = frames?.length ? frames : rows.idle ?? [];
-          const index = dead ? Math.min(list.length - 1, 4)
-            : hit ? Math.min(list.length - 1, 1)
-            : walk.moving ? Math.min(list.length - 1, Math.floor(walk.phase * list.length)) : 0;
-          const frame = list[index];
-          if (frame) {
-            const height = 120;
-            const width = height * (frame.w / frame.h);
-            drawShadow(center, gait);
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.imageSmoothingEnabled = true;
-            ctx.drawImage(sheetImage, frame.x, frame.y, frame.w, frame.h,
-              Math.round(feet.x - width / 2), Math.round(feet.y + 4 - height), Math.round(width), height);
-            ctx.restore();
+          const map = sheet.map;
+          if (dead && !deadSince.has(unit.id)) deadSince.set(unit.id, now);
+          const attackStart = attackFx.get(unit.id);
+          const attacking = attackStart !== undefined && now >= attackStart && now - attackStart < 620;
+          let anim = (map.animations.idle ?? Object.values(map.animations)[0])!;
+          let frameIndex = 0;
+          if (dead) {
+            anim = map.animations.death ?? anim;
+            frameIndex = Math.min(anim.frames - 1, Math.floor((now - (deadSince.get(unit.id) ?? now)) / 110));
+          } else if (hit) {
+            anim = map.animations.hurt ?? anim;
+            const hitStart = hits.find((mark) => mark.unitId === unit.id)?.start ?? now;
+            frameIndex = Math.min(anim.frames - 1, Math.floor((now - hitStart) / 90));
+          } else if (attacking) {
+            anim = map.animations.attack ?? anim;
+            frameIndex = Math.min(anim.frames - 1, Math.floor((now - attackStart!) / 80));
+          } else if (walk.moving) {
+            anim = map.animations.walk ?? anim;
+            frameIndex = Math.min(anim.frames - 1, Math.floor(walk.phase * anim.frames));
+            const path = moveAnims.get(unit.id)?.path;
+            const from = path?.[walk.index];
+            const to = path?.[Math.min(walk.index + 1, (path?.length ?? 1) - 1)];
+            if (from && to) facing.set(unit.id, to.x < from.x ? -1 : 1);
           }
+          const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
+          const rect = frameRect(map, index!);
+          const scale = 0.62;
+          if (!facing.has(unit.id)) facing.set(unit.id, 1);
+          const flip = facing.get(unit.id) ?? 1;
+          const anchorX = map.anchorPixels.x * scale;
+          const anchorY = map.anchorPixels.y * scale;
+          drawShadow(center, gait);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.imageSmoothingEnabled = true;
+          ctx.translate(Math.round(feet.x), Math.round(feet.y + 4));
+          ctx.scale(flip, 1);
+          ctx.drawImage(sheetImage, rect.x, rect.y, rect.w, rect.h,
+            -Math.round(anchorX), -Math.round(anchorY), Math.round(rect.w * scale), Math.round(rect.h * scale));
+          ctx.restore();
         } else {
           const states = allySprites.get(character);
           const state: CharacterSpriteState = dead ? 'idle' : hit ? 'hurt' : active ? 'selected' : 'idle';
