@@ -438,6 +438,10 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     }
     const battle = active.controller.view()?.battle;
     if (!battle) { shell.setMessage('The encounter did not open'); return; }
+    if ('kind' in battle && battle.kind === 'tactical') {
+      shell.setMessage('Tactical battle presentation is not wired yet');
+      return;
+    }
     if (battle.phase === 'finished') { active.dialogue?.consumer.end(); autosave(active); scheduleResult(gen); return; }
     battleHost.dataset.active = 'true';
     const screen = openBattleScreen({ initial: battle, submit(command) { return submitBattle(active, gen, command); } });
