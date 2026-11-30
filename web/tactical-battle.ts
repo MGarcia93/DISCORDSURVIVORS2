@@ -3,7 +3,7 @@ import {
   beginTacticalTurn, endTacticalTurn, moveTacticalUnit, previewTacticalAbility,
   confirmTacticalAbility, tacticalTargetableCells,
 } from '../src/combat/tacticalTurn.js';
-import { takeEnemyTurn } from '../src/combat/planEnemyTurn.js';
+import { chooseEnemyPlan, executeEnemyPlan } from '../src/combat/planEnemyTurn.js';
 import { useTacticalPotion, inspectTacticalLocation } from '../src/combat/interaction.js';
 import { reachableMoves, type ReachableMove } from '../src/combat/movement.js';
 import { combatOutcome } from '../src/combat/outcome.js';
@@ -15,12 +15,32 @@ import { SPRITE_STATES, spriteArt, type SpriteState } from './sprites.js';
 
 type Mode = 'idle' | 'move' | 'target' | 'enemy' | 'over' | 'busy';
 interface DiceMark {
-  readonly cell: Cell;
-  readonly roll: string;
+  readonly kind: 'dice' | 'plate';
+  readonly x: number;
+  readonly y: number;
+  readonly roll: number;
+  readonly bonus: number;
+  readonly total: number;
+  readonly label: string;
   readonly result: string;
   readonly color: string;
   readonly start: number;
 }
+interface MoveAnim {
+  readonly unitId: string;
+  readonly path: readonly Cell[];
+  readonly start: number;
+  readonly step: number;
+}
+interface Vfx {
+  readonly kind: 'slash' | 'bolt' | 'burst' | 'heal';
+  readonly from: { x: number; y: number } | null;
+  readonly to: { x: number; y: number };
+  readonly start: number;
+  readonly duration: number;
+  readonly color: string;
+}
+interface HitMark { readonly unitId: string; readonly start: number }
 
 const VIEW_W = 980;
 const VIEW_H = 600;
@@ -32,7 +52,8 @@ const ORIGIN_Y = 132;
 const SPRITE_SCALE = 0.7;
 const SPRITE_W = 135 * SPRITE_SCALE;
 const SPRITE_H = 95 * SPRITE_SCALE;
-const DICE_LIFE = 2400;
+const DICE_LIFE = 2600;
+const DICE_ROLL = 420;
 const ENEMY_COLORS = ['#c0605a', '#8f6bb5'];
 
 function element<T extends HTMLElement>(id: string): T {
@@ -77,6 +98,14 @@ let moves: readonly ReachableMove[] = [];
 let targets: readonly Cell[] = [];
 let area: readonly Cell[] = [];
 const marks: DiceMark[] = [];
+const vfx: Vfx[] = [];
+const hits: HitMark[] = [];
+const deadSince = new Map<string, number>();
+let moveAnim: MoveAnim | null = null;
+const ABILITY_COLORS: Record<string, string> = {
+  sword: '#ff7b6b', bow: '#f0d08a', fireball: '#ff9a3c', heal: '#7fe0a8', claw: '#ff7b6b', spit: '#b98cff',
+};
+const anim = (ms: number): number => reducedMotion ? 0 : ms;
 const log: string[] = [];
 let enemyTimer: number | null = null;
 let advanceTimer: number | null = null;
@@ -129,26 +158,42 @@ function cellFromEvent(event: PointerEvent | MouseEvent): Cell | null {
   return null;
 }
 
-function addExecutions(actorId: string, executions: readonly ContentAbilityExecution[]): void {
-  const now = performance.now();
-  for (const execution of executions) {
-    if (execution.kind === 'attack') {
-      const attack = execution.attack;
-      marks.push({ cell: cellOf(execution.targetId), roll: `d20 ${attack.naturalRoll} = ${attack.total}`,
-        result: attack.critical ? `CRIT -${attack.damage}` : attack.hit ? `HIT -${attack.damage}` : 'MISS',
-        color: attack.hit ? '#ffb066' : '#9d8ab3', start: now });
-      log.push(`${actorName(actorId)} → ${actorName(execution.targetId)}: ${attack.hit ? `${attack.damage} damage` : 'miss'}`);
-    } else if (execution.kind === 'heal') {
-      marks.push({ cell: cellOf(execution.targetId), roll: `+${execution.healed}`, result: 'CURED',
-        color: '#7fe0a8', start: now });
+function addExecutions(actorId: string, abilityId: string | null, executions: readonly ContentAbilityExecution[]): void {
+  const ability = session.snapshot.content.abilities.find((entry) => entry.id === abilityId);
+  const color = ABILITY_COLORS[abilityId ?? ''] ?? '#ffb066';
+  const cpoint = project(cellOf(actorId));
+  const ranged = (ability?.tactical?.range ?? 1) > 1;
+  const wide = (ability?.tactical?.area.length ?? 1) > 1;
+  const start = performance.now();
+  const anchors = executions.map((execution) => project(cellOf(execution.targetId)));
+  const averageX = anchors.length ? anchors.reduce((sum, point) => sum + point.x, 0) / anchors.length : cpoint.x;
+  const highestY = anchors.length ? Math.min(...anchors.map((point) => point.y)) : cpoint.y;
+  const spacing = 124;
+  executions.forEach((execution, index) => {
+    const targetPoint = project(cellOf(execution.targetId));
+    const anchor = { x: averageX + (index - (executions.length - 1) / 2) * spacing, y: highestY - 118 };
+    const delay = anim(200) + index * anim(70);
+    if (execution.kind === 'heal') {
+      vfx.push({ kind: 'heal', from: null, to: targetPoint, start: start + delay, duration: anim(620), color: '#7fe0a8' });
+      marks.push({ kind: 'plate', x: anchor.x, y: anchor.y, roll: 0, bonus: 0, total: 0,
+        label: `+${execution.healed}`, result: 'CURED', color: '#7fe0a8', start: start + delay });
       log.push(`${actorName(execution.targetId)} recovers ${execution.healed} HP`);
-    } else {
-      const last = execution.attacks[execution.attacks.length - 1];
-      if (last) marks.push({ cell: cellOf(execution.targetId), roll: `d20 ${last.total}`,
-        result: last.hit ? `HIT -${last.damage}` : 'MISS', color: last.hit ? '#ffb066' : '#9d8ab3', start: now });
+      return;
     }
-  }
-  if (marks.length > 4) marks.splice(0, marks.length - 4);
+    const attack = execution.kind === 'attack' ? execution.attack : execution.attacks[execution.attacks.length - 1];
+    if (!attack) return;
+    const kind = ranged ? (wide ? 'burst' : 'bolt') : 'slash';
+    vfx.push({ kind, from: kind === 'bolt' ? cpoint : null, to: targetPoint,
+      start: start + delay, duration: anim(kind === 'burst' ? 680 : 460), color });
+    if (attack.hit) hits.push({ unitId: execution.targetId, start: start + delay + anim(140) });
+    marks.push({ kind: 'dice', x: anchor.x, y: anchor.y, roll: attack.naturalRoll,
+      bonus: attack.total - attack.naturalRoll, total: attack.total, label: '',
+      result: attack.critical ? `CRIT -${attack.damage}` : attack.hit ? `HIT -${attack.damage}` : 'MISS',
+      color: attack.hit ? color : '#9d8ab3', start: start + delay + anim(120) });
+    log.push(`${actorName(actorId)} → ${actorName(execution.targetId)}: ${attack.hit ? `${attack.damage} damage` : 'miss'}`);
+  });
+  if (marks.length > 6) marks.splice(0, marks.length - 6);
+  if (vfx.length > 12) vfx.splice(0, vfx.length - 12);
   if (log.length > 8) log.splice(0, log.length - 8);
 }
 
@@ -204,7 +249,24 @@ function scheduleEnemy(): void {
     if (mode !== 'enemy') return;
     const actorId = activeId();
     mode = 'busy';
-    const result = takeEnemyTurn(session, DEMO_AI_PROFILE, session.snapshot.combat.random);
+    const choice = chooseEnemyPlan(session, DEMO_AI_PROFILE, session.snapshot.combat.random);
+    if (!choice.ok) {
+      setMessage(choice.error.message);
+      const ended = endTacticalTurn(session);
+      if (ended.ok) session = ended.value;
+      mode = 'idle';
+      renderAll();
+      advance();
+      return;
+    }
+    const plan = choice.value.plan;
+    if (plan.moveTo && actorId && session.snapshot.movement) {
+      const path = reachableMoves({ board: session.snapshot.board, unitId: actorId,
+        remaining: session.snapshot.movement.remaining }).find((entry) => same(entry.cell, plan.moveTo!))?.path;
+      if (path) moveAnim = { unitId: actorId, path, start: performance.now(), step: anim(120) };
+    }
+    const travel = moveAnim ? moveAnim.step * (moveAnim.path.length - 1) : 0;
+    const result = executeEnemyPlan(session, plan, choice.value.random);
     if (!result.ok) {
       setMessage(result.error.message);
       const ended = endTacticalTurn(session);
@@ -215,14 +277,15 @@ function scheduleEnemy(): void {
       return;
     }
     session = result.value.state;
-    addExecutions(actorId ?? '', result.value.executions);
-    const moved = result.value.plan.moveTo ? ` moved to (${result.value.plan.moveTo.x},${result.value.plan.moveTo.y})` : ' held position';
-    const acted = result.value.plan.abilityId ? ` and used ${result.value.plan.abilityId}` : '';
+    addExecutions(actorId ?? '', plan.abilityId, result.value.executions);
+    const moved = plan.moveTo ? ` moved to (${plan.moveTo.x},${plan.moveTo.y})` : ' held position';
+    const acted = plan.abilityId ? ` and used ${plan.abilityId}` : '';
     log.push(`${actorName(actorId ?? '')}${moved}${acted}`);
     if (log.length > 8) log.splice(0, log.length - 8);
     renderAll();
     if (advanceTimer !== null) clearTimeout(advanceTimer);
-    advanceTimer = window.setTimeout(() => { advanceTimer = null; if (mode === 'busy') advance(); }, reducedMotion ? 120 : 820);
+    const wait = reducedMotion ? 120 : Math.max(820, travel + 720);
+    advanceTimer = window.setTimeout(() => { advanceTimer = null; if (mode === 'busy') advance(); }, wait);
   }, reducedMotion ? 80 : 520);
 }
 
@@ -261,7 +324,10 @@ function usePotion(): void {
   const result = useTacticalPotion(session, 'potion', id);
   if (!result.ok) { setMessage(result.error.message); return; }
   session = result.value.state;
-  marks.push({ cell: cellOf(id), roll: `+${result.value.healed}`, result: 'CURED', color: '#7fe0a8', start: performance.now() });
+  const point = project(cellOf(id));
+  vfx.push({ kind: 'heal', from: null, to: point, start: performance.now(), duration: anim(620), color: '#7fe0a8' });
+  marks.push({ kind: 'plate', x: point.x, y: point.y - 108, roll: 0, bonus: 0, total: 0,
+    label: `+${result.value.healed}`, result: 'CURED', color: '#7fe0a8', start: performance.now() + anim(200) });
   log.push(`${actorName(id)} drinks a potion and recovers ${result.value.healed}`);
   if (log.length > 8) log.splice(0, log.length - 8);
   if (session.snapshot.combat.turn) { mode = 'idle'; setMessage('Potion used. Movement is still available.'); }
@@ -275,9 +341,10 @@ function inspect(): void {
   const result = inspectTacticalLocation(session, 'chest');
   if (!result.ok) { setMessage(result.error.message); return; }
   session = result.value.state;
-  marks.push({ cell: session.searches[0]?.cell ?? cellOf(id), roll: `d20 ${result.value.total}`,
-    result: result.value.success ? '+1 POTION' : 'NOTHING', color: result.value.success ? '#f0c07a' : '#9d8ab3',
-    start: performance.now() });
+  const chestPoint = project(session.searches[0]?.cell ?? cellOf(id));
+  marks.push({ kind: 'plate', x: chestPoint.x, y: chestPoint.y - 108, roll: 0, bonus: 0, total: 0,
+    label: `d20 ${result.value.total}`, result: result.value.success ? '+1 POTION' : 'NOTHING',
+    color: result.value.success ? '#f0c07a' : '#9d8ab3', start: performance.now() + anim(120) });
   log.push(result.value.success ? 'Chest: potion found.' : 'Chest: nothing this time.');
   if (log.length > 8) log.splice(0, log.length - 8);
   if (session.snapshot.combat.turn) { mode = 'idle'; setMessage('Search spends the action; movement remains.'); }
@@ -306,6 +373,8 @@ function clickCell(cell: Cell): void {
     if (!move) { setMessage('That cell is not reachable with the remaining movement.'); return; }
     const moved = moveTacticalUnit(session, cell);
     if (!moved.ok) { setMessage(moved.error.message); return; }
+    const mover = activeId();
+    if (mover) moveAnim = { unitId: mover, path: move.path, start: performance.now(), step: anim(120) };
     session = moved.value;
     if (!session.snapshot.combat.turn) { renderAll(); advance(); return; }
     const remaining = session.snapshot.movement?.remaining ?? 0;
@@ -316,10 +385,12 @@ function clickCell(cell: Cell): void {
   }
   if (mode === 'target' && selectedAbility) {
     if (!targets.some((entry) => same(entry, cell))) { setMessage('That cell is out of range.'); return; }
-    const result = confirmTacticalAbility(session, selectedAbility, cell);
+    const actorId = activeId();
+    const abilityId = selectedAbility;
+    const result = confirmTacticalAbility(session, abilityId, cell);
     if (!result.ok) { setMessage(result.error.message); return; }
     session = result.value.state;
-    addExecutions(activeId() ?? '', result.value.executions);
+    addExecutions(actorId ?? '', abilityId, result.value.executions);
     if (!session.snapshot.combat.turn) { renderAll(); advance(); return; }
     mode = 'idle';
     selectedAbility = null;
@@ -457,42 +528,80 @@ function drawHighlights(): void {
   if (hover && mode !== 'over') drawDiamond(hover, 'rgba(255,255,255,0.06)', 'rgba(255,240,200,0.55)');
 }
 
-function drawEnemy(cell: Cell, index: number, state: 'idle' | 'hurt' | 'dead'): void {
-  const center = project(cell);
+function drawEnemy(point: { x: number; y: number }, index: number, state: 'idle' | 'hurt' | 'dead', alpha: number): void {
   const body = ENEMY_COLORS[index % ENEMY_COLORS.length]!;
   ctx.save();
-  ctx.globalAlpha = state === 'dead' ? 0.4 : 1;
+  ctx.globalAlpha = alpha;
   ctx.fillStyle = 'rgba(0,0,0,0.35)';
-  ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = body;
-  ctx.beginPath(); ctx.arc(center.x, center.y - 18, 15, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(point.x, point.y + 3, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = state === 'hurt' ? '#ffd0c0' : body;
+  ctx.beginPath(); ctx.arc(point.x, point.y - 18, 15, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#1c1127'; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = '#ffe9b0';
-  ctx.beginPath(); ctx.arc(center.x - 5, center.y - 21, 2.4, 0, Math.PI * 2); ctx.arc(center.x + 5, center.y - 21, 2.4, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(point.x - 5, point.y - 21, 2.4, 0, Math.PI * 2); ctx.arc(point.x + 5, point.y - 21, 2.4, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 
-function drawUnits(): void {
+function unitPoint(unitId: string, cell: Cell, now: number): { x: number; y: number } {
+  if (!moveAnim || moveAnim.unitId !== unitId || moveAnim.path.length < 2 || moveAnim.step === 0) return project(cell);
+  const age = now - moveAnim.start;
+  if (age <= 0) return project(moveAnim.path[0]!);
+  const total = moveAnim.step * (moveAnim.path.length - 1);
+  if (age >= total) return project(cell);
+  const progress = age / moveAnim.step;
+  const index = Math.min(Math.floor(progress), moveAnim.path.length - 2);
+  const t = progress - index;
+  const a = project(moveAnim.path[index]!);
+  const b = project(moveAnim.path[index + 1]!);
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+}
+
+function recentlyHit(unitId: string, now: number): boolean {
+  return hits.some((hit) => hit.unitId === unitId && now - hit.start >= 0 && now - hit.start < 260);
+}
+
+function deathAlpha(unitId: string, now: number): number {
+  if (reducedMotion) return 0.45;
+  if (!deadSince.has(unitId)) deadSince.set(unitId, now);
+  return 1 - 0.55 * Math.min(1, (now - deadSince.get(unitId)!) / 380);
+}
+
+function drawHitFlash(point: { x: number; y: number }): void {
+  const glow = ctx.createRadialGradient(point.x, point.y - 20, 2, point.x, point.y - 20, 34);
+  glow.addColorStop(0, 'rgba(255,120,100,0.55)');
+  glow.addColorStop(1, 'rgba(255,120,100,0)');
+  ctx.fillStyle = glow;
+  ctx.beginPath(); ctx.arc(point.x, point.y - 20, 34, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawUnits(now: number): void {
   const units = [...session.snapshot.board.units]
     .sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
   for (const unit of units) {
     const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === unit.id);
     if (!actor) continue;
-    const cell = unit.cell;
-    const center = project(cell);
+    const center = unitPoint(unit.id, unit.cell, now);
+    const hit = recentlyHit(unit.id, now);
     if (actor.side === 'enemy') {
-      drawEnemy(cell, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id), actor.status === 'dead' ? 'dead' : 'idle');
+      const alpha = actor.status === 'dead' ? deathAlpha(unit.id, now) : 1;
+      drawEnemy(center, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id),
+        actor.status === 'dead' ? 'dead' : hit ? 'hurt' : 'idle', alpha);
+      if (hit) drawHitFlash(center);
     } else {
       const active = activeId() === unit.id && mode !== 'over';
-      const image = sprites.get(actor.status === 'dead' ? 'dead' : actor.status === 'downed' ? 'hurt' : active ? 'selected' : 'idle');
+      const state: SpriteState = actor.status === 'dead' ? 'dead'
+        : actor.status === 'downed' || hit ? 'hurt' : active ? 'selected' : 'idle';
+      const image = sprites.get(state);
+      const alpha = actor.status === 'dead' ? deathAlpha(unit.id, now) : 1;
       if (image) {
         ctx.save();
-        ctx.globalAlpha = actor.status === 'dead' ? 0.45 : 1;
+        ctx.globalAlpha = alpha;
         ctx.fillStyle = 'rgba(0,0,0,0.35)';
         ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 22, 9, 0, 0, Math.PI * 2); ctx.fill();
         if (image.complete) ctx.drawImage(image, center.x - SPRITE_W / 2, center.y - SPRITE_H + 8, SPRITE_W, SPRITE_H);
         ctx.restore();
       }
+      if (hit) drawHitFlash(center);
       if (active) {
         ctx.strokeStyle = '#f0c07a'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 26, 12, 0, 0, Math.PI * 2); ctx.stroke();
@@ -505,6 +614,7 @@ function drawUnits(): void {
     }
   }
 }
+
 function drawHpBar(center: { x: number; y: number }, hp: number, maxHp: number, offset: number): void {
   const width = 36;
   const x = center.x - width / 2;
@@ -514,29 +624,133 @@ function drawHpBar(center: { x: number; y: number }, hp: number, maxHp: number, 
   ctx.fillStyle = hp * 3 <= maxHp ? '#e06060' : hp * 3 <= maxHp * 2 ? '#e0b060' : '#6fd08a';
   ctx.fillRect(x, y, width * Math.max(0, hp) / maxHp, 4);
 }
+
+function drawVfx(now: number): void {
+  for (let index = vfx.length - 1; index >= 0; index--) {
+    const effect = vfx[index]!;
+    const age = now - effect.start;
+    if (age < 0) continue;
+    if (age > effect.duration) { vfx.splice(index, 1); continue; }
+    const progress = effect.duration === 0 ? 1 : Math.min(1, age / effect.duration);
+    ctx.save();
+    if (effect.kind === 'bolt' && effect.from) {
+      const x = effect.from.x + (effect.to.x - effect.from.x) * progress;
+      const y = effect.from.y - 22 + (effect.to.y - 22 - (effect.from.y - 22)) * progress;
+      ctx.globalAlpha = 0.35;
+      ctx.strokeStyle = effect.color; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(effect.from.x, effect.from.y - 24); ctx.lineTo(x, y); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = effect.color;
+      ctx.shadowColor = effect.color; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+    } else if (effect.kind === 'slash') {
+      ctx.globalAlpha = 1 - progress;
+      ctx.translate(effect.to.x, effect.to.y - 26);
+      ctx.rotate(-0.8 + progress * 1.6);
+      ctx.strokeStyle = effect.color; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, 0, 26, -0.9, 0.9); ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 33, -0.6, 0.6); ctx.stroke();
+    } else if (effect.kind === 'burst') {
+      const radius = 8 + progress * 30;
+      ctx.globalAlpha = 1 - progress;
+      ctx.strokeStyle = effect.color; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(effect.to.x, effect.to.y - 18, radius, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 2;
+      for (let ray = 0; ray < 6; ray++) {
+        const angle = (Math.PI / 3) * ray + progress;
+        ctx.beginPath();
+        ctx.moveTo(effect.to.x + Math.cos(angle) * radius, effect.to.y - 18 + Math.sin(angle) * radius);
+        ctx.lineTo(effect.to.x + Math.cos(angle) * (radius + 12), effect.to.y - 18 + Math.sin(angle) * (radius + 12));
+        ctx.stroke();
+      }
+      ctx.fillStyle = effect.color;
+      ctx.globalAlpha = (1 - progress) * 0.5;
+      ctx.beginPath(); ctx.arc(effect.to.x, effect.to.y - 18, radius * 0.55, 0, Math.PI * 2); ctx.fill();
+    } else if (effect.kind === 'heal') {
+      for (let spark = 0; spark < 3; spark++) {
+        const rise = progress * 42 + spark * 9;
+        const drift = Math.sin(progress * 6 + spark) * 8;
+        ctx.globalAlpha = (1 - progress) * 0.9;
+        ctx.fillStyle = effect.color;
+        ctx.beginPath();
+        ctx.arc(effect.to.x + drift, effect.to.y - 12 - rise, 4 - spark * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+}
+
 function drawMarks(now: number): void {
-  ctx.textAlign = 'center';
   for (let index = marks.length - 1; index >= 0; index--) {
     const mark = marks[index]!;
     const age = now - mark.start;
+    if (age < 0) continue;
     if (age > DICE_LIFE) { marks.splice(index, 1); continue; }
-    const center = project(mark.cell);
-    const lift = reducedMotion ? 88 : 88 + Math.min(20, age / 90);
-    const alpha = age > DICE_LIFE - 400 ? (DICE_LIFE - age) / 400 : 1;
+    const alpha = age > DICE_LIFE - 450 ? Math.max(0, (DICE_LIFE - age) / 450) : 1;
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = 'rgba(12,7,20,0.92)';
-    ctx.strokeStyle = mark.color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(center.x - 44, center.y - lift - 26, 88, 44, 6);
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#f5ead9';
-    ctx.font = 'bold 12px ui-monospace, monospace';
-    ctx.fillText(mark.roll, center.x, center.y - lift - 9);
-    ctx.fillStyle = mark.color;
-    ctx.font = 'bold 13px ui-monospace, monospace';
-    ctx.fillText(mark.result, center.x, center.y - lift + 9);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if (mark.kind === 'dice') {
+      const rolling = age < DICE_ROLL;
+      const settle = Math.min(1, Math.max(0, (age - DICE_ROLL) / 170));
+      const shown = rolling ? 1 + Math.floor(Math.random() * 20) : mark.roll;
+      const radius = 27 + (rolling ? Math.sin(age / 45) * 1.6 : (1 - settle) * 6);
+      const rotation = rolling ? Math.sin(age / 35) * 0.2 : Math.sin(settle * Math.PI) * 0.16;
+      ctx.translate(mark.x, mark.y);
+      ctx.rotate(rotation);
+      ctx.shadowColor = mark.color;
+      ctx.shadowBlur = rolling ? 12 : 22;
+      const points: [number, number][] = [];
+      for (let point = 0; point < 6; point++) {
+        const angle = -Math.PI / 2 + (Math.PI / 3) * point;
+        points.push([Math.cos(angle) * radius, Math.sin(angle) * radius]);
+      }
+      ctx.beginPath();
+      points.forEach(([x, y], point) => point === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+      ctx.closePath();
+      const fill = ctx.createLinearGradient(0, -radius, 0, radius);
+      fill.addColorStop(0, '#3a2458');
+      fill.addColorStop(1, '#170e24');
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = mark.color; ctx.stroke();
+      ctx.shadowBlur = 0;
+      for (let point = 0; point < 6; point++) {
+        const a = points[point]!;
+        const b = points[(point + 1) % 6]!;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.closePath();
+        ctx.fillStyle = point % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.18)';
+        ctx.fill();
+      }
+      ctx.font = `bold ${Math.round(radius * 0.95)}px ui-monospace, monospace`;
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(8,4,14,0.95)';
+      ctx.strokeText(String(shown), 0, 1);
+      ctx.fillStyle = '#fff7e6';
+      ctx.fillText(String(shown), 0, 1);
+      ctx.font = 'bold 12px ui-monospace, monospace';
+      ctx.fillStyle = '#e3d4c2';
+      ctx.fillText(rolling ? `d20 + ${mark.bonus}` : `d20 ${mark.roll} + ${mark.bonus} = ${mark.total}`, 0, -radius - 14);
+      if (!rolling) {
+        ctx.font = 'bold 13px ui-monospace, monospace';
+        const width = Math.max(52, ctx.measureText(mark.result).width + 18);
+        ctx.fillStyle = 'rgba(12,7,20,0.92)';
+        ctx.strokeStyle = mark.color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-width / 2, radius + 4, width, 22, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = mark.color;
+        ctx.fillText(mark.result, 0, radius + 15);
+      }
+    } else {
+      ctx.fillStyle = 'rgba(12,7,20,0.92)';
+      ctx.strokeStyle = mark.color; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(mark.x - 54, mark.y - 26, 108, 48, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f5ead9'; ctx.font = 'bold 13px ui-monospace, monospace';
+      ctx.fillText(mark.label, mark.x, mark.y - 8);
+      ctx.fillStyle = mark.color; ctx.font = 'bold 12px ui-monospace, monospace';
+      ctx.fillText(mark.result, mark.x, mark.y + 10);
+    }
     ctx.restore();
   }
 }
@@ -550,8 +764,12 @@ function draw(now: number): void {
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   for (const cell of sortedCells()) drawTile(cell);
   drawHighlights();
-  drawUnits();
+  drawUnits(now);
+  drawVfx(now);
   drawMarks(now);
+  for (let index = hits.length - 1; index >= 0; index--) {
+    if (now - hits[index]!.start > 600) hits.splice(index, 1);
+  }
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
@@ -579,6 +797,10 @@ element<HTMLButtonElement>('restart').addEventListener('click', () => {
   area = [];
   marks.length = 0;
   log.length = 0;
+  vfx.length = 0;
+  hits.length = 0;
+  deadSince.clear();
+  moveAnim = null;
   bannerEl.hidden = true;
   renderAll();
   advance();
