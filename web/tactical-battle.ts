@@ -12,6 +12,7 @@ import type { ConditionResult } from '../src/combat/conditionCombat.js';
 import type { TacticalSession } from '../src/combat/tacticalSession.js';
 import type { ContentAbilityExecution } from '../src/combat/useContentAbility.js';
 import { SPRITE_STATES, spriteArt, type SpriteState } from './sprites.js';
+import { portraitSource } from './portraits.js';
 
 type Mode = 'idle' | 'move' | 'target' | 'enemy' | 'over' | 'busy';
 interface DiceMark {
@@ -31,6 +32,7 @@ interface MoveAnim {
   readonly path: readonly Cell[];
   readonly start: number;
   readonly step: number;
+  readonly move: number;
 }
 interface Vfx {
   readonly kind: 'slash' | 'bolt' | 'burst' | 'heal';
@@ -117,6 +119,8 @@ const ABILITY_COLORS: Record<string, string> = {
   sword: '#ff7b6b', bow: '#f0d08a', fireball: '#ff9a3c', heal: '#7fe0a8', claw: '#ff7b6b', spit: '#b98cff',
 };
 const anim = (ms: number): number => reducedMotion ? 0 : ms;
+const WALK_STEP = 176;
+const WALK_MOVE = 122;
 const log: string[] = [];
 let enemyTimer: number | null = null;
 let advanceTimer: number | null = null;
@@ -276,7 +280,7 @@ function scheduleEnemy(): void {
     if (plan.moveTo && actorId && session.snapshot.movement) {
       const path = reachableMoves({ board: session.snapshot.board, unitId: actorId,
         remaining: session.snapshot.movement.remaining }).find((entry) => same(entry.cell, plan.moveTo!))?.path;
-      if (path) moveAnim = { unitId: actorId, path, start: performance.now(), step: anim(120) };
+      if (path) moveAnim = { unitId: actorId, path, start: performance.now(), step: anim(WALK_STEP), move: anim(WALK_MOVE) };
     }
     const travel = moveAnim ? moveAnim.step * (moveAnim.path.length - 1) : 0;
     const result = executeEnemyPlan(session, plan, choice.value.random);
@@ -389,15 +393,27 @@ function clickCell(cell: Cell): void {
     const moved = moveTacticalUnit(session, cell);
     if (!moved.ok) { setMessage(moved.error.message); return; }
     const mover = activeId();
-    if (mover) moveAnim = { unitId: mover, path: move.path, start: performance.now(), step: anim(120) };
+    if (mover) moveAnim = { unitId: mover, path: move.path, start: performance.now(), step: anim(WALK_STEP), move: anim(WALK_MOVE) };
     session = moved.value;
-    if (!session.snapshot.combat.turn) { renderAll(); advance(); return; }
     const remaining = session.snapshot.movement?.remaining ?? 0;
-    mode = 'idle';
-    moves = [];
-    menu = 'root';
-    setMessage(remaining > 0 ? `Moved. ${remaining} movement left.` : 'Movement spent. The action remains.');
-    renderAll();
+    const walkTime = moveAnim ? moveAnim.step * (moveAnim.path.length - 1) : 0;
+    const landed = () => {
+      if (!session.snapshot.combat.turn) { advance(); return; }
+      mode = 'idle';
+      moves = [];
+      menu = 'root';
+      setMessage(remaining > 0 ? `Moved. ${remaining} movement left.` : 'Movement spent. The action remains.');
+      renderAll();
+    };
+    if (walkTime > 0) {
+      mode = 'busy';
+      moves = [];
+      setMessage('Walking...');
+      renderAll();
+      window.setTimeout(landed, walkTime + 60);
+    } else {
+      landed();
+    }
     return;
   }
   if (mode === 'target' && selectedAbility) {
@@ -527,8 +543,11 @@ function renderVitals(): void {
     unitHpEl.textContent = `${activeActor.hp}/${activeActor.maxHp}`;
     unitMoveEl.textContent = `${session.snapshot.movement?.remaining ?? 0}`;
     unitActedEl.textContent = session.snapshot.combat.turn?.acted ? 'used' : 'ready';
-    const art = spriteArt(activeActor.status === 'dead' ? 'dead' : 'idle');
+    const art = activeActor.status === 'dead'
+      ? portraitSource(activeActor.side, activeActor.position)
+      : portraitSource(activeActor.side, activeActor.position);
     if (unitPortraitEl.getAttribute('src') !== art) unitPortraitEl.setAttribute('src', art);
+    unitPortraitEl.alt = `${actorName(activeActor.id)} portrait`;
   }
   vitalsEl.replaceChildren();
   for (const actor of session.snapshot.combat.encounter.combatants) {
@@ -624,18 +643,21 @@ function drawEnemy(point: { x: number; y: number }, index: number, state: 'idle'
   ctx.restore();
 }
 
-function unitPoint(unitId: string, cell: Cell, now: number): { x: number; y: number } {
-  if (!moveAnim || moveAnim.unitId !== unitId || moveAnim.path.length < 2 || moveAnim.step === 0) return project(cell);
+/** Step per orthogonal cell: arrives, rests briefly, then starts the next cell. */
+function walkProgress(unitId: string, cell: Cell, now: number): { x: number; y: number; moving: boolean; phase: number; index: number } {
+  const idle = { ...project(cell), moving: false, phase: 1, index: 0 };
+  if (!moveAnim || moveAnim.unitId !== unitId || moveAnim.path.length < 2 || moveAnim.step === 0) return idle;
   const age = now - moveAnim.start;
-  if (age <= 0) return project(moveAnim.path[0]!);
+  if (age <= 0) return { ...project(moveAnim.path[0]!), moving: true, phase: 0, index: 0 };
   const total = moveAnim.step * (moveAnim.path.length - 1);
-  if (age >= total) return project(cell);
-  const progress = age / moveAnim.step;
-  const index = Math.min(Math.floor(progress), moveAnim.path.length - 2);
-  const t = progress - index;
+  if (age >= total) return idle;
+  const index = Math.min(Math.floor(age / moveAnim.step), moveAnim.path.length - 2);
+  const local = age - index * moveAnim.step;
+  const phase = moveAnim.move <= 0 ? 1 : Math.min(1, local / moveAnim.move);
+  const eased = phase * phase * (3 - 2 * phase);
   const a = project(moveAnim.path[index]!);
   const b = project(moveAnim.path[index + 1]!);
-  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+  return { x: a.x + (b.x - a.x) * eased, y: a.y + (b.y - a.y) * eased, moving: true, phase, index };
 }
 
 function recentlyHit(unitId: string, now: number): boolean {
@@ -656,17 +678,31 @@ function drawHitFlash(point: { x: number; y: number }): void {
   ctx.beginPath(); ctx.arc(point.x, point.y - 20, 34, 0, Math.PI * 2); ctx.fill();
 }
 
+function drawStepDust(index: number): void {
+  if (!moveAnim || moveAnim.path.length < 2) return;
+  const cell = moveAnim.path[Math.max(0, Math.min(index, moveAnim.path.length - 2))]!;
+  const point = project(cell);
+  ctx.fillStyle = 'rgba(200,180,150,0.20)';
+  ctx.beginPath();
+  ctx.ellipse(point.x, point.y + 2, 15, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 function drawUnits(now: number): void {
   const units = [...session.snapshot.board.units]
     .sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
   for (const unit of units) {
     const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === unit.id);
     if (!actor) continue;
-    const center = unitPoint(unit.id, unit.cell, now);
+    const walk = walkProgress(unit.id, unit.cell, now);
+    const center = { x: walk.x, y: walk.y };
+    const bob = walk.moving ? -Math.abs(Math.sin(walk.phase * Math.PI)) * 3.4 : 0;
+    const spritePoint = { x: center.x, y: center.y + bob };
     const hit = recentlyHit(unit.id, now);
+    if (walk.moving) drawStepDust(walk.index);
     if (actor.side === 'enemy') {
       const alpha = actor.status === 'dead' ? deathAlpha(unit.id, now) : 1;
-      drawEnemy(center, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id),
+      drawEnemy(spritePoint, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id),
         actor.status === 'dead' ? 'dead' : hit ? 'hurt' : 'idle', alpha);
       if (hit) drawHitFlash(center);
     } else {
@@ -680,7 +716,7 @@ function drawUnits(now: number): void {
         ctx.globalAlpha = alpha;
         ctx.fillStyle = 'rgba(0,0,0,0.35)';
         ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 22, 9, 0, 0, Math.PI * 2); ctx.fill();
-        if (image.complete) ctx.drawImage(image, center.x - SPRITE_W / 2, center.y - SPRITE_H + 8, SPRITE_W, SPRITE_H);
+        if (image.complete) ctx.drawImage(image, spritePoint.x - SPRITE_W / 2, spritePoint.y - SPRITE_H + 8, SPRITE_W, SPRITE_H);
         ctx.restore();
       }
       if (hit) drawHitFlash(center);

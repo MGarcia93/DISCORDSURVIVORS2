@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-const VIEW = { w: 980, h: 600, halfW: 46, halfH: 23, level: 26, originX: 490, originY: 132 };
+const VIEW = { w: 980, h: 600, halfW: 52, halfH: 26, level: 30, originX: 490, originY: 168 };
 function projected(cell: { x: number; y: number }, elevation: number) {
   return {
     x: VIEW.originX + (cell.x - cell.y) * VIEW.halfW,
