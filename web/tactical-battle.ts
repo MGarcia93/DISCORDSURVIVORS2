@@ -96,6 +96,8 @@ let session: TacticalSession = must(createDemoSession());
 let mode: Mode = 'idle';
 let selectedAbility: string | null = null;
 let menu: 'root' | 'action' | 'items' = 'root';
+let cursor = 0;
+let menuButtons: HTMLButtonElement[] = [];
 let hover: Cell | null = null;
 let moves: readonly ReachableMove[] = [];
 let targets: readonly Cell[] = [];
@@ -233,6 +235,7 @@ function advance(): void {
       mode = 'idle';
       selectedAbility = null;
       menu = 'root';
+      cursor = 0;
       moves = [];
       targets = [];
       area = [];
@@ -384,7 +387,9 @@ function clickCell(cell: Cell): void {
     session = moved.value;
     if (!session.snapshot.combat.turn) { renderAll(); advance(); return; }
     const remaining = session.snapshot.movement?.remaining ?? 0;
-    moves = reachableMoves({ board: session.snapshot.board, unitId: activeId()!, remaining });
+    mode = 'idle';
+    moves = [];
+    menu = 'root';
     setMessage(remaining > 0 ? `Moved. ${remaining} movement left.` : 'Movement spent. The action remains.');
     renderAll();
     return;
@@ -413,25 +418,41 @@ function renderHover(): void {
   area = preview.ok ? preview.value.cells : [];
 }
 
+function positionMenu(): void {
+  const id = activeId();
+  if (!id) return;
+  const point = project(cellOf(id));
+  battleMenuEl.style.left = `${(point.x / VIEW_W) * 100}%`;
+  battleMenuEl.style.top = `${(point.y / VIEW_H) * 100}%`;
+  battleMenuEl.dataset.side = point.x > VIEW_W * 0.58 ? 'left' : 'right';
+}
+
 function renderActions(): void {
   actionsEl.replaceChildren();
+  menuButtons = [];
   const id = activeId();
-  const allyTurn = !!id && isAlly(id) && mode !== 'over' && mode !== 'enemy' && mode !== 'busy';
+  const allyTurn = !!id && isAlly(id) && mode === 'idle' && session.snapshot.combat.turn !== null;
   battleMenuEl.hidden = !allyTurn;
   if (!allyTurn) return;
+  positionMenu();
   const actionUsed = session.snapshot.combat.turn?.acted ?? false;
   const remaining = session.snapshot.movement?.remaining ?? 0;
   const potions = session.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0;
   const chest = session.searches[0];
   const chestSpent = !chest || chest.found || (chest.attempted && !chest.retryOnFailure);
-  menuHeadEl.textContent = `${actorName(id)} · move ${remaining} · ${actionUsed ? 'acted' : 'ready'}`;
-  const button = (label: string, onClick: () => void,
+  menuHeadEl.textContent = `${actorName(id)} · mv ${remaining}`;
+  const add = (label: string, onClick: () => void,
     options: { disabled?: boolean; active?: boolean; hint?: string | undefined; title?: string | undefined } = {}) => {
     const node = document.createElement('button');
     node.type = 'button';
-    const text = document.createElement('span');
-    text.textContent = label;
-    node.append(text);
+    const cursorEl = document.createElement('span');
+    cursorEl.className = 'cursor';
+    cursorEl.textContent = '▶';
+    cursorEl.setAttribute('aria-hidden', 'true');
+    const labelEl = document.createElement('span');
+    labelEl.className = 'label';
+    labelEl.textContent = label;
+    node.append(cursorEl, labelEl);
     if (options.hint) {
       const hint = document.createElement('small');
       hint.textContent = options.hint;
@@ -441,33 +462,57 @@ function renderActions(): void {
     if (options.active) node.dataset.active = 'true';
     if (options.title) node.title = options.title;
     node.addEventListener('click', onClick);
+    node.addEventListener('mouseenter', () => {
+      cursor = menuButtons.indexOf(node);
+      paintCursor();
+    });
     actionsEl.append(node);
+    menuButtons.push(node);
   };
   if (menu === 'root') {
-    button('Move', chooseMove, { disabled: remaining === 0, active: mode === 'move', hint: `${remaining}` });
-    button('Action', () => { menu = 'action'; renderActions(); }, { disabled: actionUsed, active: mode === 'target' });
-    button('End turn', endTurn, { title: actionUsed ? 'Ends the turn' : 'Forfeits the remaining action' });
-    return;
-  }
-  if (menu === 'action') {
+    add('Move', chooseMove, { disabled: remaining === 0, active: mode === 'move', hint: `${remaining}` });
+    add('Action', () => { menu = 'action'; cursor = 0; renderActions(); }, { disabled: actionUsed, active: mode === 'target' });
+    add('Wait', endTurn, { title: 'Ends the turn; forfeits the remaining action' });
+  } else if (menu === 'action') {
     const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
     for (const abilityId of actor?.abilityIds ?? []) {
       const ability = session.snapshot.content.abilities.find((entry) => entry.id === abilityId);
       if (!ability?.tactical) continue;
       const uses = session.snapshot.uses.find((entry) => entry.actorId === id && entry.abilityId === abilityId)?.remaining;
       const exhausted = uses === 0;
-      button(ability.name, () => chooseAbility(abilityId), { disabled: actionUsed || exhausted,
+      add(ability.name, () => chooseAbility(abilityId), { disabled: actionUsed || exhausted,
         active: selectedAbility === abilityId, hint: uses === undefined || uses === null ? undefined : String(uses),
         title: exhausted ? 'No uses left until a rest' : undefined });
     }
-    button('Items', () => { menu = 'items'; renderActions(); }, { disabled: actionUsed || potions === 0, hint: String(potions) });
-    button('Inspect', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
-    button('Back', () => { menu = 'root'; renderActions(); });
-    return;
+    add('Items', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || potions === 0, hint: String(potions) });
+    add('Inspect', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
+    add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
+  } else {
+    add(`Potion`, usePotion, { disabled: actionUsed || potions === 0, hint: `x${potions}`,
+      title: 'Heals the acting character and spends the action' });
+    add('Back', () => { menu = 'action'; cursor = 0; renderActions(); });
   }
-  button(`Potion (${potions})`, usePotion, { disabled: actionUsed || potions === 0,
-    title: 'Heals the acting character and spends the action' });
-  button('Back', () => { menu = 'action'; renderActions(); });
+  cursor = Math.max(0, Math.min(cursor, menuButtons.length - 1));
+  paintCursor();
+}
+
+function paintCursor(): void {
+  menuButtons.forEach((node, index) => {
+    if (index === cursor) node.dataset.cursor = 'true';
+    else delete node.dataset.cursor;
+  });
+}
+
+function cancelMode(): void {
+  if (mode === 'target' || mode === 'move') {
+    mode = 'idle';
+    selectedAbility = null;
+    moves = [];
+    targets = [];
+    area = [];
+    setMessage('Cancelled. Choose Move or Action.');
+    renderAll();
+  }
 }
 
 function renderVitals(): void {
@@ -797,6 +842,29 @@ function draw(now: number): void {
 }
 requestAnimationFrame(draw);
 
+window.addEventListener('keydown', (event) => {
+  if (!battleMenuEl.hidden) {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const delta = event.key === 'ArrowDown' ? 1 : -1;
+      cursor = (cursor + delta + menuButtons.length) % menuButtons.length;
+      paintCursor();
+      return;
+    }
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      menuButtons[cursor]?.click();
+      return;
+    }
+  }
+  if (event.key === 'Escape' || event.key === 'Backspace') {
+    event.preventDefault();
+    if (!battleMenuEl.hidden && menu === 'items') { menu = 'action'; cursor = 0; renderActions(); return; }
+    if (!battleMenuEl.hidden && menu === 'action') { menu = 'root'; cursor = 0; renderActions(); return; }
+    cancelMode();
+  }
+});
+canvas.addEventListener('contextmenu', (event) => { event.preventDefault(); cancelMode(); });
 canvas.addEventListener('pointermove', (event) => {
   const cell = cellFromEvent(event);
   hover = cell;

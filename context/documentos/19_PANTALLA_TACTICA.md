@@ -24,13 +24,17 @@ Open `http://127.0.0.1:5173/tactical-battle.html` with `npm run dev`.
 
 ## Controls
 
-The battle menu is a translucent panel over the board with three top-level entries:
+The battle menu follows a Final Fantasy Tactics Advance layout: a compact translucent window
+anchored beside the active unit (it flips to the unit's left near the right edge).
 
 | Entry | Submenu |
 |---|---|
-| Move | Highlights reachable cells; clicking one spends only its path cost. |
+| Move | Highlights reachable cells; clicking one spends only its path cost and reopens the menu. |
 | Action | Abilities with remaining uses, Items (potions), Inspect (d20 + wisdom) and Back. |
-| End turn | Forfeits remaining action/movement. The turn also ends automatically when both are spent. |
+| Wait | Forfeits remaining action/movement. The turn also ends automatically when both are spent. |
+
+The menu closes while choosing a destination or a target. Arrow keys move the cursor, Enter confirms,
+Escape or Backspace goes back, and Escape or right-click cancels the current selection.
 
 Items opens the potion list; inspecting rolls against the configured difficulty and success adds a
 potion to the shared inventory. Movement is retained after acting and after using items or inspection.

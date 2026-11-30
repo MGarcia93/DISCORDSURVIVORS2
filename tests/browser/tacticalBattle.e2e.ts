@@ -15,7 +15,7 @@ async function clickCell(page: Page, cell: { x: number; y: number }, elevation =
   await page.mouse.click(box.x + point.x * (box.width / VIEW.w), box.y + point.y * (box.height / VIEW.h));
 }
 async function action(page: Page, name: RegExp) {
-  await page.locator('#actions button').filter({ hasText: name }).first().click();
+  await page.getByRole('button', { name }).first().click();
 }
 
 test('plays a tactical turn on the real domain: move, area attack and enemy reply', async ({ page }) => {
@@ -36,7 +36,7 @@ test('plays a tactical turn on the real domain: move, area attack and enemy repl
   await expect(page.locator('#turn')).toHaveText('Arquera · move 4/5 · acted');
   await expect(page.locator('#log')).toContainText('Arquera → Escupidor');
 
-  await page.getByRole('button', { name: 'End turn', exact: true }).click();
+  await page.getByRole('button', { name: 'Wait', exact: true }).click();
   await expect(page.locator('#turn')).toHaveText('Maga · move 4/4 · action ready');
 
   await page.getByRole('button', { name: /^Move/ }).click();
@@ -48,7 +48,7 @@ test('plays a tactical turn on the real domain: move, area attack and enemy repl
   await expect(page.locator('#turn')).toHaveText('Maga · move 1/4 · acted');
   await expect(page.locator('#log')).toContainText('Maga → Bruto');
 
-  await page.getByRole('button', { name: 'End turn', exact: true }).click();
+  await page.getByRole('button', { name: 'Wait', exact: true }).click();
   await expect(page.locator('#log')).toContainText('Escupidor', { timeout: 15000 });
   await expect(page.locator('#log')).toContainText('used spit', { timeout: 15000 });
   await expect(page.locator('#turn')).toHaveText(/Arquera · move 5\/5 · action ready/, { timeout: 15000 });
@@ -67,7 +67,7 @@ test('opens battle actions from the translucent side menu with nested items', as
   await expect(page.getByRole('button', { name: /^Potion/ })).toBeVisible();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'End turn', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Wait', exact: true })).toBeVisible();
 });
 
 test('restarts a finished or in-progress battle without leaking state', async ({ page }) => {
