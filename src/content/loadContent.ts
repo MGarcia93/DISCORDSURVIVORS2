@@ -1,6 +1,6 @@
 import type {
   AbilityTarget, ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition,
-  EnemyActionRule, EnemyTargetPolicy, Result,
+  EnemyActionRule, EnemyTargetPolicy, Result, TacticalAbilityDefinition, TacticalCell,
 } from './types.js';
 
 class InvalidContent extends Error {
@@ -100,14 +100,39 @@ function abilityTarget(value: unknown, path: string): AbilityTarget {
   return fail(path, 'Expected enemy, ally, self or any');
 }
 
-function actor(value: unknown, path: string): ActorDefinition {
-  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai', 'attackBonus', 'defense']);
+function tacticalCell(value: unknown, path: string, offset = false): TacticalCell {
+  const row = record(value, path, ['x', 'y']);
+  const minimum = offset ? Number.MIN_SAFE_INTEGER : 0;
+  return Object.freeze({ x: integer(row.x, `${path}.x`, minimum), y: integer(row.y, `${path}.y`, minimum) });
+}
+
+function tacticalAbility(value: unknown, path: string): TacticalAbilityDefinition {
+  const row = record(value, path, ['range', 'maxElevationDelta', 'area', 'targetFactions']);
+  const area = list(row.area, `${path}.area`, (cell, cellPath) => tacticalCell(cell, cellPath, true));
+  unique(area.map((cell) => `${cell.x},${cell.y}`), (index) => `${path}.area[${index}]`);
+  const targetFactions = list(row.targetFactions, `${path}.targetFactions`, (value, factionPath): 'ally' | 'enemy' => {
+    if (value !== 'ally' && value !== 'enemy') return fail(factionPath, 'Expected ally or enemy');
+    return value;
+  });
+  unique(targetFactions, (index) => `${path}.targetFactions[${index}]`);
+  return Object.freeze({ range: integer(row.range, `${path}.range`, 0),
+    maxElevationDelta: integer(row.maxElevationDelta, `${path}.maxElevationDelta`, 0), area, targetFactions });
+}
+
+function actor(value: unknown, path: string, version: 1 | 2): ActorDefinition {
+  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai', 'attackBonus', 'defense',
+    ...(version === 2 ? ['movement'] : [])]);
   const abilityIds = list(row.abilityIds, `${path}.abilityIds`, id);
   unique(abilityIds, (index) => `${path}.abilityIds[${index}]`);
   // Stats stay optional so previously valid content keeps loading; execution rejects a missing value instead of assuming 0.
   const attackBonus = Object.hasOwn(row, 'attackBonus')
     ? integer(row.attackBonus, `${path}.attackBonus`, -999, 999) : undefined;
   const defense = Object.hasOwn(row, 'defense') ? integer(row.defense, `${path}.defense`, 0, 999) : undefined;
+  const movementRow = Object.hasOwn(row, 'movement') ? record(row.movement, `${path}.movement`, ['allowance', 'maxStep']) : undefined;
+  const movement = movementRow ? Object.freeze({
+    allowance: integer(movementRow.allowance, `${path}.movement.allowance`, 0),
+    maxStep: integer(movementRow.maxStep, `${path}.movement.maxStep`, 0),
+  }) : undefined;
   const definition = {
     id: id(row.id, `${path}.id`),
     name: text(row.name, `${path}.name`),
@@ -116,6 +141,7 @@ function actor(value: unknown, path: string): ActorDefinition {
     abilityIds,
     ...(attackBonus === undefined ? {} : { attackBonus }),
     ...(defense === undefined ? {} : { defense }),
+    ...(movement === undefined ? {} : { movement }),
   };
   const ai = Object.hasOwn(row, 'ai') ? list(row.ai, `${path}.ai`, (entry, actionPath): EnemyActionRule => {
     const action = record(entry, actionPath, ['abilityId', 'rating', 'condition', 'target']);
@@ -128,28 +154,34 @@ function actor(value: unknown, path: string): ActorDefinition {
   return Object.freeze({ ...definition, ...(ai ? { ai } : {}) });
 }
 
-function combatant(value: unknown, path: string): CombatantDefinition {
-  const row = record(value, path, ['id', 'actorId', 'side', 'position']);
+function combatant(value: unknown, path: string, version: 1 | 2): CombatantDefinition {
+  const row = record(value, path, ['id', 'actorId', 'side', 'position', ...(version === 2 ? ['cell', 'elevation'] : [])]);
   if (row.side !== 'ally' && row.side !== 'enemy') fail(`${path}.side`, 'Expected ally or enemy');
+  const spatial = Object.hasOwn(row, 'cell') || Object.hasOwn(row, 'elevation');
+  const cell = spatial ? tacticalCell(row.cell, `${path}.cell`) : undefined;
+  const elevation = spatial ? integer(row.elevation, `${path}.elevation`, 0) : undefined;
   return Object.freeze({
     id: id(row.id, `${path}.id`),
     actorId: id(row.actorId, `${path}.actorId`),
     side: row.side,
     position: integer(row.position, `${path}.position`, 0, 3),
+    ...(cell === undefined ? {} : { cell, elevation: elevation! }),
   });
 }
 
 function decode(value: unknown): Content {
   const root = record(value, '', ['schemaVersion', 'abilities', 'actors', 'encounters']);
-  if (root.schemaVersion !== 1) fail('schemaVersion', 'Only content schema version 1 is supported');
+  if (root.schemaVersion !== 1 && root.schemaVersion !== 2) fail('schemaVersion', 'Only content schema versions 1 and 2 are supported');
+  const version = root.schemaVersion;
   const abilities = list(root.abilities, 'abilities', (value, path) => {
-    const row = record(value, path, ['id', 'name', 'effects', 'onHit', 'target', 'uses']);
+    const row = record(value, path, ['id', 'name', 'effects', 'onHit', 'target', 'uses', ...(version === 2 ? ['tactical'] : [])]);
     const abilityId = id(row.id, `${path}.id`);
     const name = text(row.name, `${path}.name`);
     const effects = list(row.effects, `${path}.effects`, effect);
     const onHit = Object.hasOwn(row, 'onHit') ? list(row.onHit, `${path}.onHit`, condition) : undefined;
     const target = Object.hasOwn(row, 'target') ? abilityTarget(row.target, `${path}.target`) : undefined;
     const uses = Object.hasOwn(row, 'uses') ? integer(row.uses, `${path}.uses`, 1, 99) : undefined;
+    const tactical = Object.hasOwn(row, 'tactical') ? tacticalAbility(row.tactical, `${path}.tactical`) : undefined;
     if (onHit && effects.some((entry) => entry.type !== 'damage')) {
       fail(`${path}.onHit`, 'On-hit conditions require only damage effects');
     }
@@ -160,11 +192,12 @@ function decode(value: unknown): Content {
       ...(onHit ? { onHit } : {}),
       ...(target ? { target } : {}),
       ...(uses === undefined ? {} : { uses }),
+      ...(tactical === undefined ? {} : { tactical }),
     });
   });
   unique(abilities.map((row) => row.id), (index) => `abilities[${index}].id`);
   const abilityIds = new Set(abilities.map((row) => row.id));
-  const actors = list(root.actors, 'actors', actor);
+  const actors = list(root.actors, 'actors', (value, path) => actor(value, path, version));
   unique(actors.map((row) => row.id), (index) => `actors[${index}].id`);
   actors.forEach((row, index) => row.abilityIds.forEach((ref, refIndex) => {
     if (!abilityIds.has(ref)) fail(`actors[${index}].abilityIds[${refIndex}]`, `Unknown ability: ${ref}`);
@@ -172,11 +205,17 @@ function decode(value: unknown): Content {
   const actorIds = new Set(actors.map((row) => row.id));
   const encounters = list(root.encounters, 'encounters', (value, path) => {
     const row = record(value, path, ['id', 'combatants']);
-    const combatants = list(row.combatants, `${path}.combatants`, combatant);
+    const combatants = list(row.combatants, `${path}.combatants`, (value, unitPath) => combatant(value, unitPath, version));
     unique(combatants.map((entry) => entry.id), (index) => `${path}.combatants[${index}].id`);
     unique(combatants.map((entry) => `${entry.side}:${entry.position}`), (index) => `${path}.combatants[${index}].position`);
+    const occupied = new Set<string>();
     combatants.forEach((entry, index) => {
       if (!actorIds.has(entry.actorId)) fail(`${path}.combatants[${index}].actorId`, `Unknown actor: ${entry.actorId}`);
+      if (entry.cell) {
+        const key = `${entry.cell.x},${entry.cell.y}`;
+        if (occupied.has(key)) fail(`${path}.combatants[${index}].cell`, 'Duplicate tactical cell');
+        occupied.add(key);
+      }
     });
     if (!combatants.some((entry) => entry.side === 'ally') || !combatants.some((entry) => entry.side === 'enemy')) {
       fail(`${path}.combatants`, 'An encounter requires both sides');
@@ -184,7 +223,7 @@ function decode(value: unknown): Content {
     return Object.freeze({ id: id(row.id, `${path}.id`), combatants });
   });
   unique(encounters.map((row) => row.id), (index) => `encounters[${index}].id`);
-  return Object.freeze({ schemaVersion: 1, abilities, actors, encounters });
+  return Object.freeze({ schemaVersion: version, abilities, actors, encounters });
 }
 
 /** Load untrusted JSON. Structural and reference errors report the first failing path. */

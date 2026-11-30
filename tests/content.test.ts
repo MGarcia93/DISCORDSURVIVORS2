@@ -61,7 +61,7 @@ describe('content loading and encounter construction', () => {
     ['null', '$'],
     ['[]', '$'],
     ['{}', 'schemaVersion'],
-    [JSON.stringify({ ...prototype, schemaVersion: 2 }), 'schemaVersion'],
+    [JSON.stringify({ ...prototype, schemaVersion: 3 }), 'schemaVersion'],
     [JSON.stringify({ ...prototype, typo: true }), 'typo'],
     [JSON.stringify({ ...prototype, actors: [] }), 'actors'],
   ])('rejects invalid shapes or versions at %s', (source, path) => {

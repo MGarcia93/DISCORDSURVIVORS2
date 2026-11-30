@@ -9,6 +9,16 @@ export type Effect =
 /** Whom an ability may target, relative to the acting combatant. */
 export type AbilityTarget = 'enemy' | 'ally' | 'self' | 'any';
 
+export interface TacticalCell { readonly x: number; readonly y: number }
+
+/** Optional v2 metadata; absence does not invent an attack kit or movement allowance. */
+export interface TacticalAbilityDefinition {
+  readonly range: number;
+  readonly maxElevationDelta: number;
+  readonly area: readonly TacticalCell[];
+  readonly targetFactions: readonly ('ally' | 'enemy')[];
+}
+
 export interface AbilityDefinition {
   readonly id: string;
   readonly name: string;
@@ -18,6 +28,7 @@ export interface AbilityDefinition {
   readonly target?: AbilityTarget;
   /** Per-combat charges. Omitted means a cantrip: usable every turn, like a basic attack. */
   readonly uses?: number;
+  readonly tactical?: TacticalAbilityDefinition;
 }
 
 export type EnemyActionCondition =
@@ -48,6 +59,7 @@ export interface ActorDefinition {
   readonly attackBonus?: number;
   /** Base defense used when this actor is the target of an attack. */
   readonly defense?: number;
+  readonly movement?: { readonly allowance: number; readonly maxStep: number };
 }
 
 export interface CombatantDefinition {
@@ -55,6 +67,9 @@ export interface CombatantDefinition {
   readonly actorId: string;
   readonly side: 'ally' | 'enemy';
   readonly position: number;
+  /** V2 spawn metadata. Legacy slots remain until the runtime/snapshot migration. */
+  readonly cell?: TacticalCell;
+  readonly elevation?: number;
 }
 
 export interface EncounterDefinition {
@@ -63,7 +78,7 @@ export interface EncounterDefinition {
 }
 
 export interface Content {
-  readonly schemaVersion: 1;
+  readonly schemaVersion: 1 | 2;
   readonly abilities: readonly AbilityDefinition[];
   readonly actors: readonly ActorDefinition[];
   readonly encounters: readonly EncounterDefinition[];

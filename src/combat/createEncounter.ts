@@ -19,6 +19,10 @@ export interface EncounterState {
 
 /** Construct a fresh encounter from definitions returned by loadContent, never from a save. */
 export function createEncounter(content: Content, encounterId: string): Result<EncounterState> {
+  if (content.schemaVersion === 2) {
+    return { ok: false, error: { code: 'invalid-content', path: 'schemaVersion',
+      message: 'Tactical content requires a tactical encounter runtime; legacy slots cannot apply its spatial rules' } };
+  }
   const encounter = content.encounters.find((entry) => entry.id === encounterId);
   if (!encounter) {
     return { ok: false, error: { code: 'unknown-encounter', path: 'encounterId', message: `Unknown encounter: ${encounterId}` } };

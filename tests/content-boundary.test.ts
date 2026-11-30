@@ -8,7 +8,7 @@ type Fixture = typeof prototype;
 type InvalidCase = [string, string, (data: Fixture) => void];
 
 const cases: InvalidCase[] = [
-  ['schemaVersion', 'Only content schema version 1 is supported', (data) => { data.schemaVersion = 2; }],
+  ['schemaVersion', 'Only content schema versions 1 and 2 are supported', (data) => { data.schemaVersion = 3; }],
   ['extra', 'Unknown field', (data) => { Reflect.set(data, 'extra', true); }],
   ['abilities[0].extra', 'Unknown field', (data) => { Reflect.set(data.abilities[0]!, 'extra', true); }],
   ['abilities[0].effects[0].duration', 'Unknown field', (data) => { Reflect.set(data.abilities[0]!.effects[0]!, 'duration', 2); }],
