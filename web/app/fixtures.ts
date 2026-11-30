@@ -16,9 +16,10 @@ import { firstStageDefinition, firstStageReferences, firstStageSceneIds, loadFir
 import type { TacticalBattleSetup } from '../../src/integration/tacticalCampaignBattle.js';
 import type { TacticalAiProfile } from '../../src/combat/planEnemyTurn.js';
 import {
-  CAMPAIGN_ENCOUNTER_ID, campaignContent, campaignSetup,
-  TACTICAL_AI_PROFILE, TACTICAL_ENCOUNTER_ID, tacticalFixtureContent, tacticalSetup,
+  CAMPAIGN_ENCOUNTER_ID, campaignContent, campaignSetup, firstStageProps, firstStageRoad, firstStageSetup,
+  TACTICAL_AI_PROFILE, TACTICAL_ENCOUNTER_ID, tacticalFixtureContent,
 } from './tacticalContent.js';
+import type { BoardProp } from '../tactical/themes.js';
 
 /** Every campaign fixture resolves combat on the tactical board with the same v2 content. */
 const tacticalCampaign = {
@@ -45,7 +46,9 @@ export interface AppFixture {
   readonly content?: unknown;
   /** Encounter used to initialize persistent sheets and to resolve combat activities. */
   readonly encounterId?: string;
-  readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile; readonly theme?: 'stone' | 'forest' };
+  readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile;
+    readonly theme?: 'stone' | 'forest'; readonly props?: readonly BoardProp[];
+    readonly road?: readonly { readonly x: number; readonly y: number }[] };
 }
 
 interface FixtureText {
@@ -176,7 +179,7 @@ export const tacticalFixture: AppFixture = {
     events: new Set<string>(), scenes: new Set<string>(), specials: new Set<string>() },
   scenes: {}, context: appFixtures[0]!.context,
   content: tacticalFixtureContent, encounterId: TACTICAL_ENCOUNTER_ID,
-  tactical: { setup: tacticalSetup, profile: TACTICAL_AI_PROFILE, theme: 'forest' },
+  tactical: { setup: firstStageSetup, profile: TACTICAL_AI_PROFILE, theme: 'forest', props: firstStageProps, road: firstStageRoad },
 };
 
 export const shellFixtures: readonly AppFixture[] = [...appFixtures, restFixture, battleDialogueFixture, firstDeathFixture, firstStageFixture,

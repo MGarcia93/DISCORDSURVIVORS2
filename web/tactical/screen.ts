@@ -17,7 +17,7 @@ import type { TacticalBattleView, TacticalCommand } from '../../src/presentation
 import { ALLY_CHARACTERS, characterAt } from '../characters.js';
 import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
 import { characterSheet, frameRect } from '../characterSheets.js';
-import { BOARD_THEMES, type BoardThemeName } from './themes.js';
+import { BOARD_THEMES, type BoardProp, type BoardThemeName } from './themes.js';
 import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
@@ -38,7 +38,9 @@ export interface TacticalScreenOptions {
   readonly initial: TacticalBattleView;
   readonly submit: TacticalSubmit;
   readonly restart?: () => void;
-  readonly theme?: BoardThemeName;
+  readonly theme?: BoardThemeName | undefined;
+  readonly props?: readonly BoardProp[] | undefined;
+  readonly road?: readonly { x: number; y: number }[] | undefined;
 }
 export interface TacticalScreen {
   readonly update: (view: TacticalBattleView) => void;
@@ -234,6 +236,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     enemySheetImages.set(variant, image);
   }
   const theme = BOARD_THEMES[options.theme ?? 'stone'];
+  const roadSet = new Set((options.road ?? []).map((cell) => `${cell.x},${cell.y}`));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = (ms: number): number => reducedMotion ? 0 : ms;
 
@@ -829,8 +832,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       ctx.closePath(); ctx.fill();
     }
     const hash = tileHash(cell.x, cell.y);
-    const alt = theme.groundAlt[Math.min(tile.elevation, 3)]!;
-    drawDiamond(cell, tile.blocked ? theme.blocked : hash % 2 === 0 ? alt : palette, tile.blocked ? theme.blockedMark : theme.edge);
+    const road = roadSet.has(`${cell.x},${cell.y}`);
+    const alt = road ? theme.roadAlt : theme.groundAlt[Math.min(tile.elevation, 3)]!;
+    const top = road ? theme.road : palette;
+    drawDiamond(cell, tile.blocked ? theme.blocked : hash % 2 === 0 ? alt : top, tile.blocked ? theme.blockedMark : theme.edge);
     const center = project(cell);
     const halfW = (TILE_W / 2) * camera, halfH = (TILE_H / 2) * camera;
     ctx.save();
@@ -1192,6 +1197,48 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       }
   }
 
+  function drawProp(prop: BoardProp): void {
+    const point = project(prop.cell);
+    const scale = camera;
+    ctx.save();
+    ctx.translate(Math.round(point.x), Math.round(point.y));
+    if (prop.kind === 'tree') {
+      ctx.fillStyle = '#2a1c12';
+      ctx.fillRect(-4 * scale, -26 * scale, 8 * scale, 26 * scale);
+      ctx.fillStyle = '#1c3520';
+      ctx.beginPath(); ctx.moveTo(0, -78 * scale); ctx.lineTo(26 * scale, -18 * scale); ctx.lineTo(-26 * scale, -18 * scale); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#24422a';
+      ctx.beginPath(); ctx.moveTo(0, -92 * scale); ctx.lineTo(20 * scale, -42 * scale); ctx.lineTo(-20 * scale, -42 * scale); ctx.closePath(); ctx.fill();
+    } else if (prop.kind === 'cart') {
+      ctx.fillStyle = '#6a4a2a'; ctx.fillRect(-24 * scale, -30 * scale, 48 * scale, 22 * scale);
+      ctx.strokeStyle = '#2a1c12'; ctx.lineWidth = 2; ctx.strokeRect(-24 * scale, -30 * scale, 48 * scale, 22 * scale);
+      ctx.fillStyle = '#3a2a1a';
+      ctx.beginPath(); ctx.arc(-16 * scale, -6 * scale, 9 * scale, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(16 * scale, -6 * scale, 9 * scale, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#8a6a42'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-28 * scale, -28 * scale); ctx.lineTo(-40 * scale, -38 * scale); ctx.stroke();
+    } else if (prop.kind === 'wreck') {
+      ctx.rotate(-0.35);
+      ctx.fillStyle = '#5a3a22'; ctx.fillRect(-24 * scale, -24 * scale, 44 * scale, 18 * scale);
+      ctx.fillStyle = '#2a1c12';
+      ctx.beginPath(); ctx.arc(-14 * scale, -2 * scale, 8 * scale, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#2a1c12'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-30 * scale, -26 * scale); ctx.lineTo(-40 * scale, -8 * scale); ctx.stroke();
+    } else if (prop.kind === 'horse') {
+      ctx.fillStyle = '#3a2620';
+      ctx.beginPath(); ctx.ellipse(0, -14 * scale, 26 * scale, 12 * scale, 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#241812';
+      ctx.fillRect(18 * scale, -24 * scale, 14 * scale, 8 * scale);
+      ctx.fillRect(-18 * scale, -6 * scale, 4 * scale, 12 * scale);
+      ctx.fillRect(8 * scale, -6 * scale, 4 * scale, 12 * scale);
+    } else {
+      ctx.strokeStyle = '#c9a06a'; ctx.lineWidth = 2;
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath(); ctx.moveTo(i * 8 * scale, -30 * scale); ctx.lineTo(i * 8 * scale + 6 * scale, -52 * scale); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
   function drawHpBar(center: { x: number; y: number }, hp: number, maxHp: number, offset: number): void {
     const width = 36;
     const x = center.x - width / 2;
@@ -1369,13 +1416,15 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     ctx.clearRect(0, 0, VIEW_W, VIEW_H);
     drawBackdrop();
     const cells = sortedCells();
-    const items: { depth: number; order: number; cell?: Cell; unit?: { id: string; cell: Cell; maxStep: number } }[] = [
+    const items: { depth: number; order: number; cell?: Cell; unit?: { id: string; cell: Cell; maxStep: number }; prop?: BoardProp }[] = [
       ...cells.map((cell) => ({ depth: cell.x + cell.y, order: 0, cell })),
-      ...session.snapshot.board.units.map((unit) => ({ depth: unit.cell.x + unit.cell.y, order: 1, unit })),
+      ...(options.props ?? []).map((prop) => ({ depth: prop.cell.x + prop.cell.y, order: 1, prop })),
+      ...session.snapshot.board.units.map((unit) => ({ depth: unit.cell.x + unit.cell.y, order: 2, unit })),
     ];
     items.sort((a, b) => a.depth - b.depth || a.order - b.order);
     for (const item of items) {
       if (item.cell) drawTile(item.cell);
+      else if (item.prop) drawProp(item.prop);
       else if (item.unit) drawUnit(item.unit, now);
     }
     drawHighlights();

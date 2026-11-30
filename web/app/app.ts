@@ -465,7 +465,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     battleHost.dataset.active = 'true';
     battleHost.classList.add('is-tactical');
     const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
-      submit: (command) => submitTactical(active, gen, command) });
+      submit: (command) => submitTactical(active, gen, command),
+      theme: active.fixture.tactical.theme, props: active.fixture.tactical.props, road: active.fixture.tactical.road });
     tacticalScreen = tactical;
     const overlay = active.dialogue ? openBattleDialogueOverlay(battleHost, active.dialogue.consumer, tactical.commentsHost) : null;
     dialogueOverlay = overlay;

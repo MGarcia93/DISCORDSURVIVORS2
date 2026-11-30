@@ -20,6 +20,14 @@ export interface BoardTheme {
   readonly skyBottom: string;
   readonly horizon: string;
   readonly silhouette: string;
+  readonly road: string;
+  readonly roadAlt: string;
+}
+
+export type BoardPropKind = 'tree' | 'cart' | 'wreck' | 'horse' | 'arrows';
+export interface BoardProp {
+  readonly cell: { x: number; y: number };
+  readonly kind: BoardPropKind;
 }
 
 export type BoardThemeName = 'stone' | 'forest';
@@ -42,6 +50,8 @@ const STONE: BoardTheme = {
   skyBottom: '#0b0712',
   horizon: 'rgba(130, 90, 170, 0.22)',
   silhouette: '#0d0714',
+  road: '#3a2f3f',
+  roadAlt: '#463a4c',
 };
 
 const FOREST: BoardTheme = {
@@ -62,6 +72,8 @@ const FOREST: BoardTheme = {
   skyBottom: '#070c08',
   horizon: 'rgba(90, 150, 95, 0.22)',
   silhouette: '#0a120b',
+  road: '#4a3a26',
+  roadAlt: '#55432d',
 };
 
 export const BOARD_THEMES: Record<BoardThemeName, BoardTheme> = { stone: STONE, forest: FOREST };

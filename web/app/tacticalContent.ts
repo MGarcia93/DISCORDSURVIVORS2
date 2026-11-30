@@ -5,6 +5,7 @@
  * are not canonical balance. `data/prototype/console.json` stays untouched for the console harness.
  */
 import type { TacticalBattleSetup } from '../../src/integration/tacticalCampaignBattle.js';
+import type { BoardProp } from '../tactical/themes.js';
 import { DEFAULT_TACTICAL_AI_PROFILE, type TacticalAiProfile } from '../../src/combat/planEnemyTurn.js';
 
 export const TACTICAL_ENCOUNTER_ID = 'tactical-campaign';
@@ -120,6 +121,46 @@ export const campaignSetup: TacticalBattleSetup = {
     tiles: Array.from({ length: WIDTH * HEIGHT }, (_, index) => ({
       cell: { x: index % WIDTH, y: Math.floor(index / WIDTH) }, elevation: 0, blocked: false,
     })),
+  },
+  sightBlockers: [],
+  potions: [],
+  inventory: [],
+  searches: [],
+  checks: [],
+};
+
+
+/** First story stage: dirt road through the forest, cart ambush props. */
+const firstStageTrees: readonly { x: number; y: number }[] = [
+  { x: 0, y: 1 }, { x: 1, y: 0 }, { x: 7, y: 1 }, { x: 8, y: 2 }, { x: 0, y: 5 },
+  { x: 1, y: 6 }, { x: 7, y: 6 }, { x: 8, y: 7 }, { x: 2, y: 0 }, { x: 6, y: 0 },
+];
+const firstStageWreck: readonly { x: number; y: number }[] = [{ x: 6, y: 2 }, { x: 6, y: 3 }];
+const firstStageHorses: readonly { x: number; y: number }[] = [{ x: 7, y: 3 }, { x: 7, y: 4 }];
+const firstStageCart: readonly { x: number; y: number }[] = [{ x: 2, y: 6 }];
+const firstStageArrows: readonly { x: number; y: number }[] = [{ x: 1, y: 4 }, { x: 8, y: 4 }];
+
+export const firstStageRoad = [3, 4, 5].flatMap((x) => Array.from({ length: 9 }, (_unused, y) => ({ x, y })));
+
+// Props are decorative for now: blocking them changed pathfinding and battle pacing.
+const firstStageBlocked: readonly { x: number; y: number }[] = [];
+
+export const firstStageProps: readonly BoardProp[] = [
+  ...firstStageTrees.map((cell) => ({ cell, kind: 'tree' as const })),
+  ...firstStageWreck.map((cell) => ({ cell, kind: 'wreck' as const })),
+  ...firstStageHorses.map((cell) => ({ cell, kind: 'horse' as const })),
+  ...firstStageCart.map((cell) => ({ cell, kind: 'cart' as const })),
+  ...firstStageArrows.map((cell) => ({ cell, kind: 'arrows' as const })),
+];
+
+export const firstStageSetup: TacticalBattleSetup = {
+  terrain: {
+    width: WIDTH,
+    height: HEIGHT,
+    tiles: Array.from({ length: WIDTH * HEIGHT }, (_, index) => {
+      const cell = { x: index % WIDTH, y: Math.floor(index / WIDTH) };
+      return { cell, elevation: 0, blocked: firstStageBlocked.some((entry) => entry.x === cell.x && entry.y === cell.y) };
+    }),
   },
   sightBlockers: [],
   potions: [],
