@@ -170,6 +170,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   const allySprites = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
   const sheetImages = new Map<string, HTMLImageElement>();
+  const backSheetImages = new Map<string, HTMLImageElement>();
   for (const character of ALLY_CHARACTERS) {
     const states = new Map<CharacterSpriteState, HTMLImageElement>();
     for (const state of CHARACTER_SPRITE_STATES) {
@@ -183,6 +184,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const image = new Image();
       image.src = sheet.image;
       sheetImages.set(character, image);
+      if (sheet.back) {
+        const back = new Image();
+        back.src = sheet.back.image;
+        backSheetImages.set(character, back);
+      }
     }
   }
   const enemySprites = Array.from({ length: ENEMY_FIGURE_VARIANTS }, (_unused, index) => {
@@ -214,6 +220,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const deadSince = new Map<string, number>();
   const moveAnims = new Map<string, MoveAnim>();
   const facing = new Map<string, 1 | -1>();
+  const unitView = new Map<string, 'front' | 'back'>();
   const attackFx = new Map<string, number>();
   const log: string[] = [];
 
@@ -319,6 +326,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
     for (const group of groups.values()) {
       attackFx.set(group.actorId, start);
+      const actorCell = cellOf(group.actorId);
+      const targetCell = cellOf(group.entries[0]?.targetId ?? group.actorId);
+      if (targetCell.x !== actorCell.x) facing.set(group.actorId, targetCell.x < actorCell.x ? -1 : 1);
+      unitView.set(group.actorId, targetCell.y < actorCell.y ? 'back' : 'front');
       pushLog(`${actorName(group.actorId)} used ${group.abilityId}`);
       const ability = session.snapshot.content.abilities.find((entry) => entry.id === group.abilityId);
       const color = ABILITY_COLORS[group.abilityId] ?? '#ffb066';
@@ -885,15 +896,22 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const character = characterAt(actor.position);
         const active = activeId() === unit.id && mode !== 'over';
         const sheet = characterSheet(character);
-        const sheetImage = sheetImages.get(character);
-        if (sheet && sheetImage?.complete) {
-          const map = sheet.map;
-          if (dead && !deadSince.has(unit.id)) deadSince.set(unit.id, now);
+        if (sheet) {
+          const useBack = !dead && !hit && !walk.moving ? unitView.get(unit.id) === 'back'
+            : walk.moving && unitView.get(unit.id) === 'back';
+          const layer = useBack && sheet.back ? sheet.back : sheet;
+          const sheetImage = (useBack && sheet.back ? backSheetImages : sheetImages).get(character);
+          if (!sheetImage?.complete) { /* keep the traced fallback */ }
+          else {
+          const map = layer.map;
+          const fallen = actor.status !== 'alive';
+          if (fallen && !deadSince.has(unit.id)) deadSince.set(unit.id, now);
+          if (!fallen) deadSince.delete(unit.id);
           const attackStart = attackFx.get(unit.id);
           const attacking = attackStart !== undefined && now >= attackStart && now - attackStart < 620;
           let anim = (map.animations.idle ?? Object.values(map.animations)[0])!;
           let frameIndex = 0;
-          if (dead) {
+          if (fallen) {
             anim = map.animations.death ?? anim;
             frameIndex = Math.min(anim.frames - 1, Math.floor((now - (deadSince.get(unit.id) ?? now)) / 110));
           } else if (hit) {
@@ -909,7 +927,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
             const path = moveAnims.get(unit.id)?.path;
             const from = path?.[walk.index];
             const to = path?.[Math.min(walk.index + 1, (path?.length ?? 1) - 1)];
-            if (from && to) facing.set(unit.id, to.x < from.x ? -1 : 1);
+            if (from && to) {
+              facing.set(unit.id, to.x < from.x ? -1 : 1);
+              unitView.set(unit.id, to.y < from.y ? 'back' : 'front');
+            }
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
           const rect = frameRect(map, index!);
@@ -927,6 +948,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           ctx.drawImage(sheetImage, rect.x, rect.y, rect.w, rect.h,
             -Math.round(anchorX), -Math.round(anchorY), Math.round(rect.w * scale), Math.round(rect.h * scale));
           ctx.restore();
+          }
         } else {
           const states = allySprites.get(character);
           const state: CharacterSpriteState = dead ? 'idle' : hit ? 'hurt' : active ? 'selected' : 'idle';

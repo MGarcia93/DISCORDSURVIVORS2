@@ -7,6 +7,8 @@
 import type { CharacterId } from './characters.js';
 import negroSheet from './assets/sprites/negro/sheet.png';
 import negroMap from './assets/sprites/negro/map.json';
+import negroBackSheet from './assets/sprites/negro/back-sheet.png';
+import negroBackMap from './assets/sprites/negro/back-map.json';
 
 export interface SpriteAnimation {
   readonly row: number;
@@ -21,9 +23,13 @@ export interface SpriteSheetMap {
   readonly anchorPixels: { readonly x: number; readonly y: number };
   readonly animations: Readonly<Record<string, SpriteAnimation>>;
 }
-export interface CharacterSheet {
+export interface SheetView {
   readonly image: string;
   readonly map: SpriteSheetMap;
+}
+export interface CharacterSheet extends SheetView {
+  /** Alternate view used when the unit walks away from the camera. */
+  readonly back?: SheetView;
 }
 export interface SpriteRect {
   readonly x: number;
@@ -33,7 +39,8 @@ export interface SpriteRect {
 }
 
 const SHEETS: Partial<Record<CharacterId, CharacterSheet>> = {
-  negro: { image: negroSheet, map: negroMap as SpriteSheetMap },
+  negro: { image: negroSheet, map: negroMap as SpriteSheetMap,
+    back: { image: negroBackSheet, map: negroBackMap as SpriteSheetMap } },
 };
 
 export function characterSheet(character: CharacterId): CharacterSheet | null {

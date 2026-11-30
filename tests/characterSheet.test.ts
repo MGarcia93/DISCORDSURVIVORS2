@@ -21,6 +21,8 @@ describe('sprite-map sheets', () => {
     expect(map.animations.death?.indices).toHaveLength(6);
     expect(frameRect(map, 8)).toEqual({ x: 0, y: 224, w: 256, h: 224 });
     expect(frameRect(map, 45)).toEqual({ x: 1280, y: 1120, w: 256, h: 224 });
+    expect(sheet!.back?.map.animations.walk?.indices).toHaveLength(8);
+    expect(sheet!.back?.map.animations.idle?.indices).toEqual([0, 1, 2, 3, 4, 5]);
   });
 
   it('ships the original grid PNG', () => {
