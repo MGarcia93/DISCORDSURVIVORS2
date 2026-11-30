@@ -1,0 +1,133 @@
+import type { ConditionResult } from './conditionCombat.js';
+import { exportTacticalCombatSnapshot, importTacticalCombatSnapshot, type TacticalCombatSnapshot } from './tacticalSnapshot.js';
+import { tileAt, type Cell } from './board.js';
+
+export interface PotionDefinition {
+  readonly id: string; readonly healing: number; readonly target: 'self' | 'ally';
+  readonly range: number; readonly maxElevationDelta: number;
+}
+export interface InventoryEntry { readonly potionId: string; readonly quantity: number }
+export interface SearchPoint {
+  readonly id: string; readonly cell: Cell; readonly range: number; readonly maxElevationDelta: number;
+  readonly statistic: string; readonly difficulty: number; readonly potionId: string;
+  readonly retryOnFailure: boolean; readonly attempted: boolean; readonly found: boolean;
+}
+export interface InspectionCheck { readonly unitId: string; readonly statistic: string; readonly modifier: number }
+/** A separate envelope preserves the strict W5 snapshot format and all interaction state. */
+export interface TacticalSession {
+  readonly schemaVersion: 1;
+  readonly snapshot: TacticalCombatSnapshot;
+  readonly allowances: Readonly<Record<string, number>>;
+  readonly potions: readonly PotionDefinition[];
+  readonly inventory: readonly InventoryEntry[];
+  readonly searches: readonly SearchPoint[];
+  readonly checks: readonly InspectionCheck[];
+}
+
+class SessionFailure extends Error {
+  constructor(readonly path: string, message: string, readonly code = 'invalid-tactical-session') { super(message); }
+}
+function fail(path: string, message: string): never { throw new SessionFailure(path, message); }
+function record(value: unknown, path: string, keys?: readonly string[]): Record<string, unknown> {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return fail(path, 'Expected an object');
+  const row = value as Record<string, unknown>;
+  if (keys) {
+    for (const key of Object.keys(row)) if (!keys.includes(key)) fail(`${path}.${key}`, 'Unknown field');
+    for (const key of keys) if (!Object.hasOwn(row, key)) fail(`${path}.${key}`, 'Missing field');
+  }
+  return row;
+}
+function integer(value: unknown, path: string, min = 0, max = Number.MAX_SAFE_INTEGER): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > max) return fail(path, 'Expected a safe integer within the configured bounds');
+  return value;
+}
+function text(value: unknown, path: string): string {
+  if (typeof value !== 'string' || !value.trim()) return fail(path, 'Expected a non-empty string');
+  return value;
+}
+function boolean(value: unknown, path: string): boolean {
+  if (typeof value !== 'boolean') return fail(path, 'Expected a boolean');
+  return value;
+}
+function list<T>(value: unknown, path: string, parse: (value: unknown, path: string) => T): readonly T[] {
+  if (!Array.isArray(value)) return fail(path, 'Expected an array');
+  return Object.freeze(value.map((entry: unknown, index) => parse(entry, `${path}[${index}]`)));
+}
+function unique(values: readonly string[], path: string): void {
+  if (new Set(values).size !== values.length) fail(path, 'Duplicate identity');
+}
+function decode(value: unknown): TacticalSession {
+  const root = record(value, '$', ['schemaVersion', 'snapshot', 'allowances', 'potions', 'inventory', 'searches', 'checks']);
+  if (root.schemaVersion !== 1) fail('schemaVersion', 'Only tactical session version 1 is supported');
+  const encoded = exportTacticalCombatSnapshot(root.snapshot as TacticalCombatSnapshot);
+  if (!encoded.ok) throw new SessionFailure(`snapshot.${encoded.error.path}`, encoded.error.message, encoded.error.code);
+  const loaded = importTacticalCombatSnapshot(encoded.value);
+  if (!loaded.ok) throw new SessionFailure(`snapshot.${loaded.error.path}`, loaded.error.message, loaded.error.code);
+  const snapshot = loaded.value;
+  const ids = snapshot.combat.encounter.combatants.map((actor) => actor.id);
+  const rawAllowances = record(root.allowances, 'allowances', ids);
+  const allowances = Object.freeze(Object.fromEntries(ids.map((id) => [id, integer(rawAllowances[id], `allowances.${id}`)])));
+  if (snapshot.movement && snapshot.movement.allowance !== allowances[snapshot.movement.unitId]) {
+    fail('snapshot.movement.allowance', 'Active allowance disagrees with session configuration');
+  }
+  const potions = list(root.potions, 'potions', (value, path): PotionDefinition => {
+    const row = record(value, path, ['id', 'healing', 'target', 'range', 'maxElevationDelta']);
+    if (row.target !== 'self' && row.target !== 'ally') return fail(`${path}.target`, 'Expected self or ally');
+    return Object.freeze({ id: text(row.id, `${path}.id`), healing: integer(row.healing, `${path}.healing`, 1), target: row.target,
+      range: integer(row.range, `${path}.range`), maxElevationDelta: integer(row.maxElevationDelta, `${path}.maxElevationDelta`) });
+  });
+  unique(potions.map((potion) => potion.id), 'potions');
+  const potionIds = new Set(potions.map((potion) => potion.id));
+  const potionId = (value: unknown, path: string): string => {
+    const id = text(value, path);
+    if (!potionIds.has(id)) return fail(path, 'Unknown potion definition');
+    return id;
+  };
+  const inventory = list(root.inventory, 'inventory', (value, path): InventoryEntry => {
+    const row = record(value, path, ['potionId', 'quantity']);
+    return Object.freeze({ potionId: potionId(row.potionId, `${path}.potionId`), quantity: integer(row.quantity, `${path}.quantity`) });
+  });
+  unique(inventory.map((entry) => entry.potionId), 'inventory');
+  const searches = list(root.searches, 'searches', (value, path): SearchPoint => {
+    const row = record(value, path, ['id', 'cell', 'range', 'maxElevationDelta', 'statistic', 'difficulty', 'potionId', 'retryOnFailure', 'attempted', 'found']);
+    const point = record(row.cell, `${path}.cell`, ['x', 'y']);
+    const cell = Object.freeze({ x: integer(point.x, `${path}.cell.x`), y: integer(point.y, `${path}.cell.y`) });
+    if (!tileAt(snapshot.board, cell)) fail(`${path}.cell`, 'Search point is outside the board');
+    const attempted = boolean(row.attempted, `${path}.attempted`);
+    const found = boolean(row.found, `${path}.found`);
+    if (found && !attempted) fail(path, 'A found reward requires a completed attempt');
+    return Object.freeze({ id: text(row.id, `${path}.id`), cell,
+      range: integer(row.range, `${path}.range`), maxElevationDelta: integer(row.maxElevationDelta, `${path}.maxElevationDelta`),
+      statistic: text(row.statistic, `${path}.statistic`), difficulty: integer(row.difficulty, `${path}.difficulty`),
+      potionId: potionId(row.potionId, `${path}.potionId`), retryOnFailure: boolean(row.retryOnFailure, `${path}.retryOnFailure`), attempted, found });
+  });
+  unique(searches.map((point) => point.id), 'searches');
+  const checks = list(root.checks, 'checks', (value, path): InspectionCheck => {
+    const row = record(value, path, ['unitId', 'statistic', 'modifier']);
+    const unitId = text(row.unitId, `${path}.unitId`);
+    if (!ids.includes(unitId)) fail(`${path}.unitId`, 'Unknown combatant');
+    return Object.freeze({ unitId, statistic: text(row.statistic, `${path}.statistic`),
+      modifier: integer(row.modifier, `${path}.modifier`, Number.MIN_SAFE_INTEGER + 20, Number.MAX_SAFE_INTEGER - 20) });
+  });
+  unique(checks.map((entry) => JSON.stringify([entry.unitId, entry.statistic])), 'checks');
+  return Object.freeze({ schemaVersion: 1, snapshot, allowances, potions, inventory, searches, checks });
+}
+function attempt<T>(work: () => T): ConditionResult<T> {
+  try { return { ok: true, value: work() }; }
+  catch (error) {
+    if (error instanceof SessionFailure) return { ok: false, error: { code: error.code, path: error.path, message: error.message } };
+    if (error instanceof SyntaxError) return { ok: false, error: { code: 'invalid-json', path: '$', message: 'Invalid JSON syntax' } };
+    if (error instanceof TypeError) return { ok: false, error: { code: 'invalid-tactical-session', path: '$', message: 'Session cannot be serialized' } };
+    throw error;
+  }
+}
+
+export function createTacticalSession(input: TacticalSession): ConditionResult<TacticalSession> {
+  return attempt(() => decode(input));
+}
+export function exportTacticalSession(session: TacticalSession): ConditionResult<string> {
+  return attempt(() => JSON.stringify(decode(session)));
+}
+export function importTacticalSession(source: string): ConditionResult<TacticalSession> {
+  return attempt(() => decode(JSON.parse(source) as unknown));
+}
