@@ -51,7 +51,7 @@
 .tactical-banner p { margin: 0; color: #cdbce0; font-size: 13px; }
 .tactical-panel {
   position: absolute; top: 12px; right: 12px; width: 258px; z-index: 4;
-  max-height: calc(100% - 24px); overflow: auto;
+  max-height: calc(100% - 24px); overflow: auto; pointer-events: none;
   border: 3px solid var(--tactical-copper); border-radius: 6px;
   background: linear-gradient(160deg, #241533, #140d1f); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset;
 }
