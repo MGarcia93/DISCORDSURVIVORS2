@@ -14,7 +14,8 @@ import { previewTacticalAbility, tacticalTargetableCells } from '../../src/comba
 import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
-import { ALLY_CHARACTERS, characterAt, figureArt } from '../characters.js';
+import { ALLY_CHARACTERS, characterAt } from '../characters.js';
+import { allySprite, FIGURE_POSES, type FigurePose } from '../battleSprites.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import './screen.css';
@@ -66,8 +67,8 @@ const TILE_H = 52;
 const LEVEL_H = 30;
 const ORIGIN_X = VIEW_W / 2;
 const ORIGIN_Y = 168;
-const FIGURE_H = 96;
-const ENEMY_FIGURE_H = 88;
+const FIGURE_H = 128;
+const ENEMY_FIGURE_H = 112;
 const DICE_LIFE = 2600;
 const DICE_ROLL = 420;
 const ENEMY_COLORS = ['#c0605a', '#8f6bb5'];
@@ -165,11 +166,15 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
   }
 
-  const allySprites = new Map<string, HTMLImageElement>();
+  const allySprites = new Map<string, Map<FigurePose, HTMLImageElement>>();
   for (const character of ALLY_CHARACTERS) {
-    const image = new Image();
-    image.src = figureArt(character);
-    allySprites.set(character, image);
+    const states = new Map<FigurePose, HTMLImageElement>();
+    for (const pose of FIGURE_POSES) {
+      const image = new Image();
+      image.src = allySprite(character, pose);
+      states.set(pose, image);
+    }
+    allySprites.set(character, states);
   }
   const enemySprites = Array.from({ length: ENEMY_FIGURE_VARIANTS }, (_unused, index) => {
     const image = new Image();
@@ -864,11 +869,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         }
         if (hit) drawHitFlash(center);
       } else {
-        const image = allySprites.get(characterAt(actor.position));
+        const states = allySprites.get(characterAt(actor.position));
+        const pose: FigurePose = walk.moving && !dead
+          ? (walk.index % 2 === 0 ? 'walk1' : 'walk2') : 'idle';
+        const image = states?.get(pose);
         const active = activeId() === unit.id && mode !== 'over';
         if (image?.complete) {
           drawShadow(center, gait);
-          drawFigure(image, feet, FIGURE_H, alpha, dead ? -1.15 : tilt);
+          drawFigure(image, feet, FIGURE_H, alpha, dead ? -1.15 : tilt * 0.4);
         }
         if (hit) drawHitFlash(center);
         if (active) {

@@ -8,6 +8,6 @@ Six battle states traced from the user-provided tactical reference sheet: `idle`
 - Presentation only: the files carry no combat rules or statistics.
 
 Provenance: derived from the reference image supplied by the project owner, not from a third-party
-asset pack. The tactical board now maps allies to the four approved character figures
-(`web/assets/figures`) and drives walking procedurally; this mage set remains a reference/preview
-asset until approved per-character pose sheets exist.
+asset pack. The tactical board now maps allies to procedural pixel-art SVG built from named body
+parts (`web/battleSprites.ts`) and generates its walk poses from those parts; this mage set remains
+a reference/preview asset until approved per-character pose sheets exist.

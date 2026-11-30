@@ -53,3 +53,6 @@ made tactical setup mandatory for combat activities, ported the dialogue integra
 application flow probe, and kept 673 unit / 61 browser tests green.
 L5. User: "ok dale" (W10). Allies now draw the four approved figures, enemies have two authored
 procedural figures, and walking uses a lift/lean/dust gait with feet-anchored shadows and HP bars.
+L6. User asked for SVG sprites with separate parts, at the reference level. Added `web/battleSprites.ts`
+with named groups and generated walk poses; honest limit noted: this is a 16-bit stylization, not the
+painted level of the reference cards.
