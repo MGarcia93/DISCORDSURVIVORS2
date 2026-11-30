@@ -17,6 +17,7 @@ import type { TacticalBattleView, TacticalCommand } from '../../src/presentation
 import { ALLY_CHARACTERS, characterAt } from '../characters.js';
 import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
 import { characterSheet, frameRect } from '../characterSheets.js';
+import { BOARD_THEMES, type BoardThemeName } from './themes.js';
 import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
@@ -37,6 +38,7 @@ export interface TacticalScreenOptions {
   readonly initial: TacticalBattleView;
   readonly submit: TacticalSubmit;
   readonly restart?: () => void;
+  readonly theme?: BoardThemeName;
 }
 export interface TacticalScreen {
   readonly update: (view: TacticalBattleView) => void;
@@ -231,6 +233,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     image.src = sheet.image;
     enemySheetImages.set(variant, image);
   }
+  const theme = BOARD_THEMES[options.theme ?? 'stone'];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = (ms: number): number => reducedMotion ? 0 : ms;
 
@@ -807,30 +810,31 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function drawTile(cell: Cell): void {
     const tile = tileAt(session.snapshot.board, cell);
     if (!tile) return;
-    const palette = ['#2b1d3e', '#3a2853', '#493465', '#5a4176'][Math.min(tile.elevation, 3)]!;
+    const palette = theme.ground[Math.min(tile.elevation, 3)]!;
     if (tile.elevation > 0) {
       const drop = tile.elevation * LEVEL_H * camera;
       const points = diamond(cell);
       const right = points[1]!;
       const bottom = points[2]!;
       const left = points[3]!;
-      ctx.fillStyle = '#1d1329';
+      ctx.fillStyle = theme.sideLeft;
       ctx.beginPath();
       ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y);
       ctx.lineTo(bottom.x, bottom.y + drop); ctx.lineTo(left.x, left.y + drop);
       ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#170f22';
+      ctx.fillStyle = theme.sideRight;
       ctx.beginPath();
       ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y);
       ctx.lineTo(right.x, right.y + drop); ctx.lineTo(bottom.x, bottom.y + drop);
       ctx.closePath(); ctx.fill();
     }
-    drawDiamond(cell, tile.blocked ? '#241a30' : palette, tile.blocked ? '#6b4f86' : '#1a1027');
     const hash = tileHash(cell.x, cell.y);
+    const alt = theme.groundAlt[Math.min(tile.elevation, 3)]!;
+    drawDiamond(cell, tile.blocked ? theme.blocked : hash % 2 === 0 ? alt : palette, tile.blocked ? theme.blockedMark : theme.edge);
     const center = project(cell);
     const halfW = (TILE_W / 2) * camera, halfH = (TILE_H / 2) * camera;
     ctx.save();
-    ctx.strokeStyle = 'rgba(190, 150, 220, 0.16)';
+    ctx.strokeStyle = theme.detail;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(center.x, center.y - halfH); ctx.lineTo(center.x + halfW, center.y);
@@ -842,22 +846,45 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const dx = (a - 0.5) * halfW * 1.5;
       const dy = (b - 0.5) * halfH * 1.5;
       if (Math.abs(dx) / halfW + Math.abs(dy) / halfH > 0.8) continue;
-      ctx.fillStyle = speck % 2 === 0 ? 'rgba(120, 90, 160, 0.35)' : 'rgba(20, 12, 30, 0.4)';
-      ctx.fillRect(Math.round(center.x + dx), Math.round(center.y + dy), speck % 3 === 0 ? 3 : 2, 1);
+      ctx.fillStyle = speck % 2 === 0 ? theme.speckLight : theme.speckDark;
+      ctx.fillRect(Math.round(center.x + dx), Math.round(center.y + dy), speck % 3 === 0 ? 4 : 3, 2);
     }
     if (tile.elevation > 0) {
-      ctx.strokeStyle = 'rgba(18, 10, 26, 0.45)';
+      ctx.strokeStyle = theme.seam;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(center.x - halfW * 0.55, center.y - halfH * 0.2);
       ctx.lineTo(center.x + halfW * 0.15, center.y + halfH * 0.2);
       ctx.moveTo(center.x - halfW * 0.15, center.y - halfH * 0.4);
       ctx.lineTo(center.x + halfW * 0.55, center.y + halfH * 0.05);
       ctx.stroke();
+      ctx.lineWidth = 1;
+      for (let tick = 0; tick < 3; tick++) {
+        const tx = center.x - halfW * 0.35 + tick * halfW * 0.3;
+        ctx.beginPath();
+        ctx.moveTo(tx, center.y - halfH * 0.15 + tick * halfH * 0.08);
+        ctx.lineTo(tx + 5, center.y - halfH * 0.05 + tick * halfH * 0.08);
+        ctx.stroke();
+      }
+    } else if (hash % 5 === 0) {
+      ctx.strokeStyle = theme.speckLight;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(center.x - 4, center.y + 3); ctx.lineTo(center.x - 6, center.y - 4);
+      ctx.moveTo(center.x, center.y + 3); ctx.lineTo(center.x, center.y - 7);
+      ctx.moveTo(center.x + 4, center.y + 3); ctx.lineTo(center.x + 6, center.y - 3);
+      ctx.stroke();
+    }
+    if (hash % 3 === 0) {
+      ctx.fillStyle = theme.pebble;
+      ctx.beginPath(); ctx.ellipse(center.x + 10, center.y + 5, 5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = theme.pebbleShade;
+      ctx.beginPath(); ctx.ellipse(center.x + 10, center.y + 7, 5, 2, 0, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
     if (tile.blocked) {
       const center = project(cell);
-      ctx.strokeStyle = '#8a6ba8';
+      ctx.strokeStyle = theme.blockedMark;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(center.x - 10, center.y - 6); ctx.lineTo(center.x + 10, center.y + 6);

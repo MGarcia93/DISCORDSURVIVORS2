@@ -45,7 +45,7 @@ export interface AppFixture {
   readonly content?: unknown;
   /** Encounter used to initialize persistent sheets and to resolve combat activities. */
   readonly encounterId?: string;
-  readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile };
+  readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile; readonly theme?: 'stone' | 'forest' };
 }
 
 interface FixtureText {
@@ -176,7 +176,7 @@ export const tacticalFixture: AppFixture = {
     events: new Set<string>(), scenes: new Set<string>(), specials: new Set<string>() },
   scenes: {}, context: appFixtures[0]!.context,
   content: tacticalFixtureContent, encounterId: TACTICAL_ENCOUNTER_ID,
-  tactical: { setup: tacticalSetup, profile: TACTICAL_AI_PROFILE },
+  tactical: { setup: tacticalSetup, profile: TACTICAL_AI_PROFILE, theme: 'forest' },
 };
 
 export const shellFixtures: readonly AppFixture[] = [...appFixtures, restFixture, battleDialogueFixture, firstDeathFixture, firstStageFixture,
