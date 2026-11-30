@@ -15,4 +15,4 @@ The shell presents current resources and explicit confirmation. “Return to men
 
 The separate `app-rest` development fixture demonstrates combat → rest confirmation → next-stage combat. Original A/B definitions, revisions, standalone combat and combat snapshots remain unchanged.
 
-Checks: `npm test -- tests/restRecovery.test.ts tests/appFlow.test.ts tests/campaignBattle.test.ts tests/campaignSnapshot.test.ts` and `npm run test:browser -- tests/browser/rest.e2e.ts`.
+Checks: `npm test -- tests/restRecovery.test.ts tests/appFlow.test.ts tests/campaignSnapshot.test.ts` and `npm run test:browser -- tests/browser/rest.e2e.ts`.

@@ -45,7 +45,7 @@ export interface AppFixture {
   readonly content?: unknown;
   /** Encounter used to initialize persistent sheets and to resolve combat activities. */
   readonly encounterId?: string;
-  readonly tactical?: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile };
+  readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile };
 }
 
 interface FixtureText {

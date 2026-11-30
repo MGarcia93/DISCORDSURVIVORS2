@@ -1,11 +1,8 @@
-import type { Content, CombatSnapshot } from '../../index.js';
+import type { Content } from '../../index.js';
 import type { CampaignActivity, CampaignCommands, CampaignEvents, CampaignOwner } from '../../campaign/campaignState.js';
 import type { CommandHandler, FactDraft, PreparedTransition, Rejection } from '../events/dispatcher.js';
-import { openBattleWithFacts, performBattleActionWithFacts } from '../../presentation/battleSession.js';
-import type { BattleCommand, BattleView, TracedBattle } from '../../presentation/battleSession.js';
 import { isolated } from '../../presentation/battleFacts.js';
 import type { BattleFact } from '../../presentation/battleFacts.js';
-import { prepareCampaignBattle, closeCampaignBattle, carryBattleResources } from '../../integration/campaignBattle.js';
 import type { ActorBinding, RunResources } from '../../integration/campaignBattle.js';
 import { prepareRestRecovery } from '../../rest/restRecovery.js';
 import { prepareTacticalCampaignBattle, carryTacticalResources, tacticalCampaignResult } from '../../integration/tacticalCampaignBattle.js';
@@ -17,7 +14,7 @@ import type { TacticalSession } from '../../combat/tacticalSession.js';
 
 export type EncounterCommands = CampaignCommands & {
   'combat.open': Record<string, never>;
-  'combat.act': { readonly action: BattleCommand | TacticalCommand };
+  'combat.act': { readonly action: TacticalCommand };
   'rest.confirm': { readonly activityInstanceId: string };
 };
 export interface CombatTransition {
@@ -27,21 +24,20 @@ export interface CombatTransition {
 export type EncounterEvents = CampaignEvents & { 'combat.transition': CombatTransition };
 export interface EncounterView {
   readonly instanceId: string; readonly activityInstanceId: string; readonly revision: number;
-  readonly phase: 'opening' | 'active' | 'finished'; readonly battle: BattleView | TacticalBattleView | null;
+  readonly phase: 'opening' | 'active' | 'finished'; readonly battle: TacticalBattleView | null;
 }
 
 /** One run-scoped coordinator. Prepare everything before commit; observers are never authority. */
 export function createEncounterController(options: {
   readonly campaign: CampaignOwner; readonly resources: RunResources;
   readonly roster: (activity: CampaignActivity) => { readonly content: Content; readonly seed: number; readonly bindings: readonly ActorBinding[] };
-  /** Present for tactical encounters; omitted keeps the legacy slot-based battle. */
+  /** Required for combat activities; every real battle runs on the tactical board. */
   readonly tactical?: (activity: CampaignActivity) => { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile } | undefined;
   readonly rests?: ReadonlySet<string>;
 }) {
   const { campaign } = options;
   let resources = isolated(options.resources);
   let state: EncounterView | null = null;
-  let snapshot: CombatSnapshot | null = null;
   let tacticalSession: TacticalSession | null = null;
   let tacticalProfile: TacticalAiProfile | null = null;
   let bindings: readonly ActorBinding[] = [];
@@ -61,26 +57,18 @@ export function createEncounterController(options: {
       const activity: CampaignActivity = { id: fact.payload.activityInstanceId, nodeId: fact.payload.nodeId, kind: fact.payload.kind, definitionId: fact.payload.definitionId };
       const roster = options.roster(activity);
       const tacticalOptions = options.tactical?.(activity);
-      const tacticalPrepared = tacticalOptions && roster.content.schemaVersion === 2
-        ? prepareTacticalCampaignBattle(roster.content, activity.definitionId, roster.seed, roster.bindings,
-          resources, campaign.view().deaths, tacticalOptions.setup)
-        : null;
-      if (tacticalPrepared && !tacticalPrepared.ok) return reject('ineligible', tacticalPrepared.error.message);
-      const prepared = tacticalPrepared ? null : prepareCampaignBattle(roster.content, activity.definitionId, roster.seed,
-        roster.bindings, resources, campaign.view().deaths);
-      if (prepared && !prepared.ok) return reject('ineligible', prepared.error.message);
+      if (!tacticalOptions) return reject('unsupported-capability', 'Tactical battle setup is required');
+      if (roster.content.schemaVersion !== 2) return reject('unsupported-capability', 'Tactical content requires schema version 2');
+      const tacticalPrepared = prepareTacticalCampaignBattle(roster.content, activity.definitionId, roster.seed,
+        roster.bindings, resources, campaign.view().deaths, tacticalOptions.setup);
+      if (!tacticalPrepared.ok) return reject('ineligible', tacticalPrepared.error.message);
       const previous = state;
       const next = isolated<EncounterView>({ instanceId: `${activity.id}.encounter`, activityInstanceId: activity.id, revision: 0, phase: 'opening', battle: null });
       return { ...started, commit() {
         if (disposed || state !== previous) throw new Error('Stale encounter start');
         started.commit(); state = next;
-        if (tacticalPrepared?.ok) {
-          tacticalSession = tacticalPrepared.value.session; tacticalProfile = tacticalOptions!.profile;
-          snapshot = null; bindings = tacticalPrepared.value.bindings;
-        } else if (prepared?.ok) {
-          snapshot = prepared.value.snapshot; bindings = prepared.value.bindings;
-          tacticalSession = null; tacticalProfile = null;
-        }
+        tacticalSession = tacticalPrepared.value.session; tacticalProfile = tacticalOptions.profile;
+        bindings = tacticalPrepared.value.bindings;
       } };
     },
   };
@@ -90,32 +78,6 @@ export function createEncounterController(options: {
     if (!state || state.phase === 'finished') return reject('ineligible', 'No active encounter');
     if (campaign.view().activeActivity?.id !== state.activityInstanceId) return reject('stale-target', 'Campaign activity has changed');
     return null;
-  }
-  function prepareTransition(traced: TracedBattle): PreparedTransition<EncounterEvents> | Rejection {
-    if (traced.view.phase === 'blocked') return reject('invalid-transition', traced.view.error ?? 'Combat blocked');
-    const previous = state!;
-    const campaignBefore = campaign.view();
-    const closed = closeCampaignBattle(traced);
-    const next = isolated<EncounterView>({ ...previous, revision: previous.revision + 1,
-      phase: closed.view.phase === 'finished' ? 'finished' : 'active', battle: closed.view });
-    const facts: FactDraft<EncounterEvents>[] = closed.facts.map((fact) => ({ type: 'combat.transition', owner: 'encounter',
-      instanceId: previous.instanceId, revision: next.revision, activityInstanceId: previous.activityInstanceId,
-      payload: { encounterId: previous.instanceId, definitionId: closed.view.snapshot.combat.encounter.encounterId, bindings, fact } }));
-    let completion: PreparedTransition<CampaignEvents> | null = null;
-    let nextResources = resources;
-    if (closed.view.phase === 'finished') {
-      nextResources = carryBattleResources(resources, bindings, closed.view);
-      const result = campaign.prepareResult({ instanceId: campaignBefore.instanceId, expectedRevision: campaignBefore.revision,
-        activityInstanceId: previous.activityInstanceId, method: closed.view.outcome === 'victory' ? 'victory' : 'defeat',
-        deaths: bindings.filter((binding) => closed.view.snapshot.combat.encounter.combatants.some((actor) => actor.id === binding.actorInstanceId && actor.status === 'dead'))
-          .map((binding) => ({ sheetId: binding.sheetId, memberId: binding.memberId, encounterId: previous.instanceId })) });
-      if (!result.ok) return result;
-      completion = result; facts.push(...result.facts);
-    }
-    return { ok: true, revision: next.revision, facts, commit() {
-      if (disposed || state !== previous || campaign.view() !== campaignBefore) throw new Error('Stale prepared encounter transition');
-      completion?.commit(); state = next; snapshot = next.battle!.snapshot; resources = nextResources;
-    } };
   }
   function prepareTacticalTransition(traced: TracedTacticalBattle): PreparedTransition<EncounterEvents> | Rejection {
     if (traced.view.phase === 'blocked') return reject('invalid-transition', traced.view.error ?? 'Combat blocked');
@@ -145,7 +107,6 @@ export function createEncounterController(options: {
       completion?.commit();
       state = next;
       tacticalSession = traced.view.session;
-      snapshot = null;
       resources = nextResources;
     } };
   }
@@ -154,8 +115,8 @@ export function createEncounterController(options: {
       const invalid = guard(); if (invalid) return invalid;
       if (!command.payload || typeof command.payload !== 'object' || Array.isArray(command.payload) || Object.keys(command.payload).length) return reject('invalid-command', 'Expected an empty open payload');
       if (state!.phase !== 'opening') return reject('ineligible', 'Encounter already opened');
-      if (tacticalSession && tacticalProfile) return prepareTacticalTransition(openTacticalBattle(tacticalSession, tacticalProfile));
-      return prepareTransition(openBattleWithFacts(snapshot!));
+      if (!tacticalSession || !tacticalProfile) return reject('unsupported-capability', 'Tactical battle setup is required');
+      return prepareTacticalTransition(openTacticalBattle(tacticalSession, tacticalProfile));
     },
   };
   const actionHandler: CommandHandler<EncounterCommands, EncounterEvents, 'combat.act'> = {
@@ -163,12 +124,12 @@ export function createEncounterController(options: {
       const invalid = guard(); if (invalid) return invalid;
       if (!command.payload || Object.keys(command.payload).length !== 1 || !Object.hasOwn(command.payload, 'action')) return reject('invalid-command', 'Expected one combat action');
       if (state!.phase !== 'active') return reject('ineligible', 'Open the encounter before acting');
-      if (state!.battle && 'kind' in state!.battle && state!.battle.kind === 'tactical') {
-        const tactical = performTacticalCommand(state!.battle, command.payload.action as TacticalCommand, tacticalProfile!);
-        return tactical.ok ? prepareTacticalTransition(tactical.value) : reject('invalid-command', `${tactical.error.code}: ${tactical.error.message}`);
+      if (!state!.battle || !('kind' in state!.battle) || state!.battle.kind !== 'tactical') {
+        return reject('unsupported-capability', 'Tactical battle setup is required');
       }
-      const result = performBattleActionWithFacts(state!.battle as BattleView, command.payload.action as BattleCommand);
-      return result.ok ? prepareTransition(result.value) : reject('invalid-command', `${result.error.code}: ${result.error.message}`);
+      if (!tacticalProfile) return reject('unsupported-capability', 'Tactical battle setup is required');
+      const tactical = performTacticalCommand(state!.battle, command.payload.action, tacticalProfile);
+      return tactical.ok ? prepareTacticalTransition(tactical.value) : reject('invalid-command', `${tactical.error.code}: ${tactical.error.message}`);
     },
   };
   const restHandler: CommandHandler<EncounterCommands, EncounterEvents, 'rest.confirm'> = {

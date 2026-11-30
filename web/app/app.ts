@@ -100,8 +100,8 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   const tactical = fixture.tactical;
   const controller = createEncounterController({ campaign: created.value, resources: resources.value,
     roster: () => ({ content, seed: 2, bindings: BINDINGS }), rests: fixture.rests ?? new Set<string>(),
-    ...(tactical ? { tactical: (activity: { readonly definitionId: string }) =>
-      activity.definitionId === encounterId ? { setup: tactical.setup, profile: tactical.profile } : undefined } : {}) });
+    tactical: (activity: { readonly definitionId: string }) =>
+      activity.definitionId === encounterId ? { setup: tactical.setup, profile: tactical.profile } : undefined });
   const dispatcher = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: `shell-${generation}`,
     streamId: `shell-stream-${generation}`, onSubscriberError: () => {} });
   dispatcher.registerHandler('activity.start', controller.startHandler);

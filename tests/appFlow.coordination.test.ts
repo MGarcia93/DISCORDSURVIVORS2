@@ -220,10 +220,9 @@ describe('independent battle terminal-result probe', () => {
     const { createDispatcher } = await import('../src/application/events/dispatcher.js');
     const { createEncounterController } = await import('../src/application/encounters/encounterController.js');
     const { initializeRunResources } = await import('../src/integration/campaignBattle.js');
-    const data = (await import('../data/prototype/console.json', { with: { type: 'json' } })).default;
     const bindings = [1, 2, 3, 4].map((index) => ({ actorInstanceId: `ally-${index}`, actorDefinitionId: 'test-ally',
       sheetId: `sheet-${index}`, memberId: `member-${index}` }));
-    const loaded = loadContent(JSON.stringify(data));
+    const loaded = loadContent(JSON.stringify(fixture.content));
     if (!loaded.ok) throw new Error(loaded.error.message);
     const campaign = owner();
     const briefing = start(campaign, `${fixture.id}.briefing`);
@@ -233,10 +232,11 @@ describe('independent battle terminal-result probe', () => {
       expectedRevision: campaign.view().revision, activityInstanceId: campaign.view().activeActivity!.id, method: 'completed' });
     if (!briefingDone.ok) throw new Error(briefingDone.message);
     briefingDone.commit();
-    const resources = initializeRunResources(loaded.value, 'test-4v2', bindings);
+    const resources = initializeRunResources(loaded.value, fixture.encounterId!, bindings);
     if (!resources.ok) throw new Error(resources.error.message);
     const controller = createEncounterController({ campaign, resources: resources.value,
-      roster: () => ({ content: loaded.value, seed: 2, bindings }) });
+      roster: () => ({ content: loaded.value, seed: 2, bindings }),
+      tactical: () => ({ setup: fixture.tactical!.setup, profile: fixture.tactical!.profile }) });
     const dispatcher = createDispatcher<never, never>({ sessionId: 'probe', streamId: 'probe-stream', onSubscriberError: () => {} });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const reg = dispatcher as any;
@@ -256,7 +256,7 @@ describe('independent battle terminal-result probe', () => {
     for (let step = 0; step < 300 && controller.view()!.phase !== 'finished'; step++) {
       const current = controller.view()!;
       const acted = await reg.dispatch({ schemaVersion: 1, id: `act-${step}`, type: 'combat.act', sessionId: 'probe',
-        target: { owner: 'encounter', instanceId: current.instanceId, expectedRevision: current.revision }, payload: { action: { type: 'pass' } } });
+        target: { owner: 'encounter', instanceId: current.instanceId, expectedRevision: current.revision }, payload: { action: { type: 'wait' } } });
       expect(acted.ok).toBe(true);
     }
     expect(controller.view()!.phase).toBe('finished');
@@ -266,7 +266,7 @@ describe('independent battle terminal-result probe', () => {
     const settledRevision = campaign.view().revision;
     const extra = await reg.dispatch({ schemaVersion: 1, id: 'late', type: 'combat.act', sessionId: 'probe',
       target: { owner: 'encounter', instanceId: controller.view()!.instanceId, expectedRevision: controller.view()!.revision },
-      payload: { action: { type: 'pass' } } });
+      payload: { action: { type: 'wait' } } });
     expect(extra).toMatchObject({ ok: false, code: 'ineligible' });
     expect(campaign.view().revision).toBe(settledRevision);
     expect(completed).toEqual([`${fixture.id}.skirmish`]);

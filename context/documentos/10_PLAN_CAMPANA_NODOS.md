@@ -86,8 +86,8 @@ Chapter 1, Stage 1: **“La emboscada del camino”**.
 | Existing surface | Observed behavior | Reuse / limitation |
 | --- | --- | --- |
 | `web/tactical/screen.ts` | Reusable tactical board presentation with an injected command submit. | Replaces the removed slot screen; the campaign mounts it in `#battle-view`. |
-| `src/presentation/battleSession.ts:33–42` | `createBattle(content, encounterId, seed)` creates an encounter and fresh ability-use ledger. | Existing combat entry point; do not assume campaign resource attrition. |
-| `src/presentation/battleSession.ts:6–11,46–89` | `BattleView` exposes snapshot, phase, outcome, events and error; `openBattle` settles automatic turns and finalizes results. | `finished` plus `victory`/`defeat` is the result seam. `blocked` is not victory or a completed step. |
+| `src/presentation/tacticalBattleSession.ts` | `openTacticalBattle`/`performTacticalCommand` settle turns and expose executed facts. | Current combat entry point; do not assume campaign resource attrition. |
+| `src/presentation/tacticalBattleSession.ts` | `TacticalBattleView` exposes session, snapshot, phase, outcome, events and error. | `finished` plus `victory`/`defeat` is the result seam. `blocked` is not victory or a completed step. |
 | `web/tactical/screen.ts` | Presents board state, dice, walking, VFX and hit/heal/miss reactions. | Reuse through the component; visual feedback is not a cinematic player. |
 | `src/content/types.ts` | Content v1 contains abilities, actors and encounters. | Campaign references encounter IDs; use a separate campaign schema rather than extending combat content implicitly. |
 | `src/combat/combatSnapshot.ts` | Validated versioned combat snapshot import/export. | Reuse through an adapter if active-battle saves are selected. Import is not the same as calling `openBattle`, which may advance automatic turns. |
@@ -95,7 +95,7 @@ Chapter 1, Stage 1: **“La emboscada del camino”**.
 | `src/combat/abilityUses.ts:89–93` | `restoreAbilityUses` restores surviving allies' uses, not HP or revival. | Not a complete rest system; do not reinterpret current per-combat charges. |
 | `web/characters.ts`, `web/portraits.ts` | Neutral ally portraits, with current selection tied to party position. | Narrative needs explicit speaker identity; do not infer speaker from a combat slot. |
 
-Narrative outlines and voice guidelines exist in `01_CANON_HISTORIA.md`, `03_PERSONAJES.md` and `06_PLAN_DESARROLLO.md`. Exploration did not demonstrate a playable dialogue runner, cinematic player or battle-banter system. Mechanical event strings in `battleSession.ts` are combat reports, not character speech. This is not an exhaustive inventory of ignored or external assets.
+Narrative outlines and voice guidelines exist in `01_CANON_HISTORIA.md`, `03_PERSONAJES.md` and `06_PLAN_DESARROLLO.md`. Exploration did not demonstrate a playable dialogue runner, cinematic player or battle-banter system. Mechanical event strings in `tacticalBattleSession.ts` are combat reports, not character speech. This is not an exhaustive inventory of ignored or external assets.
 
 Before implementation, inspect mounting/teardown, pending animations/listeners, browser tests and save restoration end-to-end. Do not claim the current battle screen already has a reusable mount/unmount API.
 

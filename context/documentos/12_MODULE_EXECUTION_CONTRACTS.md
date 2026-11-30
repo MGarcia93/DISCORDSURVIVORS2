@@ -14,7 +14,7 @@ Scope: shared boundaries for [the game-first plan](10_PLAN_CAMPANA_NODOS.md). Im
 
 | Surface | Verified baseline | Integration constraint |
 | --- | --- | --- |
-| `src/presentation/battleSession.ts` | `createBattle(content, encounterId, seed)`, `performBattleAction(view, command)`, `openBattle(snapshot)`; ability/rescue/pass | Adapt application requests without replacing standalone APIs |
+| `src/presentation/tacticalBattleSession.ts` | `openTacticalBattle(session, profile)`, `performTacticalCommand(view, command, profile)`; move/ability/item/inspect/wait | Adapt application requests without replacing the tactical domain APIs |
 | `BattleView` | Snapshot, phase `player/finished/blocked`, outcome `ongoing/victory/defeat`, string reports/error | Blocked is not completion; reports are not typed facts |
 | `openBattle` | Several automatic turns and finalization may occur before returning | T4 needs real facts/checkpoints inside resolution, not reconstructed actions from final snapshots/logs |
 | `src/combat/combatSnapshot.ts` | V1 snapshot; `importCombatSnapshot` restores without advancement | Load does not implicitly call `openBattle`, roll or tick |

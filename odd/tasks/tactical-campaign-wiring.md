@@ -48,3 +48,6 @@ L2. Evidence 2026-11-30: `npx vitest run` 73 files / 702 tests; `npx playwright 
 L3. User: "sacamos si ya no se va a usar". The slot battle is not part of the game plan, so its web
 presentation is removed; the domain and console remain. The comment overlay now docks into the
 tactical panel on narrow screens.
+L4. User: "dale". Finished the removal: deleted the slot presentation adapter and campaign bridge,
+made tactical setup mandatory for combat activities, ported the dialogue integration probe and the
+application flow probe, and kept 673 unit / 61 browser tests green.

@@ -1,5 +1,4 @@
 import { expect, test } from 'vitest';
-import data from '../data/prototype/console.json' with { type: 'json' };
 import { loadContent } from '../src/index.js';
 import { createCampaign } from '../src/campaign/campaignState.js';
 import { createEncounterController } from '../src/application/encounters/encounterController.js';
@@ -11,17 +10,18 @@ import { createBattleDialogue } from '../src/narrative/battleDialogue.js';
 import { battleDialogueFixture } from '../web/app/fixtures.js';
 
 async function trace(mode: 'absent' | 'active' | 'throws' | 'rejects', outcome: 'victory' | 'defeat') {
-  const loaded = loadContent(JSON.stringify(data));
+  const loaded = loadContent(JSON.stringify(battleDialogueFixture.content));
   if (!loaded.ok) throw new Error(loaded.error.message);
   const bindings = [1, 2, 3, 4].map((i) => ({ actorInstanceId: `ally-${i}`, actorDefinitionId: 'test-ally',
     sheetId: `sheet-${i}`, memberId: `member-${i}` }));
-  const initial = initializeRunResources(loaded.value, 'test-4v2', bindings);
+  const initial = initializeRunResources(loaded.value, battleDialogueFixture.encounterId!, bindings);
   if (!initial.ok) throw new Error(initial.error.message);
   const made = createCampaign(battleDialogueFixture.definition, battleDialogueFixture.references, { instanceId: 'run' });
   if (!made.ok) throw new Error(made.error.message);
   const campaign = made.value;
   const controller = createEncounterController({ campaign, resources: initial.value,
-    roster: () => ({ content: loaded.value, seed: 2, bindings }) });
+    roster: () => ({ content: loaded.value, seed: 2, bindings }),
+    tactical: () => ({ setup: battleDialogueFixture.tactical!.setup, profile: battleDialogueFixture.tactical!.profile }) });
   const bus = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: 'session', streamId: 'stream', onSubscriberError() {} });
   bus.registerHandler('activity.start', controller.startHandler);
   bus.registerHandler('combat.open', controller.openHandler);
@@ -57,9 +57,22 @@ async function trace(mode: 'absent' | 'active' | 'throws' | 'rejects', outcome: 
   consumer.begin({ encounterId: controller.view()!.instanceId, activityInstanceId: controller.view()!.activityInstanceId, streamId: 'stream' });
   await send('combat.open', {});
   for (let i = 0; i < 300 && controller.view()!.battle!.phase === 'player'; i++) {
-    const target = controller.view()!.battle!.snapshot.combat.encounter.combatants.find((actor) => actor.side === 'enemy' && actor.status === 'alive')!;
-    await send('combat.act', { action: outcome === 'defeat' ? { type: 'pass' }
-      : { type: 'ability', abilityId: 'test-strike', targetId: target.id } });
+    const battle = controller.view()!.battle!;
+    if ('kind' in battle && battle.kind === 'tactical') {
+      const session = battle.session;
+      const units = session.snapshot.board.units;
+      const actorId = session.snapshot.combat.turn?.actorId;
+      const active = units.find((unit) => unit.id === actorId);
+      const enemies = units.filter((unit) => session.snapshot.combat.encounter.combatants
+        .some((actor) => actor.id === unit.id && actor.side === 'enemy' && actor.status === 'alive'));
+      const adjacent = active ? enemies.find((unit) =>
+        Math.abs(unit.cell.x - active.cell.x) + Math.abs(unit.cell.y - active.cell.y) === 1) : undefined;
+      if (outcome === 'victory' && adjacent && !session.snapshot.combat.turn?.acted) {
+        await send('combat.act', { action: { type: 'ability', abilityId: 'test-strike', aim: adjacent.cell } });
+        continue;
+      }
+    }
+    await send('combat.act', { action: { type: 'wait' } });
   }
   expect(controller.view()!.battle!.outcome).toBe(outcome);
   consumer.end(); consumer.dispose(); bus.dispose(); controller.dispose();
