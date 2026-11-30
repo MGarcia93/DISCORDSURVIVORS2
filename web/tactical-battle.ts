@@ -44,12 +44,12 @@ interface HitMark { readonly unitId: string; readonly start: number }
 
 const VIEW_W = 980;
 const VIEW_H = 600;
-const TILE_W = 92;
-const TILE_H = 46;
-const LEVEL_H = 26;
+const TILE_W = 104;
+const TILE_H = 52;
+const LEVEL_H = 30;
 const ORIGIN_X = VIEW_W / 2;
-const ORIGIN_Y = 132;
-const SPRITE_SCALE = 0.7;
+const ORIGIN_Y = 168;
+const SPRITE_SCALE = 0.78;
 const SPRITE_W = 135 * SPRITE_SCALE;
 const SPRITE_H = 95 * SPRITE_SCALE;
 const DICE_LIFE = 2600;
@@ -83,6 +83,12 @@ const bannerEl = element<HTMLElement>('banner');
 const bannerTextEl = element<HTMLElement>('banner-text');
 const battleMenuEl = element<HTMLElement>('battle-menu');
 const menuHeadEl = element<HTMLElement>('menu-head');
+const unitCardEl = element<HTMLElement>('unit-card');
+const unitPortraitEl = element<HTMLImageElement>('unit-portrait');
+const unitNameEl = element<HTMLElement>('unit-name');
+const unitHpEl = element<HTMLElement>('unit-hp');
+const unitMoveEl = element<HTMLElement>('unit-move');
+const unitActedEl = element<HTMLElement>('unit-acted');
 
 const sprites = new Map<SpriteState, HTMLImageElement>();
 for (const state of SPRITE_STATES) {
@@ -95,7 +101,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 let session: TacticalSession = must(createDemoSession());
 let mode: Mode = 'idle';
 let selectedAbility: string | null = null;
-let menu: 'root' | 'action' | 'items' = 'root';
+let menu: 'root' | 'action' | 'items' | 'status' = 'root';
 let cursor = 0;
 let menuButtons: HTMLButtonElement[] = [];
 let hover: Cell | null = null;
@@ -418,15 +424,6 @@ function renderHover(): void {
   area = preview.ok ? preview.value.cells : [];
 }
 
-function positionMenu(): void {
-  const id = activeId();
-  if (!id) return;
-  const point = project(cellOf(id));
-  battleMenuEl.style.left = `${(point.x / VIEW_W) * 100}%`;
-  battleMenuEl.style.top = `${(point.y / VIEW_H) * 100}%`;
-  battleMenuEl.dataset.side = point.x > VIEW_W * 0.58 ? 'left' : 'right';
-}
-
 function renderActions(): void {
   actionsEl.replaceChildren();
   menuButtons = [];
@@ -434,13 +431,12 @@ function renderActions(): void {
   const allyTurn = !!id && isAlly(id) && mode === 'idle' && session.snapshot.combat.turn !== null;
   battleMenuEl.hidden = !allyTurn;
   if (!allyTurn) return;
-  positionMenu();
   const actionUsed = session.snapshot.combat.turn?.acted ?? false;
   const remaining = session.snapshot.movement?.remaining ?? 0;
   const potions = session.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0;
   const chest = session.searches[0];
   const chestSpent = !chest || chest.found || (chest.attempted && !chest.retryOnFailure);
-  menuHeadEl.textContent = `${actorName(id)} · mv ${remaining}`;
+  menuHeadEl.textContent = 'Menu';
   const add = (label: string, onClick: () => void,
     options: { disabled?: boolean; active?: boolean; hint?: string | undefined; title?: string | undefined } = {}) => {
     const node = document.createElement('button');
@@ -473,6 +469,7 @@ function renderActions(): void {
     add('Move', chooseMove, { disabled: remaining === 0, active: mode === 'move', hint: `${remaining}` });
     add('Action', () => { menu = 'action'; cursor = 0; renderActions(); }, { disabled: actionUsed, active: mode === 'target' });
     add('Wait', endTurn, { title: 'Ends the turn; forfeits the remaining action' });
+    add('Status', () => { menu = 'status'; cursor = 0; renderActions(); });
   } else if (menu === 'action') {
     const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
     for (const abilityId of actor?.abilityIds ?? []) {
@@ -487,10 +484,16 @@ function renderActions(): void {
     add('Items', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || potions === 0, hint: String(potions) });
     add('Inspect', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
     add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
-  } else {
-    add(`Potion`, usePotion, { disabled: actionUsed || potions === 0, hint: `x${potions}`,
+  } else if (menu === 'items') {
+    add('Potion', usePotion, { disabled: actionUsed || potions === 0, hint: `x${potions}`,
       title: 'Heals the acting character and spends the action' });
     add('Back', () => { menu = 'action'; cursor = 0; renderActions(); });
+  } else {
+    const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
+    add('HP', () => {}, { hint: `${actor?.hp ?? 0}/${actor?.maxHp ?? 0}`, disabled: true });
+    add('Move', () => {}, { hint: `${remaining}`, disabled: true });
+    add('Action', () => {}, { hint: actionUsed ? 'used' : 'ready', disabled: true });
+    add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
   }
   cursor = Math.max(0, Math.min(cursor, menuButtons.length - 1));
   paintCursor();
@@ -516,6 +519,17 @@ function cancelMode(): void {
 }
 
 function renderVitals(): void {
+  const active = activeId();
+  const activeActor = session.snapshot.combat.encounter.combatants.find((actor) => actor.id === active);
+  unitCardEl.hidden = !activeActor;
+  if (activeActor) {
+    unitNameEl.textContent = actorName(activeActor.id);
+    unitHpEl.textContent = `${activeActor.hp}/${activeActor.maxHp}`;
+    unitMoveEl.textContent = `${session.snapshot.movement?.remaining ?? 0}`;
+    unitActedEl.textContent = session.snapshot.combat.turn?.acted ? 'used' : 'ready';
+    const art = spriteArt(activeActor.status === 'dead' ? 'dead' : 'idle');
+    if (unitPortraitEl.getAttribute('src') !== art) unitPortraitEl.setAttribute('src', art);
+  }
   vitalsEl.replaceChildren();
   for (const actor of session.snapshot.combat.encounter.combatants) {
     const item = document.createElement('li');
@@ -860,6 +874,7 @@ window.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' || event.key === 'Backspace') {
     event.preventDefault();
     if (!battleMenuEl.hidden && menu === 'items') { menu = 'action'; cursor = 0; renderActions(); return; }
+    if (!battleMenuEl.hidden && menu === 'status') { menu = 'root'; cursor = 0; renderActions(); return; }
     if (!battleMenuEl.hidden && menu === 'action') { menu = 'root'; cursor = 0; renderActions(); return; }
     cancelMode();
   }

@@ -24,14 +24,18 @@ Open `http://127.0.0.1:5173/tactical-battle.html` with `npm run dev`.
 
 ## Controls
 
-The battle menu follows a Final Fantasy Tactics Advance layout: a compact translucent window
-anchored beside the active unit (it flips to the unit's left near the right edge).
+The battle menu follows the Final Fantasy Tactics Advance layout: a translucent blue window fixed
+at the bottom-right with a MENU header, plus a portrait card with name, HP, movement and action
+state at the bottom-left.
 
 | Entry | Submenu |
 |---|---|
 | Move | Highlights reachable cells; clicking one spends only its path cost and reopens the menu. |
 | Action | Abilities with remaining uses, Items (potions), Inspect (d20 + wisdom) and Back. |
 | Wait | Forfeits remaining action/movement. The turn also ends automatically when both are spent. |
+| Status | Read-only summary of HP, movement and action state, with Back. |
+
+UI copy is English like the rest of the game; the reference layout is Spanish FFTA.
 
 The menu closes while choosing a destination or a target. Arrow keys move the cursor, Enter confirms,
 Escape or Backspace goes back, and Escape or right-click cancels the current selection.

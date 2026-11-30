@@ -59,7 +59,9 @@ test('plays a tactical turn on the real domain: move, area attack and enemy repl
 test('opens battle actions from the translucent side menu with nested items', async ({ page }) => {
   await page.goto('/tactical-battle.html');
   await expect(page.locator('#battle-menu')).toBeVisible();
-  await expect(page.locator('#menu-head')).toContainText('Arquera');
+  await expect(page.locator('#menu-head')).toHaveText('Menu');
+  await expect(page.locator('#unit-card')).toContainText('Arquera');
+  await expect(page.locator('#unit-card')).toContainText('20/20');
   await expect(page.getByRole('button', { name: /^Move/ })).toBeVisible();
   await page.getByRole('button', { name: 'Action', exact: true }).click();
   await expect(page.getByRole('button', { name: /^Bow/ })).toBeVisible();
