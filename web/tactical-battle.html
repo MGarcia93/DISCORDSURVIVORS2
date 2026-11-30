@@ -25,10 +25,15 @@
       #banner p { margin: 0; color: #cdbce0; font-size: 13px; }
       .panel { flex: 0 0 268px; border: 3px solid var(--copper); border-radius: 6px; background: linear-gradient(160deg, #241533, #140d1f); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset; }
       .panel h2 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
-      #actions button { display: block; width: 100%; margin: 0 0 8px; padding: 9px 12px; text-align: left; font: inherit; font-size: 14px; letter-spacing: 0.04em; color: #ffe9c8; background: #2a1a3a; border: 2px solid #835767; border-radius: 4px; cursor: pointer; }
-      #actions button:hover:not(:disabled) { background: #3a2452; border-color: var(--gold); }
-      #actions button:disabled { opacity: 0.42; cursor: default; }
-      #actions button[data-active="true"] { background: #6c2e85; border-color: var(--gold); }
+      #battle-menu { position: absolute; top: 14px; right: 14px; width: 218px; padding: 10px; border-radius: 7px; background: rgba(18, 11, 30, 0.72); border: 1px solid rgba(240, 192, 122, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.45); backdrop-filter: blur(5px); }
+      #battle-menu[hidden] { display: none; }
+      #menu-head { margin: 0 2px 8px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+      #actions button { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin: 0 0 5px; padding: 8px 10px; text-align: left; font: inherit; font-size: 13px; letter-spacing: 0.03em; color: #ffe9c8; background: rgba(42, 26, 58, 0.66); border: 1px solid rgba(131, 87, 103, 0.9); border-radius: 4px; cursor: pointer; }
+      #actions button:last-child { margin-bottom: 0; }
+      #actions button:hover:not(:disabled) { background: rgba(58, 36, 82, 0.9); border-color: var(--gold); }
+      #actions button:disabled { opacity: 0.4; cursor: default; }
+      #actions button[data-active="true"] { background: rgba(108, 46, 133, 0.85); border-color: var(--gold); }
+      #actions button small { font-size: 11px; color: #c3aede; }
       #vitals { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid #4a335e; font-size: 13px; color: #cdbce0; }
       #vitals li { display: flex; justify-content: space-between; padding: 3px 6px; border-radius: 3px; font-variant-numeric: tabular-nums; }
       #vitals li[data-active="true"] { background: #3a2452; color: #fff3da; }
@@ -51,20 +56,24 @@
       <div class="stage">
         <div class="board-wrap">
           <canvas id="board" aria-label="Isometric tactical battle board"></canvas>
+          <div id="battle-menu" hidden>
+            <header id="menu-head"></header>
+            <div id="actions"></div>
+          </div>
           <div id="banner" hidden>
             <h2 id="banner-text">Victory</h2>
             <p>Press Restart to play again.</p>
           </div>
         </div>
         <aside class="panel">
-          <h2>Actions</h2>
-          <div id="actions"></div>
+          <h2>Party</h2>
           <ul id="vitals"></ul>
           <div class="logbox">
             <h2>Log</h2>
             <ol id="log"></ol>
           </div>
           <p class="hint">Move any time before or after acting. Click a highlighted cell. Hover an ability target to preview its area. Dead units keep their cell: you can cross it, not stop on it.</p>
+
         </aside>
       </div>
     </main>

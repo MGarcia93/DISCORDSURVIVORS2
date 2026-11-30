@@ -24,13 +24,16 @@ Open `http://127.0.0.1:5173/tactical-battle.html` with `npm run dev`.
 
 ## Controls
 
-| Control | Behavior |
+The battle menu is a translucent panel over the board with three top-level entries:
+
+| Entry | Submenu |
 |---|---|
 | Move | Highlights reachable cells; clicking one spends only its path cost. |
-| Ability | Highlights aim cells; hovering previews the affected area; clicking confirms. |
-| Potion | Heals the acting character, spends the action, keeps movement. |
-| Search chest | Rolls d20 + wisdom vs the configured difficulty; success adds a potion to the party inventory. |
+| Action | Abilities with remaining uses, Items (potions), Inspect (d20 + wisdom) and Back. |
 | End turn | Forfeits remaining action/movement. The turn also ends automatically when both are spent. |
+
+Items opens the potion list; inspecting rolls against the configured difficulty and success adds a
+potion to the shared inventory. Movement is retained after acting and after using items or inspection.
 
 Feedback: floating d20 result per affected unit, combat log, HP list and turn/movement header.
 `prefers-reduced-motion` shortens delays and removes the animated lift, but never skips logic.

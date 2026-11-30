@@ -81,6 +81,8 @@ const actionsEl = element<HTMLElement>('actions');
 const logEl = element<HTMLOListElement>('log');
 const bannerEl = element<HTMLElement>('banner');
 const bannerTextEl = element<HTMLElement>('banner-text');
+const battleMenuEl = element<HTMLElement>('battle-menu');
+const menuHeadEl = element<HTMLElement>('menu-head');
 
 const sprites = new Map<SpriteState, HTMLImageElement>();
 for (const state of SPRITE_STATES) {
@@ -93,6 +95,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 let session: TacticalSession = must(createDemoSession());
 let mode: Mode = 'idle';
 let selectedAbility: string | null = null;
+let menu: 'root' | 'action' | 'items' = 'root';
 let hover: Cell | null = null;
 let moves: readonly ReachableMove[] = [];
 let targets: readonly Cell[] = [];
@@ -229,6 +232,7 @@ function advance(): void {
       }
       mode = 'idle';
       selectedAbility = null;
+      menu = 'root';
       moves = [];
       targets = [];
       area = [];
@@ -310,6 +314,7 @@ function chooseAbility(abilityId: string): void {
   const result = tacticalTargetableCells(session, abilityId);
   if (!result.ok) { setMessage(result.error.message); return; }
   selectedAbility = abilityId;
+  menu = 'root';
   targets = result.value;
   moves = [];
   area = [];
@@ -359,6 +364,7 @@ function endTurn(): void {
   session = ended.value;
   mode = 'idle';
   selectedAbility = null;
+  menu = 'root';
   moves = [];
   targets = [];
   area = [];
@@ -411,40 +417,57 @@ function renderActions(): void {
   actionsEl.replaceChildren();
   const id = activeId();
   const allyTurn = !!id && isAlly(id) && mode !== 'over' && mode !== 'enemy' && mode !== 'busy';
+  battleMenuEl.hidden = !allyTurn;
+  if (!allyTurn) return;
   const actionUsed = session.snapshot.combat.turn?.acted ?? false;
-  const button = (label: string, onClick: () => void, options: { disabled: boolean; active?: boolean; title?: string | undefined }) => {
+  const remaining = session.snapshot.movement?.remaining ?? 0;
+  const potions = session.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0;
+  const chest = session.searches[0];
+  const chestSpent = !chest || chest.found || (chest.attempted && !chest.retryOnFailure);
+  menuHeadEl.textContent = `${actorName(id)} · move ${remaining} · ${actionUsed ? 'acted' : 'ready'}`;
+  const button = (label: string, onClick: () => void,
+    options: { disabled?: boolean; active?: boolean; hint?: string | undefined; title?: string | undefined } = {}) => {
     const node = document.createElement('button');
     node.type = 'button';
-    node.textContent = label;
-    node.disabled = options.disabled;
+    const text = document.createElement('span');
+    text.textContent = label;
+    node.append(text);
+    if (options.hint) {
+      const hint = document.createElement('small');
+      hint.textContent = options.hint;
+      node.append(hint);
+    }
+    node.disabled = options.disabled === true;
     if (options.active) node.dataset.active = 'true';
     if (options.title) node.title = options.title;
     node.addEventListener('click', onClick);
     actionsEl.append(node);
   };
-  button('Move', chooseMove, { disabled: !allyTurn || (session.snapshot.movement?.remaining ?? 0) === 0,
-    active: mode === 'move' });
-  const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
-  for (const abilityId of actor?.abilityIds ?? []) {
-    const ability = session.snapshot.content.abilities.find((entry) => entry.id === abilityId);
-    if (!ability?.tactical) continue;
-    const uses = session.snapshot.uses.find((entry) => entry.actorId === id && entry.abilityId === abilityId);
-    const remaining = uses?.remaining;
-    const exhausted = remaining === 0;
-    button(`${ability.name}${remaining === undefined || remaining === null ? '' : ` (${remaining})`}`,
-      () => chooseAbility(abilityId),
-      { disabled: !allyTurn || actionUsed || exhausted, active: selectedAbility === abilityId,
-        title: exhausted ? 'No uses left until a rest' : undefined });
+  if (menu === 'root') {
+    button('Move', chooseMove, { disabled: remaining === 0, active: mode === 'move', hint: `${remaining}` });
+    button('Action', () => { menu = 'action'; renderActions(); }, { disabled: actionUsed, active: mode === 'target' });
+    button('End turn', endTurn, { title: actionUsed ? 'Ends the turn' : 'Forfeits the remaining action' });
+    return;
   }
-  const potions = session.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0;
-  button(`Potion (${potions})`, usePotion, { disabled: !allyTurn || actionUsed || potions === 0,
+  if (menu === 'action') {
+    const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
+    for (const abilityId of actor?.abilityIds ?? []) {
+      const ability = session.snapshot.content.abilities.find((entry) => entry.id === abilityId);
+      if (!ability?.tactical) continue;
+      const uses = session.snapshot.uses.find((entry) => entry.actorId === id && entry.abilityId === abilityId)?.remaining;
+      const exhausted = uses === 0;
+      button(ability.name, () => chooseAbility(abilityId), { disabled: actionUsed || exhausted,
+        active: selectedAbility === abilityId, hint: uses === undefined || uses === null ? undefined : String(uses),
+        title: exhausted ? 'No uses left until a rest' : undefined });
+    }
+    button('Items', () => { menu = 'items'; renderActions(); }, { disabled: actionUsed || potions === 0, hint: String(potions) });
+    button('Inspect', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
+    button('Back', () => { menu = 'root'; renderActions(); });
+    return;
+  }
+  button(`Potion (${potions})`, usePotion, { disabled: actionUsed || potions === 0,
     title: 'Heals the acting character and spends the action' });
-  const chest = session.searches[0];
-  const chestSpent = !chest || chest.found || (chest.attempted && !chest.retryOnFailure);
-  button(chest?.found ? 'Chest (empty)' : 'Search chest', inspect,
-    { disabled: !allyTurn || actionUsed || chestSpent, title: 'd20 + wisdom vs difficulty' });
-  button('End turn', endTurn, { disabled: !allyTurn,
-    title: actionUsed ? 'Ends the turn' : 'Ends the turn and forfeits the remaining action' });
+  button('Back', () => { menu = 'action'; renderActions(); });
 }
 
 function renderVitals(): void {
@@ -791,6 +814,7 @@ element<HTMLButtonElement>('restart').addEventListener('click', () => {
   session = must(createDemoSession());
   mode = 'idle';
   selectedAbility = null;
+  menu = 'root';
   hover = null;
   moves = [];
   targets = [];
