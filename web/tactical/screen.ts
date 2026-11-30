@@ -337,10 +337,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
     for (const group of groups.values()) {
       if (showDice) attackFx.set(group.actorId, start);
-      const actorCell = cellOf(group.actorId);
-      const targetCell = cellOf(group.entries[0]?.targetId ?? group.actorId);
-      if (targetCell.x !== actorCell.x) facing.set(group.actorId, targetCell.x < actorCell.x ? -1 : 1);
-      unitView.set(group.actorId, targetCell.y < actorCell.y ? 'back' : 'front');
+      const actorPoint = project(cellOf(group.actorId));
+      const targetPoint = project(cellOf(group.entries[0]?.targetId ?? group.actorId));
+      if (targetPoint.x !== actorPoint.x) facing.set(group.actorId, targetPoint.x < actorPoint.x ? -1 : 1);
+      unitView.set(group.actorId, targetPoint.y < actorPoint.y ? 'back' : 'front');
       if (showLog) pushLog(`${actorName(group.actorId)} used ${group.abilityId}`);
       const ability = session.snapshot.content.abilities.find((entry) => entry.id === group.abilityId);
       const color = ABILITY_COLORS[group.abilityId] ?? '#ffb066';
@@ -997,8 +997,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
             const from = path?.[walk.index];
             const to = path?.[Math.min(walk.index + 1, (path?.length ?? 1) - 1)];
             if (from && to) {
-              facing.set(unit.id, to.x < from.x ? -1 : 1);
-              unitView.set(unit.id, to.y < from.y ? 'back' : 'front');
+              const fromPoint = project(from), toPoint = project(to);
+              facing.set(unit.id, toPoint.x < fromPoint.x ? -1 : 1);
+              unitView.set(unit.id, toPoint.y < fromPoint.y ? 'back' : 'front');
             }
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
