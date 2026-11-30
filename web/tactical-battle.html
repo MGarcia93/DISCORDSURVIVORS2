@@ -6,100 +6,12 @@
     <link rel="icon" href="data:," />
     <title>Discord Survivors 2 — Tactical battle</title>
     <style>
-      :root { color-scheme: dark; --copper: #b98268; --gold: #f0c07a; --ink: #0b0712; }
-      * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0%, #241735 0%, #0b0712 62%); color: #f2e6d6; font-family: system-ui, sans-serif; }
-      .shell { max-width: 1380px; margin: 0 auto; padding: 18px; }
-      .topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
-      .tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0712; background: var(--gold); padding: 4px 9px; border-radius: 3px; font-weight: 700; }
-      #turn { font-size: 13px; color: var(--gold); font-variant-numeric: tabular-nums; }
-      #message { font-size: 14px; color: #d9c9b4; flex: 1 1 240px; }
-      #restart { font: inherit; font-size: 13px; color: #ffe9c8; background: #2a1a3a; border: 2px solid #835767; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
-      #restart:hover { background: #3a2452; border-color: var(--gold); }
-      .stage { display: flex; gap: 14px; align-items: flex-start; }
-      .board-wrap { position: relative; flex: 1 1 auto; min-width: 0; border: 3px solid var(--copper); border-radius: 6px; background: #120b1e; box-shadow: 0 0 0 2px #2c1d3d inset, 0 14px 40px rgba(0,0,0,0.5); overflow: hidden; }
-      canvas { display: block; width: 100%; height: auto; aspect-ratio: 980 / 600; touch-action: manipulation; }
-      #banner { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; background: rgba(9,5,14,0.78); }
-      #banner[hidden] { display: none; }
-      #banner h2 { margin: 0; font-size: 40px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-shadow: 0 3px 0 #2b1a3c; }
-      #banner p { margin: 0; color: #cdbce0; font-size: 13px; }
-      .panel { flex: 0 0 268px; border: 3px solid var(--copper); border-radius: 6px; background: linear-gradient(160deg, #241533, #140d1f); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset; }
-      .panel h2 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
-      #battle-menu { position: absolute; right: 12px; bottom: 12px; width: 178px; padding: 0 0 4px; border-radius: 3px; background: linear-gradient(180deg, rgba(52, 46, 120, 0.9), rgba(30, 24, 78, 0.9)); border: 2px solid #c9a06a; box-shadow: 0 0 0 1px rgba(20,12,32,0.9) inset, 0 8px 22px rgba(0,0,0,0.55); backdrop-filter: blur(3px); z-index: 3; }
-      #battle-menu[hidden] { display: none; }
-      #menu-head { margin: 0 0 3px; padding: 3px 7px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #ffe1a0; background: linear-gradient(180deg, #7d5a9e, #4b3470); border-bottom: 1px solid #c9a06a; text-shadow: 0 1px 0 #1a1027; }
-      #unit-card { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 9px; align-items: flex-end; padding: 7px 10px 7px 7px; border-radius: 3px; background: rgba(14, 9, 24, 0.82); border: 2px solid #c9a06a; box-shadow: 0 8px 22px rgba(0,0,0,0.5); backdrop-filter: blur(3px); z-index: 3; }
-      #unit-card[hidden] { display: none; }
-      #unit-portrait { width: 68px; height: 68px; object-fit: cover; object-position: 50% 18%; image-rendering: pixelated; background: radial-gradient(circle at 50% 35%, #3a2458, #150e22); border: 1px solid #7d5a9e; }
-      .unit-copy b { display: block; margin-bottom: 3px; font-size: 13px; color: #ffe1a0; letter-spacing: 0.04em; }
-      .unit-copy dl { margin: 0; display: grid; gap: 1px; font-size: 11px; }
-      .unit-copy dl div { display: flex; gap: 8px; justify-content: space-between; min-width: 96px; }
-      .unit-copy dt { color: #b9a3d4; }
-      .unit-copy dd { margin: 0; color: #f6e6c8; font-variant-numeric: tabular-nums; }
-      #actions { display: grid; gap: 1px; }
-      #actions button { display: flex; align-items: center; gap: 6px; width: 100%; margin: 0; padding: 5px 7px; text-align: left; font: inherit; font-size: 13px; letter-spacing: 0.02em; color: #f6e6c8; background: transparent; border: 0; border-radius: 2px; cursor: pointer; }
-      #actions button:hover:not(:disabled) { background: rgba(120, 88, 160, 0.45); }
-      #actions button[data-cursor="true"] { background: rgba(240, 192, 122, 0.16); outline: 1px solid rgba(240, 192, 122, 0.7); }
-      #actions button:disabled { opacity: 0.38; cursor: default; }
-      #actions button[data-active="true"] { color: #ffd98c; }
-      #actions button .cursor { width: 10px; color: var(--gold); opacity: 0; }
-      #actions button[data-cursor="true"] .cursor { opacity: 1; }
-      #actions button .label { flex: 1 1 auto; }
-      #actions button small { font-size: 10px; color: #b9a3d4; }
-      #vitals { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid #4a335e; font-size: 13px; color: #cdbce0; }
-      #vitals li { display: flex; justify-content: space-between; padding: 3px 6px; border-radius: 3px; font-variant-numeric: tabular-nums; }
-      #vitals li[data-active="true"] { background: #3a2452; color: #fff3da; }
-      .logbox { margin-top: 12px; border-top: 1px solid #4a335e; padding-top: 10px; }
-      .logbox h2 { margin-bottom: 6px; }
-      #log { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: #bda9d0; }
-      .hint { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #9d8ab3; }
-      @media (max-width: 900px) { .stage { flex-direction: column; } .panel { flex: 1 1 auto; width: 100%; } }
-      @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+      html, body { margin: 0; height: 100%; background: #0b0712; }
+      #tactical-root { height: 100%; }
     </style>
   </head>
   <body>
-    <main class="shell">
-      <header class="topbar">
-        <span class="tag">Tactical battle</span>
-        <span id="turn">Advancing turn</span>
-        <span id="message">Choose Move or an ability.</span>
-        <button type="button" id="restart">Restart</button>
-      </header>
-      <div class="stage">
-        <div class="board-wrap">
-          <canvas id="board" aria-label="Isometric tactical battle board"></canvas>
-          <div id="battle-menu" hidden>
-            <header id="menu-head">Menu</header>
-            <div id="actions"></div>
-          </div>
-          <div id="unit-card" hidden>
-            <img id="unit-portrait" alt="" />
-            <div class="unit-copy">
-              <b id="unit-name"></b>
-              <dl>
-                <div><dt>HP</dt><dd id="unit-hp"></dd></div>
-                <div><dt>Move</dt><dd id="unit-move"></dd></div>
-                <div><dt>Action</dt><dd id="unit-acted"></dd></div>
-              </dl>
-            </div>
-          </div>
-          <div id="banner" hidden>
-            <h2 id="banner-text">Victory</h2>
-            <p>Press Restart to play again.</p>
-          </div>
-        </div>
-        <aside class="panel">
-          <h2>Party</h2>
-          <ul id="vitals"></ul>
-          <div class="logbox">
-            <h2>Log</h2>
-            <ol id="log"></ol>
-          </div>
-          <p class="hint">Move any time before or after acting. Click a highlighted cell. Hover an ability target to preview its area. Dead units keep their cell: you can cross it, not stop on it.</p>
-
-        </aside>
-      </div>
-    </main>
+    <main id="tactical-root"></main>
     <script type="module" src="./tactical-battle.ts"></script>
   </body>
 </html>

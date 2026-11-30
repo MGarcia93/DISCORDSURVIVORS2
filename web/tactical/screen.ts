@@ -1,0 +1,1027 @@
+/**
+ * Reusable tactical battle presentation (W8/W9).
+ *
+ * Rendering and input only: every rule change goes through the injected command submit, so the same
+ * component serves the standalone demo and a campaign encounter. The host owns the element; the
+ * screen owns one presentation lifetime and never queries document-wide element IDs.
+ */
+import type { Cell } from '../../src/combat/board.js';
+import { tileAt } from '../../src/combat/board.js';
+import type { ConditionResult } from '../../src/combat/conditionCombat.js';
+import type { TacticalSession } from '../../src/combat/tacticalSession.js';
+import { reachableMoves, type ReachableMove } from '../../src/combat/movement.js';
+import { previewTacticalAbility, tacticalTargetableCells } from '../../src/combat/tacticalTurn.js';
+import type { AttackResolution } from '../../src/combat/resolveAttack.js';
+import type { BattleFact } from '../../src/presentation/battleFacts.js';
+import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
+import { SPRITE_STATES, spriteArt, type SpriteState } from '../sprites.js';
+import { portraitSource } from '../portraits.js';
+import './screen.css';
+
+type Snapshot = TacticalSession['snapshot'];
+type Mode = 'idle' | 'move' | 'target' | 'over' | 'busy';
+
+export interface TacticalTurnResult {
+  readonly view: TacticalBattleView;
+  /** Facts of this command, when the driver can expose them; they only drive feedback. */
+  readonly facts?: readonly BattleFact[];
+}
+export type TacticalSubmit = (command: TacticalCommand) =>
+  ConditionResult<TacticalTurnResult> | Promise<ConditionResult<TacticalTurnResult>>;
+export interface TacticalScreenOptions {
+  readonly host: HTMLElement;
+  readonly initial: TacticalBattleView;
+  readonly submit: TacticalSubmit;
+  readonly restart?: () => void;
+}
+export interface TacticalScreen {
+  readonly update: (view: TacticalBattleView) => void;
+  readonly dispose: () => void;
+}
+
+interface DiceMark {
+  readonly kind: 'dice' | 'plate';
+  readonly x: number; readonly y: number; readonly roll: number; readonly bonus: number;
+  readonly total: number; readonly label: string; readonly result: string; readonly color: string;
+  readonly start: number;
+}
+interface MoveAnim {
+  readonly unitId: string; readonly path: readonly Cell[]; readonly start: number;
+  readonly step: number; readonly move: number;
+}
+interface Vfx {
+  readonly kind: 'slash' | 'bolt' | 'burst' | 'heal';
+  readonly from: { x: number; y: number } | null; readonly to: { x: number; y: number };
+  readonly start: number; readonly duration: number; readonly color: string;
+}
+interface HitMark { readonly unitId: string; readonly start: number }
+
+const VIEW_W = 980;
+const VIEW_H = 600;
+const TILE_W = 104;
+const TILE_H = 52;
+const LEVEL_H = 30;
+const ORIGIN_X = VIEW_W / 2;
+const ORIGIN_Y = 168;
+const SPRITE_SCALE = 0.78;
+const SPRITE_W = 135 * SPRITE_SCALE;
+const SPRITE_H = 95 * SPRITE_SCALE;
+const DICE_LIFE = 2600;
+const DICE_ROLL = 420;
+const ENEMY_COLORS = ['#c0605a', '#8f6bb5'];
+const ABILITY_COLORS: Record<string, string> = {
+  sword: '#ff7b6b', bow: '#f0d08a', fireball: '#ff9a3c', heal: '#7fe0a8', claw: '#ff7b6b', spit: '#b98cff',
+};
+const WALK_STEP = 176;
+const WALK_MOVE = 122;
+
+const MARKUP = `
+<div class="tactical-shell">
+  <header class="tactical-topbar">
+    <span class="tactical-tag">Tactical battle</span>
+    <span class="tactical-turn" id="turn" data-ref="turn">Advancing turn</span>
+    <span class="tactical-message" data-ref="message" role="status"></span>
+    <button type="button" class="tactical-restart" id="restart" data-ref="restart" hidden>Restart</button>
+  </header>
+  <div class="tactical-stage">
+    <div class="tactical-board-wrap">
+      <canvas id="board" data-ref="board" aria-label="Isometric tactical battle board"></canvas>
+      <div class="tactical-menu" id="battle-menu" data-ref="battle-menu" hidden>
+        <header class="tactical-menu-head" id="menu-head" data-ref="menu-head">Menu</header>
+        <div class="tactical-actions" id="actions" data-ref="actions"></div>
+      </div>
+      <div class="tactical-unit-card" id="unit-card" data-ref="unit-card" hidden>
+        <img class="tactical-unit-portrait" id="unit-portrait" data-ref="unit-portrait" alt="" />
+        <div class="tactical-unit-copy">
+          <b id="unit-name" data-ref="unit-name"></b>
+          <dl>
+            <div><dt>HP</dt><dd id="unit-hp" data-ref="unit-hp"></dd></div>
+            <div><dt>Move</dt><dd id="unit-move" data-ref="unit-move"></dd></div>
+            <div><dt>Action</dt><dd id="unit-acted" data-ref="unit-acted"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="tactical-banner" id="banner" data-ref="banner" hidden>
+        <h2 id="banner-text" data-ref="banner-text">Victory</h2>
+        <p>Press Restart to play again.</p>
+      </div>
+    </div>
+    <aside class="tactical-panel">
+      <h2>Party</h2>
+      <ul class="tactical-vitals" id="vitals" data-ref="vitals"></ul>
+      <div class="tactical-logbox">
+        <h2>Log</h2>
+        <ol class="tactical-log" id="log" data-ref="log"></ol>
+      </div>
+      <p class="tactical-hint">Move any time before or after acting. Click a highlighted cell. Hover an ability target to preview its area. Dead units keep their cell: you can cross it, not stop on it.</p>
+    </aside>
+  </div>
+</div>`;
+
+const same = (a: Cell, b: Cell): boolean => a.x === b.x && a.y === b.y;
+
+/** One owned presentation lifetime over an injected tactical command driver. */
+export function createTacticalBattleScreen(options: TacticalScreenOptions): TacticalScreen {
+  const lifetime = new AbortController();
+  const root = document.createElement('section');
+  root.className = 'tactical-screen';
+  root.innerHTML = MARKUP;
+  options.host.append(root);
+  const ref = <T extends HTMLElement>(name: string): T => {
+    const node = root.querySelector(`[data-ref="${name}"]`);
+    if (!node) throw new Error(`Missing tactical element: ${name}`);
+    return node as T;
+  };
+
+  const canvas = ref<HTMLCanvasElement>('board');
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D is unavailable');
+  const ctx = context;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = VIEW_W * dpr;
+  canvas.height = VIEW_H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const messageEl = ref<HTMLElement>('message');
+  const turnEl = ref<HTMLElement>('turn');
+  const vitalsEl = ref<HTMLUListElement>('vitals');
+  const actionsEl = ref<HTMLElement>('actions');
+  const logEl = ref<HTMLOListElement>('log');
+  const bannerEl = ref<HTMLElement>('banner');
+  const bannerTextEl = ref<HTMLElement>('banner-text');
+  const battleMenuEl = ref<HTMLElement>('battle-menu');
+  const menuHeadEl = ref<HTMLElement>('menu-head');
+  const unitCardEl = ref<HTMLElement>('unit-card');
+  const unitPortraitEl = ref<HTMLImageElement>('unit-portrait');
+  const unitNameEl = ref<HTMLElement>('unit-name');
+  const unitHpEl = ref<HTMLElement>('unit-hp');
+  const unitMoveEl = ref<HTMLElement>('unit-move');
+  const unitActedEl = ref<HTMLElement>('unit-acted');
+  const restartEl = ref<HTMLButtonElement>('restart');
+  restartEl.hidden = options.restart === undefined;
+  if (options.restart) {
+    restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
+  }
+
+  const sprites = new Map<SpriteState, HTMLImageElement>();
+  for (const state of SPRITE_STATES) {
+    const image = new Image();
+    image.src = spriteArt(state);
+    sprites.set(state, image);
+  }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anim = (ms: number): number => reducedMotion ? 0 : ms;
+
+  let view: TacticalBattleView = options.initial;
+  let session: TacticalSession = options.initial.session;
+  let mode: Mode = view.phase === 'player' ? 'idle' : view.phase === 'finished' ? 'over' : 'busy';
+  let selectedAbility: string | null = null;
+  let menu: 'root' | 'action' | 'items' | 'status' = 'root';
+  let cursor = 0;
+  let menuButtons: HTMLButtonElement[] = [];
+  let hover: Cell | null = null;
+  let moves: readonly ReachableMove[] = [];
+  let targets: readonly Cell[] = [];
+  let area: readonly Cell[] = [];
+  let busy = false;
+  let disposed = false;
+  let frame = 0;
+  let unlockTimer: number | null = null;
+  const marks: DiceMark[] = [];
+  const vfx: Vfx[] = [];
+  const hits: HitMark[] = [];
+  const deadSince = new Map<string, number>();
+  const moveAnims = new Map<string, MoveAnim>();
+  const log: string[] = [];
+
+  const isAlly = (id: string): boolean =>
+    session.snapshot.combat.encounter.combatants.find((actor) => actor.id === id)?.side === 'ally';
+  const actorName = (id: string): string => {
+    const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
+    if (!actor) return id;
+    return session.snapshot.content.actors.find((entry) => entry.id === actor.actorId)?.name ?? id;
+  };
+  const cellOf = (id: string): Cell => session.snapshot.board.units.find((unit) => unit.id === id)?.cell ?? { x: 0, y: 0 };
+  const activeId = (): string | null => session.snapshot.combat.turn?.actorId ?? null;
+
+  function project(cell: Cell): { x: number; y: number } {
+    const elevation = tileAt(session.snapshot.board, cell)?.elevation ?? 0;
+    return {
+      x: ORIGIN_X + (cell.x - cell.y) * (TILE_W / 2),
+      y: ORIGIN_Y + (cell.x + cell.y) * (TILE_H / 2) - elevation * LEVEL_H,
+    };
+  }
+  function diamond(cell: Cell): { x: number; y: number }[] {
+    const center = project(cell);
+    return [
+      { x: center.x, y: center.y - TILE_H / 2 },
+      { x: center.x + TILE_W / 2, y: center.y },
+      { x: center.x, y: center.y + TILE_H / 2 },
+      { x: center.x - TILE_W / 2, y: center.y },
+    ];
+  }
+  function pointInDiamond(point: { x: number; y: number }, cell: Cell): boolean {
+    const center = project(cell);
+    return Math.abs(point.x - center.x) / (TILE_W / 2) + Math.abs(point.y - center.y) / (TILE_H / 2) <= 1;
+  }
+  function sortedCells(): Cell[] {
+    return [...session.snapshot.board.tiles]
+      .sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y) || a.elevation - b.elevation)
+      .map((tile) => tile.cell);
+  }
+  function cellFromEvent(event: PointerEvent | MouseEvent): Cell | null {
+    const bounds = canvas.getBoundingClientRect();
+    const point = { x: (event.clientX - bounds.left) * (VIEW_W / bounds.width),
+      y: (event.clientY - bounds.top) * (VIEW_H / bounds.height) };
+    const cells = sortedCells();
+    for (let index = cells.length - 1; index >= 0; index--) {
+      const cell = cells[index]!;
+      if (pointInDiamond(point, cell)) return cell;
+    }
+    return null;
+  }
+
+  function pushLog(text: string): void {
+    log.push(text);
+    if (log.length > 8) log.splice(0, log.length - 8);
+  }
+  function setMessage(text: string): void {
+    messageEl.textContent = text;
+  }
+  function resetSelection(): void {
+    selectedAbility = null;
+    menu = 'root';
+    cursor = 0;
+    moves = [];
+    targets = [];
+    area = [];
+  }
+  function pathFor(before: Snapshot, unitId: string, target: Cell): readonly Cell[] {
+    const unit = before.board.units.find((entry) => entry.id === unitId);
+    if (!unit) return [target];
+    const actor = before.combat.encounter.combatants.find((entry) => entry.id === unitId);
+    const allowance = actor ? before.content.actors.find((entry) => entry.id === actor.actorId)?.movement?.allowance ?? 0 : 0;
+    const found = reachableMoves({ board: before.board, unitId, remaining: allowance }).find((entry) => same(entry.cell, target));
+    return found?.path ?? [unit.cell, target];
+  }
+
+  interface GroupEntry { readonly targetId: string; readonly attacks: readonly AttackResolution[] }
+  type StrikeAction = Extract<BattleFact, { type: 'action.resolved' }>['action'] & {
+    readonly kind: 'attack' | 'multi-attack';
+    readonly abilityId: string; readonly targetId: string; readonly attacks: readonly AttackResolution[];
+  };
+  const isStrike = (action: Extract<BattleFact, { type: 'action.resolved' }>['action']): action is StrikeAction =>
+    action.kind === 'attack' || action.kind === 'multi-attack';
+  function applyFacts(facts: readonly BattleFact[], start: number): void {
+    const groups = new Map<string, { readonly actorId: string; readonly abilityId: string; readonly entries: GroupEntry[] }>();
+    for (const fact of facts) {
+      if (fact.type !== 'action.resolved') continue;
+      const action = fact.action;
+      if (action.kind === 'pass' || action.kind === 'idle') { pushLog(`${actorName(fact.actorId)} waits`); continue; }
+      if (action.kind === 'rescue') { pushLog(`${actorName(fact.actorId)} rescues ${actorName(action.targetId)}`); continue; }
+      if (action.kind === 'heal') {
+        const point = project(cellOf(action.targetId));
+        vfx.push({ kind: 'heal', from: null, to: point, start, duration: anim(620), color: '#7fe0a8' });
+        marks.push({ kind: 'plate', x: point.x, y: point.y - 108, roll: 0, bonus: 0, total: 0,
+          label: `+${action.healed}`, result: 'CURED', color: '#7fe0a8', start: start + anim(120) });
+        pushLog(`${actorName(fact.actorId)} used ${action.abilityId}`);
+        pushLog(`${actorName(fact.actorId)} → ${actorName(action.targetId)}: +${action.healed} HP`);
+        continue;
+      }
+      if (!isStrike(action)) continue;
+      const key = `${fact.actorId}:${action.abilityId}`;
+      const group = groups.get(key) ?? { actorId: fact.actorId, abilityId: action.abilityId, entries: [] };
+      group.entries.push({ targetId: action.targetId, attacks: action.attacks });
+      groups.set(key, group);
+    }
+    for (const group of groups.values()) {
+      pushLog(`${actorName(group.actorId)} used ${group.abilityId}`);
+      const ability = session.snapshot.content.abilities.find((entry) => entry.id === group.abilityId);
+      const color = ABILITY_COLORS[group.abilityId] ?? '#ffb066';
+      const ranged = (ability?.tactical?.range ?? 1) > 1;
+      const wide = (ability?.tactical?.area.length ?? 1) > 1;
+      const kind = ranged ? (wide ? 'burst' : 'bolt') : 'slash';
+      const from = project(cellOf(group.actorId));
+      const anchors = group.entries.map((entry) => project(cellOf(entry.targetId)));
+      const averageX = anchors.length ? anchors.reduce((sum, point) => sum + point.x, 0) / anchors.length : from.x;
+      const highestY = anchors.length ? Math.min(...anchors.map((point) => point.y)) : from.y;
+      group.entries.forEach((entry, index) => {
+        const targetPoint = project(cellOf(entry.targetId));
+        const anchor = { x: averageX + (index - (group.entries.length - 1) / 2) * 124, y: highestY - 118 };
+        const delay = start + index * anim(70);
+        vfx.push({ kind, from: kind === 'bolt' ? from : null, to: targetPoint, start: delay,
+          duration: anim(kind === 'burst' ? 680 : 460), color });
+        entry.attacks.forEach((attack, attackIndex) => {
+          const at = delay + anim(120) + attackIndex * anim(110);
+          if (attack.hit) hits.push({ unitId: entry.targetId, start: at + anim(140) });
+          marks.push({ kind: 'dice', x: anchor.x, y: anchor.y - attackIndex * 54, roll: attack.naturalRoll,
+            bonus: attack.total - attack.naturalRoll, total: attack.total, label: '',
+            result: attack.critical ? `CRIT -${attack.damage}` : attack.hit ? `HIT -${attack.damage}` : 'MISS',
+            color: attack.hit ? color : '#9d8ab3', start: at });
+          pushLog(`${actorName(group.actorId)} → ${actorName(entry.targetId)}: ${attack.hit ? `${attack.damage} damage` : 'miss'}`);
+        });
+      });
+    }
+    for (const fact of facts) {
+      if (fact.type === 'actor.defeated') pushLog(`${actorName(fact.actorId)} is ${fact.status}`);
+      if (fact.type === 'damage.applied' && fact.cause === 'turn-start') {
+        pushLog(`${actorName(fact.actorId)}: ${fact.amount} start-of-turn damage`);
+      }
+    }
+    if (marks.length > 6) marks.splice(0, marks.length - 6);
+    if (vfx.length > 12) vfx.splice(0, vfx.length - 12);
+  }
+
+  function showInspect(event: string, start: number): void {
+    const match = /inspects (\S+): d20 (\d+) (success|failure)/.exec(event);
+    if (!match) return;
+    const search = session.searches.find((entry) => entry.id === match[1]);
+    const point = project(search?.cell ?? cellOf(activeId() ?? ''));
+    const success = match[3] === 'success';
+    marks.push({ kind: 'plate', x: point.x, y: point.y - 108, roll: 0, bonus: 0, total: 0,
+      label: `d20 ${match[2]}`, result: success ? '+1 POTION' : 'NOTHING',
+      color: success ? '#f0c07a' : '#9d8ab3', start });
+    pushLog(success ? 'Chest: potion found.' : 'Chest: nothing this time.');
+  }
+
+  function finish(view: TacticalBattleView): void {
+    if (view.phase !== 'finished') return;
+    mode = 'over';
+    bannerEl.hidden = false;
+    bannerTextEl.textContent = view.outcome === 'victory' ? 'Victory' : 'Defeat';
+    setMessage(view.outcome === 'victory' ? 'The enemies are down.' : 'The party has fallen.');
+  }
+
+  function applyResult(before: Snapshot, result: TacticalTurnResult, beforeActor: string | null): number {
+    session = result.view.session;
+    view = result.view;
+    let travel = 0;
+    const moved: string[] = [];
+    for (const unit of session.snapshot.board.units) {
+      const previous = before.board.units.find((entry) => entry.id === unit.id);
+      if (!previous || same(previous.cell, unit.cell)) continue;
+      moved.push(unit.id);
+      const existing = moveAnims.get(unit.id);
+      if (existing) { travel = Math.max(travel, existing.step * (existing.path.length - 1)); continue; }
+      const path = pathFor(before, unit.id, unit.cell);
+      moveAnims.set(unit.id, { unitId: unit.id, path, start: performance.now(), step: anim(WALK_STEP), move: anim(WALK_MOVE) });
+      travel = Math.max(travel, anim(WALK_STEP) * (path.length - 1));
+    }
+    for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
+    applyFacts(result.facts ?? [], performance.now() + travel + anim(120));
+    for (const event of view.events) showInspect(event, performance.now() + travel + anim(120));
+    resetSelection();
+    if (view.phase === 'finished') finish(view);
+    else if (view.phase === 'blocked') { mode = 'over'; setMessage(view.error ?? 'Battle blocked'); }
+    else {
+      const nextActor = activeId();
+      const remaining = session.snapshot.movement?.remaining ?? 0;
+      if (nextActor !== beforeActor && nextActor) setMessage(`Turn: ${actorName(nextActor)}. Choose Move or an ability.`);
+      else if (session.snapshot.combat.turn?.acted) setMessage(remaining > 0 ? `Action used. ${remaining} movement left.` : 'Action used.');
+      else setMessage(remaining > 0 ? `Moved. ${remaining} movement left.` : 'Movement spent. The action remains.');
+    }
+    renderAll();
+    return travel;
+  }
+
+  async function act(command: TacticalCommand, path?: readonly Cell[]): Promise<void> {
+    if (disposed || busy || view.phase !== 'player') return;
+    const actorId = activeId();
+    const before = session.snapshot;
+    busy = true;
+    const walking = path && path.length > 1 && actorId !== null;
+    if (walking && actorId) {
+      moveAnims.set(actorId, { unitId: actorId, path, start: performance.now(), step: anim(WALK_STEP), move: anim(WALK_MOVE) });
+    }
+    mode = 'busy';
+    setMessage(walking ? 'Walking...' : 'Resolving...');
+    renderAll();
+    try {
+      const pending = options.submit(command);
+      const result = pending instanceof Promise ? await pending : pending;
+      if (disposed) return;
+      if (!result.ok) {
+        if (actorId) moveAnims.delete(actorId);
+        busy = false;
+        mode = 'idle';
+        setMessage(`${result.error.code}: ${result.error.message}`);
+        renderAll();
+        return;
+      }
+      const travel = applyResult(before, result.value, actorId);
+      if (travel > 0) {
+        const at = session;
+        if (unlockTimer !== null) clearTimeout(unlockTimer);
+        unlockTimer = window.setTimeout(() => {
+          unlockTimer = null;
+          if (disposed || session !== at) return;
+          busy = false;
+          mode = view.phase === 'player' ? 'idle' : 'over';
+          renderAll();
+        }, travel + anim(80));
+      } else {
+        busy = false;
+        mode = view.phase === 'player' ? 'idle' : 'over';
+        renderAll();
+      }
+    } catch (error) {
+      if (disposed) return;
+      if (actorId) moveAnims.delete(actorId);
+      busy = false;
+      mode = 'idle';
+      setMessage(error instanceof Error ? error.message : String(error));
+      renderAll();
+    }
+  }
+
+  function chooseMove(): void {
+    const id = activeId();
+    if (!id || mode === 'over' || busy) return;
+    if (!session.snapshot.movement) return;
+    const remaining = session.snapshot.movement.remaining;
+    if (remaining === 0) { setMessage('No movement left this turn.'); return; }
+    moves = reachableMoves({ board: session.snapshot.board, unitId: id, remaining });
+    mode = 'move';
+    selectedAbility = null;
+    targets = [];
+    area = [];
+    setMessage('Click a highlighted cell to move. Movement can continue after acting.');
+    renderActions();
+  }
+
+  function chooseAbility(abilityId: string): void {
+    const id = activeId();
+    if (!id || mode === 'over' || busy) return;
+    const result = tacticalTargetableCells(session, abilityId);
+    if (!result.ok) { setMessage(result.error.message); return; }
+    selectedAbility = abilityId;
+    menu = 'root';
+    targets = result.value;
+    moves = [];
+    area = [];
+    mode = 'target';
+    setMessage('Click a highlighted cell to aim. Hovering previews the affected area.');
+    renderActions();
+  }
+
+  function usePotion(): void {
+    const id = activeId();
+    if (!id || !isAlly(id)) return;
+    void act({ type: 'item', potionId: 'potion', targetId: id });
+  }
+  function inspect(): void {
+    const id = activeId();
+    if (!id || !isAlly(id)) return;
+    const search = session.searches[0];
+    if (!search) return;
+    void act({ type: 'inspect', locationId: search.id });
+  }
+  function endTurn(): void {
+    if (mode === 'over' || busy) return;
+    void act({ type: 'wait' });
+  }
+
+  function clickCell(cell: Cell): void {
+    if (mode === 'over' || busy || mode === 'busy') return;
+    if (mode === 'move') {
+      const move = moves.find((entry) => same(entry.cell, cell));
+      if (!move) { setMessage('That cell is not reachable with the remaining movement.'); return; }
+      void act({ type: 'move', to: cell }, move.path);
+      return;
+    }
+    if (mode === 'target' && selectedAbility) {
+      if (!targets.some((entry) => same(entry, cell))) { setMessage('That cell is out of range.'); return; }
+      void act({ type: 'ability', abilityId: selectedAbility, aim: cell });
+    }
+  }
+
+  function renderHover(): void {
+    if (mode !== 'target' || !selectedAbility || !hover) { area = []; return; }
+    const preview = previewTacticalAbility(session, selectedAbility, hover);
+    area = preview.ok ? preview.value.cells : [];
+  }
+
+  function renderActions(): void {
+    actionsEl.replaceChildren();
+    menuButtons = [];
+    const id = activeId();
+    const allyTurn = !!id && isAlly(id) && mode === 'idle' && session.snapshot.combat.turn !== null;
+    battleMenuEl.hidden = !allyTurn;
+    if (!allyTurn) return;
+    const actionUsed = session.snapshot.combat.turn?.acted ?? false;
+    const remaining = session.snapshot.movement?.remaining ?? 0;
+    const potions = session.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0;
+    const chest = session.searches[0];
+    const chestSpent = !chest || chest.found || (chest.attempted && !chest.retryOnFailure);
+    menuHeadEl.textContent = 'Menu';
+    const add = (label: string, onClick: () => void,
+      options: { disabled?: boolean; active?: boolean; hint?: string | undefined; title?: string | undefined } = {}) => {
+      const node = document.createElement('button');
+      node.type = 'button';
+      const cursorEl = document.createElement('span');
+      cursorEl.className = 'cursor';
+      cursorEl.textContent = '▶';
+      cursorEl.setAttribute('aria-hidden', 'true');
+      const labelEl = document.createElement('span');
+      labelEl.className = 'label';
+      labelEl.textContent = label;
+      node.append(cursorEl, labelEl);
+      if (options.hint) {
+        const hint = document.createElement('small');
+        hint.textContent = options.hint;
+        node.append(hint);
+      }
+      node.disabled = options.disabled === true;
+      if (options.active) node.dataset.active = 'true';
+      if (options.title) node.title = options.title;
+      node.addEventListener('click', onClick, { signal: lifetime.signal });
+      node.addEventListener('mouseenter', () => {
+        cursor = menuButtons.indexOf(node);
+        paintCursor();
+      }, { signal: lifetime.signal });
+      actionsEl.append(node);
+      menuButtons.push(node);
+    };
+    if (menu === 'root') {
+      add('Move', chooseMove, { disabled: remaining === 0, active: mode === 'move', hint: `${remaining}` });
+      add('Action', () => { menu = 'action'; cursor = 0; renderActions(); }, { disabled: actionUsed, active: mode === 'target' });
+      add('Wait', endTurn, { title: 'Ends the turn; forfeits the remaining action' });
+      add('Status', () => { menu = 'status'; cursor = 0; renderActions(); });
+    } else if (menu === 'action') {
+      const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
+      for (const abilityId of actor?.abilityIds ?? []) {
+        const ability = session.snapshot.content.abilities.find((entry) => entry.id === abilityId);
+        if (!ability?.tactical) continue;
+        const uses = session.snapshot.uses.find((entry) => entry.actorId === id && entry.abilityId === abilityId)?.remaining;
+        const exhausted = uses === 0;
+        add(ability.name, () => chooseAbility(abilityId), { disabled: actionUsed || exhausted,
+          active: selectedAbility === abilityId, hint: uses === undefined || uses === null ? undefined : String(uses),
+          title: exhausted ? 'No uses left until a rest' : undefined });
+      }
+      add('Items', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || potions === 0, hint: String(potions) });
+      add('Inspect', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
+      add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
+    } else if (menu === 'items') {
+      add('Potion', usePotion, { disabled: actionUsed || potions === 0, hint: `x${potions}`,
+        title: 'Heals the acting character and spends the action' });
+      add('Back', () => { menu = 'action'; cursor = 0; renderActions(); });
+    } else {
+      const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
+      add('HP', () => {}, { hint: `${actor?.hp ?? 0}/${actor?.maxHp ?? 0}`, disabled: true });
+      add('Move', () => {}, { hint: `${remaining}`, disabled: true });
+      add('Action', () => {}, { hint: actionUsed ? 'used' : 'ready', disabled: true });
+      add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
+    }
+    cursor = Math.max(0, Math.min(cursor, menuButtons.length - 1));
+    paintCursor();
+  }
+
+  function paintCursor(): void {
+    menuButtons.forEach((node, index) => {
+      if (index === cursor) node.dataset.cursor = 'true';
+      else delete node.dataset.cursor;
+    });
+  }
+
+  function cancelMode(): void {
+    if (mode === 'target' || mode === 'move') {
+      mode = 'idle';
+      selectedAbility = null;
+      moves = [];
+      targets = [];
+      area = [];
+      setMessage('Cancelled. Choose Move or Action.');
+      renderAll();
+    }
+  }
+
+  function renderVitals(): void {
+    const active = activeId();
+    const activeActor = session.snapshot.combat.encounter.combatants.find((actor) => actor.id === active);
+    unitCardEl.hidden = !activeActor;
+    if (activeActor) {
+      unitNameEl.textContent = actorName(activeActor.id);
+      unitHpEl.textContent = `${activeActor.hp}/${activeActor.maxHp}`;
+      unitMoveEl.textContent = `${session.snapshot.movement?.remaining ?? 0}`;
+      unitActedEl.textContent = session.snapshot.combat.turn?.acted ? 'used' : 'ready';
+      const art = portraitSource(activeActor.side, activeActor.position);
+      if (unitPortraitEl.getAttribute('src') !== art) unitPortraitEl.setAttribute('src', art);
+      unitPortraitEl.alt = `${actorName(activeActor.id)} portrait`;
+    }
+    vitalsEl.replaceChildren();
+    for (const actor of session.snapshot.combat.encounter.combatants) {
+      const item = document.createElement('li');
+      const name = actorName(actor.id);
+      const hp = `${actor.hp}/${actor.maxHp}`;
+      const status = actor.status === 'alive' ? '' : actor.status === 'downed' ? ' · downed' : ' · dead';
+      item.textContent = `${name}: ${hp}${status}`;
+      if (actor.id === activeId()) item.dataset.active = 'true';
+      const cell = cellOf(actor.id);
+      item.dataset.unit = actor.id;
+      item.dataset.hp = String(actor.hp);
+      item.dataset.cell = `${cell.x},${cell.y}`;
+      item.dataset.elevation = String(tileAt(session.snapshot.board, cell)?.elevation ?? 0);
+      vitalsEl.append(item);
+    }
+    const id = activeId();
+    const movement = session.snapshot.movement;
+    turnEl.textContent = id
+      ? `${actorName(id)} · move ${movement?.remaining ?? 0}/${movement?.allowance ?? 0} · ${session.snapshot.combat.turn?.acted ? 'acted' : 'action ready'}`
+      : mode === 'over' ? 'Battle finished' : 'Advancing turn';
+    logEl.replaceChildren();
+    for (const entry of log) {
+      const item = document.createElement('li');
+      item.textContent = entry;
+      logEl.append(item);
+    }
+  }
+
+  function renderAll(): void {
+    renderVitals();
+    renderActions();
+  }
+
+  function drawDiamond(cell: Cell, fill: string, stroke: string | null): void {
+    const points = diamond(cell);
+    ctx.beginPath();
+    points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+  }
+
+  function drawTile(cell: Cell): void {
+    const tile = tileAt(session.snapshot.board, cell);
+    if (!tile) return;
+    const palette = ['#2b1d3e', '#3a2853', '#493465', '#5a4176'][Math.min(tile.elevation, 3)]!;
+    if (tile.elevation > 0) {
+      const drop = tile.elevation * LEVEL_H;
+      const points = diamond(cell);
+      const right = points[1]!;
+      const bottom = points[2]!;
+      const left = points[3]!;
+      ctx.fillStyle = '#1d1329';
+      ctx.beginPath();
+      ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y);
+      ctx.lineTo(bottom.x, bottom.y + drop); ctx.lineTo(left.x, left.y + drop);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#170f22';
+      ctx.beginPath();
+      ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y);
+      ctx.lineTo(right.x, right.y + drop); ctx.lineTo(bottom.x, bottom.y + drop);
+      ctx.closePath(); ctx.fill();
+    }
+    drawDiamond(cell, tile.blocked ? '#241a30' : palette, tile.blocked ? '#6b4f86' : '#1a1027');
+    if (tile.blocked) {
+      const center = project(cell);
+      ctx.strokeStyle = '#8a6ba8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(center.x - 10, center.y - 6); ctx.lineTo(center.x + 10, center.y + 6);
+      ctx.moveTo(center.x + 10, center.y - 6); ctx.lineTo(center.x - 10, center.y + 6);
+      ctx.stroke();
+    }
+  }
+
+  function drawHighlights(): void {
+    for (const move of moves) drawDiamond(move.cell, 'rgba(96,170,255,0.22)', 'rgba(140,200,255,0.7)');
+    for (const target of targets) drawDiamond(target, 'rgba(255,96,96,0.16)', 'rgba(255,140,140,0.6)');
+    for (const cell of area) drawDiamond(cell, 'rgba(255,176,80,0.34)', 'rgba(255,200,120,0.9)');
+    if (hover && mode !== 'over') drawDiamond(hover, 'rgba(255,255,255,0.06)', 'rgba(255,240,200,0.55)');
+  }
+
+  function drawEnemy(point: { x: number; y: number }, index: number, state: 'idle' | 'hurt' | 'dead', alpha: number): void {
+    const body = ENEMY_COLORS[index % ENEMY_COLORS.length]!;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath(); ctx.ellipse(point.x, point.y + 3, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = state === 'hurt' ? '#ffd0c0' : body;
+    ctx.beginPath(); ctx.arc(point.x, point.y - 18, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#1c1127'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#ffe9b0';
+    ctx.beginPath(); ctx.arc(point.x - 5, point.y - 21, 2.4, 0, Math.PI * 2); ctx.arc(point.x + 5, point.y - 21, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  /** Step per orthogonal cell: arrives, rests briefly, then starts the next cell. */
+  function walkProgress(unitId: string, cell: Cell, now: number): { x: number; y: number; moving: boolean; phase: number; index: number } {
+    const idle = { ...project(cell), moving: false, phase: 1, index: 0 };
+    const anim = moveAnims.get(unitId);
+    if (!anim || anim.path.length < 2 || anim.step === 0) return idle;
+    const age = now - anim.start;
+    if (age <= 0) return { ...project(anim.path[0]!), moving: true, phase: 0, index: 0 };
+    const total = anim.step * (anim.path.length - 1);
+    if (age >= total) { moveAnims.delete(unitId); return idle; }
+    const index = Math.min(Math.floor(age / anim.step), anim.path.length - 2);
+    const local = age - index * anim.step;
+    const phase = anim.move <= 0 ? 1 : Math.min(1, local / anim.move);
+    const eased = phase * phase * (3 - 2 * phase);
+    const a = project(anim.path[index]!);
+    const b = project(anim.path[index + 1]!);
+    return { x: a.x + (b.x - a.x) * eased, y: a.y + (b.y - a.y) * eased, moving: true, phase, index };
+  }
+
+  function recentlyHit(unitId: string, now: number): boolean {
+    return hits.some((hit) => hit.unitId === unitId && now - hit.start >= 0 && now - hit.start < 260);
+  }
+
+  function deathAlpha(unitId: string, now: number): number {
+    if (reducedMotion) return 0.45;
+    if (!deadSince.has(unitId)) deadSince.set(unitId, now);
+    return 1 - 0.55 * Math.min(1, (now - deadSince.get(unitId)!) / 380);
+  }
+
+  function drawHitFlash(point: { x: number; y: number }): void {
+    const glow = ctx.createRadialGradient(point.x, point.y - 20, 2, point.x, point.y - 20, 34);
+    glow.addColorStop(0, 'rgba(255,120,100,0.55)');
+    glow.addColorStop(1, 'rgba(255,120,100,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(point.x, point.y - 20, 34, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function drawStepDust(index: number): void {
+    for (const anim of moveAnims.values()) {
+      if (anim.path.length < 2) continue;
+      const cell = anim.path[Math.max(0, Math.min(index, anim.path.length - 2))]!;
+      const point = project(cell);
+      ctx.fillStyle = 'rgba(200,180,150,0.20)';
+      ctx.beginPath();
+      ctx.ellipse(point.x, point.y + 2, 15, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawUnits(now: number): void {
+    const units = [...session.snapshot.board.units]
+      .sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
+    for (const unit of units) {
+      const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === unit.id);
+      if (!actor) continue;
+      const walk = walkProgress(unit.id, unit.cell, now);
+      const center = { x: walk.x, y: walk.y };
+      const bob = walk.moving ? -Math.abs(Math.sin(walk.phase * Math.PI)) * 3.4 : 0;
+      const spritePoint = { x: center.x, y: center.y + bob };
+      const hit = recentlyHit(unit.id, now);
+      if (walk.moving) drawStepDust(walk.index);
+      if (actor.side === 'enemy') {
+        const alpha = actor.status === 'dead' ? deathAlpha(unit.id, now) : 1;
+        drawEnemy(spritePoint, session.snapshot.board.units.findIndex((entry) => entry.id === unit.id),
+          actor.status === 'dead' ? 'dead' : hit ? 'hurt' : 'idle', alpha);
+        if (hit) drawHitFlash(center);
+      } else {
+        const active = activeId() === unit.id && mode !== 'over';
+        const state: SpriteState = actor.status === 'dead' ? 'dead'
+          : actor.status === 'downed' || hit ? 'hurt' : active ? 'selected' : 'idle';
+        const image = sprites.get(state);
+        const alpha = actor.status === 'dead' ? deathAlpha(unit.id, now) : 1;
+        if (image) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = 'rgba(0,0,0,0.35)';
+          ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 22, 9, 0, 0, Math.PI * 2); ctx.fill();
+          if (image.complete) ctx.drawImage(image, spritePoint.x - SPRITE_W / 2, spritePoint.y - SPRITE_H + 8, SPRITE_W, SPRITE_H);
+          ctx.restore();
+        }
+        if (hit) drawHitFlash(center);
+        if (active) {
+          ctx.strokeStyle = '#f0c07a'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 26, 12, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+      if (actor.status === 'alive') drawHpBar(center, actor.hp, actor.maxHp, actor.side === 'enemy' ? 40 : SPRITE_H + 2);
+      else if (actor.status === 'downed') {
+        ctx.fillStyle = '#c9a2a2'; ctx.font = 'bold 11px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText('DOWN', center.x, center.y - 44);
+      }
+    }
+  }
+
+  function drawHpBar(center: { x: number; y: number }, hp: number, maxHp: number, offset: number): void {
+    const width = 36;
+    const x = center.x - width / 2;
+    const y = center.y - offset;
+    ctx.fillStyle = 'rgba(10,6,16,0.85)';
+    ctx.fillRect(x - 1, y - 1, width + 2, 6);
+    ctx.fillStyle = hp * 3 <= maxHp ? '#e06060' : hp * 3 <= maxHp * 2 ? '#e0b060' : '#6fd08a';
+    ctx.fillRect(x, y, width * Math.max(0, hp) / maxHp, 4);
+  }
+
+  function drawVfx(now: number): void {
+    for (let index = vfx.length - 1; index >= 0; index--) {
+      const effect = vfx[index]!;
+      const age = now - effect.start;
+      if (age < 0) continue;
+      if (age > effect.duration) { vfx.splice(index, 1); continue; }
+      const progress = effect.duration === 0 ? 1 : Math.min(1, age / effect.duration);
+      ctx.save();
+      if (effect.kind === 'bolt' && effect.from) {
+        const x = effect.from.x + (effect.to.x - effect.from.x) * progress;
+        const y = effect.from.y - 22 + (effect.to.y - 22 - (effect.from.y - 22)) * progress;
+        ctx.globalAlpha = 0.35;
+        ctx.strokeStyle = effect.color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(effect.from.x, effect.from.y - 24); ctx.lineTo(x, y); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = effect.color;
+        ctx.shadowColor = effect.color; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      } else if (effect.kind === 'slash') {
+        ctx.globalAlpha = 1 - progress;
+        ctx.translate(effect.to.x, effect.to.y - 26);
+        ctx.rotate(-0.8 + progress * 1.6);
+        ctx.strokeStyle = effect.color; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(0, 0, 26, -0.9, 0.9); ctx.stroke();
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 33, -0.6, 0.6); ctx.stroke();
+      } else if (effect.kind === 'burst') {
+        const radius = 8 + progress * 30;
+        ctx.globalAlpha = 1 - progress;
+        ctx.strokeStyle = effect.color; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(effect.to.x, effect.to.y - 18, radius, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 2;
+        for (let ray = 0; ray < 6; ray++) {
+          const angle = (Math.PI / 3) * ray + progress;
+          ctx.beginPath();
+          ctx.moveTo(effect.to.x + Math.cos(angle) * radius, effect.to.y - 18 + Math.sin(angle) * radius);
+          ctx.lineTo(effect.to.x + Math.cos(angle) * (radius + 12), effect.to.y - 18 + Math.sin(angle) * (radius + 12));
+          ctx.stroke();
+        }
+        ctx.fillStyle = effect.color;
+        ctx.globalAlpha = (1 - progress) * 0.5;
+        ctx.beginPath(); ctx.arc(effect.to.x, effect.to.y - 18, radius * 0.55, 0, Math.PI * 2); ctx.fill();
+      } else if (effect.kind === 'heal') {
+        for (let spark = 0; spark < 3; spark++) {
+          const rise = progress * 42 + spark * 9;
+          const drift = Math.sin(progress * 6 + spark) * 8;
+          ctx.globalAlpha = (1 - progress) * 0.9;
+          ctx.fillStyle = effect.color;
+          ctx.beginPath();
+          ctx.arc(effect.to.x + drift, effect.to.y - 12 - rise, 4 - spark * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawMarks(now: number): void {
+    for (let index = marks.length - 1; index >= 0; index--) {
+      const mark = marks[index]!;
+      const age = now - mark.start;
+      if (age < 0) continue;
+      if (age > DICE_LIFE) { marks.splice(index, 1); continue; }
+      const alpha = age > DICE_LIFE - 450 ? Math.max(0, (DICE_LIFE - age) / 450) : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (mark.kind === 'dice') {
+        const rolling = age < DICE_ROLL;
+        const settle = Math.min(1, Math.max(0, (age - DICE_ROLL) / 170));
+        const shown = rolling ? 1 + Math.floor(Math.random() * 20) : mark.roll;
+        const radius = 27 + (rolling ? Math.sin(age / 45) * 1.6 : (1 - settle) * 6);
+        const rotation = rolling ? Math.sin(age / 35) * 0.2 : Math.sin(settle * Math.PI) * 0.16;
+        ctx.translate(mark.x, mark.y);
+        ctx.rotate(rotation);
+        ctx.shadowColor = mark.color;
+        ctx.shadowBlur = rolling ? 12 : 22;
+        const points: [number, number][] = [];
+        for (let point = 0; point < 6; point++) {
+          const angle = -Math.PI / 2 + (Math.PI / 3) * point;
+          points.push([Math.cos(angle) * radius, Math.sin(angle) * radius]);
+        }
+        ctx.beginPath();
+        points.forEach(([x, y], point) => point === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+        ctx.closePath();
+        const fill = ctx.createLinearGradient(0, -radius, 0, radius);
+        fill.addColorStop(0, '#3a2458');
+        fill.addColorStop(1, '#170e24');
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = mark.color; ctx.stroke();
+        ctx.shadowBlur = 0;
+        for (let point = 0; point < 6; point++) {
+          const a = points[point]!;
+          const b = points[(point + 1) % 6]!;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.closePath();
+          ctx.fillStyle = point % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.18)';
+          ctx.fill();
+        }
+        ctx.font = `bold ${Math.round(radius * 0.95)}px ui-monospace, monospace`;
+        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(8,4,14,0.95)';
+        ctx.strokeText(String(shown), 0, 1);
+        ctx.fillStyle = '#fff7e6';
+        ctx.fillText(String(shown), 0, 1);
+        ctx.font = 'bold 12px ui-monospace, monospace';
+        ctx.fillStyle = '#e3d4c2';
+        ctx.fillText(rolling ? `d20 + ${mark.bonus}` : `d20 ${mark.roll} + ${mark.bonus} = ${mark.total}`, 0, -radius - 14);
+        if (!rolling) {
+          ctx.font = 'bold 13px ui-monospace, monospace';
+          const width = Math.max(52, ctx.measureText(mark.result).width + 18);
+          ctx.fillStyle = 'rgba(12,7,20,0.92)';
+          ctx.strokeStyle = mark.color; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-width / 2, radius + 4, width, 22, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = mark.color;
+          ctx.fillText(mark.result, 0, radius + 15);
+        }
+      } else {
+        ctx.fillStyle = 'rgba(12,7,20,0.92)';
+        ctx.strokeStyle = mark.color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(mark.x - 54, mark.y - 26, 108, 48, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f5ead9'; ctx.font = 'bold 13px ui-monospace, monospace';
+        ctx.fillText(mark.label, mark.x, mark.y - 8);
+        ctx.fillStyle = mark.color; ctx.font = 'bold 12px ui-monospace, monospace';
+        ctx.fillText(mark.result, mark.x, mark.y + 10);
+      }
+      ctx.restore();
+    }
+  }
+
+  function draw(now: number): void {
+    if (disposed) return;
+    ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+    const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+    sky.addColorStop(0, '#241735');
+    sky.addColorStop(1, '#0b0712');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    for (const cell of sortedCells()) drawTile(cell);
+    drawHighlights();
+    drawUnits(now);
+    drawVfx(now);
+    drawMarks(now);
+    for (let index = hits.length - 1; index >= 0; index--) {
+      if (now - hits[index]!.start > 600) hits.splice(index, 1);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (disposed) return;
+    if (!battleMenuEl.hidden) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const delta = event.key === 'ArrowDown' ? 1 : -1;
+        cursor = (cursor + delta + menuButtons.length) % menuButtons.length;
+        paintCursor();
+        return;
+      }
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        menuButtons[cursor]?.click();
+        return;
+      }
+    }
+    if (event.key === 'Escape' || event.key === 'Backspace') {
+      event.preventDefault();
+      if (!battleMenuEl.hidden && menu === 'items') { menu = 'action'; cursor = 0; renderActions(); return; }
+      if (!battleMenuEl.hidden && menu === 'status') { menu = 'root'; cursor = 0; renderActions(); return; }
+      if (!battleMenuEl.hidden && menu === 'action') { menu = 'root'; cursor = 0; renderActions(); return; }
+      cancelMode();
+    }
+  }, { signal: lifetime.signal });
+  canvas.addEventListener('contextmenu', (event) => { event.preventDefault(); cancelMode(); }, { signal: lifetime.signal });
+  canvas.addEventListener('pointermove', (event) => {
+    hover = cellFromEvent(event);
+    renderHover();
+  }, { signal: lifetime.signal });
+  canvas.addEventListener('pointerleave', () => { hover = null; area = []; }, { signal: lifetime.signal });
+  canvas.addEventListener('click', (event) => {
+    const cell = cellFromEvent(event);
+    if (cell) clickCell(cell);
+  }, { signal: lifetime.signal });
+
+  function appendEvents(events: readonly string[]): void {
+    for (const event of events) {
+      const inspect = /inspects (\S+): d20 (\d+) (success|failure)/.exec(event);
+      if (inspect) showInspect(event, performance.now());
+      else pushLog(event);
+    }
+  }
+
+  appendEvents(view.events);
+  finish(view);
+  if (view.phase === 'blocked' && view.error) setMessage(view.error);
+  renderAll();
+  frame = requestAnimationFrame(draw);
+
+  return {
+    update(next: TacticalBattleView): void {
+      if (disposed) return;
+      view = next;
+      session = next.session;
+      resetSelection();
+      mode = next.phase === 'player' ? 'idle' : next.phase === 'finished' ? 'over' : 'busy';
+      finish(view);
+      renderAll();
+    },
+    dispose(): void {
+      if (disposed) return;
+      disposed = true;
+      lifetime.abort();
+      if (frame) cancelAnimationFrame(frame);
+      if (unlockTimer !== null) clearTimeout(unlockTimer);
+      root.remove();
+    },
+  };
+}
