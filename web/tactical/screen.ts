@@ -841,9 +841,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const width = height * (image.naturalWidth / Math.max(1, image.naturalHeight));
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.translate(feet.x, feet.y + 4);
+    ctx.imageSmoothingEnabled = false;
+    ctx.translate(Math.round(feet.x), Math.round(feet.y + 4));
     ctx.rotate(tilt);
-    ctx.drawImage(image, -width / 2, -height, width, height);
+    ctx.drawImage(image, Math.round(-width / 2), Math.round(-height), Math.round(width), Math.round(height));
     ctx.restore();
   }
 
