@@ -7,7 +7,7 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
   background: radial-gradient(circle at 50% 0%, #241735 0%, #0b0712 62%);
   color: #f2e6d6;
   font-family: system-ui, sans-serif;
@@ -16,7 +16,7 @@
 .tactical-screen *,
 .tactical-screen *::before,
 .tactical-screen *::after { box-sizing: border-box; }
-.tactical-shell { max-width: none; margin: 0; padding: 10px 12px 12px; }
+.tactical-shell { max-width: none; margin: 0; padding: 10px 12px 12px; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 .tactical-topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
 .tactical-tag {
   font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tactical-ink);
@@ -30,9 +30,9 @@
 }
 .tactical-restart:hover { background: #3a2452; border-color: var(--tactical-gold); }
 .tactical-restart[hidden] { display: none; }
-.tactical-stage { position: relative; display: block; }
+.tactical-stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
 .tactical-board-wrap {
-  position: relative; flex: 1 1 auto; min-width: 0; height: calc(100dvh - 96px);
+  position: relative; flex: 1 1 auto; min-width: 0; height: 100%;
   display: flex; align-items: center; justify-content: center;
   border: 3px solid var(--tactical-copper);
   border-radius: 6px; background: linear-gradient(180deg, #241735 0%, #0b0712 100%); box-shadow: 0 0 0 2px #2c1d3d inset, 0 14px 40px rgba(0,0,0,0.5);
@@ -50,14 +50,14 @@
 }
 .tactical-banner p { margin: 0; color: #cdbce0; font-size: 13px; }
 .tactical-panel {
-  position: absolute; top: 12px; right: 12px; width: 258px; z-index: 4;
-  max-height: calc(100% - 24px); overflow: auto; pointer-events: none;
+  position: fixed; top: 70px; right: 16px; width: 258px; z-index: 6;
+  max-height: calc(100dvh - 90px); overflow: auto; pointer-events: none;
   border: 3px solid var(--tactical-copper); border-radius: 6px;
-  background: linear-gradient(160deg, #241533, #140d1f); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset;
+  background: rgba(25, 17, 38, 0.82); backdrop-filter: blur(3px); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset;
 }
 .tactical-panel h2 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tactical-gold); }
 .tactical-menu {
-  position: absolute; right: 12px; bottom: 12px; width: 178px; padding: 0 0 4px; border-radius: 3px;
+  position: fixed; right: 16px; bottom: 16px; width: 178px; z-index: 6; padding: 0 0 4px; border-radius: 3px;
   background: linear-gradient(180deg, rgba(52, 46, 120, 0.9), rgba(30, 24, 78, 0.9));
   border: 2px solid #c9a06a; box-shadow: 0 0 0 1px rgba(20,12,32,0.9) inset, 0 8px 22px rgba(0,0,0,0.55);
   backdrop-filter: blur(3px); z-index: 3;
@@ -69,7 +69,7 @@
   text-shadow: 0 1px 0 #1a1027;
 }
 .tactical-unit-card {
-  position: absolute; left: 12px; bottom: 12px; display: flex; gap: 9px; align-items: flex-end;
+  position: fixed; left: 16px; bottom: 16px; display: flex; gap: 9px; align-items: flex-end; z-index: 6;
   padding: 7px 10px 7px 7px; border-radius: 3px; background: rgba(14, 9, 24, 0.82);
   border: 2px solid #c9a06a; box-shadow: 0 8px 22px rgba(0,0,0,0.5); backdrop-filter: blur(3px); z-index: 3;
 }
@@ -110,9 +110,12 @@
 .tactical-log { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: #bda9d0; }
 .tactical-hint { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #9d8ab3; }
 @media (max-width: 900px) {
-  .tactical-stage { display: flex; flex-direction: column; gap: 12px; }
-  .tactical-panel { position: static; width: auto; max-height: none; }
+  .tactical-panel { position: fixed; top: 60px; right: 8px; width: min(258px, calc(100vw - 16px)); max-height: 40vh; }
 }
+.tactical-screen.hud-hidden .tactical-topbar,
+.tactical-screen.hud-hidden .tactical-panel,
+.tactical-screen.hud-hidden .tactical-menu,
+.tactical-screen.hud-hidden .tactical-unit-card { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tactical-screen * { transition: none !important; animation: none !important; }
 }

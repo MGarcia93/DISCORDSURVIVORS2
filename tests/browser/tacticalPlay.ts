@@ -7,7 +7,7 @@ const VIEW = { w: 980, h: 600, halfW: 66, halfH: 33, level: 34, originX: 490, or
 export function projected(cell: { x: number; y: number }, elevation: number) {
   const baseX = VIEW.originX + (cell.x - cell.y) * VIEW.halfW;
   const baseY = VIEW.originY + (cell.x + cell.y) * VIEW.halfH - elevation * VIEW.level;
-  return { x: VIEW.originX + (baseX - VIEW.originX) * 1.35, y: 300 + (baseY - 300) * 1.35 };
+  return { x: baseX, y: baseY };
 }
 
 export async function clickTacticalCell(page: Page, cell: { x: number; y: number }, elevation = 0) {

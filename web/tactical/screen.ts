@@ -70,7 +70,8 @@ const LEVEL_H = 34;
 const ORIGIN_X = VIEW_W / 2;
 const ORIGIN_Y = 110;
 /** Camera zoom: the board may overflow the viewport instead of shrinking into it. */
-const CAMERA = 1.35;
+const CAMERA_COVER = 1;
+const CAMERA_FIT_MIN = 0.55;
 const FIGURE_H = 160;
 const FIGURE_FEET_OFFSET = 10;
 const ENEMY_FIGURE_H = 160;
@@ -91,6 +92,7 @@ const MARKUP = `
     <span class="tactical-tag">Tactical battle</span>
     <span class="tactical-turn" id="turn" data-ref="turn">Advancing turn</span>
     <span class="tactical-message" data-ref="message" role="status"></span>
+    <button type="button" class="tactical-restart" id="map" data-ref="map">Map</button>
     <button type="button" class="tactical-restart" id="center" data-ref="center">Center</button>
     <button type="button" class="tactical-restart" id="restart" data-ref="restart" hidden>Restart</button>
   </header>
@@ -169,12 +171,29 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const unitActedEl = ref<HTMLElement>('unit-acted');
   const restartEl = ref<HTMLButtonElement>('restart');
   const centerEl = ref<HTMLButtonElement>('center');
+  const mapEl = ref<HTMLButtonElement>('map');
   const panelEl = ref<HTMLElement>('panel');
   restartEl.hidden = options.restart === undefined;
   if (options.restart) {
     restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
   }
   centerEl.addEventListener('click', () => { panX = 0; panY = 0; }, { signal: lifetime.signal });
+  function fitCamera(): number {
+    const board = session.snapshot.board;
+    const span = (board.width + board.height - 2) / 2;
+    const width = span * TILE_W + TILE_W;
+    const maxElevation = board.tiles.reduce((max, tile) => Math.max(max, tile.elevation), 0);
+    const height = span * TILE_H + TILE_H + maxElevation * LEVEL_H;
+    return Math.max(CAMERA_FIT_MIN, Math.min(VIEW_W / width, VIEW_H / height));
+  }
+  function toggleHud(): void {
+    hudHidden = !hudHidden;
+    root.classList.toggle('hud-hidden', hudHidden);
+    camera = hudHidden ? fitCamera() : CAMERA_COVER;
+    panX = 0; panY = 0;
+    renderAll();
+  }
+  mapEl.addEventListener('click', toggleHud, { signal: lifetime.signal });
 
   const allySprites = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
   const sheetImages = new Map<string, HTMLImageElement>();
@@ -233,6 +252,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let revealTimer: number | null = null;
   let panX = 0;
   let panY = 0;
+  let camera = CAMERA_COVER;
+  let hudHidden = false;
   let suppressClick = false;
   const marks: DiceMark[] = [];
   const vfx: Vfx[] = [];
@@ -258,11 +279,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const elevation = tileAt(session.snapshot.board, cell)?.elevation ?? 0;
     const baseX = ORIGIN_X + (cell.x - cell.y) * (TILE_W / 2);
     const baseY = ORIGIN_Y + (cell.x + cell.y) * (TILE_H / 2) - elevation * LEVEL_H;
-    return { x: ORIGIN_X + (baseX - ORIGIN_X) * CAMERA + panX, y: VIEW_H / 2 + (baseY - VIEW_H / 2) * CAMERA + panY };
+    return { x: ORIGIN_X + (baseX - ORIGIN_X) * camera + panX, y: VIEW_H / 2 + (baseY - VIEW_H / 2) * camera + panY };
   }
   function diamond(cell: Cell): { x: number; y: number }[] {
     const center = project(cell);
-    const halfW = (TILE_W / 2) * CAMERA, halfH = (TILE_H / 2) * CAMERA;
+    const halfW = (TILE_W / 2) * camera, halfH = (TILE_H / 2) * camera;
     return [
       { x: center.x, y: center.y - halfH },
       { x: center.x + halfW, y: center.y },
@@ -272,8 +293,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
   function pointInDiamond(point: { x: number; y: number }, cell: Cell): boolean {
     const center = project(cell);
-    return Math.abs(point.x - center.x) / ((TILE_W / 2) * CAMERA)
-      + Math.abs(point.y - center.y) / ((TILE_H / 2) * CAMERA) <= 1;
+    return Math.abs(point.x - center.x) / ((TILE_W / 2) * camera)
+      + Math.abs(point.y - center.y) / ((TILE_H / 2) * camera) <= 1;
   }
   function sortedCells(): Cell[] {
     return [...session.snapshot.board.tiles]
@@ -779,7 +800,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (!tile) return;
     const palette = ['#2b1d3e', '#3a2853', '#493465', '#5a4176'][Math.min(tile.elevation, 3)]!;
     if (tile.elevation > 0) {
-      const drop = tile.elevation * LEVEL_H * CAMERA;
+      const drop = tile.elevation * LEVEL_H * camera;
       const points = diamond(cell);
       const right = points[1]!;
       const bottom = points[2]!;
@@ -815,7 +836,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function tintSides(cell: Cell, fill: string): void {
     const elevation = tileElevation(cell);
     if (elevation <= 0) return;
-    const drop = elevation * LEVEL_H * CAMERA;
+    const drop = elevation * LEVEL_H * camera;
     const points = diamond(cell);
     const right = points[1]!, bottom = points[2]!, left = points[3]!;
     ctx.fillStyle = fill;
@@ -952,12 +973,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     ctx.restore();
   }
 
-  function drawUnits(now: number): void {
-    const units = [...session.snapshot.board.units]
-      .sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
-    for (const unit of units) {
+  function drawUnit(unit: { id: string; cell: Cell; maxStep: number }, now: number): void {
       const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === unit.id);
-      if (!actor) continue;
+      if (!actor) return;
       const walk = walkProgress(unit.id, unit.cell, now);
       const gait = walk.moving ? Math.sin(walk.phase * Math.PI) : 0;
       const bob = walk.moving ? -Math.abs(gait) * 4 : 0;
@@ -997,7 +1015,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
           const rect = frameRect(map, index!);
-          const scale = 0.52 * CAMERA;
+          const scale = 0.52 * camera;
           if (!facing.has(unit.id)) facing.set(unit.id, -1);
           const flip = facing.get(unit.id) ?? -1;
           const anchorX = map.anchorPixels.x * scale;
@@ -1065,7 +1083,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
           const rect = frameRect(map, index!);
-          const scale = 0.52 * CAMERA;
+          const scale = 0.52 * camera;
           if (!facing.has(unit.id)) facing.set(unit.id, 1);
           const flip = facing.get(unit.id) ?? 1;
           const anchorX = map.anchorPixels.x * scale;
@@ -1101,7 +1119,6 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         ctx.fillStyle = '#c9a2a2'; ctx.font = 'bold 11px ui-monospace, monospace'; ctx.textAlign = 'center';
         ctx.fillText('DOWN', center.x, center.y - 44);
       }
-    }
   }
 
   function drawHpBar(center: { x: number; y: number }, hp: number, maxHp: number, offset: number): void {
@@ -1252,9 +1269,17 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     sky.addColorStop(1, '#0b0712');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    for (const cell of sortedCells()) drawTile(cell);
+    const cells = sortedCells();
+    const items: { depth: number; order: number; cell?: Cell; unit?: { id: string; cell: Cell; maxStep: number } }[] = [
+      ...cells.map((cell) => ({ depth: cell.x + cell.y, order: 0, cell })),
+      ...session.snapshot.board.units.map((unit) => ({ depth: unit.cell.x + unit.cell.y, order: 1, unit })),
+    ];
+    items.sort((a, b) => a.depth - b.depth || a.order - b.order);
+    for (const item of items) {
+      if (item.cell) drawTile(item.cell);
+      else if (item.unit) drawUnit(item.unit, now);
+    }
     drawHighlights();
-    drawUnits(now);
     drawVfx(now);
     drawMarks(now);
     for (let index = hits.length - 1; index >= 0; index--) {
@@ -1286,6 +1311,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (event.key === 'ArrowRight') panX -= step;
       if (event.key === 'ArrowUp') panY += step;
       if (event.key === 'ArrowDown') panY -= step;
+      return;
+    }
+    if (event.key === 'Escape' && hudHidden) {
+      event.preventDefault();
+      toggleHud();
       return;
     }
     if (event.key === 'Escape' || event.key === 'Backspace') {
