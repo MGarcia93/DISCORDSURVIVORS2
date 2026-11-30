@@ -692,11 +692,67 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }
 
+  function tileElevation(cell: Cell): number {
+    return tileAt(session.snapshot.board, cell)?.elevation ?? 0;
+  }
+
+  /** Tint the visible side faces of an elevated cell so a highlight never floats over a wall. */
+  function tintSides(cell: Cell, fill: string): void {
+    const elevation = tileElevation(cell);
+    if (elevation <= 0) return;
+    const drop = elevation * LEVEL_H;
+    const points = diamond(cell);
+    const right = points[1]!, bottom = points[2]!, left = points[3]!;
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y);
+    ctx.lineTo(bottom.x, bottom.y + drop); ctx.lineTo(left.x, left.y + drop);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y);
+    ctx.lineTo(right.x, right.y + drop); ctx.lineTo(bottom.x, bottom.y + drop);
+    ctx.closePath(); ctx.fill();
+  }
+
+  /** Reachable cells merge into one tinted region with an outline only on its outer boundary. */
+  function drawMoveRange(): void {
+    if (!moves.length) return;
+    const reachable = new Set(moves.map((move) => `${move.cell.x},${move.cell.y}`));
+    for (const move of moves) {
+      tintSides(move.cell, 'rgba(72,124,200,0.18)');
+      drawDiamond(move.cell, 'rgba(96,170,255,0.16)', null);
+    }
+    ctx.strokeStyle = 'rgba(150,205,255,0.55)';
+    ctx.lineWidth = 1.5;
+    const edge = (a: { x: number; y: number }, b: { x: number; y: number }) => {
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    };
+    for (const move of moves) {
+      const points = diamond(move.cell);
+      const top = points[0]!, right = points[1]!, bottom = points[2]!, left = points[3]!;
+      const elevation = tileElevation(move.cell);
+      const outside = (dx: number, dy: number) => {
+        const x = move.cell.x + dx; const y = move.cell.y + dy;
+        return !reachable.has(`${x},${y}`) || tileElevation({ x, y }) !== elevation;
+      };
+      if (outside(1, 0)) edge(right, bottom);
+      if (outside(-1, 0)) edge(left, top);
+      if (outside(0, 1)) edge(bottom, left);
+      if (outside(0, -1)) edge(top, right);
+    }
+  }
+
   function drawHighlights(): void {
-    for (const move of moves) drawDiamond(move.cell, 'rgba(96,170,255,0.22)', 'rgba(140,200,255,0.7)');
-    for (const target of targets) drawDiamond(target, 'rgba(255,96,96,0.16)', 'rgba(255,140,140,0.6)');
-    for (const cell of area) drawDiamond(cell, 'rgba(255,176,80,0.34)', 'rgba(255,200,120,0.9)');
-    if (hover && mode !== 'over') drawDiamond(hover, 'rgba(255,255,255,0.06)', 'rgba(255,240,200,0.55)');
+    drawMoveRange();
+    for (const target of targets) {
+      tintSides(target, 'rgba(170,60,60,0.14)');
+      drawDiamond(target, 'rgba(255,96,96,0.14)', 'rgba(255,140,140,0.30)');
+    }
+    for (const cell of area) {
+      tintSides(cell, 'rgba(190,110,40,0.18)');
+      drawDiamond(cell, 'rgba(255,176,80,0.24)', 'rgba(255,200,120,0.34)');
+    }
+    if (hover && mode !== 'over') drawDiamond(hover, 'rgba(255,255,255,0.05)', 'rgba(255,240,200,0.30)');
   }
 
   function drawEnemy(point: { x: number; y: number }, index: number, state: 'idle' | 'hurt' | 'dead', alpha: number): void {
