@@ -15,7 +15,7 @@ import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
 import { ALLY_CHARACTERS, characterAt } from '../characters.js';
-import { allySprite, FIGURE_POSES, type FigurePose } from '../battleSprites.js';
+import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import './screen.css';
@@ -67,7 +67,8 @@ const TILE_H = 52;
 const LEVEL_H = 30;
 const ORIGIN_X = VIEW_W / 2;
 const ORIGIN_Y = 168;
-const FIGURE_H = 128;
+const FIGURE_H = 134;
+const FIGURE_FEET_OFFSET = 10;
 const ENEMY_FIGURE_H = 112;
 const DICE_LIFE = 2600;
 const DICE_ROLL = 420;
@@ -166,13 +167,13 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
   }
 
-  const allySprites = new Map<string, Map<FigurePose, HTMLImageElement>>();
+  const allySprites = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
   for (const character of ALLY_CHARACTERS) {
-    const states = new Map<FigurePose, HTMLImageElement>();
-    for (const pose of FIGURE_POSES) {
+    const states = new Map<CharacterSpriteState, HTMLImageElement>();
+    for (const state of CHARACTER_SPRITE_STATES) {
       const image = new Image();
-      image.src = allySprite(character, pose);
-      states.set(pose, image);
+      image.src = characterSprite(character, state);
+      states.set(state, image);
     }
     allySprites.set(character, states);
   }
@@ -870,19 +871,13 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         if (hit) drawHitFlash(center);
       } else {
         const states = allySprites.get(characterAt(actor.position));
-        const pose: FigurePose = walk.moving && !dead
-          ? (walk.index % 2 === 0 ? 'walk1' : 'walk2') : 'idle';
-        const image = states?.get(pose);
-        const active = activeId() === unit.id && mode !== 'over';
+        const state: CharacterSpriteState = dead ? 'idle' : hit ? 'hurt' : activeId() === unit.id && mode !== 'over' ? 'selected' : 'idle';
+        const image = states?.get(state);
         if (image?.complete) {
           drawShadow(center, gait);
-          drawFigure(image, feet, FIGURE_H, alpha, dead ? -1.15 : tilt * 0.4);
+          drawFigure(image, { x: feet.x, y: feet.y + FIGURE_FEET_OFFSET }, FIGURE_H, alpha, dead ? -1.15 : tilt * 0.4);
         }
         if (hit) drawHitFlash(center);
-        if (active) {
-          ctx.strokeStyle = '#f0c07a'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 26, 12, 0, 0, Math.PI * 2); ctx.stroke();
-        }
       }
       if (actor.status === 'alive') {
         drawHpBar(center, actor.hp, actor.maxHp, actor.side === 'enemy' ? ENEMY_FIGURE_H + 6 : FIGURE_H + 6);

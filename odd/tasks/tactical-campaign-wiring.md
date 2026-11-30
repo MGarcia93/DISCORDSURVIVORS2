@@ -56,3 +56,6 @@ procedural figures, and walking uses a lift/lean/dust gait with feet-anchored sh
 L6. User asked for SVG sprites with separate parts, at the reference level. Added `web/battleSprites.ts`
 with named groups and generated walk poses; honest limit noted: this is a 16-bit stylization, not the
 painted level of the reference cards.
+L7. User pointed out the Maxi combat set is already SVG and asked for that level. Rebuilt the tracer
+from memory #1439 and generated the four traced sets. Known cleanup: some cell crops still include
+panel rules and the dead pose is fragmented, so the board uses the idle pose rotated for death.
