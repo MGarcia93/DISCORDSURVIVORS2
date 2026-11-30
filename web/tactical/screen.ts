@@ -15,7 +15,8 @@ import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
 import { ALLY_CHARACTERS, characterAt } from '../characters.js';
-import { CHARACTER_SPRITE_STATES, characterSprite, characterWalk, type CharacterSpriteState } from '../characterSprites.js';
+import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
+import { characterSheet } from '../characterSheets.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import './screen.css';
@@ -168,7 +169,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   const allySprites = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
-  const walkSprites = new Map<string, HTMLImageElement[]>();
+  const sheetImages = new Map<string, HTMLImageElement>();
   for (const character of ALLY_CHARACTERS) {
     const states = new Map<CharacterSpriteState, HTMLImageElement>();
     for (const state of CHARACTER_SPRITE_STATES) {
@@ -177,9 +178,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       states.set(state, image);
     }
     allySprites.set(character, states);
-    const walk = characterWalk(character);
-    if (walk) {
-      walkSprites.set(character, walk.map((url) => { const image = new Image(); image.src = url; return image; }));
+    const sheet = characterSheet(character);
+    if (sheet) {
+      const image = new Image();
+      image.src = sheet.image;
+      sheetImages.set(character, image);
     }
   }
   const enemySprites = Array.from({ length: ENEMY_FIGURE_VARIANTS }, (_unused, index) => {
@@ -877,18 +880,42 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         if (hit) drawHitFlash(center);
       } else {
         const character = characterAt(actor.position);
-        const states = allySprites.get(character);
-        const state: CharacterSpriteState = dead ? 'idle' : hit ? 'hurt' : activeId() === unit.id && mode !== 'over' ? 'selected' : 'idle';
-        const walkFrames = walkSprites.get(character);
-        const walkFrame = walkFrames && walk.moving && !dead && !hit
-          ? walkFrames[Math.min(walkFrames.length - 1, Math.floor(walk.phase * walkFrames.length))]
-          : null;
-        const image = walkFrame ?? states?.get(state);
-        if (image?.complete) {
-          drawShadow(center, gait);
-          drawFigure(image, { x: feet.x, y: feet.y + FIGURE_FEET_OFFSET }, FIGURE_H, alpha, dead ? -1.15 : tilt * 0.4);
+        const active = activeId() === unit.id && mode !== 'over';
+        const sheet = characterSheet(character);
+        const sheetImage = sheetImages.get(character);
+        if (sheet && sheetImage?.complete) {
+          const rows = sheet.map.rows;
+          const frames = dead ? rows.dead : hit ? rows.hurt : walk.moving ? rows.walk : rows.idle;
+          const list = frames?.length ? frames : rows.idle ?? [];
+          const index = dead ? Math.min(list.length - 1, 4)
+            : hit ? Math.min(list.length - 1, 1)
+            : walk.moving ? Math.min(list.length - 1, Math.floor(walk.phase * list.length)) : 0;
+          const frame = list[index];
+          if (frame) {
+            const height = 120;
+            const width = height * (frame.w / frame.h);
+            drawShadow(center, gait);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.imageSmoothingEnabled = true;
+            ctx.drawImage(sheetImage, frame.x, frame.y, frame.w, frame.h,
+              Math.round(feet.x - width / 2), Math.round(feet.y + 4 - height), Math.round(width), height);
+            ctx.restore();
+          }
+        } else {
+          const states = allySprites.get(character);
+          const state: CharacterSpriteState = dead ? 'idle' : hit ? 'hurt' : active ? 'selected' : 'idle';
+          const image = states?.get(state);
+          if (image?.complete) {
+            drawShadow(center, gait);
+            drawFigure(image, { x: feet.x, y: feet.y + FIGURE_FEET_OFFSET }, FIGURE_H, alpha, dead ? -1.15 : tilt * 0.4);
+          }
         }
         if (hit) drawHitFlash(center);
+        if (active) {
+          ctx.strokeStyle = '#f0c07a'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 26, 12, 0, 0, Math.PI * 2); ctx.stroke();
+        }
       }
       if (actor.status === 'alive') {
         drawHpBar(center, actor.hp, actor.maxHp, actor.side === 'enemy' ? ENEMY_FIGURE_H + 6 : FIGURE_H + 6);
