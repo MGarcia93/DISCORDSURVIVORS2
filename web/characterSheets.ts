@@ -1,14 +1,27 @@
 /**
  * Sprite-map access for characters shipped as animation sheets with a grid descriptor.
  *
- * The sheet stays a single PNG. `map.json` declares the cell size, column count, anchor and the
- * frame indices of every animation, so drawing is `drawImage(sheet, col*width, row*height, ...)`.
+ * Each character has a front and a back sheet. `map.json` declares the cell size, column count,
+ * anchor and the frame indices of every animation, so drawing is
+ * `drawImage(sheet, col*width, row*height, ...)`.
  */
 import type { CharacterId } from './characters.js';
 import negroSheet from './assets/sprites/negro/sheet.png';
 import negroMap from './assets/sprites/negro/map.json';
 import negroBackSheet from './assets/sprites/negro/back-sheet.png';
 import negroBackMap from './assets/sprites/negro/back-map.json';
+import jhonySheet from './assets/sprites/jhony/sheet.png';
+import jhonyMap from './assets/sprites/jhony/map.json';
+import jhonyBackSheet from './assets/sprites/jhony/back-sheet.png';
+import jhonyBackMap from './assets/sprites/jhony/back-map.json';
+import papasitoSheet from './assets/sprites/papasito/sheet.png';
+import papasitoMap from './assets/sprites/papasito/map.json';
+import papasitoBackSheet from './assets/sprites/papasito/back-sheet.png';
+import papasitoBackMap from './assets/sprites/papasito/back-map.json';
+import papafritaSheet from './assets/sprites/papafrita/sheet.png';
+import papafritaMap from './assets/sprites/papafrita/map.json';
+import papafritaBackSheet from './assets/sprites/papafrita/back-sheet.png';
+import papafritaBackMap from './assets/sprites/papafrita/back-map.json';
 
 export interface SpriteAnimation {
   readonly row: number;
@@ -38,13 +51,19 @@ export interface SpriteRect {
   readonly h: number;
 }
 
-const SHEETS: Partial<Record<CharacterId, CharacterSheet>> = {
+const SHEETS: Record<CharacterId, CharacterSheet> = {
   negro: { image: negroSheet, map: negroMap as SpriteSheetMap,
     back: { image: negroBackSheet, map: negroBackMap as SpriteSheetMap } },
+  jhony: { image: jhonySheet, map: jhonyMap as SpriteSheetMap,
+    back: { image: jhonyBackSheet, map: jhonyBackMap as SpriteSheetMap } },
+  papasito: { image: papasitoSheet, map: papasitoMap as SpriteSheetMap,
+    back: { image: papasitoBackSheet, map: papasitoBackMap as SpriteSheetMap } },
+  papafrita: { image: papafritaSheet, map: papafritaMap as SpriteSheetMap,
+    back: { image: papafritaBackSheet, map: papafritaBackMap as SpriteSheetMap } },
 };
 
-export function characterSheet(character: CharacterId): CharacterSheet | null {
-  return SHEETS[character] ?? null;
+export function characterSheet(character: CharacterId): CharacterSheet {
+  return SHEETS[character];
 }
 
 /** Frame rectangle from its global index: `x = (i % columns) * width`, `y = floor(i / columns) * height`. */

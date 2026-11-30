@@ -7,8 +7,7 @@ import { characterSheet, frameRect } from '../web/characterSheets.js';
 describe('sprite-map sheets', () => {
   it('maps Negro to the supplied grid descriptor and animation indices', () => {
     const sheet = characterSheet('negro');
-    expect(sheet).not.toBeNull();
-    const map = sheet!.map;
+    const map = characterSheet('negro').map;
     expect(map.frameWidth).toBe(256);
     expect(map.frameHeight).toBe(224);
     expect(map.columns).toBe(8);
@@ -21,8 +20,8 @@ describe('sprite-map sheets', () => {
     expect(map.animations.death?.indices).toHaveLength(6);
     expect(frameRect(map, 8)).toEqual({ x: 0, y: 224, w: 256, h: 224 });
     expect(frameRect(map, 45)).toEqual({ x: 1280, y: 1120, w: 256, h: 224 });
-    expect(sheet!.back?.map.animations.walk?.indices).toHaveLength(8);
-    expect(sheet!.back?.map.animations.idle?.indices).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(characterSheet('negro').back?.map.animations.walk?.indices).toHaveLength(8);
+    expect(characterSheet('negro').back?.map.animations.idle?.indices).toEqual([0, 1, 2, 3, 4, 5]);
   });
 
   it('ships the original grid PNG', () => {
@@ -30,9 +29,12 @@ describe('sprite-map sheets', () => {
     expect(png.subarray(1, 4).toString()).toBe('PNG');
   });
 
-  it('leaves characters without a sheet on the traced fallback', () => {
-    for (const character of ALLY_CHARACTERS.filter((id) => id !== 'negro')) {
-      expect(characterSheet(character)).toBeNull();
+  it('ships a front and back sheet for every approved character', () => {
+    for (const character of ALLY_CHARACTERS) {
+      const sheet = characterSheet(character);
+      expect(sheet.map.frameWidth).toBe(256);
+      expect(sheet.map.animations.walk?.indices).toHaveLength(8);
+      expect(sheet.back?.map.animations.walk?.indices).toHaveLength(8);
     }
   });
 });
