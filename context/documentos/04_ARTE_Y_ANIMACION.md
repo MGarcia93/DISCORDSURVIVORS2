@@ -2,7 +2,7 @@
 
 ## Estilo aprobado como dirección
 
-**Pixel art 2D más detallado que el primer Discord Survivors**, caricaturesco y reconocible, en lugar de adoptar la pintura oscura de *Darkest Dungeon*. En combate lateral, personajes relativamente grandes, fuertes siluetas y equipamiento de D&D. UI de pergamino/dark fantasy, violetas, bronces y contrastes cálidos en las hojas recientes; el UI todavía puede cambiar.
+**Pixel art 2D más detallado que el primer Discord Survivors**, caricaturesco y reconocible, en lugar de adoptar la pintura oscura de *Darkest Dungeon*. En el combate táctico isométrico, sprites compactos y legibles sobre la casilla, con siluetas fuertes, estados claros y equipamiento de D&D. UI de pergamino/dark fantasy, violetas, bronces y contrastes cálidos en las hojas recientes; el UI todavía puede cambiar.
 
 **Regla de oro:** personajes reconocibles antes que fidelidad anatómica a una raza. Por ejemplo, El Negro conserva su cara humana deliberadamente mientras luce patas y plumaje kenku; Papasito mantiene su cara real pero con ojos aasimar.
 
@@ -21,7 +21,7 @@ Sus cuadros no tienen tamaño ni pivote uniforme, los frames no mantienen necesa
 ## Pipeline recomendado para producción con IA
 
 1. Definir **ficha maestra** del personaje con foto, sprite DS1, ficha D&D y lista de rasgos bloqueados.
-2. Generar/editar **un sprite base de combate aislado**, cuerpo completo, vista lateral 3/4 uniforme, fondo transparente, mismo canvas/pivote.
+2. Generar/editar **un sprite base de combate aislado**, cuerpo completo, vista 3/4 uniforme, fondo transparente, mismo canvas/pivote y misma línea de pies.
 3. Aprobar tamaño, silueta, paleta, pose neutral y perspectiva en una pantalla de combate real.
 4. Generar únicamente las poses necesarias: `idle`, `prepare`, `attack`, `hit`, `dead`; algunas podrán ser el sprite base más desplazamientos/tweens.
 5. Añadir efectos **por separado**: proyectiles, slash, auras, destellos, partículas, sacudida de cámara, números de daño y audio.

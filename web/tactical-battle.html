@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Discord Survivors 2 — Tactical battle</title>
+    <style>
+      :root { color-scheme: dark; --copper: #b98268; --gold: #f0c07a; --ink: #0b0712; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0%, #241735 0%, #0b0712 62%); color: #f2e6d6; font-family: system-ui, sans-serif; }
+      .shell { max-width: 1380px; margin: 0 auto; padding: 18px; }
+      .topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+      .tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0712; background: var(--gold); padding: 4px 9px; border-radius: 3px; font-weight: 700; }
+      #turn { font-size: 13px; color: var(--gold); font-variant-numeric: tabular-nums; }
+      #message { font-size: 14px; color: #d9c9b4; flex: 1 1 240px; }
+      #restart { font: inherit; font-size: 13px; color: #ffe9c8; background: #2a1a3a; border: 2px solid #835767; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+      #restart:hover { background: #3a2452; border-color: var(--gold); }
+      .stage { display: flex; gap: 14px; align-items: flex-start; }
+      .board-wrap { position: relative; flex: 1 1 auto; min-width: 0; border: 3px solid var(--copper); border-radius: 6px; background: #120b1e; box-shadow: 0 0 0 2px #2c1d3d inset, 0 14px 40px rgba(0,0,0,0.5); overflow: hidden; }
+      canvas { display: block; width: 100%; height: auto; aspect-ratio: 980 / 600; touch-action: manipulation; }
+      #banner { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; background: rgba(9,5,14,0.78); }
+      #banner[hidden] { display: none; }
+      #banner h2 { margin: 0; font-size: 40px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-shadow: 0 3px 0 #2b1a3c; }
+      #banner p { margin: 0; color: #cdbce0; font-size: 13px; }
+      .panel { flex: 0 0 268px; border: 3px solid var(--copper); border-radius: 6px; background: linear-gradient(160deg, #241533, #140d1f); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset; }
+      .panel h2 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+      #actions button { display: block; width: 100%; margin: 0 0 8px; padding: 9px 12px; text-align: left; font: inherit; font-size: 14px; letter-spacing: 0.04em; color: #ffe9c8; background: #2a1a3a; border: 2px solid #835767; border-radius: 4px; cursor: pointer; }
+      #actions button:hover:not(:disabled) { background: #3a2452; border-color: var(--gold); }
+      #actions button:disabled { opacity: 0.42; cursor: default; }
+      #actions button[data-active="true"] { background: #6c2e85; border-color: var(--gold); }
+      #vitals { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid #4a335e; font-size: 13px; color: #cdbce0; }
+      #vitals li { display: flex; justify-content: space-between; padding: 3px 6px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+      #vitals li[data-active="true"] { background: #3a2452; color: #fff3da; }
+      .logbox { margin-top: 12px; border-top: 1px solid #4a335e; padding-top: 10px; }
+      .logbox h2 { margin-bottom: 6px; }
+      #log { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: #bda9d0; }
+      .hint { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #9d8ab3; }
+      @media (max-width: 900px) { .stage { flex-direction: column; } .panel { flex: 1 1 auto; width: 100%; } }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <span class="tag">Tactical battle</span>
+        <span id="turn">Advancing turn</span>
+        <span id="message">Choose Move or an ability.</span>
+        <button type="button" id="restart">Restart</button>
+      </header>
+      <div class="stage">
+        <div class="board-wrap">
+          <canvas id="board" aria-label="Isometric tactical battle board"></canvas>
+          <div id="banner" hidden>
+            <h2 id="banner-text">Victory</h2>
+            <p>Press Restart to play again.</p>
+          </div>
+        </div>
+        <aside class="panel">
+          <h2>Actions</h2>
+          <div id="actions"></div>
+          <ul id="vitals"></ul>
+          <div class="logbox">
+            <h2>Log</h2>
+            <ol id="log"></ol>
+          </div>
+          <p class="hint">Move any time before or after acting. Click a highlighted cell. Hover an ability target to preview its area. Dead units keep their cell: you can cross it, not stop on it.</p>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="./tactical-battle.ts"></script>
+  </body>
+</html>

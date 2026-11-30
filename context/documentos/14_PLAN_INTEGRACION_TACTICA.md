@@ -72,16 +72,20 @@ Regla de separación: el dominio no conoce Phaser ni el canvas; el renderer no d
 
 ### W4 — Contenido v2
 
-- Extender `AbilityDefinition` con campos tácticos opcionales y valores por defecto compatibles.
+- Extender `AbilityDefinition` con campos tácticos opcionales; su ausencia conserva el comportamiento anterior sin inventar alcances, áreas ni valores de movimiento.
 - Extender `CombatantDefinition` con celda y altura.
-- Validación de contenido y migración de contenido v1.
+- Validación versionada: v1 carga sin cambios y v2 admite las nuevas definiciones. La conversión de posiciones y guardados queda para W5; cargar datos no reescribe archivos.
 - Pruebas: contenido viejo carga; contenido inválido se rechaza con ruta.
+
+W4 implementado como carga de definiciones; ver `15_TACTICAL_CONTENT_SCHEMA.md`. El constructor lateral rechaza v2 explícitamente hasta disponer del runtime táctico, en lugar de ignorar sus reglas espaciales.
 
 ### W5 — Snapshot y guardado v2
 
 - Nuevo `CombatSnapshot` con estado de tablero y recursos del turno.
 - Migración de partidas v1: mapear `position` a celdas iniciales por lado.
 - Pruebas: guardar/cargar v1 y v2, rechazo de versión desconocida, bytes estables.
+
+W5 dispone de un codec táctico separado y migración explícita desde v1; ver `16_TACTICAL_SNAPSHOT_SCHEMA.md`. Los lectores y archivos v1 existentes no cambian. Como v1 no guardaba terreno ni movimiento gastado, la migración exige mapa, asignación lado/slot y presupuesto del turno; no los inventa. La conexión a guardado de campaña e interfaz sigue pendiente.
 
 ### W6 — Turno completo
 
@@ -90,10 +94,14 @@ Regla de separación: el dominio no conoce Phaser ni el canvas; el renderer no d
 - Inventario compartido y objetos del escenario (palanca, punto de búsqueda).
 - Pruebas: acción consumida, movimiento conservado, fin de turno manual y automático.
 
+El núcleo W6 de dominio y su sesión guardable se detallan en `17_TACTICAL_TURNS.md`: movimiento repartido, habilidades de área, ítems e inspección. Las fichas muertas conservan la ocupación. No se agregan efectos de palancas sin definir ni se conecta todavía la interfaz o la campaña.
+
 ### W7 — Inteligencia enemiga
 
 - Elegir movimiento y objetivo con las mismas reglas y el mismo targeting.
 - Pruebas: enemigo se acerca, ataca si puede, no atraviesa desniveles ilegales.
+
+El planificador W7 se documenta en `18_TACTICAL_ENEMY_AI.md`. Enumera solo planes legales, los puntúa con pesos enteros y elige con azar sembrado; la ejecución sigue pasando por los ejecutores existentes. La dificultad se ajusta con datos (`slack`, presupuesto de candidatos y pesos) sin cambiar las reglas. No se adoptó una dependencia de IA: se adaptó el modelo de evaluadores de Yuka, con su aviso MIT.
 
 ### W8 — Presentación táctica
 
@@ -103,6 +111,8 @@ Regla de separación: el dominio no conoce Phaser ni el canvas; el renderer no d
 - VFX procedurales y dados por objetivo.
 - Respetar `prefers-reduced-motion` y permitir omitir animaciones.
 - Pruebas de navegador: mover, atacar, área con dos objetivos, daño, muerte y victoria.
+
+La primera pantalla jugable de W8 se documenta en `19_PANTALLA_TACTICA.md`: usa el dominio W6 y la IA W7, con contenido demostrativo. Todavía no entra desde el mapa de campaña ni ofrece guardado en la interfaz.
 
 ### W9 — Integración con campaña
 

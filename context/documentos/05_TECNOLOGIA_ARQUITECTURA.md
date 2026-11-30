@@ -2,7 +2,7 @@
 
 ## Decisión de trabajo (preferencia, no imposición irreversible)
 
-**Phaser 4 + TypeScript + Vite** es la ruta recomendada por ahora: el desarrollo lo harán principalmente agentes IA; el juego es 2D lateral por turnos, con pixel art, pocas poses base y efectos; compartir por web es cómodo. **Godot 4** sigue siendo alternativa viable si luego conviene publicar en PC de forma nativa o usar animaciones visuales complejas. No reabrir la elección sin una razón concreta/prototipo.
+**Phaser 4 + TypeScript + Vite** es la ruta recomendada por ahora: el desarrollo lo harán principalmente agentes IA; el juego es táctico isométrico por turnos sobre casillas, con pixel art, pocas poses base y efectos; compartir por web es cómodo. **Godot 4** sigue siendo alternativa viable si luego conviene publicar en PC de forma nativa o usar animaciones visuales complejas. No reabrir la elección sin una razón concreta/prototipo.
 
 **Documentación oficial consultada (noviembre 2026):** Phaser 4.2.1 aparece como versión de descarga oficial; Phaser se instala como librería npm, no como aplicación de escritorio. Usar la versión estable que esté publicada al crear el proyecto, fijar dependencias y chequear cambios de API.
 

@@ -4,13 +4,15 @@ Estado: planificación aprobada; implementación no iniciada. Actualizado: 12 de
 Objetivo: permitir que otro agente implemente y verifique el motor sin reconstruir esta conversación.
 Alcance autorizado en esta entrega: documentar el plan. Este documento no autoriza por sí solo ejecutar la implementación.
 
+> **Nota de vigencia (28/11/2026):** el combate pasó a ser táctico isométrico por casillas. `13_PLAN_COMBATE_TACTICO.md` prevalece sobre las suposiciones de presentación lateral y de posiciones `0..3` de este documento. El núcleo de dominio descrito aquí (línea temporal por velocidad, daño, condiciones, habilidades y usos) sigue siendo la base válida.
+
 ## 1. Leer primero: alcance y precedencia
 
 Leer también `../AGENTS.md`, el README y los documentos 01–07 para preservar identidad y contexto. Este plan recoge las decisiones posteriores del usuario y prevalece sobre propuestas anteriores para la primera entrega técnica: **motor por consola antes de Phaser, campaña o animaciones**.
 
 El prompt inicial de `../agente/PROMPT_INICIAL_PARA_COPIAR.md` y el roadmap 06 contienen un arranque gráfico anterior. No ejecutar esas instrucciones como primera entrega sin reconciliarlas con este plan. No borrar el contexto histórico ni tratar sus propuestas como decisiones nuevas.
 
-El producto es un RPG lateral inspirado en Darkest Dungeon, con identidad y elementos de D&D; **no un simulador completo de D&D**. No implementar todo su reglamento ni elegir silenciosamente entre las ediciones 2014 y 2024.
+El producto es un RPG táctico isométrico por turnos, con identidad y elementos de D&D; **no un simulador completo de D&D**. No implementar todo su reglamento ni elegir silenciosamente entre las ediciones 2014 y 2024.
 
 ## 2. Decisiones confirmadas
 

@@ -2,12 +2,12 @@
 
 ## Visión
 
-**Discord Survivors 2** será un **RPG 2D lateral por turnos** inspirado en la presentación y estructura de *Darkest Dungeon*, mezclado con elementos de D&D, pero con la identidad gráfica y humor de Discord Survivors. No es un mod del primero: se construye un juego nuevo con una base de código separada.
+**Discord Survivors 2** será un **RPG por turnos con combate táctico isométrico sobre casillas**, en pixel art, inspirado en la presentación de los tácticos por turnos y en elementos de D&D, pero con la identidad gráfica y humor de Discord Survivors. No es un mod del primero: se construye un juego nuevo con una base de código separada. El detalle del combate vive en `13_PLAN_COMBATE_TACTICO.md`.
 
 ## Acordado / dirección actual
 
-- **Escuadrón de cuatro** aventureros en combate lateral; enemigos enfrente.
-- **Posiciones** importan para elegir objetivos y habilidades. No grid táctico isométrico.
+- **Escuadrón de cuatro** aventureros en un tablero táctico isométrico; aliados y enemigos ocupan casillas.
+- **Posiciones y alturas** importan para moverse, elegir objetivos y habilidades. El combate usa un tablero de cuatro direcciones con desniveles por escalones; la altura cambia el acceso, no el daño.
 - **Turnos, clases de D&D, equipo, hechizos y decisiones**, sin atarse necesariamente a una reproducción completa de D&D 5e.
 - **Dados** o tiradas visibles para acciones importantes; hay que confirmar reglas exactas con Tomi.
 - **Exploración de mazmorras**, habitaciones, PNJ, eventos y decisiones, no solo oleadas.
@@ -38,8 +38,9 @@
 
 ## Prototipo mínimo — una sola pelea
 
-- Cuatro aliados con marcadores de posición `0..3` y 2–3 enemigos.
-- Turnos deterministas, menú de habilidades, objetivo permitido por alcance/posición, daño, curación y algún efecto de estado.
+- Cuatro aliados y 2–3 enemigos sobre un tablero isométrico de casillas con alturas por escalones.
+- Turnos deterministas, menú de habilidades, objetivo permitido por alcance, desnivel y línea de visión, daño, curación y algún efecto de estado.
+- Movimiento en cuatro direcciones con costo por personaje; el movimiento se reparte antes y después de la acción.
 - Ataque físico: anticipación, desplazamiento de sprite, golpe/VFX, números de daño, retorno. Ataque mágico: preparación, proyectil/VFX, resultado.
 - Reacción al golpe y animación/estado de muerte.
 - Botón de acelerar/omitir animación **sin saltarse la aplicación de efectos lógicos**.
@@ -48,14 +49,14 @@
 
 ## Diseño de combate sugerido para que escale
 
-Las habilidades deben ser **datos + ejecutor común**, no 50 implementaciones de lógica duplicada. Campos posibles: `id`, `name`, `actorPositions`, `targetSide`, `targetPositions`, `targetCount`, `cost`, `accuracy`, `effects[]`, `animationKey`, `soundKey`, `cooldown`. Esto es un **esquema de ejemplo**, no valores finales.
+Las habilidades deben ser **datos + ejecutor común**, no 50 implementaciones de lógica duplicada. Campos posibles: `id`, `name`, `range`, `maxElevationDelta`, `areaShape`, `areaSize`, `targetFactions`, `targetCount`, `cost`, `accuracy`, `effects[]`, `animationKey`, `soundKey`, `cooldown`. Esto es un **esquema de ejemplo**, no valores finales.
 
 **Separar reglas y gráficos:** la función que resuelve un turno devuelve eventos (`DAMAGE`, `HEAL`, `MOVE`, `DEATH`, `STATUS_ADDED`, etc.). Phaser interpreta esos eventos y muestra animaciones. Esto permite probar la lógica sin imágenes.
 
 ### Estados propuestos
 
-- `alive`, `hp`, `maxHp`, `position`, `initiative`, `statusEffects`, `resources`, `equipment`, `skills`, `characterSheetId`.
-- Movimientos de posición y alcance, estados alterados e IA por prioridades son **propuestas**, no balance cerrado.
+- `alive`, `hp`, `maxHp`, `cell`, `elevation`, `move`, `maxStep`, `initiative`, `statusEffects`, `resources`, `equipment`, `skills`, `characterSheetId`.
+- Movimientos de casilla, alturas, alcance, estados alterados e IA por prioridades son **propuestas**, no balance cerrado.
 - La IA no debe decidir por el renderer; debe operar sobre el estado.
 
 ## Muerte permanente — requisito especial
