@@ -16,7 +16,7 @@
 .tactical-screen *,
 .tactical-screen *::before,
 .tactical-screen *::after { box-sizing: border-box; }
-.tactical-shell { max-width: 1380px; margin: 0 auto; padding: 18px; }
+.tactical-shell { max-width: none; margin: 0; padding: 10px 12px 12px; }
 .tactical-topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
 .tactical-tag {
   font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tactical-ink);
@@ -30,13 +30,15 @@
 }
 .tactical-restart:hover { background: #3a2452; border-color: var(--tactical-gold); }
 .tactical-restart[hidden] { display: none; }
-.tactical-stage { display: flex; gap: 14px; align-items: flex-start; }
+.tactical-stage { position: relative; display: block; }
 .tactical-board-wrap {
-  position: relative; flex: 1 1 auto; min-width: 0; border: 3px solid var(--tactical-copper);
+  position: relative; flex: 1 1 auto; min-width: 0; height: calc(100dvh - 96px);
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid var(--tactical-copper);
   border-radius: 6px; background: #120b1e; box-shadow: 0 0 0 2px #2c1d3d inset, 0 14px 40px rgba(0,0,0,0.5);
   overflow: hidden;
 }
-.tactical-board-wrap canvas { display: block; width: 100%; height: auto; aspect-ratio: 980 / 600; touch-action: manipulation; }
+.tactical-board-wrap canvas { display: block; width: auto; height: 100%; max-width: 100%; aspect-ratio: auto; touch-action: manipulation; image-rendering: pixelated; }
 .tactical-banner {
   position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center;
   background: rgba(9,5,14,0.78);
@@ -48,7 +50,9 @@
 }
 .tactical-banner p { margin: 0; color: #cdbce0; font-size: 13px; }
 .tactical-panel {
-  flex: 0 0 268px; border: 3px solid var(--tactical-copper); border-radius: 6px;
+  position: absolute; top: 12px; right: 12px; width: 258px; z-index: 4;
+  max-height: calc(100% - 24px); overflow: auto;
+  border: 3px solid var(--tactical-copper); border-radius: 6px;
   background: linear-gradient(160deg, #241533, #140d1f); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset;
 }
 .tactical-panel h2 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tactical-gold); }
@@ -106,8 +110,8 @@
 .tactical-log { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: #bda9d0; }
 .tactical-hint { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #9d8ab3; }
 @media (max-width: 900px) {
-  .tactical-stage { flex-direction: column; }
-  .tactical-panel { flex: 1 1 auto; width: 100%; }
+  .tactical-stage { display: flex; flex-direction: column; gap: 12px; }
+  .tactical-panel { position: static; width: auto; max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tactical-screen * { transition: none !important; animation: none !important; }
