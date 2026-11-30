@@ -112,7 +112,7 @@ El planificador W7 se documenta en `18_TACTICAL_ENEMY_AI.md`. Enumera solo plane
 - Respetar `prefers-reduced-motion` y permitir omitir animaciones.
 - Pruebas de navegador: mover, atacar, área con dos objetivos, daño, muerte y victoria.
 
-La primera pantalla jugable de W8 se documenta en `19_PANTALLA_TACTICA.md`: usa el dominio W6 y la IA W7, con contenido demostrativo. Todavía no entra desde el mapa de campaña ni ofrece guardado en la interfaz.
+La primera pantalla jugable de W8 se documenta en `19_PANTALLA_TACTICA.md`: usa el dominio W6 y la IA W7, con contenido demostrativo. La pantalla es un componente reutilizable que la página de desarrollo y la campaña comparten; cada uno inyecta la sesión inicial y el envío de comandos.
 
 ### W9 — Integración con campaña
 
@@ -120,6 +120,13 @@ La primera pantalla jugable de W8 se documenta en `19_PANTALLA_TACTICA.md`: usa 
 - Al terminar, devolver resultado, muertes y recursos al flujo de campaña existente.
 - Mantener mapa, narrativa y descansos sin cambios.
 - Pruebas: stage 1 completo desde el mapa hasta el resultado.
+
+El adaptador de eventos, el puente de fichas y el camino táctico del controlador están en
+`tacticalBattleSession.ts`, `tacticalCampaignBattle.ts` y `encounterController.ts`. La app monta el
+mismo componente de W8 en `battleHost` para el fixture `app-tactical` (contenido v2, terreno,
+habilidades y movimiento explícitos). `initializeRunResources` acepta contenido v2 sin habilitar el
+constructor lateral; los fixtures existentes conservan su combate por slots. Queda pendiente decidir
+si el respaldo lateral se retira cuando el juego deje de ser un prototipo.
 
 ### W10 — Arte y pulido
 

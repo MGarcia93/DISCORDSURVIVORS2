@@ -1,9 +1,10 @@
 # Tactical battle screen
 
-W8 adds a playable isometric screen driven by the real domain. It is a development page, not yet
-wired into the campaign map or the save menu.
+W8 adds a playable isometric screen driven by the real domain. The screen is a reusable component
+(`web/tactical/screen.ts`) that receives a host element, an initial `TacticalBattleView` and a submit
+callback, so the standalone page and the campaign shell share the same presentation.
 
-Open `http://127.0.0.1:5173/tactical-battle.html` with `npm run dev`.
+Open `http://127.0.0.1:5173/tactical-battle.html` with `npm run dev` for the demo page.
 
 ## What is real
 
@@ -18,9 +19,24 @@ Open `http://127.0.0.1:5173/tactical-battle.html` with `npm run dev`.
 
 - Names, HP, damages, ranges, uses and the enemy AI `slack: 4` are provisional values, not balance.
 - Enemy pawns are procedural shapes; final enemy art is W10.
-- The page has no campaign entry, no save/load UI and no persistence across reloads.
+- The demo page has no campaign entry, no save/load UI and no persistence across reloads.
 - Multi-effect and self-damaging abilities remain unsupported, as in W6/W7.
 - Hidden information is not modeled.
+
+## Campaign reuse
+
+The `app-tactical` fixture plays a campaign encounter on the same component inside the app
+`battleHost`. Its content is schema v2 (`web/app/tacticalContent.ts`): explicit cells, movement,
+tactical abilities and terrain. The encounter controller already owns the tactical session, so the
+screen only submits `TacticalCommand`s and renders the returned view and facts.
+
+- `initializeRunResources` now builds persistent sheets for v2 content as well; the legacy slot
+  constructor still refuses v2, so legacy fixtures keep their behaviour.
+- Autosave validates against the fixture's own content, not the shared prototype dataset.
+- The legacy slot battle stays for every existing fixture; the app no longer refuses a tactical
+  view, it renders it.
+- The fixture's enemies are demonstration values (6 HP, AI `slack: 2`); the battle is one squad of
+  four squires against two raiders.
 
 ## Controls
 
@@ -48,10 +64,12 @@ Feedback: floating d20 result per affected unit, combat log, HP list and turn/mo
 
 ## Verification
 
-- `npx vitest run tests/tacticalDemo.test.ts` — session construction, full battle to a terminal
-  outcome, seeded replay identity and mid-battle save/reload bytes.
-- `npx playwright test tests/browser/tacticalBattle.e2e.ts` — real clicks: move, bow attack, fireball
-  area, enemy reply, restart and no console errors.
+- `npx vitest run tests/tacticalDemo.test.ts tests/tacticalCampaignFixture.test.ts` — session
+  construction, full battle to a terminal outcome, seeded replay identity, mid-battle save/reload
+  bytes and the campaign fixture's v2 content and roster.
+- `npx playwright test tests/browser/tacticalBattle.e2e.ts tests/browser/tacticalCampaign.e2e.ts` —
+  real clicks on the demo page (move, bow attack, fireball area, enemy reply, restart) and on the
+  campaign fixture (map entry, tactical victory, result and completion).
 - Full suite and both typechecks.
 
 The browser test asserts domain outcomes (movement spent, damage logged, acting side) rather than

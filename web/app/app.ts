@@ -28,6 +28,10 @@ import type { CampaignSlot } from '../persistence/campaignStorage.js';
 import { openRestScreen } from '../rest/restScreen.js';
 import { createBattleDialogue } from '../../src/narrative/battleDialogue.js';
 import { openBattleDialogueOverlay } from '../narrative/battleDialogueOverlay.js';
+import { createTacticalBattleScreen } from '../tactical/screen.js';
+import type { TacticalScreen, TacticalTurnResult } from '../tactical/screen.js';
+import type { TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
+import type { BattleFact } from '../../src/presentation/battleFacts.js';
 
 import { openDeathScene } from '../../src/narrative/deathScene.js';
 
@@ -52,6 +56,7 @@ interface ActiveRun {
   readonly player: NarrativePlayer;
   readonly content: Content;
   readonly resources: RunResources;
+  readonly factBuffer: Map<string, BattleFact[]>;
   sequence: number;
   selectedMapStageId: string | null;
   readonly dialogue: { readonly consumer: ReturnType<typeof createBattleDialogue>;
@@ -62,12 +67,18 @@ const messageOf = (error: unknown): string => error instanceof Error ? error.mes
 const failure = (message: string, code = 'invalid-command'): ConditionResult<never> =>
   ({ ok: false, error: { code, path: 'command', message } });
 
+function fixtureContent(fixture: AppFixture): Content {
+  const loaded = loadContent(JSON.stringify(fixture.content ?? data));
+  if (!loaded.ok) throw new Error(loaded.error.message);
+  return loaded.value;
+}
+const fixtureEncounter = (fixture: AppFixture): string => fixture.encounterId ?? 'test-4v2';
+
 function saveContext(id: string): CampaignSaveContext | undefined {
   const fixture = appFixtures.find((entry) => entry.id === id);
   if (!fixture) return undefined;
-  const content = loadContent(JSON.stringify(data));
-  if (!content.ok) throw new Error(content.error.message);
-  const resources = initializeRunResources(content.value, 'test-4v2', BINDINGS);
+  const content = fixtureContent(fixture);
+  const resources = initializeRunResources(content, fixtureEncounter(fixture), BINDINGS);
   if (!resources.ok) throw new Error(resources.error.message);
   const choices: Record<string, readonly string[]> = Object.create(null);
   for (const scene of Object.values(fixture.scenes)) for (const step of scene.steps) {
@@ -80,16 +91,19 @@ function saveContext(id: string): CampaignSaveContext | undefined {
 
 function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, savedBytes: string | null,
   restored?: { readonly snapshot: CampaignSnapshot; readonly owner: CampaignOwner }): ActiveRun {
-  const loaded = loadContent(JSON.stringify(data));
-  if (!loaded.ok) throw new Error(loaded.error.message);
+  const content = fixtureContent(fixture);
+  const encounterId = fixtureEncounter(fixture);
   const created = restored ? { ok: true as const, value: restored.owner }
     : createCampaign(fixture.definition, fixture.references, { instanceId: `${fixture.id}-run-${generation}` });
   if (!created.ok) throw new Error(created.error.message);
   const resources = restored ? { ok: true as const, value: restored.snapshot.resources }
-    : initializeRunResources(loaded.value, 'test-4v2', BINDINGS);
+    : initializeRunResources(content, encounterId, BINDINGS);
   if (!resources.ok) throw new Error(resources.error.message);
+  const tactical = fixture.tactical;
   const controller = createEncounterController({ campaign: created.value, resources: resources.value,
-    roster: () => ({ content: loaded.value, seed: 2, bindings: BINDINGS }), rests: fixture.rests ?? new Set<string>() });
+    roster: () => ({ content, seed: 2, bindings: BINDINGS }), rests: fixture.rests ?? new Set<string>(),
+    ...(tactical ? { tactical: (activity: { readonly definitionId: string }) =>
+      activity.definitionId === encounterId ? { setup: tactical.setup, profile: tactical.profile } : undefined } : {}) });
   const dispatcher = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: `shell-${generation}`,
     streamId: `shell-stream-${generation}`, onSubscriberError: () => {} });
   dispatcher.registerHandler('activity.start', controller.startHandler);
@@ -99,6 +113,12 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   const dialogue: ActiveRun['dialogue'] = fixture.battleDialogue ? {
     consumer: createBattleDialogue(fixture.battleDialogue), notify: null, unsubscribe: () => {},
   } : null;
+  const factBuffer = new Map<string, BattleFact[]>();
+  dispatcher.subscribe('combat.transition', (event) => {
+    const list = factBuffer.get(event.causationId) ?? [];
+    list.push(event.payload.fact);
+    factBuffer.set(event.causationId, list);
+  });
   if (dialogue) dialogue.unsubscribe = dispatcher.subscribe('combat.transition', (event) => {
     const battle = controller.view()?.battle;
     if (!battle) return;
@@ -108,7 +128,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
       const actor = actors.find((entry) => entry.id === binding.actorInstanceId);
       const sheet = currentResources.find((entry) => entry.sheetId === binding.sheetId);
       return { memberId: binding.memberId,
-        label: `${loaded.value.actors.find((entry) => entry.id === binding.actorDefinitionId)?.name ?? 'Companion'} ${index + 1}`,
+        label: `${content.actors.find((entry) => entry.id === binding.actorDefinitionId)?.name ?? 'Companion'} ${index + 1}`,
         present: true, sheetAlive: sheet?.status === 'alive' && actor?.status !== 'dead',
         combatActorId: actor?.id ?? null, combatAlive: actor?.status === 'alive' };
     });
@@ -118,7 +138,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   });
   return { fixture, generation, slot, savedBytes, campaign: created.value, controller, bus: dispatcher,
     player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
-    content: loaded.value, resources: resources.value, sequence: 0, selectedMapStageId: null, dialogue };
+    content, resources: resources.value, factBuffer, sequence: 0, selectedMapStageId: null, dialogue };
 }
 
 /** Development application composition: menu → map → dialogue or battle → result → map. */
@@ -128,6 +148,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   let generation = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let battleScreen: ReturnType<typeof openBattleScreen> | null = null;
+  let tacticalScreen: TacticalScreen | null = null;
   let dialogueOverlay: ReturnType<typeof openBattleDialogueOverlay> | null = null;
   let dialogueSession: NarrativeSession | null = null;
   let disposed = false;
@@ -168,6 +189,9 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     dialogueSession = null;
     battleScreen?.dispose();
     battleScreen = null;
+    tacticalScreen?.dispose();
+    tacticalScreen = null;
+    battleHost.classList.remove('is-tactical');
     battleHost.dataset.active = 'false';
     run?.controller.dispose();
     run?.bus.dispose();
@@ -439,7 +463,21 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const battle = active.controller.view()?.battle;
     if (!battle) { shell.setMessage('The encounter did not open'); return; }
     if ('kind' in battle && battle.kind === 'tactical') {
-      shell.setMessage('Tactical battle presentation is not wired yet');
+      battleHost.dataset.active = 'true';
+      battleHost.classList.add('is-tactical');
+      const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
+        submit: (command) => submitTactical(active, gen, command) });
+      tacticalScreen = tactical;
+      shell.setMenuVisible(false);
+      shell.setMessage(saveError);
+      shell.show({
+        dispose() {
+          tactical.dispose();
+          if (tacticalScreen === tactical) tacticalScreen = null;
+          battleHost.classList.remove('is-tactical');
+          battleHost.dataset.active = 'false';
+        },
+      });
       return;
     }
     if (battle.phase === 'finished') { active.dialogue?.consumer.end(); autosave(active); scheduleResult(gen); return; }
@@ -526,6 +564,24 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!view) return failure('No active battle');
     if (view.phase === 'finished') { autosave(active); scheduleResult(gen); }
     return { ok: true, value: view };
+  }
+  async function submitTactical(active: ActiveRun, gen: number, command: TacticalCommand): Promise<ConditionResult<TacticalTurnResult>> {
+    const encounter = active.controller.view();
+    if (!encounter) return failure('No active encounter');
+    const id = `${active.fixture.id}-cmd-${++active.sequence}`;
+    const result = await active.bus.dispatch({ schemaVersion: 1, id,
+      type: 'combat.act', sessionId: `shell-${gen}`,
+      target: { owner: 'encounter', instanceId: encounter.instanceId, expectedRevision: encounter.revision },
+      payload: { action: command } });
+    const facts = active.factBuffer.get(id) ?? [];
+    active.factBuffer.delete(id);
+    if (gen !== generation) return failure('Run replaced');
+    if (!result.ok) return failure(result.message, result.code);
+    const view = active.controller.view()?.battle;
+    if (!view) return failure('No active battle');
+    if (view.phase === 'finished') { autosave(active); scheduleResult(gen); }
+    if (!('kind' in view) || view.kind !== 'tactical') return failure('The encounter is no longer tactical');
+    return { ok: true, value: { view, facts } };
   }
   function scheduleResult(gen: number): void {
     clearTimer();

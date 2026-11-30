@@ -13,6 +13,9 @@ import type { DeathSceneBinding } from '../../src/narrative/deathScene.js';
 import { loadFirstDeathScene } from '../../src/integration/firstDeathScene.js';
 import { firstStageDefinition, firstStageReferences, firstStageSceneIds, loadFirstStageScene,
   firstStageNotice, firstStageBoundary, firstStageBoundaryMessage } from '../../src/integration/firstStage.js';
+import type { TacticalBattleSetup } from '../../src/integration/tacticalCampaignBattle.js';
+import type { TacticalAiProfile } from '../../src/combat/planEnemyTurn.js';
+import { TACTICAL_AI_PROFILE, TACTICAL_ENCOUNTER_ID, tacticalFixtureContent, tacticalSetup } from './tacticalContent.js';
 
 export interface AppFixture {
   readonly id: string;
@@ -28,6 +31,11 @@ export interface AppFixture {
   readonly loadScene?: (id: string) => Promise<NarrativeScene>;
   readonly notice?: string;
   readonly unavailableSteps?: Readonly<Record<string, string>>;
+  /** Content JSON for this fixture; omitted keeps the shared prototype content. */
+  readonly content?: unknown;
+  /** Encounter used to initialize persistent sheets and to resolve combat activities. */
+  readonly encounterId?: string;
+  readonly tactical?: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile };
 }
 
 interface FixtureText {
@@ -140,4 +148,22 @@ export const firstStageFixture: AppFixture = {
   firstDeath: { id: 'global.first-death', load: loadFirstDeathScene },
 };
 
-export const shellFixtures: readonly AppFixture[] = [...appFixtures, restFixture, battleDialogueFixture, firstDeathFixture, firstStageFixture];
+/** Content schema v2: the same campaign circuit resolved on the tactical board. */
+export const tacticalFixture: AppFixture = {
+  id: 'app-tactical', label: 'Tactical campaign battle (v2 content)',
+  definition: { schemaVersion: 1, id: 'app-tactical', contentRevision: 'fixture-tactical-1', entryStepId: 'app-tactical.battle',
+    chapters: [{ id: 'app-tactical.chapter', title: 'Tactical fixture', stages: [
+      { id: 'app-tactical.stage', title: 'Tactical ground', steps: [
+        { id: 'app-tactical.battle', type: 'combat', encounterId: TACTICAL_ENCOUNTER_ID,
+          routes: [{ id: 'app-tactical.end', target: { kind: 'end' } }] },
+      ] },
+    ] }] },
+  references: { encounters: new Set([TACTICAL_ENCOUNTER_ID]), rests: new Set<string>(),
+    events: new Set<string>(), scenes: new Set<string>(), specials: new Set<string>() },
+  scenes: {}, context: appFixtures[0]!.context,
+  content: tacticalFixtureContent, encounterId: TACTICAL_ENCOUNTER_ID,
+  tactical: { setup: tacticalSetup, profile: TACTICAL_AI_PROFILE },
+};
+
+export const shellFixtures: readonly AppFixture[] = [...appFixtures, restFixture, battleDialogueFixture, firstDeathFixture, firstStageFixture,
+  tacticalFixture];

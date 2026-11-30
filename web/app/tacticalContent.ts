@@ -1,0 +1,75 @@
+/**
+ * Development content for the tactical campaign fixture (content schema v2).
+ *
+ * Demonstration numbers only: this fixture proves the campaign circuit on the tactical board and is
+ * not canonical balance. The legacy fixtures keep loading `data/prototype/console.json` untouched.
+ */
+import type { TacticalBattleSetup } from '../../src/integration/tacticalCampaignBattle.js';
+import { DEFAULT_TACTICAL_AI_PROFILE, type TacticalAiProfile } from '../../src/combat/planEnemyTurn.js';
+
+export const TACTICAL_ENCOUNTER_ID = 'tactical-campaign';
+export const TACTICAL_SEED = 2;
+
+export const TACTICAL_AI_PROFILE: TacticalAiProfile = Object.freeze({ ...DEFAULT_TACTICAL_AI_PROFILE, slack: 2 });
+
+const WIDTH = 6;
+const HEIGHT = 6;
+const HEIGHTS: readonly (readonly number[])[] = [
+  [0, 0, 1, 1, 0, 0],
+  [0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0],
+  [0, 0, 1, 0, 0, 0],
+  [0, 1, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0],
+];
+const BLOCKED: readonly { x: number; y: number }[] = [{ x: 3, y: 2 }];
+
+const SELF = [{ x: 0, y: 0 }];
+
+export const tacticalFixtureContent = {
+  schemaVersion: 2,
+  abilities: [
+    { id: 'strike', name: 'Strike', target: 'enemy', effects: [{ type: 'damage', amount: 4 }],
+      tactical: { range: 1, maxElevationDelta: 1, area: SELF, targetFactions: ['enemy'] } },
+    { id: 'bow', name: 'Bow', target: 'enemy', effects: [{ type: 'damage', amount: 3 }],
+      tactical: { range: 5, maxElevationDelta: 2, area: SELF, targetFactions: ['enemy'] } },
+    { id: 'heal', name: 'Heal', target: 'ally', uses: 2, effects: [{ type: 'heal', amount: 4 }],
+      tactical: { range: 3, maxElevationDelta: 2, area: SELF, targetFactions: ['ally'] } },
+    { id: 'claw', name: 'Claw', target: 'enemy', effects: [{ type: 'damage', amount: 3 }],
+      tactical: { range: 1, maxElevationDelta: 1, area: SELF, targetFactions: ['enemy'] } },
+  ],
+  actors: [
+    { id: 'test-ally', name: 'Squire', maxHp: 20, speed: 10, attackBonus: 3, defense: 12,
+      abilityIds: ['strike', 'bow', 'heal'], movement: { allowance: 4, maxStep: 1 } },
+    { id: 'test-enemy', name: 'Raider', maxHp: 6, speed: 8, attackBonus: 2, defense: 11, abilityIds: ['claw'],
+      movement: { allowance: 3, maxStep: 1 },
+      ai: [{ abilityId: 'claw', rating: 5, condition: { type: 'always' }, target: { type: 'random-opponent' } }] },
+  ],
+  encounters: [{
+    id: TACTICAL_ENCOUNTER_ID,
+    combatants: [
+      { id: 'ally-1', actorId: 'test-ally', side: 'ally', position: 0, cell: { x: 0, y: 5 }, elevation: 0 },
+      { id: 'ally-2', actorId: 'test-ally', side: 'ally', position: 1, cell: { x: 1, y: 5 }, elevation: 0 },
+      { id: 'ally-3', actorId: 'test-ally', side: 'ally', position: 2, cell: { x: 2, y: 5 }, elevation: 0 },
+      { id: 'ally-4', actorId: 'test-ally', side: 'ally', position: 3, cell: { x: 3, y: 5 }, elevation: 0 },
+      { id: 'enemy-1', actorId: 'test-enemy', side: 'enemy', position: 0, cell: { x: 4, y: 5 }, elevation: 0 },
+      { id: 'enemy-2', actorId: 'test-enemy', side: 'enemy', position: 1, cell: { x: 5, y: 5 }, elevation: 0 },
+    ],
+  }],
+} as const;
+
+export const tacticalSetup: TacticalBattleSetup = {
+  terrain: {
+    width: WIDTH,
+    height: HEIGHT,
+    tiles: HEIGHTS.flatMap((row, y) => row.map((elevation, x) => ({
+      cell: { x, y }, elevation, blocked: BLOCKED.some((entry) => entry.x === x && entry.y === y),
+    }))),
+  },
+  sightBlockers: [],
+  potions: [{ id: 'potion', healing: 6, target: 'self', range: 0, maxElevationDelta: 0 }],
+  inventory: [{ potionId: 'potion', quantity: 2 }],
+  searches: [{ id: 'chest', cell: { x: 2, y: 4 }, range: 1, maxElevationDelta: 1, statistic: 'wisdom',
+    difficulty: 12, potionId: 'potion', retryOnFailure: false, attempted: false, found: false }],
+  checks: [1, 2, 3, 4].map((index) => ({ unitId: `ally-${index}`, statistic: 'wisdom', modifier: 3 })),
+};
