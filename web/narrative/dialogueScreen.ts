@@ -88,6 +88,14 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
       next.dataset.action = 'continue';
       next.dataset.testid = 'dialogue-continue';
       footer.append(next);
+      if (!view.choice) {
+        const skip = el('button', 'dialogue-skip', 'Skip');
+        skip.type = 'button';
+        skip.dataset.action = 'skip';
+        skip.dataset.testid = 'dialogue-skip';
+        skip.title = 'Skip to the end; this scene has no choices';
+        footer.append(skip);
+      }
       panel.append(footer);
     }
     if (view.phase === 'finished') {
@@ -118,6 +126,20 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     if (!(button instanceof HTMLButtonElement) || !section.contains(button) || busy) return;
     const action = button.dataset.action;
     if (!action) return;
+    if (action === 'skip') {
+      if (busy || view.choice || view.phase !== 'active') return;
+      busy = true;
+      let result: NarrativeScreenResult | null = null;
+      for (let step = 0; step < 500 && !disposed; step++) {
+        if (view.phase !== 'active' || view.choice) break;
+        result = options.advance();
+        if (!result.ok) { message = result.message; break; }
+        view = result.view;
+      }
+      busy = false;
+      if (!disposed) render();
+      return;
+    }
     busy = true;
     let result: NarrativeScreenResult | null;
     try {

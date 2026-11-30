@@ -82,3 +82,11 @@ test('disposal is idempotent and stale controls cannot act', async ({ page }) =>
   });
   expect(result).toEqual({ calls: 1, sections: 0 });
 });
+
+test('skip fast-forwards a choice-free scene and stops at the decision', async ({ page }) => {
+  await page.goto('/dialogue.html?fixture=alpha&case=full');
+  await expect(page.getByTestId('dialogue-skip')).toBeVisible();
+  await page.getByTestId('dialogue-skip').click();
+  await expect(page.getByTestId('dialogue-prompt')).toBeVisible();
+  await expect(page.getByTestId('dialogue-skip')).toHaveCount(0);
+});

@@ -69,7 +69,7 @@
 }
 .dialogue-option:hover, .dialogue-option:focus-visible { border-color: var(--gold); background: #35203f; }
 
-.dialogue-footer { display: flex; justify-content: flex-end; }
+.dialogue-footer { display: flex; justify-content: flex-end; gap: 8px; }
 .dialogue-next {
   padding: 9px 16px;
   border: 2px solid #835767;
@@ -78,6 +78,18 @@
   color: #f7e6c6;
 }
 .dialogue-next:hover, .dialogue-next:focus-visible { border-color: var(--gold); background: #35203f; }
+.dialogue-skip {
+  order: -1;
+  padding: 8px 14px;
+  border: 2px solid #835767;
+  border-radius: 4px;
+  background: #281a30;
+  color: #d9c9b4;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.dialogue-skip:hover, .dialogue-skip:focus-visible { border-color: var(--gold); background: #35203f; }
 
 .dialogue-end {
   color: #b8e6bf;
