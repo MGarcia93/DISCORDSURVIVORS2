@@ -41,8 +41,8 @@ describe('ally SVG battle sprites', () => {
     for (const character of ALLY_CHARACTERS) {
       const poses = FIGURE_POSES.map((pose) => decode(allySprite(character, pose)));
       expect(new Set(poses).size).toBe(FIGURE_POSES.length);
-      expect(poses[1]).toContain('id="leg-back" transform="rotate(16 28 62)"');
-      expect(poses[2]).toContain('id="leg-back" transform="rotate(-16 28 62)"');
+      expect(poses[1]).toContain('id="leg-back" transform="translate(-1 -1)"');
+      expect(poses[2]).toContain('id="leg-back" transform="translate(1 0)"');
     }
   });
 
