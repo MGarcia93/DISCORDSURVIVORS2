@@ -826,6 +826,35 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       ctx.closePath(); ctx.fill();
     }
     drawDiamond(cell, tile.blocked ? '#241a30' : palette, tile.blocked ? '#6b4f86' : '#1a1027');
+    const hash = tileHash(cell.x, cell.y);
+    const center = project(cell);
+    const halfW = (TILE_W / 2) * camera, halfH = (TILE_H / 2) * camera;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(190, 150, 220, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(center.x, center.y - halfH); ctx.lineTo(center.x + halfW, center.y);
+    ctx.moveTo(center.x, center.y - halfH); ctx.lineTo(center.x - halfW, center.y);
+    ctx.stroke();
+    for (let speck = 0; speck < 4; speck++) {
+      const a = ((hash >>> (speck * 5)) & 31) / 31;
+      const b = ((hash >>> (speck * 5 + 3)) & 31) / 31;
+      const dx = (a - 0.5) * halfW * 1.5;
+      const dy = (b - 0.5) * halfH * 1.5;
+      if (Math.abs(dx) / halfW + Math.abs(dy) / halfH > 0.8) continue;
+      ctx.fillStyle = speck % 2 === 0 ? 'rgba(120, 90, 160, 0.35)' : 'rgba(20, 12, 30, 0.4)';
+      ctx.fillRect(Math.round(center.x + dx), Math.round(center.y + dy), speck % 3 === 0 ? 3 : 2, 1);
+    }
+    if (tile.elevation > 0) {
+      ctx.strokeStyle = 'rgba(18, 10, 26, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(center.x - halfW * 0.55, center.y - halfH * 0.2);
+      ctx.lineTo(center.x + halfW * 0.15, center.y + halfH * 0.2);
+      ctx.moveTo(center.x - halfW * 0.15, center.y - halfH * 0.4);
+      ctx.lineTo(center.x + halfW * 0.55, center.y + halfH * 0.05);
+      ctx.stroke();
+    }
+    ctx.restore();
     if (tile.blocked) {
       const center = project(cell);
       ctx.strokeStyle = '#8a6ba8';
@@ -836,6 +865,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       ctx.stroke();
     }
   }
+
+  const tileHash = (x: number, y: number): number => {
+    let h = (x * 374761393 + y * 668265263) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return (h ^ (h >>> 16)) >>> 0;
+  };
 
   function tileElevation(cell: Cell): number {
     return tileAt(session.snapshot.board, cell)?.elevation ?? 0;
