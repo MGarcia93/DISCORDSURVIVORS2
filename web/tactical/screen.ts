@@ -64,17 +64,19 @@ interface HitMark { readonly unitId: string; readonly start: number }
 
 const VIEW_W = 980;
 const VIEW_H = 600;
-const TILE_W = 104;
-const TILE_H = 52;
-const LEVEL_H = 30;
+const TILE_W = 132;
+const TILE_H = 66;
+const LEVEL_H = 34;
 const ORIGIN_X = VIEW_W / 2;
-const ORIGIN_Y = 168;
-const FIGURE_H = 134;
+const ORIGIN_Y = 110;
+/** Camera zoom: the board may overflow the viewport instead of shrinking into it. */
+const CAMERA = 1.35;
+const FIGURE_H = 160;
 const FIGURE_FEET_OFFSET = 10;
-const ENEMY_FIGURE_H = 112;
+const ENEMY_FIGURE_H = 160;
 const DICE_LIFE = 2600;
-const DICE_LIFT = 168;
-const DICE_MIN_Y = 58;
+const DICE_LIFT = 210;
+const DICE_MIN_Y = 72;
 const DICE_ROLL = 420;
 const ENEMY_COLORS = ['#c0605a', '#8f6bb5'];
 const ABILITY_COLORS: Record<string, string> = {
@@ -248,23 +250,24 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   function project(cell: Cell): { x: number; y: number } {
     const elevation = tileAt(session.snapshot.board, cell)?.elevation ?? 0;
-    return {
-      x: ORIGIN_X + (cell.x - cell.y) * (TILE_W / 2),
-      y: ORIGIN_Y + (cell.x + cell.y) * (TILE_H / 2) - elevation * LEVEL_H,
-    };
+    const baseX = ORIGIN_X + (cell.x - cell.y) * (TILE_W / 2);
+    const baseY = ORIGIN_Y + (cell.x + cell.y) * (TILE_H / 2) - elevation * LEVEL_H;
+    return { x: ORIGIN_X + (baseX - ORIGIN_X) * CAMERA, y: VIEW_H / 2 + (baseY - VIEW_H / 2) * CAMERA };
   }
   function diamond(cell: Cell): { x: number; y: number }[] {
     const center = project(cell);
+    const halfW = (TILE_W / 2) * CAMERA, halfH = (TILE_H / 2) * CAMERA;
     return [
-      { x: center.x, y: center.y - TILE_H / 2 },
-      { x: center.x + TILE_W / 2, y: center.y },
-      { x: center.x, y: center.y + TILE_H / 2 },
-      { x: center.x - TILE_W / 2, y: center.y },
+      { x: center.x, y: center.y - halfH },
+      { x: center.x + halfW, y: center.y },
+      { x: center.x, y: center.y + halfH },
+      { x: center.x - halfW, y: center.y },
     ];
   }
   function pointInDiamond(point: { x: number; y: number }, cell: Cell): boolean {
     const center = project(cell);
-    return Math.abs(point.x - center.x) / (TILE_W / 2) + Math.abs(point.y - center.y) / (TILE_H / 2) <= 1;
+    return Math.abs(point.x - center.x) / ((TILE_W / 2) * CAMERA)
+      + Math.abs(point.y - center.y) / ((TILE_H / 2) * CAMERA) <= 1;
   }
   function sortedCells(): Cell[] {
     return [...session.snapshot.board.tiles]
@@ -770,7 +773,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (!tile) return;
     const palette = ['#2b1d3e', '#3a2853', '#493465', '#5a4176'][Math.min(tile.elevation, 3)]!;
     if (tile.elevation > 0) {
-      const drop = tile.elevation * LEVEL_H;
+      const drop = tile.elevation * LEVEL_H * CAMERA;
       const points = diamond(cell);
       const right = points[1]!;
       const bottom = points[2]!;
@@ -806,7 +809,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function tintSides(cell: Cell, fill: string): void {
     const elevation = tileElevation(cell);
     if (elevation <= 0) return;
-    const drop = elevation * LEVEL_H;
+    const drop = elevation * LEVEL_H * CAMERA;
     const points = diamond(cell);
     const right = points[1]!, bottom = points[2]!, left = points[3]!;
     ctx.fillStyle = fill;
@@ -988,7 +991,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
           const rect = frameRect(map, index!);
-          const scale = 0.52;
+          const scale = 0.52 * CAMERA;
           if (!facing.has(unit.id)) facing.set(unit.id, -1);
           const flip = facing.get(unit.id) ?? -1;
           const anchorX = map.anchorPixels.x * scale;
@@ -1056,7 +1059,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
           const rect = frameRect(map, index!);
-          const scale = 0.52;
+          const scale = 0.52 * CAMERA;
           if (!facing.has(unit.id)) facing.set(unit.id, 1);
           const flip = facing.get(unit.id) ?? 1;
           const anchorX = map.anchorPixels.x * scale;
