@@ -18,8 +18,9 @@ daño, movimiento y altura son de demostración.
 
 - **Dominio:** `src/combat/` ya resuelve línea temporal por velocidad, daño, condiciones, habilidades
   y usos limitados. `Combatant.position` es un slot `0..3`, validado como único por lado.
-- **Presentación:** `web/app/battleScreen.ts` y `web/BattleScene.ts` dibujan un combate lateral con
-  Phaser y usan `position` para ubicar figuras.
+- **Presentación:** `web/tactical/screen.ts` dibuja el tablero isométrico y la campaña lo monta en
+  `battleHost`. La antigua pantalla lateral por slots, su escena Phaser y su página de desarrollo se
+  retiraron cuando todos los fixtures pasaron a contenido v2.
 - **Integración de campaña:** `src/integration/campaignBattle.ts` prepara encuentros con fichas
   persistentes, muertes y recursos.
 - **Persistencia:** `CombatSnapshot` v1 guarda contenido, combate y usos. El checkpoint de campaña
@@ -122,11 +123,12 @@ La primera pantalla jugable de W8 se documenta en `19_PANTALLA_TACTICA.md`: usa 
 - Pruebas: stage 1 completo desde el mapa hasta el resultado.
 
 El adaptador de eventos, el puente de fichas y el camino táctico del controlador están en
-`tacticalBattleSession.ts`, `tacticalCampaignBattle.ts` y `encounterController.ts`. La app monta el
-mismo componente de W8 en `battleHost` para el fixture `app-tactical` (contenido v2, terreno,
-habilidades y movimiento explícitos). `initializeRunResources` acepta contenido v2 sin habilitar el
-constructor lateral; los fixtures existentes conservan su combate por slots. Queda pendiente decidir
-si el respaldo lateral se retira cuando el juego deje de ser un prototipo.
+`tacticalBattleSession.ts`, `tacticalCampaignBattle.ts` y `encounterController.ts`. Todos los
+fixtures de campaña usan contenido v2, terreno, habilidades y movimiento explícitos y juegan en el
+mismo componente de W8 montado en `battleHost`. `initializeRunResources` acepta contenido v2 sin
+habilitar el constructor lateral. La pantalla lateral por slots, su escena Phaser, su página de
+desarrollo y sus pruebas de navegador se retiraron al dejar de tener uso; el dominio lateral y la
+consola siguen disponibles para la capa de dominio.
 
 ### W10 — Arte y pulido
 

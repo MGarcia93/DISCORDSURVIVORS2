@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
+import { winTacticalBattle } from './tacticalPlay.js';
 import type { Page } from '@playwright/test';
 
 async function fillsGameArea(page: Page, selector: string) {
@@ -63,12 +64,7 @@ test('battle result and confirmed-rest screen use the same full-height frame', a
   await page.getByTestId('menu-start-app-rest').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-rest.skirmish"]').click();
-  for (let i = 0; i < 80 && await page.getByTestId('outcome').textContent() !== 'Victory'; i++) {
-    const target = Number(await page.getByTestId('hp-enemy-1').getAttribute('value')) > 0 ? 'enemy-1' : 'enemy-2';
-    await page.getByRole('button', { name: /^Test Strike/ }).click();
-    await page.getByRole('button', { name: new RegExp(`^Target ${target},`) }).click();
-    await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
-  }
+  await winTacticalBattle(page);
   await expect(page.getByTestId('app-result')).toBeVisible();
   await fillsGameArea(page, '.app-result');
   await page.screenshot({ path: testInfo.outputPath('result-frame.png') });

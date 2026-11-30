@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
+import { passTurn, readTacticalUnits, winTacticalBattle } from './tacticalPlay.js';
 import type { Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 const key = 'ds2.campaign.slot.1';
@@ -16,15 +17,13 @@ async function closeWithOneDeath(page: Page) {
   await page.reload(); await page.getByTestId('menu-load').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-rest.skirmish"]').click();
-  for (let i=0;i<40 && Number(await page.getByTestId('hp-ally-2').getAttribute('value'))>0;i++)
-    await page.getByRole('button',{name:'Pass turn',exact:true}).click();
-  await expect(page.getByTestId('dialogue-scene')).toHaveCount(0);
-  for (let i=0;i<80 && await page.getByTestId('outcome').textContent() !== 'Victory';i++) {
-    const enemy = Number(await page.getByTestId('hp-enemy-1').getAttribute('value'))>0?'enemy-1':'enemy-2';
-    await page.getByRole('button',{name:/^Test Strike/}).click();
-    await page.getByRole('button',{name:new RegExp(`^Target ${enemy},`)}).click();
-    await page.getByRole('button',{name:'Use Test Strike',exact:true}).click();
+  for (let i=0;i<60;i++) {
+    const units = await readTacticalUnits(page);
+    if ((units.find(unit => unit.id === 'ally-2')?.hp ?? 1) === 0) break;
+    await passTurn(page);
   }
+  await expect(page.getByTestId('dialogue-scene')).toHaveCount(0);
+  await winTacticalBattle(page);
 }
 test('S2/S3: failed lazy load preserves checkpoint, retry consumes then unrelated rest never replays', async ({page}) => {
   await page.route('**/src/story/chapters/global/global-first-death.ts*', route => route.abort('failed'));

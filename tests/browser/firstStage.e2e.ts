@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
+import { winTacticalBattle } from './tacticalPlay.js';
 
 const saved = (page: Page) => page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
 async function readScene(page: Page) {
@@ -34,12 +35,7 @@ test('real first stage preserves boundary saves, plays authored scenes and unloc
     await readScene(page);
     await expect(page.locator('canvas')).toHaveCount(1);
     expect(await saved(page)).toBe(before);
-    for (let n = 0; n < 80 && await page.getByTestId('outcome').textContent() !== 'Victory'; n++) {
-      const target = Number(await page.getByTestId('hp-enemy-1').getAttribute('value')) > 0 ? 'enemy-1' : 'enemy-2';
-      await page.getByRole('button', { name: /^Test Strike/ }).click();
-      await page.getByRole('button', { name: new RegExp(`^Target ${target},`) }).click();
-      await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
-    }
+    await winTacticalBattle(page);
     await expect(page.getByTestId('app-result-title')).toHaveText('Victory');
     const closed = await saved(page);
     await page.getByTestId('app-return-map').click();

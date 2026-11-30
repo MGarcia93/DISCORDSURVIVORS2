@@ -85,10 +85,10 @@ Chapter 1, Stage 1: **“La emboscada del camino”**.
 
 | Existing surface | Observed behavior | Reuse / limitation |
 | --- | --- | --- |
-| `web/main.ts:21–43` | Boots fixture `test-4v2`; new-battle reloads the page. | Application composition needs navigation. Any extraction of battle mounting must be narrowly scoped and behavior-preserving. |
+| `web/tactical/screen.ts` | Reusable tactical board presentation with an injected command submit. | Replaces the removed slot screen; the campaign mounts it in `#battle-view`. |
 | `src/presentation/battleSession.ts:33–42` | `createBattle(content, encounterId, seed)` creates an encounter and fresh ability-use ledger. | Existing combat entry point; do not assume campaign resource attrition. |
 | `src/presentation/battleSession.ts:6–11,46–89` | `BattleView` exposes snapshot, phase, outcome, events and error; `openBattle` settles automatic turns and finalizes results. | `finished` plus `victory`/`defeat` is the result seam. `blocked` is not victory or a completed step. |
-| `web/BattleScene.ts` | Presents battle state and hit/heal/miss reactions. | Reuse unchanged; visual feedback is not a cinematic player. |
+| `web/tactical/screen.ts` | Presents board state, dice, walking, VFX and hit/heal/miss reactions. | Reuse through the component; visual feedback is not a cinematic player. |
 | `src/content/types.ts` | Content v1 contains abilities, actors and encounters. | Campaign references encounter IDs; use a separate campaign schema rather than extending combat content implicitly. |
 | `src/combat/combatSnapshot.ts` | Validated versioned combat snapshot import/export. | Reuse through an adapter if active-battle saves are selected. Import is not the same as calling `openBattle`, which may advance automatic turns. |
 | `src/persistence/combatFiles.ts` | Node filesystem persistence, refusing existing destination names. | Not browser autosave; leave console behavior and existing saves intact. |

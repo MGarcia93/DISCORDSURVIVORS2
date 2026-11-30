@@ -36,6 +36,8 @@ export interface TacticalScreenOptions {
 }
 export interface TacticalScreen {
   readonly update: (view: TacticalBattleView) => void;
+  /** Flow container for comment overlays; keeps them out of the board on narrow screens. */
+  readonly commentsHost: HTMLElement;
   readonly dispose: () => void;
 }
 
@@ -106,7 +108,7 @@ const MARKUP = `
         <p>Press Restart to play again.</p>
       </div>
     </div>
-    <aside class="tactical-panel">
+    <aside class="tactical-panel" data-ref="panel">
       <h2>Party</h2>
       <ul class="tactical-vitals" id="vitals" data-ref="vitals"></ul>
       <div class="tactical-logbox">
@@ -157,6 +159,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const unitMoveEl = ref<HTMLElement>('unit-move');
   const unitActedEl = ref<HTMLElement>('unit-acted');
   const restartEl = ref<HTMLButtonElement>('restart');
+  const panelEl = ref<HTMLElement>('panel');
   restartEl.hidden = options.restart === undefined;
   if (options.restart) {
     restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
@@ -618,6 +621,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const cell = cellOf(actor.id);
       item.dataset.unit = actor.id;
       item.dataset.hp = String(actor.hp);
+      item.dataset.max = String(actor.maxHp);
       item.dataset.cell = `${cell.x},${cell.y}`;
       item.dataset.elevation = String(tileAt(session.snapshot.board, cell)?.elevation ?? 0);
       vitalsEl.append(item);
@@ -1006,6 +1010,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   frame = requestAnimationFrame(draw);
 
   return {
+    commentsHost: panelEl,
     update(next: TacticalBattleView): void {
       if (disposed) return;
       view = next;

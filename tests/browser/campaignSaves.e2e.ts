@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
+import { passTurn } from './tacticalPlay.js';
 
 test('three slots save at boundaries and restore across an actual reload', async ({ page }) => {
   await page.goto('/shell.html');
@@ -135,7 +136,7 @@ test('loaded wounds and exhausted uses survive real battle closure and terminal 
     const raw = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
     if (JSON.parse(raw!).campaign.view.phase === 'defeated') break;
     expect(raw).toBe(before);
-    await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+    await passTurn(page);
   }
   const raw = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
   const saved = JSON.parse(raw!);

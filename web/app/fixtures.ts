@@ -15,7 +15,17 @@ import { firstStageDefinition, firstStageReferences, firstStageSceneIds, loadFir
   firstStageNotice, firstStageBoundary, firstStageBoundaryMessage } from '../../src/integration/firstStage.js';
 import type { TacticalBattleSetup } from '../../src/integration/tacticalCampaignBattle.js';
 import type { TacticalAiProfile } from '../../src/combat/planEnemyTurn.js';
-import { TACTICAL_AI_PROFILE, TACTICAL_ENCOUNTER_ID, tacticalFixtureContent, tacticalSetup } from './tacticalContent.js';
+import {
+  CAMPAIGN_ENCOUNTER_ID, campaignContent, campaignSetup,
+  TACTICAL_AI_PROFILE, TACTICAL_ENCOUNTER_ID, tacticalFixtureContent, tacticalSetup,
+} from './tacticalContent.js';
+
+/** Every campaign fixture resolves combat on the tactical board with the same v2 content. */
+const tacticalCampaign = {
+  content: campaignContent,
+  encounterId: CAMPAIGN_ENCOUNTER_ID,
+  tactical: { setup: campaignSetup, profile: TACTICAL_AI_PROFILE },
+} as const;
 
 export interface AppFixture {
   readonly id: string;
@@ -87,6 +97,7 @@ function build(key: string, narrativeKey: string, text: FixtureText): AppFixture
     },
     scenes: { [briefing]: narrative.scene, [debrief]: debriefScene },
     context: narrativeContext(narrative, 'full'),
+    ...tacticalCampaign,
   };
 }
 
@@ -118,6 +129,7 @@ export const restFixture: AppFixture = {
   references: { encounters: new Set(['test-4v2']), rests: new Set(['app-rest.camp']),
     events: new Set<string>(), scenes: new Set<string>(), specials: new Set<string>() },
   rests: new Set(['app-rest.camp']), scenes: {}, context: appFixtures[0]!.context,
+  ...tacticalCampaign,
 };
 
 export const battleDialogueFixture: AppFixture = {
@@ -130,6 +142,7 @@ export const battleDialogueFixture: AppFixture = {
   references: { encounters: new Set(['test-4v2']), rests: new Set<string>(),
     events: new Set<string>(), scenes: new Set<string>(), specials: new Set<string>() },
   scenes: {}, context: appFixtures[0]!.context, battleDialogue: battleDialogueRules,
+  ...tacticalCampaign,
 };
 
 /** Authored first-death integration only; encounters and numeric data remain the rest prototype. */
@@ -146,6 +159,7 @@ export const firstStageFixture: AppFixture = {
   rests: firstStageReferences.rests, notice: firstStageNotice,
   unavailableSteps: { [firstStageBoundary]: firstStageBoundaryMessage },
   firstDeath: { id: 'global.first-death', load: loadFirstDeathScene },
+  ...tacticalCampaign,
 };
 
 /** Content schema v2: the same campaign circuit resolved on the tactical board. */

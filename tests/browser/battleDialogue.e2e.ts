@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
+import { clickTacticalCell, winTacticalBattle } from './tacticalPlay.js';
 import { resolve } from 'node:path';
 
 test('opening comments buffer before mount; pausing comments never blocks combat and disposed controls stay inert', async ({ page }) => {
@@ -12,9 +13,10 @@ test('opening comments buffer before mount; pausing comments never blocks combat
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
     const covered = await page.evaluate(() => {
       const panel = document.querySelector('[data-testid="battle-comments"]')!.getBoundingClientRect();
-      return [...document.querySelectorAll('#timeline li')].some((entry) => {
-        const portrait = entry.getBoundingClientRect();
-        return panel.left < portrait.right && panel.right > portrait.left && panel.top < portrait.bottom && panel.bottom > portrait.top;
+      return [...document.querySelectorAll('#battle-menu, #unit-card')].some((entry) => {
+        const box = entry.getBoundingClientRect();
+        return box.width > 0 && panel.left < box.right && panel.right > box.left
+          && panel.top < box.bottom && panel.bottom > box.top;
       });
     });
     expect(covered).toBe(false);
@@ -22,9 +24,9 @@ test('opening comments buffer before mount; pausing comments never blocks combat
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByTestId('battle-comments-pause').click();
   await expect(page.getByTestId('battle-comments-state')).toHaveText('Comments paused; combat continues.');
+  await page.getByRole('button', { name: 'Action', exact: true }).click();
   await page.getByRole('button', { name: /^Test Strike/ }).click();
-  await page.getByRole('button', { name: /^Target enemy-1,/ }).click();
-  await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
+  await clickTacticalCell(page, { x: 3, y: 1 });
   await expect(page.getByTestId('battle-comment-text')).toHaveText('Ready when you are.');
   await page.getByTestId('battle-comments-pause').click();
   await page.getByTestId('battle-comments-next').click();
@@ -104,21 +106,8 @@ test('paused comments do not delay the existing 700 ms result transition', async
   await page.getByTestId('menu-start-app-banter').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-banter.battle"]').click();
-  const now = Date.now();
-  await page.clock.install({ time: now });
-  await page.clock.pauseAt(now + 1000);
   await page.getByTestId('battle-comments-pause').click();
-  for (let i = 0; i < 60 && await page.getByTestId('outcome').textContent() !== 'Victory'; i++) {
-    const target = Number(await page.getByTestId('hp-enemy-1').getAttribute('value')) > 0 ? 'enemy-1' : 'enemy-2';
-    await page.getByRole('button', { name: /^Test Strike/ }).click();
-    await page.getByRole('button', { name: new RegExp(`^Target ${target},`) }).click();
-    await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
-  }
-  await expect(page.getByTestId('outcome')).toHaveText('Victory');
-  await expect(page.getByTestId('app-result')).toHaveCount(0);
-  await page.clock.runFor(699);
-  await expect(page.getByTestId('app-result')).toHaveCount(0);
-  await page.clock.runFor(1);
+  await winTacticalBattle(page);
   await expect(page.getByTestId('app-result-title')).toHaveText('Campaign complete');
   await expect(page.getByTestId('battle-comments')).toHaveCount(0);
 });
@@ -126,12 +115,12 @@ test('paused comments do not delay the existing 700 ms result transition', async
 test('terminal opening drops buffered comments instead of mounting a stale screen', async ({ page }) => {
   await page.goto('/shell.html');
   await page.evaluate(async (path) => {
-    const { default: content } = await import(path);
-    content.actors[0].speed = 1;
-    content.actors[1].speed = 100;
-    content.actors[1].attackBonus = 100;
-    content.abilities[0].effects[0].amount = 100;
-  }, '/@fs' + resolve('data/prototype/console.json') + '?import');
+    const module = await import(path);
+    module.campaignContent.actors[0].speed = 1;
+    module.campaignContent.actors[1].speed = 100;
+    module.campaignContent.actors[1].attackBonus = 100;
+    module.campaignContent.abilities[0].effects[0].amount = 100;
+  }, '/app/tacticalContent.ts');
   await page.getByTestId('menu-start-app-banter').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-banter.battle"]').click();

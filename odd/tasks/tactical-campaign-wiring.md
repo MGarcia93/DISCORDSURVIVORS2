@@ -20,6 +20,10 @@ screen, with HP, charges and deaths carried back to the run resources.
 S4. Existing fixtures keep the legacy slot battle exactly as today; the app content is per fixture, so
 a tactical fixture does not rewrite `data/prototype/console.json`.
 S5. The tactical screen is legible in the app shell and keeps `prefers-reduced-motion` behavior.
+S6. The slot battle presentation is removed from the game: every fixture plays on the tactical board,
+its screen, Phaser scene, standalone page and their browser tests are deleted, and an encounter that
+is not tactical is rejected instead of falling back. The slot combat domain and console harness stay
+for the domain layer.
 
 ## Tasks
 
@@ -30,10 +34,17 @@ T2. Add a v2 fixture content + terrain in the app, wire `options.tactical`, and 
 screen in `battleHost` instead of refusing it. S3, S4. Done — `initializeRunResources` gained the v2
 roster path; legacy slot construction still rejects v2.
 T3. Browser test for the app tactical circuit; update docs 14/19; full suite + both typechecks. Done.
+T4. Remove the slot battle presentation: v2 campaign content for every fixture, port the campaign
+browser flows to `tests/browser/tacticalPlay.ts`, delete `battleScreen`/`BattleScene`/`layout`/
+`main.ts`/`index.html` and `battle.e2e`/`battleLifecycle.e2e`, and keep the legacy controller path
+rejected at the app boundary. S6.
 
 ## Log
 
 L1. User: "segimos con lo que estabamos". Resumed the W9 handoff: componentize the tactical screen,
 add the tactical campaign fixture, then decide the legacy fallback.
 L2. Evidence 2026-11-30: `npx vitest run` 73 files / 702 tests; `npx playwright test` 76 tests;
-`npm run typecheck`, `npm run typecheck:web`. Legacy fallback decision still open.
+`npm run typecheck`, `npm run typecheck:web`.
+L3. User: "sacamos si ya no se va a usar". The slot battle is not part of the game plan, so its web
+presentation is removed; the domain and console remain. The comment overlay now docks into the
+tactical panel on narrow screens.

@@ -1,14 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
-import type { Page } from '@playwright/test';
-
-const target = (page: Page, id: string) => page.getByRole('button', { name: new RegExp(`^Target ${id},`) });
-const hp = async (page: Page, id: string) => Number(await page.getByTestId(`hp-${id}`).getAttribute('value'));
-async function attack(page: Page, id: string) {
-  await page.getByRole('button', { name: /^Test Strike/ }).click();
-  await target(page, id).click();
-  await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
-}
+import { waitOutBattle, winTacticalBattle } from './tacticalPlay.js';
 
 test('runs the full fixture circuit: dialogue choice, combat, result and completion', async ({ page }) => {
   const errors: string[] = [];
@@ -27,10 +19,7 @@ test('runs the full fixture circuit: dialogue choice, combat, result and complet
   await expect(page.locator('[data-node-id="app-a.skirmish"]')).toHaveAttribute('data-available', 'true');
   await page.locator('[data-node-id="app-a.skirmish"]').click();
   await expect(page.locator('canvas')).toHaveCount(1);
-  for (let index = 0; index < 60 && await page.getByTestId('outcome').textContent() !== 'Victory'; index++) {
-    await attack(page, await hp(page, 'enemy-1') > 0 ? 'enemy-1' : 'enemy-2');
-  }
-  await expect(page.getByTestId('outcome')).toHaveText('Victory');
+  await winTacticalBattle(page);
   await expect(page.getByTestId('app-result')).toBeVisible();
   await expect(page.getByTestId('app-result-title')).toHaveText('Victory');
   await expect(page.locator('canvas')).toHaveCount(0);
@@ -87,10 +76,7 @@ test('reports defeat and returns to the failed map without inventing dialogue', 
   await page.getByRole('button', { name: 'Follow the low road' }).click();
   await page.locator('[data-node-id="app-a.skirmish"]').click();
   await expect(page.locator('canvas')).toHaveCount(1);
-  for (let index = 0; index < 200 && await page.getByTestId('outcome').textContent() !== 'Defeat'; index++) {
-    await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
-  }
-  await expect(page.getByTestId('outcome')).toHaveText('Defeat');
+  await waitOutBattle(page);
   await expect(page.getByTestId('app-result-title')).toHaveText('Defeat');
   await expect(page.getByTestId('app-result-detail')).toContainText('defeat dialogue is not authored yet');
   await page.getByTestId('app-return-map').click();

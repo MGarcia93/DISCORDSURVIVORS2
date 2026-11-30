@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
+import { passTurn, readTacticalUnits, winTacticalBattle } from './tacticalPlay.js';
 import type { Page } from '@playwright/test';
 
 async function startWounded(page: Page, all = true) {
@@ -29,12 +30,7 @@ async function finishReading(page: Page) {
 }
 
 async function win(page: Page) {
-  for (let i = 0; i < 80 && await page.getByTestId('outcome').textContent() !== 'Victory'; i++) {
-    const target = Number(await page.getByTestId('hp-enemy-1').getAttribute('value')) > 0 ? 'enemy-1' : 'enemy-2';
-    await page.getByRole('button', { name: /^Test Strike/ }).click();
-    await page.getByRole('button', { name: new RegExp(`^Target ${target},`) }).click();
-    await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
-  }
+  await winTacticalBattle(page);
 }
 
 test('confirmed first death precedes result, interrupted playback returns and completed playback stays consumed', async ({ page }, testInfo) => {
@@ -58,7 +54,7 @@ test('confirmed first death precedes result, interrupted playback returns and co
     if (saved.campaign.view.phase === 'defeated') break;
     expect(saved.consumedScenes).toEqual([]);
     await expect(page.getByTestId('dialogue-scene')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+    await passTurn(page);
   }
   await expect(page.getByTestId('dialogue-continue')).toBeVisible();
   await expect(page.getByTestId('app-result')).toHaveCount(0);
@@ -94,10 +90,13 @@ test('confirmed first death precedes result, interrupted playback returns and co
 
 test('one fallen ally becomes a permanent death at victory, then the scene returns to the original result', async ({ page }) => {
   await startWounded(page, false);
-  for (let i = 0; i < 40 && Number(await page.getByTestId('hp-ally-2').getAttribute('value')) > 0; i++) {
-    await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+  for (let i = 0; i < 60; i++) {
+    const units = await readTacticalUnits(page);
+    if ((units.find((unit) => unit.id === 'ally-2')?.hp ?? 1) === 0) break;
+    await passTurn(page);
   }
-  await expect(page.getByTestId('hp-ally-2')).toHaveAttribute('value', '0');
+  const fallen = (await readTacticalUnits(page)).find((unit) => unit.id === 'ally-2');
+  expect(fallen?.hp).toBe(0);
   await expect(page.getByTestId('dialogue-scene')).toHaveCount(0);
   await win(page);
   await expect(page.getByTestId('dialogue-continue')).toBeVisible();
@@ -134,7 +133,7 @@ test('a late lazy scene cannot replace or save into another run', async ({ page 
   for (let i = 0; i < 80; i++) {
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('ds2.campaign.slot.1')!));
     if (saved.campaign.view.phase === 'defeated') break;
-    await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
+    await passTurn(page);
   }
   await expect.poll(() => requested).toBe(true);
   const before = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));

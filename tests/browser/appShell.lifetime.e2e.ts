@@ -1,20 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
-import type { Page } from '@playwright/test';
-
-const target = (page: Page, id: string) => page.getByRole('button', { name: new RegExp(`^Target ${id},`) });
-const hp = async (page: Page, id: string) => Number(await page.getByTestId(`hp-${id}`).getAttribute('value'));
-async function hit(page: Page, id: string) {
-  await page.getByRole('button', { name: /^Test Strike/ }).click();
-  await target(page, id).click();
-  await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
-}
-async function win(page: Page) {
-  for (let i = 0; i < 80 && await page.getByTestId('outcome').textContent() !== 'Victory'; i++) {
-    await hit(page, await hp(page, 'enemy-1') > 0 ? 'enemy-1' : 'enemy-2');
-  }
-  await expect(page.getByTestId('outcome')).toHaveText('Victory');
-}
+import { waitOutBattle, winTacticalBattle } from './tacticalPlay.js';
 
 test('fixture A full circuit: single canvas, committed route text, honest completion', async ({ page }) => {
   const errors: string[] = [];
@@ -45,9 +31,9 @@ test('fixture A full circuit: single canvas, committed route text, honest comple
   await expect(page.locator('[data-node-id="app-a.skirmish"]')).toHaveAttribute('data-available', 'true');
   await page.locator('[data-node-id="app-a.skirmish"]').click();
   await expect(page.locator('canvas')).toHaveCount(1);
-  await expect(page.getByTestId('battle-hud')).toBeVisible();
-  await expect(page.locator('#new-battle')).toBeHidden();
-  await win(page);
+  await expect(page.locator('#battle-menu')).toBeVisible();
+  await expect(page.locator('#restart')).toBeHidden();
+  await winTacticalBattle(page);
   await expect(page.getByTestId('app-result')).toHaveCount(1);
   await expect(page.getByTestId('app-result-title')).toHaveText('Victory');
   await expect(page.locator('canvas')).toHaveCount(0);
@@ -87,9 +73,7 @@ test('defeat ends the run once, no retry, failed map keeps deferred text', async
   await page.getByRole('button', { name: 'Follow the low road' }).click();
   await page.locator('[data-node-id="app-a.skirmish"]').click();
   await expect(page.locator('canvas')).toHaveCount(1);
-  for (let i = 0; i < 200 && await page.getByTestId('outcome').textContent() !== 'Defeat'; i++) {
-    await page.getByRole('button', { name: 'Pass turn', exact: true }).click();
-  }
+  await waitOutBattle(page);
   await expect(page.getByTestId('app-result')).toHaveCount(1);
   await expect(page.getByTestId('app-result-title')).toHaveText('Defeat');
   await expect(page.getByTestId('app-result-detail')).toHaveText('Run ended — the defeat dialogue is not authored yet.');
@@ -181,7 +165,7 @@ test('fixture B completes through the same shell modules', async ({ page }) => {
   await page.getByRole('button', { name: 'Walk the tide line' }).click();
   await page.locator('[data-node-id="app-b.skirmish"]').click();
   await expect(page.locator('canvas')).toHaveCount(1);
-  await win(page);
+  await winTacticalBattle(page);
   await expect(page.getByTestId('app-result-title')).toHaveText('Victory');
   await page.getByTestId('app-return-map').click();
   await page.locator('[data-node-id="app-b.debrief"]').click();

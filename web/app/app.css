@@ -97,10 +97,8 @@
 
 #battle-view { display: none; }
 #battle-view[data-active="true"] { display: block; position: fixed; inset: 0; z-index: 30; }
-#battle-view #new-battle { display: none; }
-/* The tactical component mounts its own shell inside the battle host; the legacy frame stays hidden. */
+/* The tactical component owns the battle host exclusively. */
 #battle-view.is-tactical { overflow: hidden; }
-#battle-view.is-tactical > .game-shell { display: none; }
 
 @media (max-width: 720px) {
   .app-bar { min-height: 52px; padding: 8px 10px; gap: 8px; }

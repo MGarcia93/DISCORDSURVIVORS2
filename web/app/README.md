@@ -1,15 +1,22 @@
-# Disposable battle presentation
+# Tactical battle presentation
 
-`openBattleScreen({ initial, submit, newBattle? })` reuses the existing HUD, artwork, layout and Phaser scene. It returns `present(view)` and idempotent `dispose()`. It does not own campaign progress or combat mechanics.
+`web/tactical/screen.ts` is the only battle presentation. `createTacticalBattleScreen({ host, initial, submit, restart? })`
+returns `{ update(view), commentsHost, dispose() }`. It owns its markup, styles, canvases,
+animation frames and timers; it never reads game rules or document-wide element IDs.
 
-- `submit(command)` invokes the injected owner and returns a battle result, synchronously or asynchronously. An application dispatcher adapter can return the controller's committed battle view after an accepted command. Rendering never authorizes a result.
-- `present(view)` replaces the read model and invalidates outstanding presentation responses. A late response from a previous generation or disposed screen cannot touch the new screen.
-- `dispose()` removes input/pagehide listeners, aborts controls, cancels owned RAF/timers, removes floaters, shuts down scene reactions/resize callbacks and requests Phaser destruction. Its own canvas is detached immediately because Phaser destruction completes on a later frame. No logical completion or cancellation command is sent.
-- Mount only one battle screen on this shared HUD at a time: dispose the old screen before opening another. Detached old buttons are inert. Scene shutdown also owns resize/tween/delayed-call cleanup.
+- `submit(command)` invokes the injected owner (the encounter dispatcher or the demo adapter) and
+  returns a `TacticalBattleView` plus optional facts. Rendering never authorizes a result.
+- `update(view)` replaces the read model; a disposed screen ignores it.
+- `dispose()` aborts listeners, cancels RAF/timers and removes its own subtree.
+- The same component serves the standalone demo page (`web/tactical-battle.html`) and the campaign
+  shell, which mounts it in `#battle-view`.
 
-`web/main.ts` remains a standalone development bootstrap. `openStandaloneBattle()` and `disposeStandaloneBattle()` provide explicit remount/cleanup; **New battle** creates a new standalone battle, not a campaign retry or a rest. Campaign navigation is later shell work.
+The legacy slot battle screen, its Phaser scene, its standalone page and their browser tests were
+removed once every campaign fixture moved to content schema v2 and the tactical board. The slot
+combat domain and the console harness remain for the domain layer.
 
-Browser proof: `npm run test:browser -- tests/browser/battle.e2e.ts tests/browser/battleLifecycle.e2e.ts --output=<external-output-directory>`. Existing visual/layout tests remain unchanged. Browser binaries are an environment prerequisite, not installed by this module.
+Browser proof: `npm run test:browser -- tests/browser/tacticalBattle.e2e.ts tests/browser/tacticalCampaign.e2e.ts`.
+Campaign flows drive the board through `tests/browser/tacticalPlay.ts`.
 
 ## Application shell (T15)
 
@@ -27,13 +34,12 @@ Browser proof: `npm run test:browser -- tests/browser/battle.e2e.ts tests/browse
   `activity.start`, opens `combat.open`, routes the active activity, and coordinates a
   dialogue choice proposal with the campaign owner before committing the narrative
   cursor. Event completion uses the campaign coordinator result.
-- `fixtures.ts` holds fixture A/B: event → ordinary `test-4v2` combat → event, with
-  conditional debrief text driven by the committed route flag. Both differ only in
-  content identities/text.
+- `fixtures.ts` holds the campaign fixtures: event → content-v2 tactical combat → event, with
+  conditional debrief text driven by the committed route flag. Every fixture shares the tactical
+  content and terrain in `tacticalContent.ts`.
 
-The shell page embeds a copy of the standalone battle markup so the unchanged T4 screen
-can mount; the standalone page remains untouched. The campaign shell hides the
-standalone "New battle" control and never offers a retry.
+The campaign shell mounts the tactical component in `#battle-view`; there is no embedded legacy
+battle markup and no retry control.
 
 Circuit: menu → map → dialogue/choice → map → ordinary combat → result → map →
 dialogue → completion. Defeat ends the run, shows an honest result and returns to the
@@ -110,7 +116,7 @@ npm test -- tests/appFlow.test.ts
 npm test
 npm run typecheck:web
 npm run build:web
-npm run test:browser -- tests/browser/appShell.e2e.ts tests/browser/dialogue.e2e.ts tests/browser/campaignMap.e2e.ts tests/browser/battle.e2e.ts tests/browser/battleLifecycle.e2e.ts
+npm run test:browser -- tests/browser/appShell.e2e.ts tests/browser/dialogue.e2e.ts tests/browser/campaignMap.e2e.ts tests/browser/tacticalCampaign.e2e.ts
 ```
 
 Functional tests do not constitute visual approval.

@@ -2,7 +2,8 @@ import type { BattleDialogueLine, createBattleDialogue } from '../../src/narrati
 import './battleDialogue.css';
 
 /** Visual queue only. Pausing comments never submits or blocks a combat command. */
-export function openBattleDialogueOverlay(host: HTMLElement, consumer: ReturnType<typeof createBattleDialogue>) {
+export function openBattleDialogueOverlay(host: HTMLElement, consumer: ReturnType<typeof createBattleDialogue>,
+  dock?: HTMLElement) {
   const lifetime = new AbortController();
   const panel = document.createElement('aside');
   panel.className = 'battle-comments';
@@ -23,7 +24,7 @@ export function openBattleDialogueOverlay(host: HTMLElement, consumer: ReturnTyp
   pause.type = 'button'; pause.dataset.testid = 'battle-comments-pause';
   panel.append(message, state, next, pause);
   const activeHost = host.matches('[data-active="true"]') ? host : host.querySelector('[data-active="true"]');
-  const hud = activeHost?.querySelector('[data-testid="battle-hud"]');
+  const hud = dock ?? activeHost?.querySelector('[data-testid="battle-hud"]');
   if (hud) { hud.prepend(panel); panel.dataset.docked = 'true'; }
   else host.append(panel);
   let current: BattleDialogueLine | null = null;

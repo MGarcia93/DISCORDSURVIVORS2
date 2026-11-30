@@ -30,11 +30,13 @@ The `app-tactical` fixture plays a campaign encounter on the same component insi
 tactical abilities and terrain. The encounter controller already owns the tactical session, so the
 screen only submits `TacticalCommand`s and renders the returned view and facts.
 
-- `initializeRunResources` now builds persistent sheets for v2 content as well; the legacy slot
-  constructor still refuses v2, so legacy fixtures keep their behaviour.
+- `initializeRunResources` builds persistent sheets for v2 content; the legacy slot constructor still
+  refuses v2. After every campaign fixture moved to the tactical board, the legacy slot battle screen,
+  its Phaser scene, its standalone page and their browser tests were removed. The slot combat domain
+  and the console harness remain for the domain layer.
 - Autosave validates against the fixture's own content, not the shared prototype dataset.
-- The legacy slot battle stays for every existing fixture; the app no longer refuses a tactical
-  view, it renders it.
+- There is no fallback battle path: an encounter that is not tactical is rejected with an explicit
+  message instead of silently rendering something else.
 - The fixture's enemies are demonstration values (6 HP, AI `slack: 2`); the battle is one squad of
   four squires against two raiders.
 

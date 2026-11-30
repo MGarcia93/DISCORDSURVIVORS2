@@ -14,13 +14,11 @@ import type { NarrativePlayer, NarrativeSession } from '../../src/narrative/narr
 import { projectCampaignMap } from '../campaign/mapModel.js';
 import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
-import { openBattleScreen } from './battleScreen.js';
 import { createAppShell } from './shell.js';
 import { openMenuScreen } from './menuScreen.js';
 import { shellFixtures as appFixtures } from './fixtures.js';
 import type { AppFixture } from './fixtures.js';
 import { activityScreen, resultMessage } from './flow.js';
-import type { BattleCommand, BattleView } from '../../src/presentation/battleSession.js';
 import { decodeCampaignSnapshot, encodeCampaignSnapshot } from '../../src/persistence/campaignSnapshot.js';
 import type { CampaignSnapshot, CampaignSaveContext } from '../../src/persistence/campaignSnapshot.js';
 import { campaignSlots, createCampaignStorage } from '../persistence/campaignStorage.js';
@@ -147,7 +145,6 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   let run: ActiveRun | null = null;
   let generation = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
-  let battleScreen: ReturnType<typeof openBattleScreen> | null = null;
   let tacticalScreen: TacticalScreen | null = null;
   let dialogueOverlay: ReturnType<typeof openBattleDialogueOverlay> | null = null;
   let dialogueSession: NarrativeSession | null = null;
@@ -187,8 +184,6 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     run?.dialogue?.consumer.dispose();
     dialogueSession?.dispose();
     dialogueSession = null;
-    battleScreen?.dispose();
-    battleScreen = null;
     tacticalScreen?.dispose();
     tacticalScreen = null;
     battleHost.classList.remove('is-tactical');
@@ -462,29 +457,17 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     }
     const battle = active.controller.view()?.battle;
     if (!battle) { shell.setMessage('The encounter did not open'); return; }
-    if ('kind' in battle && battle.kind === 'tactical') {
-      battleHost.dataset.active = 'true';
-      battleHost.classList.add('is-tactical');
-      const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
-        submit: (command) => submitTactical(active, gen, command) });
-      tacticalScreen = tactical;
-      shell.setMenuVisible(false);
-      shell.setMessage(saveError);
-      shell.show({
-        dispose() {
-          tactical.dispose();
-          if (tacticalScreen === tactical) tacticalScreen = null;
-          battleHost.classList.remove('is-tactical');
-          battleHost.dataset.active = 'false';
-        },
-      });
+    if (!('kind' in battle) || battle.kind !== 'tactical') {
+      shell.setMessage('This encounter requires the tactical board');
       return;
     }
     if (battle.phase === 'finished') { active.dialogue?.consumer.end(); autosave(active); scheduleResult(gen); return; }
     battleHost.dataset.active = 'true';
-    const screen = openBattleScreen({ initial: battle, submit(command) { return submitBattle(active, gen, command); } });
-    battleScreen = screen;
-    const overlay = active.dialogue ? openBattleDialogueOverlay(battleHost, active.dialogue.consumer) : null;
+    battleHost.classList.add('is-tactical');
+    const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
+      submit: (command) => submitTactical(active, gen, command) });
+    tacticalScreen = tactical;
+    const overlay = active.dialogue ? openBattleDialogueOverlay(battleHost, active.dialogue.consumer, tactical.commentsHost) : null;
     dialogueOverlay = overlay;
     if (active.dialogue) active.dialogue.notify = overlay?.pump ?? null;
     shell.setMenuVisible(false);
@@ -494,8 +477,9 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         overlay?.dispose();
         if (dialogueOverlay === overlay) dialogueOverlay = null;
         if (active.dialogue) { active.dialogue.notify = null; active.dialogue.consumer.end(); }
-        screen.dispose();
-        if (battleScreen === screen) battleScreen = null;
+        tactical.dispose();
+        if (tacticalScreen === tactical) tacticalScreen = null;
+        battleHost.classList.remove('is-tactical');
         battleHost.dataset.active = 'false';
       },
     });
@@ -550,22 +534,6 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       .flatMap((stage) => stage.steps).find((entry) => entry.id === nodeId);
     if (step?.beforeSceneId && active.fixture.loadScene) void playStoryScene(active, gen, step.beforeSceneId, startActivityScreen);
     else startActivityScreen();
-  }
-  async function submitBattle(active: ActiveRun, gen: number, command: BattleCommand): Promise<ConditionResult<BattleView>> {
-    const encounter = active.controller.view();
-    if (!encounter) return failure('No active encounter');
-    const id = `${active.fixture.id}-cmd-${++active.sequence}`;
-    const result = await active.bus.dispatch({ schemaVersion: 1, id,
-      type: 'combat.act', sessionId: `shell-${gen}`,
-      target: { owner: 'encounter', instanceId: encounter.instanceId, expectedRevision: encounter.revision },
-      payload: { action: command } });
-    active.factBuffer.delete(id);
-    if (gen !== generation) return failure('Run replaced');
-    if (!result.ok) return failure(result.message, result.code);
-    const view = active.controller.view()?.battle;
-    if (!view) return failure('No active battle');
-    if (view.phase === 'finished') { autosave(active); scheduleResult(gen); }
-    return { ok: true, value: view };
   }
   async function submitTactical(active: ActiveRun, gen: number, command: TacticalCommand): Promise<ConditionResult<TacticalTurnResult>> {
     const encounter = active.controller.view();

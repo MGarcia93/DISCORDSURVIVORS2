@@ -1,14 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
+import { readTacticalUnits, winTacticalBattle } from './tacticalPlay.js';
 import type { Page } from '@playwright/test';
 
 async function finishBattle(page: Page) {
-  for (let i = 0; i < 80 && await page.getByTestId('outcome').textContent() !== 'Victory'; i++) {
-    const target = Number(await page.getByTestId('hp-enemy-1').getAttribute('value')) > 0 ? 'enemy-1' : 'enemy-2';
-    await page.getByRole('button', { name: /^Test Strike/ }).click();
-    await page.getByRole('button', { name: new RegExp(`^Target ${target},`) }).click();
-    await page.getByRole('button', { name: 'Use Test Strike', exact: true }).click();
-  }
+  await winTacticalBattle(page);
   await expect(page.getByTestId('app-result-title')).toHaveText('Victory');
   await page.getByTestId('app-return-map').click();
 }
@@ -121,9 +117,10 @@ test('rest preserves loaded permanent death and recharges spent uses; failed sav
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-rest.next-battle"]').click();
   await expect(page.locator('canvas')).toHaveCount(1);
-  for (let id = 2; id <= 4; id++) {
-    const hp = page.getByTestId(`hp-ally-${id}`);
-    expect(await hp.getAttribute('value')).toBe(await hp.getAttribute('max'));
+  const units = await readTacticalUnits(page);
+  for (const id of ['ally-2', 'ally-3', 'ally-4']) {
+    const unit = units.find((entry) => entry.id === id)!;
+    expect(unit.hp).toBe(unit.max);
   }
   await page.reload();
   await page.getByTestId('menu-load').click();

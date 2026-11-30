@@ -13,6 +13,8 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 1440, height: 1000 },
     actionTimeout: 5000,
+    // The tactical screen shortens its animations under this preference; logic is unchanged.
+    reducedMotion: 'reduce',
     launchOptions: executablePath ? { executablePath } : {},
     screenshot: 'only-on-failure',
   },
