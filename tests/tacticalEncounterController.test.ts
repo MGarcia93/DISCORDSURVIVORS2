@@ -1,0 +1,91 @@
+import { expect, it } from 'vitest';
+import { loadContent } from '../src/content/loadContent.js';
+import type { ConditionResult } from '../src/combat/conditionCombat.js';
+import { createCampaign } from '../src/campaign/campaignState.js';
+import { createDispatcher } from '../src/application/events/dispatcher.js';
+import type { Command, Fact } from '../src/application/events/dispatcher.js';
+import { createEncounterController } from '../src/application/encounters/encounterController.js';
+import type { EncounterCommands, EncounterEvents } from '../src/application/encounters/encounterController.js';
+import type { ActorBinding, RunResources } from '../src/integration/campaignBattle.js';
+import { DEFAULT_TACTICAL_AI_PROFILE } from '../src/combat/planEnemyTurn.js';
+
+function value<T>(result: ConditionResult<T>): T { if (!result.ok) throw new Error(result.error.message); return result.value; }
+
+const source = {
+  schemaVersion: 2,
+  abilities: [{ id: 'bolt', name: 'Bolt', target: 'enemy', effects: [{ type: 'damage', amount: 12 }],
+    tactical: { range: 4, maxElevationDelta: 2, area: [{ x: 0, y: 0 }], targetFactions: ['enemy'] } },
+  { id: 'claw', name: 'Claw', target: 'enemy', effects: [{ type: 'damage', amount: 3 }],
+    tactical: { range: 1, maxElevationDelta: 1, area: [{ x: 0, y: 0 }], targetFactions: ['enemy'] } }],
+  actors: [
+    { id: 'hero', name: 'Hero', maxHp: 20, speed: 10, attackBonus: 5, defense: 10, abilityIds: ['bolt'], movement: { allowance: 4, maxStep: 1 } },
+    { id: 'brute', name: 'Brute', maxHp: 6, speed: 6, attackBonus: 3, defense: 8, abilityIds: ['claw'], movement: { allowance: 3, maxStep: 1 },
+      ai: [{ abilityId: 'claw', rating: 5, condition: { type: 'always' }, target: { type: 'random-opponent' } }] },
+  ],
+  encounters: [{ id: 'fight', combatants: [
+    { id: 'hero', actorId: 'hero', side: 'ally', position: 0, cell: { x: 0, y: 3 }, elevation: 0 },
+    { id: 'brute', actorId: 'brute', side: 'enemy', position: 0, cell: { x: 4, y: 0 }, elevation: 0 },
+  ] }],
+};
+const terrain = { width: 5, height: 4, tiles: Array.from({ length: 20 }, (_, index) => ({
+  cell: { x: index % 5, y: Math.floor(index / 5) }, elevation: 0, blocked: false,
+})) };
+const bindings: readonly ActorBinding[] = [{ actorInstanceId: 'hero', actorDefinitionId: 'hero', sheetId: 'sheet-hero', memberId: 'member-hero' }];
+const resources: RunResources = [{ sheetId: 'sheet-hero', memberId: 'member-hero', actorDefinitionId: 'hero', hp: 17, maxHp: 20,
+  status: 'alive', uses: [{ abilityId: 'bolt', maxUses: null, remaining: null }] }];
+
+it('runs a campaign encounter through the tactical battle and returns the same result contract', async () => {
+  const content = value(loadContent(JSON.stringify(source)));
+  const definition = { schemaVersion: 1, id: 'tac', contentRevision: '1', entryStepId: 'tac.one',
+    chapters: [{ id: 'tac.chapter', title: 'Tactical', stages: [{ id: 'tac.stage', title: 'Tactical', steps: [
+      { id: 'tac.one', type: 'combat', encounterId: 'fight', routes: [{ id: 'tac.end', target: { kind: 'end' } }] },
+    ] }] }] };
+  const created = createCampaign(definition, { encounters: new Set(['fight']), events: new Set(), rests: new Set(), specials: new Set(), scenes: new Set() }, { instanceId: 'run' });
+  if (!created.ok) throw new Error(created.error.message);
+  const campaign = created.value;
+  const controller = createEncounterController({
+    campaign, resources,
+    roster: () => ({ content, seed: 9, bindings }),
+    tactical: () => ({ setup: { terrain }, profile: DEFAULT_TACTICAL_AI_PROFILE }),
+  });
+  const bus = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: 'session', streamId: 'stream', onSubscriberError: () => {} });
+  bus.registerHandler('activity.start', controller.startHandler);
+  bus.registerHandler('combat.open', controller.openHandler);
+  bus.registerHandler('combat.act', controller.actionHandler);
+  let sequence = 0;
+  const facts: Fact<EncounterEvents>[] = [];
+  for (const name of ['combat.transition', 'activity.completed', 'sheet.died'] as const) bus.subscribe(name, (fact) => { facts.push(fact); });
+  const send = <K extends keyof EncounterCommands>(type: K, payload: EncounterCommands[K]) => {
+    const encounter = controller.view();
+    return bus.dispatch({ schemaVersion: 1, id: `command-${++sequence}`, type, sessionId: 'session', payload,
+      target: type === 'activity.start'
+        ? { owner: 'campaign', instanceId: 'run', expectedRevision: campaign.view().revision }
+        : { owner: 'encounter', instanceId: encounter?.instanceId ?? 'missing', expectedRevision: encounter?.revision ?? 0 } } as Command<EncounterCommands>);
+  };
+
+  expect((await send('activity.start', { nodeId: 'tac.one' })).ok).toBe(true);
+  expect((await send('combat.open', {})).ok).toBe(true);
+  const opened = controller.view()!.battle!;
+  expect('kind' in opened && opened.kind === 'tactical').toBe(true);
+  expect(opened.phase).toBe('player');
+  expect(controller.view()!.battle!.snapshot.combat.encounter.combatants.find((actor) => actor.id === 'hero')?.hp).toBe(17);
+
+  for (let turn = 0; turn < 12 && controller.view()!.battle!.phase === 'player'; turn++) {
+    const battle = controller.view()!.battle!;
+    const combat = battle.snapshot.combat;
+    const brute = battle.kind === 'tactical'
+      ? battle.session.snapshot.board.units.find((unit) => unit.id === 'brute')!.cell
+      : { x: 4, y: 0 };
+    const action = combat.turn?.acted
+      ? { type: 'wait' as const }
+      : { type: 'ability' as const, abilityId: 'bolt', aim: brute };
+    const acted = await send('combat.act', { action });
+    if (!acted.ok) throw new Error(JSON.stringify(acted));
+  }
+  expect(controller.view()!.battle!.phase).toBe('finished');
+  expect(controller.view()!.battle!.outcome).toBe('victory');
+  expect(controller.resources().find((sheet) => sheet.sheetId === 'sheet-hero')).toMatchObject({ hp: 17, status: 'alive' });
+  expect(facts.some((fact) => fact.type === 'combat.transition' && fact.payload.fact.type === 'action.resolved')).toBe(true);
+  expect(facts.some((fact) => fact.type === 'combat.transition' && fact.payload.fact.type === 'encounter.completed')).toBe(true);
+  expect(facts.some((fact) => fact.type === 'activity.completed')).toBe(true);
+});
