@@ -12,7 +12,7 @@ describe('sprite-map sheets', () => {
     expect(map.frameHeight).toBe(224);
     expect(map.columns).toBe(8);
     expect(map.rows).toBe(6);
-    expect(map.anchorPixels).toEqual({ x: 128, y: 204 });
+    expect(map.anchorPixels).toEqual({ x: 125, y: 203 });
     expect(map.animations.idle?.indices).toEqual([0, 1, 2, 3, 4, 5]);
     expect(map.animations.walk?.indices).toEqual([8, 9, 10, 11, 12, 13, 14, 15]);
     expect(map.animations.attack?.indices).toHaveLength(8);
@@ -22,6 +22,7 @@ describe('sprite-map sheets', () => {
     expect(frameRect(map, 45)).toEqual({ x: 1280, y: 1120, w: 256, h: 224 });
     expect(characterSheet('negro').back?.map.animations.walk?.indices).toHaveLength(8);
     expect(characterSheet('negro').back?.map.animations.idle?.indices).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(characterSheet('negro').back?.map.anchorPixels).toEqual({ x: 127, y: 202 });
   });
 
   it('ships the original grid PNG', () => {

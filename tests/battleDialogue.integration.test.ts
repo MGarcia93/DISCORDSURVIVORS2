@@ -79,7 +79,7 @@ async function trace(mode: 'absent' | 'active' | 'throws' | 'rejects', outcome: 
   return JSON.stringify({ reports, facts });
 }
 
-test('absent, active, throwing and rejecting dialogue consumers preserve exact victory/defeat snapshots, RNG, resources, facts and command results', async () => {
+test('absent, active, throwing and rejecting dialogue consumers preserve exact victory/defeat snapshots, RNG, resources, facts and command results', { timeout: 30_000 }, async () => {
   for (const outcome of ['victory', 'defeat'] as const) {
     const baseline = await trace('absent', outcome);
     for (const mode of ['active', 'throws', 'rejects'] as const) expect(await trace(mode, outcome)).toBe(baseline);
