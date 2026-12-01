@@ -12,6 +12,11 @@ export interface NarrativeLineView {
   readonly speakerLabel: string;
   readonly text: string;
 }
+/** Scene cast for presentation only: it never grants a voice or a combat role. */
+export interface NarrativeCastView {
+  readonly id: string;
+  readonly label: string;
+}
 export interface NarrativeOptionView {
   readonly id: string;
   readonly label: string;
@@ -30,6 +35,7 @@ export interface NarrativeView {
   readonly title: string;
   readonly phase: NarrativePhase;
   readonly oneShot: boolean;
+  readonly cast: readonly NarrativeCastView[];
   readonly line: NarrativeLineView | null;
   readonly choice: NarrativeChoiceView | null;
   readonly selection: NarrativeSelection | null;
@@ -72,6 +78,8 @@ export function createNarrativeSession(
   hooks: { readonly onConsumed?: () => void } = {},
 ): NarrativeResult<NarrativeSession> {
   const labels = new Map(scene.cast.map((speaker) => [speaker.id, speaker.label] as const));
+  const cast: readonly NarrativeCastView[] = Object.freeze(scene.cast.map((speaker) =>
+    Object.freeze({ id: speaker.id, label: speaker.label })));
   let disposed = false;
   let consumed = false;
   let selection: NarrativeSelection | null = null;
@@ -86,7 +94,7 @@ export function createNarrativeSession(
   }
   function makeView(phase: NarrativePhase, line: NarrativeLineView | null,
     choice: NarrativeChoiceView | null): NarrativeView {
-    return Object.freeze({ sceneId: scene.id, title: scene.title, phase, oneShot: scene.oneShot, line, choice,
+    return Object.freeze({ sceneId: scene.id, title: scene.title, phase, oneShot: scene.oneShot, cast, line, choice,
       selection: phase === 'finished' ? selection : null });
   }
   function lineView(id: string, speakerId: string, text: string): NarrativeLineView {
@@ -166,7 +174,7 @@ export function createNarrativeSession(
       const token = ++pendingToken;
       const committed: NarrativeSelection = Object.freeze({ choiceId: step.choiceId, optionId });
       const finished: NarrativeView = Object.freeze({ sceneId: scene.id, title: scene.title, phase: 'finished',
-        oneShot: scene.oneShot, line: null, choice: null, selection: committed });
+        oneShot: scene.oneShot, cast, line: null, choice: null, selection: committed });
       return { ok: true, value: {
         proposal,
         commit() {

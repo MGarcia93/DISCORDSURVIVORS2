@@ -21,15 +21,62 @@
   font-size: .92rem;
 }
 
-.dialogue-scene { display: grid; }
+.dialogue-scene { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* Characters stand above the window, as in the first game; the speaker is lit, listeners dimmed. */
+.dialogue-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: min(68svh, 620px);
+  padding-top: 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0b0712;
+}
+.dialogue-backdrop { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Docked mode: the window alone, so a live board or any other screen stays visible behind it. */
+.dialogue-scene[data-presentation="stage"] .dialogue-stage {
+  min-height: 0;
+  padding-top: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+.dialogue-scene[data-presentation="stage"] .dialogue-cast,
+.dialogue-scene[data-presentation="stage"] .dialogue-backdrop { display: none; }
+.dialogue-scene[data-presentation="stage"] .dialogue-panel { background: #191725f2; }
+.dialogue-cast {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 28px);
+  padding: 0 8px;
+  margin-bottom: -12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.dialogue-cast-member { margin: 0; flex: 0 1 auto; }
+/* The artwork looks right, so the right half turns around to face the conversation. */
+.dialogue-cast-member[data-facing="left"] .dialogue-portrait-sheet { transform: scaleX(-1); }
+.dialogue-cast-member[data-speaking="true"] .dialogue-portrait-sheet {
+  filter: drop-shadow(0 8px 12px #000000a0) drop-shadow(0 0 14px rgba(255, 214, 140, 0.32));
+}
+.dialogue-cast-member[data-speaking="false"] .dialogue-portrait-sheet { filter: brightness(.5) drop-shadow(0 8px 12px #000000a0); }
 .dialogue-panel {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
   display: grid;
-  gap: 14px;
+  gap: 12px;
   border: 3px solid var(--bronze);
   border-radius: 7px;
   background: linear-gradient(135deg, #1d1429, #100d1a);
   box-shadow: inset 0 0 0 2px #4d3148, 0 3px #090510;
-  padding: 18px;
+  padding: 16px 18px;
 }
 .dialogue-head { display: grid; gap: 2px; }
 .dialogue-eyebrow {
@@ -48,13 +95,25 @@
   border-radius: 0 5px 5px 0;
   padding: 12px 14px;
 }
+/* Square slot shared by every character: the sheet frame is cropped by position, never resized. */
+.dialogue-portrait-sheet {
+  --portrait-size: min(clamp(148px, 26svh, 280px), calc((100vw - 3rem) / var(--cast-count, 3)));
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  background-repeat: no-repeat;
+  background-size: calc(var(--portrait-size) * 4) calc(var(--portrait-size) * 3);
+  background-position:
+    calc(var(--portrait-size) * var(--portrait-column, 0) * -1)
+    calc(var(--portrait-size) * var(--portrait-row, 0) * -1);
+  filter: drop-shadow(0 8px 12px #000000a0);
+}
 .dialogue-speaker {
   color: var(--ds2-parchment);
   font-size: .82rem;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.dialogue-line { color: #f4e7d2; font-size: clamp(1rem, 1.6vw, 1.14rem); line-height: 1.5; }
+.dialogue-line { color: #f4e7d2; font-size: clamp(1rem, 1.6vw, 1.14rem); line-height: 1.5; overflow-wrap: anywhere; }
 
 .dialogue-choice { display: grid; gap: 8px; }
 .dialogue-prompt { color: var(--ds2-muted); font-size: .95rem; }
@@ -108,5 +167,9 @@
   .dialogue-panel { padding: 12px; gap: 11px; }
   .dialogue-title { font-size: 1.15rem; }
   .dialogue-line { font-size: 1rem; }
+  .dialogue-cast { gap: 2px; padding: 0 2px; margin-bottom: -8px; }
+  .dialogue-portrait-sheet {
+    --portrait-size: min(clamp(88px, 20svh, 148px), calc((100vw - 1.5rem) / var(--cast-count, 3)));
+  }
   .dialogue-option, .dialogue-next { padding: 10px; }
 }

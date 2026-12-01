@@ -319,6 +319,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       dialogueSession = session;
       let live = true;
       const screen = openDialogueScreen(shell.content, session.view(), {
+        theme: active.fixture.tactical.theme,
         advance() {
           if (!live || !isCurrent()) return { ok: false, message: 'Scene replaced' };
           const result = session.advance();
@@ -369,6 +370,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
     const screen = openDialogueScreen(shell.content, opened.value.view(), {
+      theme: active.fixture.tactical.theme,
       advance() {
         if (gen !== generation) return { ok: false, message: 'Run replaced' };
         const result = opened.value.advance();
@@ -417,6 +419,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       shell.setMenuVisible(false);
       shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
       const screen = openDialogueScreen(shell.content, session.view(), {
+        theme: active.fixture.tactical.theme,
         advance() {
           if (!isCurrent() || finished) return { ok: false, message: 'Story scene replaced' };
           const result = session.advance();
