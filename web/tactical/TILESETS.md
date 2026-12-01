@@ -1,0 +1,29 @@
+# Use a tactical environment atlas
+
+Run `npm run dev`, then open `/tactical-battle.html?scene=forest` for the forest acceptance board. The ordinary `/tactical-battle.html` remains the original procedural demo. Use `?environment=forest` to render that original board with the atlas, without changing its layout.
+
+## Try the forest
+
+1. Select **Move** and climb from `(1,5)` through `(1,4)` to `(1,3)` (heights 0 → 1 → 2).
+2. Restart and move through `(2,3)`, `(2,4)`, `(3,4)` to pass behind and in front of the central tree.
+3. Use **Map** to hide the panels and fit the board on a narrow viewport. Drag the board to pan; **Center** resets panning.
+
+## Add another environment
+
+Define a `TilesetPack` in `environments.ts` with image imports, unchanged JSON atlas descriptors, source tile dimensions, elevation step, default material, and optional prop aliases. Pass it through `TacticalScreenOptions.appearance`. A fixture can override individual cells with `appearance.materials` and individual props with `sprite`, `layer`, or a relative visual `footprint`.
+
+| Concern | Behavior |
+| --- | --- |
+| Coordinates | All graphics use the existing projection; the logical board stays unchanged. Source sprites are scaled to the 128×64 display grid. |
+| Atlas frames | JSON rectangles, pivots and prop anchors define source crops and ground contact. PNG dimensions are checked after loading. Filtering is nearest-neighbor. |
+| Terrain | Coordinate hashing chooses stable base variants. Supported neighbor edges/corners use descriptor metadata; unsupported combinations fall back to the base material. An explicit valid surface frame takes precedence. |
+| Cliffs | Only positive height differences against front neighbors draw walls. Lower segments use rock. Road cliffs fall back to earth because no road cliff is supplied. |
+| Depth | Terrain, props and animated units stay interleaved. Ground decoration and selection overlays precede upright objects at the same depth; foreground platforms can still occlude units. |
+| Gameplay | Atlas `walkable`, `blocksMovement`, cover, sight and footprints are not applied to combat. The domain board remains authoritative. Fixture obstacles are authored explicitly. |
+| Missing artwork | Existing horse/wreck/arrows decorations retain their old rendering: the supplied pack has no equivalent. A failed configured atlas is reported explicitly, not replaced with generated terrain. |
+
+The forest campaign development fixture (`app-tactical`) uses the same pack. Story campaign layouts, combat logic, sprites and animations are unchanged. The isolated forest scene reuses the existing demo combatants and provisional names; it is not a new canonical encounter.
+
+## Verify
+
+`npx vitest run tests/tileset.test.ts tests/forestDemo.test.ts` checks layout decisions and fixture/domain invariants. `npx playwright test tests/browser/tileset.e2e.ts --reporter=line` exercises loaded and failed textures, movement, elevations, prop ordering, and desktop/narrow screenshots. Screenshots are written to Playwright's external output directory, not into source assets.

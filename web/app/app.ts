@@ -469,7 +469,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     battleHost.classList.add('is-tactical');
     const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
       submit: (command) => submitTactical(active, gen, command),
-      theme: active.fixture.tactical.theme, props: active.fixture.tactical.props, road: active.fixture.tactical.road });
+      theme: active.fixture.tactical.theme, props: active.fixture.tactical.props, road: active.fixture.tactical.road,
+      appearance: active.fixture.tactical.appearance });
     tacticalScreen = tactical;
     // Mount on the battle host: docking inside the scrollable, click-through party panel clipped
     // the comment card and made its controls unreachable.

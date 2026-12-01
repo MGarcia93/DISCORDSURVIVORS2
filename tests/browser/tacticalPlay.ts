@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 /** Shared tactical board interaction for campaign flows. Cells are read from the vitals data. */
-const VIEW = { w: 980, h: 600, halfW: 66, halfH: 33, level: 34, originX: 490, originY: 110 };
+const VIEW = { w: 980, h: 600, halfW: 64, halfH: 32, level: 32, originX: 490, originY: 110 };
 
 export function projected(cell: { x: number; y: number }, elevation: number) {
   const baseX = VIEW.originX + (cell.x - cell.y) * VIEW.halfW;
