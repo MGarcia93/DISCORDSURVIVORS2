@@ -16,8 +16,8 @@ S10. "No rehacer el sistema de combate." "No modificar las reglas actuales de mo
 
 ## Tasks
 - T1 | S2–S6,S8,S10 | inline: planner/atlas contract, deterministic unit tests | done | commit: 710ad09
-- T2 | S1–S8,S10 | inline: Canvas integration and environment wiring; independent verification for shared renderer (Risk item 3) | verified; native review pending | commit: 212f1ef
-- T3 | S1,S7,S9,S10 | inline: acceptance fixture, browser regressions, documentation, final verification | verified; native review pending | commit: 212f1ef
+- T2 | S1–S8,S10 | inline: Canvas integration and environment wiring; independent verification for shared renderer (Risk item 3) | done; native review declined | commit: 212f1ef
+- T3 | S1,S7,S9,S10 | inline: acceptance fixture, browser regressions, documentation, final verification | done; native review declined | commit: 212f1ef
 
 ## Log
 L1. Original request authorizing this feature: "si" (reply to "¿Querés que siga con terreno y objetos, configurables por entorno y sin tocar las reglas?").
@@ -38,3 +38,4 @@ L15. Adopted the independent probes as durable regression tests, without scratch
 L16. No source-mutating formatter is configured or needed. `git diff --check` passes. Original/mobile worktree remains untouched. Copied descriptors and PNGs are byte-for-byte asset imports (excluded from authored-line forecast). Northern tree crown may clip at initial framing; panning is available (visual advisory). Public opening path: `/tactical-battle.html?scene=forest`; legacy board remains available without query parameters.
 L17. Honest slicing pass: planner unit 200 authored lines; renderer/acceptance unit approximately 505 authored lines, including the independent regression probes. The latter is kept coherent with its runnable fixture and tests rather than split by file type or compressed cosmetically. No PR is created; recommend `size:exception` for that coherent slice if it later becomes a single PR. Total approximately 705 authored lines, within the original forecast.
 L18. Local work-unit commits: 710ad09 (planner) and 212f1ef (renderer, production assets, fixture and tests). No mobile edits, push, PR or merge performed. Final native assessment/review uses the isolated feature slice; implementation and independent functional verification are complete, candidate consent remains user-owned.
+L19. User selected "Omitir esta vez" for the native review. Executed the exact captured decline once; validated `action: declined`, `consent: declined_this_candidate` and target `sha256:c1a0eb32cd75b5f257807035a801769cb9f2ce1457186c840eb0343936a41a96`. No native review record/approval or global mode change was created. Functional checks and independent verification stand. This final passive progress update does not reopen review. All feature tasks are complete locally; no merge or publication is authorized.
