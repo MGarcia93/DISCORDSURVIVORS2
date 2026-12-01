@@ -1,12 +1,12 @@
 /* Route atlas. Decorative paths never choose routes or unlock encounters. */
 .map-shell {
   max-width: 1180px; margin: 0 auto; padding: 20px;
-  display: grid; gap: 14px; height: 100svh; min-height: 660px;
+  display: grid; gap: 14px; height: calc(100 * var(--game-vh, 1svh)); min-height: 660px;
   grid-template-rows: auto minmax(0, 1fr) auto auto;
 }
 .map-shell > :nth-child(2) { min-height: 0; }
 .map-page-head { display: grid; gap: 4px; }
-.map-page-head h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.map-page-head h1 { font-size: clamp(1.5rem, calc(3 * var(--game-vw, 1vw)), 2.1rem); }
 .map-fixture, .map-request { color: var(--ds2-muted); font-size: .9rem; }
 .map-fixture strong { color: var(--gold); }
 .map-request { border-left: 2px solid var(--bronze); padding: 8px 12px; background: #140d1f; }
@@ -24,7 +24,7 @@
   padding: 22px 28px 18px; background: linear-gradient(110deg, #27192f, #17101f);
 }
 .map-eyebrow { grid-column: 1; color: #c8a776; font: 10px/1.5 system-ui, sans-serif; letter-spacing: .26em; text-transform: uppercase; }
-.map-title { grid-column: 1; color: #f7e6c6; font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+.map-title { grid-column: 1; color: #f7e6c6; font-size: clamp(1.5rem, calc(2.8 * var(--game-vw, 1vw)), 2.1rem); }
 .map-chapter-meta { grid-column: 1; color: #978699; font-size: .8rem; }
 .map-stage { grid-column: 1; color: #d5bc91; font-size: .95rem; margin-top: 5px; }
 .map-step { grid-column: 2; grid-row: 1 / 3; align-self: center; color: #e9c58b; font: 12px/1.5 system-ui, sans-serif; letter-spacing: .1em; }
@@ -158,7 +158,7 @@ button.map-node[data-available="true"]:hover .node-glyph { background: #63463e; 
 .map-legend .legend-cleared::before { border-color: #a1b483 !important; background: #5e6d4f; }
 .map-scroll-hint { margin-left: auto; color: #77687e; }
 
-@media (max-width: 720px) {
+@container game-frame (max-width: 720px) {
   .map-shell { padding: 10px; }
   .map-header { padding: 16px; gap: 4px 10px; }
   .map-title { font-size: 1.4rem; }

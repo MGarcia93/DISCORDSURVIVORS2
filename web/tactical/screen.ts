@@ -72,12 +72,9 @@ interface TacticalAnimationProbe {
   readonly hits: readonly { readonly unitId: string; readonly start: number }[];
 }
 
-let VIEW_W = 980;
-let VIEW_H = 600;
 const TILE_W = 132;
 const TILE_H = 66;
 const LEVEL_H = 34;
-let ORIGIN_X = VIEW_W / 2;
 const ORIGIN_Y = 110;
 /** Camera zoom: the board may overflow the viewport instead of shrinking into it. */
 const CAMERA_COVER = 1.2;
@@ -106,6 +103,11 @@ const MARKUP = `
     <button type="button" class="tactical-restart" id="center" data-ref="center">Center</button>
     <button type="button" class="tactical-restart" id="restart" data-ref="restart" hidden>Restart</button>
   </header>
+  <button type="button" class="tactical-restart tactical-map-exit" data-ref="map-exit" hidden>Return to battle</button>
+  <div class="tactical-aim-controls" data-ref="aim-controls" hidden>
+    <button type="button" class="tactical-restart" data-ref="confirm-target" hidden>Confirm target</button>
+    <button type="button" class="tactical-restart" data-ref="cancel-target">Cancel</button>
+  </div>
   <div class="tactical-stage">
     <div class="tactical-board-wrap">
       <canvas id="board" data-ref="board" aria-label="Isometric tactical battle board"></canvas>
@@ -145,6 +147,9 @@ const same = (a: Cell, b: Cell): boolean => a.x === b.x && a.y === b.y;
 
 /** One owned presentation lifetime over an injected tactical command driver. */
 export function createTacticalBattleScreen(options: TacticalScreenOptions): TacticalScreen {
+  let VIEW_W = 980;
+  let VIEW_H = 600;
+  let ORIGIN_X = VIEW_W / 2;
   const lifetime = new AbortController();
   const root = document.createElement('section');
   root.className = 'tactical-screen';
@@ -182,6 +187,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const restartEl = ref<HTMLButtonElement>('restart');
   const centerEl = ref<HTMLButtonElement>('center');
   const mapEl = ref<HTMLButtonElement>('map');
+  const mapExitEl = ref<HTMLButtonElement>('map-exit');
+  const aimControlsEl = ref<HTMLElement>('aim-controls');
+  const confirmTargetEl = ref<HTMLButtonElement>('confirm-target');
+  const cancelTargetEl = ref<HTMLButtonElement>('cancel-target');
   const panelEl = ref<HTMLElement>('panel');
   restartEl.hidden = options.restart === undefined;
   if (options.restart) {
@@ -198,12 +207,19 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
   function toggleHud(): void {
     hudHidden = !hudHidden;
+    mapExitEl.hidden = !hudHidden;
     root.classList.toggle('hud-hidden', hudHidden);
     camera = hudHidden ? fitCamera() : CAMERA_COVER;
     panX = 0; panY = 0;
     renderAll();
   }
   mapEl.addEventListener('click', toggleHud, { signal: lifetime.signal });
+  mapExitEl.addEventListener('click', toggleHud, { signal: lifetime.signal });
+  cancelTargetEl.addEventListener('click', cancelMode, { signal: lifetime.signal });
+  confirmTargetEl.addEventListener('click', () => {
+    const cell = touchAim;
+    if (cell) clickCell(cell);
+  }, { signal: lifetime.signal });
 
   const allySprites = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
   const sheetImages = new Map<string, HTMLImageElement>();
@@ -254,6 +270,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let cursor = 0;
   let menuButtons: HTMLButtonElement[] = [];
   let hover: Cell | null = null;
+  let touchAim: Cell | null = null;
   let moves: readonly ReachableMove[] = [];
   let targets: readonly Cell[] = [];
   let area: readonly Cell[] = [];
@@ -267,15 +284,22 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let panY = 0;
   let camera = CAMERA_COVER;
   let hudHidden = false;
-  {
-    const box = canvas.getBoundingClientRect();
-    VIEW_W = Math.max(640, Math.round(box.width));
-    VIEW_H = Math.max(400, Math.round(box.height));
+  function resizeCanvas(): void {
+    // CSS layout sizes exclude the outer portable transform; never scale a bitmap twice.
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
+    if (VIEW_W === width && VIEW_H === height && canvas.width === Math.round(width * dpr)) return;
+    VIEW_W = width;
+    VIEW_H = height;
     ORIGIN_X = VIEW_W / 2;
     canvas.width = VIEW_W * dpr;
     canvas.height = VIEW_H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (hudHidden) camera = fitCamera();
   }
+  resizeCanvas();
+  const canvasObserver = new ResizeObserver(resizeCanvas);
+  canvasObserver.observe(canvas);
   let suppressClick = false;
   const marks: DiceMark[] = [];
   const vfx: Vfx[] = [];
@@ -343,6 +367,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     messageEl.textContent = text;
   }
   function resetSelection(): void {
+    touchAim = null;
     selectedAbility = null;
     menu = 'root';
     cursor = 0;
@@ -605,6 +630,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function chooseMove(): void {
+    touchAim = null;
     const id = activeId();
     if (!id || mode === 'over' || busy) return;
     if (!session.snapshot.movement) return;
@@ -620,6 +646,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function chooseAbility(abilityId: string): void {
+    touchAim = null;
     const id = activeId();
     if (!id || mode === 'over' || busy) return;
     const result = tacticalTargetableCells(session, abilityId);
@@ -672,6 +699,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function renderActions(): void {
+    aimControlsEl.hidden = hudHidden || busy || (mode !== 'move' && mode !== 'target');
+    confirmTargetEl.hidden = mode !== 'target' || touchAim === null;
     actionsEl.replaceChildren();
     menuButtons = [];
     const id = activeId();
@@ -755,6 +784,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   function cancelMode(): void {
     if (mode === 'target' || mode === 'move') {
+      touchAim = null;
       mode = 'idle';
       selectedAbility = null;
       moves = [];
@@ -1507,35 +1537,68 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }, { signal: lifetime.signal });
   canvas.style.cursor = 'grab';
   canvas.addEventListener('contextmenu', (event) => { event.preventDefault(); cancelMode(); }, { signal: lifetime.signal });
-  let drag: { x: number; y: number; panX: number; panY: number; moved: boolean } | null = null;
+  let lastPointerType = 'mouse';
+  let drag: { id: number; x: number; y: number; panX: number; panY: number; moved: boolean } | null = null;
   canvas.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || !event.isPrimary) return;
+    lastPointerType = event.pointerType;
     suppressClick = false;
-    drag = { x: event.clientX, y: event.clientY, panX, panY, moved: false };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, panX, panY, moved: false };
+    canvas.setPointerCapture(event.pointerId);
     canvas.style.cursor = 'grabbing';
   }, { signal: lifetime.signal });
   canvas.addEventListener('pointermove', (event) => {
     if (drag) {
+      if (event.pointerId !== drag.id) return;
       const bounds = canvas.getBoundingClientRect();
       const dx = (event.clientX - drag.x) * (VIEW_W / Math.max(1, bounds.width));
       const dy = (event.clientY - drag.y) * (VIEW_H / Math.max(1, bounds.height));
       if (Math.abs(event.clientX - drag.x) + Math.abs(event.clientY - drag.y) > 3) drag.moved = true;
-      panX = drag.panX + dx;
-      panY = drag.panY + dy;
+      if (drag.moved) {
+        panX = drag.panX + dx;
+        panY = drag.panY + dy;
+        if (touchAim) {
+          touchAim = null;
+          hover = null;
+          area = [];
+          renderActions();
+        }
+      }
       return;
     }
+    if (event.pointerType === 'touch') return;
     hover = cellFromEvent(event);
     renderHover();
   }, { signal: lifetime.signal });
-  canvas.addEventListener('pointerup', () => {
+  canvas.addEventListener('pointerup', (event) => {
+    if (event.pointerId !== drag?.id) return;
     if (drag?.moved) suppressClick = true;
     drag = null;
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
     canvas.style.cursor = 'grab';
   }, { signal: lifetime.signal });
-  canvas.addEventListener('pointerleave', () => { hover = null; area = []; drag = null; canvas.style.cursor = 'grab'; }, { signal: lifetime.signal });
+  function cancelDrag(): void {
+    if (drag) suppressClick = true;
+    drag = null;
+    canvas.style.cursor = 'grab';
+  }
+  canvas.addEventListener('pointercancel', cancelDrag, { signal: lifetime.signal });
+  canvas.addEventListener('lostpointercapture', cancelDrag, { signal: lifetime.signal });
+  canvas.addEventListener('pointerleave', () => {
+    if (!touchAim) { hover = null; area = []; }
+    if (!drag) canvas.style.cursor = 'grab';
+  }, { signal: lifetime.signal });
   canvas.addEventListener('click', (event) => {
     if (suppressClick) { suppressClick = false; return; }
     const cell = cellFromEvent(event);
+    if (cell && lastPointerType === 'touch' && mode === 'target' && selectedAbility) {
+      if (!targets.some((entry) => same(entry, cell))) { setMessage('That cell is out of range.'); return; }
+      touchAim = hover = cell;
+      renderHover();
+      setMessage('Target preview. Choose Confirm target to act, or Cancel.');
+      renderActions();
+      return;
+    }
     if (cell) clickCell(cell);
   }, { signal: lifetime.signal });
 
@@ -1584,6 +1647,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (disposed) return;
       disposed = true;
       lifetime.abort();
+      canvasObserver.disconnect();
       if (frame) cancelAnimationFrame(frame);
       if (unlockTimer !== null) clearTimeout(unlockTimer);
       if (revealTimer !== null) clearTimeout(revealTimer);

@@ -38,7 +38,15 @@
   border-radius: 6px; background: linear-gradient(180deg, #241735 0%, #0b0712 100%); box-shadow: 0 0 0 2px #2c1d3d inset, 0 14px 40px rgba(0,0,0,0.5);
   overflow: hidden;
 }
-.tactical-board-wrap canvas { display: block; width: 100%; height: 100%; aspect-ratio: auto; touch-action: manipulation; image-rendering: pixelated; }
+.tactical-board-wrap canvas { display: block; width: 100%; height: 100%; aspect-ratio: auto; touch-action: none; image-rendering: pixelated; }
+.tactical-aim-controls { position: fixed; right: 16px; bottom: 16px; z-index: 7; display: flex; gap: 10px; }
+.tactical-aim-controls[hidden], .tactical-map-exit[hidden] { display: none; }
+.tactical-map-exit { position: fixed; top: 16px; right: 16px; z-index: 7; }
+/* Only the controls that were too small after uniform scaling need portable overrides. */
+.game-frame[data-portable="true"] .tactical-actions button { min-height: 52px; font-size: 18px; padding: 8px 12px; }
+.game-frame[data-portable="true"] .tactical-menu { width: 220px; }
+.game-frame[data-portable="true"] .tactical-restart { min-height: 52px; font-size: 18px; }
+.game-frame[data-portable="true"] .tactical-message { font-size: 18px; }
 .tactical-banner {
   position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center;
   background: rgba(9,5,14,0.78);
@@ -51,7 +59,7 @@
 .tactical-banner p { margin: 0; color: #cdbce0; font-size: 13px; }
 .tactical-panel {
   position: fixed; top: 70px; right: 16px; width: 258px; z-index: 6;
-  max-height: calc(100dvh - 90px); overflow: auto; pointer-events: none;
+  max-height: calc(100 * var(--game-vh, 1dvh) - 90px); overflow: auto; pointer-events: none;
   border: 3px solid var(--tactical-copper); border-radius: 6px;
   background: rgba(25, 17, 38, 0.82); backdrop-filter: blur(3px); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset;
 }
@@ -109,8 +117,8 @@
 .tactical-logbox h2 { margin-bottom: 6px; }
 .tactical-log { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: #bda9d0; }
 .tactical-hint { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #9d8ab3; }
-@media (max-width: 900px) {
-  .tactical-panel { position: fixed; top: 60px; right: 8px; width: min(258px, calc(100vw - 16px)); max-height: 40vh; }
+@container game-frame (max-width: 900px) {
+  .tactical-panel { position: fixed; top: 60px; right: 8px; width: min(258px, calc(100 * var(--game-vw, 1vw) - 16px)); max-height: calc(40 * var(--game-vh, 1vh)); }
 }
 .tactical-screen.hud-hidden .tactical-topbar,
 .tactical-screen.hud-hidden .tactical-panel,

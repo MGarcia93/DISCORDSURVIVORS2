@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+async function tile(page: Page, cell: { x: number; y: number }) {
+  const box = await page.locator('#board').boundingBox();
+  if (!box) throw new Error('Missing board');
+  const point = await page.evaluate((target) => (window as any).__tacticalProject(target), cell);
+  return { x: box.x + point.x, y: box.y + point.y };
+}
+
+test('mouse still executes an aimed ability with one click', async ({ page }) => {
+  await page.goto('/tactical-battle.html');
+  await page.getByRole('button', { name: 'Action', exact: true }).click();
+  await page.getByRole('button', { name: /^Bow/ }).click();
+  const point = await tile(page, { x: 5, y: 1 });
+  await page.mouse.click(point.x, point.y);
+  await expect(page.locator('#turn')).toHaveText('Arquera · move 5/5 · acted');
+});
+
+test.describe('touch controls', () => {
+  test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+
+  test('aim previews before explicit confirmation and can be cancelled', async ({ page }) => {
+    await page.goto('/tactical-battle.html');
+    const units = await page.locator('#vitals').textContent();
+    await page.getByRole('button', { name: 'Action', exact: true }).tap();
+    await page.getByRole('button', { name: /^Bow/ }).tap();
+    const point = await tile(page, { x: 5, y: 1 });
+    await page.touchscreen.tap(point.x, point.y);
+    await expect(page.getByRole('button', { name: 'Confirm target', exact: true })).toBeVisible();
+    await expect(page.locator('#turn')).toHaveText('Arquera · move 5/5 · action ready');
+    expect(await page.locator('#vitals').textContent()).toBe(units);
+    await page.getByRole('button', { name: 'Cancel', exact: true }).tap();
+    await expect(page.getByRole('button', { name: 'Action', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Action', exact: true }).tap();
+    await page.getByRole('button', { name: /^Bow/ }).tap();
+    await page.touchscreen.tap(point.x, point.y);
+    await page.getByRole('button', { name: 'Confirm target', exact: true }).tap();
+    await expect(page.locator('#turn')).toHaveText('Arquera · move 5/5 · acted');
+    await expect(page.locator('#log')).toContainText('Arquera → Escupidor');
+  });
+
+  test('real touch drag pans, cancellation releases the gesture, and map has a touch exit', async ({ page }) => {
+    await page.goto('/tactical-battle.html');
+    await expect(page.locator('#turn')).toBeVisible();
+    const initial = await tile(page, { x: 0, y: 0 });
+    const client = await page.context().newCDPSession(page);
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 400, y: 275 }] });
+    await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 450, y: 305 }] });
+    await expect.poll(async () => (await tile(page, { x: 0, y: 0 })).x).toBeCloseTo(initial.x + 50, 0);
+    await client.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    await page.getByRole('button', { name: 'Center', exact: true }).tap();
+    await page.getByRole('button', { name: /^Move/ }).tap();
+    const destination = await tile(page, { x: 2, y: 5 });
+    await page.touchscreen.tap(destination.x, destination.y);
+    await expect(page.locator('#turn')).toHaveText('Arquera · move 4/5 · action ready');
+    await page.getByRole('button', { name: 'Map', exact: true }).tap();
+    await expect(page.locator('.tactical-screen')).toHaveClass(/hud-hidden/);
+    await page.getByRole('button', { name: 'Return to battle', exact: true }).tap();
+    await expect(page.getByRole('button', { name: /^Move/ })).toBeVisible();
+    expect(await page.evaluate(() => ({ x: scrollX, y: scrollY }))).toEqual({ x: 0, y: 0 });
+  });
+});

@@ -2,7 +2,7 @@
   position: fixed; z-index: 35; top: 128px; right: 16px;
   /* Docked inside the click-through party panel, so the controls must opt back in. */
   pointer-events: auto;
-  width: min(320px, calc(100vw - 32px)); box-sizing: border-box;
+  width: min(320px, calc(100 * var(--game-vw, 1vw) - 32px)); box-sizing: border-box;
   padding: 10px 12px; border: 2px solid #ab746f; border-radius: 5px;
   color: #fff0d9; background: #160f22; box-shadow: 0 3px #090510;
   font-size: .9rem; overflow-wrap: anywhere;
@@ -17,7 +17,7 @@
 }
 .battle-comments button:focus-visible { outline: 2px solid #f1bb67; outline-offset: 2px; }
 .battle-comments button:disabled { opacity: .5; }
-@media (max-width: 1000px) {
+@container game-frame (max-width: 1000px) {
   .battle-comments[data-docked="true"] { position: static; grid-column: 1 / -1; width: 100%; font-size: .82rem; }
-  .battle-comments:not([data-docked="true"]) { top: 144px; right: 10px; width: min(280px, calc(100vw - 20px)); font-size: .82rem; }
+  .battle-comments:not([data-docked="true"]) { top: 144px; right: 10px; width: min(280px, calc(100 * var(--game-vw, 1vw) - 20px)); font-size: .82rem; }
 }

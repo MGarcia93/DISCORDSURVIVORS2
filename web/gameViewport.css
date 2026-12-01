@@ -1,0 +1,26 @@
+html.game-viewport-mounted,
+.game-viewport-mounted body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+.game-viewport { position: fixed; inset: 0; height: 100dvh; overflow: hidden; }
+.game-viewport[data-portable="true"] {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #000;
+  touch-action: pan-x pan-y;
+}
+.game-frame { position: absolute; transform-origin: 0 0; container: game-frame / size; }
+.game-frame[data-portable="true"] { background: #0b0713; }
+.game-rotate {
+  position: absolute; inset: 0; z-index: 100; display: grid; place-content: center;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right));
+  text-align: center; color: #f4e7d2; background: #0b0713;
+  font: 600 20px/1.5 system-ui, sans-serif;
+}
+.game-rotate[hidden] { display: none; }
+/* Standalone fixtures use the same frame as the application, not separate mobile screens. */
+.game-frame[data-portable="true"] > .map-shell { width: 100%; height: 100%; min-height: 0; }
+.game-frame[data-portable="true"] > .dialogue-shell {
+  width: 100%; height: 100%; min-height: 0; overflow: auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.game-frame[data-portable="true"] > .dialogue-shell > #dialogue-root { min-height: 0; }
+.game-frame[data-portable="true"] > .dialogue-shell .dialogue-scene,
+.game-frame[data-portable="true"] > .dialogue-shell .dialogue-stage { height: 100%; min-height: 0; }

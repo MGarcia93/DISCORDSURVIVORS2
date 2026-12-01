@@ -4,6 +4,9 @@ import { createNarrativePlayer } from '../src/narrative/narrativeSession.js';
 import { openDialogueScreen } from './narrative/dialogueScreen.js';
 import { narrativeContext, narrativeFixtures } from './narrative/fixtures.js';
 import type { NarrativeContextCase } from './narrative/fixtures.js';
+import { createGameViewport } from './gameViewport.js';
+
+const viewport = createGameViewport([document.querySelector<HTMLElement>('.dialogue-shell')!]);
 
 const CASES: readonly NarrativeContextCase[] = ['full', 'wary', 'absent', 'dead-sheet', 'scouted'];
 const parameters = new URLSearchParams(location.search);
@@ -40,4 +43,4 @@ const screen = openDialogueScreen(root, session.view(), {
     return { ok: true, view: session.view() };
   },
 });
-window.addEventListener('pagehide', () => screen.dispose(), { once: true });
+window.addEventListener('pagehide', () => { screen.dispose(); viewport.dispose(); }, { once: true });

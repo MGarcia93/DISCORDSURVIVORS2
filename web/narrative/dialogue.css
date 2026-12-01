@@ -5,11 +5,11 @@
   padding: 24px 20px 32px;
   display: grid;
   gap: 16px;
-  min-height: 100svh;
+  min-height: calc(100 * var(--game-vh, 1svh));
   align-content: start;
 }
 .dialogue-page-head { display: grid; gap: 4px; }
-.dialogue-page-head h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: .02em; }
+.dialogue-page-head h1 { font-size: clamp(1.5rem, calc(3 * var(--game-vw, 1vw)), 2.1rem); letter-spacing: .02em; }
 .dialogue-fixture { color: var(--ds2-muted); font-size: .92rem; }
 .dialogue-fixture strong { color: var(--gold); }
 .dialogue-status {
@@ -29,7 +29,7 @@
   flex-direction: column;
   justify-content: flex-end;
   min-width: 0;
-  min-height: min(68svh, 620px);
+  min-height: min(calc(68 * var(--game-vh, 1svh)), 620px);
   padding-top: 10px;
   overflow: hidden;
   border-radius: 8px;
@@ -53,7 +53,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(4px, 2vw, 28px);
+  gap: clamp(4px, calc(2 * var(--game-vw, 1vw)), 28px);
   padding: 0 8px;
   margin-bottom: -12px;
   min-width: 0;
@@ -85,7 +85,7 @@
   letter-spacing: .18em;
   text-transform: uppercase;
 }
-.dialogue-title { font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: #f7e6c6; }
+.dialogue-title { font-size: clamp(1.2rem, calc(2.4 * var(--game-vw, 1vw)), 1.6rem); color: #f7e6c6; }
 
 .dialogue-line-block {
   display: grid;
@@ -97,7 +97,7 @@
 }
 /* Square slot shared by every character: the sheet frame is cropped by position, never resized. */
 .dialogue-portrait-sheet {
-  --portrait-size: min(clamp(148px, 26svh, 280px), calc((100vw - 3rem) / var(--cast-count, 3)));
+  --portrait-size: min(clamp(148px, calc(26 * var(--game-vh, 1svh)), 280px), calc((100 * var(--game-vw, 1vw) - 3rem) / var(--cast-count, 3)));
   width: var(--portrait-size);
   height: var(--portrait-size);
   background-repeat: no-repeat;
@@ -113,7 +113,7 @@
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.dialogue-line { color: #f4e7d2; font-size: clamp(1rem, 1.6vw, 1.14rem); line-height: 1.5; overflow-wrap: anywhere; }
+.dialogue-line { color: #f4e7d2; font-size: clamp(1rem, calc(1.6 * var(--game-vw, 1vw)), 1.14rem); line-height: 1.5; overflow-wrap: anywhere; }
 
 .dialogue-choice { display: grid; gap: 8px; }
 .dialogue-prompt { color: var(--ds2-muted); font-size: .95rem; }
@@ -162,14 +162,14 @@
 
 .dialogue-shell footer { color: #8f7f93; font-size: .8rem; }
 
-@media (max-width: 720px) {
+@container game-frame (max-width: 720px) {
   .dialogue-shell { padding: 14px 10px 24px; }
   .dialogue-panel { padding: 12px; gap: 11px; }
   .dialogue-title { font-size: 1.15rem; }
   .dialogue-line { font-size: 1rem; }
   .dialogue-cast { gap: 2px; padding: 0 2px; margin-bottom: -8px; }
   .dialogue-portrait-sheet {
-    --portrait-size: min(clamp(88px, 20svh, 148px), calc((100vw - 1.5rem) / var(--cast-count, 3)));
+    --portrait-size: min(clamp(88px, calc(20 * var(--game-vh, 1svh)), 148px), calc((100 * var(--game-vw, 1vw) - 1.5rem) / var(--cast-count, 3)));
   }
   .dialogue-option, .dialogue-next { padding: 10px; }
 }

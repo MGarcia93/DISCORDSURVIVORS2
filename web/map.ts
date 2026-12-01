@@ -4,6 +4,9 @@ import { openCampaignMap } from './campaign/mapScreen.js';
 import { projectCampaignMap } from './campaign/mapModel.js';
 import { mapFixtures, prepareScenario } from './campaign/fixtures.js';
 import type { MapScenario } from './campaign/fixtures.js';
+import { createGameViewport } from './gameViewport.js';
+
+const viewport = createGameViewport([document.querySelector<HTMLElement>('.map-shell')!]);
 
 const SCENARIOS: readonly MapScenario[] = ['ready', 'started', 'negotiated', 'boss', 'completed', 'defeated'];
 const parameters = new URLSearchParams(location.search);
@@ -33,3 +36,4 @@ const screen = openCampaignMap(root, { onStart(nodeId) {
   screen.present(projectCampaignMap(fixture.definition, run.view()));
 } });
 screen.present(projectCampaignMap(fixture.definition, run.view()));
+window.addEventListener('pagehide', () => { screen.dispose(); viewport.dispose(); }, { once: true });

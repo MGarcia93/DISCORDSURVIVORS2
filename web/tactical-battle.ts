@@ -8,10 +8,12 @@ import type { ConditionResult } from '../src/combat/conditionCombat.js';
 import type { TracedTacticalBattle } from '../src/presentation/tacticalBattleSession.js';
 import { createTacticalBattleScreen } from './tactical/screen.js';
 import type { TacticalScreen, TacticalTurnResult } from './tactical/screen.js';
+import { createGameViewport } from './gameViewport.js';
 
 const host = document.getElementById('tactical-root');
 if (!host) throw new Error('Missing tactical root');
 const root: HTMLElement = host;
+const viewport = createGameViewport([root]);
 
 function must<T>(result: ConditionResult<T>): T {
   if (!result.ok) throw new Error(result.error.message);
@@ -34,3 +36,4 @@ function mount(): TacticalScreen {
 }
 
 let screen: TacticalScreen = mount();
+window.addEventListener('pagehide', () => { screen.dispose(); viewport.dispose(); }, { once: true });
