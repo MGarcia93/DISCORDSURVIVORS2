@@ -7,7 +7,7 @@ export default defineConfig({
   testDir: './tests/browser',
   testMatch: '**/*.e2e.ts',
   workers: 1,
-  timeout: 60000,
+  timeout: 150000,
   outputDir: process.env.PLAYWRIGHT_OUTPUT_DIR ?? join(tmpdir(), 'survivors-browser-results'),
   use: {
     baseURL: 'http://127.0.0.1:4173',

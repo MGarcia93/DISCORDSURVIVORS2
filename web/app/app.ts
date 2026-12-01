@@ -468,7 +468,9 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       submit: (command) => submitTactical(active, gen, command),
       theme: active.fixture.tactical.theme, props: active.fixture.tactical.props, road: active.fixture.tactical.road });
     tacticalScreen = tactical;
-    const overlay = active.dialogue ? openBattleDialogueOverlay(battleHost, active.dialogue.consumer, tactical.commentsHost) : null;
+    // Mount on the battle host: docking inside the scrollable, click-through party panel clipped
+    // the comment card and made its controls unreachable.
+    const overlay = active.dialogue ? openBattleDialogueOverlay(battleHost, active.dialogue.consumer) : null;
     dialogueOverlay = overlay;
     if (active.dialogue) active.dialogue.notify = overlay?.pump ?? null;
     shell.setMenuVisible(false);

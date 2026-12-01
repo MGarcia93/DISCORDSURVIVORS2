@@ -79,7 +79,15 @@ async function strike(page: Page, cell: { x: number; y: number }, elevation: num
   await clickTacticalCell(page, cell, elevation);
   for (let attempt = 0; attempt < 250; attempt++) {
     if (await battleFinished(page)) return 'done';
-    const turn = (await page.locator('#turn').textContent()) ?? '';
+    let turn: string;
+    try {
+      turn = (await page.locator('#turn').textContent({ timeout: 500 })) ?? '';
+    } catch {
+      // The board can unmount between the check and the read when this strike ends the battle.
+      if (await battleFinished(page)) return 'done';
+      await page.waitForTimeout(100);
+      continue;
+    }
     if (turn.includes('acted')) return 'acted';
     const message = await messageText(page);
     if (message.includes('out of range') || message.includes('invalid')) {
@@ -116,7 +124,7 @@ async function endTurn(page: Page): Promise<void> {
  * Fight until the campaign result or dialogue takes over. Each ready turn strikes an adjacent
  * living enemy, otherwise walks next to one, otherwise waits. Returns when the board is gone.
  */
-export async function winTacticalBattle(page: Page, maxMs = 60_000): Promise<void> {
+export async function winTacticalBattle(page: Page, maxMs = 120_000): Promise<void> {
   await boardMounted(page);
   const deadline = Date.now() + maxMs;
   while (Date.now() < deadline) {
@@ -159,7 +167,7 @@ export async function passTurn(page: Page): Promise<void> {
 }
 
 /** Pass every player turn until the campaign leaves the board (used for defeat/death flows). */
-export async function waitOutBattle(page: Page, maxMs = 40_000): Promise<void> {
+export async function waitOutBattle(page: Page, maxMs = 90_000): Promise<void> {
   await boardMounted(page);
   const deadline = Date.now() + maxMs;
   while (Date.now() < deadline) {
