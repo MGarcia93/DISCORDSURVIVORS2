@@ -39,7 +39,7 @@ export function figureArt(character: CharacterId): string {
   return FIGURES[character];
 }
 
-/** One face per character today. State-driven expressions arrive with their own exported artwork. */
+/** Battle HUD face per ally. Dialogue scenes use the cinematic expression sheets instead. */
 export function portraitArt(character: CharacterId): string {
   return PORTRAITS[character];
 }
