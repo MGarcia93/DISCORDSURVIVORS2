@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -5,5 +6,16 @@ export default defineConfig({
   publicDir: false,
   server: { host: '127.0.0.1' },
   preview: { host: '127.0.0.1' },
-  build: { outDir: '../dist-web', emptyOutDir: true },
+  build: {
+    outDir: '../dist-web',
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'web/index.html'),
+        map: resolve(import.meta.dirname, 'web/map.html'),
+        dialogue: resolve(import.meta.dirname, 'web/dialogue.html'),
+        tacticalBattle: resolve(import.meta.dirname, 'web/tactical-battle.html'),
+      },
+    },
+  },
 });
