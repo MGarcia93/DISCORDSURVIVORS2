@@ -65,6 +65,12 @@ interface Vfx {
   readonly start: number; readonly duration: number; readonly color: string;
 }
 interface HitMark { readonly unitId: string; readonly start: number }
+/** Read-only snapshot of scheduled feedback, exposed for the browser regressions. */
+interface TacticalAnimationProbe {
+  readonly walks: readonly { readonly unitId: string; readonly start: number; readonly end: number }[];
+  readonly dice: readonly number[];
+  readonly hits: readonly { readonly unitId: string; readonly start: number }[];
+}
 
 let VIEW_W = 980;
 let VIEW_H = 600;
@@ -361,10 +367,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const isStrike = (action: Extract<BattleFact, { type: 'action.resolved' }>['action']): action is StrikeAction =>
     action.kind === 'attack' || action.kind === 'multi-attack';
   function applyFacts(facts: readonly BattleFact[], start: number,
-    options: { dice?: boolean; log?: boolean; hits?: boolean } = {}): void {
+    options: { dice?: boolean; log?: boolean; hits?: boolean; hitsAt?: number } = {}): void {
     const showDice = options.dice !== false;
     const showLog = options.log !== false;
     const showHits = options.hits !== false;
+    const hitsAt = options.hitsAt;
     const groups = new Map<string, { readonly actorId: string; readonly abilityId: string; readonly entries: GroupEntry[] }>();
     for (const fact of facts) {
       if (fact.type !== 'action.resolved') continue;
@@ -415,7 +422,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           duration: anim(kind === 'burst' ? 680 : 460), color });
         entry.attacks.forEach((attack, attackIndex) => {
           const at = delay + anim(120) + attackIndex * anim(110);
-          if (showHits && attack.hit) hits.push({ unitId: entry.targetId, start: at + anim(140) });
+          if (showHits && attack.hit) hits.push({ unitId: entry.targetId,
+            start: hitsAt === undefined ? at + anim(140) : hitsAt + attackIndex * anim(30) });
           if (showDice) marks.push({ kind: 'dice', x: anchor.x, y: anchor.y - attackIndex * 54, roll: attack.naturalRoll,
             bonus: attack.total - attack.naturalRoll, total: attack.total, label: '',
             result: attack.critical ? `CRIT -${attack.damage}` : attack.hit ? `HIT -${attack.damage}` : 'MISS',
@@ -467,7 +475,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }
 
-  function startMoves(before: Snapshot, after: Snapshot): { travel: number; moved: string[] } {
+  function startMoves(before: Snapshot, after: Snapshot, startAt = performance.now()): { travel: number; moved: string[] } {
     let travel = 0;
     const moved: string[] = [];
     for (const unit of after.board.units) {
@@ -477,69 +485,72 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const existing = moveAnims.get(unit.id);
       if (existing) { travel = Math.max(travel, existing.step * (existing.path.length - 1)); continue; }
       const path = pathFor(before, unit.id, unit.cell);
-      moveAnims.set(unit.id, { unitId: unit.id, path, start: performance.now(), step: anim(WALK_STEP), move: anim(WALK_MOVE) });
+      moveAnims.set(unit.id, { unitId: unit.id, path, start: startAt, step: anim(WALK_STEP), move: anim(WALK_MOVE) });
       travel = Math.max(travel, anim(WALK_STEP) * (path.length - 1));
     }
     return { travel, moved };
   }
 
-  function commitResult(next: TacticalBattleView, before: Snapshot, beforeActor: string | null,
-    facts: readonly BattleFact[], start: number): void {
+  /** Publish HP, uses, death and log once every roll has settled; the board already holds its cells. */
+  function revealResult(next: TacticalBattleView, beforeActor: string | null,
+    facts: readonly BattleFact[], moved: readonly string[]): void {
     session = next.session;
     view = next;
-    const { travel, moved } = startMoves(before, next.session.snapshot);
     for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
-    applyFacts(facts, start, { dice: false });
+    const now = performance.now();
+    applyFacts(facts, now, { dice: false, hitsAt: now + anim(40) });
     settleScreen(beforeActor);
+    busy = false;
+    mode = view.phase === 'player' ? 'idle' : 'over';
     renderAll();
-    if (travel > 0 && !disposed) {
-      const at = session;
-      if (unlockTimer !== null) clearTimeout(unlockTimer);
-      unlockTimer = window.setTimeout(() => {
-        unlockTimer = null;
-        if (disposed || session !== at) return;
-        busy = false;
-        mode = view.phase === 'player' ? 'idle' : 'over';
-        renderAll();
-      }, travel + anim(80));
-    } else {
-      busy = false;
-      mode = view.phase === 'player' ? 'idle' : 'over';
-      renderAll();
-    }
   }
 
   function applyResult(before: Snapshot, result: TacticalTurnResult, beforeActor: string | null): number {
     const next = result.view;
     const after = next.session.snapshot;
     const facts = result.facts ?? [];
-    const hasAction = facts.some((fact) => fact.type === 'action.resolved'
-      && fact.action.kind !== 'pass' && fact.action.kind !== 'idle');
-    // Dice first: hold the previous state (and movement) until the roll settles.
-    if (hasAction) {
-      const start = performance.now() + anim(120);
-      applyFacts(facts, start, { log: false, hits: false });
+    const strikes = facts.filter((fact): fact is Extract<BattleFact, { type: 'action.resolved' }> =>
+      fact.type === 'action.resolved' && fact.action.kind !== 'pass' && fact.action.kind !== 'idle');
+    if (!strikes.length) {
+      const { travel, moved } = startMoves(before, after);
+      const start = performance.now() + travel + anim(120);
+      session = next.session;
+      view = next;
+      for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
+      applyFacts(facts, start);
+      for (const event of view.events) showInspect(event, start);
+      settleScreen(beforeActor);
       renderAll();
-      if (revealTimer !== null) clearTimeout(revealTimer);
-      const at = session;
-      const delay = Math.max(0, start + DICE_ROLL + 260 - performance.now());
-      revealTimer = window.setTimeout(() => {
-        revealTimer = null;
-        if (disposed || session !== at) return;
-        commitResult(next, before, beforeActor, facts, start);
-      }, delay);
-      return 0;
+      return travel;
     }
-    const { travel, moved } = startMoves(before, after);
-    const start = performance.now() + travel + anim(120);
-    session = next.session;
-    view = next;
-    for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
-    applyFacts(facts, start);
-    for (const event of view.events) showInspect(event, start);
-    settleScreen(beforeActor);
+    // Resolve the batch in combat order: the acting unit strikes, every other unit walks to its
+    // destination, and only then does the reaction strike from the cell it actually reached.
+    const own = strikes.filter((fact) => fact.actorId === beforeActor);
+    const reaction = strikes.filter((fact) => fact.actorId !== beforeActor);
+    let cursor = performance.now();
+    if (own.length) {
+      applyFacts(own, cursor + anim(120), { log: false, hits: false });
+      cursor += anim(120) + DICE_ROLL + 260;
+    }
+    const { travel, moved } = startMoves(before, after, cursor);
+    // The board already holds its destinations so a walk lands there; HP, uses and death wait.
+    if (moved.length) session = { ...next.session, snapshot: {
+      ...after, combat: before.combat, uses: before.uses, movement: before.movement } };
+    let revealAt = cursor + travel;
+    if (reaction.length) {
+      const at = revealAt + anim(120);
+      applyFacts(reaction, at, { log: false, hits: false });
+      revealAt = at + DICE_ROLL + 260;
+    }
     renderAll();
-    return travel;
+    if (revealTimer !== null) clearTimeout(revealTimer);
+    const at = session;
+    revealTimer = window.setTimeout(() => {
+      revealTimer = null;
+      if (disposed || session !== at) return;
+      revealResult(next, beforeActor, facts, moved);
+    }, Math.max(0, revealAt - performance.now()));
+    return 0;
   }
 
   async function act(command: TacticalCommand, path?: readonly Cell[]): Promise<void> {
@@ -995,7 +1006,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (!anim || anim.path.length < 2 || anim.step === 0) return idle;
     const age = now - anim.start;
     const first = anim.path[0]!;
-    if (age <= 0) return { ...project(first), moving: true, phase: 0, index: 0, depth: first.x + first.y };
+    // A scheduled walk keeps the sprite on its origin cell until its turn comes.
+    if (age <= 0) return { ...project(first), moving: false, phase: 0, index: 0, depth: first.x + first.y };
     const total = anim.step * (anim.path.length - 1);
     if (age >= total) { moveAnims.delete(unitId); return idle; }
     const index = Math.min(Math.floor(age / anim.step), anim.path.length - 2);
@@ -1543,6 +1555,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   // Read-only painter evidence for the browser regressions: same labels the frame painted.
   (window as unknown as { __tacticalDrawOrder?: () => readonly { label: string; depth: number }[] })
     .__tacticalDrawOrder = () => lastDrawOrder;
+  // Read-only timing evidence for the browser regressions: scheduled walks, dice and hit flashes.
+  (window as unknown as { __tacticalAnimation?: () => TacticalAnimationProbe })
+    .__tacticalAnimation = () => ({
+      walks: [...moveAnims.values()].map((move) => ({ unitId: move.unitId, start: move.start,
+        end: move.start + move.step * (move.path.length - 1) })),
+      dice: marks.filter((mark) => mark.kind === 'dice').map((mark) => mark.start),
+      hits: hits.map((hit) => ({ unitId: hit.unitId, start: hit.start })),
+    });
   appendEvents(view.events);
   finish(view);
   if (view.phase === 'blocked' && view.error) setMessage(view.error);
