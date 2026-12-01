@@ -1,7 +1,9 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { gameInstallation } from './pwa.config.js';
 
 export default defineConfig({
+  plugins: [gameInstallation()],
   root: 'web',
   publicDir: false,
   server: { host: '127.0.0.1' },

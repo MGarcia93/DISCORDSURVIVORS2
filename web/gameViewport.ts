@@ -23,6 +23,27 @@ export function createGameViewport(roots: readonly HTMLElement[]) {
   // Pointer capability, not window width: a narrow desktop window keeps dynamic layout.
   const mobile = window.matchMedia('(pointer: coarse)');
 
+  async function enterFullscreen(): Promise<void> {
+    if (!mobile.matches) return;
+    try {
+      // Called synchronously by the start click: awaiting anything first loses user activation.
+      if (!document.fullscreenElement) await viewport.requestFullscreen();
+      if (lifetime.signal.aborted) return;
+      viewport.dataset.fullscreen = 'active';
+    } catch {
+      if (!lifetime.signal.aborted) viewport.dataset.fullscreen = 'unavailable';
+      return; // Unsupported or denied fullscreen must never prevent starting a run.
+    }
+    const orientation = screen.orientation as ScreenOrientation & {
+      lock?: (value: 'landscape') => Promise<void>;
+    };
+    try { await orientation?.lock?.('landscape'); } catch { /* Manual rotation remains available. */ }
+  }
+  frame.addEventListener('click', (event) => {
+    const start = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-game-start]') : null;
+    if (start && !start.disabled) void enterFullscreen();
+  }, { capture: true, signal: lifetime.signal });
+
   function update(): void {
     const portable = mobile.matches;
     viewport.dataset.portable = frame.dataset.portable = String(portable);
@@ -49,7 +70,10 @@ export function createGameViewport(roots: readonly HTMLElement[]) {
   observer.observe(viewport);
   window.addEventListener('resize', update, { signal: lifetime.signal });
   window.addEventListener('orientationchange', update, { signal: lifetime.signal });
-  document.addEventListener('fullscreenchange', update, { signal: lifetime.signal });
+  document.addEventListener('fullscreenchange', () => {
+    viewport.dataset.fullscreen = document.fullscreenElement ? 'active' : 'windowed';
+    update();
+  }, { signal: lifetime.signal });
   mobile.addEventListener('change', update, { signal: lifetime.signal });
   update();
 

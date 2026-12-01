@@ -16,6 +16,10 @@ async function stateHash(page: Page): Promise<string> {
 test.use({ viewport: { width: 932, height: 430 }, isMobile: true, hasTouch: true });
 
 test('campaign navigation fits asymmetric safe areas and survives rotation without changing saves', async ({ page }) => {
+  // Simulate rotation in windowed fallback; desktop Chromium cannot resize a fullscreen window.
+  await page.addInitScript(() => {
+    Element.prototype.requestFullscreen = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'));
+  });
   await page.goto('/');
   await page.getByTestId('menu-start-app-a').tap();
   await page.getByTestId('map-enter-stage').tap();

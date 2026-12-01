@@ -46,6 +46,7 @@ export function openMenuScreen(root: HTMLElement, options: MenuScreenOptions): A
   load.type = 'button';
   load.textContent = 'Load selected slot';
   load.dataset.testid = 'menu-load';
+  load.dataset.gameStart = '';
   load.disabled = !options.slots?.find((slot) => slot.id === options.selectedSlot)?.loadable;
   load.addEventListener('click', () => options.onLoad?.(), { signal: lifetime.signal });
   slots.append(load);
@@ -55,6 +56,7 @@ export function openMenuScreen(root: HTMLElement, options: MenuScreenOptions): A
     button.className = 'app-menu-fixture';
     button.dataset.fixtureId = fixture.id;
     button.dataset.testid = `menu-start-${fixture.id}`;
+    button.dataset.gameStart = '';
     button.textContent = fixture.label;
     list.append(button);
   }
