@@ -32,6 +32,7 @@ const document = {
       {
         "id": "c4.s3.index.b0003",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 3,
         "lines": [
           "**Estado:** Stage final de la campaña, tres steps en Markdown editable."
@@ -165,6 +166,7 @@ const document = {
       {
         "id": "c4.s3.index.b0019",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 19,
         "lines": [
           "**Nota:** Si el equipo adapta estos guiones a código, los diálogos condicionales en combate requieren que quienes hablan estén participando en ese combate."

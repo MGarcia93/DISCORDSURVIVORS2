@@ -1,6 +1,6 @@
 import type { NarrativeCastView, NarrativeLineView, NarrativeView } from '../../src/narrative/narrativeSession.js';
 import {
-  cinematicCharacterFor, cinematicSheet, expressionForLine, expressionFrame,
+  cinematicCharacterFor, cinematicSheet, expressionFrame,
 } from '../cinematicPortraits.js';
 import type { CinematicCharacter, CinematicExpression, CinematicFrame } from '../cinematicPortraits.js';
 import { paintSceneBackdrop } from './sceneBackdrop.js';
@@ -100,10 +100,9 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     const split = ordered.length / 2;
     return ordered.map((entry, index) => {
       const speaking = entry.label === line.speakerLabel;
-      const mirrored = index >= split;
-      const inferred = speaking ? expressionForLine(line.text) : 'neutral';
-      // Mirrored laughing frames would reverse the baked "JA JA" lettering, so they grin instead.
-      const expression = mirrored && inferred === 'laughing' ? 'smug' : inferred;
+      const expression = speaking ? line.expression ?? 'neutral' : 'neutral';
+      // Keep the authored laughing face and its baked "JA JA" lettering readable.
+      const mirrored = index >= split && expression !== 'laughing';
       return { ...entry, speaking, mirrored, expression, sheet: cinematicSheet(entry.character),
         frame: expressionFrame(expression) };
     });

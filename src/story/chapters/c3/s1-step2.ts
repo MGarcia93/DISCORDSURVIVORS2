@@ -88,6 +88,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0010",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 10,
         "lines": [
           "**Tomy:** Bueno, mientras recorren el camino, encuentran una carreta que parece haber sido saqueada."
@@ -109,6 +110,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0012",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 12,
         "lines": [
           "**Jhony:** ¿Y tiene algo?"
@@ -130,6 +132,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0014",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 14,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE, JHONY! ¡NI SABEMOS QUÉ PASÓ Y YA QUERÉS REVISARLA!"
@@ -151,6 +154,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0016",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 16,
         "lines": [
           "**Jhony:** ¡Y BUENO, CAPAZ DEJARON ALGO!"
@@ -172,6 +176,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0018",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 18,
         "lines": [
           "**Papafrita:** Pará, mirá las marcas del suelo. Parece que alguien arrastró los cajones hacia el bosque."
@@ -209,6 +214,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0022",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 22,
         "lines": [
           "**Bandido:** ¡Eh, guacho! ¡Quédense pillos y larguen todo lo que tienen, gato!"
@@ -230,6 +236,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0024",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 24,
         "lines": [
           "**Jhony:** ¿Qué?"
@@ -267,6 +274,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0028",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 28,
         "lines": [
           "**Bandido:** ¡Dale, amigo! ¡No me hagás repetir las cosas!"
@@ -288,6 +296,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0030",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 30,
         "lines": [
           "**Negro:** ¡UH, MIRÁ! ¡NEGROS VILLEROS Y KUKAS! ¡JUSTO LO QUE VENÍAMOS A BUSCAR!"
@@ -309,6 +318,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0032",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 32,
         "lines": [
           "**Jhony:** No, pará, eso es una banda."
@@ -330,6 +340,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0034",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 34,
         "lines": [
           "**Tomy:** ¡¿QUÉ?!"
@@ -351,6 +362,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0036",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 36,
         "lines": [
           "**Bandido:** ¿Qué te pasa, gato? ¿Te hacés el piola?"
@@ -372,6 +384,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0038",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 38,
         "lines": [
           "**Maxi Blanco:** JAJAJA, che, Tomi, ¿desde cuándo hablan así los bandidos?"
@@ -393,6 +406,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0040",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 40,
         "lines": [
           "**Tomy:** ¡NO HABLAN ASÍ! ¡ESTAMOS EN LA COSTA DE LA ESPADA, NO EN EL CONURBANO!"
@@ -414,6 +428,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0042",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 42,
         "lines": [
           "**Negro:** ¡Y BUENO, PARECE QUE LLEGARON HASTA ACÁ!"
@@ -435,6 +450,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0044",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 44,
         "lines": [
           "**Tomy:** ¡MAXI, DECIME QUE NO ES OTRA VEZ LA SKILL!"
@@ -456,6 +472,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0046",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 46,
         "lines": [
           "**Maxi Blanco:** Yo no toqué nada. El agente debe haber adaptado los diálogos. Pará, ¿estás seguro de que fue la skill y no que metiste a uno de Lanús?"
@@ -477,6 +494,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0048",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 48,
         "lines": [
           "**Solago:** ¡EH, PARÁ, QUE LANÚS NO ES TAN ASÍ, BOLUDO!"
@@ -498,6 +516,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0050",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 50,
         "lines": [
           "**Maxi Blanco:** JAJAJA, saltó el de Lanús."
@@ -519,6 +538,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0052",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 52,
         "lines": [
           "**Bandido:** ¡Eh, amigo! ¡Aguante Lanús, gato!"
@@ -540,6 +560,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0054",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 54,
         "lines": [
           "**Solago:** ¡PERO LA CONCHA DE TU MADRE! ¡ASÍ NO ME AYUDÁS!"
@@ -561,6 +582,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0056",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 56,
         "lines": [
           "**Negro:** JAJAJAJA, ¡VISTE, BOLUDO! ¡ES DE LANÚS!"
@@ -582,6 +604,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0058",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 58,
         "lines": [
           "**Tomy:** ¡MAXI, EXPLICAME POR QUÉ UN BANDIDO DE MI CAMPAÑA SABE QUÉ ES LANÚS!"
@@ -603,6 +626,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0060",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 60,
         "lines": [
           "**Maxi Blanco:** Y... parece que la skill también le cargó la ubicación."
@@ -624,6 +648,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0062",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 62,
         "lines": [
           "**Jhony:** JAJAJA, lo hicieron de Lanús posta."
@@ -645,6 +670,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0064",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 64,
         "lines": [
           "**Tomy:** ¡BUENO, BASTA! ¡ESTAMOS EN LA COSTA DE LA ESPADA!"
@@ -666,6 +692,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0066",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 66,
         "lines": [
           "**Bandido:** ¡DALE, GATO, QUE TE VOY A HACER BOLETA!"
@@ -687,6 +714,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0068",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 68,
         "lines": [
           "**Negro:** ¡VENÍ, VILLERO DE MIERDA!"
@@ -708,6 +736,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0070",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 70,
         "lines": [
           "**Tomy:** ¡PELEEN DE UNA VEZ, LA CONCHA DE SUS MADRES!"
@@ -745,6 +774,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0074",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 74,
         "lines": [
           "**Tipo:** Combate normal obligatorio.  "
@@ -758,6 +788,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0075",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 75,
         "lines": [
           "**Enemigos:** Bandidos con espadas, arqueros bandidos y un saqueador veterano. La cantidad se ajusta a los combatientes disponibles."
@@ -811,6 +842,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0081",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 81,
         "lines": [
           "**Bandido:** ¡TOMÁ, GATO! ¡ESTO ES EL BARRIO!"
@@ -832,6 +864,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0083",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 83,
         "lines": [
           "**Tomy:** ¡¿QUÉ BARRIO?! ¡ESTAMOS EN UN BOSQUE!"
@@ -853,6 +886,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0085",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 85,
         "lines": [
           "**Maxi Blanco:** JAJAJA, se armó una villa en Phandalin."
@@ -890,6 +924,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0089",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 89,
         "lines": [
           "**Bandido:** ¡EH, AMIGO! ¡RE GIL TIRAR DE LEJOS!"
@@ -911,6 +946,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0091",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 91,
         "lines": [
           "**Negro:** ¡VENÍ A BUSCARME ENTONCES, PELOTUDO!"
@@ -948,6 +984,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0095",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 95,
         "lines": [
           "**Jhony:** ¡TOMÁ, HIJO DE PUTA!"
@@ -969,6 +1006,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0097",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 97,
         "lines": [
           "**Negro:** Bueno, ahora sí podés revisarle los bolsillos."
@@ -990,6 +1028,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0099",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 99,
         "lines": [
           "**Jhony:** ¡Y BUENO, DESPUÉS LO HAGO!"
@@ -1027,6 +1066,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0103",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 103,
         "lines": [
           "**Saqueador:** ¡MALDITO ENANO!"
@@ -1048,6 +1088,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0105",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 105,
         "lines": [
           "**Papafrita:** ¡VENÍ, QUE TE DOY OTRA!"
@@ -1085,6 +1126,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0109",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 109,
         "lines": [
           "**Bandido:** ¡SÁQUENSE A ESE GOBLIN DE ENCIMA!"
@@ -1106,6 +1148,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0111",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 111,
         "lines": [
           "**Solago:** ¡NO VAS A PASAR!"
@@ -1143,6 +1186,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0115",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 115,
         "lines": [
           "**Bandido:** ¡¿QUÉ MIERDA ESTÁN TIRANDO?!"
@@ -1164,6 +1208,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0117",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 117,
         "lines": [
           "**Warrior:** Esporas, ura."
@@ -1201,6 +1246,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0121",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 121,
         "lines": [
           "**Tomy:** Papasito inspira a sus compañeros."
@@ -1222,6 +1268,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0123",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 123,
         "lines": [
           "**Jhony:** ¿Y ahora cómo nos inspiró?"
@@ -1243,6 +1290,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0125",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 125,
         "lines": [
           "**Negro:** No preguntes, pegá."
@@ -1280,6 +1328,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0129",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 129,
         "lines": [
           "**Bandido:** ¡¿QUÉ ES ESA COSA MECÁNICA?!"
@@ -1301,6 +1350,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0131",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 131,
         "lines": [
           "**Maxi Blanco:** Un autognomo."
@@ -1322,6 +1372,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0133",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 133,
         "lines": [
           "**Bandido:** ¡¿Y QUÉ MIERDA ES ESO?!"
@@ -1343,6 +1394,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0135",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 135,
         "lines": [
           "**Maxi Blanco:** Mirá, es una pregunta bastante complicada."
@@ -1364,6 +1416,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0137",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 137,
         "lines": [
           "**Tomy:** ¡MAXI, ESTÁN PELEANDO!"
@@ -1417,6 +1470,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0143",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 143,
         "lines": [
           "**Tomy:** Derrotaron a los bandidos. Encuentran provisiones robadas y un mapa."
@@ -1438,6 +1492,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0145",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 145,
         "lines": [
           "**Jhony:** ¿Y oro?"
@@ -1459,6 +1514,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0147",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 147,
         "lines": [
           "**Tomy:** También algunas monedas."
@@ -1480,6 +1536,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0149",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 149,
         "lines": [
           "**Jhony:** Bien."
@@ -1501,6 +1558,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0151",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 151,
         "lines": [
           "**Negro:** JAJAJA, estaba esperando eso."
@@ -1522,6 +1580,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0153",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 153,
         "lines": [
           "**Papafrita:** Pará, miren el mapa."
@@ -1543,6 +1602,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0155",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 155,
         "lines": [
           "**Tomy:** Hay varias marcas en los caminos del bosque. Una tiene dibujada una cabeza de goblin."
@@ -1564,6 +1624,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0157",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 157,
         "lines": [
           "**Maxi Blanco:** Bueno, parece que encontramos algo."
@@ -1617,6 +1678,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0163",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 163,
         "lines": [
           "**Bandido herido:** Esperen... Por favor, no nos maten."
@@ -1638,6 +1700,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0165",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 165,
         "lines": [
           "**Jhony:** Ah, mirá, por fin uno que habla normal."
@@ -1659,6 +1722,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0167",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 167,
         "lines": [
           "**Tomy:** ¡GRACIAS! ¡POR FIN UN DIÁLOGO COMO CORRESPONDE!"
@@ -1680,6 +1744,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0169",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 169,
         "lines": [
           "**Papafrita:** Pará, preguntémosle por el mapa."
@@ -1701,6 +1766,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0171",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 171,
         "lines": [
           "**Negro:** Che, ¿qué sabés de los goblins?"
@@ -1722,6 +1788,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0173",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 173,
         "lines": [
           "**Bandido herido:** Nosotros no trabajamos con ellos. Nos echaron de una parte del bosque."
@@ -1743,6 +1810,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0175",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 175,
         "lines": [
           "**Papafrita:** ¿Sabés dónde está su castillo?"
@@ -1764,6 +1832,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0177",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 177,
         "lines": [
           "**Bandido herido:** No, pero vimos patrullas que se llevaban las cosas robadas hacia el norte. Hay algo más grande que goblins ahí adentro."
@@ -1785,6 +1854,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0179",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 179,
         "lines": [
           "**Jhony:** Bueno, por lo menos nos sirvió."
@@ -1806,6 +1876,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0181",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 181,
         "lines": [
           "**Negro:** ¿Viste? Lo único que les falta a estos es una buena cagada a palos."
@@ -1827,6 +1898,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0183",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 183,
         "lines": [
           "**Maxi Blanco:** Y sí, boludo. Esto con los milicos no pasaba."
@@ -1848,6 +1920,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0185",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 185,
         "lines": [
           "**Jhony:** No, pará, eso es una banda."
@@ -1869,6 +1942,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0187",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 187,
         "lines": [
           "**Tomy:** ¡¿QUÉ MIERDA ESTÁN DICIENDO?!"
@@ -1906,6 +1980,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0191",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 191,
         "lines": [
           "**Bandido herido:** ¿Saben qué? No, a la mierda. ¡Están todos locos!"
@@ -1943,6 +2018,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0195",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 195,
         "lines": [
           "**Negro:** JAJAJAJA, ¡MIRÁ CÓMO SE FUE!"
@@ -1964,6 +2040,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0197",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 197,
         "lines": [
           "**Maxi Blanco:** JAJAJA, bueno, nos zarpamos."
@@ -1985,6 +2062,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0199",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 199,
         "lines": [
           "**Negro:** Bueno, ¿y los otros que matamos?"
@@ -2006,6 +2084,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0201",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 201,
         "lines": [
           "**Maxi Blanco:** Ahora van a decir que eran angelitos que se fueron al cielo."
@@ -2027,6 +2106,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0203",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 203,
         "lines": [
           "**Papafrita:** Que no hacían nada malo."
@@ -2048,6 +2128,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0205",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 205,
         "lines": [
           "**Maxi Blanco:** No, solamente salían a robar gente por el camino."
@@ -2069,6 +2150,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0207",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 207,
         "lines": [
           "**Papafrita:** JAJAJA, estaban laburando, boludo."
@@ -2090,6 +2172,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0209",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 209,
         "lines": [
           "**Tomy:** ¡PERO SON BANDIDOS! ¡LITERALMENTE LOS ENCONTRARON ROBANDO UNA CARRETA!"
@@ -2111,6 +2194,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0211",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 211,
         "lines": [
           "**Negro:** Bueno, pero eran buenos pibes."
@@ -2180,6 +2264,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0219",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 219,
         "lines": [
           "**Tomy:** ¡¿PERO QUÉ MIERDA FUE ESE RUIDO?!"
@@ -2201,6 +2286,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0221",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 221,
         "lines": [
           "**Maxi Blanco:** JAJAJA, parece que la skill también les preparó una despedida."
@@ -2222,6 +2308,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0223",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 223,
         "lines": [
           "**Tomy:** ¡MAXI, ES UNA CAMPAÑA MEDIEVAL!"
@@ -2243,6 +2330,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0225",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 225,
         "lines": [
           "**Maxi Blanco:** Y bueno, en vez de trompetas son cortes. Es lo mismo, son las trompetas de los negros cabeza."
@@ -2264,6 +2352,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0227",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 227,
         "lines": [
           "**Jhony:** No, pará, eso es una banda."
@@ -2285,6 +2374,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0229",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 229,
         "lines": [
           "**Negro:** JAJAJAJA, ¡Y BUENO, HABÍA QUE DESPEDIRLOS!"
@@ -2306,6 +2396,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0231",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 231,
         "lines": [
           "**Papafrita:** Igual nos quedó el mapa."
@@ -2327,6 +2418,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0233",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 233,
         "lines": [
           "**Tomy:** Bueno, sigamos, por favor."
@@ -2364,6 +2456,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0237",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 237,
         "lines": [
           "**Tomy:** Tienen una zona aproximada donde se observaron patrullas Cragmaw. No alcanza para hallar el castillo directamente."
@@ -2385,6 +2478,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0239",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 239,
         "lines": [
           "**Negro:** Por lo menos no salimos al pedo."
@@ -2406,6 +2500,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0241",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 241,
         "lines": [
           "**Jhony:** Y conseguimos plata."
@@ -2427,6 +2522,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0243",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 243,
         "lines": [
           "**Papafrita:** Lo importante es que encontramos una pista."
@@ -2448,6 +2544,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0245",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 245,
         "lines": [
           "**Jhony:** Bueno, las dos cosas."
@@ -2469,6 +2566,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0247",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 247,
         "lines": [
           "**Maxi Blanco:** Para Jhony el verdadero tesoro eran los bolsillos de los enemigos."
@@ -2490,6 +2588,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0249",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 249,
         "lines": [
           "**Jhony:** ¡Y BUENO, SI ESTÁN AHÍ LOS VOY A REVISAR!"
@@ -2527,6 +2626,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0253",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 253,
         "lines": [
           "**Tomy:** Conservan el cuerno del primer capítulo. Sus marcas se parecen al símbolo del mapa."
@@ -2548,6 +2648,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0255",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 255,
         "lines": [
           "**Papafrita:** Entonces seguramente es la misma tribu."
@@ -2569,6 +2670,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0257",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 257,
         "lines": [
           "**Negro:** Bueno, ya sabemos a quién buscar."
@@ -2606,6 +2708,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0261",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 261,
         "lines": [
           "**Tomy:** Hay un campamento de leñadores y cazadores cerca de los caminos que investigan."
@@ -2627,6 +2730,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0263",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 263,
         "lines": [
           "**Jhony:** Bueno, vamos ahí."
@@ -2648,6 +2752,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0265",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 265,
         "lines": [
           "**Papafrita:** Capaz alguno vio por dónde se mueven los goblins."
@@ -2669,6 +2774,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0267",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 267,
         "lines": [
           "**Negro:** Mientras no terminemos haciendo de nuevo veinte peleas por un mapa."
@@ -2690,6 +2796,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0269",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 269,
         "lines": [
           "**Tomy:** Donde haya enemigos, va a haber combates."
@@ -2711,6 +2818,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0271",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 271,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE!"
@@ -2812,6 +2920,7 @@ const document = {
       {
         "id": "c3.s1.step2.b0283",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 283,
         "lines": [
           "**Implementación:** El bandido herido escapa automáticamente; no hay opción de entregarlo. El sonido de moto es SFX externo, no una imitación de los personajes. Las habilidades reactivas requieren que el personaje esté vivo y combatiendo; los jugadores muertos pueden hablar meta fuera de combate."

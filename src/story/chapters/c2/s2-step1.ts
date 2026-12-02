@@ -80,6 +80,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0009",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 9,
         "lines": [
           "**Tomy:** Bueno, mientras recorren el pueblo, notan que varios negocios están cerrados. Parece que los Redbrands siguen amenazando a los comerciantes."
@@ -101,6 +102,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0011",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 11,
         "lines": [
           "**Negro:** ¿Pero no habíamos matado a un montón de esos?"
@@ -122,6 +124,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0013",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 13,
         "lines": [
           "**Tomy:** Sí, pero no eran todos."
@@ -143,6 +146,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0015",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 15,
         "lines": [
           "**Jhony:** ¿Cuántos son, boludo?"
@@ -164,6 +168,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0017",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 17,
         "lines": [
           "**Tomy:** Los suficientes para controlar el pueblo."
@@ -185,6 +190,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0019",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 19,
         "lines": [
           "**Maxi Blanco:** Che, Tomi, ¿y no te parece que ya agregaste demasiados?"
@@ -206,6 +212,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0021",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 21,
         "lines": [
           "**Tomy:** Les dije que tuve que adaptar los encuentros porque son siete."
@@ -259,6 +266,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0027",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 27,
         "lines": [
           "**Negro:** Bueno, pero esto parece una fábrica de pelotudos con capas rojas."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0031",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 31,
         "lines": [
           "**Negro:** Bueno, Tomi, ahora somos seis."
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0033",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 33,
         "lines": [
           "**Tomy:** Bueno, tampoco cambia tanto."
@@ -338,6 +348,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0035",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 35,
         "lines": [
           "**Maxi Blanco:** Ya empezamos a perder gente y todavía estamos en el segundo capítulo."
@@ -375,6 +386,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0039",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 39,
         "lines": [
           "**Negro:** ¿Siete? ¡PERO SI YA SE NOS MURIERON VARIOS, BOLUDO!"
@@ -396,6 +408,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0041",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 41,
         "lines": [
           "**Tomy:** Bueno, los encuentros ya estaban preparados."
@@ -417,6 +430,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0043",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 43,
         "lines": [
           "**Maxi Blanco:** JAJAJA, encima ahora no los quiere volver a cambiar."
@@ -438,6 +452,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0045",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 45,
         "lines": [
           "**Tomy:** ¡ME HICIERON MODIFICAR TODA LA CAMPAÑA Y AHORA QUIEREN QUE LA MODIFIQUE DE NUEVO!"
@@ -475,6 +490,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0049",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 49,
         "lines": [
           "**Negro:** ¡¿QUÉ SIETE, TOMI?! ¡SI YA NO QUEDA NADIE, LA CONCHA DE TU MADRE!"
@@ -496,6 +512,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0051",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 51,
         "lines": [
           "**Tomy:** ..."
@@ -517,6 +534,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0053",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 53,
         "lines": [
           "**Tomy:** Bueno, capaz me fui un poco a la mierda con la dificultad."
@@ -538,6 +556,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0055",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 55,
         "lines": [
           "**Maxi Blanco:** Mirá el lado bueno, Tomi. Ya no tenés que balancear para siete."
@@ -559,6 +578,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0057",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 57,
         "lines": [
           "**Tomy:** ¡MAXI, NO ME ROMPAS LAS PELOTAS!"
@@ -596,6 +616,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0061",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 61,
         "lines": [
           "**Papafrita:** Igual tiene sentido que una organización tenga varios integrantes. Si eliminás a un grupo, los demás..."
@@ -617,6 +638,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0063",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 63,
         "lines": [
           "**Negro:** ¡PAPAFRITA, NO EMPECÉS!"
@@ -654,6 +676,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0067",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 67,
         "lines": [
           "**Comerciante:** Disculpen... escuché que ustedes se enfrentaron a esos matones."
@@ -675,6 +698,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0069",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 69,
         "lines": [
           "**Negro:** Sí, ¿qué pasó?"
@@ -696,6 +720,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0071",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 71,
         "lines": [
           "**Comerciante:** Desde entonces están más agresivos. Ahora buscan a los responsables."
@@ -717,6 +742,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0073",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 73,
         "lines": [
           "**Jhony:** Bueno, que vengan."
@@ -738,6 +764,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0075",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 75,
         "lines": [
           "**Tomy:** Parece que lo que hicieron ayer tuvo consecuencias."
@@ -759,6 +786,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0077",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 77,
         "lines": [
           "**Maxi Blanco:** Bueno, por lo menos la historia está avanzando."
@@ -780,6 +808,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0079",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 79,
         "lines": [
           "**Negro:** Sí, a las trompadas."
@@ -833,6 +862,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0085",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 85,
         "lines": [
           "**Comerciante:** Tengan cuidado. Los vi reuniéndose por ese camino."
@@ -854,6 +884,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0087",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 87,
         "lines": [
           "**Tomy:** Bueno, ahora saben dónde están buscando a los responsables de los ataques."
@@ -875,6 +906,7 @@ const document = {
       {
         "id": "c2.s2.step1.b0089",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 89,
         "lines": [
           "**Negro:** Listo, vamos."

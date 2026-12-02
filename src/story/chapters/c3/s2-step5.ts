@@ -128,6 +128,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, pueden ver a Gundren. Está herido, pero sigue vivo. El rey Grol está discutiendo con alguien que lleva una capa oscura."
@@ -149,6 +150,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Jhony:** ¿Podemos reconocer al otro?"
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0019",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 19,
         "lines": [
           "**Tomy:** No desde donde están."
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0021",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 21,
         "lines": [
           "**Papafrita:** Entonces conviene escuchar."
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0023",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 23,
         "lines": [
           "**Grol:** ¡EL ENANO NO SE VA HASTA QUE ME DEN MI ORO!"
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0025",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 25,
         "lines": [
           "**Enviado:** Ya recibió una oferta generosa."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0027",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 27,
         "lines": [
           "**Grol:** ¡ENTONCES DENME EL RESTO!"
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0029",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 29,
         "lines": [
           "**Negro:** JAJAJA, se están peleando por plata."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0031",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 31,
         "lines": [
           "**Maxi Blanco:** Y nosotros haciendo todo este quilombo para encontrar al enano."
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0033",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 33,
         "lines": [
           "**Papafrita:** Bueno, eso nos puede servir. Si Grol está negociando, quizás no quiera arriesgarse a perder al prisionero."
@@ -338,6 +348,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0035",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 35,
         "lines": [
           "**Jhony:** ¿Y qué hacemos?"
@@ -359,6 +370,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0037",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 37,
         "lines": [
           "**Tomy:** Pueden intervenir, intentar acercarse a Gundren sin que los descubran o esperar a ver cómo termina la discusión."
@@ -412,6 +424,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0043",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 43,
         "lines": [
           "**Grol:** ¡¿QUIÉNES SON USTEDES?!"
@@ -433,6 +446,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0045",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 45,
         "lines": [
           "**Maxi Blanco:** Venimos a buscar al enano."
@@ -454,6 +468,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0047",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 47,
         "lines": [
           "**Grol:** ¡NO ESTÁ EN VENTA!"
@@ -475,6 +490,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0049",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 49,
         "lines": [
           "**Negro:** Hace dos segundos estabas pidiendo plata por él."
@@ -496,6 +512,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0051",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 51,
         "lines": [
           "**Jhony:** Negro..."
@@ -517,6 +534,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0053",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 53,
         "lines": [
           "**Grol:** ¡ESO ES DISTINTO!"
@@ -538,6 +556,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0055",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Maxi Blanco:** Bueno, entonces hablemos de negocios."
@@ -679,6 +698,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0072",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 72,
         "lines": [
           "**Jhony:** Bueno, por las buenas no quiso."
@@ -700,6 +720,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0074",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 74,
         "lines": [
           "**Papafrita:** Todavía podemos intentar sacarlo sin que nos vean."
@@ -721,6 +742,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0076",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 76,
         "lines": [
           "**Maxi Blanco:** Pero ya saben que estamos acá. No entremos como si nada."
@@ -742,6 +764,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0078",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 78,
         "lines": [
           "**Tomy:** Bueno, ¿cómo quieren volver a intentarlo?"
@@ -811,6 +834,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0086",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 86,
         "lines": [
           "**Jhony:** Si consigo llegar hasta él, puedo cortarle las ataduras."
@@ -832,6 +856,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0088",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 88,
         "lines": [
           "**Negro:** Yo puedo hacerlo. Para eso soy pícaro."
@@ -853,6 +878,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0090",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 90,
         "lines": [
           "**Maxi Blanco:** Mirá, finalmente vas a usar tu clase para algo."
@@ -874,6 +900,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0092",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 92,
         "lines": [
           "**Negro:** Bueno, si quieren que haga algo, déjenme concentrarme."
@@ -895,6 +922,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0094",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 94,
         "lines": [
           "**Papafrita:** Lo importante es que el rey no vea que nos acercamos."
@@ -932,6 +960,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0098",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 98,
         "lines": [
           "**Éxito:** Gundren queda libre antes de que empiece cualquier enfrentamiento."
@@ -953,6 +982,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0100",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 100,
         "lines": [
           "**Fallo:** Grol o el enviado detectan el intento y reaccionan. Dependiendo de la situación, puede comenzar un combate."
@@ -1006,6 +1036,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0106",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 106,
         "lines": [
           "**Grol:** ¡LOS VOY A APLASTAR!"
@@ -1027,6 +1058,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0108",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 108,
         "lines": [
           "**Negro:** Bueno, se terminó la diplomacia."
@@ -1048,6 +1080,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0110",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 110,
         "lines": [
           "**Jhony:** Y sí, lo acabamos de atacar."
@@ -1133,6 +1166,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0120",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 120,
         "lines": [
           "**Tomy:** La figura cambia de aspecto. Se dan cuenta de que no era realmente quien aparentaba ser."
@@ -1154,6 +1188,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0122",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 122,
         "lines": [
           "**Jhony:** ¿Qué mierda es eso?"
@@ -1175,6 +1210,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0124",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 124,
         "lines": [
           "**Papafrita:** Un cambiaformas."
@@ -1196,6 +1232,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0126",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 126,
         "lines": [
           "**Maxi Blanco:** Ah, buenísimo. O sea que cualquiera que encontremos puede ser uno de estos."
@@ -1217,6 +1254,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0128",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 128,
         "lines": [
           "**Negro:** Pará. ¿Y si alguno de nosotros es uno?"
@@ -1238,6 +1276,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0130",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 130,
         "lines": [
           "**Maxi Blanco:** Sí, Negro. Yo soy uno. Hace tres capítulos que estoy esperando este momento."
@@ -1259,6 +1298,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0132",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 132,
         "lines": [
           "**Negro:** Bueno, qué sé yo. Ahora resulta que se pueden transformar."
@@ -1280,6 +1320,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0134",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 134,
         "lines": [
           "**Tomy:** No todos los enemigos son cambiaformas."
@@ -1301,6 +1342,7 @@ const document = {
       {
         "id": "c3.s2.step5.b0136",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 136,
         "lines": [
           "**Jhony:** Bueno, terminemos con este primero."

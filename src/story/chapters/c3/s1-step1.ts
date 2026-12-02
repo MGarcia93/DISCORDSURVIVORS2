@@ -104,6 +104,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0012",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 12,
         "lines": [
           "**Tomy:** Después de lo que ocurrió con la Marca Roja, Phandalin está un poco más tranquila. Pasan la noche en la posada y, a la mañana siguiente, tienen que decidir cómo continuar."
@@ -125,6 +126,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0014",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 14,
         "lines": [
           "**Negro:** Bueno, ¿y ahora a dónde mierda vamos?"
@@ -146,6 +148,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0016",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 16,
         "lines": [
           "**Jhony:** ¿No íbamos a buscar al enano?"
@@ -167,6 +170,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0018",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 18,
         "lines": [
           "**Negro:** Sí, pero ¿dónde está?"
@@ -188,6 +192,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0020",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 20,
         "lines": [
           "**Papafrita:** Gundren Rockseeker desapareció cuando veníamos a Phandalin. Sabemos que los Cragmaw estuvieron involucrados y que la Araña Negra tiene interés en él. Tenemos que averiguar dónde lo llevaron."
@@ -209,6 +214,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0022",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 22,
         "lines": [
           "**Maxi Blanco:** O sea, tenemos la misión principal desde el comienzo y todavía no sabemos dónde queda."
@@ -230,6 +236,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0024",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 24,
         "lines": [
           "**Tomy:** Es una investigación. Las pistas se van conectando."
@@ -251,6 +258,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0026",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 26,
         "lines": [
           "**Negro:** Y de paso recorrimos medio pueblo, una mansión y nos peleamos con un mago."
@@ -272,6 +280,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0028",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 28,
         "lines": [
           "**Jhony:** Bueno, por lo menos lo de la mansión estuvo bueno."
@@ -341,6 +350,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0036",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 36,
         "lines": [
           "**Tomy:** Recuerdan que Glasstaff reconoció su vínculo con la Araña Negra y que los Cragmaw están involucrados en el secuestro de Gundren. No pudo darles una ubicación exacta del castillo."
@@ -362,6 +372,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0038",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 38,
         "lines": [
           "**Papafrita:** Entonces tenemos que buscar a alguien que conozca los movimientos de los Cragmaw."
@@ -383,6 +394,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0040",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 40,
         "lines": [
           "**Maxi Blanco:** O encontrar una de sus patrullas y seguir el rastro."
@@ -420,6 +432,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0044",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 44,
         "lines": [
           "**Tomy:** Aunque Glasstaff no les dio respuestas directamente, los documentos que recuperaron en Tresendar apuntan a la Araña Negra y a sus contactos con los Cragmaw."
@@ -441,6 +454,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0046",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 46,
         "lines": [
           "**Papafrita:** Es menos información, pero seguimos teniendo un punto de partida."
@@ -510,6 +524,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0054",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 54,
         "lines": [
           "**Sildar:** Los Cragmaw patrullan rutas alejadas de Phandalin. Si quieren localizar su fortaleza, conviene comenzar por los caminos del norte y preguntar a la gente de la región."
@@ -531,6 +546,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0056",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 56,
         "lines": [
           "**Jhony:** ¿Sabés dónde está el castillo?"
@@ -552,6 +568,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0058",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 58,
         "lines": [
           "**Sildar:** No. Si lo supiera ya se los habría dicho."
@@ -573,6 +590,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0060",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 60,
         "lines": [
           "**Negro:** Bueno, preguntaba."
@@ -642,6 +660,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0068",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 68,
         "lines": [
           "**Tomy:** Pueden comenzar investigando los caminos de las caravanas. Hay reportes de robos y desapariciones por esa zona."
@@ -663,6 +682,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0070",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 70,
         "lines": [
           "**Papafrita:** Si son los mismos goblins, podemos encontrar huellas, símbolos o alguien que los haya visto."
@@ -684,6 +704,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0072",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 72,
         "lines": [
           "**Jhony:** Bueno, vayamos."
@@ -705,6 +726,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0074",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 74,
         "lines": [
           "**Maxi Blanco:** Che, antes de salir, ¿alguien se acuerda qué cara tiene Gundren?"
@@ -726,6 +748,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0076",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 76,
         "lines": [
           "**Negro:** Un enano."
@@ -747,6 +770,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0078",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 78,
         "lines": [
           "**Papafrita:** Hay más de un enano en la Costa de la Espada."
@@ -768,6 +792,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0080",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 80,
         "lines": [
           "**Negro:** Bueno, por eso preguntamos el nombre."
@@ -789,6 +814,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0082",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 82,
         "lines": [
           "**Tomy:** Se llama Gundren Rockseeker. El que los contrató."
@@ -810,6 +836,7 @@ const document = {
       {
         "id": "c3.s1.step1.b0084",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 84,
         "lines": [
           "**Jhony:** Vamos antes de volver a pasar el día entero acá."

@@ -100,7 +100,8 @@ export async function loadFirstStageScene(id: string): Promise<NarrativeScene> {
     } else continue;
     if (!text.trim()) continue;
     cast.set(speaker.id, speaker);
-    lines.push({ kind: 'line', id: block.id, speakerId: speaker.id, text });
+    lines.push({ kind: 'line', id: block.id, speakerId: speaker.id, text,
+      ...(block.expression === undefined ? {} : { expression: block.expression }) });
   }
   return { schemaVersion: 1, id, title: document.title, oneShot: false, cast: [...cast.values()], steps: lines };
 }

@@ -11,15 +11,12 @@ import papafritaSheet from './assets/portraits/cinematic/papafrita/portraits.png
 import papasitoSheet from './assets/portraits/cinematic/papasito/portraits.png';
 import solagoSheet from './assets/portraits/cinematic/solago/portraits.png';
 import warriorSheet from './assets/portraits/cinematic/warrior/portraits.png';
+import { DIALOGUE_EXPRESSIONS, type DialogueExpression } from '../src/narrative/dialogueExpression.js';
 
 /** Frame names in sheet order: the same layout backs every character. */
-export const CINEMATIC_EXPRESSIONS = [
-  'neutral', 'talking', 'angry', 'shouting',
-  'surprised', 'laughing', 'smug', 'thinking',
-  'uncomfortable', 'confused', 'bored', 'sleeping',
-] as const;
+export const CINEMATIC_EXPRESSIONS = DIALOGUE_EXPRESSIONS;
 
-export type CinematicExpression = typeof CINEMATIC_EXPRESSIONS[number];
+export type CinematicExpression = DialogueExpression;
 
 /** Grid geometry read from the reference `portraits.json`. */
 export const CINEMATIC_GRID = { columns: 4, rows: 3, cell: 256 } as const;
@@ -95,39 +92,8 @@ export function cinematicCharacterFor(speakerLabel: string): CinematicCharacter 
 }
 
 /** Resolves the speaker's portrait for one line; unknown speakers keep the text-only panel. */
-export function cinematicPortrait(speakerLabel: string, text: string): CinematicPortrait | null {
+export function cinematicPortrait(speakerLabel: string, expression: CinematicExpression = 'neutral'): CinematicPortrait | null {
   const character = cinematicCharacterFor(speakerLabel);
   if (!character) return null;
-  const expression = expressionForLine(text);
   return { character, expression, sheet: SHEETS[character], frame: expressionFrame(expression) };
-}
-
-const LAUGH = /(?:j+a){2,}|(?:j+e){2,}|\b(?:lol|lmao|xd)\b/i;
-const SLEEP = /\b(?:zzz|z{3,})\b/i;
-const SURPRISE = /[¡¿?][!¡]|[!¡][?¿]/;
-const EXCLAIM = /[!¡]/;
-const QUESTION = /[?¿]/;
-const ELLIPSIS = /\.\.\.|…/;
-
-function mostlyUppercase(text: string): boolean {
-  const letters = text.replace(/[^\p{L}]/gu, '');
-  if (letters.length < 4) return false;
-  return letters.replace(/[^\p{Lu}]/gu, '').length / letters.length >= 0.6;
-}
-
-/**
- * Deterministic expression from the written line, so every dialogue line shows a face without
- * rewriting authored content: laughter, sleeping onomatopoeia, shouting (mostly uppercase plus
- * an exclamation), surprise (mixed ?!), anger, confusion and a trailing ellipsis. The remaining
- * expressions stay available for authored cues once the story format carries them.
- */
-export function expressionForLine(text: string): CinematicExpression {
-  if (SLEEP.test(text)) return 'sleeping';
-  if (LAUGH.test(text)) return 'laughing';
-  if (mostlyUppercase(text) && EXCLAIM.test(text)) return 'shouting';
-  if (SURPRISE.test(text)) return 'surprised';
-  if (EXCLAIM.test(text)) return 'angry';
-  if (QUESTION.test(text)) return 'confused';
-  if (ELLIPSIS.test(text)) return 'thinking';
-  return 'talking';
 }

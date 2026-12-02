@@ -31,6 +31,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0003",
+      "expression": "neutral",
       "kind": "dialogue",
       "startLine": 3,
       "lines": [
@@ -52,6 +53,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0005",
+      "expression": "neutral",
       "kind": "dialogue",
       "startLine": 5,
       "lines": [
@@ -73,6 +75,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0007",
+      "expression": "neutral",
       "kind": "dialogue",
       "startLine": 7,
       "lines": [
@@ -182,6 +185,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0020",
+      "expression": "uncomfortable",
       "kind": "dialogue",
       "startLine": 20,
       "lines": [
@@ -203,6 +207,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0022",
+      "expression": "confused",
       "kind": "dialogue",
       "startLine": 22,
       "lines": [
@@ -224,6 +229,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0024",
+      "expression": "thinking",
       "kind": "dialogue",
       "startLine": 24,
       "lines": [
@@ -301,6 +307,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0033",
+      "expression": "surprised",
       "kind": "dialogue",
       "startLine": 33,
       "lines": [
@@ -322,6 +329,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0035",
+      "expression": "confused",
       "kind": "dialogue",
       "startLine": 35,
       "lines": [
@@ -343,6 +351,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0037",
+      "expression": "confused",
       "kind": "dialogue",
       "startLine": 37,
       "lines": [
@@ -364,6 +373,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0039",
+      "expression": "neutral",
       "kind": "dialogue",
       "startLine": 39,
       "lines": [
@@ -385,6 +395,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0041",
+      "expression": "shouting",
       "kind": "dialogue",
       "startLine": 41,
       "lines": [
@@ -406,6 +417,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0043",
+      "expression": "smug",
       "kind": "dialogue",
       "startLine": 43,
       "lines": [
@@ -427,6 +439,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0045",
+      "expression": "angry",
       "kind": "dialogue",
       "startLine": 45,
       "lines": [
@@ -448,6 +461,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0047",
+      "expression": "thinking",
       "kind": "dialogue",
       "startLine": 47,
       "lines": [
@@ -469,6 +483,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0049",
+      "expression": "uncomfortable",
       "kind": "dialogue",
       "startLine": 49,
       "lines": [
@@ -490,6 +505,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0051",
+      "expression": "thinking",
       "kind": "dialogue",
       "startLine": 51,
       "lines": [
@@ -511,6 +527,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0053",
+      "expression": "talking",
       "kind": "dialogue",
       "startLine": 53,
       "lines": [
@@ -532,6 +549,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0055",
+      "expression": "smug",
       "kind": "dialogue",
       "startLine": 55,
       "lines": [
@@ -553,6 +571,7 @@ const document = {
     },
     {
       "id": "global.first-death.b0057",
+      "expression": "angry",
       "kind": "dialogue",
       "startLine": 57,
       "lines": [

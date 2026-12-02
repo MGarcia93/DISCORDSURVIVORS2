@@ -1,4 +1,5 @@
 import type { StoryContext, StoryScalar } from '../story/storyTypes.js';
+import { isDialogueExpression, type DialogueExpression } from './dialogueExpression.js';
 
 /**
  * Runtime scene definitions for the narrative presenter. Development fixtures and
@@ -17,12 +18,14 @@ export interface NarrativeLineStep {
   readonly id: string;
   readonly speakerId: string;
   readonly text: string;
+  readonly expression?: DialogueExpression;
   readonly when?: NarrativePredicate;
 }
 
 export interface NarrativeLineVariant {
   readonly speakerId: string;
   readonly text: string;
+  readonly expression?: DialogueExpression;
   readonly when?: NarrativePredicate;
 }
 
@@ -135,13 +138,14 @@ export function validateNarrativeScene(input: unknown): NarrativeSceneValidation
       const path = `$.steps[${index}]`;
       const kind = stepKind(raw, path);
       if (kind === 'line') {
-        const step = object(raw, path, ['id', 'kind', 'speakerId', 'text'], ['when']);
+        const step = object(raw, path, ['id', 'kind', 'speakerId', 'text'], ['when', 'expression']);
         const stepId = identifier(step.id, `${path}.id`);
         if (stepIds.has(stepId)) fail(`${path}.id`, 'Duplicate step ID');
         stepIds.add(stepId);
         const speakerId = identifier(step.speakerId, `${path}.speakerId`);
         if (!cast.has(speakerId)) fail(`${path}.speakerId`, 'Unknown speaker');
         text(step.text, `${path}.text`);
+        if (Object.hasOwn(step, 'expression') && !isDialogueExpression(step.expression)) fail(`${path}.expression`, 'Unknown dialogue expression');
         if (Object.hasOwn(step, 'when')) predicate(step.when, `${path}.when`);
         continue;
       }
@@ -153,10 +157,11 @@ export function validateNarrativeScene(input: unknown): NarrativeSceneValidation
         const variants = entries(step.variants, `${path}.variants`);
         for (const [variantIndex, rawVariant] of variants.entries()) {
           const variantPath = `${path}.variants[${variantIndex}]`;
-          const variant = object(rawVariant, variantPath, ['speakerId', 'text'], ['when']);
+          const variant = object(rawVariant, variantPath, ['speakerId', 'text'], ['when', 'expression']);
           const speakerId = identifier(variant.speakerId, `${variantPath}.speakerId`);
           if (!cast.has(speakerId)) fail(`${variantPath}.speakerId`, 'Unknown speaker');
           text(variant.text, `${variantPath}.text`);
+          if (Object.hasOwn(variant, 'expression') && !isDialogueExpression(variant.expression)) fail(`${variantPath}.expression`, 'Unknown dialogue expression');
           const last = variantIndex === variants.length - 1;
           if (last && Object.hasOwn(variant, 'when')) fail(variantPath, 'Unconditional variant fallback must be last');
           if (!last && !Object.hasOwn(variant, 'when')) fail(variantPath, 'Only the last variant may omit its condition');

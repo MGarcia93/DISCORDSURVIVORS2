@@ -72,6 +72,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0008",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 8,
         "lines": [
           "**Tomy:** Bueno, después de varios días de viaje, finalmente llegan a Phandalin. Un pequeño pueblo minero que..."
@@ -93,6 +94,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0010",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 10,
         "lines": [
           "**Negro:** ¿Hay posada?"
@@ -114,6 +116,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0012",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 12,
         "lines": [
           "**Tomy:** Sí."
@@ -135,6 +138,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0014",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 14,
         "lines": [
           "**Jhony:** ¿Taberna?"
@@ -156,6 +160,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0016",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 16,
         "lines": [
           "**Tomy:** Sí, Jhony."
@@ -177,6 +182,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0018",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 18,
         "lines": [
           "**Papasito:** ¿Y...?"
@@ -198,6 +204,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0020",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 20,
         "lines": [
           "**Tomy:** No, Papasito."
@@ -219,6 +226,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0022",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 22,
         "lines": [
           "**Papasito:** ¡Pero si no dije nada!"
@@ -240,6 +248,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0024",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 24,
         "lines": [
           "**Maxi Blanco:** JAJAJA, ya te conoce."
@@ -261,6 +270,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0026",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 26,
         "lines": [
           "**Tomy:** Bueno, como les decía, Phandalin es un pueblo que está intentando recuperarse después de años de abandono."
@@ -282,6 +292,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0028",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 28,
         "lines": [
           "**Papafrita:** Ah, claro, porque originalmente Phandalin era un asentamiento que..."
@@ -303,6 +314,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0030",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 30,
         "lines": [
           "**Negro:** ¡NO ARRANQUEMOS OTRA VEZ!"
@@ -324,6 +336,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0032",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 32,
         "lines": [
           "**Tomy:** Bueno, ustedes vienen a entregar las provisiones y cobrar por el trabajo."
@@ -345,6 +358,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0034",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 34,
         "lines": [
           "**Jhony:** Ah, ¿nos pagan?"
@@ -366,6 +380,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0036",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 36,
         "lines": [
           "**Negro:** ¡POR FIN ALGO QUE NO SEA MATAR GOBLINS!"
@@ -403,6 +418,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0040",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 40,
         "lines": [
           "**Tomy:** También notan que hay un grupo de hombres con capas rojas que parecen estar causando problemas."
@@ -424,6 +440,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0042",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 42,
         "lines": [
           "**Negro:** ¿Y esos quiénes son?"
@@ -445,6 +462,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0044",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 44,
         "lines": [
           "**Tomy:** Ya lo van a averiguar."
@@ -466,6 +484,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0046",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 46,
         "lines": [
           "**Jhony:** Bueno, primero vamos a cobrar."
@@ -487,6 +506,7 @@ const document = {
       {
         "id": "c2.s1.step1.b0048",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 48,
         "lines": [
           "**Negro:** Por una vez estoy de acuerdo."

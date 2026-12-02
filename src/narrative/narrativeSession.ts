@@ -2,6 +2,7 @@ import type { StoryContext, StoryScalar } from '../story/storyTypes.js';
 import type { Rejection } from '../application/events/dispatcher.js';
 import { validateNarrativeScene } from './narrativeScene.js';
 import type { NarrativeChoiceStep, NarrativeLineVariant, NarrativeScene, NarrativeVariantStep } from './narrativeScene.js';
+import type { DialogueExpression } from './dialogueExpression.js';
 
 /** In-memory playback ownership. It never writes campaign flags, deaths or progress. */
 export type NarrativePhase = 'active' | 'awaiting-choice' | 'finished';
@@ -11,6 +12,7 @@ export interface NarrativeLineView {
   readonly speakerId: string;
   readonly speakerLabel: string;
   readonly text: string;
+  readonly expression?: DialogueExpression;
 }
 /** Scene cast for presentation only: it never grants a voice or a combat role. */
 export interface NarrativeCastView {
@@ -97,8 +99,9 @@ export function createNarrativeSession(
     return Object.freeze({ sceneId: scene.id, title: scene.title, phase, oneShot: scene.oneShot, cast, line, choice,
       selection: phase === 'finished' ? selection : null });
   }
-  function lineView(id: string, speakerId: string, text: string): NarrativeLineView {
-    return Object.freeze({ id, speakerId, speakerLabel: speakerLabel(speakerId), text });
+  function lineView(id: string, speakerId: string, text: string, expression?: DialogueExpression): NarrativeLineView {
+    return Object.freeze({ id, speakerId, speakerLabel: speakerLabel(speakerId), text,
+      ...(expression === undefined ? {} : { expression }) });
   }
   function choiceView(step: NarrativeChoiceStep, options: readonly NarrativeOptionView[]): NarrativeChoiceView {
     return Object.freeze({ choiceId: step.choiceId,
@@ -123,12 +126,12 @@ export function createNarrativeSession(
         const step = scene.steps[index]!;
         if (step.kind === 'line') {
           if (step.when !== undefined && !evaluate(step.when, context)) { index++; continue; }
-          return { ok: true, value: { cursor: index + 1, view: makeView('active', lineView(step.id, step.speakerId, step.text), null) } };
+          return { ok: true, value: { cursor: index + 1, view: makeView('active', lineView(step.id, step.speakerId, step.text, step.expression), null) } };
         }
         if (step.kind === 'variant') {
           const variant = pickVariant(step);
           return { ok: true, value: { cursor: index + 1,
-            view: makeView('active', lineView(step.id, variant.speakerId, variant.text), null) } };
+            view: makeView('active', lineView(step.id, variant.speakerId, variant.text, variant.expression), null) } };
         }
         const options = step.options
           .filter((option) => option.when === undefined || evaluate(option.when, context))

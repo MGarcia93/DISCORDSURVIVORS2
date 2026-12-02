@@ -80,6 +80,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0009",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 9,
         "lines": [
           "**Tomy:** Más Redbrands. Esta vez vienen armados con ballestas."
@@ -101,6 +102,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0011",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 11,
         "lines": [
           "**Negro:** ¿Cuántos de estos hijos de puta hay?"
@@ -122,6 +124,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0013",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 13,
         "lines": [
           "**Tomy:** Ya falta menos."
@@ -143,6 +146,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Jhony:** Bueno, a pegarles."
@@ -244,6 +248,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0027",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 27,
         "lines": [
           "**Redbrand:** ¡TOMÁ, BUITRE!"
@@ -265,6 +270,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0029",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 29,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE! ¡¿TODAVÍA SIGUEN CON ESO?!"
@@ -286,6 +292,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0031",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 31,
         "lines": [
           "**Jhony:** JAJAJA, te quedó el apodo."
@@ -323,6 +330,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0035",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 35,
         "lines": [
           "**Negro:** ¡DALE, JHONY, PEGÁ UNA!"
@@ -344,6 +352,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0037",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 37,
         "lines": [
           "**Jhony:** ¡CERRÁ EL ORTO, PELOTUDO!"
@@ -381,6 +390,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0041",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 41,
         "lines": [
           "**Papafrita:** ¡PERO ME ESTÁN PEGANDO TODOS A MÍ!"
@@ -402,6 +412,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0043",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 43,
         "lines": [
           "**Negro:** Y bueno, sos el bárbaro."
@@ -423,6 +434,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0045",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 45,
         "lines": [
           "**Papafrita:** ¡ESO NO SIGNIFICA QUE SEA INMORTAL!"
@@ -460,6 +472,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0049",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 49,
         "lines": [
           "**Solago:** ¡JA! ¡NI ME TOCÓ!"
@@ -481,6 +494,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0051",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 51,
         "lines": [
           "**Maxi Blanco:** Mirá, aprendió a usar el escudo."
@@ -518,6 +532,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0055",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Tomy:** Papasito inspira al grupo."
@@ -539,6 +554,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0057",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 57,
         "lines": [
           "**Jhony:** ¿Y ya aprendió a cantar?"
@@ -560,6 +576,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0059",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 59,
         "lines": [
           "**Papasito:** ¡Callate la boca!"
@@ -597,6 +614,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0063",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 63,
         "lines": [
           "**Redbrand:** ¡¿QUÉ ES ESA MIERDA?!"
@@ -618,6 +636,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0065",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 65,
         "lines": [
           "**Warrior:** Honguitos, ura."
@@ -639,6 +658,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0067",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 67,
         "lines": [
           "**Negro:** JAJAJA, los fumigó."
@@ -708,6 +728,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0075",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 75,
         "lines": [
           "**Tomy:** Bueno, uno de ellos tenía una nota con instrucciones."
@@ -729,6 +750,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0077",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 77,
         "lines": [
           "**Maxi Blanco:** ¿Qué dice?"
@@ -750,6 +772,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0079",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 79,
         "lines": [
           "**Tomy:** Que tienen que reunirse con uno de sus superiores cerca de la mansión Tresendar."
@@ -771,6 +794,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0081",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 81,
         "lines": [
           "**Negro:** Bueno, ya sabemos dónde ir."
@@ -792,6 +816,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0083",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 83,
         "lines": [
           "**Jhony:** ¿Y las monedas?"
@@ -813,6 +838,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0085",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 85,
         "lines": [
           "**Negro:** ¡PERO DEJÁ DE LOOTEAR CINCO MINUTOS, BOLUDO!"
@@ -834,6 +860,7 @@ const document = {
       {
         "id": "c2.s2.step3.b0087",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 87,
         "lines": [
           "**Jhony:** ¡Y BUENO, YA ESTÁN MUERTOS!"

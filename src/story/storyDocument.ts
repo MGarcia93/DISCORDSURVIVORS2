@@ -13,6 +13,8 @@ export interface StoryBlock {
   lines: string[];
   speaker?: { id: string; label: string };
   text?: string;
+  /** Presentation only; independent of source bytes and missing portrait artwork. */
+  expression?: import('../narrative/dialogueExpression.js').DialogueExpression;
 }
 export interface Issue {
   id: string;

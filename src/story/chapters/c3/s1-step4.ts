@@ -120,6 +120,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0014",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 14,
         "lines": [
           "**Tomy:** Cae la noche y escuchan una patrulla que se acerca al campamento."
@@ -141,6 +142,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0016",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 16,
         "lines": [
           "**Jhony:** Bueno, ahí vienen."
@@ -162,6 +164,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0018",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 18,
         "lines": [
           "**Negro:** Que se acerquen un poquito más."
@@ -183,6 +186,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0020",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 20,
         "lines": [
           "**Goblin:** ¡RÁPIDO! ¡AGARREN LA COMIDA Y NOS VAMOS!"
@@ -204,6 +208,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0022",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 22,
         "lines": [
           "**Negro:** JAJAJA, vinieron a hacer las compras."
@@ -225,6 +230,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0024",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 24,
         "lines": [
           "**Goblin:** ¡¿QUIÉN DIJO ESO?!"
@@ -278,6 +284,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0030",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 30,
         "lines": [
           "**Goblin:** ¡AAAAH! ¡MI PIERNA!"
@@ -299,6 +306,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0032",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 32,
         "lines": [
           "**Jhony:** JAJAJA, ¡FUNCIONÓ!"
@@ -320,6 +328,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0034",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 34,
         "lines": [
           "**Papafrita:** Ahora tenemos la ventaja."
@@ -341,6 +350,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0036",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 36,
         "lines": [
           "**Tomy:** Consiguieron sorprenderlos."
@@ -410,6 +420,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0044",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 44,
         "lines": [
           "**Goblin:** ¡¿QUÉ MIERDA ES ESTO?!"
@@ -431,6 +442,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0046",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 46,
         "lines": [
           "**Negro:** ¡LA TRAMPA! ¡TENÍAS QUE CAERTE!"
@@ -452,6 +464,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0048",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 48,
         "lines": [
           "**Tomy:** Descubren las defensas antes de la emboscada."
@@ -537,6 +550,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0058",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 58,
         "lines": [
           "**Tomy:** Encuentran una patrulla Cragmaw junto al arroyo."
@@ -558,6 +572,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0060",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 60,
         "lines": [
           "**Jhony:** Ahí están."
@@ -579,6 +594,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0062",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 62,
         "lines": [
           "**Papafrita:** Hay uno vigilando desde las piedras."
@@ -600,6 +616,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0064",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 64,
         "lines": [
           "**Goblin vigía:** ¡EH! ¡INTRUSOS!"
@@ -621,6 +638,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0066",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 66,
         "lines": [
           "**Jhony:** Bueno, cagamos la sorpresa."
@@ -642,6 +660,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0068",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 68,
         "lines": [
           "**Tomy:** Los goblins se preparan para defenderse."
@@ -695,6 +714,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0074",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 74,
         "lines": [
           "**Tipo:** Combate normal obligatorio.  "
@@ -708,6 +728,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0075",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 75,
         "lines": [
           "**Enemigos:** Goblins con dagas, arqueros y un explorador Cragmaw. Ajustar a los combatientes vivos."
@@ -745,6 +766,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0079",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 79,
         "lines": [
           "**Explorador Cragmaw:** ¡NO DEJEN QUE SE LLEVEN LAS PROVISIONES!"
@@ -766,6 +788,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0081",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 81,
         "lines": [
           "**Jhony:** ¡PERO SI USTEDES LAS ROBARON!"
@@ -803,6 +826,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0085",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 85,
         "lines": [
           "**Goblin:** ¡AAAAH! ¡ME DIO UNA FLECHA!"
@@ -824,6 +848,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0087",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 87,
         "lines": [
           "**Negro:** ¡Y SÍ, ES UN ARCO!"
@@ -861,6 +886,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0091",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 91,
         "lines": [
           "**Jhony:** ¡TOMÁ, HIJO DE PUTA!"
@@ -898,6 +924,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0095",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 95,
         "lines": [
           "**Goblin:** ¡CUIDADO CON EL ENANO!"
@@ -919,6 +946,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0097",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 97,
         "lines": [
           "**Papafrita:** ¡VENGAN DE A UNO!"
@@ -956,6 +984,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0101",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 101,
         "lines": [
           "**Goblin:** ¡SAQUEN A ESE GOBLIN DEL MEDIO!"
@@ -977,6 +1006,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0103",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 103,
         "lines": [
           "**Solago:** ¡YO NO ESTOY CON USTEDES!"
@@ -1014,6 +1044,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0107",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 107,
         "lines": [
           "**Tomy:** Papasito inspira a sus compañeros."
@@ -1035,6 +1066,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0109",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 109,
         "lines": [
           "**Jhony:** Bueno, ahora sí. A pegar."
@@ -1072,6 +1104,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0113",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 113,
         "lines": [
           "**Goblin:** ¡¿QUÉ ES ESA NUBE?!"
@@ -1093,6 +1126,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0115",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 115,
         "lines": [
           "**Warrior:** Honguitos, ura."
@@ -1130,6 +1164,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0119",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 119,
         "lines": [
           "**Goblin:** ¡¿QUÉ CLASE DE BICHO ES ESE?!"
@@ -1151,6 +1186,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0121",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 121,
         "lines": [
           "**Maxi Blanco:** Un autognomo."
@@ -1172,6 +1208,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0123",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 123,
         "lines": [
           "**Goblin:** ¡NO SÉ QUÉ ES ESO!"
@@ -1193,6 +1230,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0125",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 125,
         "lines": [
           "**Maxi Blanco:** Bueno, ya somos dos."
@@ -1246,6 +1284,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0131",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 131,
         "lines": [
           "**Papafrita:** ¿Será del cazador desaparecido?"
@@ -1267,6 +1306,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0133",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 133,
         "lines": [
           "**Jhony:** Revisemos."
@@ -1288,6 +1328,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0135",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 135,
         "lines": [
           "**Tomy:** Parece que sí. De pronto oyen un golpe débil entre los arbustos."
@@ -1309,6 +1350,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0137",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 137,
         "lines": [
           "**Voz:** ¡Eh...! ¡Ayuda...!"
@@ -1362,6 +1404,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0143",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 143,
         "lines": [
           "**Cazador:** ¡Gracias a los dioses! Pensé que no salía de acá."
@@ -1383,6 +1426,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0145",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 145,
         "lines": [
           "**Negro:** Por lo menos encontramos uno vivo."
@@ -1404,6 +1448,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0147",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 147,
         "lines": [
           "**Papafrita:** ¿Sos del campamento de Héctor?"
@@ -1425,6 +1470,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0149",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 149,
         "lines": [
           "**Cazador:** Sí, Darío. Los goblins me capturaron cuando intenté seguirlos."
@@ -1446,6 +1492,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0151",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 151,
         "lines": [
           "**Jhony:** ¿Sabés dónde está su castillo?"
@@ -1467,6 +1514,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0153",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 153,
         "lines": [
           "**Darío:** No llegué hasta ahí, pero escuché hablar de un viejo puente de piedra más al norte."
@@ -1488,6 +1536,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0155",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 155,
         "lines": [
           "**Maxi Blanco:** ¿Y viste pasar a un enano prisionero?"
@@ -1509,6 +1558,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0157",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 157,
         "lines": [
           "**Darío:** Vi pasar goblins con un prisionero. No pude verle la cara."
@@ -1530,6 +1580,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0159",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 159,
         "lines": [
           "**Tomy:** Es otra pista sobre Gundren, todavía sin confirmación."
@@ -1599,6 +1650,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0167",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 167,
         "lines": [
           "**Darío:** Gracias. No sé cómo habría salido de ahí solo."
@@ -1620,6 +1672,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0169",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 169,
         "lines": [
           "**Jhony:** Caminá despacio."
@@ -1657,6 +1710,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0173",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 173,
         "lines": [
           "**Darío:** Esperen. Los goblins usan el puente viejo, pero hay un sendero de cazadores que llega por debajo."
@@ -1678,6 +1732,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0175",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 175,
         "lines": [
           "**Papafrita:** ¿Por dónde?"
@@ -1699,6 +1754,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0177",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 177,
         "lines": [
           "**Darío:** Busquen tres piedras blancas junto al arroyo. Si necesitan acercarse al puente sin que los vean, les va a servir."
@@ -1720,6 +1776,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0179",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 179,
         "lines": [
           "**Jhony:** ¿Y por qué no lo dijiste antes?"
@@ -1741,6 +1798,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0181",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 181,
         "lines": [
           "**Darío:** Porque todavía estaba atado a un árbol."
@@ -1762,6 +1820,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0183",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 183,
         "lines": [
           "**Maxi Blanco:** Bueno, tiene sentido."
@@ -1783,6 +1842,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0185",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 185,
         "lines": [
           "**Tomy:** Obtienen una ruta lateral que puede ayudarles con el Sigilo del Step 5."
@@ -1868,6 +1928,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0195",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 195,
         "lines": [
           "**Darío:** Entendido. Creo que puedo llegar desde acá."
@@ -1889,6 +1950,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0197",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 197,
         "lines": [
           "**Jhony:** Cuidado con los goblins."
@@ -1910,6 +1972,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0199",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 199,
         "lines": [
           "**Darío:** Después de esto, no pienso acercarme a otro."
@@ -1979,6 +2042,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0207",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 207,
         "lines": [
           "**Tomy:** La patrulla derrotada y el testimonio de Darío confirman que usan un viejo puente de piedra."
@@ -2000,6 +2064,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0209",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 209,
         "lines": [
           "**Papafrita:** Entonces vamos a buscarlo."
@@ -2021,6 +2086,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0211",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 211,
         "lines": [
           "**Jhony:** ¿Y ahí está el castillo?"
@@ -2042,6 +2108,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0213",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 213,
         "lines": [
           "**Tomy:** No necesariamente. Es otro punto de referencia."
@@ -2063,6 +2130,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0215",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 215,
         "lines": [
           "**Negro:** Un mapa para encontrar un puente para encontrar un castillo."
@@ -2084,6 +2152,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0217",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 217,
         "lines": [
           "**Maxi Blanco:** JAJAJA, misión para desbloquear otra misión."
@@ -2105,6 +2174,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0219",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 219,
         "lines": [
           "**Tomy:** Están investigando una fortaleza escondida, no siguiendo carteles en la ruta."
@@ -2230,6 +2300,7 @@ const document = {
       {
         "id": "c3.s1.step4.b0234",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 234,
         "lines": [
           "**Muerte permanente:** las acciones de rescate requieren personajes vivos; quienes perdieron su personaje pueden hablar como jugadores fuera del combate."

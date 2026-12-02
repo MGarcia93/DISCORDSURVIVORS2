@@ -128,6 +128,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, llegan a la torre que les mencionó Reidoth. Hay un olor bastante fuerte y ven restos de criaturas alrededor de la entrada."
@@ -149,6 +150,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Negro:** Che, ¿y el dragón dónde está?"
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0019",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 19,
         "lines": [
           "**Tomy:** No lo ven todavía."
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0021",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 21,
         "lines": [
           "**Jhony:** ¿Y si entramos?"
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0023",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 23,
         "lines": [
           "**Negro:** Pará, ¿para qué? Ya encontramos al druida, tenemos la información y matamos a todos esos hijos de puta."
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0025",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 25,
         "lines": [
           "**Papafrita:** Bueno, pero capaz hay algún tesoro."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0027",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 27,
         "lines": [
           "**Jhony:** ¡ESO! ¡A VER QUÉ TIENE!"
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Maxi Blanco:** Mirá qué lindo. Uno se quiere ir a dormir y el otro se cree que está jugando Monster Hunter."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0031",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 31,
         "lines": [
           "**Papafrita:** Y bueno, si tenemos un dragón acá, hay que ver qué suelta."
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0033",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 33,
         "lines": [
           "**Maxi Blanco:** ¿No te alcanzó con el Monster Hunter del otro juego?"
@@ -338,6 +348,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0035",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 35,
         "lines": [
           "**Papafrita:** ¡Pero ahí era un Rathalos! Este es otro dragón."
@@ -359,6 +370,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0037",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 37,
         "lines": [
           "**Negro:** Encima te tuvimos que sacar de ahí porque no te querías ir."
@@ -380,6 +392,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0039",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 39,
         "lines": [
           "**Papafrita:** ¡Y bueno, todavía me faltaban cosas por conseguir!"
@@ -401,6 +414,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0041",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 41,
         "lines": [
           "**Maxi Blanco:** Sí, me acuerdo. Te tuve que sacar a la fuerza."
@@ -422,6 +436,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0043",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 43,
         "lines": [
           "**Jhony:** JAJAJA, ¿y no podemos dejarlo acá con el dragón?"
@@ -443,6 +458,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0045",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 45,
         "lines": [
           "**Papafrita:** ¡ANDÁ A CAGAR!"
@@ -464,6 +480,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0047",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 47,
         "lines": [
           "**Negro:** Dale, dejalo farmeando. Yo me voy a dormir."
@@ -485,6 +502,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0049",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 49,
         "lines": [
           "**Solago:** Igual capaz el dragón está durmiendo."
@@ -506,6 +524,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0051",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 51,
         "lines": [
           "**Negro:** Mejor todavía. No lo despertemos."
@@ -543,6 +562,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0055",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Tomy:** De repente escuchan algo moviéndose dentro de la torre. Una criatura gigantesca empieza a levantarse entre los escombros."
@@ -580,6 +600,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0059",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 59,
         "lines": [
           "**Tomy:** Bueno, frente a ustedes aparece Venomfang. Un dragón verde joven, bastante más grande que cualquiera de los enemigos que enfrentaron hasta ahora."
@@ -601,6 +622,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0061",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 61,
         "lines": [
           "**Negro:** Ah, listo. Nos vimos."
@@ -622,6 +644,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0063",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 63,
         "lines": [
           "**Solago:** ¡PERO MIRÁ LO GRANDE QUE ES!"
@@ -643,6 +666,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0065",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 65,
         "lines": [
           "**Papafrita:** Y bueno, es un dragón."
@@ -664,6 +688,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0067",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 67,
         "lines": [
           "**Maxi Blanco:** Ah, ¿ahora sí sabemos qué tan fuerte es?"
@@ -685,6 +710,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0069",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 69,
         "lines": [
           "**Papafrita:** No rompás las pelotas."
@@ -754,6 +780,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0077",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 77,
         "lines": [
           "**Venomfang:** Qué curioso. Más visitantes en mi territorio."
@@ -775,6 +802,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0079",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 79,
         "lines": [
           "**Tomy:** El dragón baja la cabeza y los observa. Parece estar evaluando si representan una amenaza."
@@ -796,6 +824,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0081",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 81,
         "lines": [
           "**Venomfang:** ¿Qué buscan aquí, pequeñas criaturas?"
@@ -817,6 +846,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0083",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 83,
         "lines": [
           "**Papasito:** Buenas tardes. Disculpe la molestia, nosotros solamente estamos de paso."
@@ -838,6 +868,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0085",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 85,
         "lines": [
           "**Venomfang:** ¿De paso? ¿Y por qué se acercaron a mi torre?"
@@ -859,6 +890,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0087",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 87,
         "lines": [
           "**Solago:** Queríamos ver si había un dragón."
@@ -880,6 +912,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0089",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 89,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE!"
@@ -901,6 +934,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0091",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 91,
         "lines": [
           "**Venomfang:** ¿Y lo encontraron?"
@@ -922,6 +956,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0093",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 93,
         "lines": [
           "**Solago:** Sí."
@@ -943,6 +978,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0095",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 95,
         "lines": [
           "**Maxi Blanco:** Bueno, misterio resuelto. Nos podemos ir."
@@ -964,6 +1000,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0097",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 97,
         "lines": [
           "**Tomy:** El dragón los sigue mirando. No parece muy impresionado con ustedes."
@@ -985,6 +1022,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0099",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 99,
         "lines": [
           "**Venomfang:** No tengo paciencia para visitantes que desperdician mi tiempo."
@@ -1054,6 +1092,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0107",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 107,
         "lines": [
           "**Tomy:** Bueno, ahora deciden ustedes. Pueden retirarse, intentar hablar con él o atacarlo. Pero tengan en cuenta que es un dragón y ya vienen de varias peleas."
@@ -1075,6 +1114,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0109",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 109,
         "lines": [
           "**Negro:** Yo voto irnos."
@@ -1096,6 +1136,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0111",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 111,
         "lines": [
           "**Jhony:** Pará, quiero ver qué tiene."
@@ -1117,6 +1158,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0113",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 113,
         "lines": [
           "**Maxi Blanco:** Bueno, después no digan que no les avisaron."
@@ -1186,6 +1228,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0121",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 121,
         "lines": [
           "**Negro:** Bueno, listo. Nos vamos."
@@ -1207,6 +1250,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0123",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 123,
         "lines": [
           "**Solago:** ¿Así nomás?"
@@ -1228,6 +1272,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0125",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 125,
         "lines": [
           "**Negro:** Sí. ¿Qué querés, sacarte una foto?"
@@ -1249,6 +1294,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0127",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 127,
         "lines": [
           "**Jhony:** Bueno, ya fue."
@@ -1270,6 +1316,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0129",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 129,
         "lines": [
           "**Venomfang:** Una decisión bastante inteligente. No esperaba eso de ustedes."
@@ -1291,6 +1338,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0131",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 131,
         "lines": [
           "**Maxi Blanco:** Gracias. Nos lo dicen seguido."
@@ -1312,6 +1360,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0133",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 133,
         "lines": [
           "**Tomy:** Bueno, se alejan de la torre sin provocar al dragón. Venomfang los observa, pero no los persigue."
@@ -1445,6 +1494,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0149",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 149,
         "lines": [
           "**Papasito:** Disculpe, no queremos causarle problemas. Ya encontramos lo que estábamos buscando."
@@ -1466,6 +1516,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0151",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 151,
         "lines": [
           "**Venomfang:** Entonces no tienen nada que ofrecerme."
@@ -1487,6 +1538,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0153",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 153,
         "lines": [
           "**Papasito:** No, lamentablemente."
@@ -1508,6 +1560,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0155",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 155,
         "lines": [
           "**Venomfang:** Los humanos que llegaron antes que ustedes prometían servirme. Eran bastante molestos."
@@ -1529,6 +1582,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0157",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 157,
         "lines": [
           "**Negro:** Ah, sí. Nos cruzamos con esos."
@@ -1550,6 +1604,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0159",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 159,
         "lines": [
           "**Venomfang:** ¿Y dónde están ahora?"
@@ -1571,6 +1626,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0161",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 161,
         "lines": [
           "**Jhony:** Muertos."
@@ -1608,6 +1664,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0165",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 165,
         "lines": [
           "**Venomfang:** Entiendo."
@@ -1629,6 +1686,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0167",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 167,
         "lines": [
           "**Maxi Blanco:** Bueno, por lo menos no va a tener que atenderlos."
@@ -1650,6 +1708,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0169",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 169,
         "lines": [
           "**Venomfang:** No me interesa lo que hagan fuera de mi territorio. Pero si no tienen nada para mí, váyanse."
@@ -1671,6 +1730,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0171",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 171,
         "lines": [
           "**Papasito:** Muchas gracias. Que tenga buenas tardes."
@@ -1692,6 +1752,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0173",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 173,
         "lines": [
           "**Negro:** Dale, vamos antes de que cambie de opinión."
@@ -1713,6 +1774,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0175",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 175,
         "lines": [
           "**Tomy:** Bueno, consiguen retirarse sin tener que pelear."
@@ -1846,6 +1908,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0191",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 191,
         "lines": [
           "**Tomy:** ¿Están seguros de que quieren pelear?"
@@ -1867,6 +1930,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0193",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 193,
         "lines": [
           "**Jhony:** Ya estamos acá."
@@ -1888,6 +1952,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0195",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 195,
         "lines": [
           "**Negro:** ¡PERO ESO NO ES UN MOTIVO!"
@@ -1909,6 +1974,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0197",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 197,
         "lines": [
           "**Papafrita:** Bueno, si lo derrotamos seguramente deje algo bueno."
@@ -1930,6 +1996,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0199",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 199,
         "lines": [
           "**Maxi Blanco:** Y si nos mata, también dejamos algo. Los cadáveres."
@@ -1951,6 +2018,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0201",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 201,
         "lines": [
           "**Tomy:** Bueno, ustedes decidieron."
@@ -1988,6 +2056,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0205",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 205,
         "lines": [
           "**Venomfang:** ¡INSOLENTES! ¡LES ENSEÑARÉ A TEMERME!"
@@ -2009,6 +2078,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0207",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 207,
         "lines": [
           "**Solago:** Uh, creo que se enojó."
@@ -2030,6 +2100,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0209",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 209,
         "lines": [
           "**Negro:** ¡Y SÍ, LO ESTAMOS ATACANDO!"
@@ -2051,6 +2122,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0211",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 211,
         "lines": [
           "**Tomy:** Bueno, tiren iniciativa."
@@ -2320,6 +2392,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0244",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 244,
         "lines": [
           "**Tomy:** El dragón abre la boca y libera una enorme nube de veneno."
@@ -2341,6 +2414,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0246",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 246,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE! ¡NOS VA A MATAR A TODOS!"
@@ -2362,6 +2436,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0248",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 248,
         "lines": [
           "**Jhony:** ¡PERO PEGUENLE, NO SE QUEDEN MIRANDO!"
@@ -2399,6 +2474,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0252",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 252,
         "lines": [
           "**Solago:** ¡PERO NO ERA UN DRAGÓN JOVEN!"
@@ -2420,6 +2496,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0254",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 254,
         "lines": [
           "**Papafrita:** Joven, no chiquito."
@@ -2457,6 +2534,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0258",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 258,
         "lines": [
           "**Papafrita:** ¡VENÍ, LAGARTO DE MIERDA!"
@@ -2478,6 +2556,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0260",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 260,
         "lines": [
           "**Negro:** ¡NO LO HAGAS ENOJAR MÁS!"
@@ -2499,6 +2578,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0262",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 262,
         "lines": [
           "**Papafrita:** ¡SI YA ESTAMOS PELEANDO!"
@@ -2536,6 +2616,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0266",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 266,
         "lines": [
           "**Tomy:** Papasito inspira a sus compañeros."
@@ -2557,6 +2638,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0268",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 268,
         "lines": [
           "**Jhony:** ¡DALE, QUE NOS ESTÁ HACIENDO MIERDA!"
@@ -2578,6 +2660,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0270",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 270,
         "lines": [
           "**Papasito:** ¡UUUUYYYY, HIJO DE PUTA!"
@@ -2615,6 +2698,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0274",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 274,
         "lines": [
           "**Warrior:** Ahí va, ura."
@@ -2636,6 +2720,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0276",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 276,
         "lines": [
           "**Maxi Blanco:** Más vale que tengas hongos para todos, porque nos está haciendo mierda."
@@ -2673,6 +2758,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0280",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 280,
         "lines": [
           "**Jhony:** ¡TOMÁ, HIJO DE PUTA!"
@@ -2694,6 +2780,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0282",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 282,
         "lines": [
           "**Negro:** ¡BUENO, AHORA FALTAN COMO CIEN MÁS!"
@@ -2715,6 +2802,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0284",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 284,
         "lines": [
           "**Jhony:** ¡Y PEGÁLE VOS TAMBIÉN!"
@@ -2800,6 +2888,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0294",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 294,
         "lines": [
           "**Tomy:** Venomfang parece bastante herido. De repente se impulsa hacia arriba y comienza a volar."
@@ -2821,6 +2910,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0296",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 296,
         "lines": [
           "**Jhony:** ¡EH, VOLVÉ, HIJO DE PUTA!"
@@ -2842,6 +2932,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0298",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 298,
         "lines": [
           "**Venomfang:** ¡ESTO NO TERMINA AQUÍ!"
@@ -2879,6 +2970,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0302",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 302,
         "lines": [
           "**Negro:** Che... ¿ganamos?"
@@ -2900,6 +2992,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0304",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 304,
         "lines": [
           "**Tomy:** Sí. Consiguieron ahuyentarlo."
@@ -2921,6 +3014,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0306",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 306,
         "lines": [
           "**Solago:** ¡LE GANAMOS A UN DRAGÓN!"
@@ -2942,6 +3036,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0308",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 308,
         "lines": [
           "**Maxi Blanco:** Bueno, tampoco lo grités mucho. Mirá si vuelve."
@@ -2963,6 +3058,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0310",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 310,
         "lines": [
           "**Papafrita:** Igual, al final no era invencible."
@@ -2984,6 +3080,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0312",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 312,
         "lines": [
           "**Negro:** Bueno, la próxima peleás vos solo."
@@ -3181,6 +3278,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0336",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 336,
         "lines": [
           "**Tomy:** Bueno, con esto terminan la expedición. Encontraron a Reidoth, consiguieron información sobre los caminos y ya tienen lo necesario para continuar hacia la mina."
@@ -3202,6 +3300,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0338",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 338,
         "lines": [
           "**Negro:** Bueno, por fin. ¿Ahora podemos descansar?"
@@ -3223,6 +3322,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0340",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 340,
         "lines": [
           "**Tomy:** Sí. Ya terminaron el stage."
@@ -3244,6 +3344,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0342",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 342,
         "lines": [
           "**Jhony:** ¿Y después vamos a la mina?"
@@ -3265,6 +3366,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0344",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 344,
         "lines": [
           "**Tomy:** Sí, ahora pueden seguir hacia la Cueva del Eco de las Olas."
@@ -3286,6 +3388,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0346",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 346,
         "lines": [
           "**Solago:** Che, ¿y no había otras tres misiones?"
@@ -3307,6 +3410,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0348",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 348,
         "lines": [
           "**Negro:** ¡NO LE DES IDEAS!"
@@ -3328,6 +3432,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0350",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 350,
         "lines": [
           "**Maxi Blanco:** Ya hicimos una. Cumplimos con tu requisito, Tomi."
@@ -3349,6 +3454,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0352",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 352,
         "lines": [
           "**Tomy:** Sí, Maxi. Con una alcanzaba."
@@ -3370,6 +3476,7 @@ const document = {
       {
         "id": "c3.s3a.step4.b0354",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 354,
         "lines": [
           "**Papafrita:** Menos mal, porque todavía falta la mina."

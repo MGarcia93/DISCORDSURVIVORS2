@@ -48,6 +48,7 @@ const document = {
       {
         "id": "c3.s2.index.b0005",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 5,
         "lines": [
           "**Estado:** Versión revisada de los diálogos y continuidad, separada del texto completo aprobado en conversación. Las bifurcaciones de jugabilidad todavía están resumidas y requieren expansión antes de implementarse como escenas definitivas."
@@ -621,6 +622,7 @@ const document = {
       {
         "id": "c3.s2.index.b0076",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 76,
         "lines": [
           "**Importante:** el retorno a Phandalin y la misión extra obligatoria son adaptaciones de Discord Survivors 2; no deben atribuirse a la campaña jugada de Tomy."

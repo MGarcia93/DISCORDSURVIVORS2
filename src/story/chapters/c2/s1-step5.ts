@@ -88,6 +88,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0010",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 10,
         "lines": [
           "**Tomy:** Bueno, después de las peleas, varios habitantes empiezan a hablar de ustedes."
@@ -109,6 +110,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0012",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 12,
         "lines": [
           "**Negro:** ¿Qué dicen?"
@@ -130,6 +132,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0014",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 14,
         "lines": [
           "**Tomy:** Que son unos aventureros que se animaron a enfrentarse a los Redbrands."
@@ -151,6 +154,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0016",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 16,
         "lines": [
           "**Jhony:** Y sí, boludo. Nos rompieron las pelotas."
@@ -172,6 +176,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0018",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 18,
         "lines": [
           "**Habitante:** Disculpen... ¿ustedes son los que se enfrentaron a esos matones?"
@@ -193,6 +198,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0020",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 20,
         "lines": [
           "**Negro:** Sí."
@@ -214,6 +220,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0022",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 22,
         "lines": [
           "**Habitante:** Entonces quizá puedan ayudarnos. Esos hombres llevan semanas amenazando a todo el pueblo."
@@ -235,6 +242,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0024",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 24,
         "lines": [
           "**Papafrita:** ¿Y nadie intentó detenerlos?"
@@ -256,6 +264,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0026",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 26,
         "lines": [
           "**Habitante:** Los que se enfrentaron a ellos terminaron bastante mal. Dicen que tienen un escondite debajo de la vieja mansión Tresendar."
@@ -277,6 +286,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0028",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 28,
         "lines": [
           "**Maxi Blanco:** Ah, mirá. Una base secreta."
@@ -298,6 +308,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0030",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 30,
         "lines": [
           "**Negro:** Bueno, vamos ahí y los cagamos a palos."
@@ -319,6 +330,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0032",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 32,
         "lines": [
           "**Tomy:** Pará, primero escuchen lo que les está contando."
@@ -340,6 +352,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0034",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 34,
         "lines": [
           "**Maxi Blanco:** Agradecé que el Negro está escuchando algo. Normalmente se saltea toda la historia y después no entiende una mierda."
@@ -361,6 +374,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0036",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 36,
         "lines": [
           "**Negro:** ¡Y BUENO, BOLUDO! ¡QUIERO JUGAR, NO LEER!"
@@ -382,6 +396,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0038",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 38,
         "lines": [
           "**Jhony:** JAJAJA, después pregunta qué hay que hacer."
@@ -403,6 +418,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0040",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 40,
         "lines": [
           "**Negro:** ¡CALLATE EL ORTO!"
@@ -424,6 +440,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0042",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 42,
         "lines": [
           "**Habitante:** También dicen que su líder es un mago. Lo llaman Glasstaff."
@@ -445,6 +462,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0044",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 44,
         "lines": [
           "**Jhony:** ¿Glasstaff?"
@@ -466,6 +484,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0046",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 46,
         "lines": [
           "**Papafrita:** Sí, significa algo así como bastón de cristal."
@@ -487,6 +506,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0048",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 48,
         "lines": [
           "**Negro:** Ah, el mago del palo."
@@ -508,6 +528,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0050",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 50,
         "lines": [
           "**Tomy:** Bueno, sí, pero..."
@@ -529,6 +550,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0052",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 52,
         "lines": [
           "**Negro:** Listo, vamos a buscar al del palo."
@@ -550,6 +572,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0054",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 54,
         "lines": [
           "**Tomy:** La puta madre..."
@@ -603,6 +626,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0060",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 60,
         "lines": [
           "**Habitante:** Si logran sacar a esos matones del pueblo, nos harían un gran favor."
@@ -624,6 +648,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0062",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 62,
         "lines": [
           "**Jhony:** ¿Y cuánto pagan?"
@@ -645,6 +670,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0064",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 64,
         "lines": [
           "**Negro:** ¡PERO NO PODÉS PREGUNTAR ESO SIEMPRE!"
@@ -666,6 +692,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0066",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 66,
         "lines": [
           "**Jhony:** ¡Y BUENO, NOS ESTAMOS JUGANDO LA VIDA!"
@@ -687,6 +714,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0068",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 68,
         "lines": [
           "**Papasito:** Igual tiene razón. Algo nos tendrán que dar."
@@ -708,6 +736,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0070",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 70,
         "lines": [
           "**Maxi Blanco:** Mirá, apareció el empresario paraguayo."
@@ -729,6 +758,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0072",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 72,
         "lines": [
           "**Papasito:** ¡Callate la boca!"
@@ -750,6 +780,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0074",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 74,
         "lines": [
           "**Habitante:** No tenemos mucho dinero, pero estoy seguro de que el pueblo les estará agradecido."
@@ -771,6 +802,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0076",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 76,
         "lines": [
           "**Jhony:** O sea, nada."
@@ -792,6 +824,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0078",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 78,
         "lines": [
           "**Tomy:** Jhony, es una misión importante para la historia."
@@ -813,6 +846,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0080",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 80,
         "lines": [
           "**Jhony:** Bueno, pero preguntaba."
@@ -834,6 +868,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0082",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 82,
         "lines": [
           "**Negro:** Dale, vamos antes de que se ponga a negociar hasta mañana."
@@ -903,6 +938,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0090",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 90,
         "lines": [
           "**Tomy:** Bueno, ahora saben que los Redbrands tienen un escondite debajo de la mansión Tresendar."
@@ -924,6 +960,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0092",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 92,
         "lines": [
           "**Negro:** Perfecto. ¿Vamos?"
@@ -945,6 +982,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0094",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 94,
         "lines": [
           "**Tomy:** Sí, pero primero pueden descansar y prepararse. Ya se enfrentaron a varios de ellos y saben que no va a ser tan fácil."
@@ -966,6 +1004,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0096",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 96,
         "lines": [
           "**Jhony:** Bueno, vamos a la taberna."
@@ -987,6 +1026,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0098",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 98,
         "lines": [
           "**Negro:** ¡A DESCANSAR, NO A PONERTE EN PEDO!"
@@ -1008,6 +1048,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0100",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 100,
         "lines": [
           "**Jhony:** ¡LAS VECES QUE ME EMBORRACHÉ Y ME LEVANTÉ IGUAL A LAS CUATRO DE LA MAÑANA!"
@@ -1029,6 +1070,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0102",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 102,
         "lines": [
           "**Negro:** ¡¿Y ESO QUÉ TIENE QUE VER, BOLUDO?!"
@@ -1050,6 +1092,7 @@ const document = {
       {
         "id": "c2.s1.step5.b0104",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 104,
         "lines": [
           "**Jhony:** ¡QUE PUEDO HACER LAS DOS COSAS, PELOTUDO!"

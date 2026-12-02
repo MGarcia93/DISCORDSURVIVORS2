@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Versión aprobada."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, ya encontraron la Forja, pero todavía les falta detener a la Araña Negra y averiguar qué pasó con Nundro."
@@ -154,6 +156,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0017",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 17,
         "lines": [
           "**Jhony:** Bueno, vamos a buscar a ese hijo de puta de una vez."
@@ -175,6 +178,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0019",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 19,
         "lines": [
           "**Negro:** Espero que no nos haga recorrer otras veinte habitaciones."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0021",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 21,
         "lines": [
           "**Tomy:** Siguen por los túneles hasta llegar a una sección de la mina donde empiezan a encontrar telarañas."
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0025",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 25,
         "lines": [
           "**Papafrita:** Bueno, parece que estamos cerca."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0027",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 27,
         "lines": [
           "**Maxi Blanco:** ¿Por las telarañas o porque finalmente llegamos al último stage?"
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0029",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 29,
         "lines": [
           "**Tomy:** JAJAJA, por las telarañas."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0031",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 31,
         "lines": [
           "**Papasito:** ¿Se escuchan voces?"
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0033",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 33,
         "lines": [
           "**Tomy:** Sí. Desde una sala cercana llegan voces graves y el sonido de alguien moviendo objetos sobre una mesa."
@@ -386,6 +396,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0041",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 41,
         "lines": [
           "**Tomy:** Se trata de un antiguo templo dedicado a Dumathoin, una deidad venerada por los enanos. Hay seis columnas de mármol agrietadas y una estatua enorme de un enano sentado en un trono."
@@ -423,6 +434,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0045",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 45,
         "lines": [
           "**Tomy:** Frente a ella hay un campamento improvisado, varios mapas extendidos sobre una mesa y provisiones."
@@ -444,6 +456,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0047",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 47,
         "lines": [
           "**Papafrita:** Este lugar ya no parece abandonado."
@@ -465,6 +478,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0049",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 49,
         "lines": [
           "**Tomy:** No. Desde el corredor distinguen varios movimientos entre las columnas. Hay criaturas grandes vigilando y telarañas que cubren partes del techo."
@@ -486,6 +500,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0051",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 51,
         "lines": [
           "**Jhony:** ¿Y el que está hablando?"
@@ -507,6 +522,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Tomy:** Ven parcialmente a una figura con túnica oscura, inclinada sobre los mapas. Lleva un bastón negro rematado con una araña."
@@ -528,6 +544,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0055",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 55,
         "lines": [
           "**Negro:** Bueno, encontramos al dueño del lugar."
@@ -549,6 +566,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0057",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 57,
         "lines": [
           "**Tomy:** Por lo que ven, es muy probable que sea Nezznar."
@@ -618,6 +636,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0065",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 65,
         "lines": [
           "**Tomy:** La puerta tiene una cerradura de hierro y parece haber sido utilizada recientemente. Si prestan atención, escuchan un golpe débil desde el interior."
@@ -639,6 +658,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0067",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 67,
         "lines": [
           "**Papasito:** ¿Hay alguien encerrado?"
@@ -660,6 +680,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0069",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 69,
         "lines": [
           "**Tomy:** Parece que sí."
@@ -681,6 +702,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0071",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 71,
         "lines": [
           "**Papafrita:** Podría ser Nundro."
@@ -702,6 +724,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0073",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 73,
         "lines": [
           "**Jhony:** Entonces hay que sacarlo de ahí."
@@ -723,6 +746,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0075",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 75,
         "lines": [
           "**Negro:** Pará. Si hacemos ruido, van a venir todos los del templo."
@@ -744,6 +768,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0077",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 77,
         "lines": [
           "**Tomy:** Exactamente. Pueden intentar abrirla sin llamar la atención o ir primero a enfrentar a Nezznar."
@@ -989,6 +1014,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0107",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 107,
         "lines": [
           "**Tomy:** Del otro lado encuentran una habitación pequeña, con una cama, un brasero apagado y un enano atado sobre el suelo. Está muy golpeado y apenas consciente."
@@ -1010,6 +1036,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0109",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 109,
         "lines": [
           "**Papasito:** ¡Che! ¿Nos escuchás?"
@@ -1031,6 +1058,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0111",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 111,
         "lines": [
           "**Tomy:** El enano abre los ojos lentamente."
@@ -1052,6 +1080,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0113",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 113,
         "lines": [
           "**Nundro:** ¿Quiénes... son ustedes?"
@@ -1073,6 +1102,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0115",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 115,
         "lines": [
           "**Papafrita:** Venimos de Phandalin. ¿Vos sos Nundro Rockseeker?"
@@ -1094,6 +1124,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0117",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 117,
         "lines": [
           "**Nundro:** Sí..."
@@ -1115,6 +1146,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0119",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 119,
         "lines": [
           "**Tomy:** Le quitan las ataduras y lo ayudan a incorporarse. Está demasiado débil como para combatir."
@@ -1136,6 +1168,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0121",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 121,
         "lines": [
           "**Nundro:** La Araña Negra... Me mantuvo acá para interrogarme sobre la mina."
@@ -1157,6 +1190,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0123",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 123,
         "lines": [
           "**Jhony:** Bueno, ya está. Te vamos a sacar de acá."
@@ -1194,6 +1228,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0127",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 127,
         "lines": [
           "**Nundro:** ¿Y Gundren? ¿Está vivo?"
@@ -1215,6 +1250,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0129",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 129,
         "lines": [
           "**Papasito:** Sí. Lo encontramos en el Castillo Cragmaw."
@@ -1236,6 +1272,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0131",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 131,
         "lines": [
           "**Nundro:** Gracias a los dioses..."
@@ -1273,6 +1310,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0135",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 135,
         "lines": [
           "**Nundro:** ¿Y Gundren? ¿Está vivo?"
@@ -1310,6 +1348,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0139",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 139,
         "lines": [
           "**Nundro:** No..."
@@ -1347,6 +1386,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0143",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 143,
         "lines": [
           "**Tomy:** Nundro ya está libre, pero necesita descansar y no está en condiciones de acompañarlos al combate."
@@ -1512,6 +1552,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0163",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 163,
         "lines": [
           "**Tomy:** La cerradura se traba y escuchan movimiento desde el templo."
@@ -1533,6 +1574,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0165",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 165,
         "lines": [
           "**Voz de bugbear:** ¡EH! ¿QUÉ FUE ESO?"
@@ -1554,6 +1596,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0167",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 167,
         "lines": [
           "**Negro:** La puta madre."
@@ -1575,6 +1618,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0169",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 169,
         "lines": [
           "**Jhony:** Bueno, ya fue. ¡VAMOS!"
@@ -1596,6 +1640,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0171",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 171,
         "lines": [
           "**Tomy:** Los enemigos han escuchado el ruido. No logran abrir la puerta antes de que los descubran."
@@ -1745,6 +1790,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0189",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 189,
         "lines": [
           "**Tomy:** Se acercan a la entrada principal. La figura que estaba examinando los mapas levanta la cabeza."
@@ -1782,6 +1828,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0193",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 193,
         "lines": [
           "**Nezznar:** Así que finalmente llegaron."
@@ -1915,6 +1962,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0209",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 209,
         "lines": [
           "**Tomy:** La figura se incorpora. Es un elfo oscuro de cabello blanco, con una túnica negra y un bastón adornado con la figura de una araña."
@@ -1936,6 +1984,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0211",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 211,
         "lines": [
           "**Nezznar:** Los aventureros de Phandalin. He escuchado bastante sobre ustedes."
@@ -1957,6 +2006,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0213",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 213,
         "lines": [
           "**Jhony:** Bueno, entonces sabés por qué estamos acá."
@@ -1978,6 +2028,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0215",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 215,
         "lines": [
           "**Nezznar:** Supongo que vinieron por la mina."
@@ -1999,6 +2050,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0217",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 217,
         "lines": [
           "**Papafrita:** Vinimos a detenerte. Y a recuperar al último de los hermanos Rockseeker."
@@ -2020,6 +2072,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0219",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 219,
         "lines": [
           "**Nezznar:** Qué conmovedor."
@@ -2057,6 +2110,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0223",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 223,
         "lines": [
           "**Nezznar:** Los Cragmaw, los Capas Rojas... Parece que ninguno consiguió detenerlos."
@@ -2078,6 +2132,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0225",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 225,
         "lines": [
           "**Maxi Blanco:** Y bueno, tendrías que haber contratado gente un poquito más competente."
@@ -2099,6 +2154,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0227",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 227,
         "lines": [
           "**Nezznar:** No volveré a cometer ese error."
@@ -2120,6 +2176,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0229",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 229,
         "lines": [
           "**Tomy:** El drow apoya una mano sobre su bastón. Algo empieza a moverse entre las telarañas del techo."
@@ -2141,6 +2198,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0231",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 231,
         "lines": [
           "**Nezznar:** Antes de que esto termine, tengo una pregunta."
@@ -2178,6 +2236,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0235",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 235,
         "lines": [
           "**Nezznar:** ¿Encontraron la Forja de los Hechizos?"
@@ -2215,6 +2274,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0239",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 239,
         "lines": [
           "**Negro:** Mirá vos. ¿Tanto quilombo y todavía no la encontraste?"
@@ -2236,6 +2296,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0241",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 241,
         "lines": [
           "**Tomy:** Nezznar deja de sonreír."
@@ -2257,6 +2318,7 @@ const document = {
       {
         "id": "c4.s3.step1.b0243",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 243,
         "lines": [
           "**Nezznar:** Cuidado con lo que dicen. Todavía podríamos llegar a un acuerdo."

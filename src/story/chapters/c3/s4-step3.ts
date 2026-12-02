@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Borrador — pendiente de revisión."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, después de varias horas avanzando por las montañas, el sendero empieza a desaparecer. Llegan a una zona de barrancos y formaciones rocosas."
@@ -154,6 +156,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0017",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 17,
         "lines": [
           "**Jhony:** Che, ¿falta mucho?"
@@ -175,6 +178,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0019",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 19,
         "lines": [
           "**Tomy:** Según el mapa, están bastante cerca."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0021",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 21,
         "lines": [
           "**Negro:** Menos mal. Ya estoy podrido de caminar."
@@ -217,6 +222,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0023",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 23,
         "lines": [
           "**Papafrita:** Pero si recién ahora estamos llegando a lo importante."
@@ -238,6 +244,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0025",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 25,
         "lines": [
           "**Negro:** Y bueno, justamente. Quiero terminar de una vez."
@@ -259,6 +266,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0027",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 27,
         "lines": [
           "**Solago:** Igual, bastante tranquilos estos últimos kilómetros."
@@ -280,6 +288,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Maxi Blanco:** Sí, por suerte no apareció nadie más a cobrarnos por respirar."
@@ -301,6 +310,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0031",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 31,
         "lines": [
           "**Negro:** No me hagas acordar."
@@ -322,6 +332,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0033",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 33,
         "lines": [
           "**Papasito:** Bueno, por lo menos ya tenemos el camino libre."
@@ -343,6 +354,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0035",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 35,
         "lines": [
           "**Tomy:** Mientras avanzan, empiezan a escuchar un ruido extraño que parece venir desde el interior de la montaña."
@@ -364,6 +376,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0037",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 37,
         "lines": [
           "**Jhony:** ¿Qué ruido?"
@@ -385,6 +398,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0039",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 39,
         "lines": [
           "**Tomy:** Es como un golpe muy lejano, seguido de un eco que se repite varias veces."
@@ -406,6 +420,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0041",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 41,
         "lines": [
           "**Solago:** Capaz están trabajando."
@@ -427,6 +442,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0043",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 43,
         "lines": [
           "**Negro:** ¿Quiénes?"
@@ -448,6 +464,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0045",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 45,
         "lines": [
           "**Solago:** Y... los mineros."
@@ -469,6 +486,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0047",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 47,
         "lines": [
           "**Papafrita:** Solago, la mina lleva abandonada muchísimo tiempo."
@@ -490,6 +508,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0049",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 49,
         "lines": [
           "**Solago:** Bueno, alguien puede haber vuelto."
@@ -511,6 +530,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0051",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 51,
         "lines": [
           "**Maxi Blanco:** Mirá si era eso nomás. Llegamos y encontramos a unos tipos laburando."
@@ -532,6 +552,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0053",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 53,
         "lines": [
           "**Negro:** Después de todo lo que pasamos, sería para cagarse de risa."
@@ -601,6 +622,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0061",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 61,
         "lines": [
           "**Tomy:** Comparan el mapa con el terreno y encuentran una abertura estrecha entre las rocas. Parece ser una entrada antigua a la mina."
@@ -622,6 +644,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0063",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 63,
         "lines": [
           "**Jhony:** ¡AHÍ ESTÁ!"
@@ -643,6 +666,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0065",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 65,
         "lines": [
           "**Negro:** ¡POR FIN, LA CONCHA DE MI MADRE!"
@@ -664,6 +688,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0067",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 67,
         "lines": [
           "**Papasito:** Bueno, ahora sí llegamos."
@@ -685,6 +710,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0069",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 69,
         "lines": [
           "**Papafrita:** Esperen. No sabemos qué hay adentro."
@@ -706,6 +732,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0071",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 71,
         "lines": [
           "**Jhony:** Y bueno, para eso entramos."
@@ -727,6 +754,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0073",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 73,
         "lines": [
           "**Papafrita:** No digo que no entremos. Digo que nos preparemos primero."
@@ -748,6 +776,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0075",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 75,
         "lines": [
           "**Maxi Blanco:** Mirá, Jhony. Por una vez alguien propone revisar las cosas antes de mandarse."
@@ -769,6 +798,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0077",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 77,
         "lines": [
           "**Jhony:** ¡PERO SI TODAVÍA NO HICE NADA!"
@@ -790,6 +820,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0079",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 79,
         "lines": [
           "**Solago:** ¿Podemos ver algo desde acá?"
@@ -811,6 +842,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0081",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 81,
         "lines": [
           "**Tomy:** La entrada está completamente a oscuras. Solo distinguen unas viejas vigas de madera y restos de herramientas cerca de la abertura."
@@ -832,6 +864,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0083",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 83,
         "lines": [
           "**Jhony:** ¿Y esas herramientas se pueden agarrar?"
@@ -853,6 +886,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0085",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 85,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE, NO ENTRAMOS Y YA ESTÁS LOOTEANDO!"
@@ -874,6 +908,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0087",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 87,
         "lines": [
           "**Jhony:** ¡PERO SI ESTÁN TIRADAS!"
@@ -895,6 +930,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0089",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 89,
         "lines": [
           "**Maxi Blanco:** Dejalo. Pasó de monje a chatarrero."
@@ -916,6 +952,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0091",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 91,
         "lines": [
           "**Jhony:** ¡SI DESPUÉS NOS SIRVEN, NO ME VENGAN A PEDIR!"
@@ -953,6 +990,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0095",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 95,
         "lines": [
           "**Tomy:** Esta vez lo escuchan con más claridad. Parece el sonido de una ola rompiendo contra las rocas, aunque no ven agua por ninguna parte."
@@ -974,6 +1012,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0097",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 97,
         "lines": [
           "**Solago:** Ah, por eso se llama Cueva del Eco de las Olas."
@@ -995,6 +1034,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0099",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 99,
         "lines": [
           "**Papafrita:** Exactamente."
@@ -1016,6 +1056,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0101",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 101,
         "lines": [
           "**Negro:** Mirá vos, resolvimos el misterio del nombre."
@@ -1037,6 +1078,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0103",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 103,
         "lines": [
           "**Maxi Blanco:** Bueno, ya está. Terminamos el juego."
@@ -1058,6 +1100,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0105",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 105,
         "lines": [
           "**Jhony:** ¡DALE, ENTREMOS!"
@@ -1111,6 +1154,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0111",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 111,
         "lines": [
           "**Tomy:** Bueno, antes de que entren, pueden hacer un descanso para recuperar fuerzas. Una vez adentro van a tener que explorar la mina y averiguar qué está haciendo la Araña Negra."
@@ -1132,6 +1176,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0113",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 113,
         "lines": [
           "**Papafrita:** Sí, mejor descansamos ahora."
@@ -1153,6 +1198,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0115",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 115,
         "lines": [
           "**Negro:** ¡AL FIN ALGUIEN PROPONE ALGO COMO LA GENTE!"
@@ -1174,6 +1220,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0117",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 117,
         "lines": [
           "**Jhony:** Bueno, pero después entramos, ¿eh?"
@@ -1195,6 +1242,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0119",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 119,
         "lines": [
           "**Negro:** Sí, Jhony. No vamos a hacer otra misión secundaria."
@@ -1216,6 +1264,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0121",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 121,
         "lines": [
           "**Maxi Blanco:** No le des ideas a Tomi."
@@ -1237,6 +1286,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0123",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 123,
         "lines": [
           "**Tomy:** JAJAJA, no. Ya pueden continuar con la historia principal."
@@ -1258,6 +1308,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0125",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 125,
         "lines": [
           "**Papasito:** Bueno, entonces preparemos las cosas."
@@ -1599,6 +1650,7 @@ const document = {
       {
         "id": "c3.s4.step3.b0167",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 167,
         "lines": [
           "**Tomy (narración):** Después de tantos desvíos, finalmente llegaron a la Cueva del Eco de las Olas. En algún lugar de sus profundidades se encuentra la Forja de los Hechizos... y la Araña Negra."

@@ -56,6 +56,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0006",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 6,
         "lines": [
           "**Tomy:** Bueno, pueden aprovechar para descansar, recuperar recursos y comprar lo que necesiten."
@@ -77,6 +78,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0008",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 8,
         "lines": [
           "**Negro:** Por fin algo tranquilo."
@@ -98,6 +100,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0010",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 10,
         "lines": [
           "**Jhony:** Bueno, yo me quedo en la taberna."
@@ -119,6 +122,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0012",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 12,
         "lines": [
           "**Negro:** Vos no aprendés más, boludo."
@@ -140,6 +144,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0014",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 14,
         "lines": [
           "**Jhony:** ¿QUÉ? ¡SI ACABO DE DECIRTE QUE PUEDO TOMAR Y LEVANTARME TEMPRANO!"
@@ -161,6 +166,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0016",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 16,
         "lines": [
           "**Maxi Blanco:** Bueno, mientras no arranques con el «ok, mala mía» otra vez..."
@@ -182,6 +188,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0018",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 18,
         "lines": [
           "**Jhony:** ¡LA CONCHA DE TU MADRE!"
@@ -203,6 +210,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0020",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 20,
         "lines": [
           "**Tomy:** Bueno, ¿van a descansar o van a seguir discutiendo?"
@@ -224,6 +232,7 @@ const document = {
       {
         "id": "c2.s1.step6.b0022",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 22,
         "lines": [
           "**Negro:** Descansar, Tomi. Dale."

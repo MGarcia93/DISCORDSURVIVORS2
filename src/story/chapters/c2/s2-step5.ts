@@ -80,6 +80,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0009",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 9,
         "lines": [
           "**Tomy:** Bueno, llegan a las ruinas de la mansión Tresendar. Por lo que averiguaron, los Redbrands tienen un escondite debajo."
@@ -101,6 +102,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0011",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 11,
         "lines": [
           "**Negro:** Bueno, entramos."
@@ -122,6 +124,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0013",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 13,
         "lines": [
           "**Papafrita:** Pará, tenemos las órdenes que encontramos. Decían que había varios accesos."
@@ -143,6 +146,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0015",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 15,
         "lines": [
           "**Jhony:** Bueno, vamos por el más corto."
@@ -164,6 +168,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Maxi Blanco:** ¿Y cómo sabés cuál es el más corto?"
@@ -185,6 +190,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0019",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 19,
         "lines": [
           "**Jhony:** Y... la puerta principal, boludo."
@@ -206,6 +212,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0021",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 21,
         "lines": [
           "**Tomy:** Pueden intentar buscar una entrada alternativa o ir directamente por las ruinas."
@@ -227,6 +234,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0023",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 23,
         "lines": [
           "**Negro:** Uh, otra decisión."
@@ -328,6 +336,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0035",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 35,
         "lines": [
           "**Tomy:** Bueno, encuentran unas huellas que parecen conducir hacia una zona cubierta de vegetación."
@@ -365,6 +374,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0039",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 39,
         "lines": [
           "**Warrior:** Las ramas están cortadas de este lado. Hay que mirar hacia la ladera."
@@ -386,6 +396,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0041",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 41,
         "lines": [
           "**Negro:** No toques nada, que después nos cobran el jardín."
@@ -407,6 +418,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0043",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 43,
         "lines": [
           "**Warrior:** Estoy buscando por dónde pasan, ura."
@@ -460,6 +472,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0049",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 49,
         "lines": [
           "**Papafrita:** Tendríamos que revisar si hay alguna entrada escondida."
@@ -481,6 +494,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0051",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 51,
         "lines": [
           "**Negro:** Bueno, revisá."
@@ -550,6 +564,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0059",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 59,
         "lines": [
           "**Tomy:** Encuentran una entrada oculta que parece conducir a los túneles debajo de la mansión."
@@ -571,6 +586,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0061",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 61,
         "lines": [
           "**Maxi Blanco:** Bueno, mirá. Sirvió investigar."
@@ -592,6 +608,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0063",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 63,
         "lines": [
           "**Jhony:** ¿Y podemos entrar sin pelear?"
@@ -613,6 +630,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0065",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 65,
         "lines": [
           "**Tomy:** Capaz pueden sorprender a los guardias."
@@ -634,6 +652,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0067",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 67,
         "lines": [
           "**Negro:** Bueno, por una vez hicimos algo inteligente."
@@ -727,6 +746,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0078",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 78,
         "lines": [
           "**Tomy:** No encuentran ninguna entrada alternativa."
@@ -748,6 +768,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0080",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 80,
         "lines": [
           "**Negro:** Bueno, perdimos tiempo al pedo."
@@ -769,6 +790,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0082",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 82,
         "lines": [
           "**Jhony:** ¡LES DIJE QUE FUÉRAMOS POR LA PUERTA!"
@@ -790,6 +812,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0084",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 84,
         "lines": [
           "**Papafrita:** Bueno, por lo menos lo intentamos."
@@ -811,6 +834,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0086",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 86,
         "lines": [
           "**Tomy:** Todavía pueden entrar por la entrada principal."
@@ -920,6 +944,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0099",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 99,
         "lines": [
           "**Negro:** Vamos por la puerta y listo."
@@ -941,6 +966,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0101",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 101,
         "lines": [
           "**Papafrita:** ¿Sin investigar nada?"
@@ -962,6 +988,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0103",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 103,
         "lines": [
           "**Negro:** Sí, boludo. Ya estuvimos como media hora buscando cómo llegar."
@@ -983,6 +1010,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0105",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 105,
         "lines": [
           "**Jhony:** Por fin alguien que quiere avanzar."
@@ -1004,6 +1032,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0107",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 107,
         "lines": [
           "**Tomy:** Bueno, pero los guardias pueden verlos venir."
@@ -1025,6 +1054,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0109",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 109,
         "lines": [
           "**Negro:** Que nos vean."
@@ -1046,6 +1076,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0111",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 111,
         "lines": [
           "**Maxi Blanco:** Después no te quejes si nos hacen mierda."
@@ -1171,6 +1202,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0126",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 126,
         "lines": [
           "**Tomy:** Bueno, desde acá ya pueden ver a los guardias que protegen el acceso al escondite."
@@ -1192,6 +1224,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0128",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 128,
         "lines": [
           "**Jhony:** ¿Cuántos son?"
@@ -1213,6 +1246,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0130",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 130,
         "lines": [
           "**Tomy:** Ya van a ver."
@@ -1234,6 +1268,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0132",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 132,
         "lines": [
           "**Negro:** Bueno, otra pelea."
@@ -1255,6 +1290,7 @@ const document = {
       {
         "id": "c2.s2.step5.b0134",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 134,
         "lines": [
           "**Tomy:** Y sí, están entrando a la guarida de una banda de criminales."

@@ -112,6 +112,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0013",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 13,
         "lines": [
           "**Tomy:** Bueno, tienen que salir. Si activaron la alarma, todavía hay guardias buscando intrusos."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0015",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 15,
         "lines": [
           "**Jhony:** ¿Podemos volver por donde entramos?"
@@ -154,6 +156,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0017",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 17,
         "lines": [
           "**Tomy:** Sí, si la ruta sigue disponible."
@@ -175,6 +178,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0019",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 19,
         "lines": [
           "**Papafrita:** Entonces usemos el camino que ya conocemos."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0021",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 21,
         "lines": [
           "**Negro:** Por fin alguien propone algo lógico."
@@ -217,6 +222,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0023",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 23,
         "lines": [
           "**Maxi Blanco:** Mirá quién habla. El que quería golpear puertas para ver si estaba Gundren atrás."
@@ -238,6 +244,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0025",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 25,
         "lines": [
           "**Negro:** Bueno, tampoco era tan mala."
@@ -259,6 +266,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0027",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 27,
         "lines": [
           "**Jhony:** Era bastante mala."
@@ -376,6 +384,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0041",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 41,
         "lines": [
           "**Guardia:** ¡CIERREN LAS SALIDAS!"
@@ -397,6 +406,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0043",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 43,
         "lines": [
           "**Jhony:** Bueno, ahora sí nos están buscando."
@@ -418,6 +428,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0045",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 45,
         "lines": [
           "**Negro:** Podemos salir por la muralla rota."
@@ -439,6 +450,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0047",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 47,
         "lines": [
           "**Warrior:** Si llegamos al patio, ura. Yo me acuerdo del camino."
@@ -460,6 +472,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0049",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 49,
         "lines": [
           "**Papafrita:** Tenemos que movernos antes de que cierren ese sector."
@@ -545,6 +558,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0059",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 59,
         "lines": [
           "**Tomy:** Bueno, lograron salir de Cragmaw. Ya tienen cómo encontrar la Cueva del Eco de las Olas."
@@ -566,6 +580,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0061",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 61,
         "lines": [
           "**Jhony:** Bueno, por fin."
@@ -587,6 +602,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0063",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 63,
         "lines": [
           "**Negro:** Che, ¿cuánto falta para terminar esta campaña?"
@@ -608,6 +624,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0065",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 65,
         "lines": [
           "**Maxi Blanco:** ¿Ya te cansaste?"
@@ -629,6 +646,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0067",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 67,
         "lines": [
           "**Negro:** No, pregunto."
@@ -650,6 +668,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0069",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 69,
         "lines": [
           "**Papafrita:** Todavía falta encontrar la mina, descubrir qué quiere la Araña Negra y averiguar qué pasó con los hermanos de Gundren."
@@ -671,6 +690,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0071",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 71,
         "lines": [
           "**Negro:** Bueno, te hice una pregunta corta."
@@ -692,6 +712,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0073",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 73,
         "lines": [
           "**Papafrita:** Te estoy dando contexto."
@@ -713,6 +734,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0075",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 75,
         "lines": [
           "**Maxi Blanco:** JAJAJA, preguntale de nuevo, capaz ahora te explica toda la historia de Phandelver."
@@ -734,6 +756,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0077",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 77,
         "lines": [
           "**Jhony:** No lo incentiven."
@@ -867,6 +890,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0093",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 93,
         "lines": [
           "**Tomy:** Bueno, ya saben cómo llegar a la mina. Antes van a tener que completar uno de los encargos del pueblo."
@@ -888,6 +912,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0095",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 95,
         "lines": [
           "**Maxi Blanco:** ¿Cómo que tenemos que completar otro encargo?"
@@ -909,6 +934,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0097",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 97,
         "lines": [
           "**Tomy:** Para prepararse mejor para lo que viene."
@@ -946,6 +972,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0101",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 101,
         "lines": [
           "**Jhony:** ¡PERO SI YA TENEMOS EL MAPA, HIJO DE PUTA!"
@@ -983,6 +1010,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0105",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 105,
         "lines": [
           "**Jhony:** ¡PERO SI YA SABEMOS CÓMO LLEGAR, HIJO DE PUTA!"
@@ -1020,6 +1048,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0109",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 109,
         "lines": [
           "**Negro:** Nooo, la concha de mi madre. Yo pensé que ya estábamos terminando."
@@ -1041,6 +1070,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0111",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 111,
         "lines": [
           "**Tomy:** Les falta nivel para entrar a la mina."
@@ -1062,6 +1092,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0113",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 113,
         "lines": [
           "**Maxi Blanco:** ¿Y por qué no nos das el nivel directamente? Si vos manejás todo esto."
@@ -1083,6 +1114,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0115",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 115,
         "lines": [
           "**Tomy:** ¡PORQUE LA IDEA ES QUE JUEGUEN LA CAMPAÑA, MAXI!"
@@ -1104,6 +1136,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0117",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 117,
         "lines": [
           "**Maxi Blanco:** Ah, o sea que nos estás obligando a hacer misiones secundarias."
@@ -1125,6 +1158,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0119",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 119,
         "lines": [
           "**Tomy:** Sí, tienen que hacer una."
@@ -1146,6 +1180,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0121",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 121,
         "lines": [
           "**Negro:** ¡PERO NO QUEREMOS HACER NINGUNA!"
@@ -1167,6 +1202,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0123",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 123,
         "lines": [
           "**Solago:** Bueno, si es secundaria, no tendría que ser obligatoria."
@@ -1188,6 +1224,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0125",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 125,
         "lines": [
           "**Jhony:** ¡CLARO, BOLUDO! ¡TIENE RAZÓN!"
@@ -1209,6 +1246,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0127",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 127,
         "lines": [
           "**Tomy:** Bueno, bueno, sigan rompiéndome las pelotas y los hago hacer todas."
@@ -1230,6 +1268,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0129",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 129,
         "lines": [
           "**Maxi Blanco:** JAJAJA, pará, Tomi. Estamos hablando."
@@ -1251,6 +1290,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0131",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 131,
         "lines": [
           "**Tomy:** ¡ENTONCES ELIJAN UNA Y DEJEN DE QUEJARSE!"
@@ -1272,6 +1312,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0133",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 133,
         "lines": [
           "**Negro:** Bueno, tampoco te calentés."
@@ -1293,6 +1334,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0135",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 135,
         "lines": [
           "**Tomy:** ¡NEGRO!"
@@ -1314,6 +1356,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0137",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 137,
         "lines": [
           "**Negro:** Bueno, bueno, hacemos una."
@@ -1335,6 +1378,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0139",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 139,
         "lines": [
           "**Papafrita:** Igual nos conviene ganar un poco de experiencia antes de entrar."
@@ -1356,6 +1400,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0141",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 141,
         "lines": [
           "**Negro:** Sí, ya está, Papa. No le des más ideas."
@@ -1377,6 +1422,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0143",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 143,
         "lines": [
           "**Tomy:** Tienen estos encargos disponibles. Les explico de qué trata cada uno."
@@ -1654,6 +1700,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0177",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 177,
         "lines": [
           "**REGLA DE ELECCIÓN:** basta completar **una** misión de las cuatro para avanzar al Stage 4, «El camino a la mina». No es posible saltarse las cuatro. Al principio solo Thundertree es seleccionable; las demás aparecen anunciadas para poder habilitarlas más adelante sin reescribir el cierre."
@@ -1835,6 +1882,7 @@ const document = {
       {
         "id": "c3.s2.step7.b0199",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 199,
         "lines": [
           "**SIGUIENTE:** STAGE 3A — THUNDERTREE (o la ruta seleccionada cuando esté implementada)."

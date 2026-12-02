@@ -248,6 +248,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0030",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 30,
         "lines": [
           "**Tomy:** El cambiaformas se acerca a Gundren y extiende una mano para agarrarlo."
@@ -269,6 +270,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0032",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 32,
         "lines": [
           "**Enviado:** El enano viene conmigo."
@@ -290,6 +292,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0034",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 34,
         "lines": [
           "**Papafrita:** ¡Ni se te ocurra!"
@@ -311,6 +314,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0036",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 36,
         "lines": [
           "**Maxi Blanco:** ¡No lo dejen llegar a la puerta!"
@@ -428,6 +432,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0050",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 50,
         "lines": [
           "**Tomy:** Para huir, suelta a Gundren y se escapa del enfrentamiento. El enano queda donde lo dejó, todavía herido."
@@ -513,6 +518,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0060",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 60,
         "lines": [
           "**Jhony:** Uh, la concha de su madre. Cómo pega."
@@ -534,6 +540,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0062",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 62,
         "lines": [
           "**Negro:** Bueno, no lo dejes pegarte."
@@ -555,6 +562,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0064",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 64,
         "lines": [
           "**Jhony:** Ah, gracias. No se me había ocurrido."
@@ -592,6 +600,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0068",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 68,
         "lines": [
           "**Grol:** ¡COBARDE! ¡PELEÁ DE FRENTE!"
@@ -613,6 +622,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0070",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 70,
         "lines": [
           "**Negro:** ¿Y para qué? Si así te estoy ganando."
@@ -650,6 +660,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0074",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 74,
         "lines": [
           "**Papafrita:** ¡Dejá al enano y peleá con nosotros!"
@@ -671,6 +682,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0076",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 76,
         "lines": [
           "**Grol:** ¡EL PRISIONERO ES MÍO!"
@@ -692,6 +704,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0078",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 78,
         "lines": [
           "**Maxi Blanco:** Bueno, bajá un cambio, tampoco es que lo compraste en Mercado Libre."
@@ -729,6 +742,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0082",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 82,
         "lines": [
           "**Grol:** ¡SOS UN GOBLIN! ¡DEBERÍAS ESTAR DE MI LADO!"
@@ -750,6 +764,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0084",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 84,
         "lines": [
           "**Solago:** ¿Y quién te dijo que todos los goblins trabajamos para vos?"
@@ -771,6 +786,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0086",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 86,
         "lines": [
           "**Negro:** JAJAJA, lo están discriminando por goblin."
@@ -792,6 +808,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0088",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 88,
         "lines": [
           "**Maxi Blanco:** Mirá, ahora también tenemos problemas sindicales."
@@ -813,6 +830,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0090",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 90,
         "lines": [
           "**Tomy:** Solago bloquea el ataque. Continúa el turno."
@@ -898,6 +916,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0100",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 100,
         "lines": [
           "**Gundren:** Pensé que nunca iban a encontrarme."
@@ -919,6 +938,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0102",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 102,
         "lines": [
           "**Jhony:** Nos costó bastante."
@@ -940,6 +960,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0104",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 104,
         "lines": [
           "**Negro:** No tenés idea."
@@ -961,6 +982,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0106",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 106,
         "lines": [
           "**Maxi Blanco:** Entre los goblins del bosque, los del peaje y este castillo de mierda, nos hicieron recorrer medio continente."
@@ -982,6 +1004,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0108",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 108,
         "lines": [
           "**Gundren:** ¿Peaje?"
@@ -1003,6 +1026,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0110",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 110,
         "lines": [
           "**Papafrita:** Nos encontramos con unos goblins que cobraban por cruzar un puente. Lo curioso era que..."
@@ -1024,6 +1048,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0112",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 112,
         "lines": [
           "**Negro:** No, Papafrita, por favor. El tipo estuvo secuestrado. No le hagas escuchar toda la historia."
@@ -1045,6 +1070,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0114",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 114,
         "lines": [
           "**Jhony:** Dale, primero saquémoslo de acá."
@@ -1066,6 +1092,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0116",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 116,
         "lines": [
           "**Tomy:** Gundren está herido. Puede hablar, pero necesita ayuda para salir."
@@ -1135,6 +1162,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0124",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 124,
         "lines": [
           "**Jhony:** Mierda."
@@ -1156,6 +1184,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0126",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 126,
         "lines": [
           "**Papafrita:** Tenemos que revisar si llevaba el mapa. Si lo perdemos, no sabemos cómo continuar."
@@ -1177,6 +1206,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0128",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 128,
         "lines": [
           "**Maxi Blanco:** Bueno, revisemos. No podemos salir de acá sin nada."
@@ -1214,6 +1244,7 @@ const document = {
       {
         "id": "c3.s2.step6.b0132",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 132,
         "lines": [
           "**Importante:** la muerte de Gundren no ocurre por una tirada aislada arbitraria. Depende de decisiones y amenazas previamente establecidas."

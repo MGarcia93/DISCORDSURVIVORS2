@@ -32,6 +32,7 @@ const document = {
       {
         "id": "c2.s1.index.b0003",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 3,
         "lines": [
           "**Stage:** Bienvenidos a Phandalin  "
@@ -45,6 +46,7 @@ const document = {
       {
         "id": "c2.s1.index.b0004",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 4,
         "lines": [
           "**Estado:** Diálogos aprobados hasta el Step 6."
@@ -210,6 +212,7 @@ const document = {
       {
         "id": "c2.s1.index.b0024",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 24,
         "lines": [
           "**Regla narrativa:** las muertes permanentes afectan la participación física en el mundo; los jugadores pueden seguir haciendo comentarios meta."
