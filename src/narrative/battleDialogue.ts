@@ -7,7 +7,7 @@ export type BattleDialogueTrigger =
   | { readonly type: 'damage.applied'; readonly actorId?: string; readonly minAmount?: number }
   | { readonly type: 'actor.defeated'; readonly actorId?: string; readonly status?: 'downed' | 'dead' }
   | { readonly type: 'turn.started' | 'turn.ended'; readonly actorId?: string }
-  | { readonly type: 'encounter.completed' };
+  | { readonly type: 'encounter.completed'; readonly outcome?: 'victory' | 'defeat' | 'escaped' };
 export interface BattleDialogueRule {
   readonly id: string;
   readonly trigger: BattleDialogueTrigger;
@@ -43,7 +43,7 @@ function validateRule(rule: BattleDialogueRule): boolean {
     : trigger.type === 'damage.applied' ? ['type', 'actorId', 'minAmount']
     : trigger.type === 'actor.defeated' ? ['type', 'actorId', 'status']
     : trigger.type === 'turn.started' || trigger.type === 'turn.ended' ? ['type', 'actorId']
-    : trigger.type === 'encounter.completed' ? ['type'] : [];
+    : trigger.type === 'encounter.completed' ? ['type', 'outcome'] : [];
   if (!fields.length || Object.keys(trigger).some((key) => !fields.includes(key))) return false;
   for (const key of ['actorId', 'targetId', 'abilityId'] as const) {
     if (key in trigger && !text(trigger[key as keyof typeof trigger])) return false;
@@ -52,6 +52,8 @@ function validateRule(rule: BattleDialogueRule): boolean {
     && !['attack', 'multi-attack', 'heal', 'rescue', 'pass', 'idle'].includes(trigger.actionKind)) return false;
   if (trigger.type === 'damage.applied' && trigger.minAmount !== undefined
     && (!Number.isFinite(trigger.minAmount) || trigger.minAmount < 0)) return false;
+  if (trigger.type === 'encounter.completed' && trigger.outcome !== undefined
+    && !['victory', 'defeat', 'escaped'].includes(trigger.outcome)) return false;
   return trigger.type !== 'actor.defeated' || trigger.status === undefined || ['downed', 'dead'].includes(trigger.status);
 }
 
@@ -67,6 +69,9 @@ function matches(trigger: BattleDialogueTrigger, fact: BattleFact): boolean {
   }
   if (trigger.type === 'damage.applied' && fact.type === 'damage.applied') return fact.amount >= (trigger.minAmount ?? 0);
   if (trigger.type === 'actor.defeated' && fact.type === 'actor.defeated') return trigger.status === undefined || trigger.status === fact.status;
+  if (trigger.type === 'encounter.completed' && fact.type === 'encounter.completed') {
+    return trigger.outcome === undefined || trigger.outcome === fact.outcome;
+  }
   return true;
 }
 

@@ -47,3 +47,16 @@ seam those later units wire.
 
 Tests: `npm test -- tests/narrativeScene.test.ts tests/narrativeSession.test.ts`.
 Risk: item 4 — choice preparation/commit ordering and playback lifetime.
+
+## Battle dialogue triggers (T7)
+
+`createBattleDialogue(rules)` consumes committed battle facts read-only. Each rule names a
+`trigger`, a speaker policy, text and a per-encounter cap. Triggers match by fact type plus
+optional fields: `action.resolved` (actor, target, ability, kind), `damage.applied`
+(actor, minimum amount), `actor.defeated` (actor, status), `turn.started`/`turn.ended`
+(actor) and `encounter.completed`.
+
+`encounter.completed` accepts an optional `outcome` of `'victory'`, `'defeat'` or
+`'escaped'`, so a listener can react to an escape or a time-out alone instead of any
+completion. An unknown outcome is rejected during validation. Story-level triggers in
+`src/story/` already branch on the same `outcome` field.

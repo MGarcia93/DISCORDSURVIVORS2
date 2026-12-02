@@ -104,3 +104,15 @@ test('a currently displayed combatant expires while paused but an explicit dead-
   consumer.resume();
   expect(consumer.next()?.ruleId).toBe('participant');
 });
+
+test('filters encounter completion by outcome so a listener can react to an escape alone', () => {
+  const escaped: BattleDialogueRule = { id: 'escaped', text: 'He got away.', kind: 'comment', maxPerEncounter: 1,
+    speaker: { memberId: 'member', policy: 'combatant' }, trigger: { type: 'encounter.completed', outcome: 'escaped' } };
+  const consumer = createBattleDialogue([escaped]);
+  consumer.begin(scope);
+  expect(consumer.accept({ ...scope, id: 'victory', sequence: 1,
+    fact: { type: 'encounter.completed', outcome: 'victory' } }, speakers)).toBe(0);
+  expect(consumer.accept({ ...scope, id: 'escape', sequence: 2,
+    fact: { type: 'encounter.completed', outcome: 'escaped' } }, speakers)).toBe(1);
+  expect(consumer.next()).toMatchObject({ ruleId: 'escaped', text: 'He got away.' });
+});
