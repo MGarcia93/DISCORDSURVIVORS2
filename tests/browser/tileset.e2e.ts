@@ -204,3 +204,24 @@ test('reports failed atlases explicitly and keeps battle controls usable', async
   await expect(page.locator('.tactical-message')).toContainText('Terrain assets could not be loaded');
   await expect(page.getByRole('button', { name: 'Wait', exact: true })).toBeVisible();
 });
+
+for (const environment of ['cave', 'dungeon', 'mine', 'ruins', 'village']) {
+  test(`renders the ${environment} tileset on its own acceptance board`, async ({ page }, info) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+    await page.goto(`/tactical-battle.html?scene=${environment}`);
+    await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
+    await expect(page.locator('.tactical-screen')).toHaveAttribute('data-environment', environment);
+    await expect.poll(() => page.evaluate((env) => (window as any).__atlasDraws
+      .filter((draw: any) => draw.src.includes(`${env}_terrain.png`)).length, environment)).toBeGreaterThan(35);
+    const props = await page.evaluate(() => (window as any).__atlasDraws
+      .filter((draw: any) => draw.src.includes('_props.png')).length);
+    expect(props).toBeGreaterThanOrEqual(4);
+    expect(await page.evaluate(() => (window as any).__atlasDraws
+      .filter((draw: any) => draw.src.includes('forest_')).length)).toBe(0);
+    await expect(page.getByRole('button', { name: 'Wait', exact: true })).toBeVisible();
+    await page.screenshot({ path: info.outputPath(`${environment}-board.png`) });
+    expect(errors).toEqual([]);
+  });
+}

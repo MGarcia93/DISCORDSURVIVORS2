@@ -8,6 +8,21 @@ Run `npm run dev`, then open `/tactical-battle.html?scene=forest` for the forest
 2. Restart and move through `(2,3)`, `(2,4)`, `(3,4)` to pass behind and in front of the central tree.
 3. Use **Map** to hide the panels and fit the board on a narrow viewport. Drag the board to pan; **Center** resets panning.
 
+## Available environments
+
+| Environment | Open | Default ground |
+| --- | --- | --- |
+| Forest | `/tactical-battle.html?scene=forest` | grass |
+| Cave | `/tactical-battle.html?scene=cave` | stone |
+| Dungeon | `/tactical-battle.html?scene=dungeon` | flagstone |
+| Mine | `/tactical-battle.html?scene=mine` | stone |
+| Ruins | `/tactical-battle.html?scene=ruins` | grass |
+| Village | `/tactical-battle.html?scene=village` | grass |
+
+Every pack shares the supplied 128×64 top surface, 128×96 atlas cell and 32 px elevation step. `?environment=<id>` renders the existing demo board with a pack's atlas instead of its own scene. Unknown ids fall back to the procedural board rather than replacing it silently. Cave, dungeon and mine use the stone backdrop palette; forest, ruins and village keep the forest one.
+
+The acceptance fixture derives its materials and props from each pack's own descriptor, so a new tileset needs assets plus a registry entry only.
+
 ## Add another environment
 
 Define a `TilesetPack` in `environments.ts` with image imports, unchanged JSON atlas descriptors, source tile dimensions, elevation step, default material, and optional prop aliases. Pass it through `TacticalScreenOptions.appearance`. A fixture can override individual cells with `appearance.materials` and individual props with `sprite`, `layer`, or a relative visual `footprint`.

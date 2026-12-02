@@ -10,10 +10,20 @@ export interface AtlasFrame {
   readonly secondaryRegion?: string;
   readonly transition?: string;
   readonly side?: string;
+  readonly category?: string;
+  readonly blocksMovement?: boolean;
+  readonly blocksSight?: boolean;
+  readonly layer?: string;
+}
+export interface AtlasMeta {
+  readonly size: { readonly w: number; readonly h: number };
+  readonly elevationStep?: number;
+  readonly tileWidth?: number;
+  readonly tileHeight?: number;
 }
 export interface AtlasData {
   readonly frames: Readonly<Record<string, AtlasFrame>>;
-  readonly meta: { readonly size: { readonly w: number; readonly h: number }; readonly elevationStep?: number };
+  readonly meta: AtlasMeta;
 }
 export interface TerrainCell {
   readonly cell: Cell;
@@ -32,6 +42,8 @@ export interface TilesetPack {
   readonly elevationStep: number;
   readonly defaultMaterial: string;
   readonly propAliases: Readonly<Record<string, string>>;
+  /** Backdrop palette for this environment; atlas packs never change it implicitly. */
+  readonly theme?: 'stone' | 'forest';
 }
 export interface BoardAppearance {
   readonly pack: TilesetPack;
