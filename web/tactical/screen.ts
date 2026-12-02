@@ -889,6 +889,24 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           { x: point.x, y: point.y + wall.drop * camera * TILE_W / pack.tileWidth });
       }
       if (plan.surface) drawAtlas(terrainImage, pack.terrain.frames[plan.surface]!, point);
+      // Outline each exposed front face once, not the individual stacked rock segments.
+      const corners = diamond(cell);
+      ctx.save();
+      ctx.strokeStyle = theme.edge;
+      ctx.lineWidth = Math.max(1, 2 * camera);
+      ctx.lineJoin = 'bevel';
+      for (const [side, start, end] of [['left', 3, 2], ['right', 2, 1]] as const) {
+        const walls = plan.walls.filter((wall) => pack.terrain.frames[wall.frame]?.side === side);
+        if (!walls.length) continue;
+        const drop = Math.max(...walls.map((wall) => wall.drop + pack.elevationStep)) * camera * TILE_W / pack.tileWidth;
+        const a = corners[start]!, b = corners[end]!;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.lineTo(b.x, b.y + drop); ctx.lineTo(a.x, a.y + drop);
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.restore();
       drawDiamond(cell, 'rgba(0,0,0,0)', theme.edge);
       if (tile.blocked) drawDiamond(cell, 'rgba(0,0,0,0.18)', theme.blockedMark);
       return;

@@ -78,9 +78,22 @@ describe('tileset presentation planning', () => {
       { frame: 'cliff_grass_left', drop: 0 }, { frame: 'cliff_rock_left', drop: 32 },
     ]);
     expect(planWalls(terrain, high, [high, tile(0, 1, 2), tile(1, 0, 2)])).toEqual([]);
-    expect(planWalls(terrain, tile(0, 0), [tile(0, 0)])).toEqual([]);
     expect(planWalls(terrain, high, [high])).toHaveLength(4);
     expect(planWalls(terrain, tile(0, 0, 1, 'road'), [tile(0, 0, 1, 'road')]))
-      .toEqual([{ frame: 'cliff_dirt_left', drop: 0 }, { frame: 'cliff_dirt_right', drop: 0 }]);
+      .toEqual([{ frame: 'cliff_dirt_left', drop: 0 }, { frame: 'cliff_rock_left', drop: 32 },
+        { frame: 'cliff_dirt_right', drop: 0 }, { frame: 'cliff_rock_right', drop: 32 }]);
+  });
+
+  test('gives the board edge an island rim so flat ground is not cut off', () => {
+    const flat = tile(0, 0);
+    expect(planWalls(terrain, flat, [flat])).toEqual([
+      { frame: 'cliff_grass_left', drop: 0 }, { frame: 'cliff_rock_left', drop: 32 },
+      { frame: 'cliff_grass_right', drop: 0 }, { frame: 'cliff_rock_right', drop: 32 },
+    ]);
+    // A same-height neighbor keeps its seam flat; only the open board edge gets a rim.
+    expect(planWalls(terrain, flat, [flat, tile(0, 1)])).toEqual([
+      { frame: 'cliff_grass_right', drop: 0 }, { frame: 'cliff_rock_right', drop: 32 },
+    ]);
+    expect(planWalls(terrain, flat, [flat, tile(0, 1), tile(1, 0)])).toEqual([]);
   });
 });

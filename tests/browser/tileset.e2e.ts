@@ -35,6 +35,55 @@ test('loads the configured forest atlases without replacing tactical controls', 
   await expect(page.locator('#turn')).toHaveText('Arquera · move 4/5 · action ready');
 });
 
+test('outlines the exposed front faces without replacing the tile grid', async ({ page }) => {
+  await page.addInitScript(() => {
+    const store = window as any;
+    const stroke = CanvasRenderingContext2D.prototype.stroke;
+    const move = CanvasRenderingContext2D.prototype.moveTo;
+    const line = CanvasRenderingContext2D.prototype.lineTo;
+    const begin = CanvasRenderingContext2D.prototype.beginPath;
+    let points: number[][] = [];
+    CanvasRenderingContext2D.prototype.beginPath = function () { points = []; return begin.call(this); };
+    CanvasRenderingContext2D.prototype.moveTo = function (x, y) { points.push([x, y]); return move.call(this, x, y); };
+    CanvasRenderingContext2D.prototype.lineTo = function (x, y) { points.push([x, y]); return line.call(this, x, y); };
+    CanvasRenderingContext2D.prototype.stroke = function (...args: any[]) {
+      if (this.canvas.id === 'board' && this.lineJoin === 'bevel') {
+        (store.__frontBorders ??= []).push({ points: [...points], color: this.strokeStyle });
+      }
+      if (this.canvas.id === 'board' && this.lineJoin !== 'bevel' && this.strokeStyle === '#0e150c' && points.length === 4) {
+        store.__tileGridStrokes = (store.__tileGridStrokes ?? 0) + 1;
+      }
+      return (stroke as any).apply(this, args);
+    };
+  });
+  await page.goto('/tactical-battle.html?scene=forest');
+  await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
+  await expect.poll(() => page.evaluate(() => (window as any).__frontBorders?.length ?? 0)).toBeGreaterThan(0);
+  const faces = await page.evaluate(() => (window as any).__frontBorders);
+  expect(faces.every((face: any) => face.points.length === 4 && face.color === '#0e150c')).toBe(true);
+  const expected = await page.evaluate(() => {
+    const project = (window as any).__tacticalProject;
+    const canvas = document.querySelector<HTMLCanvasElement>('#board')!;
+    const box = canvas.getBoundingClientRect();
+    const ratio = canvas.width / box.width;
+    const point = (x: number, y: number) => {
+      const p = project({ x, y });
+      return { x: p.x * ratio, y: p.y * ratio };
+    };
+    const p = point(1, 3), q = point(2, 3), inner = point(0, 0);
+    const half = q.x - p.x;
+    const face = (x: number, y: number, drop: number) => [[x, y], [x + half, y + half / 2],
+      [x + half, y + half / 2 + drop], [x, y + drop]];
+    return { exposed: face(p.x - half, p.y, half / 2),
+      internal: face(inner.x - half, inner.y, half / 2), grid: (window as any).__tileGridStrokes };
+  });
+  const matches = (a: number[][], b: number[][]) => a.every((point, i) =>
+    point.every((value, j) => Math.abs(value - b[i]![j]!) < 0.01));
+  expect(faces.some((face: any) => matches(face.points, expected.exposed))).toBe(true);
+  expect(faces.some((face: any) => matches(face.points, expected.internal))).toBe(false);
+  expect(expected.grid).toBeGreaterThanOrEqual(36);
+});
+
 test('forest scene renders supplied art and supports stairs and object depth', async ({ page }, info) => {
   await page.goto('/tactical-battle.html?scene=forest');
   await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
