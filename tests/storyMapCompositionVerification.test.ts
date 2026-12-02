@@ -73,8 +73,9 @@ test('existing fixtures preserve the independently captured public-controller ba
     }
   }
   // Independently compared byte-for-byte against this branch's merge base, master; no history access at test time.
-  // The previous value came from the escape-feature base, whose battle snapshot carried escape state.
-  expect(hash(output)).toBe('0511f4203d915c08c58fab9c94a7270803f26128e0d8ac70b90012e5a4d663a9');
+  // The previous value came from the escape-feature base, whose battle snapshot carried `escape` state; the
+  // session now carries the equivalent `deadline` field, so only that key changes.
+  expect(hash(output)).toBe('6e444a8b92db1988a29e8d7dc57c05f94e8a1cd76e54b3adf38af00de1c47e18');
 });
 
 test('incompatible prototype story saves are rejected without altering their bytes', () => {
