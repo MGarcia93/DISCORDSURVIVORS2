@@ -34,6 +34,12 @@ test('real first stage preserves boundary saves, plays authored scenes and unloc
     await expect(page.locator('canvas')).toHaveCount(0);
     await readScene(page);
     await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('[data-atlas="ready"]')).toHaveAttribute('data-environment', 'forest');
+    await page.screenshot({ path: testInfo.outputPath(`story-map-${step}-desktop.png`) });
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await page.screenshot({ path: testInfo.outputPath(`story-map-${step}-narrow.png`) });
+    await page.setViewportSize({ width: 1440, height: 1000 });
     expect(await saved(page)).toBe(before);
     await winTacticalBattle(page);
     if (await page.getByTestId('dialogue-continue').count()) await readScene(page);

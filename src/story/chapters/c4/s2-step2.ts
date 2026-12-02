@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Versión corregida — pendiente de revisión."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Llegan a una puerta de piedra. Del otro lado escuchan varias voces graves hablando en goblin."
@@ -154,6 +156,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Papafrita:** ¿Podemos entender qué dicen?"
@@ -175,6 +178,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0019",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Tomy:** Solago entiende el idioma. Están discutiendo sobre la comida y que ya llevan demasiado tiempo encerrados en la mina."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0021",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 21,
         "lines": [
           "**Negro:** Bueno, por lo menos no son otros muertos vivientes."
@@ -217,6 +222,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0023",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 23,
         "lines": [
           "**Jhony:** ¿Podemos abrir la puerta?"
@@ -238,6 +244,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0025",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 25,
         "lines": [
           "**Tomy:** Sí. Está cerrada, pero no tiene llave."
@@ -259,6 +266,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0027",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 27,
         "lines": [
           "**Solago:** Pará, capaz podemos hablar con ellos."
@@ -280,6 +288,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Maxi Blanco:** Solago, la última vez que quisiste arrestar a unos muertos casi te comen."
@@ -301,6 +310,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0031",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 31,
         "lines": [
           "**Solago:** ¡Pero estos están vivos!"
@@ -322,6 +332,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0033",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 33,
         "lines": [
           "**Maxi Blanco:** Bueno, probá. A lo mejor te hacen caso."
@@ -391,6 +402,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0041",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 41,
         "lines": [
           "**Tomy:** Entran en unos barracones iluminados por un brasero. Hay camas de piedra y una mesa con restos de comida. Cuatro bugbears están descansando, con sus armas cerca."
@@ -428,6 +440,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0045",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 45,
         "lines": [
           "**Bugbear:** ¡¿Quiénes son ustedes?!"
@@ -449,6 +462,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0047",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 47,
         "lines": [
           "**Solago:** Somos aventureros. Venimos a buscar a un enano y a la Araña Negra."
@@ -486,6 +500,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0051",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 51,
         "lines": [
           "**Bugbear:** ¿La Araña Negra? ¿Quién los mandó?"
@@ -507,6 +522,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0053",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 53,
         "lines": [
           "**Maxi Blanco:** Bueno, parece que estamos en el lugar correcto."
@@ -528,6 +544,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0055",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 55,
         "lines": [
           "**Bugbear:** ¡No tienen permitido pasar! ¡Nuestro jefe dio órdenes de matar a cualquier intruso!"
@@ -549,6 +566,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0057",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 57,
         "lines": [
           "**Negro:** Ah, bueno. Era más fácil empezar por ahí."
@@ -570,6 +588,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0059",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 59,
         "lines": [
           "**Papafrita:** ¿Ustedes están trabajando para Nezznar?"
@@ -591,6 +610,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0061",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 61,
         "lines": [
           "**Bugbear:** ¡No voy a responder preguntas!"
@@ -612,6 +632,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0063",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 63,
         "lines": [
           "**Maxi Blanco:** Pero la primera ya la respondiste."
@@ -633,6 +654,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0065",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 65,
         "lines": [
           "**Bugbear:** ¡¿QUÉ?!"
@@ -654,6 +676,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0067",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 67,
         "lines": [
           "**Maxi Blanco:** Te preguntaron si trabajabas para él y dijiste que tenías órdenes de tu jefe. Tampoco había que hacer mucha fuerza."
@@ -675,6 +698,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0069",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 69,
         "lines": [
           "**Bugbear:** ¡LOS VOY A HACER PEDAZOS!"
@@ -696,6 +720,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0071",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 71,
         "lines": [
           "**Tomy:** Los cuatro bugbears agarran sus armas y se preparan para atacar. Tiren iniciativa."
@@ -781,6 +806,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0081",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 81,
         "lines": [
           "**Tipo:** Combate normal por turnos, estilo Darkest Dungeon."
@@ -954,6 +980,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0102",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 102,
         "lines": [
           "**Solago:** ¡EN NOMBRE DE LA JUSTICIA!"
@@ -991,6 +1018,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0106",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 106,
         "lines": [
           "**Bugbear veterano:** ¡MALDITO GOBLIN!"
@@ -1012,6 +1040,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0108",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 108,
         "lines": [
           "**Solago:** ¡SOY UN PALADÍN!"
@@ -1033,6 +1062,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0110",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 110,
         "lines": [
           "**Maxi Blanco:** Bueno, te reconoció la raza. Ya es un avance."
@@ -1086,6 +1116,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0116",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 116,
         "lines": [
           "**Papasito:** ¡UUUUYYYY, HIJO DE PUTA! ¡QUÉ GOLPE LE METISTE!"
@@ -1155,6 +1186,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0124",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 124,
         "lines": [
           "**Tomy:** Bueno, derrotaron a los cuatro. Ahora pueden examinar la habitación."
@@ -1176,6 +1208,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0126",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 126,
         "lines": [
           "**Papafrita:** ¿Por qué estarían acá encerrados?"
@@ -1197,6 +1230,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0128",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 128,
         "lines": [
           "**Tomy:** Hay una puerta al otro lado de la sala bloqueada con una barricada improvisada. Parece que la construyeron para impedir que algo entrara desde el este."
@@ -1218,6 +1252,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0130",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 130,
         "lines": [
           "**Negro:** ¿O sea que estos tipos también tenían miedo de lo que hay en la mina?"
@@ -1239,6 +1274,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0132",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 132,
         "lines": [
           "**Tomy:** Eso parece. Los bugbears estaban protegiendo el acceso al escondite de Nezznar de los muertos vivientes que rondan las otras galerías."
@@ -1260,6 +1296,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0134",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 134,
         "lines": [
           "**Jhony:** Pará, ¿entonces los que acabamos de matar estaban evitando que vinieran más monstruos?"
@@ -1281,6 +1318,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0136",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 136,
         "lines": [
           "**Maxi Blanco:** Sí. Acabamos de despedir al personal de seguridad."
@@ -1302,6 +1340,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0138",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 138,
         "lines": [
           "**Negro:** Buenísimo. Ahora hacemos nosotros el turno."
@@ -1323,6 +1362,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0140",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 140,
         "lines": [
           "**Tomy:** Entre las pertenencias del bugbear más grande encuentran una pequeña bolsa con monedas y una poción de vitalidad."
@@ -1456,6 +1496,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0156",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 156,
         "lines": [
           "**Tomy:** Del otro lado encuentran un corredor más ancho. El aire está caliente y se percibe un olor a carbón viejo. A lo lejos distinguen una sala enorme con un horno apagado y una rueda de agua inmóvil."
@@ -1477,6 +1518,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0158",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 158,
         "lines": [
           "**Papafrita:** Esto parece una fundición."
@@ -1498,6 +1540,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0160",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 160,
         "lines": [
           "**Tomy:** Exactamente. Era donde los enanos procesaban los minerales extraídos de la mina."
@@ -1535,6 +1578,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0164",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 164,
         "lines": [
           "**Papasito:** ¿Ven eso?"
@@ -1556,6 +1600,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0166",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 166,
         "lines": [
           "**Jhony:** Sí. ¿Qué mierda está brillando?"
@@ -1577,6 +1622,7 @@ const document = {
       {
         "id": "c4.s2.step2.b0168",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 168,
         "lines": [
           "**Tomy:** Desde acá no pueden distinguirlo bien."

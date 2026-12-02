@@ -66,6 +66,18 @@ Continuations target a local block, another step, another stage, the end, or an 
 
 ## Source fidelity and updates
 
+### Explicit dialogue expressions
+
+Every reviewed `kind: 'dialogue'` block declares `expression` beside its extracted text:
+
+```ts
+expression: 'smug',
+```
+
+Choose it by reading the whole conversation, not by punctuation or keyword rules. The existing frame names are `neutral`, `talking`, `angry`, `shouting`, `surprised`, `laughing`, `smug`, `thinking`, `uncomfortable`, `confused`, `bored`, and `sleeping`. Edit this metadata in `src/story/chapters/`; leave original `lines`, `text`, IDs and source hashes intact. Chapter expression tests require complete coverage, including Tomi and speaking creatures.
+
+The field is optional at the shared schema boundary for legacy fixtures; missing metadata renders as `neutral`, with no text inference. Runtime line steps, selected variants and line views preserve explicit expressions. Stage 1 and first-death adapters forward the authored value. Characters without cinematic artwork remain text-only until their sheets are supplied. Listeners remain neutral; a laughing portrait keeps its original orientation so baked lettering stays readable rather than substituting another expression. This metadata does not activate unbound scenes or change gameplay.
+
 `createStorySource` segments the initial source and assigns block IDs once. It returns no semantic cues: a scaffold alone is not a converted playable story. Preserve those IDs on later edits; do not blindly regenerate and renumber reviewed modules. Match speaker aliases explicitly; `member.maxi` and `member.negro` are different. Preserve the original label even when it has an alias.
 
 Keep the Markdown provenance while converting. Changes to either representation require reviewed reconciliation; hashing detects divergence but cannot resolve it. Do not rewrite dialogues or invent missing mechanics to satisfy the validator.

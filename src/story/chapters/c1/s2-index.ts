@@ -63,6 +63,7 @@ const document = {
       },
       {
         "id": "c1.s2.index.b0007",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 7,
         "lines": [
@@ -84,6 +85,7 @@ const document = {
       },
       {
         "id": "c1.s2.index.b0009",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 9,
         "lines": [

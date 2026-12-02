@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Versión rediseñada con corrección final del diálogo de Maxi y Tomy."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, después de todo lo que pasaron, finalmente pueden abandonar la mina. Los túneles que antes parecían interminables ahora están en silencio."
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0019",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Tomy:** Nundro está bastante debilitado, pero consigue acompañarlos hasta la entrada."
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0021",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 21,
         "lines": [
           "**Nundro:** Pensé que nunca iba a salir de ese lugar."
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0023",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 23,
         "lines": [
           "**Papasito:** Por suerte conseguimos encontrarlo."
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0025",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 25,
         "lines": [
           "**Nundro:** Mis hermanos y yo pasamos años buscando esta mina. Nunca imaginamos que terminaríamos así."
@@ -270,6 +276,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0029",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 29,
         "lines": [
           "**Tomy:** Reconoce el lugar donde murió Tharden."
@@ -291,6 +298,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0031",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 31,
         "lines": [
           "**Nundro:** Tharden..."
@@ -328,6 +336,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0035",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 35,
         "lines": [
           "**Nundro:** Tenemos que llevarlo a casa."
@@ -349,6 +358,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0037",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 37,
         "lines": [
           "**Tomy:** El grupo ayuda a Nundro a recuperar los restos de Tharden y finalmente abandona Wave Echo Cave."
@@ -434,6 +444,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0047",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 47,
         "lines": [
           "**Tomy:** Cuando Gundren ve llegar a su hermano, corre inmediatamente hacia él."
@@ -455,6 +466,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0049",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 49,
         "lines": [
           "**Gundren:** ¡NUNDRO!"
@@ -492,6 +504,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Gundren:** ¡Sabía que tenían que encontrarte!"
@@ -513,6 +526,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0055",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Nundro:** No habría salido de ahí sin ellos."
@@ -550,6 +564,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0059",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 59,
         "lines": [
           "**Gundren:** ¿Y nuestro hermano?"
@@ -571,6 +586,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0061",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 61,
         "lines": [
           "**Nundro:** No sobrevivió."
@@ -608,6 +624,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0065",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 65,
         "lines": [
           "**Tomy:** Aunque perdieron a Tharden, los dos hermanos supervivientes finalmente vuelven a estar juntos."
@@ -629,6 +646,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0067",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 67,
         "lines": [
           "**Gundren:** Vamos a recuperar esa mina. Por Tharden."
@@ -650,6 +668,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0069",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 69,
         "lines": [
           "**Nundro:** Por los tres."
@@ -719,6 +738,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0077",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 77,
         "lines": [
           "**Tomy:** Nundro reúne las pertenencias de sus dos hermanos. Ya conoce lo que ocurrió con Gundren y acaba de recuperar los restos de Tharden."
@@ -740,6 +760,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0079",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 79,
         "lines": [
           "**Nundro:** Los tres empezamos esta búsqueda juntos."
@@ -777,6 +798,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0083",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 83,
         "lines": [
           "**Nundro:** Y ahora soy el único que queda."
@@ -798,6 +820,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0085",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 85,
         "lines": [
           "**Papasito:** Por lo menos encontramos la mina. Lo que ellos querían conseguir."
@@ -819,6 +842,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0087",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 87,
         "lines": [
           "**Nundro:** Sí. Y no pienso abandonarla."
@@ -840,6 +864,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0089",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 89,
         "lines": [
           "**Tomy:** Nundro decide continuar el proyecto de sus hermanos. Será difícil, pero intentará recuperar la mina en nombre de los tres."
@@ -909,6 +934,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0097",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 97,
         "lines": [
           "**Tomy:** Con la Araña Negra derrotada, la amenaza que había perseguido a los Rockseeker finalmente termina."
@@ -930,6 +956,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0099",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 99,
         "lines": [
           "**Tomy:** La noticia del descubrimiento de Wave Echo Cave empieza a extenderse. Los comerciantes y habitantes del pueblo ven una oportunidad para recuperar la prosperidad que alguna vez tuvo la región."
@@ -983,6 +1010,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0105",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 105,
         "lines": [
           "**Tomy:** Gundren y Nundro comienzan a organizar la reconstrucción de la mina y la recuperación de los túneles derrumbados."
@@ -1020,6 +1048,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0109",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 109,
         "lines": [
           "**Tomy:** Nundro comienza a buscar ayuda para recuperar la mina y continuar el trabajo de sus hermanos."
@@ -1057,6 +1086,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0113",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 113,
         "lines": [
           "**Tomy:** Nezznar queda bajo custodia para responder por sus crímenes."
@@ -1094,6 +1124,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0117",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 117,
         "lines": [
           "**Tomy:** La Araña Negra murió en el enfrentamiento final. Sus planes terminaron definitivamente."
@@ -1131,6 +1162,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0121",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 121,
         "lines": [
           "**Tomy:** La Forja de los Hechizos todavía conserva a su antiguo guardián. Los Rockseeker tendrán que resolver esa situación antes de poder volver a utilizarla."
@@ -1168,6 +1200,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0125",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 125,
         "lines": [
           "**Tomy:** La Forja ya está libre de su guardián, aunque todavía será necesario restaurar buena parte de las instalaciones."
@@ -1237,6 +1270,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0133",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 133,
         "lines": [
           "**Tomy:** Harbin Wester les entrega la recompensa prometida por acabar con los saqueadores de Wyvern Tor."
@@ -1258,6 +1292,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0135",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 135,
         "lines": [
           "**Jhony:** Bueno, por fin cobramos esto también."
@@ -1407,6 +1442,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0153",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 153,
         "lines": [
           "**Tomy:** Y bueno, muchachos… hasta acá llegamos."
@@ -1428,6 +1464,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0155",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 155,
         "lines": [
           "**Jhony:** ¿Ahora sí podemos volver?"
@@ -1449,6 +1486,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0157",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 157,
         "lines": [
           "**Tomy:** Sí."
@@ -1470,6 +1508,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0159",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 159,
         "lines": [
           "**Negro:** No le preguntes más, por las dudas."
@@ -1491,6 +1530,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0161",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 161,
         "lines": [
           "**Maxi Blanco:** Bueno, Tomi. Al final nos hiciste terminar la puta campaña."
@@ -1512,6 +1552,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0163",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 163,
         "lines": [
           "**Tomy:** Y sí. La otra vez me la dejaron tirada."
@@ -1533,6 +1574,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0165",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 165,
         "lines": [
           "**Papafrita:** Esta vez no podés decir que no jugamos."
@@ -1554,6 +1596,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0167",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 167,
         "lines": [
           "**Tomy:** No. Esta vez no."
@@ -1591,6 +1634,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0171",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 171,
         "lines": [
           "**Tomy:** Yo había preparado esa campaña hace años. Siempre me quedó pendiente terminarla con ustedes."
@@ -1612,6 +1656,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0173",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 173,
         "lines": [
           "**Tomy:** Así que… gracias por jugarla."
@@ -1649,6 +1694,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0177",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 177,
         "lines": [
           "**Papasito:** Estuvo buena, Tomi."
@@ -1918,6 +1964,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0210",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 210,
         "lines": [
           "**Solago:** Che, se está borrando todo."
@@ -1939,6 +1986,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0212",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 212,
         "lines": [
           "**Tomy:** Sí. Estoy cerrando el mundo."
@@ -1960,6 +2008,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0214",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 214,
         "lines": [
           "**Jhony:** Sacanos antes de cerrar."
@@ -1981,6 +2030,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0216",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 216,
         "lines": [
           "**Tomy:** Sí, Jhony. Ya los saco."
@@ -2002,6 +2052,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0218",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 218,
         "lines": [
           "**Maxi Blanco:** Che, Tomi, igual tengo que reconocerte algo."
@@ -2023,6 +2074,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0220",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 220,
         "lines": [
           "**Tomy:** ¿Qué cosa?"
@@ -2044,6 +2096,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0222",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 222,
         "lines": [
           "**Maxi Blanco:** Agarraste un mundo que yo había dejado tirado y terminaste haciendo un juego entero."
@@ -2065,6 +2118,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0224",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 224,
         "lines": [
           "**Tomy:** Y bueno, alguien lo tenía que terminar."
@@ -2086,6 +2140,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0226",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 226,
         "lines": [
           "**Maxi Blanco:** ¡JAJAJA, LA CONCHA DE TU MADRE!"
@@ -2219,6 +2274,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0242",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 242,
         "lines": [
           "**Jhony:** ¿Hola? ¿Me escuchan?"
@@ -2240,6 +2296,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0244",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 244,
         "lines": [
           "**Papasito:** Sí, ahí se escucha."
@@ -2261,6 +2318,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0246",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 246,
         "lines": [
           "**Maxi Blanco:** Estamos todos."
@@ -2298,6 +2356,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0250",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 250,
         "lines": [
           "**Negro:** Bueno, ¿qué jugamos?"
@@ -2319,6 +2378,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0252",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 252,
         "lines": [
           "**Maxi Blanco:** ¿Ya estás buscando otro juego?"
@@ -2340,6 +2400,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0254",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 254,
         "lines": [
           "**Negro:** Y sí."
@@ -2361,6 +2422,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0256",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 256,
         "lines": [
           "**Jhony:** Te pasaste todo el camino pidiendo salir."
@@ -2382,6 +2444,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0258",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 258,
         "lines": [
           "**Negro:** Porque quería jugar otra cosa."
@@ -2403,6 +2466,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0260",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 260,
         "lines": [
           "**Maxi Blanco:** Ah, no querías dejar de jugar. Querías cambiar de juego."
@@ -2424,6 +2488,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0262",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 262,
         "lines": [
           "**Negro:** ¡Y SÍ! ¿Para qué te pensás que pregunté?"
@@ -2445,6 +2510,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0264",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 264,
         "lines": [
           "**Papafrita:** Yo tengo uno que podríamos probar…"
@@ -2466,6 +2532,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0266",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 266,
         "lines": [
           "**Negro:** No, ese no."
@@ -2487,6 +2554,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0268",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 268,
         "lines": [
           "**Papafrita:** ¡Pero si no te dije cuál!"
@@ -2508,6 +2576,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0270",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 270,
         "lines": [
           "**Negro:** Bueno, decí."
@@ -2529,6 +2598,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0272",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 272,
         "lines": [
           "**Papafrita:** Es uno que salió hace poco. Tiene un sistema de progresión que al principio parece medio complicado, pero cuando entendés cómo funcionan las distintas…"
@@ -2550,6 +2620,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0274",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 274,
         "lines": [
           "**Jhony:** Ya me arrepentí de preguntar."
@@ -2571,6 +2642,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0276",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 276,
         "lines": [
           "**Maxi Blanco:** Vos no preguntaste."
@@ -2592,6 +2664,7 @@ const document = {
       {
         "id": "c4.s3.step3.b0278",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 278,
         "lines": [
           "**Jhony:** Peor."

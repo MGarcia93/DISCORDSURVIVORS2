@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Borrador — pendiente de revisión."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Llegan a una caverna enorme. El techo está cubierto de pequeños minerales que reflejan la luz y hacen que parezca un cielo lleno de estrellas."
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0019",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Papasito:** Qué lindo se ve el techo."
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0021",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 21,
         "lines": [
           "**Tomy:** Sí. Aunque el resto de la habitación parece haber sufrido una explosión bastante grande."
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0023",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 23,
         "lines": [
           "**Papafrita:** Seguramente fue durante la batalla que destruyó la mina."
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0025",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 25,
         "lines": [
           "**Tomy:** Si observan los edificios, uno parece haber sido una residencia para los antiguos magos. El otro tiene símbolos arcanos grabados alrededor de las puertas."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0027",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 27,
         "lines": [
           "**Maxi Blanco:** ¿Podemos identificar cuál es la Forja?"
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0029",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 29,
         "lines": [
           "**Tomy:** Los símbolos del segundo edificio parecen relacionados con encantamientos. Es muy probable que sea esa."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0031",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 31,
         "lines": [
           "**Jhony:** Bueno, ¿entramos?"
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0033",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 33,
         "lines": [
           "**Tomy:** Antes de hacerlo, escuchan un susurro que viene del edificio más cercano."
@@ -402,6 +412,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0043",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 43,
         "lines": [
           "**Tomy:** Hay camas destruidas, mesas quemadas, libros esparcidos y restos de ceniza por todas partes. Cerca de una cama encuentran un cofre de hierro ennegrecido por el fuego."
@@ -439,6 +450,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0047",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 47,
         "lines": [
           "**Tomy:** De pronto, una figura oscura comienza a surgir del suelo. Tiene una silueta humana, pero su cuerpo parece hecho de sombras. Lleva los restos de lo que alguna vez fue una túnica de mago."
@@ -460,6 +472,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0049",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 49,
         "lines": [
           "**Jhony:** Uh, ¿qué mierda es eso?"
@@ -481,6 +494,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0051",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 51,
         "lines": [
           "**Papafrita:** Un espectro. Y no parece contento de vernos."
@@ -502,6 +516,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0053",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 53,
         "lines": [
           "**Mormesk:** ¿Quiénes se atreven a entrar en mis aposentos?"
@@ -523,6 +538,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0055",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Solago:** Somos aventureros. Estamos buscando la Forja de los Hechizos."
@@ -544,6 +560,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0057",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 57,
         "lines": [
           "**Mormesk:** La Forja... Después de tantos siglos, todavía vienen a buscarla."
@@ -565,6 +582,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0059",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 59,
         "lines": [
           "**Tomy:** El espectro observa al grupo y después dirige la mirada hacia el cofre."
@@ -586,6 +604,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0061",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 61,
         "lines": [
           "**Mormesk:** Nada de lo que hay aquí les pertenece. Márchense."
@@ -607,6 +626,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0063",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 63,
         "lines": [
           "**Negro:** Bueno, pará. Ni tocamos nada todavía."
@@ -628,6 +648,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0065",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 65,
         "lines": [
           "**Mormesk:** Los vivos siempre dicen lo mismo. Hasta que encuentran algo que desean."
@@ -649,6 +670,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0067",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 67,
         "lines": [
           "**Maxi Blanco:** Y... tampoco ayuda que tengas un cofre en el medio de la habitación."
@@ -670,6 +692,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0069",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 69,
         "lines": [
           "**Mormesk:** ¡SILENCIO!"
@@ -707,6 +730,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0073",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 73,
         "lines": [
           "**Tomy:** El espectro parece a punto de atacar, pero todavía no lo hizo. Pueden intentar hablar con él."
@@ -824,6 +848,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0087",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 87,
         "lines": [
           "**Papasito:** Espere. No venimos a robarle. Queremos encontrar a la Araña Negra y salir de esta mina."
@@ -845,6 +870,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0089",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 89,
         "lines": [
           "**Mormesk:** ¿La Araña Negra? Otro intruso que cree poder apropiarse de lo que construimos."
@@ -866,6 +892,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0091",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 91,
         "lines": [
           "**Papafrita:** Entonces tampoco está de su lado."
@@ -887,6 +914,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0093",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 93,
         "lines": [
           "**Mormesk:** No sirvo a nadie."
@@ -908,6 +936,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0095",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 95,
         "lines": [
           "**Solago:** Bueno, entonces tenemos un enemigo en común."
@@ -929,6 +958,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0097",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 97,
         "lines": [
           "**Mormesk:** Eso no nos convierte en aliados, pequeña criatura."
@@ -950,6 +980,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0099",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 99,
         "lines": [
           "**Solago:** ¡NO DIJE QUE FUÉRAMOS AMIGOS!"
@@ -971,6 +1002,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0101",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 101,
         "lines": [
           "**Tomy:** Mormesk parece dispuesto a escucharlos, pero exige algo a cambio de permitirles permanecer allí."
@@ -992,6 +1024,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0103",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 103,
         "lines": [
           "**Mormesk:** Conocimiento arcano. Un objeto encantado. Algo digno de un mago. No aceptaré simples monedas."
@@ -1141,6 +1174,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0121",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 121,
         "lines": [
           "**Mormesk:** Muy bien. Pueden conservar sus vidas. Pero no confundan mi tolerancia con generosidad."
@@ -1162,6 +1196,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0123",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 123,
         "lines": [
           "**Tomy:** El espectro se aparta de los estantes. Les permite examinar los libros de la habitación, pero sigue vigilando el cofre."
@@ -1183,6 +1218,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0125",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 125,
         "lines": [
           "**Jhony:** Bueno, por lo menos no tuvimos que cagarnos a trompadas."
@@ -1204,6 +1240,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0127",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 127,
         "lines": [
           "**Mormesk:** Hay algo más que podrían hacer por mí."
@@ -1225,6 +1262,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0129",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 129,
         "lines": [
           "**Papafrita:** ¿Qué cosa?"
@@ -1246,6 +1284,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0131",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 131,
         "lines": [
           "**Mormesk:** La Forja está custodiada por una criatura invocada hace siglos. Mis servidores no han podido expulsarla."
@@ -1267,6 +1306,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0133",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 133,
         "lines": [
           "**Mormesk:** Si destruyen a ese guardián, podrán reclamar las monedas y gemas de mi cofre. Pero hay una pertenencia que seguirá siendo mía."
@@ -1288,6 +1328,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0135",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 135,
         "lines": [
           "**Solago:** ¿Y qué criatura es?"
@@ -1309,6 +1350,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0137",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 137,
         "lines": [
           "**Mormesk:** Un guardián de otro plano. Lo encontrarán en el edificio contiguo."
@@ -1330,6 +1372,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0139",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 139,
         "lines": [
           "**Maxi Blanco:** Ah, espectacular. Nos dejás pasar y de paso nos encargás matar algo."
@@ -1351,6 +1394,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0141",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 141,
         "lines": [
           "**Mormesk:** No les estoy pidiendo un favor. Les estoy ofreciendo un trato."
@@ -1372,6 +1416,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0143",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 143,
         "lines": [
           "**Negro:** Bueno, al menos este dice lo que quiere cobrar."
@@ -1537,6 +1582,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0163",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 163,
         "lines": [
           "**Mormesk:** ¡INSOLENTES! ¡NADIE ME ARREBATARÁ LO QUE ES MÍO!"
@@ -1558,6 +1604,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0165",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 165,
         "lines": [
           "**Tomy:** La figura oscura se eleva y extiende los brazos. La temperatura de la habitación desciende bruscamente."
@@ -1651,6 +1698,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0176",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 176,
         "lines": [
           "**Tipo:** Combate contra un enemigo poderoso, por turnos y posiciones."
@@ -1816,6 +1864,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0196",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 196,
         "lines": [
           "**Mormesk:** ¡Que la muerte reclame lo que le pertenece!"
@@ -1853,6 +1902,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0200",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 200,
         "lines": [
           "**Jhony:** ¡PERO QUÉ MIERDA PEGA ESTE TIPO!"
@@ -1874,6 +1924,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0202",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 202,
         "lines": [
           "**Negro:** ¡Y BUENO, TE DIJO QUE ERA UN ESPECTRO!"
@@ -1927,6 +1978,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0208",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 208,
         "lines": [
           "**Solago:** ¡POR MI JURAMENTO DE DEVOCIÓN!"
@@ -1964,6 +2016,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0212",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 212,
         "lines": [
           "**Mormesk:** ¡Maldito paladín!"
@@ -1985,6 +2038,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0214",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 214,
         "lines": [
           "**Solago:** ¡EN NOMBRE DE LA JUSTICIA!"
@@ -2054,6 +2108,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0222",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 222,
         "lines": [
           "**Tomy:** Mormesk comienza a perder su forma. La oscuridad que lo rodea se dispersa hasta que finalmente desaparece."
@@ -2075,6 +2130,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0224",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 224,
         "lines": [
           "**Papafrita:** Bueno, ya está. Terminó descansando después de quinientos años."
@@ -2096,6 +2152,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0226",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 226,
         "lines": [
           "**Negro:** Le costó un poquito."
@@ -2117,6 +2174,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0228",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 228,
         "lines": [
           "**Tomy:** Ahora pueden examinar el cofre y los libros sin que nadie se los impida."
@@ -2266,6 +2324,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0246",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 246,
         "lines": [
           "**Tomy:** Entre los libros que sobrevivieron al incendio encuentran tratados antiguos, registros de encantamientos y anotaciones sobre la Forja de los Hechizos."
@@ -2287,6 +2346,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0248",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 248,
         "lines": [
           "**Papafrita:** Entonces acá vivían los magos que trabajaban con los enanos."
@@ -2308,6 +2368,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0250",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 250,
         "lines": [
           "**Tomy:** Exactamente. Uno de los libros también tiene algo oculto en su cubierta. Si lo investigan, pueden descubrir un mapa antiguo."
@@ -2393,6 +2454,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0260",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 260,
         "lines": [
           "**Tomy:** Los escritos confirman que el edificio contiguo es la antigua Forja de los Hechizos. Allí los magos encantaban armas y otros objetos."
@@ -2478,6 +2540,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0270",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 270,
         "lines": [
           "**Tomy:** Salen sin tocar nada. Mormesk permanece junto al cofre. Afuera sigue el otro edificio, el de los símbolos de encantamientos."
@@ -2563,6 +2626,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0280",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 280,
         "lines": [
           "**Tomy:** Las puertas están dañadas, pero una quedó entreabierta. Desde adentro sale una luz verde muy tenue."
@@ -2584,6 +2648,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0282",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 282,
         "lines": [
           "**Papasito:** Parece que todavía funciona algo."
@@ -2605,6 +2670,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0284",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 284,
         "lines": [
           "**Tomy:** En el interior escuchan una voz extraña que parece resonar directamente en sus cabezas."
@@ -2626,6 +2692,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0286",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 286,
         "lines": [
           "**Voz desconocida:** ¿Hola? ¿Hay trabajadores nuevos?"
@@ -2663,6 +2730,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0290",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 290,
         "lines": [
           "**Jhony:** Pará... ¿quién mierda habló?"
@@ -2684,6 +2752,7 @@ const document = {
       {
         "id": "c4.s2.step4.b0292",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 292,
         "lines": [
           "**Tomy:** No ven a nadie desde acá."

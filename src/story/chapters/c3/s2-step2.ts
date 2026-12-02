@@ -112,6 +112,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0013",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 13,
         "lines": [
           "**Tomy:** Ahora necesitan encontrar alguna información sobre dónde mantienen a Gundren."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0015",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 15,
         "lines": [
           "**Jhony:** ¿Podemos revisar las habitaciones?"
@@ -154,6 +156,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0017",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 17,
         "lines": [
           "**Tomy:** Sí, pero no saben cuáles están ocupadas."
@@ -175,6 +178,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0019",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 19,
         "lines": [
           "**Negro:** Bueno, golpeamos antes de entrar."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0021",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 21,
         "lines": [
           "**Maxi Blanco:** ¿Vas a pedir permiso para rescatar a un secuestrado?"
@@ -217,6 +222,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0023",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 23,
         "lines": [
           "**Negro:** Y... si me atienden bien, mejor."
@@ -238,6 +244,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0025",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 25,
         "lines": [
           "**Papafrita:** En realidad, escuchar primero puede ser bastante más útil."
@@ -259,6 +266,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0027",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 27,
         "lines": [
           "**Solago:** Podemos hacer un mapa."
@@ -280,6 +288,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0029",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 29,
         "lines": [
           "**Jhony:** ¿Tenés uno?"
@@ -301,6 +310,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0031",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 31,
         "lines": [
           "**Solago:** No, lo voy dibujando mientras caminamos."
@@ -322,6 +332,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0033",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 33,
         "lines": [
           "**Maxi Blanco:** ¿Y cómo sabés para dónde ir?"
@@ -343,6 +354,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0035",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 35,
         "lines": [
           "**Solago:** No sé. Para eso estamos explorando."
@@ -364,6 +376,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0037",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 37,
         "lines": [
           "**Negro:** Bueno, tiene sentido."
@@ -385,6 +398,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0039",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 39,
         "lines": [
           "**Maxi Blanco:** JAJAJA, mirá quién lo apoya. El otro arquitecto."
@@ -406,6 +420,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0041",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 41,
         "lines": [
           "**Negro:** ¿Qué tiene de malo?"
@@ -427,6 +442,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0043",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 43,
         "lines": [
           "**Maxi Blanco:** Nada. Entre los dos tienen una neurona y la están usando para dibujar un pasillo."
@@ -448,6 +464,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0045",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 45,
         "lines": [
           "**Solago:** Después le agregamos las habitaciones."
@@ -469,6 +486,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0047",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 47,
         "lines": [
           "**Negro:** Claro, es un mapa progresivo."
@@ -490,6 +508,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0049",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 49,
         "lines": [
           "**Jhony:** JAJAJA, ahora le pusieron nombre."
@@ -511,6 +530,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0051",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 51,
         "lines": [
           "**Tomy:** Pueden dibujar un mapa mientras recorren el castillo. Es válido."
@@ -532,6 +552,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0053",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 53,
         "lines": [
           "**Maxi Blanco:** ¡NO, TOMI, NO LES DES LA RAZÓN!"
@@ -553,6 +574,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0055",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 55,
         "lines": [
           "**Negro:** ¿Viste? El único que sabe jugar acá es Tomi."
@@ -622,6 +644,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0063",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 63,
         "lines": [
           "**Guardia:** ¡NO SE SEPAREN! ¡LOS LLEVO CON EL ENCARGADO!"
@@ -643,6 +666,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0065",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 65,
         "lines": [
           "**Negro:** Che, ¿falta mucho?"
@@ -664,6 +688,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0067",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 67,
         "lines": [
           "**Guardia:** ¡NO!"
@@ -685,6 +710,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0069",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 69,
         "lines": [
           "**Negro:** ¿Cuánto?"
@@ -706,6 +732,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0071",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 71,
         "lines": [
           "**Guardia:** ¡YA VAN A LLEGAR!"
@@ -727,6 +754,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0073",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 73,
         "lines": [
           "**Maxi Blanco:** Negro, dejá de preguntar como un nene en el auto."
@@ -748,6 +776,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0075",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 75,
         "lines": [
           "**Negro:** Bueno, quiero saber a dónde nos está llevando."
@@ -769,6 +798,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0077",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 77,
         "lines": [
           "**Jhony:** Tiene razón. Tampoco sabemos quién es el encargado."
@@ -790,6 +820,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0079",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 79,
         "lines": [
           "**Guardia:** ¡EL QUE CONTROLA QUIÉN VE AL REY!"
@@ -811,6 +842,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0081",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 81,
         "lines": [
           "**Solago:** Ah, entonces es bastante importante."
@@ -832,6 +864,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0083",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 83,
         "lines": [
           "**Negro:** Preguntale el nombre."
@@ -853,6 +886,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0085",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 85,
         "lines": [
           "**Solago:** Che, ¿cómo se llama?"
@@ -874,6 +908,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0087",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 87,
         "lines": [
           "**Guardia:** ¡NO LES IMPORTA!"
@@ -895,6 +930,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0089",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 89,
         "lines": [
           "**Maxi Blanco:** Bueno, un placer conocerlo, señor No Les Importa."
@@ -1020,6 +1056,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0104",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 104,
         "lines": [
           "**Jhony:** A ver qué hay acá."
@@ -1041,6 +1078,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0106",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 106,
         "lines": [
           "**Negro:** Ahí va otra vez a revisar todo."
@@ -1062,6 +1100,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0108",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 108,
         "lines": [
           "**Jhony:** Y sí. Si hay cosas útiles, las agarro."
@@ -1083,6 +1122,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0110",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 110,
         "lines": [
           "**Maxi Blanco:** Hasta que Tomi te ponga una caja llena de mierda y la abras igual."
@@ -1104,6 +1144,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0112",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 112,
         "lines": [
           "**Jhony:** Bueno, primero la reviso."
@@ -1141,6 +1182,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0116",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 116,
         "lines": [
           "**Goblin:** ¡EH! ¡¿QUIÉNES SON?!"
@@ -1162,6 +1204,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0118",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 118,
         "lines": [
           "**Maxi Blanco:** Venimos a buscar provisiones."
@@ -1183,6 +1226,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0120",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 120,
         "lines": [
           "**Goblin:** ¡NO HAY ENTREGAS PROGRAMADAS!"
@@ -1204,6 +1248,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0122",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 122,
         "lines": [
           "**Negro:** Bueno, entonces venimos a programar una."
@@ -1225,6 +1270,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0124",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 124,
         "lines": [
           "**Goblin:** ¡¿CÓMO?!"
@@ -1246,6 +1292,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0126",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 126,
         "lines": [
           "**Maxi Blanco:** No le des bola. Es nuevo."
@@ -1267,6 +1314,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0128",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 128,
         "lines": [
           "**Goblin:** ¡PUES QUE APRENDA!"
@@ -1288,6 +1336,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0130",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 130,
         "lines": [
           "**Papafrita:** Podemos decirle que estamos buscando comida para el prisionero. En la lista de entregas tendría que figurar."
@@ -1309,6 +1358,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0132",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 132,
         "lines": [
           "**Maxi Blanco:** Sí, pero dejame hablar a mí."
@@ -1330,6 +1380,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0134",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 134,
         "lines": [
           "**Papasito:** Pará, podemos preguntarle directamente qué entregas tiene pendientes."
@@ -1351,6 +1402,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0136",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 136,
         "lines": [
           "**Goblin:** ¡TENGO QUE LLEVAR COMIDA A LA HABITACIÓN DEL REY!"
@@ -1388,6 +1440,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0140",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 140,
         "lines": [
           "**Negro:** Bueno, gracias."
@@ -1409,6 +1462,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0142",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 142,
         "lines": [
           "**Goblin:** ¡¿GRACIAS POR QUÉ?!"
@@ -1430,6 +1484,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0144",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 144,
         "lines": [
           "**Maxi Blanco:** Porque nos acabás de ahorrar bastante trabajo."
@@ -1451,6 +1506,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0146",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 146,
         "lines": [
           "**Tomy:** El goblin se da cuenta de que está hablando demasiado."
@@ -1560,6 +1616,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0159",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 159,
         "lines": [
           "**Jhony:** Bueno, ahora sabemos dónde está."
@@ -1581,6 +1638,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0161",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 161,
         "lines": [
           "**Negro:** En la habitación del rey."
@@ -1602,6 +1660,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0163",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 163,
         "lines": [
           "**Papafrita:** Sí, pero todavía falta encontrar el ala donde está esa habitación."
@@ -1623,6 +1682,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0165",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 165,
         "lines": [
           "**Negro:** No puede ser tan complicado."
@@ -1644,6 +1704,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0167",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 167,
         "lines": [
           "**Maxi Blanco:** Dijiste lo mismo antes de perdernos en el bosque."
@@ -1665,6 +1726,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0169",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 169,
         "lines": [
           "**Negro:** Bueno, pero encontramos el castillo."
@@ -1686,6 +1748,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0171",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 171,
         "lines": [
           "**Maxi Blanco:** Después de recorrer medio mapa."
@@ -1707,6 +1770,7 @@ const document = {
       {
         "id": "c3.s2.step2.b0173",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 173,
         "lines": [
           "**Tomy:** La información les permite continuar hacia la parte habitada de la fortaleza."

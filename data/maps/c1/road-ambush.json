@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "c1.road-ambush",
+  "tileset": "forest",
+  "legend": {
+    ".": { "material": "grass", "elevation": 0, "blocked": false, "blocksSight": false },
+    "=": { "material": "road", "elevation": 0, "blocked": false, "blocksSight": false },
+    "T": { "material": "grass", "elevation": 0, "blocked": true, "blocksSight": true, "prop": "tree_big_01" },
+    "R": { "material": "grass", "elevation": 0, "blocked": true, "blocksSight": false, "prop": "rock_medium_01" },
+    "W": { "material": "road", "elevation": 0, "blocked": true, "blocksSight": true, "prop": "wagon_01" }
+  },
+  "rows": [
+    "T...===...T.",
+    "..T.===.....",
+    "....===..T..",
+    ".R..===.....",
+    "....=W=..R..",
+    "..T.===.....",
+    "....===...T.",
+    ".T..===.....",
+    "....===..T..",
+    "T...===....."
+  ]
+}

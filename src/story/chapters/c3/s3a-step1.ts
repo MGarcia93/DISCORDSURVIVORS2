@@ -128,6 +128,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, después de varias horas de viaje llegan a Thundertree. Es un pueblo abandonado, lleno de casas destruidas y árboles que crecieron por todos lados."
@@ -149,6 +150,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Negro:** Che, ¿y acá vive el druida?"
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0019",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Tomy:** Sí, Qelline les dijo que podían encontrar a Reidoth por esta zona."
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0021",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 21,
         "lines": [
           "**Solago:** ¿Y cómo lo encontramos?"
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0023",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 23,
         "lines": [
           "**Tomy:** Tienen que buscarlo."
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0025",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 25,
         "lines": [
           "**Negro:** ¿No lo puede encontrar Warrior? Si también es druida."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0027",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 27,
         "lines": [
           "**Warrior:** ¿Y qué tiene que ver, ura?"
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Solago:** Y... entre druidas se conocen."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0031",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 31,
         "lines": [
           "**Maxi Blanco:** Claro, Negro. Se juntan todos los jueves a fumar porro."
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0033",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 33,
         "lines": [
           "**Jhony:** JAJAJA, mirale los ojos a Warrior, boludo."
@@ -338,6 +348,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0035",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 35,
         "lines": [
           "**Warrior:** Eh, ura, no todos los druidas fuman."
@@ -359,6 +370,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0037",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 37,
         "lines": [
           "**Maxi Blanco:** Justo vos vas a decir eso."
@@ -380,6 +392,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0039",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 39,
         "lines": [
           "**Negro:** Che, Warrior, ¿y si lo rastreás por el olor?"
@@ -401,6 +414,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0041",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 41,
         "lines": [
           "**Warrior:** ¡¿Y CÓMO QUERÉS QUE SEPA A QUÉ HUELE, URA?!"
@@ -422,6 +436,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0043",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 43,
         "lines": [
           "**Tomy:** Bueno, ¿van a entrar al pueblo o se van a quedar hablando de porro?"
@@ -443,6 +458,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0045",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 45,
         "lines": [
           "**Negro:** Pará, Tomi. Estamos investigando."
@@ -512,6 +528,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Tomy:** En la entrada del pueblo hay un cartel que advierte sobre criaturas peligrosas y muertos vivientes."
@@ -533,6 +550,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0055",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 55,
         "lines": [
           "**Jhony:** ¿Qué criaturas?"
@@ -554,6 +572,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0057",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 57,
         "lines": [
           "**Tomy:** No especifica."
@@ -575,6 +594,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0059",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 59,
         "lines": [
           "**Solago:** ¿Y si le preguntamos al cartel?"
@@ -596,6 +616,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0061",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 61,
         "lines": [
           "**Maxi Blanco:** Dale, preguntale. Capaz algo inanimado te contesta."
@@ -617,6 +638,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0063",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 63,
         "lines": [
           "**Solago:** Claro, por ahí sabe qué criaturas hay."
@@ -638,6 +660,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0065",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 65,
         "lines": [
           "**Maxi Blanco:** Y sí, boludo. Si está acá hace años, las debe conocer a todas."
@@ -675,6 +698,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0069",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 69,
         "lines": [
           "**Solago:** Che, cartel, ¿qué criaturas hay acá?"
@@ -712,6 +736,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0073",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 73,
         "lines": [
           "**Solago:** ¿Hola?"
@@ -733,6 +758,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0075",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 75,
         "lines": [
           "**Maxi Blanco:** Pero pará, Solago. Capaz se está haciendo el duro porque no tiraste Persuasión."
@@ -754,6 +780,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0077",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 77,
         "lines": [
           "**Papasito:** Pero para eso estoy yo."
@@ -775,6 +802,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0079",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 79,
         "lines": [
           "**Solago:** Pará, que yo también puedo persuadir."
@@ -796,6 +824,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0081",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 81,
         "lines": [
           "**Negro:** ¡PERO ES UN CARTEL, PELOTUDO!"
@@ -817,6 +846,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0083",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 83,
         "lines": [
           "**Tomy:** ¡NO PUEDEN PERSUADIR A UN CARTEL DE MADERA!"
@@ -838,6 +868,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0085",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 85,
         "lines": [
           "**Solago:** Bueno, capaz está encantado."
@@ -859,6 +890,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0087",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 87,
         "lines": [
           "**Maxi Blanco:** Tomi, dejalo tirar. Quiero ver qué pasa."
@@ -880,6 +912,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0089",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 89,
         "lines": [
           "**Tomy:** Bueno, dale, Solago. Tirá Persuasión."
@@ -901,6 +934,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0091",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 91,
         "lines": [
           "**Solago:** ¡VISTE! ¡YO SABÍA QUE SE PODÍA!"
@@ -922,6 +956,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0093",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 93,
         "lines": [
           "**Negro:** ¡PERO QUÉ VAS A PERSUADIR, PELOTUDO!"
@@ -959,6 +994,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0097",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 97,
         "lines": [
           "**Solago:** ¿Y? ¿Qué pasa?"
@@ -980,6 +1016,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0099",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 99,
         "lines": [
           "**Tomy:** Nada. El cartel sigue siendo un cartel."
@@ -1001,6 +1038,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0101",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 101,
         "lines": [
           "**Maxi Blanco:** JAJAJAJA, ¡LO HIZO TIRAR AL PEDO!"
@@ -1022,6 +1060,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0103",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 103,
         "lines": [
           "**Solago:** Pero ¿cuánto saqué?"
@@ -1043,6 +1082,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0105",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 105,
         "lines": [
           "**Tomy:** No importa, Solago. ¡ES UN PEDAZO DE MADERA!"
@@ -1064,6 +1104,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0107",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 107,
         "lines": [
           "**Papasito:** Bueno, por lo menos lo intentó."
@@ -1133,6 +1174,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0115",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 115,
         "lines": [
           "**Tomy:** Mientras avanzan, escuchan un crujido entre los arbustos. Varias ramas comienzan a moverse."
@@ -1154,6 +1196,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0117",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 117,
         "lines": [
           "**Warrior:** Ura, esas plantas están vivas."
@@ -1175,6 +1218,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0119",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 119,
         "lines": [
           "**Negro:** Bueno, Warrior, hablales. Son de tu clase."
@@ -1196,6 +1240,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0121",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 121,
         "lines": [
           "**Warrior:** ¡NO FUNCIONA ASÍ, URA!"
@@ -1217,6 +1262,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0123",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 123,
         "lines": [
           "**Solago:** Capaz son druidas transformados."
@@ -1238,6 +1284,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0125",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 125,
         "lines": [
           "**Tomy:** No, Solago. Son unas criaturas hechas de ramas y espinas que empiezan a acercarse."
@@ -1259,6 +1306,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0127",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 127,
         "lines": [
           "**Jhony:** Bueno, cagamos a trompadas a los arbustos."
@@ -1280,6 +1328,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0129",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 129,
         "lines": [
           "**Negro:** Che, pero capaz Warrior los puede convencer de que somos amigos."
@@ -1301,6 +1350,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0131",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 131,
         "lines": [
           "**Maxi Blanco:** Dale, Warrior. Sacá el carnet de druida."
@@ -1322,6 +1372,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0133",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 133,
         "lines": [
           "**Tomy:** ¡BUENO, TIREN INICIATIVA!"
@@ -1535,6 +1586,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0159",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 159,
         "lines": [
           "**Negro:** Che, ¿estás fumigando las plantas con más plantas?"
@@ -1556,6 +1608,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0161",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 161,
         "lines": [
           "**Warrior:** Son hongos, ura."
@@ -1577,6 +1630,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0163",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 163,
         "lines": [
           "**Jhony:** JAJAJA, las está haciendo fumar a la fuerza."
@@ -1614,6 +1668,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0167",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 167,
         "lines": [
           "**Papafrita:** ¡LOS VOY A HACER MIERDA!"
@@ -1635,6 +1690,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0169",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 169,
         "lines": [
           "**Maxi Blanco:** Pará, son cuatro arbustos, no River."
@@ -1672,6 +1728,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0173",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 173,
         "lines": [
           "**Solago:** ¡JA! ¡NO ME PUDO PEGAR EL ÁRBOL!"
@@ -1693,6 +1750,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0175",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 175,
         "lines": [
           "**Jhony:** ¡ES UNA RAMA, PELOTUDO!"
@@ -1730,6 +1788,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0179",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 179,
         "lines": [
           "**Tomy:** Papasito inspira a sus compañeros."
@@ -1751,6 +1810,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0181",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 181,
         "lines": [
           "**Negro:** Che, ¿y qué tocó?"
@@ -1772,6 +1832,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0183",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 183,
         "lines": [
           "**Maxi Blanco:** No sé, pero parece que funciona."
@@ -1793,6 +1854,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0185",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 185,
         "lines": [
           "**Papasito:** ¡Callate la boca!"
@@ -1830,6 +1892,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0189",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 189,
         "lines": [
           "**Negro:** Che, ¿no podés prender fuego todo el pueblo y listo?"
@@ -1851,6 +1914,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0191",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 191,
         "lines": [
           "**Maxi Blanco:** Sí, Negro. Y al druida también."
@@ -1872,6 +1936,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0193",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 193,
         "lines": [
           "**Negro:** Bueno, a ese lo buscamos después."
@@ -1909,6 +1974,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0197",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 197,
         "lines": [
           "**Jhony:** ¡¿CÓMO ERRÁS A UN ARBUSTO, BOLUDO?!"
@@ -1930,6 +1996,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0199",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 199,
         "lines": [
           "**Negro:** ¡PERO SE MUEVE, LA CONCHA DE TU MADRE!"
@@ -1999,6 +2066,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0207",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 207,
         "lines": [
           "**Tomy:** Bueno, lograron derrotar a las criaturas. El camino hacia el interior del pueblo queda despejado."
@@ -2020,6 +2088,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0209",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 209,
         "lines": [
           "**Negro:** Che, ¿por lo menos dan experiencia esas mierdas?"
@@ -2041,6 +2110,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0211",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 211,
         "lines": [
           "**Tomy:** Sí, Negro."
@@ -2062,6 +2132,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0213",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 213,
         "lines": [
           "**Negro:** Ah, bueno. Entonces valió la pena."
@@ -2083,6 +2154,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0215",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 215,
         "lines": [
           "**Solago:** Che, Warrior, ¿no podés revivirlas?"
@@ -2104,6 +2176,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0217",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 217,
         "lines": [
           "**Warrior:** ¿Para qué, ura?"
@@ -2125,6 +2198,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0219",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 219,
         "lines": [
           "**Solago:** Y... para que nos ayuden a buscar al otro druida."
@@ -2146,6 +2220,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0221",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 221,
         "lines": [
           "**Maxi Blanco:** Sí, Solago. Revivamos a los cuatro bichos que nos querían matar."
@@ -2167,6 +2242,7 @@ const document = {
       {
         "id": "c3.s3a.step1.b0223",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 223,
         "lines": [
           "**Jhony:** Dale, sigamos antes de que aparezcan más plantas."

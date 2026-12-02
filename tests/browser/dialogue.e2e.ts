@@ -119,7 +119,7 @@ test('keeps the portrait slot inside the narrow layout', async ({ page }) => {
   expect(observed.size).toBeLessThanOrEqual(160);
   expect(observed.backdrop?.[0]).toBeGreaterThan(0);
   expect(observed.backdrop?.[1]).toBeGreaterThan(0);
-  expect(observed.expression).toBe('confused');
+  expect(observed.expression).toBe('neutral');
 });
 
 test('docks the same window without a stage when the presentation is stage', async ({ page }) => {
@@ -172,7 +172,7 @@ test('keeps every cast member in the same slot and mirrors the right half', asyn
       speaking: (node as HTMLElement).dataset.speaking,
     }));
     const first = read();
-    screen.present({ ...view, line: { ...view.line, speakerId: 'd', speakerLabel: 'Papasito', text: 'JAJAJA, qué grande.' } });
+    screen.present({ ...view, line: { ...view.line, speakerId: 'd', speakerLabel: 'Papasito', text: 'JAJAJA, qué grande.', expression: 'laughing' } });
     const last = read();
     const mirroredExpression = root.querySelector('[data-speaking="true"]')?.getAttribute('data-expression') ?? null;
     screen.dispose();
@@ -181,11 +181,11 @@ test('keeps every cast member in the same slot and mirrors the right half', asyn
   expect(observed.first.map((entry) => entry.label)).toEqual(['Negro', 'Jhony', 'Papafrita', 'Papasito']);
   expect(observed.last.map((entry) => entry.label)).toEqual(['Negro', 'Jhony', 'Papafrita', 'Papasito']);
   expect(observed.first.map((entry) => entry.facing)).toEqual(['right', 'right', 'left', 'left']);
-  expect(observed.last.map((entry) => entry.facing)).toEqual(['right', 'right', 'left', 'left']);
+  expect(observed.last.map((entry) => entry.facing)).toEqual(['right', 'right', 'left', 'right']);
   expect(observed.first.map((entry) => entry.speaking)).toEqual(['true', 'false', 'false', 'false']);
   expect(observed.last.map((entry) => entry.speaking)).toEqual(['false', 'false', 'false', 'true']);
-  // A mirrored laughing face would reverse the baked lettering, so it grins instead.
-  expect(observed.mirroredExpression).toBe('smug');
+  // Preserve the authored laughter without reversing the baked lettering.
+  expect(observed.mirroredExpression).toBe('laughing');
 });
 
 test('crops the cinematic portrait frame for the expression the line carries', async ({ page }) => {
@@ -194,7 +194,7 @@ test('crops the cinematic portrait frame for the expression the line carries', a
     const screenPath = '/narrative/dialogueScreen.ts';
     const screenModule = await import(screenPath);
     const view = { sceneId: 'probe.scene', title: 'Probe', phase: 'active', oneShot: false,
-      line: { id: 'probe.line', speakerId: 'probe.negro', speakerLabel: 'Negro', text: 'JAJAJA, bueno, arrancá.' },
+      line: { id: 'probe.line', speakerId: 'probe.negro', speakerLabel: 'Negro', text: 'JAJAJA, bueno, arrancá.', expression: 'thinking' },
       choice: null, selection: null };
     const host = document.createElement('div');
     document.body.append(host);
@@ -220,9 +220,9 @@ test('crops the cinematic portrait frame for the expression the line carries', a
     return { ...result, withoutSheet };
   });
   expect(observed.character).toBe('negro');
-  expect(observed.expression).toBe('laughing');
+  expect(observed.expression).toBe('thinking');
   expect(observed.image).toContain('cinematic/negro');
   expect(observed.square).toBe(true);
-  expect(observed.position).toBe(`-${observed.size}px -${observed.size}px`);
+  expect(observed.position).toBe(`-${3 * observed.size}px -${observed.size}px`);
   expect(observed.withoutSheet).toBe(0);
 });

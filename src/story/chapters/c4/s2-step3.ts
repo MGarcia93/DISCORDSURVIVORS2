@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Borrador — pendiente de revisión."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Entran en una caverna que antiguamente se utilizaba para fundir minerales. Hay hornos apagados, un canal de agua casi seco y una rueda enorme que lleva siglos sin funcionar."
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0019",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 19,
         "lines": [
           "**Jhony:** Ahí está la mierda que vimos antes."
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0021",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 21,
         "lines": [
           "**Tomy:** Cuando se acercan distinguen una calavera humana envuelta en fuego. No tiene cuerpo y está flotando sobre varios cadáveres."
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0023",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 23,
         "lines": [
           "**Negro:** Bueno, por lo menos esta no necesita levantarse del suelo."
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0025",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 25,
         "lines": [
           "**Papafrita:** Pará, eso es una calavera llameante. Es bastante peligrosa."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0027",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 27,
         "lines": [
           "**Maxi Blanco:** ¿Más peligrosa que los esqueletos anteriores?"
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0029",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 29,
         "lines": [
           "**Papafrita:** Bastante. Puede lanzar conjuros."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0031",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 31,
         "lines": [
           "**Jhony:** ¡LA CONCHA DE SU MADRE!"
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0033",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 33,
         "lines": [
           "**Tomy:** La calavera gira lentamente hacia ustedes. Sus ojos brillan y escuchan una voz que resuena por toda la fundición."
@@ -338,6 +348,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0035",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 35,
         "lines": [
           "**Calavera llameante:** Intrusos. La fundición está prohibida. Abandonen las instalaciones."
@@ -359,6 +370,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0037",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 37,
         "lines": [
           "**Solago:** Pará, ¿podemos hablar con ella?"
@@ -380,6 +392,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0039",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 39,
         "lines": [
           "**Tomy:** Podés intentarlo."
@@ -401,6 +414,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0041",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 41,
         "lines": [
           "**Solago:** ¡Somos aventureros autorizados! ¡Venimos a investigar lo que está pasando acá!"
@@ -422,6 +436,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0043",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 43,
         "lines": [
           "**Calavera llameante:** Autorización no reconocida."
@@ -443,6 +458,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0045",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 45,
         "lines": [
           "**Solago:** ¡Pero no me pediste ninguna credencial!"
@@ -464,6 +480,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0047",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 47,
         "lines": [
           "**Calavera llameante:** Intrusos detectados. Procediendo a eliminarlos."
@@ -485,6 +502,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0049",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 49,
         "lines": [
           "**Maxi Blanco:** Bueno, Solago. Te atendió el sistema automático."
@@ -522,6 +540,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Tomy:** La calavera lanza un destello de fuego verde y los cadáveres se levantan. Son zombis."
@@ -543,6 +562,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0055",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 55,
         "lines": [
           "**Jhony:** ¡BUENO, LISTO, ROMPÁMOSLES TODO!"
@@ -564,6 +584,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0057",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 57,
         "lines": [
           "**Tomy:** Tiren iniciativa."
@@ -649,6 +670,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0067",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 67,
         "lines": [
           "**Tipo:** Combate por turnos, estilo Darkest Dungeon."
@@ -838,6 +860,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0090",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 90,
         "lines": [
           "**Adaptación:** La capacidad de regeneración de la calavera llameante del D&D original no se utilizará en este encuentro. Al derrotarla, queda eliminada definitivamente para evitar un combate repetido sin propósito."
@@ -939,6 +962,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0102",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 102,
         "lines": [
           "**Tomy:** La calavera lanza una bola de fuego que alcanza a varios de ustedes."
@@ -960,6 +984,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0104",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 104,
         "lines": [
           "**Jhony:** ¡AAAAH, LA CONCHA DE TU MADRE!"
@@ -981,6 +1006,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0106",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 106,
         "lines": [
           "**Negro:** ¡¿PERO CUÁNTO DAÑO HACE ESA MIERDA?!"
@@ -1002,6 +1028,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0108",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 108,
         "lines": [
           "**Maxi Blanco:** Che, Tomy, ¿no está un poquito fuerte para ser una cabeza?"
@@ -1023,6 +1050,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0110",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 110,
         "lines": [
           "**Tomy:** JAJAJA, y bueno, les habían avisado que era peligrosa."
@@ -1044,6 +1072,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0112",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 112,
         "lines": [
           "**Papafrita:** ¡HAY QUE BAJARLA ANTES DE QUE TIRE OTRA!"
@@ -1113,6 +1142,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0120",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 120,
         "lines": [
           "**Solago:** ¡POR MI JURAMENTO DE DEVOCIÓN!"
@@ -1134,6 +1164,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0122",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 122,
         "lines": [
           "**Maxi Blanco:** Bien, Solago, pero acordate de que el que tira bolas de fuego es el de atrás."
@@ -1155,6 +1186,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0124",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 124,
         "lines": [
           "**Solago:** ¡YA SÉ, PERO TENGO ESTE ADELANTE!"
@@ -1224,6 +1256,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0132",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 132,
         "lines": [
           "**Maxi Blanco:** Bueno, se terminó el soporte técnico."
@@ -1245,6 +1278,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0134",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 134,
         "lines": [
           "**Jhony:** ¡POR FIN, LA CONCHA DE SU MADRE!"
@@ -1314,6 +1348,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0142",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 142,
         "lines": [
           "**Tomy:** Bueno, derrotaron a la calavera y a los zombis. Los hornos siguen apagados y la rueda de agua permanece inmóvil."
@@ -1335,6 +1370,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0144",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 144,
         "lines": [
           "**Papafrita:** Lo raro es que esa calavera parecía estar defendiendo el lugar."
@@ -1356,6 +1392,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0146",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 146,
         "lines": [
           "**Papasito:** Sí. No habló de la Araña Negra en ningún momento."
@@ -1377,6 +1414,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0148",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 148,
         "lines": [
           "**Tomy:** Si examinan los restos de la fundición, descubren símbolos de protección utilizados por los antiguos magos que trabajaban con los enanos y los gnomos."
@@ -1398,6 +1436,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0150",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 150,
         "lines": [
           "**Papafrita:** Entonces era uno de sus guardianes."
@@ -1419,6 +1458,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0152",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 152,
         "lines": [
           "**Tomy:** Exactamente. La calavera llevaba siglos protegiendo la fundición y atacando a cualquiera que entrara sin autorización."
@@ -1440,6 +1480,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0154",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 154,
         "lines": [
           "**Negro:** O sea que nos cagamos a trompadas con el seguridad de la mina."
@@ -1461,6 +1502,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0156",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 156,
         "lines": [
           "**Maxi Blanco:** Sí. Y parece que Nezznar tampoco consiguió convencerlo de que lo dejara pasar."
@@ -1482,6 +1524,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0158",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 158,
         "lines": [
           "**Tomy:** Por lo que pudieron observar, es una posibilidad bastante razonable."
@@ -1551,6 +1594,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0166",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 166,
         "lines": [
           "**Tomy:** Al salir de la sala encuentran una galería construida con más cuidado que los túneles anteriores. Hay columnas decoradas con símbolos mágicos y restos de antiguas inscripciones."
@@ -1572,6 +1616,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0168",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 168,
         "lines": [
           "**Papafrita:** Esto ya no parece una zona de minería común."
@@ -1593,6 +1638,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0170",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 170,
         "lines": [
           "**Tomy:** No. Por las inscripciones, están acercándose a las instalaciones donde los magos trabajaban con los minerales encantados."
@@ -1614,6 +1660,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0172",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 172,
         "lines": [
           "**Papasito:** Entonces la Forja de los Hechizos tiene que estar cerca."
@@ -1635,6 +1682,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0174",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 174,
         "lines": [
           "**Tomy:** Posiblemente. Pero todavía quedan varias habitaciones por explorar."
@@ -1688,6 +1736,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0180",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 180,
         "lines": [
           "**Jhony:** ¿Escucharon eso?"
@@ -1709,6 +1758,7 @@ const document = {
       {
         "id": "c4.s2.step3.b0182",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 182,
         "lines": [
           "**Tomy:** Sí. No parece venir de una persona viva."

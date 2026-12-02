@@ -32,7 +32,8 @@ export async function loadFirstDeathScene(): Promise<NarrativeScene> {
         text = block.lines.join('\n').replace(/^\*|\*$/g, '');
       } else continue;
       cast.set(speaker.id, speaker);
-      steps.push({ kind: 'line', id: block.id, speakerId: speaker.id, text });
+      steps.push({ kind: 'line', id: block.id, speakerId: speaker.id, text,
+        ...(block.expression === undefined ? {} : { expression: block.expression }) });
     }
   }
   return { schemaVersion: 1, id: document.id, title: document.title, oneShot: true, cast: [...cast.values()], steps };

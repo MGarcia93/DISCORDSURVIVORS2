@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Versión corregida — pendiente de revisión."
@@ -149,6 +150,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0017",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 17,
         "lines": [
           "**Tomy:** Bueno, entran por el túnel que encontraron. Después de unos metros llegan a una caverna bastante amplia. Está fría, hay humedad en las paredes y se escucha un ruido profundo que se repite cada tanto."
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0019",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 19,
         "lines": [
           "**Negro:** ¿Ese es el ruido que escuchábamos afuera?"
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0021",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 21,
         "lines": [
           "**Tomy:** Sí. Parece el sonido de unas olas, pero mucho más fuerte."
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0023",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 23,
         "lines": [
           "**Jhony:** ¿Hay agua?"
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0025",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 25,
         "lines": [
           "**Tomy:** Acá no ven ninguna."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0027",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 27,
         "lines": [
           "**Solago:** Capaz hay un mar abajo de la montaña."
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0029",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 29,
         "lines": [
           "**Papafrita:** Puede haber una caverna subterránea con agua."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0031",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 31,
         "lines": [
           "**Solago:** Bueno, eso dije."
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0033",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 33,
         "lines": [
           "**Maxi Blanco:** No, vos dijiste que había un mar abajo de la montaña."
@@ -338,6 +348,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0035",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 35,
         "lines": [
           "**Solago:** ¡Y BUENO, AGUA!"
@@ -359,6 +370,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0037",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 37,
         "lines": [
           "**Tomy:** Mientras avanzan, ven restos de un campamento detrás de una columna de piedra."
@@ -380,6 +392,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0039",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 39,
         "lines": [
           "**Papasito:** ¿Un campamento?"
@@ -401,6 +414,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0041",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 41,
         "lines": [
           "**Tomy:** Sí. Hay tres lugares para dormir, algunas provisiones y herramientas de minería. Parece que alguien tuvo que abandonar todo bastante rápido."
@@ -422,6 +436,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0043",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 43,
         "lines": [
           "**Jhony:** ¿Hay alguien todavía?"
@@ -443,6 +458,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0045",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 45,
         "lines": [
           "**Tomy:** No ven a nadie moviéndose."
@@ -512,6 +528,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Tomy:** Cerca de uno de los lugares para dormir encuentran el cuerpo de un enano. Hay señales de violencia en el campamento."
@@ -533,6 +550,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0055",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 55,
         "lines": [
           "**Papasito:** Uh... ¿podemos identificarlo?"
@@ -554,6 +572,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0057",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 57,
         "lines": [
           "**Tomy:** Sí. Por sus pertenencias, descubren que es Tharden Rockseeker, uno de los hermanos de Gundren."
@@ -575,6 +594,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0059",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 59,
         "lines": [
           "**Jhony:** ¡LA PUTA MADRE! ¿Lo mataron acá?"
@@ -596,6 +616,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0061",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 61,
         "lines": [
           "**Tomy:** Eso parece."
@@ -617,6 +638,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0063",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 63,
         "lines": [
           "**Papafrita:** Entonces los hermanos encontraron la mina, pero alguien llegó después."
@@ -638,6 +660,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0065",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 65,
         "lines": [
           "**Negro:** Y parece que no vino a pedir indicaciones."
@@ -659,6 +682,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0067",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 67,
         "lines": [
           "**Solago:** Pará, ¿y no eran tres hermanos?"
@@ -680,6 +704,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0069",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 69,
         "lines": [
           "**Tomy:** Sí. Gundren, Tharden y Nundro."
@@ -701,6 +726,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0071",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 71,
         "lines": [
           "**Solago:** ¿Y Nundro?"
@@ -722,6 +748,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0073",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 73,
         "lines": [
           "**Tomy:** No lo ven por acá."
@@ -743,6 +770,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0075",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 75,
         "lines": [
           "**Maxi Blanco:** Bueno, entonces más vale que encontremos al otro antes de que termine igual."
@@ -764,6 +792,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0077",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 77,
         "lines": [
           "**Papasito:** Sí, pobre hombre. Ojalá todavía esté vivo."
@@ -785,6 +814,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0079",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 79,
         "lines": [
           "**Jhony:** Bueno, vamos a buscarlo. No nos podemos quedar acá mirando."
@@ -854,6 +884,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0087",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 87,
         "lines": [
           "**Tomy:** Entre sus pertenencias encuentran unas botas que todavía conservan magia. Son unas botas de paso y salto."
@@ -875,6 +906,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0089",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 89,
         "lines": [
           "**Papafrita:** Esas nos pueden servir para movernos por las partes derrumbadas de la mina."
@@ -912,6 +944,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0093",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 93,
         "lines": [
           "**Solago:** ¿Y no deberíamos guardárselas a Gundren?"
@@ -933,6 +966,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0095",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 95,
         "lines": [
           "**Papasito:** Podemos llevárselas si volvemos a verlo."
@@ -970,6 +1004,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0099",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 99,
         "lines": [
           "**Solago:** ¿Y no deberíamos guardárselas a Nundro?"
@@ -991,6 +1026,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0101",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 101,
         "lines": [
           "**Papasito:** Primero tenemos que encontrarlo."
@@ -1028,6 +1064,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0105",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 105,
         "lines": [
           "**Maxi Blanco:** Sí, pero primero estaría bueno salir vivos de acá."
@@ -1049,6 +1086,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0107",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 107,
         "lines": [
           "**Negro:** Detalle importante."
@@ -1070,6 +1108,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0109",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 109,
         "lines": [
           "**Tomy:** Bueno, pueden guardarlas con el resto del equipo y continuar."
@@ -1155,6 +1194,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0119",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 119,
         "lines": [
           "**Tomy:** En el otro extremo hay un pozo bastante profundo, formado por un derrumbe. Una cuerda está atada a una roca y baja hasta el fondo."
@@ -1176,6 +1216,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0121",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 121,
         "lines": [
           "**Negro:** ¿Y tenemos que bajar por ahí?"
@@ -1197,6 +1238,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0123",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 123,
         "lines": [
           "**Tomy:** Parece ser el único acceso desde esta caverna hacia los túneles interiores."
@@ -1218,6 +1260,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0125",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 125,
         "lines": [
           "**Papafrita:** Bueno, por lo menos dejaron una cuerda."
@@ -1239,6 +1282,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0127",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 127,
         "lines": [
           "**Jhony:** ¿Y es segura?"
@@ -1260,6 +1304,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0129",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 129,
         "lines": [
           "**Tomy:** Pueden revisarla."
@@ -1281,6 +1326,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0131",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 131,
         "lines": [
           "**Solago:** Pará, capaz es una trampa."
@@ -1302,6 +1348,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0133",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 133,
         "lines": [
           "**Negro:** ¿Qué parte sería la trampa?"
@@ -1323,6 +1370,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0135",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 135,
         "lines": [
           "**Solago:** Y... que te hagan bajar y después te corten la cuerda."
@@ -1344,6 +1392,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0137",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 137,
         "lines": [
           "**Maxi Blanco:** Bueno, no se la cortes a nadie y estamos."
@@ -1365,6 +1414,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0139",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 139,
         "lines": [
           "**Solago:** ¡YO NO LA VOY A CORTAR!"
@@ -1386,6 +1436,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0141",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 141,
         "lines": [
           "**Negro:** Entonces ya resolvimos el problema."
@@ -1407,6 +1458,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0143",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 143,
         "lines": [
           "**Tomy:** La cuerda parece estar en condiciones. Desde abajo ven que el túnel continúa hacia varias galerías excavadas en la roca."
@@ -1428,6 +1480,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0145",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 145,
         "lines": [
           "**Papafrita:** Bueno, bajemos con cuidado."
@@ -1449,6 +1502,7 @@ const document = {
       {
         "id": "c4.s1.step1.b0147",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 147,
         "lines": [
           "**Tomy:** Descienden y empiezan a internarse en las antiguas galerías de la mina."

@@ -96,6 +96,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0011",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 11,
         "lines": [
           "**Tomy:** Los guardias de esta parte están mejor equipados que los anteriores."
@@ -117,6 +118,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0013",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 13,
         "lines": [
           "**Jhony:** Estos ya parecen más serios."
@@ -138,6 +140,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Papafrita:** Sí, son hobgoblins. Probablemente sean parte de la guardia personal."
@@ -159,6 +162,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Negro:** Bueno, podemos decir que venimos a ver al rey."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0021",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 21,
         "lines": [
           "**Maxi Blanco:** ¿Otra vez?"
@@ -217,6 +222,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0023",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 23,
         "lines": [
           "**Negro:** Nos funcionó antes."
@@ -238,6 +244,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0025",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 25,
         "lines": [
           "**Jhony:** Hasta que deje de funcionar."
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0029",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 29,
         "lines": [
           "**Maxi Blanco:** ¿Y si nos preguntan de parte de quién?"
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0031",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 31,
         "lines": [
           "**Negro:** Bueno, primero probemos."
@@ -333,6 +342,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0035",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 35,
         "lines": [
           "**Solago:** Yo puedo hablar con ellos."
@@ -354,6 +364,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0037",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 37,
         "lines": [
           "**Maxi Blanco:** ¿Qué les vas a decir?"
@@ -375,6 +386,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0039",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 39,
         "lines": [
           "**Solago:** Que venimos del otro lado del castillo."
@@ -396,6 +408,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0041",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 41,
         "lines": [
           "**Negro:** Bueno, no sería mentira."
@@ -417,6 +430,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0043",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 43,
         "lines": [
           "**Papafrita:** El problema no es de dónde venimos. Es por qué nos dejarían pasar."
@@ -438,6 +452,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0045",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 45,
         "lines": [
           "**Solago:** Ah. Eso todavía no lo pensé."
@@ -459,6 +474,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0047",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 47,
         "lines": [
           "**Jhony:** Bueno, pensalo antes de ir."
@@ -512,6 +528,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0053",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 53,
         "lines": [
           "**Capitán:** ¡ALTO! ¡NADIE VE AL REY SIN AUTORIZACIÓN!"
@@ -533,6 +550,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0055",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Maxi Blanco:** Tenemos un mensaje importante sobre el prisionero."
@@ -554,6 +572,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0057",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 57,
         "lines": [
           "**Capitán:** ¡DÍGANMELO A MÍ!"
@@ -575,6 +594,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0059",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 59,
         "lines": [
           "**Maxi Blanco:** No podemos. Nos dijeron que era exclusivamente para Grol."
@@ -596,6 +616,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0061",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 61,
         "lines": [
           "**Capitán:** ¡YO SOY EL CAPITÁN DE SU GUARDIA!"
@@ -617,6 +638,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0063",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 63,
         "lines": [
           "**Maxi Blanco:** Bueno, entonces sabrás que no corresponde divulgar información confidencial."
@@ -638,6 +660,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0065",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 65,
         "lines": [
           "**Negro:** JAJAJA, le estás dando una capacitación."
@@ -659,6 +682,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0067",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 67,
         "lines": [
           "**Capitán:** ¡NO ME INTERESA SU CAPACITACIÓN!"
@@ -680,6 +704,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0069",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 69,
         "lines": [
           "**Tomy:** El capitán no les cree del todo. Pueden intentar convencerlo o cambiar de estrategia."
@@ -717,6 +742,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0073",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 73,
         "lines": [
           "**A. Engaño:** sostener la historia de los mensajeros."
@@ -738,6 +764,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0075",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 75,
         "lines": [
           "**B. Soborno:** intentar comprar el acceso."
@@ -759,6 +786,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0077",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 77,
         "lines": [
           "**C. Sigilo:** rodear a los guardias por un paso secundario."
@@ -780,6 +808,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0079",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 79,
         "lines": [
           "**D. Combate:** enfrentarse al capitán y sus soldados."
@@ -817,6 +846,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0083",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 83,
         "lines": [
           "**Capitán:** ¡VEINTE MONEDAS!"
@@ -838,6 +868,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0085",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 85,
         "lines": [
           "**Jhony:** ¿Veinte por dejarnos pasar?"
@@ -859,6 +890,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0087",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 87,
         "lines": [
           "**Capitán:** ¡SÍ!"
@@ -880,6 +912,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0089",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 89,
         "lines": [
           "**Papasito:** ¿Y quién se entera de que nos dejaste pasar?"
@@ -901,6 +934,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0091",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 91,
         "lines": [
           "**Capitán:** ¡NADIE!"
@@ -922,6 +956,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0093",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 93,
         "lines": [
           "**Papasito:** Entonces tampoco nadie se entera si te doy cinco."
@@ -943,6 +978,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0095",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 95,
         "lines": [
           "**Capitán:** ¡QUINCE!"
@@ -964,6 +1000,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0097",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 97,
         "lines": [
           "**Papasito:** Seis."
@@ -985,6 +1022,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0099",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 99,
         "lines": [
           "**Capitán:** ¡DIEZ!"
@@ -1006,6 +1044,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0101",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 101,
         "lines": [
           "**Papasito:** Siete, y dejamos de molestarte."
@@ -1027,6 +1066,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0103",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 103,
         "lines": [
           "**Capitán:** ... Está bien."
@@ -1048,6 +1088,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0105",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 105,
         "lines": [
           "**Negro:** ¿Lo acabás de bajar de veinte a siete?"
@@ -1069,6 +1110,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0107",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 107,
         "lines": [
           "**Papasito:** Y todavía me parece caro."
@@ -1090,6 +1132,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0109",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 109,
         "lines": [
           "**Maxi Blanco:** JAJAJA, en cualquier momento nos paga él para que pasemos."
@@ -1159,6 +1202,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0117",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 117,
         "lines": [
           "**Tomy:** Escuchan una discusión detrás de la puerta."
@@ -1180,6 +1224,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0119",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 119,
         "lines": [
           "**Voz grave:** ¡NO VOY A ENTREGAR AL ENANO HASTA QUE ME PAGUEN!"
@@ -1201,6 +1246,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0121",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 121,
         "lines": [
           "**Otra voz:** La Araña Negra ya hizo su oferta."
@@ -1222,6 +1268,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0123",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 123,
         "lines": [
           "**Voz grave:** ¡ENTONCES QUE VENGA A BUSCARLO!"
@@ -1243,6 +1290,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0125",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 125,
         "lines": [
           "**Jhony:** Bueno, ahí lo tenemos."
@@ -1264,6 +1312,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0127",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 127,
         "lines": [
           "**Papafrita:** Y hay alguien más hablando con él."
@@ -1285,6 +1334,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0129",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 129,
         "lines": [
           "**Maxi Blanco:** Capaz podemos aprovechar que están discutiendo."
@@ -1306,6 +1356,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0131",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 131,
         "lines": [
           "**Negro:** O esperamos a que se maten entre ellos."
@@ -1327,6 +1378,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0133",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 133,
         "lines": [
           "**Tomy:** Por lo que escuchan, están negociando. No parece que estén peleando físicamente."
@@ -1348,6 +1400,7 @@ const document = {
       {
         "id": "c3.s2.step4.b0135",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 135,
         "lines": [
           "**Negro:** Bueno, capaz se pudre."

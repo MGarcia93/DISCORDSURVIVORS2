@@ -79,6 +79,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0009",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 9,
         "lines": [
@@ -100,6 +101,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0011",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 11,
         "lines": [
@@ -121,6 +123,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0013",
+        "expression": "surprised",
         "kind": "dialogue",
         "startLine": 13,
         "lines": [
@@ -142,6 +145,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0015",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 15,
         "lines": [
@@ -163,6 +167,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0017",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 17,
         "lines": [
@@ -184,6 +189,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0019",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 19,
         "lines": [
@@ -205,6 +211,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0021",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 21,
         "lines": [
@@ -274,6 +281,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0029",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 29,
         "lines": [
@@ -295,6 +303,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0031",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 31,
         "lines": [
@@ -316,6 +325,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0033",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 33,
         "lines": [
@@ -337,6 +347,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0035",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 35,
         "lines": [
@@ -390,6 +401,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0041",
+        "expression": "surprised",
         "kind": "dialogue",
         "startLine": 41,
         "lines": [
@@ -411,6 +423,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0043",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 43,
         "lines": [
@@ -432,6 +445,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0045",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 45,
         "lines": [
@@ -453,6 +467,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0047",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 47,
         "lines": [
@@ -474,6 +489,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0049",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 49,
         "lines": [
@@ -495,6 +511,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0051",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 51,
         "lines": [
@@ -516,6 +533,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0053",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 53,
         "lines": [
@@ -585,6 +603,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0061",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 61,
         "lines": [
@@ -606,6 +625,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0063",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 63,
         "lines": [
@@ -627,6 +647,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0065",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 65,
         "lines": [
@@ -648,6 +669,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0067",
+        "expression": "confused",
         "kind": "dialogue",
         "startLine": 67,
         "lines": [
@@ -669,6 +691,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0069",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 69,
         "lines": [
@@ -690,6 +713,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0071",
+        "expression": "surprised",
         "kind": "dialogue",
         "startLine": 71,
         "lines": [
@@ -711,6 +735,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0073",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 73,
         "lines": [
@@ -732,6 +757,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0075",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 75,
         "lines": [
@@ -769,6 +795,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0079",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 79,
         "lines": [
@@ -790,6 +817,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0081",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 81,
         "lines": [
@@ -811,6 +839,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0083",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 83,
         "lines": [
@@ -832,6 +861,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0085",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 85,
         "lines": [
@@ -869,6 +899,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0089",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 89,
         "lines": [
@@ -890,6 +921,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0091",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 91,
         "lines": [
@@ -911,6 +943,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0093",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 93,
         "lines": [
@@ -932,6 +965,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0095",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 95,
         "lines": [
@@ -953,6 +987,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0097",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 97,
         "lines": [
@@ -974,6 +1009,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0099",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 99,
         "lines": [
@@ -995,6 +1031,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0101",
+        "expression": "confused",
         "kind": "dialogue",
         "startLine": 101,
         "lines": [
@@ -1016,6 +1053,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0103",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 103,
         "lines": [
@@ -1053,6 +1091,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0107",
+        "expression": "surprised",
         "kind": "dialogue",
         "startLine": 107,
         "lines": [
@@ -1074,6 +1113,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0109",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 109,
         "lines": [
@@ -1095,6 +1135,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0111",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 111,
         "lines": [
@@ -1116,6 +1157,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0113",
+        "expression": "laughing",
         "kind": "dialogue",
         "startLine": 113,
         "lines": [
@@ -1137,6 +1179,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0115",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 115,
         "lines": [
@@ -1158,6 +1201,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0117",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 117,
         "lines": [
@@ -1179,6 +1223,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0119",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 119,
         "lines": [
@@ -1200,6 +1245,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0121",
+        "expression": "uncomfortable",
         "kind": "dialogue",
         "startLine": 121,
         "lines": [
@@ -1221,6 +1267,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0123",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 123,
         "lines": [
@@ -1242,6 +1289,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0125",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 125,
         "lines": [
@@ -1263,6 +1311,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0127",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 127,
         "lines": [
@@ -1284,6 +1333,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0129",
+        "expression": "surprised",
         "kind": "dialogue",
         "startLine": 129,
         "lines": [
@@ -1305,6 +1355,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0131",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 131,
         "lines": [
@@ -1326,6 +1377,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0133",
+        "expression": "laughing",
         "kind": "dialogue",
         "startLine": 133,
         "lines": [
@@ -1347,6 +1399,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0135",
+        "expression": "laughing",
         "kind": "dialogue",
         "startLine": 135,
         "lines": [
@@ -1368,6 +1421,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0137",
+        "expression": "angry",
         "kind": "dialogue",
         "startLine": 137,
         "lines": [
@@ -1389,6 +1443,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0139",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 139,
         "lines": [
@@ -1410,6 +1465,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0141",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 141,
         "lines": [
@@ -1431,6 +1487,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0143",
+        "expression": "uncomfortable",
         "kind": "dialogue",
         "startLine": 143,
         "lines": [
@@ -1452,6 +1509,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0145",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 145,
         "lines": [
@@ -1473,6 +1531,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0147",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 147,
         "lines": [
@@ -1494,6 +1553,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0149",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 149,
         "lines": [
@@ -1515,6 +1575,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0151",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 151,
         "lines": [
@@ -1536,6 +1597,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0153",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 153,
         "lines": [
@@ -1557,6 +1619,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0155",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 155,
         "lines": [
@@ -1578,6 +1641,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0157",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 157,
         "lines": [
@@ -1599,6 +1663,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0159",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 159,
         "lines": [
@@ -1620,6 +1685,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0161",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 161,
         "lines": [
@@ -1641,6 +1707,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0163",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 163,
         "lines": [
@@ -1662,6 +1729,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0165",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 165,
         "lines": [
@@ -1715,6 +1783,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0171",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 171,
         "lines": [
@@ -1736,6 +1805,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0173",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 173,
         "lines": [
@@ -1757,6 +1827,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0175",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 175,
         "lines": [
@@ -1778,6 +1849,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0177",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 177,
         "lines": [
@@ -1799,6 +1871,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0179",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 179,
         "lines": [
@@ -1820,6 +1893,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0181",
+        "expression": "laughing",
         "kind": "dialogue",
         "startLine": 181,
         "lines": [
@@ -1841,6 +1915,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0183",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 183,
         "lines": [
@@ -1862,6 +1937,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0185",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 185,
         "lines": [
@@ -1883,6 +1959,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0187",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 187,
         "lines": [
@@ -1904,6 +1981,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.b0189",
+        "expression": "sleeping",
         "kind": "dialogue",
         "startLine": 189,
         "lines": [

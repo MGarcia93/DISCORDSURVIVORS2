@@ -152,6 +152,7 @@ const document = {
       {
         "id": "c2.s4.index.b0018",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 18,
         "lines": [
           "**Notas de implementación:** Los efectos de persecución, la dificultad de tiradas, el botín y el balance son propuestas sujetas al sistema de juego. Las ramas marcadas `[CONDICIÓN]` son excluyentes según flags. El capítulo continúa si Glasstaff muere, escapa o es capturado."

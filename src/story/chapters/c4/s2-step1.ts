@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Versión corregida — pendiente de revisión."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, salen del almacén y siguen por uno de los pasadizos que conducen hacia el interior de la mina. A medida que avanzan, el ruido de las olas se vuelve más fuerte."
@@ -154,6 +156,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0017",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 17,
         "lines": [
           "**Negro:** ¿Ese ruido no para nunca?"
@@ -175,6 +178,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0019",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Tomy:** No. Cada tanto escuchan un golpe profundo que hace vibrar las paredes."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0021",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 21,
         "lines": [
           "**Jhony:** Che, ¿y estamos seguros de que no se viene abajo esta mierda?"
@@ -217,6 +222,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0023",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 23,
         "lines": [
           "**Papafrita:** Si resistió quinientos años, debería aguantar un rato más."
@@ -238,6 +244,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0025",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 25,
         "lines": [
           "**Maxi Blanco:** Ese «debería» no me tranquiliza demasiado."
@@ -259,6 +266,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0027",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 27,
         "lines": [
           "**Papafrita:** Bueno, si querés quedate esperando afuera."
@@ -280,6 +288,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Negro:** No me tientes."
@@ -301,6 +310,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0031",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 31,
         "lines": [
           "**Papasito:** ¿No convendría buscar primero al hermano de Gundren?"
@@ -322,6 +332,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0033",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 33,
         "lines": [
           "**Tomy:** Ese sigue siendo uno de sus objetivos. Por ahora no encontraron señales de Nundro."
@@ -343,6 +354,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0035",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 35,
         "lines": [
           "**Jhony:** Bueno, sigamos. Cuanto más tardemos, peor."
@@ -364,6 +376,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0037",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 37,
         "lines": [
           "**Tomy:** Caminan hasta llegar a una puerta de piedra entreabierta. Del otro lado escuchan algo que parece un crujido."
@@ -433,6 +446,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0045",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 45,
         "lines": [
           "**Tomy:** Ven una sala que antiguamente se utilizaba como dormitorio de los mineros. Hay camas de piedra, muebles destrozados y restos de esqueletos esparcidos por el suelo."
@@ -454,6 +468,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0047",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 47,
         "lines": [
           "**Papasito:** ¿Hay alguien adentro?"
@@ -475,6 +490,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0049",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 49,
         "lines": [
           "**Tomy:** Sí. Distinguen tres figuras encorvadas. Tienen la piel gris, los ojos hundidos y unas uñas larguísimas. Están masticando huesos."
@@ -496,6 +512,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0051",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 51,
         "lines": [
           "**Jhony:** ¿PERO QUÉ MIERDA ESTÁN COMIENDO?"
@@ -517,6 +534,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Papafrita:** Son ghouls. Necrófagos. Se alimentan de cadáveres y sus garras pueden paralizarte."
@@ -538,6 +556,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0055",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 55,
         "lines": [
           "**Negro:** Ah, bueno. Hermoso lugar para venir de vacaciones."
@@ -559,6 +578,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0057",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 57,
         "lines": [
           "**Tomy:** Uno de los ghouls deja de masticar y gira la cabeza hacia ustedes."
@@ -580,6 +600,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0059",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 59,
         "lines": [
           "**Papasito:** Uh, nos vio."
@@ -601,6 +622,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0061",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 61,
         "lines": [
           "**Tomy:** Los otros dos también se incorporan. Empiezan a acercarse mostrando los dientes."
@@ -622,6 +644,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0063",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 63,
         "lines": [
           "**Solago:** ¡ALTO! ¡EN NOMBRE DE LA LEY!"
@@ -643,6 +666,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0065",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 65,
         "lines": [
           "**Maxi Blanco:** ¿Qué ley, Solago?"
@@ -664,6 +688,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0067",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 67,
         "lines": [
           "**Solago:** ¡LA DEL PALADÍN!"
@@ -685,6 +710,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0069",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 69,
         "lines": [
           "**Jhony:** ¡PEGÁLES, SOLAGO!"
@@ -706,6 +732,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0071",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 71,
         "lines": [
           "**Tomy:** Los ghouls se abalanzan sobre ustedes. Tiren iniciativa."
@@ -783,6 +810,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0080",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 80,
         "lines": [
           "**Tipo:** Combate normal por turnos, estilo Darkest Dungeon."
@@ -972,6 +1000,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0103",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 103,
         "lines": [
           "**Jhony:** ¡PARÁ, PARÁ! ¡NO ME PUEDO MOVER!"
@@ -993,6 +1022,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0105",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 105,
         "lines": [
           "**Negro:** ¿Qué te pasó?"
@@ -1014,6 +1044,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0107",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 107,
         "lines": [
           "**Jhony:** ¡ME PARALIZÓ, PELOTUDO!"
@@ -1035,6 +1066,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0109",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 109,
         "lines": [
           "**Maxi Blanco:** Bueno, justo ahora que querías ir a las manos."
@@ -1056,6 +1088,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0111",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 111,
         "lines": [
           "**Jhony:** ¡MAXI, NO ME ROMPAS LAS PELOTAS!"
@@ -1077,6 +1110,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0113",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 113,
         "lines": [
           "**Tomy:** Jhony no puede actuar hasta que termine el efecto."
@@ -1130,6 +1164,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0119",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 119,
         "lines": [
           "**Papafrita:** ¡LA PUTA MADRE! ¡ME DEJÓ DURO!"
@@ -1151,6 +1186,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0121",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 121,
         "lines": [
           "**Maxi Blanco:** Mirá, le pusieron pausa al bárbaro."
@@ -1172,6 +1208,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0123",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 123,
         "lines": [
           "**Papafrita:** ¡CUANDO PUEDA MOVERME LO HAGO MIERDA!"
@@ -1193,6 +1230,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0125",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 125,
         "lines": [
           "**Negro:** Si se te pasa antes de que termine el combate."
@@ -1262,6 +1300,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0133",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 133,
         "lines": [
           "**Solago:** ¡POR MI JURAMENTO DE DEVOCIÓN!"
@@ -1283,6 +1322,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0135",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 135,
         "lines": [
           "**Tomy:** El ataque impacta contra la criatura."
@@ -1304,6 +1344,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0137",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 137,
         "lines": [
           "**Maxi Blanco:** Bien, Solago. Ahora intentá detener a los otros dos sin leerles los derechos."
@@ -1325,6 +1366,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0139",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 139,
         "lines": [
           "**Solago:** ¡PERO SI SOY PALADÍN, TENGO QUE HACER JUSTICIA!"
@@ -1346,6 +1388,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0141",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 141,
         "lines": [
           "**Negro:** ¡HACELA CON LA ESPADA, DALE!"
@@ -1399,6 +1442,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0147",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 147,
         "lines": [
           "**Papasito:** ¡UUUUYYYY, HIJO DE PUTA!"
@@ -1452,6 +1496,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0153",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 153,
         "lines": [
           "**Warrior:** Tomá, ura. Ahí te curo."
@@ -1473,6 +1518,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0155",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 155,
         "lines": [
           "**Tomy:** Recupera vida, pero el efecto de parálisis continúa hasta que se termine."
@@ -1494,6 +1540,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0157",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 157,
         "lines": [
           "**Warrior:** Ah, no se le fue."
@@ -1515,6 +1562,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0159",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 159,
         "lines": [
           "**Maxi Blanco:** Le curaste las heridas, no le reiniciaste Windows."
@@ -1584,6 +1632,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0167",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 167,
         "lines": [
           "**Tomy:** Bueno, lograron derrotar a las tres criaturas. Ahora pueden examinar los barracones."
@@ -1605,6 +1654,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0169",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 169,
         "lines": [
           "**Jhony:** ¡QUÉ BICHOS DE MIERDA! ¡ENCIMA TE DEJAN SIN MOVERTE!"
@@ -1626,6 +1676,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0171",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 171,
         "lines": [
           "**Tomy:** Entre las camas encuentran más restos de antiguos mineros. Parece que varios murieron acá cuando la mina fue atacada."
@@ -1647,6 +1698,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0173",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 173,
         "lines": [
           "**Papasito:** Pobre la gente que murió acá."
@@ -1668,6 +1720,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0175",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 175,
         "lines": [
           "**Papafrita:** Es probable que estuvieran intentando refugiarse."
@@ -1689,6 +1742,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0177",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 177,
         "lines": [
           "**Tomy:** Hay una salida al otro lado de la habitación que conecta con los túneles del norte."
@@ -1758,6 +1812,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0185",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 185,
         "lines": [
           "**Tomy:** A diferencia de los barracones, acá encuentran huellas bastante recientes en el polvo. Son grandes y parecen pertenecer a criaturas humanoides."
@@ -1779,6 +1834,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0187",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 187,
         "lines": [
           "**Papafrita:** ¿Podemos identificar qué las dejó?"
@@ -1800,6 +1856,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0189",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 189,
         "lines": [
           "**Tomy:** Por el tamaño podrían ser bugbears, aunque no pueden confirmarlo todavía."
@@ -1821,6 +1878,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0191",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 191,
         "lines": [
           "**Jhony:** ¿Los mismos bichos que había en el castillo?"
@@ -1842,6 +1900,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0193",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 193,
         "lines": [
           "**Tomy:** De la misma especie, sí."
@@ -1863,6 +1922,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0195",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 195,
         "lines": [
           "**Solago:** Capaz trabajan para la Araña Negra."
@@ -1884,6 +1944,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0197",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 197,
         "lines": [
           "**Papafrita:** Es bastante probable."
@@ -1905,6 +1966,7 @@ const document = {
       {
         "id": "c4.s2.step1.b0199",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 199,
         "lines": [
           "**Tomy:** Desde el fondo del pasillo escuchan voces graves y un golpe metálico. Parece que hay alguien más adelante."

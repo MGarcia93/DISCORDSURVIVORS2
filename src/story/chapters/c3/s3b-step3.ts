@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Versión aprobada."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, se acercan a la entrada. Hay huesos, armas viejas y restos de comida por el suelo. Desde adentro escuchan varias voces y algo bastante grande moviéndose."
@@ -154,6 +156,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Negro:** Bueno, ¿ahora sí sabemos cuántos hay?"
@@ -175,6 +178,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0019",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 19,
         "lines": [
           "**Tomy:** Todavía no. La cueva es bastante oscura."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0021",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 21,
         "lines": [
           "**Jhony:** ¿Puedo entrar a ver?"
@@ -217,6 +222,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0023",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 23,
         "lines": [
           "**Negro:** ¡PERO PARÁ! ¿No aprendimos nada de lo que acaba de pasar?"
@@ -238,6 +244,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0025",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 25,
         "lines": [
           "**Jhony:** ¡TE PREGUNTÉ SI PUEDO ENTRAR!"
@@ -259,6 +266,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0027",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 27,
         "lines": [
           "**Papafrita:** Primero que Negro revise. Para algo es pícaro."
@@ -280,6 +288,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Maxi Blanco:** Mirá vos, al final encontramos una utilidad para el Negro."
@@ -301,6 +310,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0031",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 31,
         "lines": [
           "**Negro:** Chupame la pija."
@@ -322,6 +332,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0033",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 33,
         "lines": [
           "**Solago:** Igual, si hay un jefe, podemos intentar que se rinda."
@@ -343,6 +354,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0035",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 35,
         "lines": [
           "**Papafrita:** ¿Otra vez querés arrestar orcos?"
@@ -364,6 +376,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0037",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 37,
         "lines": [
           "**Solago:** ¡Y BUENO, SOY PALADÍN!"
@@ -385,6 +398,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0039",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 39,
         "lines": [
           "**Maxi Blanco:** Sí, pero todavía no te dieron una placa."
@@ -406,6 +420,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0041",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 41,
         "lines": [
           "**Tomy:** Bueno, mientras hablan, escuchan una voz mucho más fuerte desde el fondo de la cueva."
@@ -427,6 +442,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0043",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 43,
         "lines": [
           "**Voz desconocida:** ¡¿QUIÉN ESTÁ AHÍ AFUERA?!"
@@ -448,6 +464,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0045",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 45,
         "lines": [
           "**Negro:** La puta madre..."
@@ -517,6 +534,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Tomy:** En el centro ven a un orco bastante más grande que los anteriores, con una enorme hacha. A su lado hay un ogro que está comiendo directamente de un barril. Otros dos orcos se ponen de pie cuando los ven."
@@ -538,6 +556,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0055",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 55,
         "lines": [
           "**Brughor:** ¡¿QUIÉNES SON USTEDES?!"
@@ -559,6 +578,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0057",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 57,
         "lines": [
           "**Jhony:** Venimos a cobrar."
@@ -580,6 +600,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0059",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 59,
         "lines": [
           "**Brughor:** ¿Cobrar qué?"
@@ -601,6 +622,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0061",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 61,
         "lines": [
           "**Jhony:** La recompensa por matarlos."
@@ -622,6 +644,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0063",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 63,
         "lines": [
           "**Negro:** ¡PERO NO LE DIGAS ESO DE UNA!"
@@ -643,6 +666,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0065",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 65,
         "lines": [
           "**Maxi Blanco:** JAJAJAJA, veníamos a negociar, pero Jhony ya les pasó el presupuesto."
@@ -664,6 +688,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0067",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 67,
         "lines": [
           "**Brughor:** ¡USTEDES MATARON A MIS GUARDIAS!"
@@ -685,6 +710,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0069",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 69,
         "lines": [
           "**Papasito:** Bueno, técnicamente ellos nos atacaron primero."
@@ -706,6 +732,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0071",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 71,
         "lines": [
           "**Brughor:** ¡LOS VOY A HACER PEDAZOS!"
@@ -727,6 +754,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0073",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 73,
         "lines": [
           "**Gog:** ¿Gog comerlos?"
@@ -748,6 +776,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0075",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 75,
         "lines": [
           "**Brughor:** ¡SÍ, GOG! ¡MATÁ A LOS INTRUSOS!"
@@ -769,6 +798,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0077",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 77,
         "lines": [
           "**Solago:** ¡UN MOMENTO! ¡TODAVÍA PUEDEN RENDIRSE!"
@@ -790,6 +820,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0079",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 79,
         "lines": [
           "**Brughor:** ¡¿RENDIRNOS?!"
@@ -811,6 +842,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0081",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 81,
         "lines": [
           "**Solago:** ¡SÍ! ¡SI SE ENTREGAN NO TENEMOS QUE PELEAR!"
@@ -832,6 +864,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0083",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 83,
         "lines": [
           "**Gog:** Gog no entender."
@@ -853,6 +886,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0085",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 85,
         "lines": [
           "**Maxi Blanco:** Bueno, ya son dos."
@@ -874,6 +908,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0087",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 87,
         "lines": [
           "**Solago:** ¡¿DOS QUÉ?!"
@@ -895,6 +930,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0089",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 89,
         "lines": [
           "**Maxi Blanco:** Nada, seguí negociando."
@@ -916,6 +952,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0091",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 91,
         "lines": [
           "**Brughor:** ¡GOG, APLASTALOS!"
@@ -937,6 +974,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0093",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 93,
         "lines": [
           "**Tomy:** Bueno, Brughor levanta el hacha, los otros orcos sacan sus armas y el ogro se acerca. Tiren iniciativa."
@@ -1046,6 +1084,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0106",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 106,
         "lines": [
           "**Tipo:** Combate de jefe por turnos, estilo Darkest Dungeon."
@@ -1131,6 +1170,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0116",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 116,
         "lines": [
           "**Condición de victoria:** derrotar a los cuatro enemigos."
@@ -1152,6 +1192,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0118",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 118,
         "lines": [
           "**Condición de derrota:** si todos los héroes activos caen, no se activa la victoria ni el descanso posterior."
@@ -1237,6 +1278,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0128",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 128,
         "lines": [
           "**Gog:** ¡GOG APLASTAR!"
@@ -1258,6 +1300,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0130",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 130,
         "lines": [
           "**Jhony:** ¡PERO QUÉ PEGA ESTE HIJO DE PUTA!"
@@ -1279,6 +1322,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0132",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 132,
         "lines": [
           "**Negro:** ¡Y MIRÁ EL TAMAÑO QUE TIENE!"
@@ -1316,6 +1360,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0136",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 136,
         "lines": [
           "**Papafrita:** ¡VENÍ, GRANDOTE, QUE TE VOY A PARTIR!"
@@ -1337,6 +1382,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0138",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 138,
         "lines": [
           "**Gog:** ¡ENANO GRITÓN!"
@@ -1358,6 +1404,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0140",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 140,
         "lines": [
           "**Maxi Blanco:** No le hablen de Boca que se pone peor."
@@ -1395,6 +1442,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0144",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 144,
         "lines": [
           "**Solago:** ¡QUÉDENSE ATRÁS! ¡YO LOS DEFIENDO!"
@@ -1416,6 +1464,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0146",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 146,
         "lines": [
           "**Negro:** Bueno, por fin una orden que me gusta."
@@ -1453,6 +1502,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0150",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 150,
         "lines": [
           "**Papasito:** ¡Dale, que ya falta poco!"
@@ -1474,6 +1524,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0152",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 152,
         "lines": [
           "**Jhony:** ¡GRACIAS, PARAGUAYO! ¡VAMOS A HACERLOS MIERDA!"
@@ -1511,6 +1562,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0156",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 156,
         "lines": [
           "**Brughor:** ¡COBARDE! ¡VENÍ A PELEAR DE CERCA!"
@@ -1532,6 +1584,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0158",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 158,
         "lines": [
           "**Negro:** ¡TENGO UN ARCO, PELOTUDO! ¿PARA QUÉ MIERDA ME VOY A ACERCAR?"
@@ -1569,6 +1622,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0162",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 162,
         "lines": [
           "**Warrior:** Tomá, ura. Curate."
@@ -1590,6 +1644,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0164",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 164,
         "lines": [
           "**Maxi Blanco:** Mirá, aprendió que también puede ayudar sin iniciar una pelea."
@@ -1627,6 +1682,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0168",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 168,
         "lines": [
           "**Jhony:** ¡TOMÁ, HIJO DE PUTA!"
@@ -1648,6 +1704,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0170",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 170,
         "lines": [
           "**Gog:** ¡AAAAARGH!"
@@ -1669,6 +1726,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0172",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 172,
         "lines": [
           "**Negro:** ¡BIEN, JHONY! ¡SEGUÍ PEGÁNDOLE!"
@@ -1738,6 +1796,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0180",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 180,
         "lines": [
           "**Brughor:** ¡MALDITOS... INTRUSOS...!"
@@ -1775,6 +1834,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0184",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 184,
         "lines": [
           "**Tomy:** Bueno, con ese último golpe Brughor cae derrotado. Ya no quedan enemigos en la cueva."
@@ -1844,6 +1904,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0192",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 192,
         "lines": [
           "**Tomy:** Bueno, terminaron con los saqueadores de Wyvern Tor. Revisando la cueva encuentran un cofre sin cerrar, varias provisiones robadas y algunas armas."
@@ -1865,6 +1926,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0194",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 194,
         "lines": [
           "**Jhony:** ¡POR FIN UN COFRE!"
@@ -1886,6 +1948,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0196",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 196,
         "lines": [
           "**Negro:** Mirá cómo se puso."
@@ -1907,6 +1970,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0198",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 198,
         "lines": [
           "**Jhony:** Y bueno, ¡venimos matando orcos desde hace rato!"
@@ -1928,6 +1992,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0200",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 200,
         "lines": [
           "**Papasito:** ¿Y qué tiene adentro?"
@@ -1949,6 +2014,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0202",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 202,
         "lines": [
           "**Tomy:** Monedas de distintos tipos y tres frascos de perfume."
@@ -1970,6 +2036,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0204",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 204,
         "lines": [
           "**Jhony:** ¿Perfume?"
@@ -1991,6 +2058,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0206",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 206,
         "lines": [
           "**Papafrita:** Mirá vos, los orcos eran más limpios que el Negro."
@@ -2012,6 +2080,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0208",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 208,
         "lines": [
           "**Negro:** ¡PERO QUÉ TENÍA QUE VER YO!"
@@ -2033,6 +2102,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0210",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 210,
         "lines": [
           "**Maxi Blanco:** Igual, me encanta que el único que no se baña del grupo esté ofendido por un cofre con perfume."
@@ -2054,6 +2124,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0212",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 212,
         "lines": [
           "**Solago:** Che, ¿y podemos quedarnos las cosas?"
@@ -2075,6 +2146,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0214",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 214,
         "lines": [
           "**Tomy:** Sí. Son parte del botín que dejaron los saqueadores."
@@ -2096,6 +2168,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0216",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 216,
         "lines": [
           "**Solago:** Ah, menos mal. Porque técnicamente eran robadas."
@@ -2117,6 +2190,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0218",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 218,
         "lines": [
           "**Jhony:** ¡SOLAGO, ACABAMOS DE MATAR A TODOS LOS DUEÑOS!"
@@ -2138,6 +2212,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0220",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 220,
         "lines": [
           "**Papasito:** Bueno, no eran los dueños originales tampoco."
@@ -2159,6 +2234,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0222",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 222,
         "lines": [
           "**Jhony:** ¡NO ME COMPLIQUEN EL BOTÍN!"
@@ -2180,6 +2256,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0224",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 224,
         "lines": [
           "**Tomy:** Bueno, pueden recogerlo. La misión que les dio Harbin Wester está completada."
@@ -2201,6 +2278,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0226",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 226,
         "lines": [
           "**Negro:** ¡AL FIN!"
@@ -2326,6 +2404,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0241",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 241,
         "lines": [
           "**Misión:** Orcos de Wyvern Tor — Completada."
@@ -2347,6 +2426,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0243",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 243,
         "lines": [
           "**Recompensa de Harbin Wester:** disponible al regresar a Phandalin. No requiere un viaje adicional dentro de este stage."
@@ -2416,6 +2496,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0251",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 251,
         "lines": [
           "**Tomy:** Bueno, salen de Wyvern Tor. Ya no quedan saqueadores en la zona y pueden regresar al camino principal."
@@ -2437,6 +2518,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0253",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 253,
         "lines": [
           "**Negro:** Bueno, listo. Ya podemos ir a la mina, ¿no?"
@@ -2458,6 +2540,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0255",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 255,
         "lines": [
           "**Tomy:** Sí. Esta misión era lo que les faltaba para prepararse."
@@ -2479,6 +2562,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0257",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 257,
         "lines": [
           "**Jhony:** Menos mal. Ya me estaba cansando de matar orcos."
@@ -2500,6 +2584,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0259",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 259,
         "lines": [
           "**Maxi Blanco:** Qué raro escucharte decir que te cansaste de matar algo."
@@ -2521,6 +2606,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0261",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 261,
         "lines": [
           "**Jhony:** ¡PERO QUIERO IR A LA MINA A VER QUÉ HAY!"
@@ -2542,6 +2628,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0263",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 263,
         "lines": [
           "**Papafrita:** Seguro más monstruos."
@@ -2563,6 +2650,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0265",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 265,
         "lines": [
           "**Jhony:** Y más cosas para llevarnos."
@@ -2584,6 +2672,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0267",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 267,
         "lines": [
           "**Solago:** Che, igual bastante bien nos fue."
@@ -2605,6 +2694,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0269",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 269,
         "lines": [
           "**Papasito:** Sí, por suerte."
@@ -2626,6 +2716,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0271",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 271,
         "lines": [
           "**Negro:** Bueno, no mufemos. Todavía tenemos que salir de acá."
@@ -2647,6 +2738,7 @@ const document = {
       {
         "id": "c3.s3b.step3.b0273",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 273,
         "lines": [
           "**Tomy:** Antes de continuar, corresponde el descanso del stage."

@@ -80,6 +80,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0009",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 9,
         "lines": [
           "**Tomy:** Bueno, mientras avanzan, unos Redbrands les bloquean el camino."
@@ -101,6 +102,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0011",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 11,
         "lines": [
           "**Redbrand:** ¡Así que ustedes son los hijos de puta que están atacando a nuestra gente!"
@@ -122,6 +124,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0013",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 13,
         "lines": [
           "**Negro:** Y bueno, ustedes empezaron."
@@ -143,6 +146,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0015",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 15,
         "lines": [
           "**Redbrand:** ¡Nuestro jefe quiere sus cabezas!"
@@ -164,6 +168,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0017",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 17,
         "lines": [
           "**Jhony:** Bueno, que venga a buscarlas."
@@ -185,6 +190,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0019",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Tomy:** Parece que esta vez vinieron preparados."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0027",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 27,
         "lines": [
           "**Redbrand:** ¡Y vos sos el buitre del que nos hablaron!"
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0029",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 29,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE! ¡¿QUIÉN ANDA DICIENDO ESO?!"
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0031",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 31,
         "lines": [
           "**Jhony:** JAJAJA, ¡YA SOS FAMOSO, BOLUDO!"
@@ -333,6 +342,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0035",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 35,
         "lines": [
           "**Redbrand:** ¿Y el buitre? Nos dijeron que había un pájaro con ustedes."
@@ -354,6 +364,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0037",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 37,
         "lines": [
           "**Jhony:** Se murió."
@@ -375,6 +386,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0039",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 39,
         "lines": [
           "**Negro (meta):** ¡PERO QUÉ MIERDA ME SIGUEN BUSCANDO SI YA ESTOY MUERTO!"
@@ -396,6 +408,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0041",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 41,
         "lines": [
           "**Maxi Blanco:** JAJAJA, hasta muerto te siguen rompiendo las pelotas."
@@ -513,6 +526,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0055",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 55,
         "lines": [
           "**Negro (meta o vivo):** ¡DALE, JHONY, PEGÁ UNA!"
@@ -534,6 +548,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0057",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 57,
         "lines": [
           "**Jhony:** ¡CERRÁ EL ORTO, PELOTUDO!"
@@ -571,6 +586,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0061",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 61,
         "lines": [
           "**Redbrand:** ¡¿QUÉ LE PASA AL ENANO?!"
@@ -592,6 +608,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0063",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 63,
         "lines": [
           "**Negro (meta o vivo):** Perdió Boca, dejalo."
@@ -613,6 +630,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0065",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 65,
         "lines": [
           "**Papafrita:** ¡LOS VOY A HACER MIERDA!"
@@ -650,6 +668,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0069",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 69,
         "lines": [
           "**Tomy:** Papasito inspira al grupo."
@@ -671,6 +690,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0071",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 71,
         "lines": [
           "**Maxi Blanco (meta o vivo):** ¿Y el instrumento? ¿Todavía no aprendió a tocar?"
@@ -692,6 +712,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0073",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 73,
         "lines": [
           "**Papasito:** ¡CALLATE LA BOCA!"
@@ -729,6 +750,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0077",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 77,
         "lines": [
           "**Solago:** ¡JA! ¡NI ME TOCÓ!"
@@ -750,6 +772,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0079",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 79,
         "lines": [
           "**Negro (meta o vivo):** Por fin servís para algo, murganeo."
@@ -787,6 +810,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0083",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 83,
         "lines": [
           "**Redbrand:** ¡¿QUÉ MIERDA ME TIRASTE?!"
@@ -808,6 +832,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0085",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 85,
         "lines": [
           "**Warrior:** Honguitos, ura."
@@ -829,6 +854,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0087",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 87,
         "lines": [
           "**Jhony (meta o vivo):** JAJAJA, lo mandó a dormir."
@@ -898,6 +924,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0095",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 95,
         "lines": [
           "**Tomy:** Bueno, derrotaron a los Redbrands. Uno de ellos tenía una lista con información sobre ustedes."
@@ -919,6 +946,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0097",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 97,
         "lines": [
           "**Maxi Blanco:** A ver, ¿qué dice?"
@@ -940,6 +968,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0099",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 99,
         "lines": [
           "**Tomy:** Hay descripciones de los que atacaron a sus compañeros."
@@ -961,6 +990,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0101",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 101,
         "lines": [
           "**Negro:** ¿Y qué pusieron?"
@@ -982,6 +1012,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0103",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 103,
         "lines": [
           "**Tomy:** Un pájaro, un enano, un monje, un paraguayo..."
@@ -1003,6 +1034,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0105",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 105,
         "lines": [
           "**Papasito:** ¡¿PERO CÓMO SABEN QUE SOY PARAGUAYO?!"
@@ -1024,6 +1056,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0107",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 107,
         "lines": [
           "**Jhony:** JAJAJA, ¡LA SKILL, BOLUDO!"
@@ -1045,6 +1078,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0109",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 109,
         "lines": [
           "**Maxi Blanco:** Ah, mirá, sigue funcionando."
@@ -1066,6 +1100,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0111",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 111,
         "lines": [
           "**Tomy:** Maxi, no empieces."
@@ -1135,6 +1170,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0119",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 119,
         "lines": [
           "**Tomy:** También tienen anotados a algunos que ya murieron."
@@ -1156,6 +1192,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0121",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 121,
         "lines": [
           "**Jhony:** ¿Y para qué los siguen buscando?"
@@ -1177,6 +1214,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0123",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 123,
         "lines": [
           "**Maxi Blanco:** Parece que los Redbrands no actualizaron la lista."
@@ -1198,6 +1236,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0125",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 125,
         "lines": [
           "**Tomy:** Bueno, no tienen forma de saber todo lo que pasó antes de que llegaran."
@@ -1219,6 +1258,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0127",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 127,
         "lines": [
           "**Negro (meta o vivo):** Bueno, que sigan buscando, boludo."
@@ -1256,6 +1296,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0131",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 131,
         "lines": [
           "**Jhony:** Che, nos tienen a todos anotados."
@@ -1277,6 +1318,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0133",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 133,
         "lines": [
           "**Negro:** Bueno, menos mal que no pusieron nuestras direcciones."
@@ -1298,6 +1340,7 @@ const document = {
       {
         "id": "c2.s2.step2.b0135",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 135,
         "lines": [
           "**Maxi Blanco:** Pará, no le des ideas a la skill."

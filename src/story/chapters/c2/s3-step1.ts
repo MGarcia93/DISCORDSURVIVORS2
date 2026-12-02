@@ -96,6 +96,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0011",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 11,
         "lines": [
           "**Tomy:** Bueno, entran por el acceso oculto que encontraron. El túnel parece conducir a una zona poco vigilada de la mansión."
@@ -117,6 +118,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0013",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 13,
         "lines": [
           "**Negro:** Bueno, por lo menos no nos están esperando."
@@ -138,6 +140,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0015",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 15,
         "lines": [
           "**Jhony:** Mejor. Así los agarramos de sorpresa."
@@ -159,6 +162,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Papafrita:** Igual tendríamos que tener cuidado. No sabemos qué hay adentro."
@@ -180,6 +184,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0019",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 19,
         "lines": [
           "**Negro:** Sí, sí. Vamos."
@@ -265,6 +270,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0029",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 29,
         "lines": [
           "**Tomy:** Bueno, entran por las ruinas de la mansión. Hay antorchas encendidas y señales de que los Redbrands utilizan estos pasillos."
@@ -286,6 +292,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0031",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 31,
         "lines": [
           "**Negro:** Bueno, ya estamos adentro."
@@ -307,6 +314,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0033",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 33,
         "lines": [
           "**Jhony:** ¿Y ahora?"
@@ -328,6 +336,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0035",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 35,
         "lines": [
           "**Tomy:** Ahora tengan cuidado. Puede que los estén esperando."
@@ -349,6 +358,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0037",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 37,
         "lines": [
           "**Negro:** Bueno, que vengan."
@@ -418,6 +428,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0045",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 45,
         "lines": [
           "**Maxi Blanco:** Che, ¿no era que esta mansión estaba abandonada?"
@@ -439,6 +450,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0047",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 47,
         "lines": [
           "**Tomy:** Sí, arriba. Abajo la usan los Redbrands."
@@ -460,6 +472,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0049",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 49,
         "lines": [
           "**Jhony:** Ah, bueno. O sea que ocupas."
@@ -481,6 +494,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0051",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 51,
         "lines": [
           "**Jhony:** JAJAJA, vinimos a desalojar."
@@ -502,6 +516,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0053",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 53,
         "lines": [
           "**Negro:** ¡SÍ, A PEGARLE A NEGROS Y VILLEROS!"
@@ -523,6 +538,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0055",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 55,
         "lines": [
           "**Jhony:** No, pará, eso es una banda."
@@ -544,6 +560,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0057",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 57,
         "lines": [
           "**Papafrita:** ¡DALE! ¡ASÍ LE PEGO AL NEGRO!"
@@ -565,6 +582,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0059",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 59,
         "lines": [
           "**Negro:** ¿QUÉ DECÍS, PELOTUDO?"
@@ -586,6 +604,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0061",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 61,
         "lines": [
           "**Papafrita:** Ah, perdón, me confundí. Digo, a los Redbrands."
@@ -607,6 +626,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0063",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 63,
         "lines": [
           "**Tomy:** Pará, ¿en qué quedamos? Ya habíamos hablado de que no tenían que matar al Negro."
@@ -628,6 +648,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0065",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 65,
         "lines": [
           "**Negro:** ¡PERO POR QUÉ SIEMPRE LA LIGO YO, BOLUDO!"
@@ -649,6 +670,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0067",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 67,
         "lines": [
           "**Tomy:** ¡BUENO, SON BANDIDOS! ¡¿PODEMOS SEGUIR?!"
@@ -670,6 +692,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0069",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 69,
         "lines": [
           "**Negro:** La concha de tu madre..."
@@ -707,6 +730,7 @@ const document = {
       {
         "id": "c2.s3.step1.b0073",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 73,
         "lines": [
           "**Tomy:** Parece que hay guardias más adelante."

@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Versión aprobada. Integra la skill defectuosa y el evento del anuncio de PSP."
@@ -149,6 +150,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0017",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 17,
         "lines": [
           "**Tomy:** Bueno, después de varias horas de viaje llegan a una zona de colinas. Por el camino encuentran restos de carretas saqueadas y algunas pertenencias tiradas."
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0019",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 19,
         "lines": [
           "**Negro:** Che, ¿y Harbin no podía venir él a solucionar esto?"
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0021",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 21,
         "lines": [
           "**Jhony:** ¿Para qué? Nos ofreció plata para que lo hagamos nosotros."
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0023",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 23,
         "lines": [
           "**Negro:** Ah, bueno. Banco."
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0025",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 25,
         "lines": [
           "**Maxi Blanco:** Obvio que lo bancás. Encontraste a alguien más vago que vos."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0027",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 27,
         "lines": [
           "**Negro:** Y sí, si pudiera pagar para que alguien juegue por mí, lo haría."
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Papafrita:** Para eso primero tendrías que tener plata."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0031",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 31,
         "lines": [
           "**Negro:** Bueno, ese es otro problema."
@@ -333,6 +342,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0035",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 35,
         "lines": [
           "**Tomy:** Más adelante ven una carreta destrozada. Hay cajas abiertas y varias huellas grandes en el suelo."
@@ -354,6 +364,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0037",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 37,
         "lines": [
           "**Jhony:** ¿Y queda algo para llevarnos?"
@@ -375,6 +386,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0039",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 39,
         "lines": [
           "**Solago:** Che, ¿pero no estamos buscando a los que roban?"
@@ -396,6 +408,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0041",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 41,
         "lines": [
           "**Jhony:** ¿Y qué tiene que ver?"
@@ -417,6 +430,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0043",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 43,
         "lines": [
           "**Maxi Blanco:** Nada, estamos esperando que terminen de robar para empezar nosotros."
@@ -454,6 +468,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0047",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 47,
         "lines": [
           "**Tomy:** Mientras están revisando, aparecen tres orcos armados. Uno lleva un saco con provisiones robadas."
@@ -523,6 +538,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0055",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 55,
         "lines": [
           "**Orco:** ¡EH! ¡USTEDES! ¡DEJEN TODO LO QUE LLEVAN!"
@@ -544,6 +560,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0057",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 57,
         "lines": [
           "**Jhony:** ¿Y por qué no venís a buscarlo?"
@@ -565,6 +582,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0059",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 59,
         "lines": [
           "**Orco:** ¡ENTREGUEN SUS ARMAS Y SUS MONEDAS!"
@@ -602,6 +620,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0063",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 63,
         "lines": [
           "**Orco:** ¡Y VOS, PARAGUAYO! ¡DAME ESA PSP QUE ANDÁS VENDIENDO!"
@@ -623,6 +642,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0065",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 65,
         "lines": [
           "**Papasito:** ¿Qué? ¿Cómo sabe que estoy vendiendo una PSP?"
@@ -644,6 +664,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0067",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 67,
         "lines": [
           "**Negro:** JAJAJAJA, ¡TE VINIERON A AFANAR LA PSP HASTA ACÁ!"
@@ -665,6 +686,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0069",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 69,
         "lines": [
           "**Tomy:** Pará... ¿qué mierda tiene que ver una PSP en esta campaña?"
@@ -686,6 +708,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0071",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 71,
         "lines": [
           "**Maxi Blanco:** Uh, parece que el agente volvió a hacer de las suyas."
@@ -707,6 +730,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0073",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 73,
         "lines": [
           "**Tomy:** ¡MAXI, OTRA VEZ ESA SKILL DE MIERDA!"
@@ -728,6 +752,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0075",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 75,
         "lines": [
           "**Maxi Blanco:** Yo no toqué nada. Eso ya estaba."
@@ -749,6 +774,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0077",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 77,
         "lines": [
           "**Papafrita:** Igual, la sigue teniendo publicada. Capaz el orco se la compra."
@@ -770,6 +796,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0079",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 79,
         "lines": [
           "**Papasito:** ¡PERO SI ME LA QUIERE ROBAR!"
@@ -791,6 +818,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0081",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 81,
         "lines": [
           "**Orco:** ¡SE TERMINÓ LA CHARLA! ¡ENTREGUEN TODO!"
@@ -812,6 +840,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0083",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 83,
         "lines": [
           "**Jhony:** Bueno, vení a buscarlo."
@@ -833,6 +862,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0085",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 85,
         "lines": [
           "**Tomy:** Tiren iniciativa."
@@ -1054,6 +1084,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0112",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 112,
         "lines": [
           "**Jhony:** ¡PERO PEGÁLE A ALGO!"
@@ -1075,6 +1106,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0114",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 114,
         "lines": [
           "**Negro:** ¡SE MOVIÓ CUANDO DISPARÉ!"
@@ -1096,6 +1128,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0116",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 116,
         "lines": [
           "**Papafrita:** Y sí, mirá si se va a quedar quieto para que le pegues."
@@ -1133,6 +1166,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0120",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 120,
         "lines": [
           "**Papafrita:** ¡VENGAN, LOS VOY A HACER MIERDA!"
@@ -1154,6 +1188,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0122",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 122,
         "lines": [
           "**Orco:** ¡MATEN AL ENANO!"
@@ -1175,6 +1210,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0124",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 124,
         "lines": [
           "**Negro:** JAJAJA, ya te hiciste querer."
@@ -1212,6 +1248,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0128",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 128,
         "lines": [
           "**Solago:** ¡JA! ¡CONMIGO NO PODÉS!"
@@ -1233,6 +1270,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0130",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 130,
         "lines": [
           "**Maxi Blanco:** Bueno, ahora faltaría que le pegues."
@@ -1270,6 +1308,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0134",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 134,
         "lines": [
           "**Tomy:** Papasito inspira a sus compañeros."
@@ -1291,6 +1330,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0136",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 136,
         "lines": [
           "**Jhony:** ¡DALE, PARAGUAYO, QUE ESTOS PEGAN FUERTE!"
@@ -1312,6 +1352,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0138",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 138,
         "lines": [
           "**Papasito:** ¡Ya estoy haciendo lo que puedo!"
@@ -1381,6 +1422,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0146",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 146,
         "lines": [
           "**Tomy:** Bueno, derrotaron a los tres orcos. Encuentran algunas monedas, provisiones robadas y... un papel bastante raro."
@@ -1402,6 +1444,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0148",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 148,
         "lines": [
           "**Jhony:** ¿Qué papel?"
@@ -1423,6 +1466,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0150",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 150,
         "lines": [
           "**Tomy:** Parece un anuncio de compraventa. Dice: «Papasito vende PSP. Consultar precio»."
@@ -1444,6 +1488,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0152",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 152,
         "lines": [
           "**Papasito:** ¡PERO ESA ES MI PUBLICACIÓN!"
@@ -1465,6 +1510,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0154",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 154,
         "lines": [
           "**Negro:** JAJAJAJA, ¡HASTA LOS ORCOS ESTÁN EN EL MARKETPLACE!"
@@ -1486,6 +1532,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0156",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 156,
         "lines": [
           "**Papafrita:** Y encima no la vendiste todavía. Mirá hasta dónde llegó la publicación."
@@ -1507,6 +1554,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0158",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 158,
         "lines": [
           "**Papasito:** ¡PERO YO NO PUBLIQUÉ NADA ACÁ!"
@@ -1528,6 +1576,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0160",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 160,
         "lines": [
           "**Maxi Blanco:** Bueno, por lo menos la skill te está haciendo publicidad gratis."
@@ -1549,6 +1598,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0162",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 162,
         "lines": [
           "**Tomy:** ¡MAXI, HAY UN ORCO EN D&D CON UN ANUNCIO DE UNA PSP!"
@@ -1570,6 +1620,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0164",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 164,
         "lines": [
           "**Maxi Blanco:** Y bueno, Tomi. Capaz estaba interesado."
@@ -1591,6 +1642,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0166",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 166,
         "lines": [
           "**Jhony:** JAJAJA, ¡LO CAGAMOS A PALOS Y ENCIMA ERA UN CLIENTE!"
@@ -1612,6 +1664,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0168",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 168,
         "lines": [
           "**Papasito:** ¡UUUUYYYY, HIJO DE PUTA! ¡ASÍ NO VOY A VENDER NADA!"
@@ -1633,6 +1686,7 @@ const document = {
       {
         "id": "c3.s3b.step1.b0170",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 170,
         "lines": [
           "**Tomy:** Bueno, ¿podemos seguir con la aventura?"

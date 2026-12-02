@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Borrador — pendiente de revisión."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, entran en una oficina bastante grande. Hay un mostrador de piedra que divide la habitación, tres balanzas de hierro cubiertas de polvo y varios estantes llenos de papeles viejos."
@@ -154,6 +156,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Papafrita:** Ah, acá registraban los minerales que extraían."
@@ -175,6 +178,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0019",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Tomy:** Exactamente. Los trabajadores pesaban las muestras, calculaban su valor y registraban los pagos a los mineros."
@@ -196,6 +200,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0021",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 21,
         "lines": [
           "**Solago:** ¿O sea que acá les pagaban el sueldo?"
@@ -217,6 +222,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0023",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 23,
         "lines": [
           "**Tomy:** Sí."
@@ -238,6 +244,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0025",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 25,
         "lines": [
           "**Solago:** Ah, entonces era como Recursos Humanos."
@@ -259,6 +266,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0027",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 27,
         "lines": [
           "**Maxi Blanco:** Sí, Solago. Recursos Humanos de la Tierra Media."
@@ -280,6 +288,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Negro:** Mirá si después de quinientos años todavía te hacen esperar para cobrar."
@@ -301,6 +310,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0031",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 31,
         "lines": [
           "**Papafrita:** En realidad, esta mina era parte de una alianza entre enanos, gnomos y humanos."
@@ -322,6 +332,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0033",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 33,
         "lines": [
           "**Solago:** Ah, entonces eran recursos interraciales."
@@ -343,6 +354,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0035",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 35,
         "lines": [
           "**Jhony:** ¡JAJAJAJA! ¡¿QUÉ CARAJO SON RECURSOS INTERRACIALES?!"
@@ -364,6 +376,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0037",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 37,
         "lines": [
           "**Solago:** ¡Y BUENO, SI HABÍA VARIAS RAZAS TRABAJANDO!"
@@ -385,6 +398,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0039",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 39,
         "lines": [
           "**Maxi Blanco:** No, no, dejalo. Acaba de inventar un departamento nuevo."
@@ -406,6 +420,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0041",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 41,
         "lines": [
           "**Papasito:** Bueno, por lo menos parece que acá trabajaban bastante organizados."
@@ -427,6 +442,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0043",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 43,
         "lines": [
           "**Negro:** Hasta que les cayó un ejército de orcos, sí."
@@ -480,6 +496,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0049",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 49,
         "lines": [
           "**Tomy:** En los estantes quedan algunos registros escritos en enano. La mayoría están tan deteriorados que se deshacen al tocarlos."
@@ -501,6 +518,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0051",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 51,
         "lines": [
           "**Papafrita:** ¿Puedo intentar leer alguno que todavía se conserve?"
@@ -522,6 +540,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Tomy:** Sí. Alcanzás a distinguir cantidades de mineral, nombres de trabajadores y anotaciones de pagos. Son registros de hace varios siglos."
@@ -543,6 +562,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0055",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Papafrita:** Bueno, confirma que esta zona se usaba para administrar la producción."
@@ -564,6 +584,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0057",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 57,
         "lines": [
           "**Jhony:** ¿Y hay algo que nos diga dónde está la Forja?"
@@ -585,6 +606,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0059",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 59,
         "lines": [
           "**Tomy:** No. Son principalmente cuentas y registros de minerales."
@@ -606,6 +628,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0061",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 61,
         "lines": [
           "**Jhony:** Qué rompehuevos. Toda una oficina y no hay un plano."
@@ -627,6 +650,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0063",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 63,
         "lines": [
           "**Maxi Blanco:** Bueno, ya encontraron el Excel de la mina."
@@ -648,6 +672,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0065",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 65,
         "lines": [
           "**Negro:** Encima sin buscador."
@@ -669,6 +694,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0067",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 67,
         "lines": [
           "**Solago:** Pero capaz si revisamos todos los papeles encontramos algo."
@@ -690,6 +716,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0069",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 69,
         "lines": [
           "**Papafrita:** Solago, están destruidos."
@@ -711,6 +738,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0071",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 71,
         "lines": [
           "**Solago:** Bueno, los que no están destruidos."
@@ -732,6 +760,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0073",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 73,
         "lines": [
           "**Negro:** Dale, revisá quinientos años de contabilidad. Nosotros te esperamos afuera."
@@ -753,6 +782,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0075",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 75,
         "lines": [
           "**Solago:** ¡NO DIJE QUE LOS IBA A REVISAR TODOS!"
@@ -822,6 +852,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0083",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 83,
         "lines": [
           "**Tomy:** Detrás del mostrador encuentran un cofre antiguo que sigue cerrado con llave."
@@ -843,6 +874,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0085",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 85,
         "lines": [
           "**Papasito:** Capaz era donde guardaban el dinero para pagarles a los trabajadores."
@@ -864,6 +896,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0087",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 87,
         "lines": [
           "**Papafrita:** Tiene sentido."
@@ -885,6 +918,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0089",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 89,
         "lines": [
           "**Maxi Blanco:** Negro, acá tenés algo de tu especialidad."
@@ -906,6 +940,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0091",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 91,
         "lines": [
           "**Negro:** ¿Qué cosa?"
@@ -927,6 +962,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0093",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 93,
         "lines": [
           "**Maxi Blanco:** Una cerradura."
@@ -948,6 +984,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0095",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 95,
         "lines": [
           "**Negro:** Ah, bueno. Eso sí."
@@ -969,6 +1006,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0097",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 97,
         "lines": [
           "**Tomy:** Pueden intentar abrirlo con herramientas de ladrón."
@@ -1086,6 +1124,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0111",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 111,
         "lines": [
           "**Tomy:** Después de trabajar un poco con la cerradura, escuchan un clic. La tapa se abre y encuentran varias bolsas con monedas antiguas."
@@ -1107,6 +1146,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0113",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 113,
         "lines": [
           "**Papasito:** Mirá, todavía quedaba dinero."
@@ -1128,6 +1168,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0115",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 115,
         "lines": [
           "**Papafrita:** Debe haber sido la paga de los mineros que nunca llegaron a cobrar."
@@ -1149,6 +1190,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0117",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 117,
         "lines": [
           "**Solago:** Che, eso es bastante triste."
@@ -1170,6 +1212,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0119",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 119,
         "lines": [
           "**Negro:** Y sí, Solago. Llevan quinientos años esperando la transferencia."
@@ -1191,6 +1234,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0121",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 121,
         "lines": [
           "**Maxi Blanco:** Bueno, la buena noticia es que no les van a cobrar mantenimiento de cuenta."
@@ -1212,6 +1256,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0123",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 123,
         "lines": [
           "**Jhony:** Bueno, ¿podemos seguir buscando a Nundro? Ya llevamos bastante tiempo acá."
@@ -1233,6 +1278,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0125",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 125,
         "lines": [
           "**Tomy:** Sí, pueden continuar."
@@ -1366,6 +1412,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0141",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 141,
         "lines": [
           "**Tomy:** Encuentran un antiguo almacén. Varias paredes están parcialmente derrumbadas, pero la habitación está bastante mejor conservada que el resto de la mina."
@@ -1387,6 +1434,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0143",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 143,
         "lines": [
           "**Papafrita:** ¿Hay alguna salida?"
@@ -1408,6 +1456,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0145",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 145,
         "lines": [
           "**Tomy:** Hay una puerta de piedra bastante sólida, que pueden cerrar desde adentro."
@@ -1429,6 +1478,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0147",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 147,
         "lines": [
           "**Negro:** Pará. ¿Una habitación cerrada, sin monstruos y donde no se nos cae el techo?"
@@ -1450,6 +1500,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0149",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 149,
         "lines": [
           "**Tomy:** Por lo que pueden ver, sí."
@@ -1471,6 +1522,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0151",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 151,
         "lines": [
           "**Negro:** Bueno. Encontramos el mejor lugar de toda la mina."
@@ -1492,6 +1544,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0153",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 153,
         "lines": [
           "**Jhony:** ¿Qué querés hacer, quedarte a vivir?"
@@ -1513,6 +1566,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0155",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 155,
         "lines": [
           "**Negro:** Después de los mosquitos gigantes, los esqueletos y el moco amarillo, no sería mala idea."
@@ -1534,6 +1588,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0157",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 157,
         "lines": [
           "**Maxi Blanco:** Mirá si la Araña Negra estaba acá adentro descansando también."
@@ -1555,6 +1610,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0159",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 159,
         "lines": [
           "**Negro:** Bueno, entonces que se corra, que llegamos nosotros."
@@ -1576,6 +1632,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0161",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 161,
         "lines": [
           "**Papasito:** Podríamos aprovechar para recuperar fuerzas antes de continuar."
@@ -1597,6 +1654,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0163",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 163,
         "lines": [
           "**Warrior:** Sí, ura. Mejor entrar preparados."
@@ -1618,6 +1676,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0165",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 165,
         "lines": [
           "**Solago:** Igual habría que cerrar bien la puerta, por las dudas."
@@ -1639,6 +1698,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0167",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 167,
         "lines": [
           "**Papafrita:** Sí. Podemos trabarla con alguna de las cosas que hay acá."
@@ -1660,6 +1720,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0169",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 169,
         "lines": [
           "**Tomy:** Bueno, la puerta puede asegurarse desde adentro. Es un lugar apropiado para descansar."
@@ -1729,6 +1790,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0177",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 177,
         "lines": [
           "**Jhony:** Che, Tomy, ¿y cuánto falta para llegar a la Araña Negra?"
@@ -1750,6 +1812,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0179",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 179,
         "lines": [
           "**Tomy:** Todavía les queda bastante mina por explorar."
@@ -1771,6 +1834,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0181",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 181,
         "lines": [
           "**Jhony:** ¡LA PUTA MADRE!"
@@ -1792,6 +1856,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0183",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 183,
         "lines": [
           "**Papafrita:** ¿Qué pretendías? ¿Entrar y encontrar al jefe en la primera habitación?"
@@ -1813,6 +1878,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0185",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 185,
         "lines": [
           "**Maxi Blanco:** A Jhony le gustaría que el juego fuera un menú donde elegís directamente al jefe final."
@@ -1834,6 +1900,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0187",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 187,
         "lines": [
           "**Jhony:** ¡NO, PELOTUDO! ¡PERO LLEVAMOS CUATRO PELEAS CONTRA COSAS QUE NI SIQUIERA ESTÁN VIVAS!"
@@ -1855,6 +1922,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0189",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 189,
         "lines": [
           "**Negro:** La gelatina estaba viva."
@@ -1876,6 +1944,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0191",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 191,
         "lines": [
           "**Jhony:** ¡NO SÉ NI QUÉ ERA ESA MIERDA!"
@@ -1897,6 +1966,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0193",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 193,
         "lines": [
           "**Solago:** Era un ser unicelular."
@@ -1918,6 +1988,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0195",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 195,
         "lines": [
           "**Papafrita:** No, Solago, no necesariamente."
@@ -1939,6 +2010,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0197",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 197,
         "lines": [
           "**Solago:** Bueno, un ser gelatinoso."
@@ -1960,6 +2032,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0199",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 199,
         "lines": [
           "**Maxi Blanco:** Ah, ahora sí. Clasificación científica impecable."
@@ -1981,6 +2054,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0201",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 201,
         "lines": [
           "**Papasito:** JAJAJA, bueno, dejemos descansar a los personajes."
@@ -2002,6 +2076,7 @@ const document = {
       {
         "id": "c4.s1.step5.b0203",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 203,
         "lines": [
           "**Tomy:** Bueno, hacen el descanso y se preparan para seguir explorando."

@@ -80,6 +80,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0009",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 9,
         "lines": [
           "**Tomy:** Bueno, encuentran a una mujer con sus dos hijos. Están asustados, pero cuando los ven acercarse, la mujer se levanta."
@@ -101,6 +102,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0011",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 11,
         "lines": [
           "**Mirna Dendrar:** ¡Por favor! ¿Vienen a sacarnos de acá?"
@@ -122,6 +124,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0013",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 13,
         "lines": [
           "**Negro:** Sí, ya matamos a los guardias."
@@ -143,6 +146,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0015",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 15,
         "lines": [
           "**Jhony:** Bueno, tampoco hacía falta decirlo así."
@@ -164,6 +168,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0017",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 17,
         "lines": [
           "**Mirna Dendrar:** Gracias a los dioses..."
@@ -185,6 +190,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0019",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Papafrita:** ¿Hace cuánto están encerrados?"
@@ -206,6 +212,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0021",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 21,
         "lines": [
           "**Mirna Dendrar:** Los Redbrands nos trajeron hace varios días. Mi esposo intentó enfrentarlos cuando vinieron a nuestra casa."
@@ -243,6 +250,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0025",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 25,
         "lines": [
           "**Mirna Dendrar:** Lo mataron."
@@ -264,6 +272,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0027",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 27,
         "lines": [
           "**Jhony:** Uh, qué hijos de puta."
@@ -285,6 +294,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0029",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 29,
         "lines": [
           "**Tomy:** Bueno, Mirna les cuenta que su marido era un carpintero del pueblo. Los Redbrands lo asesinaron por oponerse a ellos y después encerraron a su familia."
@@ -306,6 +316,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0031",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 31,
         "lines": [
           "**Negro:** Bueno, más razón para hacerlos mierda."
@@ -407,6 +418,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0043",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 43,
         "lines": [
           "**Tomy:** Bueno, la llave encaja. Consiguen abrir la puerta."
@@ -428,6 +440,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0045",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 45,
         "lines": [
           "**Jhony:** ¡VISTE QUE SERVÍA!"
@@ -449,6 +462,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0047",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 47,
         "lines": [
           "**Negro:** ¡BUENO, SÍ, YA ENTENDIMOS!"
@@ -518,6 +532,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0055",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Tomy:** Bueno, con las llaves del carcelero pueden abrir la celda sin problemas."
@@ -539,6 +554,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0057",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 57,
         "lines": [
           "**Jhony:** Menos mal que lo revisé."
@@ -560,6 +576,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0059",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 59,
         "lines": [
           "**Negro:** Sí, Jhony, sos un héroe."
@@ -581,6 +598,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0061",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 61,
         "lines": [
           "**Jhony:** ¡Y BUENO, DE NADA!"
@@ -666,6 +684,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0071",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 71,
         "lines": [
           "**Papasito:** ¿Los chicos pueden caminar?"
@@ -687,6 +706,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0073",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 73,
         "lines": [
           "**Mirna Dendrar:** Sí. Quiero sacarlos de acá cuanto antes."
@@ -740,6 +760,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0079",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 79,
         "lines": [
           "**Mirna Dendrar:** Muchas gracias. No sabemos cómo agradecerles."
@@ -761,6 +782,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0081",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 81,
         "lines": [
           "**Papasito:** ¿Tienen oro?"
@@ -782,6 +804,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0083",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 83,
         "lines": [
           "**Negro:** ¡PAPASITO, BOLUDO!"
@@ -803,6 +826,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0085",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 85,
         "lines": [
           "**Papasito:** ¿Qué?"
@@ -824,6 +848,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0087",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 87,
         "lines": [
           "**Jhony:** JAJAJA, no perdió el tiempo."
@@ -845,6 +870,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0089",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 89,
         "lines": [
           "**Tomy:** Papasito, acabás de rescatar a una familia que perdió todo."
@@ -866,6 +892,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0091",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 91,
         "lines": [
           "**Papasito:** Ah, bueno."
@@ -887,6 +914,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0093",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 93,
         "lines": [
           "**Maxi Blanco:** JAJAJA, vio la oportunidad de negocio."
@@ -908,6 +936,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0095",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 95,
         "lines": [
           "**Mirna Dendrar:** No tenemos dinero, pero quizá pueda contarles algo que les sirva."
@@ -929,6 +958,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0097",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 97,
         "lines": [
           "**Papafrita:** Bueno, eso sí."
@@ -982,6 +1012,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0103",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 103,
         "lines": [
           "**Mirna Dendrar:** Los Redbrands hablaban de un hombre al que llaman Glasstaff. Es quien dirige todo esto."
@@ -1003,6 +1034,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0105",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 105,
         "lines": [
           "**Jhony:** Sí, ya nos habían dicho."
@@ -1024,6 +1056,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0107",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 107,
         "lines": [
           "**Mirna Dendrar:** También escuché que utiliza magia. Siempre lleva un bastón de cristal."
@@ -1045,6 +1078,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0109",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 109,
         "lines": [
           "**Tomy:** Bueno, con eso confirman que Glasstaff es un usuario de magia y no solamente otro bandido."
@@ -1066,6 +1100,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0111",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 111,
         "lines": [
           "**Negro:** O sea que encima tenemos un maguito."
@@ -1087,6 +1122,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0113",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 113,
         "lines": [
           "**Maxi Blanco:** Che, ¿y si le robamos el bastón?"
@@ -1108,6 +1144,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0115",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 115,
         "lines": [
           "**Tomy:** Primero tienen que encontrarlo."
@@ -1129,6 +1166,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0117",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 117,
         "lines": [
           "**Maxi Blanco:** Bueno, era una pregunta."
@@ -1198,6 +1236,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0125",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 125,
         "lines": [
           "**Mirna Dendrar:** Hay otra cosa. Antes de que pasara todo esto, mi familia tenía una vieja tienda de hierbas y alquimia en Thundertree."
@@ -1219,6 +1258,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0127",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 127,
         "lines": [
           "**Papafrita:** ¿Thundertree?"
@@ -1240,6 +1280,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0129",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 129,
         "lines": [
           "**Tomy:** Es un pueblo abandonado al norte de Phandalin."
@@ -1261,6 +1302,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0131",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 131,
         "lines": [
           "**Mirna Dendrar:** Cuando tuvimos que irnos, dejamos algunas pertenencias escondidas. Entre ellas había un collar de esmeraldas que pertenecía a mi familia."
@@ -1282,6 +1324,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0133",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 133,
         "lines": [
           "**Jhony:** ¿Un collar?"
@@ -1303,6 +1346,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0135",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 135,
         "lines": [
           "**Mirna Dendrar:** Sí. Está escondido bajo unos estantes, en el viejo local."
@@ -1324,6 +1368,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0137",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 137,
         "lines": [
           "**Jhony:** Ah, mirá."
@@ -1345,6 +1390,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0139",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 139,
         "lines": [
           "**Negro:** Ya está pensando en ir a buscarlo."
@@ -1366,6 +1412,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0141",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 141,
         "lines": [
           "**Jhony:** ¡Y BUENO, SI NOS LO ESTÁ DICIENDO!"
@@ -1387,6 +1434,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0143",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 143,
         "lines": [
           "**Mirna Dendrar:** Si alguna vez pasan por Thundertree, pueden quedárselo. Considérenlo una recompensa por habernos salvado."
@@ -1408,6 +1456,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0145",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 145,
         "lines": [
           "**Papasito:** ¿Cuánto vale?"
@@ -1429,6 +1478,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0147",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 147,
         "lines": [
           "**Negro:** ¡NO PUEDE SER, BOLUDO!"
@@ -1450,6 +1500,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0149",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 149,
         "lines": [
           "**Maxi Blanco:** JAJAJA, Papasito ya lo puso a la venta."
@@ -1471,6 +1522,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0151",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 151,
         "lines": [
           "**Tomy:** ¡BUENO, NI SIQUIERA LO ENCONTRARON TODAVÍA!"
@@ -1524,6 +1576,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0157",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 157,
         "lines": [
           "**Tomy:** Bueno, ahora tienen que decidir cómo van a sacar a la familia del escondite."
@@ -1577,6 +1630,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0163",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 163,
         "lines": [
           "**Tomy:** Bueno, los acompañan hasta la salida de las ruinas. Como ya derrotaron a los guardias de esta zona, consiguen salir sin problemas."
@@ -1598,6 +1652,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0165",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 165,
         "lines": [
           "**Mirna Dendrar:** Gracias. Vamos a regresar al pueblo."
@@ -1619,6 +1674,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0167",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 167,
         "lines": [
           "**Jhony:** Bueno, suerte."
@@ -1640,6 +1696,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0169",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 169,
         "lines": [
           "**Negro:** Y no vuelvan a meterse acá."
@@ -1661,6 +1718,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0171",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 171,
         "lines": [
           "**Mirna Dendrar:** No pensábamos hacerlo."
@@ -1762,6 +1820,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0183",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 183,
         "lines": [
           "**Tomy:** Bueno, les indican el camino. Como los guardias fueron derrotados, Mirna y sus hijos pueden salir por esa ruta."
@@ -1783,6 +1842,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0185",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 185,
         "lines": [
           "**Mirna Dendrar:** Entendido. Muchas gracias."
@@ -1804,6 +1864,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0187",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 187,
         "lines": [
           "**Negro:** Bueno, nosotros seguimos."
@@ -1913,6 +1974,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0200",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 200,
         "lines": [
           "**Tomy:** Bueno, por lo menos consiguieron sacar a los prisioneros sin perder a nadie más."
@@ -1934,6 +1996,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0202",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 202,
         "lines": [
           "**Maxi Blanco:** No digas eso, Tomi. Que todavía falta el jefe."
@@ -1955,6 +2018,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0204",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 204,
         "lines": [
           "**Tomy:** ¡MAXI, NO ME LA MUFES!"
@@ -2056,6 +2120,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0216",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 216,
         "lines": [
           "**Tomy:** Bueno, ya rescataron a los prisioneros. Ahora pueden seguir buscando a Glasstaff."
@@ -2077,6 +2142,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0218",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 218,
         "lines": [
           "**Negro:** Bueno, dale."
@@ -2098,6 +2164,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0220",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 220,
         "lines": [
           "**Jhony:** ¿Falta mucho?"
@@ -2119,6 +2186,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0222",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 222,
         "lines": [
           "**Tomy:** Están bastante cerca."
@@ -2140,6 +2208,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0224",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 224,
         "lines": [
           "**Maxi Blanco:** Eso dijiste hace como cinco peleas."
@@ -2161,6 +2230,7 @@ const document = {
       {
         "id": "c2.s3.step6.b0226",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 226,
         "lines": [
           "**Tomy:** ¡MAXI!"

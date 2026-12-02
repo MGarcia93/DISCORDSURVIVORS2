@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0007",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Borrador — pendiente de revisión."
@@ -133,6 +134,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Empujan las puertas y entran en un taller enorme. Hay mesas quemadas, herramientas destruidas y paredes ennegrecidas por una explosión antigua."
@@ -170,6 +172,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0019",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 19,
         "lines": [
           "**Papasito:** ¿Eso sigue prendido después de tantos años?"
@@ -191,6 +194,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0021",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 21,
         "lines": [
           "**Tomy:** Sí. La llama se mueve lentamente, pero no parece consumir ningún combustible."
@@ -212,6 +216,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0023",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 23,
         "lines": [
           "**Papafrita:** Esa tiene que ser la Forja de los Hechizos."
@@ -233,6 +238,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0025",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 25,
         "lines": [
           "**Tomy:** Exactamente. Los magos de la alianza utilizaban esa llama para encantar armas y armaduras."
@@ -254,6 +260,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0027",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 27,
         "lines": [
           "**Jhony:** Bueno, por fin encontramos lo que vinimos a buscar."
@@ -275,6 +282,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0029",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 29,
         "lines": [
           "**Negro:** Ahora falta el pequeño detalle de salir vivos."
@@ -296,6 +304,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0031",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 31,
         "lines": [
           "**Tomy:** Mientras observan el brasero, una voz resuena directamente en sus cabezas."
@@ -317,6 +326,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0033",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 33,
         "lines": [
           "**Voz desconocida:** ¿Hola? ¿Hay trabajadores nuevos?"
@@ -354,6 +364,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0037",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 37,
         "lines": [
           "**Jhony:** ¡PERO QUÉ MIERDA ES ESO!"
@@ -375,6 +386,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0039",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 39,
         "lines": [
           "**Tomy:** Es un espectador, una criatura mágica invocada para custodiar este lugar."
@@ -396,6 +408,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0041",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 41,
         "lines": [
           "**Espectador:** Bienvenidos a la Forja de los Hechizos. Identifíquense."
@@ -449,6 +462,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0047",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 47,
         "lines": [
           "**Papafrita:** Venimos a investigar la mina. ¿Vos sos el guardián?"
@@ -470,6 +484,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0049",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 49,
         "lines": [
           "**Espectador:** Correcto. Mi función es proteger los objetos encantados y evitar que personas no autorizadas los retiren."
@@ -491,6 +506,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0051",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 51,
         "lines": [
           "**Solago:** ¿Y hace cuánto trabajás acá?"
@@ -512,6 +528,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0053",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Espectador:** Mi servicio comenzó por orden de los magos de la alianza."
@@ -533,6 +550,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0055",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 55,
         "lines": [
           "**Solago:** Sí, pero ¿hace cuántos años?"
@@ -554,6 +572,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0057",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 57,
         "lines": [
           "**Espectador:** No es información relevante para mi tarea."
@@ -575,6 +594,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0059",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 59,
         "lines": [
           "**Maxi Blanco:** Che, ¿vos sabés que toda la mina está destruida?"
@@ -596,6 +616,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0061",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 61,
         "lines": [
           "**Espectador:** Las instalaciones funcionan correctamente."
@@ -633,6 +654,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0065",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 65,
         "lines": [
           "**Negro:** Ah, sí. Impecable está todo."
@@ -654,6 +676,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0067",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 67,
         "lines": [
           "**Tomy:** La criatura parece completamente convencida de que la mina sigue funcionando. Sin embargo, no intenta atacarlos mientras no toquen los objetos que custodia."
@@ -803,6 +826,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0085",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 85,
         "lines": [
           "**Maxi Blanco:** Pará. Vos dijiste que trabajás por orden de los magos, ¿no?"
@@ -824,6 +848,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0087",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 87,
         "lines": [
           "**Espectador:** Correcto."
@@ -845,6 +870,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0089",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 89,
         "lines": [
           "**Maxi Blanco:** Bueno, venimos de parte de ellos."
@@ -866,6 +892,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0091",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 91,
         "lines": [
           "**Espectador:** ¿Cuál es el motivo de su visita?"
@@ -887,6 +914,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0093",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 93,
         "lines": [
           "**Maxi Blanco:** Informarte que tu servicio terminó. Ya no necesitás proteger este lugar."
@@ -908,6 +936,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0095",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 95,
         "lines": [
           "**Espectador:** ¿Mi servicio... terminó?"
@@ -929,6 +958,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0097",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 97,
         "lines": [
           "**Solago:** Sí, ya te podés ir."
@@ -950,6 +980,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0099",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 99,
         "lines": [
           "**Negro:** Después de quinientos años, bastante te hicieron laburar."
@@ -971,6 +1002,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0101",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 101,
         "lines": [
           "**Espectador:** Debo verificar su autorización."
@@ -1072,6 +1104,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0113",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 113,
         "lines": [
           "**Tomy:** El espectador permanece inmóvil unos segundos. Sus ojos se mueven como si estuviera intentando recordar algo."
@@ -1093,6 +1126,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0115",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 115,
         "lines": [
           "**Espectador:** Entiendo. Mi obligación ha finalizado."
@@ -1114,6 +1148,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0117",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 117,
         "lines": [
           "**Solago:** ¿Entonces te vas?"
@@ -1135,6 +1170,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0119",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 119,
         "lines": [
           "**Espectador:** Sí. Debo regresar a mi plano de origen."
@@ -1156,6 +1192,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0121",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 121,
         "lines": [
           "**Maxi Blanco:** Bueno, que tengas buen viaje."
@@ -1177,6 +1214,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0123",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 123,
         "lines": [
           "**Tomy:** La criatura comienza a desvanecerse hasta desaparecer por completo."
@@ -1310,6 +1348,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0139",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 139,
         "lines": [
           "**Espectador:** Autorización inválida. No reconozco sus órdenes."
@@ -1331,6 +1370,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0141",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 141,
         "lines": [
           "**Tomy:** El espectador vuelve a colocarse frente a los objetos mágicos."
@@ -1352,6 +1392,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0143",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 143,
         "lines": [
           "**Espectador:** Pueden abandonar la instalación. No está permitido retirar ningún objeto."
@@ -1437,6 +1478,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0153",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 153,
         "lines": [
           "**Espectador:** ¡ADVERTENCIA! ¡ACCESO NO AUTORIZADO!"
@@ -1474,6 +1516,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0157",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 157,
         "lines": [
           "**Tomy:** El espectador se eleva frente al brasero y dirige sus ojos hacia ustedes. Tiren iniciativa."
@@ -1551,6 +1594,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0166",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 166,
         "lines": [
           "**Tipo:** Encuentro contra un enemigo poderoso por turnos, estilo Darkest Dungeon."
@@ -1700,6 +1744,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0184",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 184,
         "lines": [
           "**Jhony:** ¡LA CONCHA DE SU MADRE! ¡OTRA VEZ CON LA PARÁLISIS!"
@@ -1721,6 +1766,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0186",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 186,
         "lines": [
           "**Maxi Blanco:** Che, Tomy, ¿todos los monstruos tienen el mismo conjuro?"
@@ -1742,6 +1788,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0188",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 188,
         "lines": [
           "**Tomy:** JAJAJA, no. Pero este también lo tiene."
@@ -1827,6 +1874,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0198",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 198,
         "lines": [
           "**Tomy:** El espectador comienza a perder altura. Sus ojos dejan de brillar y finalmente cae al suelo, desapareciendo en una pequeña explosión de energía mágica."
@@ -1848,6 +1896,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0200",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 200,
         "lines": [
           "**Papafrita:** Bueno, ahora sí podemos revisar la Forja."
@@ -1869,6 +1918,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0202",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 202,
         "lines": [
           "**Papasito:** Por lo menos nadie más va a intentar matarnos por acercarnos."
@@ -2002,6 +2052,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0218",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 218,
         "lines": [
           "**Tomy:** Sobre una mesa encuentran dos objetos que sobrevivieron a la destrucción del taller: una maza con la cabeza en forma de sol y una armadura de placas para el torso decorada con un dragón dorado."
@@ -2023,6 +2074,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0220",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 220,
         "lines": [
           "**Papafrita:** ¿Son mágicos?"
@@ -2044,6 +2096,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0222",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 222,
         "lines": [
           "**Tomy:** Sí. Son dos objetos que los antiguos magos habían terminado antes de la caída de la mina."
@@ -2209,6 +2262,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0242",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 242,
         "lines": [
           "**Tomy:** Si investigan la llama, descubren que todavía conserva parte de su poder. Puede encantar temporalmente armas o armaduras normales, aunque ya no tiene la fuerza que poseía hace siglos."
@@ -2230,6 +2284,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0244",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 244,
         "lines": [
           "**Maxi Blanco:** ¿O sea que todavía funciona?"
@@ -2251,6 +2306,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0246",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 246,
         "lines": [
           "**Tomy:** Sí, pero los efectos no son permanentes."
@@ -2272,6 +2328,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0248",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 248,
         "lines": [
           "**Papasito:** Bueno, algo es algo."
@@ -2437,6 +2494,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0268",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 268,
         "lines": [
           "**Tomy:** Antes de abandonar el área, regresan a los aposentos de Mormesk para informarle que eliminaron al guardián."
@@ -2458,6 +2516,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0270",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 270,
         "lines": [
           "**Mormesk:** Así que finalmente ha desaparecido..."
@@ -2479,6 +2538,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0272",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 272,
         "lines": [
           "**Papafrita:** Cumplimos nuestra parte. Ahora te toca."
@@ -2500,6 +2560,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0274",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 274,
         "lines": [
           "**Mormesk:** Muy bien. Tomen las monedas y las gemas. Pero mi última pertenencia se queda conmigo."
@@ -2665,6 +2726,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0294",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 294,
         "lines": [
           "**Tomy:** Finalmente encontraron la Forja de los Hechizos. Pero Nezznar todavía sigue en alguna parte de la mina y Nundro continúa desaparecido."
@@ -2686,6 +2748,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0296",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 296,
         "lines": [
           "**Jhony:** Bueno, entonces nos falta encontrar a ese hijo de puta."
@@ -2707,6 +2770,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0298",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 298,
         "lines": [
           "**Papafrita:** Y todavía no sabemos qué hizo con Nundro."
@@ -2744,6 +2808,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0302",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 302,
         "lines": [
           "**Papasito:** Tenemos que encontrarlo. Gundren ya perdió a uno de sus hermanos."
@@ -2781,6 +2846,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0306",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 306,
         "lines": [
           "**Papasito:** Después de lo que pasó con Gundren y Tharden, más vale que Nundro siga vivo."
@@ -2802,6 +2868,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0308",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 308,
         "lines": [
           "**Tomy:** Pueden continuar buscando a Nezznar, pero antes realizan el descanso correspondiente al final del stage."
@@ -3143,6 +3210,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0350",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 350,
         "lines": [
           "**Nezznar:** La Forja tiene que estar cerca..."
@@ -3180,6 +3248,7 @@ const document = {
       {
         "id": "c4.s2.step5.b0354",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 354,
         "lines": [
           "**Nezznar:** No voy a marcharme sin ella."

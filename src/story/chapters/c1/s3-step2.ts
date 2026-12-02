@@ -95,6 +95,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0011",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 11,
         "lines": [
@@ -116,6 +117,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0013",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 13,
         "lines": [
@@ -137,6 +139,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0015",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 15,
         "lines": [
@@ -158,6 +161,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0017",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 17,
         "lines": [
@@ -259,6 +263,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0029",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 29,
         "lines": [
@@ -280,6 +285,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0031",
+        "expression": "angry",
         "kind": "dialogue",
         "startLine": 31,
         "lines": [
@@ -317,6 +323,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0035",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 35,
         "lines": [
@@ -338,6 +345,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0037",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 37,
         "lines": [
@@ -375,6 +383,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0041",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 41,
         "lines": [
@@ -396,6 +405,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0043",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 43,
         "lines": [
@@ -417,6 +427,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0045",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 45,
         "lines": [
@@ -454,6 +465,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0049",
+        "expression": "uncomfortable",
         "kind": "dialogue",
         "startLine": 49,
         "lines": [
@@ -475,6 +487,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0051",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 51,
         "lines": [
@@ -512,6 +525,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0055",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 55,
         "lines": [
@@ -533,6 +547,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0057",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 57,
         "lines": [
@@ -554,6 +569,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0059",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 59,
         "lines": [
@@ -575,6 +591,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0061",
+        "expression": "angry",
         "kind": "dialogue",
         "startLine": 61,
         "lines": [
@@ -644,6 +661,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0069",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 69,
         "lines": [
@@ -665,6 +683,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0071",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 71,
         "lines": [
@@ -686,6 +705,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0073",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 73,
         "lines": [
@@ -707,6 +727,7 @@ const document = {
       },
       {
         "id": "c1.s3.step2.b0075",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 75,
         "lines": [

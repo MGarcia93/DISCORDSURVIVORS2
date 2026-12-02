@@ -80,6 +80,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0009",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 9,
         "lines": [
           "**Tomy:** Bueno, encuentran una habitación que parece haber sido utilizada como depósito. Pueden descansar acá antes de continuar."
@@ -101,6 +102,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0011",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 11,
         "lines": [
           "**Negro:** Por fin."
@@ -122,6 +124,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0013",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 13,
         "lines": [
           "**Jhony:** ¿Pero falta mucho para el jefe?"
@@ -143,6 +146,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0015",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Están cerca. Les conviene recuperar recursos."
@@ -164,6 +168,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0017",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 17,
         "lines": [
           "**Papafrita:** Sí, porque si Glasstaff es un mago, seguramente tiene conjuros que pueden complicarnos bastante."
@@ -185,6 +190,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0019",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 19,
         "lines": [
           "**Negro:** Ahí está, arrancó la guía."
@@ -206,6 +212,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0021",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 21,
         "lines": [
           "**Papafrita:** ¡Y BUENO, TE ESTOY AVISANDO!"
@@ -243,6 +250,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0025",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 25,
         "lines": [
           "**Maxi Blanco:** Che, ¿esa silla se puede usar?"
@@ -264,6 +272,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0027",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 27,
         "lines": [
           "**Tomy:** Sí, Don. Es una silla."
@@ -285,6 +294,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0029",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 29,
         "lines": [
           "**Maxi Blanco:** ¿Pero está en buen estado?"
@@ -306,6 +316,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0031",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 31,
         "lines": [
           "**Tomy:** ¿Qué?"
@@ -327,6 +338,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0033",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 33,
         "lines": [
           "**Maxi Blanco:** Porque la anterior estaba medio rota."
@@ -348,6 +360,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0035",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 35,
         "lines": [
           "**Jhony:** JAJAJA, ¿otra vez con las sillas?"
@@ -369,6 +382,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0037",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 37,
         "lines": [
           "**Tomy:** ¡MAXI, SENTATE DE UNA VEZ!"
@@ -390,6 +404,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0039",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 39,
         "lines": [
           "**Maxi Blanco:** Bueno, quería saber."
@@ -619,6 +634,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0067",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 67,
         "lines": [
           "**Papasito:** Che, ¿alguien quiere comprar un monitor?"
@@ -640,6 +656,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0069",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 69,
         "lines": [
           "**Negro:** ¡PAPASITO, ESTAMOS EN UNA MAZMORRA!"
@@ -661,6 +678,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0071",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 71,
         "lines": [
           "**Papasito:** ¿Y?"
@@ -682,6 +700,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0073",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 73,
         "lines": [
           "**Jhony:** JAJAJA, no pierde una oportunidad."
@@ -735,6 +754,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0079",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 79,
         "lines": [
           "**Solago:** Che, ¿cuánto falta?"
@@ -756,6 +776,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0081",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 81,
         "lines": [
           "**Jhony:** ¿Por?"
@@ -777,6 +798,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0083",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 83,
         "lines": [
           "**Solago:** Nada, quería saber."
@@ -798,6 +820,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0085",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 85,
         "lines": [
           "**Negro:** JAJAJA, ¿te llamó la jermu?"
@@ -819,6 +842,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0087",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 87,
         "lines": [
           "**Solago:** ¡NO, PELOTUDO!"
@@ -872,6 +896,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0093",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 93,
         "lines": [
           "**Warrior:** Acá hay hongos, ura."
@@ -893,6 +918,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0095",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 95,
         "lines": [
           "**Negro:** ¿Y?"
@@ -914,6 +940,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0097",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 97,
         "lines": [
           "**Warrior:** Nada, te decía."
@@ -935,6 +962,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0099",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 99,
         "lines": [
           "**Jhony:** JAJAJA, este se puso a cosechar."
@@ -1020,6 +1048,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0109",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 109,
         "lines": [
           "**Tomy:** Bueno, hasta ahora vienen bastante bien. Todavía tienen a todos los personajes."
@@ -1041,6 +1070,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0111",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 111,
         "lines": [
           "**Maxi Blanco:** Mirá, parece que el balanceo funcionó."
@@ -1062,6 +1092,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0113",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 113,
         "lines": [
           "**Tomy:** Maxi, no empieces."
@@ -1083,6 +1114,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0115",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 115,
         "lines": [
           "**Maxi Blanco:** No dije nada."
@@ -1136,6 +1168,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0121",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 121,
         "lines": [
           "**Tomy:** Bueno, antes de seguir, acuérdense de que los personajes que murieron no pueden volver al combate."
@@ -1157,6 +1190,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0123",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 123,
         "lines": [
           "**Negro:** Sí, ya sabemos."
@@ -1178,6 +1212,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0125",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 125,
         "lines": [
           "**Maxi Blanco:** Es que Tomi bloqueó hasta sus propios permisos."
@@ -1199,6 +1234,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0127",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 127,
         "lines": [
           "**Tomy:** ¡MAXI, YA SÉ LO QUE HICE!"
@@ -1252,6 +1288,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0133",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 133,
         "lines": [
           "**Tomy:** Bueno... con los personajes que les quedan, tengan cuidado con Glasstaff."
@@ -1273,6 +1310,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0135",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 135,
         "lines": [
           "**Maxi Blanco:** Che, Tomi, ¿y si le bajás un poquito la dificultad?"
@@ -1294,6 +1332,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0137",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 137,
         "lines": [
           "**Tomy:** Ya ajusté lo que pude."
@@ -1315,6 +1354,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0139",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 139,
         "lines": [
           "**Jhony:** Bueno, peor sería no poder seguir."
@@ -1336,6 +1376,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0141",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 141,
         "lines": [
           "**Tomy:** Exactamente."
@@ -1421,6 +1462,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0151",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 151,
         "lines": [
           "**Tomy:** Bueno, están listos. Más adelante se encuentra la zona privada de Glasstaff."
@@ -1442,6 +1484,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0153",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 153,
         "lines": [
           "**Jhony:** ¿Y lo podemos matar?"
@@ -1463,6 +1506,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0155",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 155,
         "lines": [
           "**Tomy:** Pueden intentar capturarlo también."
@@ -1484,6 +1528,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0157",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 157,
         "lines": [
           "**Negro:** Bueno, vemos cuando lleguemos."
@@ -1505,6 +1550,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0159",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 159,
         "lines": [
           "**Papafrita:** Igual sería mejor interrogarlo. Por los documentos sabemos que tiene relación con la Araña Negra."
@@ -1526,6 +1572,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0161",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 161,
         "lines": [
           "**Jhony:** Ah, cierto."
@@ -1547,6 +1594,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0163",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 163,
         "lines": [
           "**Maxi Blanco:** Mirá, Jhony se acordó de la historia."
@@ -1568,6 +1616,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0165",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 165,
         "lines": [
           "**Jhony:** ¡Y BUENO, TAMPOCO SOY PELOTUDO!"
@@ -1589,6 +1638,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0167",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 167,
         "lines": [
           "**Negro:** JAJAJA."
@@ -1610,6 +1660,7 @@ const document = {
       {
         "id": "c2.s3.step7.b0169",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 169,
         "lines": [
           "**Tomy:** Bueno, sigan."

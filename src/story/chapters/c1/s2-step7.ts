@@ -63,6 +63,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0007",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 7,
         "lines": [
@@ -84,6 +85,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0009",
+        "expression": "shouting",
         "kind": "dialogue",
         "startLine": 9,
         "lines": [
@@ -105,6 +107,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0011",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 11,
         "lines": [
@@ -126,6 +129,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0013",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 13,
         "lines": [
@@ -147,6 +151,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0015",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 15,
         "lines": [
@@ -168,6 +173,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0017",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 17,
         "lines": [
@@ -205,6 +211,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0021",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 21,
         "lines": [
@@ -226,6 +233,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0023",
+        "expression": "smug",
         "kind": "dialogue",
         "startLine": 23,
         "lines": [
@@ -247,6 +255,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0025",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 25,
         "lines": [
@@ -284,6 +293,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0029",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 29,
         "lines": [
@@ -305,6 +315,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0031",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 31,
         "lines": [
@@ -326,6 +337,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0033",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 33,
         "lines": [
@@ -435,6 +447,7 @@ const document = {
       },
       {
         "id": "c1.s2.step7.b0046",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 46,
         "lines": [

@@ -63,6 +63,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0007",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 7,
         "lines": [
@@ -84,6 +85,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0009",
+        "expression": "bored",
         "kind": "dialogue",
         "startLine": 9,
         "lines": [
@@ -105,6 +107,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0011",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 11,
         "lines": [
@@ -126,6 +129,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0013",
+        "expression": "angry",
         "kind": "dialogue",
         "startLine": 13,
         "lines": [
@@ -147,6 +151,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0015",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 15,
         "lines": [
@@ -168,6 +173,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0017",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 17,
         "lines": [
@@ -189,6 +195,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0019",
+        "expression": "thinking",
         "kind": "dialogue",
         "startLine": 19,
         "lines": [
@@ -210,6 +217,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0021",
+        "expression": "uncomfortable",
         "kind": "dialogue",
         "startLine": 21,
         "lines": [
@@ -231,6 +239,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0023",
+        "expression": "uncomfortable",
         "kind": "dialogue",
         "startLine": 23,
         "lines": [
@@ -268,6 +277,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0027",
+        "expression": "talking",
         "kind": "dialogue",
         "startLine": 27,
         "lines": [
@@ -329,6 +339,7 @@ const document = {
       },
       {
         "id": "c1.s2.step1.b0034",
+        "expression": "neutral",
         "kind": "dialogue",
         "startLine": 34,
         "lines": [

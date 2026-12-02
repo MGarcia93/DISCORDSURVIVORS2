@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c2.s2.step7.b0007",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 7,
         "lines": [
           "**Tomy:** Bueno, pueden descansar y preparar el equipo antes de entrar."
@@ -85,6 +86,7 @@ const document = {
       {
         "id": "c2.s2.step7.b0009",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 9,
         "lines": [
           "**Negro:** Dale, así no tenemos que volver después."
@@ -106,6 +108,7 @@ const document = {
       {
         "id": "c2.s2.step7.b0011",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 11,
         "lines": [
           "**Jhony:** ¿Y después entramos a la mansión?"
@@ -127,6 +130,7 @@ const document = {
       {
         "id": "c2.s2.step7.b0013",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 13,
         "lines": [
           "**Tomy:** Sí. Pero no se confíen."

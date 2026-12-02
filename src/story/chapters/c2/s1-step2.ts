@@ -72,6 +72,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0008",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 8,
         "lines": [
           "**Tomy:** Bueno, llegan al almacén de Barthen. El dueño los recibe y les paga por entregar las provisiones."
@@ -93,6 +94,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0010",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 10,
         "lines": [
           "**Barthen:** Ah, por fin llegaron. Gundren me había avisado que vendrían."
@@ -114,6 +116,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0012",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 12,
         "lines": [
           "**Jhony:** Bueno, ¿cuánto nos pagás?"
@@ -135,6 +138,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0014",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 14,
         "lines": [
           "**Barthen:** Diez monedas de oro a cada uno, como acordamos."
@@ -156,6 +160,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0016",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 16,
         "lines": [
           "**Jhony:** Ah, perfecto."
@@ -177,6 +182,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0018",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 18,
         "lines": [
           "**Negro:** Mirá, ahora sí tenemos plata."
@@ -198,6 +204,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0020",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 20,
         "lines": [
           "**Papasito:** Che, ¿y no necesita comprar algo?"
@@ -219,6 +226,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0022",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 22,
         "lines": [
           "**Barthen:** ¿Cómo?"
@@ -240,6 +248,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0024",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 24,
         "lines": [
           "**Papasito:** Tengo algunas cosas para venderle."
@@ -261,6 +270,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0026",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 26,
         "lines": [
           "**Negro:** JAJAJA, ¡RECIÉN LLEGAMOS Y YA ESTÁ VENDIENDO COSAS!"
@@ -282,6 +292,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0028",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 28,
         "lines": [
           "**Maxi Blanco:** Preguntale si quiere una PSP o un monitor."
@@ -303,6 +314,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0030",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 30,
         "lines": [
           "**Papasito:** ¡Callate la boca!"
@@ -324,6 +336,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0032",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 32,
         "lines": [
           "**Tomy:** Bueno, pueden comprar provisiones y equipamiento antes de seguir."
@@ -377,6 +390,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0038",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 38,
         "lines": [
           "**Papasito:** Preguntale si por llevar varias cosas nos hace precio."
@@ -478,6 +492,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0050",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 50,
         "lines": [
           "**Barthen:** Si se llevan ese lote, les hago el precio que hablamos. Si cambian lo que llevan, tengo que hacer otra cuenta."
@@ -531,6 +546,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0056",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 56,
         "lines": [
           "**Barthen:** No puedo bajar más. Las provisiones también me cuestan a mí."
@@ -712,6 +728,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0078",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 78,
         "lines": [
           "**Tomy:** Bueno, entran a la taberna. Hay varias mesas ocupadas y gente conversando."
@@ -733,6 +750,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0080",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 80,
         "lines": [
           "**Jhony:** Bueno, una cerveza."
@@ -754,6 +772,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0082",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 82,
         "lines": [
           "**Negro:** Recién entramos, boludo."
@@ -775,6 +794,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0084",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 84,
         "lines": [
           "**Jhony:** ¿Y qué querés que haga en una taberna?"
@@ -796,6 +816,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0086",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 86,
         "lines": [
           "**Papafrita:** Igual podríamos aprovechar para hablar con la gente. En este tipo de campañas los NPC suelen darte información importante, misiones secundarias y..."
@@ -817,6 +838,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0088",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 88,
         "lines": [
           "**Negro:** ¡PAPAFRITA, DEJÁ DE EXPLICAR EL JUEGO!"
@@ -838,6 +860,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0090",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 90,
         "lines": [
           "**Jhony:** Che, Tomi, ¿puedo pedir un whisky?"
@@ -859,6 +882,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0092",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 92,
         "lines": [
           "**Tomy:** Sí, Jhony."
@@ -880,6 +904,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0094",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 94,
         "lines": [
           "**Jhony:** Bueno, dame uno."
@@ -901,6 +926,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0096",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 96,
         "lines": [
           "**Maxi Blanco:** No le des mucho, que después no para de hablar entre turnos."
@@ -922,6 +948,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0098",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 98,
         "lines": [
           "**Jhony:** ¡LA CONCHA DE TU MADRE!"
@@ -943,6 +970,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0100",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 100,
         "lines": [
           "**Negro:** JAJAJA, «ok, mala mía»."
@@ -964,6 +992,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0102",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 102,
         "lines": [
           "**Jhony:** ¡CERRÁ EL ORTO!"
@@ -1033,6 +1062,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0110",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 110,
         "lines": [
           "**Tomy:** Antes de que sigan, Sildar se acerca a la mesa."
@@ -1054,6 +1084,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0112",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 112,
         "lines": [
           "**Sildar:** Les debía una recompensa por sacarme de aquella cueva. Aquí tienen."
@@ -1075,6 +1106,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0114",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 114,
         "lines": [
           "**Jhony:** Ah, bien. Pensé que te habías olvidado."
@@ -1096,6 +1128,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0116",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 116,
         "lines": [
           "**Negro:** Vos no te ibas a olvidar nunca."
@@ -1197,6 +1230,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0128",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 128,
         "lines": [
           "**Habitante:** Esos tipos de rojo otra vez están molestando a los comerciantes."
@@ -1218,6 +1252,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0130",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 130,
         "lines": [
           "**Tomy:** Escuchan que una banda llamada los Redbrands está causando problemas en Phandalin. Amenazan a los comerciantes y nadie parece querer enfrentarlos."
@@ -1239,6 +1274,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0132",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 132,
         "lines": [
           "**Negro:** ¿Los mismos de las capas rojas que vimos afuera?"
@@ -1260,6 +1296,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0134",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 134,
         "lines": [
           "**Tomy:** Sí."
@@ -1281,6 +1318,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0136",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 136,
         "lines": [
           "**Jhony:** Bueno, después los cagamos a palos."
@@ -1302,6 +1340,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0138",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 138,
         "lines": [
           "**Papafrita:** Pará, primero deberíamos averiguar cuántos son y quién los dirige."
@@ -1323,6 +1362,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0140",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 140,
         "lines": [
           "**Negro:** Bueno, preguntá vos, que te gusta hablar."
@@ -1344,6 +1384,7 @@ const document = {
       {
         "id": "c2.s1.step2.b0142",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 142,
         "lines": [
           "**Tomy:** De momento pueden descansar en la posada o seguir investigando el pueblo."

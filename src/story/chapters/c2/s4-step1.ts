@@ -64,6 +64,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0007",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 7,
         "lines": [
           "**Tomy:** Bueno, llegan a un pasillo que parece diferente al resto del escondite. Hay una puerta de madera bastante elegante al fondo."
@@ -85,6 +86,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0009",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 9,
         "lines": [
           "**Negro:** Bueno, acá vive el jefe."
@@ -106,6 +108,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0011",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 11,
         "lines": [
           "**Jhony:** ¿La tiramos abajo?"
@@ -127,6 +130,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0013",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 13,
         "lines": [
           "**Papafrita:** Pará, capaz podemos escuchar primero."
@@ -148,6 +152,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0015",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 15,
         "lines": [
           "**Negro:** Uh, ya empezamos."
@@ -185,6 +190,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0019",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 19,
         "lines": [
           "**Voz desconocida:** ¡¿CÓMO QUE NO QUEDAN GUARDIAS?!"
@@ -206,6 +212,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0021",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 21,
         "lines": [
           "**Redbrand:** Señor, los aventureros entraron al escondite. Derrotaron a los hombres de la prisión y a los refuerzos."
@@ -227,6 +234,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0023",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 23,
         "lines": [
           "**Voz desconocida:** ¡INÚTILES! ¡PREPAREN LA SALIDA!"
@@ -248,6 +256,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0025",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 25,
         "lines": [
           "**Jhony:** Bueno, se quiere tomar el palo."
@@ -269,6 +278,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0027",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 27,
         "lines": [
           "**Maxi Blanco:** Che, Tomi, ¿este es el jefe?"
@@ -290,6 +300,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0029",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 29,
         "lines": [
           "**Tomy:** Todavía no abrieron la puerta."
@@ -311,6 +322,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0031",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 31,
         "lines": [
           "**Negro:** Bueno, abramos."
@@ -364,6 +376,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0037",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 37,
         "lines": [
           "**Redbrand:** ¡USTEDES!"
@@ -385,6 +398,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0039",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 39,
         "lines": [
           "**Jhony:** Hola."
@@ -406,6 +420,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0041",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 41,
         "lines": [
           "**Redbrand:** ¡NO VAN A PASAR DE ACÁ!"
@@ -427,6 +442,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0043",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 43,
         "lines": [
           "**Negro:** Pero si ya pasamos, boludo."
@@ -448,6 +464,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0045",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 45,
         "lines": [
           "**Tomy:** Bueno, el guardia saca su espada."
@@ -517,6 +534,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0053",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 53,
         "lines": [
           "**Jhony:** Bueno, listo."
@@ -538,6 +556,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0055",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 55,
         "lines": [
           "**Negro:** El discurso le duró poco."
@@ -575,6 +594,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0059",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 59,
         "lines": [
           "**Redbrand:** ¡¿QUÉ MIERDA LE PASA A ESE ENANO?!"
@@ -596,6 +616,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0061",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 61,
         "lines": [
           "**Papafrita:** ¡VENÍ QUE TE EXPLICO!"
@@ -617,6 +638,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0063",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 63,
         "lines": [
           "**Negro:** No, no le preguntes que arranca."
@@ -654,6 +676,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0067",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 67,
         "lines": [
           "**Tomy:** Bueno, derrotaron al guardia, pero Glasstaff ya no está en la habitación."
@@ -675,6 +698,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0069",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 69,
         "lines": [
           "**Jhony:** ¡LA CONCHA DE TU MADRE! ¿Se escapó?"
@@ -696,6 +720,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0071",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 71,
         "lines": [
           "**Tomy:** Todavía no saben."
@@ -717,6 +742,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0073",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 73,
         "lines": [
           "**Negro:** Bueno, revisemos."
@@ -738,6 +764,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0075",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 75,
         "lines": [
           "**Jhony:** ¡ESO VENÍA DICIENDO YO DESDE QUE ENTRAMOS!"
@@ -759,6 +786,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0077",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 77,
         "lines": [
           "**Papafrita:** A ver qué dicen esos papeles."
@@ -780,6 +808,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0079",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 79,
         "lines": [
           "**Tomy:** Hay una carta firmada por la Araña Negra. Dice que Glasstaff debe mantener ocupados a los aventureros que puedan interferir con sus planes."
@@ -801,6 +830,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0081",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 81,
         "lines": [
           "**Maxi Blanco:** Otra vez ese."
@@ -822,6 +852,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0083",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 83,
         "lines": [
           "**Negro:** O sea que ya nos estaban esperando."
@@ -843,6 +874,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0085",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 85,
         "lines": [
           "**Jhony:** Bueno, medio tarde para avisarles."
@@ -880,6 +912,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0089",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 89,
         "lines": [
           "**Tomy:** También encuentran correspondencia dirigida a Iarno Albrek."
@@ -917,6 +950,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0093",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 93,
         "lines": [
           "**Tomy:** Ese nombre les resulta familiar. Sildar les había hablado de Iarno, un miembro de la Alianza de los Lores desaparecido en Phandalin."
@@ -938,6 +972,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0095",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 95,
         "lines": [
           "**Papafrita:** Pará, ¿entonces Glasstaff es el tipo que estaban buscando?"
@@ -959,6 +994,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0097",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 97,
         "lines": [
           "**Tomy:** Es lo que sugieren los documentos."
@@ -980,6 +1016,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0099",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 99,
         "lines": [
           "**Jhony:** Ah, mirá qué hijo de puta."
@@ -1017,6 +1054,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0103",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 103,
         "lines": [
           "**Papafrita:** ¿Y quién es Iarno Albrek?"
@@ -1038,6 +1076,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0105",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 105,
         "lines": [
           "**Tomy:** Por los documentos, parece que era representante de la Alianza de los Lores."
@@ -1059,6 +1098,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0107",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 107,
         "lines": [
           "**Negro:** ¿Y terminó manejando una banda de chorros?"
@@ -1080,6 +1120,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0109",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 109,
         "lines": [
           "**Tomy:** Eso parece."
@@ -1101,6 +1142,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0111",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 111,
         "lines": [
           "**Jhony:** Buen cambio de laburo."
@@ -1154,6 +1196,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0117",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 117,
         "lines": [
           "**Tomy:** Bueno, parece que Glasstaff utilizó una salida secreta."
@@ -1175,6 +1218,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0119",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 119,
         "lines": [
           "**Negro:** ¡Y BUENO, VAMOS A BUSCARLO!"
@@ -1196,6 +1240,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0121",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 121,
         "lines": [
           "**Jhony:** ¡DALE, ANTES DE QUE SE ESCAPE!"
@@ -1217,6 +1262,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0123",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 123,
         "lines": [
           "**Papafrita:** Pará, primero tendríamos que asegurarnos de que no haya trampas."
@@ -1238,6 +1284,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0125",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 125,
         "lines": [
           "**Negro:** ¡PERO SE NOS VA EL TIPO, BOLUDO!"
@@ -1291,6 +1338,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0131",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 131,
         "lines": [
           "**Tomy:** Bueno, deciden perseguirlo sin perder tiempo."
@@ -1312,6 +1360,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0133",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 133,
         "lines": [
           "**Jhony:** ¡VAMOS!"
@@ -1365,6 +1414,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0139",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 139,
         "lines": [
           "**Tomy:** Bueno, revisan el despacho con más cuidado."
@@ -1386,6 +1436,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0141",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 141,
         "lines": [
           "**Jhony:** ¿Y hay algo para llevarnos?"
@@ -1407,6 +1458,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0143",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 143,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE, JHONY!"
@@ -1428,6 +1480,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0145",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 145,
         "lines": [
           "**Tomy:** Encuentran materiales de alquimia y documentación adicional sobre los Redbrands."
@@ -1449,6 +1502,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0147",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 147,
         "lines": [
           "**Papafrita:** Bueno, por lo menos conseguimos información."
@@ -1470,6 +1524,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0149",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 149,
         "lines": [
           "**Negro:** Sí, pero capaz ahora el mago está en la loma del orto."
@@ -1539,6 +1594,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0157",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 157,
         "lines": [
           "**Tomy:** Bueno, escuchan movimiento más adelante."
@@ -1560,6 +1616,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0159",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 159,
         "lines": [
           "**Jhony:** ¡DALE, SIGAMOS!"
@@ -1581,6 +1638,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0161",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 161,
         "lines": [
           "**Negro:** ¡VAMOS A AGARRAR A ESE HIJO DE PUTA!"
@@ -1618,6 +1676,7 @@ const document = {
       {
         "id": "c2.s4.step1.b0165",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 165,
         "lines": [
           "**FLAGS:** `glasstaff_identidad_descubierta=true`; `glasstaff_carta_arana_negra=true`; `glasstaff_persecucion=inmediata|demorada`; `glasstaff_despacho_investigado=true|false`."

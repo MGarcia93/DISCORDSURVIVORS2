@@ -28,12 +28,13 @@ const steps: StepDefinition[] = [1, 2, 3, 4, 5, 6].map((number) => {
   if (number === 1 || number === 5) return { id, type: 'event', eventId: `${id}.event`, routes };
   const presentation = { beforeSceneId: `${id}.before`, afterSceneId: `${id}.after` };
   if (number === 6) return { id, type: 'rest', restId: 'c1.s1.step6.activity.rest', ...presentation, routes };
-  return { id, type: 'combat', encounterId: 'test-4v2', ...presentation, routes };
+  const encounterId = number === 2 ? 'c1-s1-ambush' : number === 3 ? 'c1-s1-patrol' : 'c1-s1-reinforcements';
+  return { id, type: 'combat', encounterId, ...presentation, routes };
 });
 
 /** Bounded integration harness: the Stage 2 sentinel cannot be started by this composition. */
 export const firstStageDefinition: CampaignDefinition = {
-  schemaVersion: 1, id: 'story-c1-stage1', contentRevision: 'story-stage1-prototype-1', entryStepId: 'c1.s1.step1',
+  schemaVersion: 1, id: 'story-c1-stage1', contentRevision: 'story-stage1-maps-1', entryStepId: 'c1.s1.step1',
   chapters: [{ id: 'c1', title: 'Capítulo 1 — Goblin Arrows', stages: [
     { id: 'c1.s1', title: 'La emboscada del camino', steps },
     { id: 'c1.s2', title: 'El sendero de los goblins — integration pending', steps: [
@@ -44,7 +45,7 @@ export const firstStageDefinition: CampaignDefinition = {
   ] }],
 };
 export const firstStageReferences: CampaignReferences = {
-  encounters: new Set(['test-4v2']), events: new Set(['c1.s1.step1.event', 'c1.s1.step5.event', 'c1.s2.integration-pending']),
+  encounters: new Set(['c1-s1-ambush', 'c1-s1-patrol', 'c1-s1-reinforcements']), events: new Set(['c1.s1.step1.event', 'c1.s1.step5.event', 'c1.s2.integration-pending']),
   rests: new Set(['c1.s1.step6.activity.rest']), specials: new Set(), scenes: new Set(firstStageSceneIds),
 };
 
@@ -100,7 +101,8 @@ export async function loadFirstStageScene(id: string): Promise<NarrativeScene> {
     } else continue;
     if (!text.trim()) continue;
     cast.set(speaker.id, speaker);
-    lines.push({ kind: 'line', id: block.id, speakerId: speaker.id, text });
+    lines.push({ kind: 'line', id: block.id, speakerId: speaker.id, text,
+      ...(block.expression === undefined ? {} : { expression: block.expression }) });
   }
   return { schemaVersion: 1, id, title: document.title, oneShot: false, cast: [...cast.values()], steps: lines };
 }

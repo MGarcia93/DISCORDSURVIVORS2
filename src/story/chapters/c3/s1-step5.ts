@@ -88,6 +88,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0010",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 10,
         "lines": [
           "**Tomy:** Siguiendo las indicaciones del cazador encuentran el viejo puente. Parece antiguo, pero todavía se puede cruzar."
@@ -109,6 +110,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0012",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 12,
         "lines": [
           "**Negro:** Bueno, por fin encontramos algo."
@@ -130,6 +132,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0014",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 14,
         "lines": [
           "**Papafrita:** Pará, miren del otro lado."
@@ -167,6 +170,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0018",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 18,
         "lines": [
           "**Jhony:** Ah, mirá. Más goblins."
@@ -188,6 +192,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0020",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 20,
         "lines": [
           "**Tomy:** Los Cragmaw controlan el paso y cobran por cruzar."
@@ -209,6 +214,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0022",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 22,
         "lines": [
           "**Maxi Blanco:** ¿Un peaje en medio del bosque?"
@@ -230,6 +236,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0024",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 24,
         "lines": [
           "**Tomy:** Un puesto de control de bandidos."
@@ -251,6 +258,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0026",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 26,
         "lines": [
           "**Jhony:** Bueno, preguntémosles cuánto sale."
@@ -304,6 +312,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0032",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 32,
         "lines": [
           "**Goblin del peaje:** ¡ALTO! ¡NADIE CRUZA SIN PAGAR!"
@@ -325,6 +334,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0034",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 34,
         "lines": [
           "**Negro:** ¿Y estos qué son? ¿Trapitos?"
@@ -346,6 +356,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0036",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 36,
         "lines": [
           "**Maxi Blanco:** JAJAJA, no, boludo. Son piqueteros, te están cortando la ruta."
@@ -367,6 +378,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0038",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 38,
         "lines": [
           "**Papafrita:** Encima te cobran para dejarte pasar."
@@ -388,6 +400,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0040",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 40,
         "lines": [
           "**Negro:** ¡KUKAS DE MIERDA! ¡VAYAN A LABURAR!"
@@ -409,6 +422,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0042",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 42,
         "lines": [
           "**Tomy:** ¡NO SON PIQUETEROS! ¡SON GOBLINS QUE CONTROLAN UN PUENTE!"
@@ -430,6 +444,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0044",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 44,
         "lines": [
           "**Maxi Blanco:** Bueno, Tomi, técnicamente están cortando la ruta y pidiendo plata."
@@ -451,6 +466,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0046",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 46,
         "lines": [
           "**Tomy:** ¡PORQUE SON BANDIDOS!"
@@ -472,6 +488,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0048",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 48,
         "lines": [
           "**Negro:** Y bueno, peor me lo ponés."
@@ -493,6 +510,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0050",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 50,
         "lines": [
           "**Jhony:** Che, ¿cuánto quieren para dejarnos cruzar?"
@@ -514,6 +532,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0052",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 52,
         "lines": [
           "**Goblin del peaje:** ¡DIEZ MONEDAS DE ORO POR CABEZA!"
@@ -535,6 +554,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0054",
         "kind": "dialogue",
+        "expression": "surprised",
         "startLine": 54,
         "lines": [
           "**Negro:** ¡¿DIEZ MONEDAS POR PERSONA?!"
@@ -556,6 +576,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0056",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 56,
         "lines": [
           "**Maxi Blanco:** Che, Negro, diez monedas por tu cabeza. ¿No te trae nostalgia de tus viejos tiempos?"
@@ -577,6 +598,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0058",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 58,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE, MAXI!"
@@ -598,6 +620,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0060",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 60,
         "lines": [
           "**Papafrita:** JAJAJA, ¡NI EN LA ÉPOCA DE LOS ESCLAVOS PAGABAN TANTO POR VOS!"
@@ -619,6 +642,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0062",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 62,
         "lines": [
           "**Negro:** ¡PERO QUÉ HIJOS DE PUTA QUE SON!"
@@ -640,6 +664,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0064",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 64,
         "lines": [
           "**Maxi Blanco:** JAJAJA, al fin cotizás bien, Negro."
@@ -661,6 +686,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0066",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 66,
         "lines": [
           "**Tomy:** ¡BUENO, BASTA! ¡EL GOBLIN LES ESTÁ COBRANDO UN PEAJE!"
@@ -682,6 +708,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0068",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 68,
         "lines": [
           "**Negro:** ¡PERO SI ESTÁ TODO ROTO!"
@@ -703,6 +730,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0070",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 70,
         "lines": [
           "**Maxi Blanco:** JAJAJA, igual que las rutas de Argentina. Te cobran peaje y tienen agujeros más grandes que los de tu hermana."
@@ -724,6 +752,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0072",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 72,
         "lines": [
           "**Negro:** ¡LA CONCHA DE TU MADRE!"
@@ -745,6 +774,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0074",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 74,
         "lines": [
           "**Goblin del peaje:** ¡ES UN PUENTE HISTÓRICO!"
@@ -766,6 +796,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0076",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 76,
         "lines": [
           "**Papafrita:** Bueno, eso técnicamente podría ser verdad."
@@ -787,6 +818,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0078",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 78,
         "lines": [
           "**Negro:** ¡NO LO DEFIENDAS, PELOTUDO!"
@@ -808,6 +840,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0080",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 80,
         "lines": [
           "**Tomy:** ¡BUENO! ¡¿VAN A PAGAR O VAN A INTENTAR CRUZAR?!"
@@ -861,6 +894,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0086",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 86,
         "lines": [
           "**Tomy:** Pueden intentar negociar el precio con una prueba de Persuasión."
@@ -882,6 +916,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0088",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 88,
         "lines": [
           "**Maxi Blanco:** Somos aventureros buscando a un prisionero. No venimos a robarles."
@@ -903,6 +938,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0090",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 90,
         "lines": [
           "**Goblin:** ¡TODOS DICEN ESO!"
@@ -940,6 +976,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0094",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 94,
         "lines": [
           "**Papasito:** ¿Y quién decidió ese precio?"
@@ -961,6 +998,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0096",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 96,
         "lines": [
           "**Goblin del peaje:** ¡YO!"
@@ -982,6 +1020,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0098",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 98,
         "lines": [
           "**Papasito:** ¿Y cuánta gente cruzó hoy?"
@@ -1003,6 +1042,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0100",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 100,
         "lines": [
           "**Goblin del peaje:** Ninguna."
@@ -1024,6 +1064,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0102",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 102,
         "lines": [
           "**Papasito:** Ahí está tu problema."
@@ -1045,6 +1086,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0104",
         "kind": "dialogue",
+        "expression": "confused",
         "startLine": 104,
         "lines": [
           "**Jhony:** ¿Qué problema?"
@@ -1066,6 +1108,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0106",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 106,
         "lines": [
           "**Papasito:** Que está cobrando demasiado. Si baja el precio, por lo menos gana algo."
@@ -1087,6 +1130,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0108",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 108,
         "lines": [
           "**Maxi Blanco:** JAJAJA, le está dando una clase de ventas."
@@ -1108,6 +1152,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0110",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 110,
         "lines": [
           "**Goblin del peaje:** ¡NO NECESITO CLASES!"
@@ -1129,6 +1174,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0112",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 112,
         "lines": [
           "**Papasito:** Bueno, seguí sin vender nada."
@@ -1166,6 +1212,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0116",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 116,
         "lines": [
           "**Goblin del peaje:** ... ¿Cuánto ofrecen?"
@@ -1187,6 +1234,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0118",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 118,
         "lines": [
           "**Tomy:** Papasito puede ayudar con la negociación si está vivo y disponible. La prueba social resuelve el precio."
@@ -1224,6 +1272,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0122",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 122,
         "lines": [
           "**Goblin del peaje:** Está bien. Cinco monedas por todo el grupo."
@@ -1245,6 +1294,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0124",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 124,
         "lines": [
           "**Jhony:** Bueno, eso sí."
@@ -1266,6 +1316,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0126",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 126,
         "lines": [
           "**Negro:** ¡PERO NO LES TENEMOS QUE PAGAR NADA!"
@@ -1287,6 +1338,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0128",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 128,
         "lines": [
           "**Goblin:** ¡Y SÍ, SOMOS GOBLINS!"
@@ -1308,6 +1360,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0130",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 130,
         "lines": [
           "**Tomy:** Pueden pagar cinco monedas y cruzar sin combatir."
@@ -1369,6 +1422,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0137",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 137,
         "lines": [
           "**Goblin:** ¡DIEZ MONEDAS POR CABEZA!"
@@ -1422,6 +1476,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0143",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 143,
         "lines": [
           "**Tomy:** Hay rocas que permiten bajar al arroyo y cruzar sin pasar por la barricada. Prueba grupal de Sigilo."
@@ -1443,6 +1498,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0145",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 145,
         "lines": [
           "**Papafrita:** Podemos cruzar por ahí."
@@ -1464,6 +1520,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0147",
         "kind": "dialogue",
+        "expression": "bored",
         "startLine": 147,
         "lines": [
           "**Negro:** ¿Y no podíamos hacerlo desde el principio?"
@@ -1485,6 +1542,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0149",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 149,
         "lines": [
           "**Jhony:** No sabíamos."
@@ -1522,6 +1580,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0153",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 153,
         "lines": [
           "**Tomy:** Recuerdan las tres piedras blancas que indicó Darío. El sendero les proporciona una ventaja a la prueba."
@@ -1575,6 +1634,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0159",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 159,
         "lines": [
           "**Negro:** JAJAJA, qué peaje ni peaje."
@@ -1596,6 +1656,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0161",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 161,
         "lines": [
           "**Jhony:** Bueno, nos ahorramos las monedas."
@@ -1681,6 +1742,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0171",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 171,
         "lines": [
           "**Goblin:** ¡EH! ¡HAY ALGUIEN ABAJO!"
@@ -1702,6 +1764,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0173",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 173,
         "lines": [
           "**Tomy:** Los descubrieron. Se inicia combate en el barranco."
@@ -1755,6 +1818,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0179",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 179,
         "lines": [
           "**Negro:** Bueno, listo. Los cagamos a palos."
@@ -1776,6 +1840,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0181",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 181,
         "lines": [
           "**Papafrita:** El puente es angosto. Podrían frenarnos."
@@ -1797,6 +1862,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0183",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 183,
         "lines": [
           "**Maxi Blanco:** Podemos atacar de lejos primero."
@@ -1818,6 +1884,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0185",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 185,
         "lines": [
           "**Goblin:** ¡NO PASAN!"
@@ -1839,6 +1906,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0187",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 187,
         "lines": [
           "**Negro:** ¡VENÍ A COBRARME!"
@@ -1916,6 +1984,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0196",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 196,
         "lines": [
           "**Tipo:** Combate normal evitable.  "
@@ -1929,6 +1998,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0197",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 197,
         "lines": [
           "**Enemigos:** Goblins guardianes, arqueros Cragmaw, cobrador con escudo."
@@ -1950,6 +2020,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0199",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 199,
         "lines": [
           "**Terreno:** estrechamientos, cobertura y posiciones elevadas; en Sigilo fallido se pelea en el barranco."
@@ -1987,6 +2058,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0203",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 203,
         "lines": [
           "**Cobrador:** ¡EL QUE NO PAGA, NO PASA!"
@@ -2008,6 +2080,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0205",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 205,
         "lines": [
           "**Negro:** ¡TOMÁ, HIJO DE PUTA!"
@@ -2045,6 +2118,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0209",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 209,
         "lines": [
           "**Jhony:** ¡AHÍ TENÉS TU PEAJE!"
@@ -2066,6 +2140,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0211",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 211,
         "lines": [
           "**Maxi Blanco:** JAJAJA, pagó con intereses."
@@ -2103,6 +2178,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0215",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 215,
         "lines": [
           "**Papafrita:** ¡CORRETE DEL MEDIO!"
@@ -2140,6 +2216,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0219",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 219,
         "lines": [
           "**Solago:** ¡POR ACÁ NO PASÁS!"
@@ -2161,6 +2238,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0221",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 221,
         "lines": [
           "**Negro:** Ahora el que cobra peaje es Solago."
@@ -2198,6 +2276,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0225",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 225,
         "lines": [
           "**Goblin:** ¡NO PUEDO MOVERME!"
@@ -2219,6 +2298,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0227",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 227,
         "lines": [
           "**Warrior:** Quedate ahí, ura."
@@ -2256,6 +2336,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0231",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 231,
         "lines": [
           "**Tomy:** Papasito inspira al grupo."
@@ -2293,6 +2374,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0235",
         "kind": "dialogue",
+        "expression": "angry",
         "startLine": 235,
         "lines": [
           "**Goblin:** ¡ESO NO VALE!"
@@ -2314,6 +2396,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0237",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 237,
         "lines": [
           "**Maxi Blanco:** No veo ningún cartel que lo prohíba."
@@ -2335,6 +2418,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0239",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 239,
         "lines": [
           "**Tomy:** ¡NO HAY REGLAMENTO DE PEAJE, MAXI!"
@@ -2388,6 +2472,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0245",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 245,
         "lines": [
           "**Jhony:** Bueno, ¿qué tenían?"
@@ -2409,6 +2494,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0247",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 247,
         "lines": [
           "**Tomy:** Objetos robados y un registro con dibujos de un prisionero llevado al norte."
@@ -2430,6 +2516,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0249",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 249,
         "lines": [
           "**Papafrita:** Podría ser Gundren."
@@ -2507,6 +2594,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0258",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 258,
         "lines": [
           "**Goblin del peaje:** ¡LISTO! ¡PUEDEN CRUZAR!"
@@ -2528,6 +2616,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0260",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 260,
         "lines": [
           "**Maxi Blanco:** ¿No vieron pasar a goblins con un enano prisionero?"
@@ -2549,6 +2638,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0262",
         "kind": "dialogue",
+        "expression": "uncomfortable",
         "startLine": 262,
         "lines": [
           "**Goblin:** Yo no sé nada."
@@ -2570,6 +2660,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0264",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 264,
         "lines": [
           "**Papafrita:** Llevan registros de los viajeros."
@@ -2591,6 +2682,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0266",
         "kind": "dialogue",
+        "expression": "shouting",
         "startLine": 266,
         "lines": [
           "**Goblin:** ¡ESO ES INFORMACIÓN PRIVADA!"
@@ -2612,6 +2704,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0268",
         "kind": "dialogue",
+        "expression": "laughing",
         "startLine": 268,
         "lines": [
           "**Negro:** JAJAJA, ahora tienen protección de datos."
@@ -2697,6 +2790,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0278",
         "kind": "dialogue",
+        "expression": "thinking",
         "startLine": 278,
         "lines": [
           "**Papafrita:** Podría ser el camino Cragmaw."
@@ -2718,6 +2812,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0280",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 280,
         "lines": [
           "**Jhony:** Bueno, sigámoslo."
@@ -2739,6 +2834,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0282",
         "kind": "dialogue",
+        "expression": "smug",
         "startLine": 282,
         "lines": [
           "**Negro:** Antes de que vengan a cobrarnos por caminar."
@@ -2776,6 +2872,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0286",
         "kind": "dialogue",
+        "expression": "talking",
         "startLine": 286,
         "lines": [
           "**Tomy:** Ya saben que los Cragmaw utilizan un camino antiguo hacia unas ruinas al norte. El sendero se divide entre los árboles."
@@ -2797,6 +2894,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0288",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 288,
         "lines": [
           "**Papafrita:** Ahora tenemos una dirección concreta."
@@ -2818,6 +2916,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0290",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 290,
         "lines": [
           "**Jhony:** Avancemos entonces."
@@ -2943,6 +3042,7 @@ const document = {
       {
         "id": "c3.s1.step5.b0305",
         "kind": "dialogue",
+        "expression": "neutral",
         "startLine": 305,
         "lines": [
           "**Regla:** Pagar o superar Sigilo EVITA de verdad la pelea. Fallar la negociación no obliga a combatir. Pruebas y movimiento físico solo con personajes vivos."

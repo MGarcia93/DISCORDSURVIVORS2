@@ -1,6 +1,7 @@
 /** Authoring data only. This module never executes commands or imports combat. */
 import { createHash } from 'node:crypto';
 import { STORY_EVENTS } from './storyTypes.js';
+import { isDialogueExpression } from '../narrative/dialogueExpression.js';
 import type { EffectCommand, Scalar } from './storyDocument.js';
 export type { Scalar, Condition, Binding, Target, StoryBlock, Issue, Outcome, EffectCommand, Cue, StoryDocument } from './storyDocument.js';
 export interface StoryValidation {
@@ -72,7 +73,7 @@ export function validateStoryDocument(input: unknown): StoryValidation {
     const reconstructed: string[] = [];
     for (const [index, entry] of blocks.entries()) {
       const at = `$.blocks[${index}]`;
-      const block = object(entry, at, ['id', 'kind', 'startLine', 'lines'], ['speaker', 'text']);
+      const block = object(entry, at, ['id', 'kind', 'startLine', 'lines'], ['speaker', 'text', 'expression']);
       blockIds.add(define(block.id, `${at}.id`));
       const kind = enumeration(block.kind, ['heading', 'dialogue', 'direction', 'system', 'text', 'separator', 'blank'], `${at}.kind`);
       if (block.startLine !== reconstructed.length + 1) fail(`${at}.startLine`, 'Noncontiguous source coverage');
@@ -85,11 +86,13 @@ export function validateStoryDocument(input: unknown): StoryValidation {
         const speaker = object(block.speaker, `${at}.speaker`, ['id', 'label']);
         id(speaker.id, `${at}.speaker.id`); string(speaker.label, `${at}.speaker.label`);
         string(block.text, `${at}.text`);
+        if (Object.hasOwn(block, 'expression') && !isDialogueExpression(block.expression)) fail(`${at}.expression`, 'Unknown dialogue expression');
         const match = (lines[0] as string).match(/^\*\*([^*]+?):\*\*\s?(.*)$/);
         if (!match || match[1] !== speaker.label || [match[2], ...lines.slice(1)].join('\n') !== block.text) {
           fail(at, 'Dialogue label/text must match its original source');
         }
       } else if (Object.hasOwn(block, 'speaker') || Object.hasOwn(block, 'text')) fail(at, 'Only dialogue blocks carry extracted speaker/text');
+      else if (Object.hasOwn(block, 'expression')) fail(`${at}.expression`, 'Only dialogue blocks carry expressions');
     }
     if (source.lineCount !== reconstructed.length) fail('$.source.lineCount', 'Coverage differs from source line count');
     if (createHash('sha256').update(reconstructed.join('\n'), 'utf8').digest('hex') !== source.sha256) fail('$.source.sha256', 'Source bytes changed');
