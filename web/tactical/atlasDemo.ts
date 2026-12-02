@@ -3,20 +3,21 @@ import { createBoard, type Cell } from '../../src/combat/board.js';
 import { createTacticalSession } from '../../src/combat/tacticalSession.js';
 import type { BoardAppearance, TilesetPack } from './tileset.js';
 import type { BoardProp } from './themes.js';
+import { ATLAS_BOARDS } from './atlasBoards.js';
 
 /**
- * Pack-agnostic art acceptance board. Terrain materials and props are read from the pack's own
- * descriptor, so a new environment needs assets and a pack entry only. This is a fixture, not a
- * campaign board: nothing here defines collision, cover or sight rules.
+ * Pack-agnostic art acceptance board built from the tileset author's own preview layout
+ * (`atlasBoards.ts`). Materials resolve from each cell's authored frame, props keep the author's
+ * placement and layer, and geometry scales with the pack. This is a fixture, not a campaign board.
  */
-const HEIGHTS = [
-  [2, 2, 2, 1, 1, 0],
-  [2, 2, 2, 0, 0, 0],
-  [2, 2, 1, 0, 0, 0],
-  [0, 2, 0, 0, 0, 0],
-  [0, 1, 0, 0, 0, 0],
+export const ATLAS_DEMO_HEIGHTS: readonly (readonly number[])[] = [
+  [0, 0, 0, 1, 2, 2],
+  [0, 0, 1, 1, 2, 2],
+  [0, 0, 1, 1, 2, 2],
   [0, 0, 0, 0, 0, 0],
-] as const;
+  [0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0],
+];
 
 /** Ground materials ranked by how often the pack itself uses them. */
 export function packGroundMaterials(pack: TilesetPack): string[] {
@@ -28,54 +29,54 @@ export function packGroundMaterials(pack: TilesetPack): string[] {
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([material]) => material);
 }
 
+/** Longest ground-material prefix of a frame name, so `flagstone_03` resolves to `flagstone`. */
+export function materialOfFrame(pack: TilesetPack, frame: string): string {
+  const materials = packGroundMaterials(pack);
+  let match = pack.defaultMaterial;
+  for (const material of materials) {
+    if (frame.startsWith(`${material}_`) && material.length > match.length) match = material;
+  }
+  return match;
+}
+
 export interface AtlasScene {
   readonly appearance: BoardAppearance;
   readonly props: readonly BoardProp[];
   readonly blocked: readonly Cell[];
+  readonly heights: readonly (readonly number[])[];
+}
+
+/** Low sprites lie flat on the floor; everything else stands on its cell anchor. */
+function isFloorArt(pack: TilesetPack, sprite: string): boolean {
+  const bounds = pack.props.frames[sprite]?.contentBounds;
+  return bounds !== undefined && bounds.h <= 96;
 }
 
 export function atlasScene(pack: TilesetPack): AtlasScene {
-  const materials = packGroundMaterials(pack);
-  const material = (index: number): string => materials[Math.min(index, materials.length - 1)] ?? 'rock';
-  const frames = Object.entries(pack.props.frames).sort(([a], [b]) => a.localeCompare(b));
-  const blocking = frames.filter(([, frame]) => frame.blocksMovement === true).map(([name]) => name);
-  const flat = frames.filter(([, frame]) => frame.blocksMovement !== true).map(([name]) => name);
-  const cart = blocking.find((name) => /cart|wagon/i.test(name));
-  // Prefer wide, squat props: narrow tall sprites read as hovering when they overlap a step.
-  const footprint = (name: string): number => {
-    const bounds = pack.props.frames[name]?.contentBounds;
-    return bounds ? bounds.w / Math.max(1, bounds.h) : 0;
-  };
-  const upright = blocking.filter((name) => name !== cart)
-    .sort((a, b) => footprint(b) - footprint(a) || a.localeCompare(b));
-  const standing: { sprite: string; cell: Cell }[] = [];
-  // Spaced diagonally so no tall prop is hidden behind another one in the acceptance board.
-  for (const [cell, index] of [[{ x: 3, y: 3 }, 0], [{ x: 4, y: 4 }, 1]] as const) {
-    const sprite = upright[index];
-    if (sprite) standing.push({ sprite, cell });
-  }
-  if (cart) standing.push({ sprite: cart, cell: { x: 5, y: 5 } });
-  // Flat ground art fills the remaining slots: it never stacks over an upright prop.
-  // Floor art only: low, non-blocking sprites. Banners, signs and arches stand upright.
-  const heightOf = (name: string): number => pack.props.frames[name]?.contentBounds?.h ?? 256;
-  const floorArt = flat.filter((name) => heightOf(name) <= 120)
-    .sort((a, b) => heightOf(a) - heightOf(b) || a.localeCompare(b));
-  const flatArt = [{ cell: { x: 0, y: 4 } }, { cell: { x: 2, y: 4 } }, { cell: { x: 4, y: 0 } }]
-    .flatMap((placement, index) => floorArt[index]
-      ? [{ kind: 'decoration' as const, sprite: floorArt[index]!, layer: 'ground' as const, cell: placement.cell }]
-      : []);
-  const props: BoardProp[] = [
-    ...standing.map(({ sprite, cell }) => ({ kind: 'decoration' as const, sprite, cell })),
-    ...flatArt,
-  ];
-  const blocked = standing.map(({ cell }) => cell);
+  const board = ATLAS_BOARDS[pack.id];
+  const heights = board?.heights ?? ATLAS_DEMO_HEIGHTS;
+  const cells = heights.flatMap((row, y) => row.map((elevation, x) => ({ x, y, elevation })));
+  const frames = board?.frames ?? [];
+  const placements = board?.props ?? [];
+  const props: BoardProp[] = placements.map(([sprite, x, y]) => ({
+    kind: 'decoration', sprite,
+    ...(isFloorArt(pack, sprite) ? { layer: 'ground' as const } : {}),
+    cell: { x, y },
+  }));
+  const blocked: Cell[] = placements
+    .filter(([sprite]) => pack.props.frames[sprite]?.blocksMovement === true)
+    .map(([, x, y]) => ({ x, y }));
   return {
     props,
     blocked,
+    heights,
     appearance: {
       pack,
-      materials: HEIGHTS.flatMap((row, y) => row.map((_, x) => ({ cell: { x, y },
-        material: x === 5 || y === 5 ? material(2) : x === 4 || y === 4 ? material(1) : material(0) }))),
+      materials: cells.map(({ x, y }) => ({
+        cell: { x, y },
+        material: materialOfFrame(pack, frames[y]?.[x] ?? pack.defaultMaterial),
+        ...(frames[y]?.[x] ? { frame: frames[y]![x]! } : {}),
+      })),
     },
   };
 }
@@ -84,11 +85,13 @@ export function createAtlasDemoSession(pack: TilesetPack) {
   const original = createDemoSession();
   if (!original.ok) return original;
   const session = original.value;
-  const { blocked } = atlasScene(pack);
+  const scene = atlasScene(pack);
+  const occupied = new Set(session.snapshot.board.units.map((unit) => `${unit.cell.x},${unit.cell.y}`));
   const board = createBoard({ ...session.snapshot.board,
-    tiles: HEIGHTS.flatMap((row, y) => row.map((elevation, x) => ({ cell: { x, y }, elevation,
-      blocked: blocked.some((cell) => cell.x === x && cell.y === y) }))),
+    tiles: scene.heights.flatMap((row, y) => row.map((elevation, x) => ({ cell: { x, y }, elevation,
+      blocked: scene.blocked.some((cell) => cell.x === x && cell.y === y) && !occupied.has(`${x},${y}`) }))),
   });
   if (!board.ok) return board;
-  return createTacticalSession({ ...session, snapshot: { ...session.snapshot, board: board.value, sightBlockers: blocked } });
+  return createTacticalSession({ ...session, snapshot: { ...session.snapshot, board: board.value,
+    sightBlockers: scene.blocked.filter((cell) => !occupied.has(`${cell.x},${cell.y}`)) } });
 }

@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { ATLAS_PACKS, atlasPack } from '../web/tactical/environments.js';
-import { atlasScene, createAtlasDemoSession, packGroundMaterials } from '../web/tactical/atlasDemo.js';
+import { atlasScene, createAtlasDemoSession, packGroundMaterials, materialOfFrame } from '../web/tactical/atlasDemo.js';
+import { ATLAS_BOARDS } from '../web/tactical/atlasBoards.js';
 import { planSurface, planWalls, validateAtlas } from '../web/tactical/tileset.js';
 
 const IDS = ['forest', 'cave', 'dungeon', 'mine', 'ruins', 'village'];
@@ -29,14 +30,18 @@ test('every pack renders its own materials and resolvable props on the acceptanc
     const materials = new Set(packGroundMaterials(pack));
     expect(scene.appearance.materials?.length, id).toBe(36);
     for (const entry of scene.appearance.materials ?? []) expect(materials.has(entry.material), `${id}:${entry.material}`).toBe(true);
-    expect(scene.props.length, id).toBeGreaterThanOrEqual(4);
+    // Forest keeps its own authored fixture; every other pack reproduces the author's preview layout.
+    if (ATLAS_BOARDS[id]) expect(scene.props.length, id).toBeGreaterThanOrEqual(8);
     for (const prop of scene.props) expect(pack.props.frames[prop.sprite!], `${id}:${prop.sprite}`).toBeDefined();
     const created = createAtlasDemoSession(pack);
     expect(created.ok, id).toBe(true);
     if (!created.ok) return;
     const board = created.value.snapshot.board;
     expect([...new Set(board.tiles.map((tile) => tile.elevation))].sort(), id).toEqual([0, 1, 2]);
-    expect(board.tiles.filter((tile) => tile.blocked).length, id).toBe(scene.blocked.length);
+    // A unit's own cell always stays walkable, so a prop placed there cannot block it.
+    const occupied = new Set(board.units.map((unit) => `${unit.cell.x},${unit.cell.y}`));
+    const expected = scene.blocked.filter((cell) => !occupied.has(`${cell.x},${cell.y}`)).length;
+    expect(board.tiles.filter((tile) => tile.blocked).length, id).toBe(expected);
   }
 });
 
@@ -62,4 +67,18 @@ test('each environment declares an explicit backdrop palette', () => {
   expect(atlasPack('forest')!.theme).toBe('forest');
   expect(atlasPack('ruins')!.theme).toBe('forest');
   expect(atlasPack('village')!.theme).toBe('forest');
+});
+
+test('authored preview frames resolve to that pack material', () => {
+  for (const [id, board] of Object.entries(ATLAS_BOARDS)) {
+    const pack = atlasPack(id)!;
+    const materials = new Set(packGroundMaterials(pack));
+    for (const row of board.frames) {
+      for (const frame of row) {
+        expect(pack.terrain.frames[frame], `${id}:${frame}`).toBeDefined();
+        expect(materials.has(materialOfFrame(pack, frame)), `${id}:${frame}`).toBe(true);
+      }
+    }
+    for (const [sprite] of board.props) expect(pack.props.frames[sprite], `${id}:${sprite}`).toBeDefined();
+  }
 });
