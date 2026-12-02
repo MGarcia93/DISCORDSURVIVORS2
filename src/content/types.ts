@@ -19,6 +19,12 @@ export interface TacticalAbilityDefinition {
   readonly targetFactions: readonly ('ally' | 'enemy')[];
 }
 
+/** Datasheet reference: a folder with sheet.png + map.json; states may be a subset. */
+export interface SpriteReference {
+  readonly sheet: string;
+  readonly states?: readonly string[];
+}
+
 export interface AbilityDefinition {
   readonly id: string;
   readonly name: string;
@@ -29,6 +35,7 @@ export interface AbilityDefinition {
   /** Per-combat charges. Omitted means a cantrip: usable every turn, like a basic attack. */
   readonly uses?: number;
   readonly tactical?: TacticalAbilityDefinition;
+  readonly sprite?: SpriteReference;
 }
 
 export type EnemyActionCondition =
@@ -60,6 +67,7 @@ export interface ActorDefinition {
   /** Base defense used when this actor is the target of an attack. */
   readonly defense?: number;
   readonly movement?: { readonly allowance: number; readonly maxStep: number };
+  readonly sprite?: SpriteReference;
 }
 
 export interface CombatantDefinition {

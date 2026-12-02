@@ -20,6 +20,7 @@ import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } f
 import { characterSheet, frameRect } from '../characterSheets.js';
 import { BOARD_THEMES, type BoardProp, type BoardThemeName } from './themes.js';
 import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
+import { resolveSprite, type ResolvedSprite } from './spriteRegistry.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
@@ -262,6 +263,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     image.src = enemyFigureArt(index);
     return image;
   });
+  const actorSprites = new Map<string, { readonly sprite: ResolvedSprite; readonly image: HTMLImageElement }>();
   const enemySheetImages = new Map<number, HTMLImageElement>();
   for (let variant = 0; variant < ENEMY_SHEET_VARIANTS; variant++) {
     const sheet = enemySheet(variant);
@@ -359,6 +361,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   let view: TacticalBattleView = options.initial;
   let session: TacticalSession = options.initial.session;
+  for (const actor of session.snapshot.content.actors) {
+    if (!actor.sprite || actorSprites.has(actor.sprite.sheet)) continue;
+    const sprite = resolveSprite(actor.sprite.sheet);
+    if (!sprite) continue;
+    const image = new Image();
+    image.src = sprite.image;
+    actorSprites.set(actor.sprite.sheet, { sprite, image });
+  }
   let mode: Mode = view.phase === 'player' ? 'idle' : view.phase === 'finished' ? 'over' : 'busy';
   let selectedAbility: string | null = null;
   let menu: 'root' | 'action' | 'items' | 'status' = 'root';
@@ -1268,8 +1278,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const dead = actor.status === 'dead';
       const alpha = dead ? deathAlpha(unit.id, now) : 1;
       if (actor.side === 'enemy') {
-        const sheet = enemySheet(actor.position);
-        const sheetImage = sheet ? enemySheetImages.get(Math.abs(actor.position) % ENEMY_SHEET_VARIANTS) : null;
+        const definition = session.snapshot.content.actors.find((entry) => entry.id === actor.actorId);
+        const declared = definition?.sprite ? actorSprites.get(definition.sprite.sheet) : undefined;
+        const sheet = declared?.sprite ?? enemySheet(actor.position);
+        const sheetImage = declared?.image
+          ?? (sheet ? enemySheetImages.get(Math.abs(actor.position) % ENEMY_SHEET_VARIANTS) : null);
         if (sheet && sheetImage?.complete) {
           const map = sheet.map;
           const fallen = actor.status !== 'alive';

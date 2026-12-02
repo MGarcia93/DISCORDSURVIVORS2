@@ -1,4 +1,5 @@
 import type {
+  SpriteReference,
   AbilityTarget, ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition,
   EnemyActionRule, EnemyTargetPolicy, EscapeDefinition, Result, TacticalAbilityDefinition, TacticalCell,
 } from './types.js';
@@ -106,6 +107,15 @@ function tacticalCell(value: unknown, path: string, offset = false): TacticalCel
   return Object.freeze({ x: integer(row.x, `${path}.x`, minimum), y: integer(row.y, `${path}.y`, minimum) });
 }
 
+function spriteReference(value: unknown, path: string): SpriteReference {
+  const row = record(value, path, ['sheet', 'states']);
+  const states = Object.hasOwn(row, 'states')
+    ? list(row.states, `${path}.states`, (entry, statePath) => text(entry, statePath))
+    : undefined;
+  if (states) unique(states, (index) => `${path}.states[${index}]`);
+  return Object.freeze({ sheet: text(row.sheet, `${path}.sheet`), ...(states ? { states } : {}) });
+}
+
 function tacticalAbility(value: unknown, path: string): TacticalAbilityDefinition {
   const row = record(value, path, ['range', 'maxElevationDelta', 'area', 'targetFactions']);
   const area = list(row.area, `${path}.area`, (cell, cellPath) => tacticalCell(cell, cellPath, true));
@@ -120,7 +130,7 @@ function tacticalAbility(value: unknown, path: string): TacticalAbilityDefinitio
 }
 
 function actor(value: unknown, path: string, version: 1 | 2): ActorDefinition {
-  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai', 'attackBonus', 'defense',
+  const row = record(value, path, ['id', 'name', 'maxHp', 'speed', 'abilityIds', 'ai', 'attackBonus', 'defense', 'sprite',
     ...(version === 2 ? ['movement'] : [])]);
   const abilityIds = list(row.abilityIds, `${path}.abilityIds`, id);
   unique(abilityIds, (index) => `${path}.abilityIds[${index}]`);
@@ -142,6 +152,7 @@ function actor(value: unknown, path: string, version: 1 | 2): ActorDefinition {
     ...(attackBonus === undefined ? {} : { attackBonus }),
     ...(defense === undefined ? {} : { defense }),
     ...(movement === undefined ? {} : { movement }),
+    ...(Object.hasOwn(row, 'sprite') ? { sprite: spriteReference(row.sprite, `${path}.sprite`) } : {}),
   };
   const ai = Object.hasOwn(row, 'ai') ? list(row.ai, `${path}.ai`, (entry, actionPath): EnemyActionRule => {
     const action = record(entry, actionPath, ['abilityId', 'rating', 'condition', 'target']);
@@ -183,7 +194,8 @@ function decode(value: unknown): Content {
   if (root.schemaVersion !== 1 && root.schemaVersion !== 2) fail('schemaVersion', 'Only content schema versions 1 and 2 are supported');
   const version = root.schemaVersion;
   const abilities = list(root.abilities, 'abilities', (value, path) => {
-    const row = record(value, path, ['id', 'name', 'effects', 'onHit', 'target', 'uses', ...(version === 2 ? ['tactical'] : [])]);
+    const row = record(value, path, ['id', 'name', 'effects', 'onHit', 'target', 'uses', 'sprite',
+      ...(version === 2 ? ['tactical'] : [])]);
     const abilityId = id(row.id, `${path}.id`);
     const name = text(row.name, `${path}.name`);
     const effects = list(row.effects, `${path}.effects`, effect);
@@ -202,6 +214,7 @@ function decode(value: unknown): Content {
       ...(target ? { target } : {}),
       ...(uses === undefined ? {} : { uses }),
       ...(tactical === undefined ? {} : { tactical }),
+      ...(Object.hasOwn(row, 'sprite') ? { sprite: spriteReference(row.sprite, `${path}.sprite`) } : {}),
     });
   });
   unique(abilities.map((row) => row.id), (index) => `abilities[${index}].id`);
