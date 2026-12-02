@@ -1,0 +1,42 @@
+{
+  "frameWidth": 362,
+  "frameHeight": 362,
+  "columns": 4,
+  "rows": 3,
+  "anchorPixels": {
+    "x": 181,
+    "y": 181
+  },
+  "animations": {
+    "windup": {
+      "row": 0,
+      "frames": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "travel": {
+      "row": 1,
+      "frames": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "impact": {
+      "row": 2,
+      "frames": 4,
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}

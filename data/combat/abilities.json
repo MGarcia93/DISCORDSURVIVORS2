@@ -47,6 +47,14 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
       }
     },
     {
@@ -198,6 +206,14 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
       }
     },
     {
@@ -261,7 +277,15 @@
           "type": "stunned",
           "turns": 1
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "sweep",
@@ -382,7 +406,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "poison-spit",
@@ -414,7 +446,15 @@
           "turns": 2,
           "damage": 3
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "arcane-burst",
@@ -455,7 +495,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "veteran-strike",
@@ -502,6 +550,14 @@
         ],
         "targetFactions": [
           "enemy"
+        ]
+      },
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
         ]
       }
     },
@@ -623,7 +679,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "blood-bite",
@@ -719,7 +783,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "pickaxe-strike",
@@ -767,6 +839,14 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
       }
     },
     {
@@ -792,7 +872,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "maxi-involuntary-response",
@@ -823,7 +911,15 @@
           "type": "stunned",
           "turns": 1
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "maxi-need-touch",
@@ -889,7 +985,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "maxi-survival-instinct",
@@ -914,7 +1018,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "negro-lazy",
@@ -939,7 +1051,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "negro-drift",
@@ -970,7 +1090,15 @@
           "type": "prone",
           "turns": 1
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "negro-otaku",
@@ -995,7 +1123,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "negro-vulture",
@@ -1036,7 +1172,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "negro-perfect-shot",
@@ -1061,7 +1205,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "papafrita-axes",
@@ -1151,7 +1303,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "papafrita-no-farm",
@@ -1449,6 +1609,14 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
       }
     },
     {
@@ -1505,7 +1673,15 @@
           "type": "stunned",
           "turns": 1
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "papasito-song",
@@ -1571,7 +1747,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "papasito-feast",
@@ -1776,6 +1960,14 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
       }
     },
     {
@@ -1849,7 +2041,15 @@
           "turns": 2,
           "damage": 2
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "warrior-pachamama",
@@ -1937,7 +2137,15 @@
           "type": "prone",
           "turns": 1
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "warrior-circle",
@@ -2082,7 +2290,15 @@
           "turns": 2,
           "damage": 2
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "glasstaff-blast",
@@ -2107,7 +2323,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "grol-cleave",
@@ -2261,7 +2485,15 @@
           "turns": 2,
           "damage": 3
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "dragon-tail",
@@ -2340,7 +2572,15 @@
           "turns": 2,
           "damage": 3
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "spectator-ray",
@@ -2363,6 +2603,14 @@
         ],
         "targetFactions": [
           "enemy"
+        ]
+      },
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
         ]
       }
     },
@@ -2395,7 +2643,15 @@
           "type": "stunned",
           "turns": 1
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "nezznar-bolt",
@@ -2418,6 +2674,14 @@
         ],
         "targetFactions": [
           "enemy"
+        ]
+      },
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
         ]
       }
     },
@@ -2466,7 +2730,15 @@
           "type": "stunned",
           "turns": 1
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "nezznar-darkness",
@@ -2507,7 +2779,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "spectator-wound",
@@ -2532,7 +2812,15 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     }
   ]
 }
