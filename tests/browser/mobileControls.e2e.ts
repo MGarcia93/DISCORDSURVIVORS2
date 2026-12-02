@@ -20,6 +20,20 @@ test('mouse still executes an aimed ability with one click', async ({ page }) =>
 test.describe('touch controls', () => {
   test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
 
+  test("keeps the chosen ability's facts visible while aiming and hides them on cancel", async ({ page }) => {
+    await page.goto('/tactical-battle.html');
+    const summary = page.locator('#ability-summary');
+    await expect(summary).toBeHidden();
+    await page.getByRole('button', { name: 'Action', exact: true }).tap();
+    await page.getByRole('button', { name: /^Bow/ }).tap();
+    await expect(summary).toBeVisible();
+    await expect(summary).toContainText('Bow');
+    await expect(summary).toContainText('Damage 3 · Range 5');
+    await expect(summary).toContainText('Single cell · Enemies');
+    await page.getByRole('button', { name: 'Cancel', exact: true }).tap();
+    await expect(summary).toBeHidden();
+  });
+
   test('aim previews before explicit confirmation and can be cancelled', async ({ page }) => {
     await page.goto('/tactical-battle.html');
     const units = await page.locator('#vitals').textContent();

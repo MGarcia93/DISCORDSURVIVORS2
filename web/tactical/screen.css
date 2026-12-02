@@ -47,6 +47,10 @@
 .game-frame[data-portable="true"] .tactical-menu { width: 220px; }
 .game-frame[data-portable="true"] .tactical-restart { min-height: 52px; font-size: 18px; }
 .game-frame[data-portable="true"] .tactical-message { font-size: 18px; }
+/* The aiming summary is the only pre-commit reading on touch, so it scales up with the menu. */
+.game-frame[data-portable="true"] .tactical-ability-summary { width: 440px; padding: 12px 14px; }
+.game-frame[data-portable="true"] .tactical-ability-summary b { font-size: 22px; }
+.game-frame[data-portable="true"] .tactical-ability-summary p { font-size: 19px; line-height: 1.4; }
 /* Informational, click-through panel: reserve the lower area for the action menu. */
 .game-frame[data-portable="true"] .tactical-panel { max-height: calc(45 * var(--game-vh, 1vh)); }
 .tactical-banner {
@@ -121,6 +125,12 @@
 }
 .tactical-ability-info p { margin: 2px 0 0; font-size: 11px; line-height: 1.35; color: #e3d3f2; }
 .tactical-ability-info p.ability-description { margin-bottom: 4px; color: #f2ddbd; font-style: italic; }
+.tactical-ability-summary {
+  position: absolute; right: 0; bottom: calc(100% + 10px); width: 320px; z-index: 1;
+  padding: 9px 12px;
+}
+.tactical-ability-summary b { font-size: 14px; }
+.tactical-ability-summary p { font-size: 12px; }
 .tactical-vitals {
   list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid #4a335e; font-size: 13px; color: #cdbce0;
 }

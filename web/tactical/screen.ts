@@ -12,6 +12,7 @@ import type { TacticalSession } from '../../src/combat/tacticalSession.js';
 import { reachableMoves, type ReachableMove } from '../../src/combat/movement.js';
 import { previewTacticalAbility, tacticalTargetableCells } from '../../src/combat/tacticalTurn.js';
 import { describeAbility } from './abilityInfo.js';
+import type { AbilityDefinition } from '../../src/content/types.js';
 import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import { battleOutcomeText } from '../../src/presentation/battleOutcomeText.js';
@@ -119,6 +120,7 @@ const MARKUP = `
   </header>
   <button type="button" class="tactical-restart tactical-map-exit" data-ref="map-exit" hidden>Return to battle</button>
   <div class="tactical-aim-controls" data-ref="aim-controls" hidden>
+    <div class="tactical-ability-info tactical-ability-summary" id="ability-summary" data-ref="ability-summary" role="status" hidden></div>
     <button type="button" class="tactical-restart" data-ref="confirm-target" hidden>Confirm target</button>
     <button type="button" class="tactical-restart" data-ref="cancel-target">Cancel</button>
   </div>
@@ -189,6 +191,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const vitalsEl = ref<HTMLUListElement>('vitals');
   const actionsEl = ref<HTMLElement>('actions');
   const abilityInfoEl = ref<HTMLElement>('ability-info');
+  const abilitySummaryEl = ref<HTMLElement>('ability-summary');
   const logEl = ref<HTMLOListElement>('log');
   const bannerEl = ref<HTMLElement>('banner');
   const bannerTextEl = ref<HTMLElement>('banner-text');
@@ -856,34 +859,56 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     rangePreview = [];
   }
 
-  function showAbilityInfo(node: HTMLButtonElement | undefined): void {
-    const abilityId = node?.dataset.abilityId;
-    const ability = abilityId === undefined
-      ? undefined : session.snapshot.content.abilities.find((entry) => entry.id === abilityId);
-    if (!abilityId || !ability?.tactical || busy || mode === 'over') { hideAbilityInfo(); return; }
-    const actorId = session.snapshot.combat.turn?.actorId;
-    const remaining = session.snapshot.uses
-      .find((entry) => entry.actorId === actorId && entry.abilityId === abilityId)?.remaining;
+  /** Same authored facts in both places: the hover tooltip and the aiming summary. */
+  function fillAbilityFacts(target: HTMLElement, ability: AbilityDefinition,
+    remaining: number | null | undefined): void {
     const facts = describeAbility(ability, remaining);
-    const title = document.createElement('b');
-    title.textContent = ability.name;
     const line = (text: string) => {
       const paragraph = document.createElement('p');
       paragraph.textContent = text;
       return paragraph;
     };
-    const uses = facts.uses === 'Unlimited' ? 'Unlimited uses' : facts.uses;
-    abilityInfoEl.replaceChildren(title);
+    const title = document.createElement('b');
+    title.textContent = ability.name;
+    target.replaceChildren(title);
     if (facts.description) {
       const flavour = line(facts.description);
       flavour.className = 'ability-description';
-      abilityInfoEl.append(flavour);
+      target.append(flavour);
     }
-    abilityInfoEl.append(
+    const uses = facts.uses === 'Unlimited' ? 'Unlimited uses' : facts.uses;
+    target.append(
       line(`${facts.effect} · ${facts.reach} · ${facts.elevation}`),
       line(`${facts.area} · ${facts.target}`),
       line(uses));
-    if (facts.onHit) abilityInfoEl.append(line(`On hit: ${facts.onHit}`));
+    if (facts.onHit) target.append(line(`On hit: ${facts.onHit}`));
+  }
+
+  function remainingUses(abilityId: string): number | null | undefined {
+    const actorId = session.snapshot.combat.turn?.actorId;
+    return session.snapshot.uses
+      .find((entry) => entry.actorId === actorId && entry.abilityId === abilityId)?.remaining;
+  }
+
+  /** Touch has no hover: while aiming, keep the chosen ability's facts on screen. */
+  function renderAbilitySummary(): void {
+    const ability = selectedAbility === null
+      ? undefined : session.snapshot.content.abilities.find((entry) => entry.id === selectedAbility);
+    if (mode !== 'target' || busy || hudHidden || !ability?.tactical || selectedAbility === null) {
+      abilitySummaryEl.hidden = true;
+      abilitySummaryEl.replaceChildren();
+      return;
+    }
+    fillAbilityFacts(abilitySummaryEl, ability, remainingUses(selectedAbility));
+    abilitySummaryEl.hidden = false;
+  }
+
+  function showAbilityInfo(node: HTMLButtonElement | undefined): void {
+    const abilityId = node?.dataset.abilityId;
+    const ability = abilityId === undefined
+      ? undefined : session.snapshot.content.abilities.find((entry) => entry.id === abilityId);
+    if (!abilityId || !ability?.tactical || busy || mode === 'over') { hideAbilityInfo(); return; }
+    fillAbilityFacts(abilityInfoEl, ability, remainingUses(abilityId));
     abilityInfoEl.hidden = false;
     const preview = tacticalTargetableCells(session, abilityId);
     rangePreview = preview.ok ? preview.value : [];
@@ -892,6 +917,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   function renderActions(): void {
     hideAbilityInfo();
+    renderAbilitySummary();
     aimControlsEl.hidden = hudHidden || busy || (mode !== 'move' && mode !== 'target');
     confirmTargetEl.hidden = mode !== 'target' || touchAim === null;
     actionsEl.replaceChildren();
