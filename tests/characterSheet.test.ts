@@ -6,7 +6,6 @@ import { characterSheet, frameRect } from '../web/characterSheets.js';
 
 describe('sprite-map sheets', () => {
   it('maps Negro to the supplied grid descriptor and animation indices', () => {
-    const sheet = characterSheet('negro');
     const map = characterSheet('negro').map;
     expect(map.frameWidth).toBe(256);
     expect(map.frameHeight).toBe(224);

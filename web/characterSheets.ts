@@ -7,21 +7,21 @@
  */
 import type { CharacterId } from './characters.js';
 import negroSheet from './assets/sprites/negro/sheet.png';
-import negroMap from './assets/sprites/negro/map.json';
+import negroMap from './assets/sprites/negro/map.json' with { type: 'json' };
 import negroBackSheet from './assets/sprites/negro/back-sheet.png';
-import negroBackMap from './assets/sprites/negro/back-map.json';
+import negroBackMap from './assets/sprites/negro/back-map.json' with { type: 'json' };
 import jhonySheet from './assets/sprites/jhony/sheet.png';
-import jhonyMap from './assets/sprites/jhony/map.json';
+import jhonyMap from './assets/sprites/jhony/map.json' with { type: 'json' };
 import jhonyBackSheet from './assets/sprites/jhony/back-sheet.png';
-import jhonyBackMap from './assets/sprites/jhony/back-map.json';
+import jhonyBackMap from './assets/sprites/jhony/back-map.json' with { type: 'json' };
 import papasitoSheet from './assets/sprites/papasito/sheet.png';
-import papasitoMap from './assets/sprites/papasito/map.json';
+import papasitoMap from './assets/sprites/papasito/map.json' with { type: 'json' };
 import papasitoBackSheet from './assets/sprites/papasito/back-sheet.png';
-import papasitoBackMap from './assets/sprites/papasito/back-map.json';
+import papasitoBackMap from './assets/sprites/papasito/back-map.json' with { type: 'json' };
 import papafritaSheet from './assets/sprites/papafrita/sheet.png';
-import papafritaMap from './assets/sprites/papafrita/map.json';
+import papafritaMap from './assets/sprites/papafrita/map.json' with { type: 'json' };
 import papafritaBackSheet from './assets/sprites/papafrita/back-sheet.png';
-import papafritaBackMap from './assets/sprites/papafrita/back-map.json';
+import papafritaBackMap from './assets/sprites/papafrita/back-map.json' with { type: 'json' };
 
 export interface SpriteAnimation {
   readonly row: number;

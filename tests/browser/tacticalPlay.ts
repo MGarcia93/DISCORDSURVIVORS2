@@ -38,9 +38,6 @@ export async function readTacticalUnits(page: Page): Promise<TacticalUnit[]> {
 const distance = (a: { x: number; y: number }, b: { x: number; y: number }): number =>
   Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 const same = (a: { x: number; y: number }, b: { x: number; y: number }): boolean => distance(a, b) === 0;
-const neighbors = (cell: { x: number; y: number }) =>
-  [{ x: cell.x + 1, y: cell.y }, { x: cell.x - 1, y: cell.y },
-    { x: cell.x, y: cell.y + 1 }, { x: cell.x, y: cell.y - 1 }];
 
 export async function battleFinished(page: Page): Promise<boolean> {
   if ((await page.locator('#board').count()) === 0) return true;

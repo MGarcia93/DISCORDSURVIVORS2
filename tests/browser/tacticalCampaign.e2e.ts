@@ -1,40 +1,6 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
 import { enterCurrentStage } from './mapNavigation.js';
 import { winTacticalBattle } from './tacticalPlay.js';
-
-const VIEW = { w: 980, h: 600, halfW: 66, halfH: 33, level: 34, originX: 490, originY: 110 };
-function projected(cell: { x: number; y: number }, elevation: number) {
-  const baseX = VIEW.originX + (cell.x - cell.y) * VIEW.halfW;
-  const baseY = VIEW.originY + (cell.x + cell.y) * VIEW.halfH - elevation * VIEW.level;
-  return { x: baseX, y: baseY };
-}
-async function clickCell(page: Page, cell: { x: number; y: number }, elevation: number) {
-  const box = await page.locator('#board').boundingBox();
-  if (!box) throw new Error('Missing board');
-  const point = projected(cell, elevation);
-  await page.mouse.click(box.x + point.x * (box.width / VIEW.w), box.y + point.y * (box.height / VIEW.h));
-}
-interface UnitState { readonly id: string; readonly hp: number; readonly cell: { x: number; y: number }; readonly elevation: number }
-async function units(page: Page): Promise<UnitState[]> {
-  return page.locator('#vitals li').evaluateAll((nodes) => nodes.map((node) => {
-    const [x, y] = (node.getAttribute('data-cell') ?? '0,0').split(',').map(Number);
-    return { id: node.getAttribute('data-unit') ?? '', hp: Number(node.getAttribute('data-hp')),
-      cell: { x: x ?? 0, y: y ?? 0 }, elevation: Number(node.getAttribute('data-elevation')) };
-  }));
-}
-type Settled = 'done' | 'acted' | 'rejected' | 'waiting';
-async function settle(page: Page): Promise<Settled> {
-  for (let attempt = 0; attempt < 150; attempt++) {
-    if (await page.getByTestId('app-result').isVisible()) return 'done';
-    const turn = (await page.locator('#turn').textContent()) ?? '';
-    if (turn.includes('acted')) return 'acted';
-    const message = (await page.locator('.tactical-message').textContent()) ?? '';
-    if (message.includes('out of range') || message.includes('invalid')) return 'rejected';
-    await page.waitForTimeout(100);
-  }
-  return 'waiting';
-}
 
 test('plays a campaign encounter on the tactical board and closes the stage', async ({ page }) => {
   test.setTimeout(90_000);

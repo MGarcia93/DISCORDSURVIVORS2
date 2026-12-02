@@ -1,12 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-const VIEW = { w: 980, h: 600, halfW: 64, halfH: 32, level: 32, originX: 490, originY: 110 };
-function projected(cell: { x: number; y: number }, elevation: number) {
-  const baseX = VIEW.originX + (cell.x - cell.y) * VIEW.halfW;
-  const baseY = VIEW.originY + (cell.x + cell.y) * VIEW.halfH - elevation * VIEW.level;
-  return { x: baseX, y: baseY };
-}
 async function clickCell(page: Page, cell: { x: number; y: number }, _elevation = 0) {
   const box = await page.locator('#board').boundingBox();
   if (!box) throw new Error('Missing board');

@@ -3,11 +3,11 @@
  * Enemies have no back view: they always face the party.
  */
 import guerreroSheet from './assets/sprites/enemies/guerrero/sheet.png';
-import guerreroMap from './assets/sprites/enemies/guerrero/map.json';
+import guerreroMap from './assets/sprites/enemies/guerrero/map.json' with { type: 'json' };
 import arqueroSheet from './assets/sprites/enemies/arquero/sheet.png';
-import arqueroMap from './assets/sprites/enemies/arquero/map.json';
+import arqueroMap from './assets/sprites/enemies/arquero/map.json' with { type: 'json' };
 import guardiaSheet from './assets/sprites/enemies/guardia/sheet.png';
-import guardiaMap from './assets/sprites/enemies/guardia/map.json';
+import guardiaMap from './assets/sprites/enemies/guardia/map.json' with { type: 'json' };
 import type { CharacterSheet } from './characterSheets.js';
 
 const VARIANTS: readonly CharacterSheet[] = [
