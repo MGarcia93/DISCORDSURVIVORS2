@@ -1642,7 +1642,15 @@
           "ally"
         ]
       },
-      "uses": 3
+      "uses": 3,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "papasito-uuuuy",
@@ -1722,7 +1730,15 @@
           "ally"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "papasito-fake",
@@ -1796,7 +1812,15 @@
           "ally"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "solago-bite",
@@ -1936,7 +1960,15 @@
           "ally"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "warrior-spores",
@@ -1993,7 +2025,15 @@
           "ally"
         ]
       },
-      "uses": 3
+      "uses": 3,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "warrior-smoke",
@@ -2090,7 +2130,15 @@
           "ally"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "warrior-understood",
@@ -2186,7 +2234,15 @@
           "ally"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "sprite": {
+        "sheet": "abilities/ranged-generic",
+        "states": [
+          "windup",
+          "travel",
+          "impact"
+        ]
+      }
     },
     {
       "id": "klarg-crush",
