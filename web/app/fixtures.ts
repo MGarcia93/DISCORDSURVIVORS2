@@ -23,6 +23,7 @@ import type { BoardProp } from '../tactical/themes.js';
 import type { BoardAppearance } from '../tactical/tileset.js';
 import { FOREST_PACK } from '../tactical/environments.js';
 import { storyBattleContent, storyBattleSetups } from './storyBattles.js';
+import type { ActorBinding } from '../../src/integration/campaignBattle.js';
 
 /** Every campaign fixture resolves combat on the tactical board with the same v2 content. */
 const tacticalCampaign = {
@@ -30,6 +31,15 @@ const tacticalCampaign = {
   encounterId: CAMPAIGN_ENCOUNTER_ID,
   tactical: { setup: campaignSetup, profile: TACTICAL_AI_PROFILE },
 } as const;
+
+/** Development default: four prototype allies. Story fixtures may declare their own party. */
+export const DEFAULT_PARTY: readonly ActorBinding[] = Object.freeze([1, 2, 3, 4].map((index) => Object.freeze({
+  actorInstanceId: `ally-${index}`, actorDefinitionId: 'test-ally',
+  sheetId: `sheet-${index}`, memberId: `member-${index}`,
+})));
+
+/** Party used to start a fresh run. */
+export function partyOf(fixture: AppFixture): readonly ActorBinding[] { return fixture.party ?? DEFAULT_PARTY; }
 
 export interface AppFixture {
   readonly id: string;
@@ -49,6 +59,8 @@ export interface AppFixture {
   readonly content?: unknown;
   /** Encounter used to initialize persistent sheets and to resolve combat activities. */
   readonly encounterId?: string;
+  /** Active party for a fresh run; the persistent snapshot owns it once the run starts. */
+  readonly party?: readonly ActorBinding[];
   readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile;
     readonly theme?: 'stone' | 'forest'; readonly props?: readonly BoardProp[];
     readonly road?: readonly { readonly x: number; readonly y: number }[]; readonly appearance?: BoardAppearance };

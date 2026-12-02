@@ -16,7 +16,7 @@ import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
 import { createAppShell } from './shell.js';
 import { openMenuScreen } from './menuScreen.js';
-import { shellFixtures as appFixtures, resolveFixtureTactical } from './fixtures.js';
+import { shellFixtures as appFixtures, partyOf, resolveFixtureTactical } from './fixtures.js';
 import type { AppFixture } from './fixtures.js';
 import { activityScreen, resultMessage } from './flow.js';
 import { decodeCampaignSnapshot, encodeCampaignSnapshot } from '../../src/persistence/campaignSnapshot.js';
@@ -32,11 +32,6 @@ import type { TacticalCommand } from '../../src/presentation/tacticalBattleSessi
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 
 import { openDeathScene } from '../../src/narrative/deathScene.js';
-
-const BINDINGS: readonly ActorBinding[] = [1, 2, 3, 4].map((index) => ({
-  actorInstanceId: `ally-${index}`, actorDefinitionId: 'test-ally',
-  sheetId: `sheet-${index}`, memberId: `member-${index}`,
-}));
 
 interface CommandBus {
   readonly dispatch: (command: Command<EncounterCommands>) => Promise<CommandResult>;
@@ -54,6 +49,7 @@ interface ActiveRun {
   readonly player: NarrativePlayer;
   readonly content: Content;
   readonly resources: RunResources;
+  readonly party: readonly ActorBinding[];
   readonly factBuffer: Map<string, BattleFact[]>;
   sequence: number;
   selectedMapStageId: string | null;
@@ -76,7 +72,7 @@ function saveContext(id: string): CampaignSaveContext | undefined {
   const fixture = appFixtures.find((entry) => entry.id === id);
   if (!fixture) return undefined;
   const content = fixtureContent(fixture);
-  const resources = initializeRunResources(content, fixtureEncounter(fixture), BINDINGS);
+  const resources = initializeRunResources(content, fixtureEncounter(fixture), partyOf(fixture));
   if (!resources.ok) throw new Error(resources.error.message);
   const choices: Record<string, readonly string[]> = Object.create(null);
   for (const scene of Object.values(fixture.scenes)) for (const step of scene.steps) {
@@ -91,14 +87,15 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   restored?: { readonly snapshot: CampaignSnapshot; readonly owner: CampaignOwner }): ActiveRun {
   const content = fixtureContent(fixture);
   const encounterId = fixtureEncounter(fixture);
+  const party = restored ? restored.snapshot.party : partyOf(fixture);
   const created = restored ? { ok: true as const, value: restored.owner }
     : createCampaign(fixture.definition, fixture.references, { instanceId: `${fixture.id}-run-${generation}` });
   if (!created.ok) throw new Error(created.error.message);
   const resources = restored ? { ok: true as const, value: restored.snapshot.resources }
-    : initializeRunResources(content, encounterId, BINDINGS);
+    : initializeRunResources(content, encounterId, party);
   if (!resources.ok) throw new Error(resources.error.message);
   const controller = createEncounterController({ campaign: created.value, resources: resources.value,
-    roster: () => ({ content, seed: 2, bindings: BINDINGS }), rests: fixture.rests ?? new Set<string>(),
+    roster: () => ({ content, seed: 2, bindings: party }), rests: fixture.rests ?? new Set<string>(),
     tactical: (activity: { readonly definitionId: string }) => resolveFixtureTactical(fixture, activity.definitionId) });
   const dispatcher = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: `shell-${generation}`,
     streamId: `shell-stream-${generation}`, onSubscriberError: () => {} });
@@ -120,7 +117,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
     if (!battle) return;
     const actors = battle.snapshot.combat.encounter.combatants;
     const currentResources = controller.resources();
-    const speakers = BINDINGS.map((binding, index) => {
+    const speakers = party.map((binding, index) => {
       const actor = actors.find((entry) => entry.id === binding.actorInstanceId);
       const sheet = currentResources.find((entry) => entry.sheetId === binding.sheetId);
       return { memberId: binding.memberId,
@@ -134,7 +131,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   });
   return { fixture, generation, slot, savedBytes, campaign: created.value, controller, bus: dispatcher,
     player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
-    content, resources: resources.value, factBuffer, sequence: 0, selectedMapStageId: null, dialogue };
+    content, resources: resources.value, party, factBuffer, sequence: 0, selectedMapStageId: null, dialogue };
 }
 
 /** Development application composition: menu → map → dialogue or battle → result → map. */
@@ -158,8 +155,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const checkpoint = active.campaign.checkpoint();
     if (!checkpoint) return;
     try {
-      const bytes = encodeCampaignSnapshot({ saveVersion: 1, fixtureId: active.fixture.id, campaign: checkpoint,
-        resources: active.controller.resources(), consumedScenes: active.player.consumedScenes() }, saveContext);
+      const bytes = encodeCampaignSnapshot({ saveVersion: 2, fixtureId: active.fixture.id, campaign: checkpoint,
+        party: active.party, resources: active.controller.resources(), consumedScenes: active.player.consumedScenes() }, saveContext);
       const result = storage.write(active.slot, bytes, active.savedBytes);
       if (!result.ok) throw new Error(result.message);
       active.savedBytes = bytes;

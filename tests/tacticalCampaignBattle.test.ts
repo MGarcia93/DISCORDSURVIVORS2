@@ -213,3 +213,13 @@ it('reports a declared time-out defeat as a defeat without killing anyone', () =
   expect(result.method).toBe('defeat');
   expect(session.snapshot.combat.encounter.combatants.find((actor) => actor.id === 'brute')?.status).toBe('alive');
 });
+
+it('uses the party hero for an ally slot instead of the encounter actor', () => {
+  const party = [{ actorInstanceId: 'hero', actorDefinitionId: 'scout', sheetId: 'sheet-scout', memberId: 'member-scout' }];
+  const sheets = [{ sheetId: 'sheet-scout', memberId: 'member-scout', actorDefinitionId: 'scout', hp: 16, maxHp: 16,
+    status: 'alive' as const, uses: [{ abilityId: 'bolt', maxUses: null, remaining: null }] }];
+  const prepared = value(prepareTacticalCampaignBattle(content(), 'fight', 7, party, sheets, [], { terrain }));
+  const ally = prepared.session.snapshot.combat.encounter.combatants.find((actor) => actor.id === 'hero')!;
+  expect(ally).toMatchObject({ actorId: 'scout', maxHp: 16, hp: 16 });
+  expect(ally.abilityIds).toEqual(['bolt']);
+});

@@ -10,9 +10,10 @@ import type { CampaignSaveContext, CampaignSnapshot } from '../src/persistence/c
 const fixture = appFixtures[0]!;
 const content = loadContent(JSON.stringify(data));
 if (!content.ok) throw new Error(content.error.message);
-const initial = initializeRunResources(content.value, 'test-4v2', [1, 2, 3, 4].map((i) => ({
+const party = [1, 2, 3, 4].map((i) => ({
   actorInstanceId: `ally-${i}`, actorDefinitionId: 'test-ally', sheetId: `sheet-${i}`, memberId: `member-${i}`,
-})));
+}));
+const initial = initializeRunResources(content.value, 'test-4v2', party);
 if (!initial.ok) throw new Error(initial.error.message);
 const initialResources = initial.value;
 const context: CampaignSaveContext = { definition: fixture.definition, references: fixture.references,
@@ -37,8 +38,8 @@ function setup() {
     if (!transition.ok) throw new Error(transition.message);
     transition.commit();
   };
-  const snapshot = (): CampaignSnapshot => ({ saveVersion: 1, fixtureId: fixture.id,
-    campaign: owner.checkpoint()!, resources: initialResources, consumedScenes: [] });
+  const snapshot = (): CampaignSnapshot => ({ saveVersion: 2, fixtureId: fixture.id,
+    campaign: owner.checkpoint()!, party, resources: initialResources, consumedScenes: [] });
   return { owner, start, finish, snapshot };
 }
 test('round trip preserves remaining HP/uses and restores without executing routes', () => {
@@ -70,7 +71,11 @@ test('rejects missing, malformed, incompatible, active and resource/death/ledger
   const before = JSON.stringify(s.owner.view());
   const base = JSON.stringify(s.snapshot());
   for (const mutate of [
-    (v: any) => { v.saveVersion = 2; },
+    (v: any) => { v.saveVersion = 1; },
+    (v: any) => { v.party = []; },
+    (v: any) => { v.party[0].sheetId = 'missing'; },
+    (v: any) => { v.party[0].actorInstanceId = v.party[1].actorInstanceId; },
+    (v: any) => { delete v.party; },
     (v: any) => { v.fixtureId = 'missing'; },
     (v: any) => { v.campaign.view.contentRevision = 'old'; },
     (v: any) => { v.campaign.view.phase = 'active'; },

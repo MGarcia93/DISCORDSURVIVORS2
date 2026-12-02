@@ -88,18 +88,21 @@ export function prepareTacticalCampaignBattle(
   if (!eligible.length) return invalid('No eligible supplied ally remains');
   for (const entry of encounter.combatants) {
     if (entry.side !== 'ally' || !entry.cell) continue;
-    if (!eligible.some((binding) => binding.actorInstanceId === entry.id)) continue;
-    if (!content.actors.find((actor) => actor.id === entry.actorId)?.movement) {
-      return invalid(`Tactical actor ${String(entry.actorId)} needs explicit movement stats`);
+    const binding = eligible.find((candidate) => candidate.actorInstanceId === entry.id);
+    if (!binding) continue;
+    // The party supplies the ally actor; the encounter only supplies the slot and its cell.
+    if (!content.actors.find((actor) => actor.id === binding.actorDefinitionId)?.movement) {
+      return invalid(`Tactical actor ${binding.actorDefinitionId} needs explicit movement stats`);
     }
   }
   const combatants: Combatant[] = encounter.combatants
     .filter((entry) => entry.side !== 'ally' || eligible.some((binding) => binding.actorInstanceId === entry.id))
     .map((entry) => {
-      const actor = content.actors.find((definition) => definition.id === entry.actorId)!;
       const binding = eligible.find((candidate) => candidate.actorInstanceId === entry.id);
+      const actorId = binding?.actorDefinitionId ?? entry.actorId;
+      const actor = content.actors.find((definition) => definition.id === actorId)!;
       const sheet = binding ? resources.find((candidate) => candidate.sheetId === binding.sheetId) : undefined;
-      return { id: entry.id, actorId: entry.actorId, side: entry.side, position: entry.position,
+      return { id: entry.id, actorId, side: entry.side, position: entry.position,
         hp: sheet?.hp ?? actor.maxHp, maxHp: actor.maxHp, speed: actor.speed,
         abilityIds: [...actor.abilityIds], status: 'alive' as const };
     });

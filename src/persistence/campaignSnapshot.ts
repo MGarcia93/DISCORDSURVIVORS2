@@ -2,12 +2,14 @@ import { createCampaign } from '../campaign/campaignState.js';
 import type { CampaignOwner } from '../campaign/campaignState.js';
 import type { CampaignCheckpoint } from '../campaign/campaignCheckpoint.js';
 import type { CampaignDefinition, CampaignReferences } from '../campaign/campaignDefinition.js';
-import type { RunResources } from '../integration/campaignBattle.js';
+import type { ActorBinding, RunResources } from '../integration/campaignBattle.js';
 
 export interface CampaignSnapshot {
-  readonly saveVersion: 1;
+  readonly saveVersion: 2;
   readonly fixtureId: string;
   readonly campaign: CampaignCheckpoint;
+  /** Active party: which persistent sheet occupies which combat slot. */
+  readonly party: readonly ActorBinding[];
   readonly resources: RunResources;
   readonly consumedScenes: readonly string[];
 }
@@ -29,8 +31,8 @@ export function decodeCampaignSnapshot(raw: string, resolve: (id: string) => Cam
   try {
     const value: unknown = JSON.parse(raw);
     if (!record(value)) return invalid('Invalid campaign save');
-    if (value.saveVersion !== 1) return invalid('Unsupported campaign save version', 'incompatible');
-    if (!keys(value, ['saveVersion', 'fixtureId', 'campaign', 'resources', 'consumedScenes']) || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
+    if (value.saveVersion !== 2) return invalid('Unsupported campaign save version', 'incompatible');
+    if (!keys(value, ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes']) || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
     const context = resolve(value.fixtureId);
     if (!context) return invalid('Saved content is unavailable', 'incompatible');
     if (!record(value.campaign) || !record(value.campaign.view)) return invalid('Invalid campaign state');
@@ -42,6 +44,18 @@ export function decodeCampaignSnapshot(raw: string, resolve: (id: string) => Cam
     if (!Object.entries(view.choices).every(([id, option]) => option !== undefined && context.choices[id]?.includes(option))) return invalid('Unknown saved choice');
     if (!Array.isArray(value.consumedScenes) || !value.consumedScenes.every((id: unknown) => typeof id === 'string' && context.sceneIds.includes(id))
       || new Set(value.consumedScenes).size !== value.consumedScenes.length) return invalid('Invalid narrative consumption');
+    if (!Array.isArray(value.party) || value.party.length === 0) return invalid('Invalid saved party');
+    const slots = new Set<string>();
+    for (const binding of value.party) {
+      if (!record(binding) || !keys(binding, ['actorInstanceId', 'actorDefinitionId', 'sheetId', 'memberId'])) return invalid('Invalid party fields');
+      if (typeof binding.actorInstanceId !== 'string' || !binding.actorInstanceId.trim() || slots.has(binding.actorInstanceId)) {
+        return invalid('Invalid party slot');
+      }
+      slots.add(binding.actorInstanceId);
+      const rosterSheet = context.initialResources.find((sheet) => sheet.sheetId === binding.sheetId);
+      if (!rosterSheet || rosterSheet.memberId !== binding.memberId
+        || rosterSheet.actorDefinitionId !== binding.actorDefinitionId) return invalid('Party binding does not match the roster');
+    }
     if (!Array.isArray(value.resources) || value.resources.length !== context.initialResources.length
       || new Set(value.resources.map((sheet: any) => sheet?.sheetId)).size !== value.resources.length) return invalid('Invalid persistent roster');
     for (const sheet of value.resources) {

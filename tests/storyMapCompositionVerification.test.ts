@@ -83,7 +83,7 @@ test('incompatible prototype story saves are rejected without altering their byt
   const step = fixture.definition.chapters[0]!.stages[0]!.steps[1]!;
   const run = setup(fixture, step);
   const checkpoint = run.campaign.checkpoint()!;
-  const bytes = JSON.stringify({ saveVersion: 1, fixtureId: fixture.id,
+  const bytes = JSON.stringify({ saveVersion: 2, fixtureId: fixture.id, party: [],
     campaign: { ...checkpoint, view: { ...checkpoint.view, contentRevision: 'story-stage1-prototype-1' } },
     resources: run.resources, consumedScenes: [] });
   const before = hash(bytes);
