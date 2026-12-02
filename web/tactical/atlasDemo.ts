@@ -41,17 +41,32 @@ export function atlasScene(pack: TilesetPack): AtlasScene {
   const blocking = frames.filter(([, frame]) => frame.blocksMovement === true).map(([name]) => name);
   const flat = frames.filter(([, frame]) => frame.blocksMovement !== true).map(([name]) => name);
   const cart = blocking.find((name) => /cart|wagon/i.test(name));
-  const upright = blocking.filter((name) => name !== cart);
+  // Prefer wide, squat props: narrow tall sprites read as hovering when they overlap a step.
+  const footprint = (name: string): number => {
+    const bounds = pack.props.frames[name]?.contentBounds;
+    return bounds ? bounds.w / Math.max(1, bounds.h) : 0;
+  };
+  const upright = blocking.filter((name) => name !== cart)
+    .sort((a, b) => footprint(b) - footprint(a) || a.localeCompare(b));
   const standing: { sprite: string; cell: Cell }[] = [];
-  for (const [cell, index] of [[{ x: 3, y: 3 }, 0], [{ x: 2, y: 3 }, 1], [{ x: 4, y: 4 }, 2]] as const) {
+  // Spaced diagonally so no tall prop is hidden behind another one in the acceptance board.
+  for (const [cell, index] of [[{ x: 3, y: 3 }, 0], [{ x: 4, y: 4 }, 1]] as const) {
     const sprite = upright[index];
     if (sprite) standing.push({ sprite, cell });
   }
-  if (cart) standing.push({ sprite: cart, cell: { x: 5, y: 3 } });
-  const decoration = flat[0];
+  if (cart) standing.push({ sprite: cart, cell: { x: 5, y: 5 } });
+  // Flat ground art fills the remaining slots: it never stacks over an upright prop.
+  // Floor art only: low, non-blocking sprites. Banners, signs and arches stand upright.
+  const heightOf = (name: string): number => pack.props.frames[name]?.contentBounds?.h ?? 256;
+  const floorArt = flat.filter((name) => heightOf(name) <= 120)
+    .sort((a, b) => heightOf(a) - heightOf(b) || a.localeCompare(b));
+  const flatArt = [{ cell: { x: 0, y: 4 } }, { cell: { x: 2, y: 4 } }, { cell: { x: 4, y: 0 } }]
+    .flatMap((placement, index) => floorArt[index]
+      ? [{ kind: 'decoration' as const, sprite: floorArt[index]!, layer: 'ground' as const, cell: placement.cell }]
+      : []);
   const props: BoardProp[] = [
     ...standing.map(({ sprite, cell }) => ({ kind: 'decoration' as const, sprite, cell })),
-    ...(decoration ? [{ kind: 'decoration' as const, sprite: decoration, layer: 'ground' as const, cell: { x: 0, y: 4 } }] : []),
+    ...flatArt,
   ];
   const blocked = standing.map(({ cell }) => cell);
   return {
