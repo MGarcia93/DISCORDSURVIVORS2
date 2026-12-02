@@ -16,9 +16,9 @@ Each scenario has its own JSON file. The playable C1/S1 fights use `c1/road-ambu
 | --- | --- |
 | Terrain, height, collision, sight, tileset and decoration | One JSON per map under `data/maps/` |
 | Combatants, initial cells and map reference | `data/encounters/c1-stage1.json` |
-| Temporary actor kits and abilities | `data/combat/story-prototype.json` |
-| Story progression and dialogue bindings | `src/integration/firstStage.ts` |
-| Data-to-engine/presentation adapter | `web/app/storyBattles.ts` |
+| Abilities, hero kits and enemy kits | `data/combat/abilities.json`, `heroes.json`, `enemies.json` |
+| Story progression and dialogue bindings | Authored story documents + `web/app/storyStageFixture.ts` (derived) |
+| Data-to-engine adapter | `src/content/combatFiles.ts` + `web/app/storyBattles.ts` |
 
 The three maps have connected side routes and separated spawns, not a requirement to wait through a fixed number of empty turns. Trees block movement and sight; rocks block movement; the ambush wagon blocks both. The patrol has no wagon or dead horses, which belong to the earlier scene. Heights are supported by the format but these road encounters remain flat.
 
