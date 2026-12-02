@@ -669,9 +669,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     view = next;
     for (const unitId of moved) pushLog(`${actorName(unitId)} moves to (${cellOf(unitId).x},${cellOf(unitId).y})`);
     const now = performance.now();
-    const enemyAction = facts.some((fact) => fact.type === 'action.resolved'
-      && session.snapshot.combat.encounter.combatants.find((actor) => actor.id === fact.actorId)?.side === 'enemy');
-    applyFacts(facts, now, { dice: false, vfx: enemyAction, hitsAt: now + anim(40) });
+    applyFacts(facts, now, { dice: false, hitsAt: now + anim(40) });
     settleScreen(beforeActor);
     busy = false;
     mode = view.phase === 'player' ? 'idle' : 'over';
