@@ -37,6 +37,10 @@ const resources: RunResources = [{ sheetId: 'sheet-hero', memberId: 'member-hero
   status: 'alive', uses: [{ abilityId: 'bolt', maxUses: null, remaining: null }] }];
 
 function wire(content: Content, definition: CampaignDefinition, references: CampaignReferences) {
+  type Commands = EncounterCommands & {
+    'test.choice': { readonly choiceId: string; readonly optionId: string; readonly flags?: Readonly<Record<string, string | number | boolean | null>> };
+    'test.result': { readonly activityInstanceId: string; readonly method: 'completed' | 'victory' | 'defeat' | 'negotiated' | 'escaped' };
+  };
   const created = createCampaign(definition, references, { instanceId: 'run' });
   if (!created.ok) throw new Error(created.error.message);
   const campaign = created.value;
@@ -45,19 +49,25 @@ function wire(content: Content, definition: CampaignDefinition, references: Camp
     roster: () => ({ content, seed: 9, bindings }),
     tactical: () => ({ setup: { terrain }, profile: DEFAULT_TACTICAL_AI_PROFILE }),
   });
-  const bus = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: 'session', streamId: 'stream', onSubscriberError: () => {} });
+  const bus = createDispatcher<Commands, EncounterEvents>({ sessionId: 'session', streamId: 'stream', onSubscriberError: () => {} });
   bus.registerHandler('activity.start', controller.startHandler);
   bus.registerHandler('combat.open', controller.openHandler);
   bus.registerHandler('combat.act', controller.actionHandler);
+  bus.registerHandler('test.choice', { owner: 'campaign', currentRevision: campaign.startHandler.currentRevision,
+    prepare: (command) => campaign.prepareChoice({ ...command.payload, instanceId: command.target.instanceId,
+      expectedRevision: command.target.expectedRevision }) });
+  bus.registerHandler('test.result', { owner: 'campaign', currentRevision: campaign.startHandler.currentRevision,
+    prepare: (command) => campaign.prepareResult({ ...command.payload, instanceId: command.target.instanceId,
+      expectedRevision: command.target.expectedRevision }) });
   let sequence = 0;
   const facts: Fact<EncounterEvents>[] = [];
   for (const name of ['combat.transition', 'activity.completed', 'sheet.died'] as const) bus.subscribe(name, (fact) => { facts.push(fact); });
-  const send = <K extends keyof EncounterCommands>(type: K, payload: EncounterCommands[K]) => {
+  const send = <K extends keyof Commands>(type: K, payload: Commands[K]) => {
     const encounter = controller.view();
     return bus.dispatch({ schemaVersion: 1, id: `command-${++sequence}`, type, sessionId: 'session', payload,
-      target: type === 'activity.start'
-        ? { owner: 'campaign', instanceId: 'run', expectedRevision: campaign.view().revision }
-        : { owner: 'encounter', instanceId: encounter?.instanceId ?? 'missing', expectedRevision: encounter?.revision ?? 0 } } as Command<EncounterCommands>);
+      target: type === 'combat.act' || type === 'combat.open'
+        ? { owner: 'encounter', instanceId: encounter?.instanceId ?? 'missing', expectedRevision: encounter?.revision ?? 0 }
+        : { owner: 'campaign', instanceId: 'run', expectedRevision: campaign.view().revision } } as Command<Commands>);
   };
   return { campaign, controller, facts, send };
 }
@@ -130,4 +140,34 @@ it('ends a campaign combat as escaped through the tactical board and routes on t
   expect(restored.ok).toBe(true);
   if (!restored.ok) return;
   expect(restored.value.view()).toEqual(campaign.view());
+});
+
+it('lets a campaign step rule block the escape declared by the encounter', async () => {
+  const escaped = { ...source, encounters: [{ id: 'fight', escape: { combatantId: 'brute', afterTurns: 1 },
+    combatants: source.encounters[0]!.combatants }] };
+  const content = value(loadContent(JSON.stringify(escaped)));
+  const definition = { schemaVersion: 1, id: 'tac', contentRevision: '1', entryStepId: 'tac.brief',
+    chapters: [{ id: 'tac.chapter', title: 'Tactical', stages: [{ id: 'tac.stage', title: 'Tactical', steps: [
+      { id: 'tac.brief', type: 'event', eventId: 'scene', routes: [{ id: 'tac.to-fight', target: { kind: 'step', id: 'tac.fight' } }] },
+      { id: 'tac.fight', type: 'combat', encounterId: 'fight', encounterRules: [
+        { id: 'tac.block', when: (context) => context.flags.glasstaff === 'interceptado', setup: { escapeBlocked: true } },
+      ], routes: [{ id: 'tac.end', target: { kind: 'end' } }] },
+    ] }] }] } as const satisfies CampaignDefinition;
+  const references: CampaignReferences = { encounters: new Set(['fight']), events: new Set(['scene']), rests: new Set(), specials: new Set(), scenes: new Set() };
+  const { campaign, controller, send } = wire(content, definition, references);
+
+  expect((await send('activity.start', { nodeId: 'tac.brief' })).ok).toBe(true);
+  expect((await send('test.choice', { choiceId: 'route', optionId: 'intercept', flags: { glasstaff: 'interceptado' } })).ok).toBe(true);
+  expect((await send('test.result', { activityInstanceId: campaign.view().activeActivity!.id, method: 'completed' })).ok).toBe(true);
+  expect((await send('activity.start', { nodeId: 'tac.fight' })).ok).toBe(true);
+  expect(campaign.view().activeActivity?.encounterSetup).toEqual({ escapeBlocked: true });
+  expect((await send('combat.open', {})).ok).toBe(true);
+  expect((await send('combat.act', { action: { type: 'wait' } })).ok).toBe(true);
+
+  const battle = controller.view()!.battle!;
+  expect(battle.phase).toBe('player');
+  expect('kind' in battle && battle.kind === 'tactical' ? battle.session.escape : null)
+    .toMatchObject({ blocked: true, fired: false, turnsElapsed: 1 });
+  expect(battle.outcome).toBe('ongoing');
+  expect(campaign.view()).toMatchObject({ phase: 'active', availableStepId: null });
 });

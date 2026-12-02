@@ -1,13 +1,16 @@
 import { validateCampaignDefinition } from './campaignDefinition.js';
 import { validateCampaignCheckpoint } from './campaignCheckpoint.js';
 import type { CampaignCheckpoint } from './campaignCheckpoint.js';
-import type { ActivityMethod, CampaignReferences, CampaignRouteContext, CampaignScalar, StepDefinition } from './campaignDefinition.js';
+import type { ActivityMethod, CampaignReferences, CampaignRouteContext, CampaignScalar, EncounterSetupPatch, StepDefinition } from './campaignDefinition.js';
+import { resolveEncounterSetup } from './campaignDefinition.js';
 import type { CommandHandler, FactDraft, PreparedTransition, Rejection } from '../application/events/dispatcher.js';
 
 export type { ActivityMethod } from './campaignDefinition.js';
 export interface CampaignDeath { readonly memberId: string; readonly sheetId: string; readonly encounterId?: string }
 export interface CampaignActivity {
   readonly id: string; readonly nodeId: string; readonly kind: StepDefinition['type']; readonly definitionId: string;
+  /** Battle setup patch resolved from this step's rules and the authored state at start. */
+  readonly encounterSetup?: EncounterSetupPatch;
 }
 interface RevisionRequest { readonly instanceId: string; readonly expectedRevision: number }
 export interface ActivityResultRequest extends RevisionRequest {
@@ -19,7 +22,7 @@ export interface CampaignChoiceRequest extends RevisionRequest {
 export type CampaignCommands = { 'activity.start': { readonly nodeId: string } };
 export type CampaignEvents = {
   'activity.started': { readonly nodeId: string; readonly activityInstanceId: string;
-    readonly kind: StepDefinition['type']; readonly definitionId: string };
+    readonly kind: StepDefinition['type']; readonly definitionId: string; readonly setup?: EncounterSetupPatch };
   'activity.completed': { readonly nodeId: string; readonly activityInstanceId: string; readonly result: ActivityMethod };
   'stage.entered': { readonly stageId: string };
   'stage.completed': { readonly stageId: string };
@@ -129,12 +132,20 @@ export function createCampaign(input: unknown, references: CampaignReferences, o
       const { step } = entries.get(command.payload.nodeId)!;
       const definitionId = 'encounterId' in step ? step.encounterId
         : 'eventId' in step ? step.eventId : 'restId' in step ? step.restId : step.activityId;
+      let encounterSetup: EncounterSetupPatch | null = null;
+      if ('encounterId' in step && step.encounterRules) {
+        try {
+          encounterSetup = resolveEncounterSetup(step.encounterRules, seal({ flags: state.flags, choices: state.choices,
+            deadSheetIds: state.deaths.map((death) => death.sheetId) }));
+        } catch { return reject('handler-failed', 'Encounter rule predicate failed; campaign state unchanged'); }
+      }
       const nextRevision = state.revision + 1;
       const activity: CampaignActivity = { id: `${state.instanceId}.activity.${activityCounter + 1}`,
-        nodeId: step.id, kind: step.type, definitionId };
+        nodeId: step.id, kind: step.type, definitionId, ...(encounterSetup ? { encounterSetup } : {}) };
       const entered = !state.enteredStageIds.includes(state.stageId);
       const facts: FactDraft<CampaignEvents>[] = entered ? [fact('stage.entered', { stageId: state.stageId }, nextRevision, activity.id)] : [];
-      facts.push(fact('activity.started', { nodeId: step.id, activityInstanceId: activity.id, kind: activity.kind, definitionId }, nextRevision, activity.id));
+      facts.push(fact('activity.started', { nodeId: step.id, activityInstanceId: activity.id, kind: activity.kind, definitionId,
+        ...(encounterSetup ? { setup: encounterSetup } : {}) }, nextRevision, activity.id));
       return transition({ ...state, revision: nextRevision, phase: 'active', availableStepId: null, activeActivity: activity,
         nodes: { ...state.nodes, [step.id]: 'active' },
         enteredStageIds: entered ? [...state.enteredStageIds, state.stageId] : state.enteredStageIds }, facts, activityCounter + 1);

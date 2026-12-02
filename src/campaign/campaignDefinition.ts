@@ -17,6 +17,16 @@ export interface CampaignRoute {
   readonly target: CampaignTarget;
   readonly when?: CampaignCondition;
 }
+/** Known battle setup toggles a campaign step may request; the engine owns this closed set. */
+export interface EncounterSetupPatch {
+  readonly escapeBlocked?: boolean;
+}
+/** Authored state resolved at activity start decides which patch applies. */
+export interface CampaignEncounterRule {
+  readonly id: string;
+  readonly when?: CampaignCondition;
+  readonly setup: EncounterSetupPatch;
+}
 interface StepBase {
   readonly id: string;
   readonly beforeSceneId?: string;
@@ -25,7 +35,8 @@ interface StepBase {
   readonly routes: readonly CampaignRoute[];
 }
 export type StepDefinition = StepBase & (
-  | { readonly type: 'combat' | 'boss'; readonly encounterId: string }
+  | { readonly type: 'combat' | 'boss'; readonly encounterId: string;
+      readonly encounterRules?: readonly CampaignEncounterRule[] }
   | { readonly type: 'event'; readonly eventId: string }
   | { readonly type: 'rest'; readonly restId: string }
   | { readonly type: 'special'; readonly activityId: string }
@@ -60,6 +71,25 @@ export type CampaignDefinitionResult =
   | { readonly ok: false; readonly error: {
     readonly code: 'invalid-campaign'; readonly path: string; readonly message: string;
   } };
+
+/**
+ * Merge the rules whose condition matches, in declaration order. Returns null when no rule applies.
+ * A throwing or non-boolean condition throws so the caller can reject the transition unchanged.
+ */
+export function resolveEncounterSetup(
+  rules: readonly CampaignEncounterRule[] | undefined, context: CampaignRouteContext,
+): EncounterSetupPatch | null {
+  let patch: EncounterSetupPatch | null = null;
+  for (const rule of rules ?? []) {
+    const matches: unknown = rule.when ? rule.when(context) : true;
+    if (typeof matches !== 'boolean') {
+      void Promise.resolve(matches).catch(() => {});
+      throw new Error('Nonboolean encounter rule predicate');
+    }
+    if (matches) patch = { ...(patch ?? {}), ...rule.setup };
+  }
+  return patch ? Object.freeze(patch) : null;
+}
 
 class InvalidCampaign extends Error {
   constructor(readonly path: string, message: string) { super(message); }
@@ -131,11 +161,28 @@ export function validateCampaignDefinition(input: unknown, references: CampaignR
             : tag === 'special' ? ['activityId', references.specials] as const : null;
           if (!capability) fail(`${np}.type`, 'Unsupported step type');
           const [field, registry] = capability;
-          const step = object(rawStep, np, ['id', 'type', field, 'routes'], ['beforeSceneId', 'afterSceneId']);
+          const battle = tag === 'combat' || tag === 'boss';
+          const step = object(rawStep, np, ['id', 'type', field, 'routes'],
+            battle ? ['beforeSceneId', 'afterSceneId', 'encounterRules'] : ['beforeSceneId', 'afterSceneId']);
           const stepId = define(step.id, `${np}.id`);
           reference(step[field], registry, `${np}.${field}`);
           for (const scene of ['beforeSceneId', 'afterSceneId']) {
             if (Object.hasOwn(step, scene)) reference(step[scene], references.scenes, `${np}.${scene}`);
+          }
+          if (Object.hasOwn(step, 'encounterRules')) {
+            for (const [ui, rawRule] of entries(step.encounterRules, `${np}.encounterRules`).entries()) {
+              const up = `${np}.encounterRules[${ui}]`;
+              const rule = object(rawRule, up, ['id', 'setup'], ['when']);
+              define(rule.id, `${up}.id`);
+              if (Object.hasOwn(rule, 'when') && (typeof rule.when !== 'function' || rule.when.constructor.name !== 'Function')) {
+                fail(`${up}.when`, 'Expected synchronous condition callback');
+              }
+              const setup = object(rule.setup, `${up}.setup`, [], ['escapeBlocked']);
+              if (!Object.keys(setup).length) fail(`${up}.setup`, 'Expected at least one setup field');
+              if (Object.hasOwn(setup, 'escapeBlocked') && typeof setup.escapeBlocked !== 'boolean') {
+                fail(`${up}.setup.escapeBlocked`, 'Expected boolean');
+              }
+            }
           }
           const routes = entries(step.routes, `${np}.routes`);
           const edges: { targetId: string; path: string }[] = [];

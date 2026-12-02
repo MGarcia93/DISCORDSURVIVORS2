@@ -269,3 +269,47 @@ test('records an escaped combat result, routes on the method, and stays loadable
   const restored = createCampaign(withMethodRoute, references, { instanceId: 'run1', checkpoint: campaign.checkpoint() });
   expect(restored.ok).toBe(true);
 });
+
+test('resolves a battle setup patch from authored state when the activity starts', async () => {
+  const base = definition('rules');
+  const withRules: CampaignDefinition = { ...base, chapters: base.chapters.map((chapter) => ({ ...chapter,
+    stages: chapter.stages.map((stage) => ({ ...stage, steps: stage.steps.map((step) => step.id === 'rules.right'
+      ? { ...step, encounterRules: [
+        { id: 'rules.block', when: (context) => context.flags.route === 'right', setup: { escapeBlocked: true } },
+        { id: 'rules.override', when: (context) => context.flags.route === 'right', setup: { escapeBlocked: false } },
+      ] }
+      : step) })) })) };
+  const { campaign, send, finish } = setup(withRules);
+  await send('activity.start', { nodeId: 'rules.entry' });
+  await send('fixture.choice', { choiceId: 'route-prompt', optionId: 'right', flags: { route: 'right' } });
+  await finish('completed');
+  await send('activity.start', { nodeId: 'rules.right' });
+  expect(campaign.view().activeActivity).toMatchObject({ nodeId: 'rules.right', encounterSetup: { escapeBlocked: false } });
+});
+
+test('omits the battle setup patch when no rule matches', async () => {
+  const base = definition('rules');
+  const withRules: CampaignDefinition = { ...base, chapters: base.chapters.map((chapter) => ({ ...chapter,
+    stages: chapter.stages.map((stage) => ({ ...stage, steps: stage.steps.map((step) => step.id === 'rules.left'
+      ? { ...step, encounterRules: [{ id: 'rules.block', when: (context) => context.flags.route === 'right', setup: { escapeBlocked: true } }] }
+      : step) })) })) };
+  const { campaign, send, finish } = setup(withRules);
+  await send('activity.start', { nodeId: 'rules.entry' });
+  await finish('completed');
+  await send('activity.start', { nodeId: 'rules.left' });
+  expect(campaign.view().activeActivity).not.toHaveProperty('encounterSetup');
+});
+
+test('rejects an activity start when a setup rule predicate fails, leaving state untouched', async () => {
+  const base = definition('rules');
+  const withRules: CampaignDefinition = { ...base, chapters: base.chapters.map((chapter) => ({ ...chapter,
+    stages: chapter.stages.map((stage) => ({ ...stage, steps: stage.steps.map((step) => step.id === 'rules.left'
+      ? { ...step, encounterRules: [{ id: 'rules.broken', when: () => { throw new Error('boom'); }, setup: { escapeBlocked: true } }] }
+      : step) })) })) };
+  const { campaign, send, finish } = setup(withRules);
+  await send('activity.start', { nodeId: 'rules.entry' });
+  await finish('completed');
+  const before = JSON.stringify(campaign.view());
+  expect((await send('activity.start', { nodeId: 'rules.left' })).ok).toBe(false);
+  expect(JSON.stringify(campaign.view())).toBe(before);
+});

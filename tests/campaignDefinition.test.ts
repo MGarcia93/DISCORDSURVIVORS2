@@ -30,6 +30,15 @@ function changeFirst(patch: Record<string, unknown>): unknown {
   }] }] };
 }
 
+function changeBattle(patch: Record<string, unknown>): unknown {
+  const input = fixture();
+  const chapter = input.chapters[0]!;
+  const stage = chapter.stages[0]!;
+  return { ...input, chapters: [{ ...chapter, stages: [{ ...stage,
+    steps: [stage.steps[0], { ...stage.steps[1], ...patch }],
+  }] }] };
+}
+
 test('validates two replaceable linear fixtures without loading real story', () => {
   for (const prefix of ['demo', 'alternative']) {
     const input = fixture(prefix);
@@ -116,4 +125,45 @@ test('chapter, stage and step counts are data, and cross-stage routes are suppor
     { id: 'demo.next-stage', title: 'Second stage', steps: [stage.steps[1]] },
   ] }] }, references);
   expect(result.ok).toBe(true);
+});
+
+test('accepts battle encounter rules without running their conditions', () => {
+  let calls = 0;
+  const when = () => { calls++; return true; };
+  const input = changeBattle({ encounterRules: [
+    { id: 'demo.block-escape', when, setup: { escapeBlocked: true } },
+    { id: 'demo.no-op', setup: { escapeBlocked: false } },
+  ] });
+  const result = validateCampaignDefinition(input, references);
+  expect(result.ok).toBe(true);
+  if (!result.ok) throw new Error(result.error.message);
+  expect(calls).toBe(0);
+  const battle = result.value.chapters[0]!.stages[0]!.steps[1]!;
+  expect(battle.type).toBe('combat');
+  if (battle.type === 'combat' || battle.type === 'boss') {
+    expect(Object.isFrozen(battle.encounterRules)).toBe(true);
+    expect(battle.encounterRules?.[0]?.setup).toEqual({ escapeBlocked: true });
+  }
+});
+
+test.each([
+  ['event step', () => changeFirst({ encounterRules: [{ id: 'demo.block', setup: { escapeBlocked: true } }] })],
+  ['empty rules', () => changeBattle({ encounterRules: [] })],
+  ['duplicate rule ID', () => changeBattle({ encounterRules: [
+    { id: 'demo.block', setup: { escapeBlocked: true } }, { id: 'demo.block', setup: { escapeBlocked: false } }] })],
+  ['missing setup', () => changeBattle({ encounterRules: [{ id: 'demo.block' }] })],
+  ['empty setup', () => changeBattle({ encounterRules: [{ id: 'demo.block', setup: {} }] })],
+  ['unknown setup field', () => changeBattle({ encounterRules: [{ id: 'demo.block', setup: { allies: true } }] })],
+  ['non-boolean setup value', () => changeBattle({ encounterRules: [{ id: 'demo.block', setup: { escapeBlocked: 'yes' } }] })],
+  ['async condition', () => changeBattle({ encounterRules: [
+    { id: 'demo.block', when: async () => true, setup: { escapeBlocked: true } }] })],
+] satisfies [string, () => unknown][])('rejects battle encounter rules: %s', (_name, build) => {
+  const input = build();
+  const before = JSON.stringify(input);
+  const result = validateCampaignDefinition(input, references);
+  expect(result.ok).toBe(false);
+  if (result.ok) throw new Error('Expected rejection');
+  expect(result.error.code).toBe('invalid-campaign');
+  expect(result.error.path).toContain('encounterRules');
+  expect(JSON.stringify(input)).toBe(before);
 });

@@ -43,6 +43,12 @@ const result = validateCampaignDefinition({
   `(context: CampaignRouteContext) => boolean` callbacks; the last route is the
   single unconditional fallback. Callback behavior is checked by its author's
   types/tests, not by executing it during validation.
+- A `combat`/`boss` step may also declare `encounterRules`: ordered rules with an
+  optional trusted `when` and a closed `setup` patch (`escapeBlocked` today). The
+  matching rules merge in order at activity start and travel with the activity as
+  `encounterSetup`, so the battle owner applies them; the definition never imports
+  the combat module. A rule predicate that throws or does not return a boolean
+  rejects the start and leaves the campaign untouched.
 - A route targets `{ kind: 'step', id }` or `{ kind: 'end' }`. Cross-stage and
   cross-chapter step references work; cycles are unsupported in this bounded
   first version. Every path therefore has a structural terminal continuation.
@@ -69,6 +75,11 @@ an immutable snapshot; earlier snapshots do not change after later commits.
 - Prepare/commit uses T12's `PreparedTransition`. Preparation has no side effects;
   commit atomically replaces state. A stale prepared transition throws before
   mutation and must never be reused by a coordinator.
+- Starting a battle step resolves its `encounterRules` against the current flags,
+  choices and confirmed deaths. The merged patch is exposed twice: on
+  `activeActivity.encounterSetup` for inspection and in the `activity.started`
+  fact as `setup`, which the encounter controller merges over the base battle
+  setup. Later matching rules win per field.
 
 Accepted results are `completed` for event/rest/special capabilities and
 `victory`, `defeat` or `negotiated` for combat/boss capabilities. These are trusted

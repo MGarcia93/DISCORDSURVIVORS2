@@ -23,6 +23,12 @@ Runner: `npx vitest run` for the domain, `npx playwright test` for the web scree
   going, and conditional routes can read the method. Downed allies still die at closure (S18/S19 closure
   rule), and the escapee is never marked dead.
 - **S6** — Out of scope: capture resolution, authored flag mapping, Stage 2, balance, legacy slot battles.
+- **S7** — User: "peor porque estamso cableando algo de historia esto tendria que tener cosas basicas
+  para que la historia pueda utilizarlo", then "si". A `combat`/`boss` step may declare ordered
+  `encounterRules` with an optional trusted `when` and a closed `setup` patch; matching rules merge in
+  order when the activity starts and the encounter controller applies the patch over its base setup.
+  Only `escapeBlocked` is a supported knob today, and the engine owns that closed set. T14 remains the
+  authored wiring, which now needs no engine code.
 
 ## Tasks
 
@@ -41,6 +47,11 @@ Runner: `npx vitest run` for the domain, `npx playwright test` for the web scree
 - T4 | S3,S5 | independent verification — complete after one correction batch — verifier found the codec
   rejecting a dead escapee's clock at the limit and an unused test binding; both fixed with RED→GREEN
   regression tests. Verified probes adopted as `tests/escape.independent.test.ts`. Risk: item 3.
+- T5 | S7 | inline — complete — `encounterRules` on battle steps with a closed `EncounterSetupPatch`
+  (`escapeBlocked`), resolved from flags/choices/deaths at start into `activeActivity.encounterSetup` and
+  the `activity.started` fact, then merged by the encounter controller over the base setup. A throwing or
+  non-boolean predicate rejects the start with state untouched. Risk: none (additive optional field, no
+  authored definition uses it yet, so existing runs behave identically).
 
 ## Log
 
@@ -80,3 +91,14 @@ Runner: `npx vitest run` for the domain, `npx playwright test` for the web scree
   `medium` / `under_budget`, so no native review is due; no consent envelope was raised. The change only
   adds an optional v2 content field, a new method value and a session field with no production
   persistence, so the earlier item-3 risk note was wider than the diff warrants.
+- L11 — User: "peor porque estamso cableando algo de historia esto tendria que tener cosas basicas para
+  que la historia pueda utilizarlo". T14 (authored wiring) is not started; the blocker is that nothing
+  lets a campaign definition turn authored state into a battle setup.
+- L12 — User: "si" to building that generic piece instead of T14. Shape chosen: rules live on the step,
+  the campaign owner resolves them at start because it is the only owner of flags/choices/deaths, and the
+  patch travels on the activity and its fact so the encounter controller applies it without the campaign
+  importing combat or the combat layer importing definitions.
+- L13 — Checks for T5: definition acceptance/rejection, start resolution and predicate failure RED→GREEN,
+  controller merge RED→GREEN. Isolated snapshot of the commit: 753 tests in 81 files (740 before the
+  change), web typecheck, build and web build pass; root `tsc` keeps its 17 baseline errors. The shared
+  worktree run also includes a concurrent session's tests and reports 798.

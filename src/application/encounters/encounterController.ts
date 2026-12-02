@@ -54,13 +54,15 @@ export function createEncounterController(options: {
       if (!fact || fact.type !== 'activity.started') return reject('invalid-transition', 'Missing activity start evidence');
       if (fact.payload.kind !== 'combat' && fact.payload.kind !== 'boss') return started;
       if (state && state.phase !== 'finished') return reject('ineligible', 'An encounter is already active');
-      const activity: CampaignActivity = { id: fact.payload.activityInstanceId, nodeId: fact.payload.nodeId, kind: fact.payload.kind, definitionId: fact.payload.definitionId };
+      const activity: CampaignActivity = { id: fact.payload.activityInstanceId, nodeId: fact.payload.nodeId, kind: fact.payload.kind, definitionId: fact.payload.definitionId,
+        ...(fact.payload.setup ? { encounterSetup: fact.payload.setup } : {}) };
       const roster = options.roster(activity);
       const tacticalOptions = options.tactical?.(activity);
       if (!tacticalOptions) return reject('unsupported-capability', 'Tactical battle setup is required');
       if (roster.content.schemaVersion !== 2) return reject('unsupported-capability', 'Tactical content requires schema version 2');
+      const setup = activity.encounterSetup ? { ...tacticalOptions.setup, ...activity.encounterSetup } : tacticalOptions.setup;
       const tacticalPrepared = prepareTacticalCampaignBattle(roster.content, activity.definitionId, roster.seed,
-        roster.bindings, resources, campaign.view().deaths, tacticalOptions.setup);
+        roster.bindings, resources, campaign.view().deaths, setup);
       if (!tacticalPrepared.ok) return reject('ineligible', tacticalPrepared.error.message);
       const previous = state;
       const next = isolated<EncounterView>({ instanceId: `${activity.id}.encounter`, activityInstanceId: activity.id, revision: 0, phase: 'opening', battle: null });
