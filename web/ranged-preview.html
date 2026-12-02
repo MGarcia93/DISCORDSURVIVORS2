@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Ranged sprite — 8 direcciones</title>
+<style>body{margin:0;background:#1b1b1f;color:#ddd;font:14px sans-serif}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="960" height="640"></canvas>
+<script type="module">
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const sheet = new Image();
+sheet.src = '/assets/sprites/abilities/ranged-generic/sheet.png';
+const map = await (await fetch('/assets/sprites/abilities/ranged-generic/map.json')).json();
+const center = { x: canvas.width / 2, y: canvas.height / 2 };
+const angles = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => d * Math.PI / 180);
+const radius = 240;
+function frameRect(map, index) {
+  const col = index % map.columns;
+  const row = Math.floor(index / map.columns);
+  return { x: col * map.frameWidth, y: row * map.frameHeight, w: map.frameWidth, h: map.frameHeight };
+}
+function frameAt(state, t) {
+  const anim = map.animations[state];
+  if (!anim) return null;
+  const index = anim.indices[Math.min(anim.frames - 1, Math.max(0, Math.floor(t * anim.frames)))] ?? 0;
+  return frameRect(map, index);
+}
+function drawFrame(rect, x, y, rotation, scale) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(sheet, rect.x, rect.y, rect.w, rect.h,
+    -rect.w * scale / 2, -rect.h * scale / 2, rect.w * scale, rect.h * scale);
+  ctx.restore();
+}
+function render(now) {
+  const t = (now % 2600) / 2600;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#2a2a31';
+  ctx.fillRect(center.x - 18, center.y - 18, 36, 36);
+  angles.forEach((angle) => {
+    const to = { x: center.x + Math.cos(angle) * radius, y: center.y + Math.sin(angle) * radius };
+    const scale = 0.42;
+    if (t < 0.2) {
+      const rect = frameAt('windup', t / 0.2);
+      if (rect) drawFrame(rect, center.x, center.y, angle, scale);
+    } else if (t < 0.85) {
+      const travel = (t - 0.2) / 0.65;
+      const rect = frameAt('travel', (travel * 3) % 1);
+      if (rect) drawFrame(rect, center.x + (to.x - center.x) * travel, center.y + (to.y - center.y) * travel, angle, scale);
+    } else {
+      const rect = frameAt('impact', (t - 0.85) / 0.15);
+      if (rect) drawFrame(rect, to.x, to.y, angle, scale);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,.15)';
+    ctx.beginPath(); ctx.moveTo(center.x, center.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+  });
+  requestAnimationFrame(render);
+}
+await sheet.decode();
+requestAnimationFrame(render);
+</script>
+</body></html>
