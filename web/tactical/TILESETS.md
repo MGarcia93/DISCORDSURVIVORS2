@@ -21,7 +21,7 @@ Run `npm run dev`, then open `/tactical-battle.html?scene=forest` for the forest
 
 Every pack shares the supplied 128×64 top surface, 128×96 atlas cell and 32 px elevation step. `?environment=<id>` renders the existing demo board with a pack's atlas instead of its own scene. Unknown ids fall back to the procedural board rather than replacing it silently. Cave, dungeon and mine use the stone backdrop palette; forest, ruins and village keep the forest one.
 
-The acceptance fixture derives its materials and props from each pack's own descriptor, so a new tileset needs assets plus a registry entry only.
+The acceptance fixture reproduces the board layouts embedded in the supplied preview pages (`atlasBoards.ts`): heights, per-cell terrain frames and prop placements are the author's. A new tileset needs assets, a registry entry, and optionally its own preview layout.
 
 ## Add another environment
 
@@ -34,8 +34,8 @@ Define a `TilesetPack` in `environments.ts` with image imports, unchanged JSON a
 | Terrain | Coordinate hashing chooses stable base variants. Supported neighbor edges/corners use descriptor metadata; unsupported combinations fall back to the base material. An explicit valid surface frame takes precedence. |
 | Cliffs | Front faces outline with a thin dark contour. A positive height difference against a front neighbor stacks a material lip over rock. An open board edge is the island rim: the same lip plus one rock segment, so flat ground keeps a visible border instead of ending at the void. Road cliffs fall back to earth because no road cliff is supplied, and equal-height interior seams stay flat. |
 | Depth | Terrain, props and animated units stay interleaved. Ground decoration and selection overlays precede upright objects at the same depth; foreground platforms can still occlude units. |
-| Framing | Initial zoom fits the whole island, including elevated front walls and the full height of every prop sprite, so nothing is cropped into the void. `Map` refits with the same bounds. |
-| Grounding | Props anchor at their descriptor anchor point, which is the centre of their cell. Upright props also draw a soft contact shadow; flat ground art (rugs, leaves, pebbles) stays flat. |
+| Framing | Atlas art never renders below 1:1: downscaling loses the base detail that makes props read as resting on the floor. A board that does not fit is panned into place at 1:1 instead of shrunk; `Map` re-centres it and `Center` resets the pan. |
+| Grounding | Props anchor at their descriptor anchor point, which is the centre of their cell. Low sprites (content height up to 96 px, such as rugs, rails, leaves and pebbles) draw as floor art; no fake shadow is added because at 1:1 the supplied art already carries its own contact shading. The atlas surface is drawn without an extra dark grid; the board keeps its island rim and front-face contours. |
 | Gameplay | Atlas `walkable`, `blocksMovement`, cover, sight and footprints are not applied to combat. The domain board remains authoritative. Fixture obstacles are authored explicitly. |
 | Missing artwork | Existing horse/wreck/arrows decorations retain their old rendering: the supplied pack has no equivalent. A failed configured atlas is reported explicitly, not replaced with generated terrain. |
 

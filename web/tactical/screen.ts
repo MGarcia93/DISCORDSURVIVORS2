@@ -202,8 +202,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
   }
   centerEl.addEventListener('click', () => { panX = 0; panY = 0; }, { signal: lifetime.signal });
+  function applyAtlasViewport(): void {
+    const viewport = atlasViewport();
+    camera = viewport.camera;
+    panX = viewport.panX;
+    panY = viewport.panY;
+  }
   function fitCamera(): number {
-    if (pack) return atlasCamera();
+    if (pack) return atlasViewport().camera;
     const board = session.snapshot.board;
     const span = (board.width + board.height - 2) / 2;
     const width = span * TILE_W + TILE_W;
@@ -301,11 +307,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     walls: pack ? planWalls(pack.terrain, tile, terrainCells, pack.elevationStep) : [],
   }]));
   /**
-   * Fit the whole island, not just the tile centres: elevated front walls and tall prop sprites
-   * must stay inside the viewport, or objects at the back look like they float over the void.
+   * Atlas framing never downscales pixel art: at 1:1 the props keep the base detail that makes
+   * them read as resting on the floor. An oversized board is panned into place instead of shrunk,
+   * so elevated walls and tall sprites stay visible.
    */
-  function atlasCamera(): number {
-    if (!pack) return CAMERA_COVER;
+  function atlasViewport(): { camera: number; panX: number; panY: number } {
+    if (!pack) return { camera: CAMERA_COVER, panX: 0, panY: 0 };
     const board = options.initial.session.snapshot.board;
     const half = TILE_W / 2;
     const halfH = TILE_H / 2;
@@ -332,13 +339,19 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       include(point.x - width / 2, point.y - anchorY);
       include(point.x + width / 2, point.y);
     }
-    if (!Number.isFinite(minX)) return CAMERA_COVER;
+    if (!Number.isFinite(minX)) return { camera: CAMERA_COVER, panX: 0, panY: 0 };
     const margin = 16;
     const halfWidth = Math.max(Math.abs(minX - VIEW_W / 2), Math.abs(maxX - VIEW_W / 2));
     const halfHeight = Math.max(Math.abs(minY - VIEW_H / 2), Math.abs(maxY - VIEW_H / 2));
-    return Math.min(CAMERA_COVER,
+    const camera = Math.max(1, Math.min(CAMERA_COVER,
       (VIEW_W / 2 - margin) / Math.max(1, halfWidth),
-      (VIEW_H / 2 - margin) / Math.max(1, halfHeight));
+      (VIEW_H / 2 - margin) / Math.max(1, halfHeight)));
+    // Centre the content instead of shrinking it; pan absorbs any overflow.
+    const centreX = (minX + maxX) / 2;
+    const centreY = (minY + maxY) / 2;
+    return { camera,
+      panX: -(centreX - VIEW_W / 2) * camera,
+      panY: -(centreY - VIEW_H / 2) * camera };
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = (ms: number): number => reducedMotion ? 0 : ms;
@@ -376,10 +389,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     canvas.width = VIEW_W * dpr;
     canvas.height = VIEW_H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (pack) {
-      // Fit the authored atlas board including elevated walls and prop sprites at initial zoom.
-      camera = Math.min(CAMERA_COVER, atlasCamera());
-    }
+    if (pack) applyAtlasViewport();
     if (hudHidden) camera = fitCamera();
   }
   resizeCanvas();
@@ -989,7 +999,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         ctx.stroke();
       }
       ctx.restore();
-      drawDiamond(cell, 'rgba(0,0,0,0)', theme.edge);
+      // The atlas art carries its own cell seams; a dark grid would read as separate plates.
+      drawDiamond(cell, 'rgba(0,0,0,0)', null);
       if (tile.blocked) drawDiamond(cell, 'rgba(0,0,0,0.18)', theme.blockedMark);
       return;
     }
@@ -1394,17 +1405,6 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (pack && spriteName) {
       const sprite = pack.props.frames[spriteName];
       if (atlasReady && propsImage && sprite) {
-        // Contact shadow only for upright props: flat ground art (rugs, leaves) must stay flat.
-        if (prop.layer !== 'ground') {
-          const content = sprite.contentBounds ?? { x: 0, y: 0, w: sprite.frame.w, h: sprite.frame.h };
-          const radiusX = Math.max(10, Math.min(sprite.frame.w * 0.22, content.w * 0.36)) * camera * TILE_W / pack.tileWidth;
-          ctx.save();
-          ctx.fillStyle = 'rgba(0,0,0,0.24)';
-          ctx.beginPath();
-          ctx.ellipse(point.x, point.y, radiusX, radiusX * 0.38, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
         drawAtlas(propsImage, sprite, point);
       }
       return;

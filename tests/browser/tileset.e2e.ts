@@ -81,7 +81,8 @@ test('outlines the exposed front faces without replacing the tile grid', async (
     point.every((value, j) => Math.abs(value - b[i]![j]!) < 0.01));
   expect(faces.some((face: any) => matches(face.points, expected.exposed))).toBe(true);
   expect(faces.some((face: any) => matches(face.points, expected.internal))).toBe(false);
-  expect(expected.grid).toBeGreaterThanOrEqual(36);
+  // The atlas surface carries its own seams; only exposed front faces get an explicit contour.
+  expect(expected.grid ?? 0).toBe(0);
 });
 
 test('forest scene renders supplied art and supports stairs and object depth', async ({ page }, info) => {
