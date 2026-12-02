@@ -11,12 +11,17 @@ import { createAbilityUses, contentAbilityLimits } from '../combat/abilityUses.j
 import { createRandomState } from '../combat/random.js';
 import { createBoard, type Cell, type TacticalBoard } from '../combat/board.js';
 import { createTacticalSession, type TacticalSession, type PotionDefinition, type SearchPoint, type InspectionCheck } from '../combat/tacticalSession.js';
-import { createEscapeState } from '../combat/escape.js';
-import { tacticalOutcome } from '../combat/escape.js';
+import { createDeadlineState, type DeadlineDefinition } from '../combat/deadline.js';
+import { tacticalOutcome } from '../combat/deadline.js';
 import type { Combatant } from '../combat/createEncounter.js';
 import type { ActorBinding, RunResources } from './campaignBattle.js';
 import type { AbilityUse } from '../combat/abilityUses.js';
 
+export interface TacticalDeadlineSetup {
+  readonly afterTurns: number;
+  /** What happens when the battle runs out of turns. */
+  readonly onExpire: 'defeat' | { readonly escape: string };
+}
 export interface TacticalBattleSetup {
   readonly terrain: Omit<TacticalBoard, 'units'>;
   readonly sightBlockers?: readonly Cell[];
@@ -24,8 +29,10 @@ export interface TacticalBattleSetup {
   readonly inventory?: readonly { readonly potionId: string; readonly quantity: number }[];
   readonly searches?: readonly SearchPoint[];
   readonly checks?: readonly InspectionCheck[];
-  /** Campaign-authored escape blocker; absence means the declared escape rule is active. */
-  readonly escapeBlocked?: boolean;
+  /** Declares this battle's turn limit; `null` disables a content-declared one. */
+  readonly deadline?: TacticalDeadlineSetup | null;
+  /** Campaign-authored blocker for the effective deadline; absence leaves it active. */
+  readonly deadlineBlocked?: boolean;
 }
 export interface PreparedTacticalBattle {
   readonly session: TacticalSession;
@@ -118,6 +125,26 @@ export function prepareTacticalCampaignBattle(
     const actor = content.actors.find((candidate) => candidate.id === entry.actorId)!;
     return [entry.id, actor.movement?.allowance ?? 0];
   }));
+  const declared = setup.deadline === undefined
+    ? (encounter.escape ? { afterTurns: encounter.escape.afterTurns,
+        onExpire: { escape: encounter.escape.combatantId } } as const : undefined)
+    : setup.deadline ?? undefined;
+  let deadline: DeadlineDefinition | undefined;
+  if (declared) {
+    if (!Number.isSafeInteger(declared.afterTurns) || declared.afterTurns < 1 || declared.afterTurns > 999) {
+      return invalid('Expected a deadline between 1 and 999 completed turns');
+    }
+    const expire = declared.onExpire;
+    if (typeof expire === 'object') {
+      const escapee = expire.escape;
+      if (!encounter.combatants.some((actor) => actor.id === escapee && actor.side === 'enemy')) {
+        return invalid(`Unknown enemy escape combatant: ${escapee}`);
+      }
+      deadline = { afterTurns: declared.afterTurns, effect: { kind: 'escape', combatantId: escapee } };
+    } else {
+      deadline = { afterTurns: declared.afterTurns, effect: { kind: 'defeat' } };
+    }
+  }
   const session = createTacticalSession({
     schemaVersion: 1,
     snapshot: { schemaVersion: 2, content, combat: combat.value, uses,
@@ -127,7 +154,7 @@ export function prepareTacticalCampaignBattle(
     inventory: setup.inventory ?? [],
     searches: setup.searches ?? [],
     checks: setup.checks ?? [],
-    escape: createEscapeState(encounter.escape, setup.escapeBlocked ?? false),
+    deadline: createDeadlineState(deadline, setup.deadlineBlocked ?? false),
   });
   if (!session.ok) {
     return { ok: false, error: { code: 'invalid-roster', path: 'session', message: session.error.message } };
@@ -152,7 +179,7 @@ export function carryTacticalResources(resources: RunResources, bindings: readon
 export function tacticalCampaignResult(
   session: TacticalSession, bindings: readonly ActorBinding[], encounterInstanceId: string,
 ): ConditionResult<TacticalCampaignResult> {
-  const outcome = tacticalOutcome(session.escape, session.snapshot.combat.encounter);
+  const outcome = tacticalOutcome(session.deadline, session.snapshot.combat.encounter);
   if (!outcome.ok) return outcome;
   if (outcome.value === 'ongoing') {
     return { ok: false, error: { code: 'combat-ongoing', path: 'session', message: 'Tactical battle is still ongoing' } };

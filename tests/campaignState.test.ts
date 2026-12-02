@@ -275,8 +275,9 @@ test('resolves a battle setup patch from authored state when the activity starts
   const withRules: CampaignDefinition = { ...base, chapters: base.chapters.map((chapter) => ({ ...chapter,
     stages: chapter.stages.map((stage) => ({ ...stage, steps: stage.steps.map((step) => step.id === 'rules.right'
       ? { ...step, encounterRules: [
-        { id: 'rules.block', when: (context) => context.flags.route === 'right', setup: { escapeBlocked: true } },
-        { id: 'rules.override', when: (context) => context.flags.route === 'right', setup: { escapeBlocked: false } },
+        { id: 'rules.block', when: (context) => context.flags.route === 'right',
+          setup: { deadline: { afterTurns: 5, onExpire: { escape: 'arena-boss' } } } },
+        { id: 'rules.override', when: (context) => context.flags.route === 'right', setup: { deadlineBlocked: true } },
       ] }
       : step) })) })) };
   const { campaign, send, finish } = setup(withRules);
@@ -284,14 +285,15 @@ test('resolves a battle setup patch from authored state when the activity starts
   await send('fixture.choice', { choiceId: 'route-prompt', optionId: 'right', flags: { route: 'right' } });
   await finish('completed');
   await send('activity.start', { nodeId: 'rules.right' });
-  expect(campaign.view().activeActivity).toMatchObject({ nodeId: 'rules.right', encounterSetup: { escapeBlocked: false } });
+  expect(campaign.view().activeActivity).toMatchObject({ nodeId: 'rules.right', encounterSetup: {
+    deadline: { afterTurns: 5, onExpire: { escape: 'arena-boss' } }, deadlineBlocked: true } });
 });
 
 test('omits the battle setup patch when no rule matches', async () => {
   const base = definition('rules');
   const withRules: CampaignDefinition = { ...base, chapters: base.chapters.map((chapter) => ({ ...chapter,
     stages: chapter.stages.map((stage) => ({ ...stage, steps: stage.steps.map((step) => step.id === 'rules.left'
-      ? { ...step, encounterRules: [{ id: 'rules.block', when: (context) => context.flags.route === 'right', setup: { escapeBlocked: true } }] }
+      ? { ...step, encounterRules: [{ id: 'rules.block', when: (context) => context.flags.route === 'right', setup: { deadlineBlocked: true } }] }
       : step) })) })) };
   const { campaign, send, finish } = setup(withRules);
   await send('activity.start', { nodeId: 'rules.entry' });
@@ -304,7 +306,7 @@ test('rejects an activity start when a setup rule predicate fails, leaving state
   const base = definition('rules');
   const withRules: CampaignDefinition = { ...base, chapters: base.chapters.map((chapter) => ({ ...chapter,
     stages: chapter.stages.map((stage) => ({ ...stage, steps: stage.steps.map((step) => step.id === 'rules.left'
-      ? { ...step, encounterRules: [{ id: 'rules.broken', when: () => { throw new Error('boom'); }, setup: { escapeBlocked: true } }] }
+      ? { ...step, encounterRules: [{ id: 'rules.broken', when: () => { throw new Error('boom'); }, setup: { deadlineBlocked: true } }] }
       : step) })) })) };
   const { campaign, send, finish } = setup(withRules);
   await send('activity.start', { nodeId: 'rules.entry' });

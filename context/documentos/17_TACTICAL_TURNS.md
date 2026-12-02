@@ -21,23 +21,28 @@ Import from `src/combat/tacticalTurn.ts`:
 - Dead/downed units remain in the board. All occupied cells are traversable but invalid movement destinations, including dead units as confirmed by the user.
 - Starting a turn is separate from loading. Loading never schedules, rolls, heals, ticks conditions or refreshes movement.
 
-## Escape objective
+## Battle deadline
 
-When the encounter declares `escape`, the session carries an `escape` clock (`null` without the rule):
-`combatantId`, `afterTurns`, `turnsElapsed`, `blocked` and `fired`.
+A battle may run out of turns, and the encounter declares what happens then. The session carries a
+`deadline` (`null` without a limit): `afterTurns`, `turnsElapsed`, `blocked`, `fired` and an `effect`
+of `{ kind: 'defeat' }` or `{ kind: 'escape', combatantId }`. An escaping enemy is one consequence of
+the limit, not a separate mechanic.
 
 - The clock advances once per completed turn, wherever a turn ends (`endTacticalTurn` or an automatic
   end inside `finishTacticalCommand`).
-- It fires when `turnsElapsed` reaches `afterTurns`, the rule is not blocked and the escapee is alive.
-  A blocked clock stops at its limit and never fires retroactively; a dead escapee never fires, and its
-  clock rests unfired at the limit, which the serialized session accepts for that state only.
-- A fired escape is terminal: `tacticalOutcome` returns `escaped`, further commands are rejected, and
-  the battle setup supplies `escapeBlocked` from campaign state. Downed allies still die at closure;
-  the escaped enemy is never marked dead.
+- It fires when `turnsElapsed` reaches `afterTurns` and the clock is not blocked. A defeat effect always
+  applies; an escape effect also needs the named enemy alive. A blocked clock stops at its limit and
+  never fires retroactively. A dead escapee never fires and its clock rests unfired at the limit, which
+  the serialized session accepts for that state only.
+- A fired deadline is terminal: `tacticalOutcome` returns `defeat` or `escaped` and further commands are
+  rejected. Downed allies still die at closure; an escaping enemy is never marked dead.
 - A party wipe is a defeat even when the clock fires on the same completed turn, so the campaign never
   continues with no living combatant.
-- The serialized session validates the clock against the encounter declaration and rejects malformed
-  values (unknown combatant, wrong limit, out-of-range progress, inconsistent fired flag).
+- The deadline comes from the battle setup when the story declares it, otherwise from the encounter's
+  content `escape`. `deadline: null` disables a content-declared one and `deadlineBlocked` disables the
+  effective clock without restating its parameters.
+- The serialized session validates the clock against the encounter combatants and rejects malformed
+  values (unknown escapee, unsupported effect, out-of-range progress, inconsistent fired flag).
 
 ## Ability execution
 

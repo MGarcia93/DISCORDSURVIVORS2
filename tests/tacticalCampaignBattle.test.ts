@@ -163,22 +163,53 @@ describe('tactical campaign bridge', () => {
   it('reports an escaped encounter as its own method without killing the escapee', () => {
     const prepared = value(prepareTacticalCampaignBattle(content({ escape: { combatantId: 'brute', afterTurns: 1 } }),
       'fight', 7, bindings, resources(), [], { terrain }));
-    expect(prepared.session.escape).toMatchObject({ combatantId: 'brute', afterTurns: 1, blocked: false, fired: false });
+    expect(prepared.session.deadline).toMatchObject({ afterTurns: 1, blocked: false, fired: false,
+      effect: { kind: 'escape', combatantId: 'brute' } });
     let session = value(beginTacticalTurn(prepared.session));
     session = value(endTacticalTurn(session));
-    expect(session.escape?.fired).toBe(true);
+    expect(session.deadline?.fired).toBe(true);
     const result = value(tacticalCampaignResult(session, bindings, 'fight.encounter'));
     expect(result.method).toBe('escaped');
     expect(result.deaths).toEqual([]);
     expect(session.snapshot.combat.encounter.combatants.find((actor) => actor.id === 'brute')?.status).toBe('alive');
   });
 
-  it('honours a blocked escape and keeps the encounter running', () => {
+  it('honours a blocked deadline and keeps the encounter running', () => {
     const prepared = value(prepareTacticalCampaignBattle(content({ escape: { combatantId: 'brute', afterTurns: 1 } }),
-      'fight', 7, bindings, resources(), [], { terrain, escapeBlocked: true }));
+      'fight', 7, bindings, resources(), [], { terrain, deadlineBlocked: true }));
     let session = value(beginTacticalTurn(prepared.session));
     session = value(endTacticalTurn(session));
-    expect(session.escape).toMatchObject({ turnsElapsed: 1, blocked: true, fired: false });
+    expect(session.deadline).toMatchObject({ turnsElapsed: 1, blocked: true, fired: false });
     expect(tacticalCampaignResult(session, bindings, 'fight.encounter')).toMatchObject({ ok: false });
   });
+});
+
+it('takes the battle limit from the setup so the story can declare it', () => {
+  const prepared = value(prepareTacticalCampaignBattle(content(), 'fight', 7, bindings, resources(), [], {
+    terrain, deadline: { afterTurns: 2, onExpire: { escape: 'brute' } } }));
+  expect(prepared.session.deadline).toMatchObject({ afterTurns: 2, blocked: false, fired: false,
+    effect: { kind: 'escape', combatantId: 'brute' } });
+});
+
+it('lets the story disable a content-declared escape and rejects an unknown escapee', () => {
+  const escaped = content({ escape: { combatantId: 'brute', afterTurns: 1 } });
+  expect(value(prepareTacticalCampaignBattle(escaped, 'fight', 7, bindings, resources(), [], { terrain, deadline: null }))
+    .session.deadline).toBeNull();
+  expect(prepareTacticalCampaignBattle(content(), 'fight', 7, bindings, resources(), [], {
+    terrain, deadline: { afterTurns: 2, onExpire: { escape: 'nobody' } } })).toMatchObject({
+    ok: false, error: { message: expect.stringContaining('Unknown enemy escape combatant') } });
+  expect(prepareTacticalCampaignBattle(content(), 'fight', 7, bindings, resources(), [], {
+    terrain, deadline: { afterTurns: 2, onExpire: { escape: 'hero' } } })).toMatchObject({
+    ok: false, error: { message: expect.stringContaining('Unknown enemy escape combatant') } });
+});
+
+it('reports a declared time-out defeat as a defeat without killing anyone', () => {
+  const prepared = value(prepareTacticalCampaignBattle(content(), 'fight', 7, bindings, resources(), [], {
+    terrain, deadline: { afterTurns: 1, onExpire: 'defeat' } }));
+  let session = value(beginTacticalTurn(prepared.session));
+  session = value(endTacticalTurn(session));
+  expect(session.deadline?.fired).toBe(true);
+  const result = value(tacticalCampaignResult(session, bindings, 'fight.encounter'));
+  expect(result.method).toBe('defeat');
+  expect(session.snapshot.combat.encounter.combatants.find((actor) => actor.id === 'brute')?.status).toBe('alive');
 });

@@ -3,7 +3,7 @@ import prototype from '../data/prototype/content.json' with { type: 'json' };
 import { loadContent } from '../src/content/loadContent.js';
 import { createTacticalSession } from '../src/combat/tacticalSession.js';
 import { beginTacticalTurn, endTacticalTurn } from '../src/combat/tacticalTurn.js';
-import { tacticalOutcome } from '../src/combat/escape.js';
+import { tacticalOutcome } from '../src/combat/deadline.js';
 import { prepareTacticalCampaignBattle, tacticalCampaignResult } from '../src/integration/tacticalCampaignBattle.js';
 import { createCampaign } from '../src/campaign/campaignState.js';
 import type { CampaignDefinition, CampaignReferences } from '../src/campaign/campaignDefinition.js';
@@ -34,27 +34,29 @@ test('S3 loader rejects escape on v1 and accepts it on v2', () => {
 });
 
 const exported = sessionWithEscape({ afterTurns: 2 });
+const escapeEffect = { kind: 'escape' as const, combatantId: 'enemy-1' };
 test.each([
-  [{ combatantId: 'nobody', afterTurns: 2, turnsElapsed: 0, blocked: false, fired: false }, 'escape'],
-  [{ combatantId: 'enemy-1', afterTurns: 3, turnsElapsed: 0, blocked: false, fired: false }, 'escape'],
-  [{ combatantId: 'enemy-1', afterTurns: 2, turnsElapsed: 3, blocked: false, fired: false }, 'escape.turnsElapsed'],
-  [{ combatantId: 'enemy-1', afterTurns: 2, turnsElapsed: 2, blocked: true, fired: true }, 'escape.fired'],
-  [{ combatantId: 'enemy-1', afterTurns: 2, turnsElapsed: 1, blocked: false, fired: true }, 'escape.fired'],
-  [{ combatantId: 'enemy-1', afterTurns: 2, turnsElapsed: 2, blocked: false, fired: false }, 'escape.fired'],
+  [{ afterTurns: 2, turnsElapsed: 0, blocked: false, fired: false, effect: { kind: 'escape', combatantId: 'nobody' } }, 'deadline.effect.combatantId'],
+  [{ afterTurns: 0, turnsElapsed: 0, blocked: false, fired: false, effect: escapeEffect }, 'deadline.afterTurns'],
+  [{ afterTurns: 2, turnsElapsed: 3, blocked: false, fired: false, effect: escapeEffect }, 'deadline.turnsElapsed'],
+  [{ afterTurns: 2, turnsElapsed: 2, blocked: true, fired: true, effect: escapeEffect }, 'deadline.fired'],
+  [{ afterTurns: 2, turnsElapsed: 1, blocked: false, fired: true, effect: escapeEffect }, 'deadline.fired'],
+  [{ afterTurns: 2, turnsElapsed: 2, blocked: false, fired: false, effect: escapeEffect }, 'deadline.fired'],
+  [{ afterTurns: 2, turnsElapsed: 0, blocked: false, fired: false, effect: { kind: 'unknown' } }, 'deadline.effect.kind'],
 ])('S3 session codec rejects malformed clock %j', (clock, path) => {
-  const result = createTacticalSession({ ...exported, escape: clock });
+  const result = createTacticalSession({ ...exported, deadline: clock as never });
   expect(result.ok).toBe(false);
   if (!result.ok) expect(result.error.path).toContain(path);
 });
 
 test('S3 counts completed turns, fires unblocked, and leaves the escapee alive', () => {
   const started = value(beginTacticalTurn(sessionWithEscape({ afterTurns: 2 })));
-  expect(started.escape).toMatchObject({ turnsElapsed: 0, fired: false });
+  expect(started.deadline).toMatchObject({ turnsElapsed: 0, fired: false });
   const first = value(endTacticalTurn(started));
-  expect(first.escape).toMatchObject({ turnsElapsed: 1, fired: false });
+  expect(first.deadline).toMatchObject({ turnsElapsed: 1, fired: false });
   const done = value(endTacticalTurn(value(beginTacticalTurn(first))));
-  expect(done.escape).toMatchObject({ turnsElapsed: 2, fired: true });
-  expect(tacticalOutcome(done.escape, done.snapshot.combat.encounter)).toMatchObject({ value: 'escaped' });
+  expect(done.deadline).toMatchObject({ turnsElapsed: 2, fired: true });
+  expect(tacticalOutcome(done.deadline, done.snapshot.combat.encounter)).toMatchObject({ value: 'escaped' });
   expect(done.snapshot.combat.encounter.combatants.find((a) => a.id === 'enemy-1')?.status).toBe('alive');
   expect(beginTacticalTurn(done)).toMatchObject({ ok: false, error: { path: 'combat' } });
 });
@@ -63,8 +65,8 @@ test('S3 a blocked clock caps at the limit and stays ongoing', () => {
   let session = value(beginTacticalTurn(sessionWithEscape({ afterTurns: 1, blocked: true })));
   session = value(endTacticalTurn(session));
   session = value(endTacticalTurn(value(beginTacticalTurn(session))));
-  expect(session.escape).toMatchObject({ turnsElapsed: 1, blocked: true, fired: false });
-  expect(tacticalOutcome(session.escape, session.snapshot.combat.encounter)).toMatchObject({ value: 'ongoing' });
+  expect(session.deadline).toMatchObject({ turnsElapsed: 1, blocked: true, fired: false });
+  expect(tacticalOutcome(session.deadline, session.snapshot.combat.encounter)).toMatchObject({ value: 'ongoing' });
 });
 
 test('S5 downed allies die at escape closure while the escapee stays alive', () => {
@@ -74,7 +76,7 @@ test('S5 downed allies die at escape closure while the escapee stays alive', () 
     encounter: { ...base.snapshot.combat.encounter, combatants: base.snapshot.combat.encounter.combatants
       .map((a) => a.id === 'ally-2' ? { ...a, hp: 0, status: 'downed' as const } : a) } } } }));
   const done = value(endTacticalTurn(value(beginTacticalTurn(downed))));
-  expect(done.escape?.fired).toBe(true);
+  expect(done.deadline?.fired).toBe(true);
   expect(done.snapshot.combat.encounter.combatants.find((a) => a.id === 'ally-2')?.status).toBe('dead');
   expect(done.snapshot.combat.encounter.combatants.find((a) => a.id === 'enemy-1')?.status).toBe('alive');
 });
@@ -91,12 +93,12 @@ const terrain = { width: 5, height: 4, tiles: Array.from({ length: 20 }, (_, i) 
 const bindings: readonly ActorBinding[] = [{ sheetId: 'hero-sheet', memberId: 'm-hero', actorDefinitionId: 'hero', actorInstanceId: 'hero' }];
 const resources = (): RunResources => [{ sheetId: 'hero-sheet', memberId: 'm-hero', actorDefinitionId: 'hero', hp: 15, maxHp: 20, status: 'alive', uses: [{ abilityId: 'strike', maxUses: null, remaining: null }] }];
 
-test('S4 escapeBlocked comes from the battle setup, not campaign flags', () => {
+test('S4 deadlineBlocked comes from the battle setup, not campaign flags', () => {
   const content = value(loadContent(JSON.stringify(bridge({ combatantId: 'brute', afterTurns: 1 }))));
-  const blocked = value(prepareTacticalCampaignBattle(content, 'fight', 7, bindings, resources(), [], { terrain, escapeBlocked: true }));
+  const blocked = value(prepareTacticalCampaignBattle(content, 'fight', 7, bindings, resources(), [], { terrain, deadlineBlocked: true }));
   const active = value(prepareTacticalCampaignBattle(content, 'fight', 7, bindings, resources(), [], { terrain }));
-  expect(blocked.session.escape).toMatchObject({ blocked: true, fired: false });
-  expect(active.session.escape).toMatchObject({ blocked: false, fired: false });
+  expect(blocked.session.deadline).toMatchObject({ blocked: true, fired: false });
+  expect(active.session.deadline).toMatchObject({ blocked: false, fired: false });
   const done = value(endTacticalTurn(value(beginTacticalTurn(active.session))));
   expect(tacticalCampaignResult(done, bindings, 'fight.encounter')).toMatchObject({ ok: true, value: { method: 'escaped', deaths: [] } });
 });
@@ -106,7 +108,7 @@ const def = (): CampaignDefinition => ({ schemaVersion: 1, id: 'esc', contentRev
   id: 'esc.chapter', title: 'C', stages: [{ id: 'esc.stage', title: 'S', steps: [
     { id: 'esc.entry', type: 'event', eventId: 'scene', routes: [{ id: 'esc.entry-end', target: { kind: 'step', id: 'esc.left' } }] },
     { id: 'esc.left', type: 'combat', encounterId: 'arena', routes: [
-      { id: 'esc.escaped', when: (context) => context.method === 'escaped', target: { kind: 'step', id: 'esc.after' } },
+      { id: 'esc.deadlined', when: (context) => context.method === 'escaped', target: { kind: 'step', id: 'esc.after' } },
       { id: 'esc.end', target: { kind: 'end' } }] },
     { id: 'esc.after', type: 'event', eventId: 'scene', routes: [{ id: 'esc.after-end', target: { kind: 'end' } }] }] }] }] });
 

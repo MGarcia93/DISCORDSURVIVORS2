@@ -44,11 +44,14 @@ const result = validateCampaignDefinition({
   single unconditional fallback. Callback behavior is checked by its author's
   types/tests, not by executing it during validation.
 - A `combat`/`boss` step may also declare `encounterRules`: ordered rules with an
-  optional trusted `when` and a closed `setup` patch (`escapeBlocked` today). The
-  matching rules merge in order at activity start and travel with the activity as
-  `encounterSetup`, so the battle owner applies them; the definition never imports
-  the combat module. A rule predicate that throws or does not return a boolean
-  rejects the start and leaves the campaign untouched.
+  optional trusted `when` and a closed `setup` patch. The patch declares the battle
+  limit with `deadline: { afterTurns, onExpire }`, where `onExpire` is `'defeat'` or
+  `{ escape: combatantId }`, disables a content-declared limit with `deadline: null`,
+  or blocks the effective clock with `deadlineBlocked: true`. Matching rules merge in
+  order at activity start and travel with the activity as `encounterSetup`, so the
+  battle owner applies them; the definition never imports the combat module. A rule
+  predicate that throws or does not return a boolean rejects the start and leaves the
+  campaign untouched.
 - A route targets `{ kind: 'step', id }` or `{ kind: 'end' }`. Cross-stage and
   cross-chapter step references work; cycles are unsupported in this bounded
   first version. Every path therefore has a structural terminal continuation.

@@ -24,11 +24,15 @@ Runner: `npx vitest run` for the domain, `npx playwright test` for the web scree
   rule), and the escapee is never marked dead.
 - **S6** — Out of scope: capture resolution, authored flag mapping, Stage 2, balance, legacy slot battles.
 - **S7** — User: "peor porque estamso cableando algo de historia esto tendria que tener cosas basicas
-  para que la historia pueda utilizarlo", then "si". A `combat`/`boss` step may declare ordered
-  `encounterRules` with an optional trusted `when` and a closed `setup` patch; matching rules merge in
-  order when the activity starts and the encounter controller applies the patch over its base setup.
-  Only `escapeBlocked` is a supported knob today, and the engine owns that closed set. T14 remains the
-  authored wiring, which now needs no engine code.
+  para que la historia pueda utilizarlo", "si", "si pongo otro escape no tendria que tocar codigo",
+  "tendira que tener que pasa cuando termina el tiempo capas lo tendrias que hacer pensado mas con un
+  baltalla con limites de turnos". A battle has a declared turn limit; the story declares it with its
+  parameters and the engine applies it. `deadline: { afterTurns, onExpire }` where `onExpire` is
+  `'defeat'` (time-out loss) or `{ escape: combatantId }` (that enemy leaves); `deadline: null` disables
+  a content-declared limit and `deadlineBlocked` blocks the effective clock. Rules live on `combat`/`boss`
+  steps as ordered `encounterRules` with an optional trusted `when`, merge at activity start, travel on
+  the activity and its fact, and the encounter controller applies them over its base setup. A new use
+  anywhere is data only; a new effect kind is one engine addition. T14 remains the authored wiring.
 
 ## Tasks
 
@@ -47,11 +51,15 @@ Runner: `npx vitest run` for the domain, `npx playwright test` for the web scree
 - T4 | S3,S5 | independent verification — complete after one correction batch — verifier found the codec
   rejecting a dead escapee's clock at the limit and an unused test binding; both fixed with RED→GREEN
   regression tests. Verified probes adopted as `tests/escape.independent.test.ts`. Risk: item 3.
-- T5 | S7 | inline — complete — `encounterRules` on battle steps with a closed `EncounterSetupPatch`
-  (`escapeBlocked`), resolved from flags/choices/deaths at start into `activeActivity.encounterSetup` and
-  the `activity.started` fact, then merged by the encounter controller over the base setup. A throwing or
-  non-boolean predicate rejects the start with state untouched. Risk: none (additive optional field, no
-  authored definition uses it yet, so existing runs behave identically).
+- T5 | S7 | inline — complete — battle deadline as the general primitive: `src/combat/deadline.ts`
+  replaces the escape-only clock (`DeadlineEffect` defeat|escape), the session carries `deadline`,
+  content `escape` is only the default source, and the setup can declare, disable or block it.
+  `encounterRules` on battle steps carry `{ deadline, deadlineBlocked }`; the campaign owner resolves
+  them from flags/choices/deaths at start into `activeActivity.encounterSetup` and the `activity.started`
+  fact, and the encounter controller merges them over its base setup. A throwing or non-boolean predicate
+  rejects the start with state untouched. Risk: item 3 (battle/session contract shared by every battle);
+  own checks plus the earlier independent verifier pattern. RED→GREEN in definition validation, start
+  resolution, bridge mapping, session codec and controller end-to-end.
 
 ## Log
 
@@ -102,3 +110,10 @@ Runner: `npx vitest run` for the domain, `npx playwright test` for the web scree
   controller merge RED→GREEN. Isolated snapshot of the commit: 753 tests in 81 files (740 before the
   change), web typecheck, build and web build pass; root `tsc` keeps its 17 baseline errors. The shared
   worktree run also includes a concurrent session's tests and reports 798.
+- L14 — User: "tendira que tener que pasa cuando termina el tiempo capas lo tendrias que hacer pensado
+  mas con un baltalla con limites de turnos". Replaced the escape-only clock with a battle deadline whose
+  effect is declared: defeat or escape. Content `escape` remains a shorthand default; the story can
+  declare, replace, disable or block the limit per battle.
+- L15 — Checks for the deadline model: loader/deadline/codec/bridge/controller tests RED→GREEN; shared
+  worktree suite 811 tests; web typecheck, build and web build pass; root `tsc` keeps its 17 baseline
+  errors. Files from a concurrent session are uncommitted and excluded from this unit.

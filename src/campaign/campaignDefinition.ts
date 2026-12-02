@@ -17,9 +17,17 @@ export interface CampaignRoute {
   readonly target: CampaignTarget;
   readonly when?: CampaignCondition;
 }
+/** The battle turn limit a step may declare, and what happens when it runs out. */
+export interface EncounterDeadlinePatch {
+  readonly afterTurns: number;
+  readonly onExpire: 'defeat' | { readonly escape: string };
+}
 /** Known battle setup toggles a campaign step may request; the engine owns this closed set. */
 export interface EncounterSetupPatch {
-  readonly escapeBlocked?: boolean;
+  /** Declares this battle's deadline, or `null` to disable a content-declared one. */
+  readonly deadline?: EncounterDeadlinePatch | null;
+  /** Blocks the effective deadline without restating its parameters. */
+  readonly deadlineBlocked?: boolean;
 }
 /** Authored state resolved at activity start decides which patch applies. */
 export interface CampaignEncounterRule {
@@ -177,10 +185,26 @@ export function validateCampaignDefinition(input: unknown, references: CampaignR
               if (Object.hasOwn(rule, 'when') && (typeof rule.when !== 'function' || rule.when.constructor.name !== 'Function')) {
                 fail(`${up}.when`, 'Expected synchronous condition callback');
               }
-              const setup = object(rule.setup, `${up}.setup`, [], ['escapeBlocked']);
+              const setup = object(rule.setup, `${up}.setup`, [], ['deadline', 'deadlineBlocked']);
               if (!Object.keys(setup).length) fail(`${up}.setup`, 'Expected at least one setup field');
-              if (Object.hasOwn(setup, 'escapeBlocked') && typeof setup.escapeBlocked !== 'boolean') {
-                fail(`${up}.setup.escapeBlocked`, 'Expected boolean');
+              if (Object.hasOwn(setup, 'deadlineBlocked') && typeof setup.deadlineBlocked !== 'boolean') {
+                fail(`${up}.setup.deadlineBlocked`, 'Expected boolean');
+              }
+              if (Object.hasOwn(setup, 'deadline') && setup.deadline !== null) {
+                const deadline = object(setup.deadline, `${up}.setup.deadline`, ['afterTurns', 'onExpire']);
+                if (typeof deadline.afterTurns !== 'number' || !Number.isSafeInteger(deadline.afterTurns)
+                  || deadline.afterTurns < 1 || deadline.afterTurns > 999) {
+                  fail(`${up}.setup.deadline.afterTurns`, 'Expected an integer from 1 to 999');
+                }
+                const expire = deadline.onExpire;
+                if (expire === 'defeat') {
+                  // nothing else to check
+                } else if (expire && typeof expire === 'object' && !Array.isArray(expire)) {
+                  const effect = object(expire, `${up}.setup.deadline.onExpire`, ['escape']);
+                  text(effect.escape, `${up}.setup.deadline.onExpire.escape`);
+                } else {
+                  fail(`${up}.setup.deadline.onExpire`, 'Expected "defeat" or an escape combatant');
+                }
               }
             }
           }

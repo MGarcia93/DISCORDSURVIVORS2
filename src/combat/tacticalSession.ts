@@ -1,5 +1,5 @@
 import type { ConditionResult } from './conditionCombat.js';
-import type { EscapeState } from './escape.js';
+import type { DeadlineState } from './deadline.js';
 import { exportTacticalCombatSnapshot, importTacticalCombatSnapshot, type TacticalCombatSnapshot } from './tacticalSnapshot.js';
 import { tileAt, type Cell } from './board.js';
 
@@ -23,8 +23,8 @@ export interface TacticalSession {
   readonly inventory: readonly InventoryEntry[];
   readonly searches: readonly SearchPoint[];
   readonly checks: readonly InspectionCheck[];
-  /** Optional escape objective clock; null when the encounter declares no escape rule. */
-  readonly escape: EscapeState | null;
+  /** Optional battle deadline; null when the encounter declares no turn limit. */
+  readonly deadline: DeadlineState | null;
 }
 
 class SessionFailure extends Error {
@@ -60,7 +60,7 @@ function unique(values: readonly string[], path: string): void {
   if (new Set(values).size !== values.length) fail(path, 'Duplicate identity');
 }
 function decode(value: unknown): TacticalSession {
-  const root = record(value, '$', ['schemaVersion', 'snapshot', 'allowances', 'potions', 'inventory', 'searches', 'checks', 'escape']);
+  const root = record(value, '$', ['schemaVersion', 'snapshot', 'allowances', 'potions', 'inventory', 'searches', 'checks', 'deadline']);
   if (root.schemaVersion !== 1) fail('schemaVersion', 'Only tactical session version 1 is supported');
   const encoded = exportTacticalCombatSnapshot(root.snapshot as TacticalCombatSnapshot);
   if (!encoded.ok) throw new SessionFailure(`snapshot.${encoded.error.path}`, encoded.error.message, encoded.error.code);
@@ -113,31 +113,41 @@ function decode(value: unknown): TacticalSession {
       modifier: integer(row.modifier, `${path}.modifier`, Number.MIN_SAFE_INTEGER + 20, Number.MAX_SAFE_INTEGER - 20) });
   });
   unique(checks.map((entry) => JSON.stringify([entry.unitId, entry.statistic])), 'checks');
-  const declared = snapshot.content.encounters.find((entry) => entry.id === snapshot.combat.encounter.encounterId)?.escape;
-  let escape: EscapeState | null = null;
-  if (root.escape !== null) {
-    const row = record(root.escape, 'escape', ['combatantId', 'afterTurns', 'turnsElapsed', 'blocked', 'fired']);
-    const combatantId = text(row.combatantId, 'escape.combatantId');
-    const afterTurns = integer(row.afterTurns, 'escape.afterTurns', 1, 999);
-    const turnsElapsed = integer(row.turnsElapsed, 'escape.turnsElapsed', 0, afterTurns);
-    const blocked = boolean(row.blocked, 'escape.blocked');
-    const fired = boolean(row.fired, 'escape.fired');
-    if (!declared || declared.combatantId !== combatantId || declared.afterTurns !== afterTurns) {
-      fail('escape', 'Escape clock does not match the encounter declaration');
+  let deadline: DeadlineState | null = null;
+  if (root.deadline !== null) {
+    const row = record(root.deadline, 'deadline', ['afterTurns', 'turnsElapsed', 'blocked', 'fired', 'effect']);
+    const afterTurns = integer(row.afterTurns, 'deadline.afterTurns', 1, 999);
+    const turnsElapsed = integer(row.turnsElapsed, 'deadline.turnsElapsed', 0, afterTurns);
+    const blocked = boolean(row.blocked, 'deadline.blocked');
+    const fired = boolean(row.fired, 'deadline.fired');
+    const kind = record(row.effect, 'deadline.effect').kind;
+    let effect: DeadlineState['effect'];
+    if (kind === 'defeat') {
+      record(row.effect, 'deadline.effect', ['kind']);
+      effect = Object.freeze({ kind: 'defeat' });
+    } else if (kind === 'escape') {
+      const rawEffect = record(row.effect, 'deadline.effect', ['kind', 'combatantId']);
+      const combatantId = text(rawEffect.combatantId, 'deadline.effect.combatantId');
+      const escapee = snapshot.combat.encounter.combatants.find((actor) => actor.id === combatantId);
+      if (!escapee || escapee.side !== 'enemy') fail('deadline.effect.combatantId', 'A deadline escape requires that enemy combatant');
+      effect = Object.freeze({ kind: 'escape' as const, combatantId });
+      if (fired && escapee.status !== 'alive') fail('deadline.fired', 'A fired escape requires a living escapee');
+    } else {
+      fail('deadline.effect.kind', 'Unsupported deadline effect');
     }
-    const escapee = snapshot.combat.encounter.combatants.find((actor) => actor.id === combatantId);
-    if (!escapee || escapee.side !== 'enemy') fail('escape.combatantId', 'Escape clock requires that enemy combatant');
-    if (fired && (blocked || turnsElapsed < afterTurns || escapee.status !== 'alive')) {
-      fail('escape.fired', 'A fired escape requires an unblocked living escapee at the turn limit');
+    // The clock rests unfired at its limit only when the escapee stopped being alive: its death
+    // (or capture) wins the tie. A defeat deadline always applies once the limit is reached.
+    const applies = effect.kind === 'defeat'
+      || snapshot.combat.encounter.combatants.find((actor) => actor.id === effect.combatantId)?.status === 'alive';
+    if (fired && (blocked || turnsElapsed < afterTurns || !applies)) {
+      fail('deadline.fired', 'A fired deadline requires an unblocked limit with a live effect');
     }
-    // An unblocked clock at the limit must have fired unless the escapee stopped being alive:
-    // its death (or capture) wins the tie and the clock then rests unfired at the limit.
-    if (!fired && !blocked && turnsElapsed >= afterTurns && escapee.status === 'alive') {
-      fail('escape.fired', 'A reached unblocked limit must have fired');
+    if (!fired && !blocked && turnsElapsed >= afterTurns && applies) {
+      fail('deadline.fired', 'A reached unblocked limit must have fired');
     }
-    escape = Object.freeze({ combatantId, afterTurns, turnsElapsed, blocked, fired });
+    deadline = Object.freeze({ afterTurns, turnsElapsed, blocked, fired, effect });
   }
-  return Object.freeze({ schemaVersion: 1, snapshot, allowances, potions, inventory, searches, checks, escape });
+  return Object.freeze({ schemaVersion: 1, snapshot, allowances, potions, inventory, searches, checks, deadline });
 }
 function attempt<T>(work: () => T): ConditionResult<T> {
   try { return { ok: true, value: work() }; }

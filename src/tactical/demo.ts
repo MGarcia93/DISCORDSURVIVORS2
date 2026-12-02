@@ -132,7 +132,7 @@ export function createDemoSession(seed = DEMO_SEED): ConditionResult<TacticalSes
       difficulty: 11, potionId: 'potion', retryOnFailure: false, attempted: false, found: false }],
     checks: [{ unitId: 'hero', statistic: 'wisdom', modifier: 3 }, { unitId: 'ranger', statistic: 'wisdom', modifier: 1 },
       { unitId: 'brute', statistic: 'wisdom', modifier: -2 }, { unitId: 'spitter', statistic: 'wisdom', modifier: 0 }],
-    escape: null,
+    deadline: null,
   });
 }
 

@@ -2,7 +2,7 @@ import prototype from '../../data/prototype/content.json' with { type: 'json' };
 import { loadContent, createEncounter, createConditionCombat, createRandomState, createAbilityUses, exportCombatSnapshot } from '../../src/index.js';
 import { migrateCombatSnapshotV1 } from '../../src/combat/tacticalSnapshot.js';
 import { createTacticalSession, type TacticalSession } from '../../src/combat/tacticalSession.js';
-import { createEscapeState } from '../../src/combat/escape.js';
+import { createDeadlineState } from '../../src/combat/deadline.js';
 
 export function value<T>(result: { ok: true; value: T } | { ok: false; error: { message: string } }): T {
   if (!result.ok) throw new Error(result.error.message);
@@ -42,21 +42,18 @@ export function sessionFixture(): TacticalSession {
     searches: [{ id: 'chest', cell: { x: 0, y: 1 }, range: 1, maxElevationDelta: 1,
       statistic: 'wisdom', difficulty: 0, potionId: 'small', retryOnFailure: false, attempted: false, found: false }],
     checks: encounter.combatants.map((actor) => ({ unitId: actor.id, statistic: 'wisdom', modifier: 0 })),
-    escape: null,
+    deadline: null,
   }));
 }
 
-/** The 4v2 fixture with an escape clock on the first enemy, still validated as a real session. */
-export function sessionWithEscape(options: { afterTurns?: number; blocked?: boolean; turnsElapsed?: number; fired?: boolean } = {}): TacticalSession {
+/** The 4v2 fixture with a deadline on the first enemy, still validated as a real session. */
+export function sessionWithEscape(options: { afterTurns?: number; blocked?: boolean; turnsElapsed?: number; fired?: boolean;
+  effect?: 'escape' | 'defeat' } = {}): TacticalSession {
   const afterTurns = options.afterTurns ?? 2;
   const base = sessionFixture();
-  const encounterId = base.snapshot.combat.encounter.encounterId;
-  const escape = { combatantId: 'enemy-1', afterTurns };
-  const source = { ...base.snapshot.content, encounters: base.snapshot.content.encounters
-    .map((entry) => entry.id === encounterId ? { ...entry, escape } : entry) };
-  const loaded = value(loadContent(JSON.stringify(source)));
-  const declared = loaded.encounters.find((entry) => entry.id === encounterId)!;
-  const clock = createEscapeState(declared.escape, options.blocked ?? false)!;
-  return value(createTacticalSession({ ...base, snapshot: { ...base.snapshot, content: loaded },
-    escape: { ...clock, turnsElapsed: options.turnsElapsed ?? 0, fired: options.fired ?? false } }));
+  const effect = options.effect === 'defeat'
+    ? { kind: 'defeat' as const } : { kind: 'escape' as const, combatantId: 'enemy-1' };
+  const clock = createDeadlineState({ afterTurns, effect }, options.blocked ?? false)!;
+  return value(createTacticalSession({ ...base,
+    deadline: { ...clock, turnsElapsed: options.turnsElapsed ?? 0, fired: options.fired ?? false } }));
 }

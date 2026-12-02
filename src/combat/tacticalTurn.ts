@@ -1,5 +1,5 @@
 import { beginCombatTurn, endCombatTurn, type ConditionCombat, type ConditionResult } from './conditionCombat.js';
-import { advanceEscape, closeTacticalEncounter, tacticalOutcome } from './escape.js';
+import { advanceDeadline, closeTacticalEncounter, tacticalOutcome } from './deadline.js';
 import { moveUnit } from './movement.js';
 import { createTargeting, previewTarget, targetableCells, type TargetPreview } from './targeting.js';
 import { useContentAbility, type ContentAbilityExecution } from './useContentAbility.js';
@@ -13,7 +13,7 @@ export function tacticalFailure(path: string, message: string, code = 'invalid-t
 }
 /** Shared guard for movement, abilities, items and inspection. */
 export function activeTacticalActor(session: TacticalSession, needsAction: boolean): ConditionResult<Combatant> {
-  const outcome = tacticalOutcome(session.escape, session.snapshot.combat.encounter);
+  const outcome = tacticalOutcome(session.deadline, session.snapshot.combat.encounter);
   if (!outcome.ok) return outcome;
   if (outcome.value !== 'ongoing') return tacticalFailure('combat', 'Combat is already finished');
   const turn = session.snapshot.combat.turn;
@@ -30,12 +30,12 @@ export function activeTacticalActor(session: TacticalSession, needsAction: boole
 function closeTurn(session: TacticalSession): ConditionResult<TacticalSession> {
   const ended = endCombatTurn(session.snapshot.combat);
   if (!ended.ok) return ended;
-  return { ok: true, value: { ...session, escape: advanceEscape(session.escape, ended.value.encounter),
+  return { ok: true, value: { ...session, deadline: advanceDeadline(session.deadline, ended.value.encounter),
     snapshot: { ...session.snapshot, combat: ended.value, movement: null } } };
 }
 
 function closeEncounter(session: TacticalSession): ConditionResult<TacticalSession> {
-  const closed = closeTacticalEncounter(session.escape, session.snapshot.combat.encounter);
+  const closed = closeTacticalEncounter(session.deadline, session.snapshot.combat.encounter);
   if (!closed.ok) return closed;
   return { ok: true, value: { ...session, snapshot: { ...session.snapshot,
     combat: { ...session.snapshot.combat, encounter: closed.value } } } };
@@ -44,7 +44,7 @@ function closeEncounter(session: TacticalSession): ConditionResult<TacticalSessi
 /** Publish once, with terminal/incapacitated cleanup separate from the normal two-resource auto-end. */
 export function finishTacticalCommand(session: TacticalSession): ConditionResult<TacticalSession> {
   let state = session;
-  let outcome = tacticalOutcome(state.escape, state.snapshot.combat.encounter);
+  let outcome = tacticalOutcome(state.deadline, state.snapshot.combat.encounter);
   if (!outcome.ok) return outcome;
   const turn = state.snapshot.combat.turn;
   const actor = state.snapshot.combat.encounter.combatants.find((entry) => entry.id === turn?.actorId);
@@ -53,7 +53,7 @@ export function finishTacticalCommand(session: TacticalSession): ConditionResult
     const ended = closeTurn(state);
     if (!ended.ok) return ended;
     state = ended.value;
-    outcome = tacticalOutcome(state.escape, state.snapshot.combat.encounter);
+    outcome = tacticalOutcome(state.deadline, state.snapshot.combat.encounter);
     if (!outcome.ok) return outcome;
   }
   if (outcome.value !== 'ongoing') {
@@ -69,7 +69,7 @@ export function beginTacticalTurn(input: TacticalSession): ConditionResult<Tacti
   if (!checked.ok) return checked;
   const session = checked.value;
   if (session.snapshot.combat.turn) return tacticalFailure('turn', 'Finish the current turn first');
-  const outcome = tacticalOutcome(session.escape, session.snapshot.combat.encounter);
+  const outcome = tacticalOutcome(session.deadline, session.snapshot.combat.encounter);
   if (!outcome.ok) return outcome;
   if (outcome.value !== 'ongoing') return tacticalFailure('combat', 'Combat is already finished');
   const started = beginCombatTurn(session.snapshot.combat);

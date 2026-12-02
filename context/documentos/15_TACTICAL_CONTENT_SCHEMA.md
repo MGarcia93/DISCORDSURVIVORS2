@@ -16,7 +16,7 @@ Set `schemaVersion` to `2` to author the optional fields below. Unknown fields r
 | Actor | `movement.allowance` | Orthogonal movement steps per turn, independent of climbing. |
 | Actor | `movement.maxStep` | Maximum height difference per movement step. |
 | Encounter combatant | `cell`, `elevation` | Spawn coordinates and terrain height; supply both together. |
-| Encounter | `escape` | T13 objective: `{ combatantId, afterTurns }`. The named enemy leaves the battle after that many completed turns unless the battle setup blocks it. Only an enemy of the same encounter is accepted. |
+| Encounter | `escape` | T13 deadline shorthand: `{ combatantId, afterTurns }`. Equivalent to a battle deadline whose effect is that enemy escaping. The battle setup may replace it, disable it with `null`, or block it; only an enemy of the same encounter is accepted. |
 
 `escape.afterTurns` is an integer from 1 to 999; the clock itself is battle state, not content.
 Coordinates and heights are non-negative safe integers; area offsets may be signed safe integers.

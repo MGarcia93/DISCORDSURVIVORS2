@@ -131,8 +131,9 @@ test('accepts battle encounter rules without running their conditions', () => {
   let calls = 0;
   const when = () => { calls++; return true; };
   const input = changeBattle({ encounterRules: [
-    { id: 'demo.block-escape', when, setup: { escapeBlocked: true } },
-    { id: 'demo.no-op', setup: { escapeBlocked: false } },
+    { id: 'demo.limit', when, setup: { deadline: { afterTurns: 4, onExpire: { escape: 'glasstaff' } } } },
+    { id: 'demo.timeout', setup: { deadline: { afterTurns: 10, onExpire: 'defeat' } } },
+    { id: 'demo.none', setup: { deadline: null } },
   ] });
   const result = validateCampaignDefinition(input, references);
   expect(result.ok).toBe(true);
@@ -142,21 +143,26 @@ test('accepts battle encounter rules without running their conditions', () => {
   expect(battle.type).toBe('combat');
   if (battle.type === 'combat' || battle.type === 'boss') {
     expect(Object.isFrozen(battle.encounterRules)).toBe(true);
-    expect(battle.encounterRules?.[0]?.setup).toEqual({ escapeBlocked: true });
+    expect(battle.encounterRules?.[0]?.setup).toEqual({ deadline: { afterTurns: 4, onExpire: { escape: 'glasstaff' } } });
   }
 });
 
 test.each([
-  ['event step', () => changeFirst({ encounterRules: [{ id: 'demo.block', setup: { escapeBlocked: true } }] })],
+  ['event step', () => changeFirst({ encounterRules: [{ id: 'demo.block', setup: { deadlineBlocked: true } }] })],
   ['empty rules', () => changeBattle({ encounterRules: [] })],
   ['duplicate rule ID', () => changeBattle({ encounterRules: [
-    { id: 'demo.block', setup: { escapeBlocked: true } }, { id: 'demo.block', setup: { escapeBlocked: false } }] })],
+    { id: 'demo.block', setup: { deadlineBlocked: true } }, { id: 'demo.block', setup: { deadlineBlocked: false } }] })],
   ['missing setup', () => changeBattle({ encounterRules: [{ id: 'demo.block' }] })],
   ['empty setup', () => changeBattle({ encounterRules: [{ id: 'demo.block', setup: {} }] })],
   ['unknown setup field', () => changeBattle({ encounterRules: [{ id: 'demo.block', setup: { allies: true } }] })],
-  ['non-boolean setup value', () => changeBattle({ encounterRules: [{ id: 'demo.block', setup: { escapeBlocked: 'yes' } }] })],
+  ['non-boolean setup value', () => changeBattle({ encounterRules: [{ id: 'demo.block', setup: { deadlineBlocked: 'yes' } }] })],
+  ['zero turns', () => changeBattle({ encounterRules: [{ id: 'demo.limit', setup: { deadline: { afterTurns: 0, onExpire: 'defeat' } } }] })],
+  ['fractional turns', () => changeBattle({ encounterRules: [{ id: 'demo.limit', setup: { deadline: { afterTurns: 1.5, onExpire: 'defeat' } } }] })],
+  ['unknown expiry', () => changeBattle({ encounterRules: [{ id: 'demo.limit', setup: { deadline: { afterTurns: 3, onExpire: 'timeout' } } }] })],
+  ['empty escape combatant', () => changeBattle({ encounterRules: [{ id: 'demo.limit', setup: { deadline: { afterTurns: 3, onExpire: { escape: '' } } } }] })],
+  ['unknown deadline field', () => changeBattle({ encounterRules: [{ id: 'demo.limit', setup: { deadline: { afterTurns: 3, onExpire: 'defeat', extra: true } } }] })],
   ['async condition', () => changeBattle({ encounterRules: [
-    { id: 'demo.block', when: async () => true, setup: { escapeBlocked: true } }] })],
+    { id: 'demo.block', when: async () => true, setup: { deadlineBlocked: true } }] })],
 ] satisfies [string, () => unknown][])('rejects battle encounter rules: %s', (_name, build) => {
   const input = build();
   const before = JSON.stringify(input);
