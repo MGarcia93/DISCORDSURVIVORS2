@@ -15,7 +15,7 @@ import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import { battleOutcomeText } from '../../src/presentation/battleOutcomeText.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
-import { ALLY_CHARACTERS, characterAt } from '../characters.js';
+import { ALLY_CHARACTERS, characterAt, portraitArt } from '../characters.js';
 import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
 import { characterSheet, frameRect } from '../characterSheets.js';
 import { BOARD_THEMES, type BoardProp, type BoardThemeName } from './themes.js';
@@ -80,6 +80,11 @@ interface TacticalAnimationProbe {
 }
 
 // Forest atlas: 128×64 top diamond and 32 pixels per elevation level.
+/** Authored hero ids that have a legacy portrait; others keep the position fallback. */
+const HERO_PORTRAITS: Readonly<Record<string, 'negro' | 'jhony' | 'papasito' | 'papafrita'>> = {
+  negro: 'negro', johnny: 'jhony', papasito: 'papasito', papafrita: 'papafrita',
+};
+
 const TILE_W = 128;
 const TILE_H = 64;
 const LEVEL_H = 32;
@@ -947,7 +952,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       unitHpEl.textContent = `${activeActor.hp}/${activeActor.maxHp}`;
       unitMoveEl.textContent = `${session.snapshot.movement?.remaining ?? 0}`;
       unitActedEl.textContent = session.snapshot.combat.turn?.acted ? 'used' : 'ready';
-      const art = portraitSource(activeActor.side, activeActor.position);
+      const definition = session.snapshot.content.actors.find((entry) => entry.id === activeActor.actorId);
+      const portraitHero = definition ? HERO_PORTRAITS[definition.id] : undefined;
+      const art = portraitHero ? portraitArt(portraitHero) : portraitSource(activeActor.side, activeActor.position);
       if (unitPortraitEl.getAttribute('src') !== art) unitPortraitEl.setAttribute('src', art);
       unitPortraitEl.alt = `${actorName(activeActor.id)} portrait`;
     }
@@ -1361,12 +1368,15 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       } else {
         const character = characterAt(actor.position);
         const active = activeId() === unit.id && mode !== 'over';
-        const sheet = characterSheet(character);
+        const definition = session.snapshot.content.actors.find((entry) => entry.id === actor.actorId);
+        const declared = definition?.sprite ? actorSprites.get(definition.sprite.sheet) : undefined;
+        const sheet = declared ? { image: declared.image, map: declared.sprite.map } : characterSheet(character);
         if (sheet) {
-          const useBack = !dead && !hit && !walk.moving ? unitView.get(unit.id) === 'back'
-            : walk.moving && unitView.get(unit.id) === 'back';
-          const layer = useBack && sheet.back ? sheet.back : sheet;
-          const sheetImage = (useBack && sheet.back ? backSheetImages : sheetImages).get(character);
+          const back = !declared && 'back' in sheet ? sheet.back : undefined;
+          const useBack = !declared && (!dead && !hit && !walk.moving ? unitView.get(unit.id) === 'back'
+            : walk.moving && unitView.get(unit.id) === 'back');
+          const layer = useBack && back ? back : sheet;
+          const sheetImage = declared ? declared.image : (useBack && back ? backSheetImages : sheetImages).get(character);
           if (!sheetImage?.complete) { /* keep the traced fallback */ }
           else {
           const map = layer.map;
