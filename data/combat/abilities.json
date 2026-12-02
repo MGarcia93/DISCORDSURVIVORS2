@@ -23,9 +23,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -50,9 +47,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -77,9 +71,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -104,9 +95,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -131,9 +119,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -158,9 +143,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -192,10 +174,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "arcane-bolt",
@@ -219,9 +198,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -254,10 +230,7 @@
           "turns": 2,
           "damage": 2
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "web-shot",
@@ -288,10 +261,7 @@
           "type": "stunned",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "sweep",
@@ -332,10 +302,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "crushing-blow",
@@ -366,10 +333,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "necrotic-touch",
@@ -393,9 +357,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -421,10 +382,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "poison-spit",
@@ -456,10 +414,7 @@
           "turns": 2,
           "damage": 3
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "arcane-burst",
@@ -500,10 +455,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "veteran-strike",
@@ -527,9 +479,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -554,9 +503,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -581,9 +527,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -608,9 +551,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -642,10 +582,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "acid-splash",
@@ -686,10 +623,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "blood-bite",
@@ -713,9 +647,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -747,10 +678,7 @@
           "type": "stunned",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "fire-burst",
@@ -791,10 +719,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "pickaxe-strike",
@@ -818,9 +743,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -845,9 +767,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -873,10 +792,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "maxi-involuntary-response",
@@ -907,10 +823,7 @@
           "type": "stunned",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "maxi-need-touch",
@@ -935,10 +848,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "maxi-is-this-real",
@@ -979,10 +889,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "maxi-survival-instinct",
@@ -1007,10 +914,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "negro-lazy",
@@ -1035,10 +939,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "negro-drift",
@@ -1069,10 +970,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "negro-otaku",
@@ -1097,10 +995,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "negro-vulture",
@@ -1141,10 +1036,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "negro-perfect-shot",
@@ -1169,10 +1061,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "papafrita-axes",
@@ -1196,9 +1085,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -1224,10 +1110,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "papafrita-podcast",
@@ -1268,10 +1151,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "papafrita-no-farm",
@@ -1312,10 +1192,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "papafrita-berserk",
@@ -1340,10 +1217,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "papafrita-bonebreaker",
@@ -1374,10 +1248,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "johnny-fists",
@@ -1401,9 +1272,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -1435,10 +1303,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "johnny-circle",
@@ -1479,10 +1344,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "johnny-2000",
@@ -1507,10 +1369,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "johnny-rage",
@@ -1541,10 +1400,7 @@
           "type": "stunned",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "johnny-combo",
@@ -1569,10 +1425,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "papasito-shut-up",
@@ -1596,9 +1449,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -1624,10 +1474,7 @@
           "ally"
         ]
       },
-      "uses": 3,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 3
     },
     {
       "id": "papasito-uuuuy",
@@ -1658,10 +1505,7 @@
           "type": "stunned",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "papasito-song",
@@ -1702,10 +1546,7 @@
           "ally"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "papasito-fake",
@@ -1730,10 +1571,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "papasito-feast",
@@ -1774,10 +1612,7 @@
           "ally"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "solago-bite",
@@ -1801,9 +1636,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -1829,10 +1661,7 @@
           "ally"
         ]
       },
-      "uses": 3,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 3
     },
     {
       "id": "solago-smite",
@@ -1857,10 +1686,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "solago-scissors",
@@ -1901,10 +1727,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "solago-protection",
@@ -1929,10 +1752,7 @@
           "ally"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "warrior-spores",
@@ -1956,9 +1776,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -1984,10 +1801,7 @@
           "ally"
         ]
       },
-      "uses": 3,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 3
     },
     {
       "id": "warrior-smoke",
@@ -2035,10 +1849,7 @@
           "turns": 2,
           "damage": 2
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "warrior-pachamama",
@@ -2079,10 +1890,7 @@
           "ally"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "warrior-understood",
@@ -2129,10 +1937,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "warrior-circle",
@@ -2173,10 +1978,7 @@
           "ally"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "klarg-crush",
@@ -2207,10 +2009,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "captain-cleave",
@@ -2251,10 +2050,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "nothic-gaze",
@@ -2286,10 +2082,7 @@
           "turns": 2,
           "damage": 2
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "glasstaff-blast",
@@ -2314,10 +2107,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "grol-cleave",
@@ -2358,10 +2148,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "brughor-axe",
@@ -2386,10 +2173,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "dragon-bite",
@@ -2413,9 +2197,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -2480,10 +2261,7 @@
           "turns": 2,
           "damage": 3
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "dragon-tail",
@@ -2530,10 +2308,7 @@
           "type": "prone",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "mormesk-curse",
@@ -2565,10 +2340,7 @@
           "turns": 2,
           "damage": 3
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "spectator-ray",
@@ -2592,9 +2364,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -2626,10 +2395,7 @@
           "type": "stunned",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "nezznar-bolt",
@@ -2653,9 +2419,6 @@
         "targetFactions": [
           "enemy"
         ]
-      },
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
       }
     },
     {
@@ -2703,10 +2466,7 @@
           "type": "stunned",
           "turns": 1
         }
-      ],
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      ]
     },
     {
       "id": "nezznar-darkness",
@@ -2747,10 +2507,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     },
     {
       "id": "spectator-wound",
@@ -2775,10 +2532,7 @@
           "enemy"
         ]
       },
-      "uses": 2,
-      "sprite": {
-        "sheet": "enemies/goblin-guerrero"
-      }
+      "uses": 2
     }
   ]
 }
