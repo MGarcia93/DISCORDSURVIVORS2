@@ -7,14 +7,24 @@ export function gameInstallation(): Plugin {
     id: '/', name: 'Discord Survivors 2', short_name: 'Survivors 2',
     start_url: '/', scope: '/', display: 'standalone', orientation: 'landscape',
     background_color: '#0b0713', theme_color: '#0b0713',
-    icons: [{ src: '/app-icon.svg', sizes: '192x192 512x512 any', type: 'image/svg+xml', purpose: 'any' }],
+    icons: [
+      { src: '/app-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/app-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    ],
   });
-  // Reuse the approved portrait unmodified, with proportional fit inside a square icon.
-  const portrait = readFileSync(new URL('./web/assets/portraits/negro.png', import.meta.url)).toString('base64');
-  const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0b0713"/><image x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${portrait}"/></svg>`;
+  // The approved pixel-art app icon, shipped at the exact sizes install and favicon use.
+  const iconFiles = [
+    { fileName: 'app-icon-512.png', size: '512x512' },
+    { fileName: 'app-icon-192.png', size: '192x192' },
+    { fileName: 'app-icon-32.png', size: '32x32' },
+  ];
   const assets = [
     { fileName: 'app.webmanifest', source: manifest, type: 'application/manifest+json' },
-    { fileName: 'app-icon.svg', source: icon, type: 'image/svg+xml' },
+    ...iconFiles.map(({ fileName }) => ({
+      fileName,
+      source: readFileSync(new URL(`./web/assets/${fileName}`, import.meta.url)),
+      type: 'image/png',
+    })),
   ];
   return {
     name: 'game-installation',
@@ -33,6 +43,8 @@ export function gameInstallation(): Plugin {
       order: 'post',
       handler() {
         return [
+          { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/app-icon-32.png' }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '192x192', href: '/app-icon-192.png' }, injectTo: 'head' },
           { tag: 'link', attrs: { rel: 'manifest', href: '/app.webmanifest' }, injectTo: 'head' },
           { tag: 'meta', attrs: { name: 'theme-color', content: '#0b0713' }, injectTo: 'head' },
           { tag: 'meta', attrs: { name: 'apple-mobile-web-app-capable', content: 'yes' }, injectTo: 'head' },
