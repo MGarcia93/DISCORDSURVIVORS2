@@ -72,9 +72,16 @@ export interface CombatantDefinition {
   readonly elevation?: number;
 }
 
+/** V2 objective: a named enemy leaves the battle after a number of completed turns. */
+export interface EscapeDefinition {
+  readonly combatantId: string;
+  readonly afterTurns: number;
+}
+
 export interface EncounterDefinition {
   readonly id: string;
   readonly combatants: readonly CombatantDefinition[];
+  readonly escape?: EscapeDefinition;
 }
 
 export interface Content {

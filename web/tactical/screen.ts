@@ -13,6 +13,7 @@ import { reachableMoves, type ReachableMove } from '../../src/combat/movement.js
 import { previewTacticalAbility, tacticalTargetableCells } from '../../src/combat/tacticalTurn.js';
 import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
+import { battleOutcomeText } from '../../src/presentation/battleOutcomeText.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
 import { ALLY_CHARACTERS, characterAt } from '../characters.js';
 import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
@@ -589,8 +590,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (view.phase !== 'finished') return;
     mode = 'over';
     bannerEl.hidden = false;
-    bannerTextEl.textContent = view.outcome === 'victory' ? 'Victory' : 'Defeat';
-    setMessage(view.outcome === 'victory' ? 'The enemies are down.' : 'The party has fallen.');
+    const copy = battleOutcomeText(view.outcome);
+    bannerTextEl.textContent = copy.banner;
+    setMessage(copy.message);
   }
 
   function settleScreen(beforeActor: string | null): void {

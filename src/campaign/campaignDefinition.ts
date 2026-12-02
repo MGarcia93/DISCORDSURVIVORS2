@@ -1,10 +1,14 @@
 /** Game definitions only: no live campaign state, story imports or callback execution. */
 export type CampaignScalar = string | number | boolean | null;
+/** Terminal outcome of the activity that just resolved; never a running state. */
+export type ActivityMethod = 'completed' | 'victory' | 'defeat' | 'negotiated' | 'escaped';
 export interface CampaignRouteContext {
   readonly flags: Readonly<Record<string, CampaignScalar | undefined>>;
   readonly choices: Readonly<Record<string, string | undefined>>;
   /** Optional for existing callers; the campaign owner supplies confirmed sheet identities. */
   readonly deadSheetIds?: readonly string[];
+  /** Method of the activity being routed, so authored routes can branch on escapes and defeats. */
+  readonly method?: ActivityMethod;
 }
 export type CampaignCondition = (context: CampaignRouteContext) => boolean;
 export type CampaignTarget = { readonly kind: 'step'; readonly id: string } | { readonly kind: 'end' };

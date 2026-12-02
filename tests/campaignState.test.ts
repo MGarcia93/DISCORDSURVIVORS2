@@ -248,3 +248,24 @@ test.each(['member', 'encounter', 'mixed-batch'])('conflicting %s rejects the wh
   expect((await h.finish('victory', deaths)).ok).toBe(false);
   expect(JSON.stringify({ state: h.campaign.view(), facts: h.facts })).toBe(before);
 });
+
+test('records an escaped combat result, routes on the method, and stays loadable', async () => {
+  const base = definition('escape');
+  const withMethodRoute: CampaignDefinition = { ...base, chapters: base.chapters.map((chapter) => ({ ...chapter,
+    stages: chapter.stages.map((stage) => ({ ...stage, steps: stage.steps.map((step) => step.id === 'escape.left'
+      ? { ...step, routes: [
+        { id: 'escape.left-escaped', when: (context) => context.method === 'escaped', target: { kind: 'step', id: 'escape.right' } },
+        { id: 'escape.left-end', target: { kind: 'end' } },
+      ] }
+      : step) })) })) };
+  const { campaign, send, finish } = setup(withMethodRoute);
+  expect((await send('activity.start', { nodeId: 'escape.entry' })).ok).toBe(true);
+  expect((await finish('escaped')).ok).toBe(false);
+  expect((await finish('completed')).ok).toBe(true);
+  expect((await send('activity.start', { nodeId: 'escape.left' })).ok).toBe(true);
+  expect((await finish('escaped')).ok).toBe(true);
+  expect(campaign.view().resolutions.at(-1)).toEqual({ stepId: 'escape.left', method: 'escaped' });
+  expect(campaign.view()).toMatchObject({ phase: 'ready', availableStepId: 'escape.right' });
+  const restored = createCampaign(withMethodRoute, references, { instanceId: 'run1', checkpoint: campaign.checkpoint() });
+  expect(restored.ok).toBe(true);
+});

@@ -16,7 +16,7 @@ export const STATUS_LABELS: Readonly<Record<NodeStatus, string>> = {
   resolved: 'Resolved', skipped: 'Skipped', failed: 'Failed',
 };
 export const METHOD_LABELS: Readonly<Record<ActivityMethod, string>> = {
-  completed: 'Completed', victory: 'Victory', defeat: 'Defeat', negotiated: 'Negotiated',
+  completed: 'Completed', victory: 'Victory', defeat: 'Defeat', negotiated: 'Negotiated', escaped: 'Escaped',
 };
 
 export interface MapNode {

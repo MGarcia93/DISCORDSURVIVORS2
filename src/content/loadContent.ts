@@ -1,6 +1,6 @@
 import type {
   AbilityTarget, ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition,
-  EnemyActionRule, EnemyTargetPolicy, Result, TacticalAbilityDefinition, TacticalCell,
+  EnemyActionRule, EnemyTargetPolicy, EscapeDefinition, Result, TacticalAbilityDefinition, TacticalCell,
 } from './types.js';
 
 class InvalidContent extends Error {
@@ -169,6 +169,15 @@ function combatant(value: unknown, path: string, version: 1 | 2): CombatantDefin
   });
 }
 
+function escapeRule(value: unknown, path: string, combatants: readonly CombatantDefinition[], combatantsPath: string): EscapeDefinition {
+  const row = record(value, path, ['combatantId', 'afterTurns']);
+  const combatantId = id(row.combatantId, `${path}.combatantId`);
+  if (!combatants.some((entry) => entry.id === combatantId && entry.side === 'enemy')) {
+    fail(`${path}.combatantId`, `${combatantsPath} must contain that enemy combatant`);
+  }
+  return Object.freeze({ combatantId, afterTurns: integer(row.afterTurns, `${path}.afterTurns`, 1, 999) });
+}
+
 function decode(value: unknown): Content {
   const root = record(value, '', ['schemaVersion', 'abilities', 'actors', 'encounters']);
   if (root.schemaVersion !== 1 && root.schemaVersion !== 2) fail('schemaVersion', 'Only content schema versions 1 and 2 are supported');
@@ -204,7 +213,7 @@ function decode(value: unknown): Content {
   }));
   const actorIds = new Set(actors.map((row) => row.id));
   const encounters = list(root.encounters, 'encounters', (value, path) => {
-    const row = record(value, path, ['id', 'combatants']);
+    const row = record(value, path, ['id', 'combatants', ...(version === 2 ? ['escape'] : [])]);
     const combatants = list(row.combatants, `${path}.combatants`, (value, unitPath) => combatant(value, unitPath, version));
     unique(combatants.map((entry) => entry.id), (index) => `${path}.combatants[${index}].id`);
     unique(combatants.map((entry) => `${entry.side}:${entry.position}`), (index) => `${path}.combatants[${index}].position`);
@@ -220,7 +229,8 @@ function decode(value: unknown): Content {
     if (!combatants.some((entry) => entry.side === 'ally') || !combatants.some((entry) => entry.side === 'enemy')) {
       fail(`${path}.combatants`, 'An encounter requires both sides');
     }
-    return Object.freeze({ id: id(row.id, `${path}.id`), combatants });
+    const escape = Object.hasOwn(row, 'escape') ? escapeRule(row.escape, `${path}.escape`, combatants, `${path}.combatants`) : undefined;
+    return Object.freeze({ id: id(row.id, `${path}.id`), combatants, ...(escape ? { escape } : {}) });
   });
   unique(encounters.map((row) => row.id), (index) => `encounters[${index}].id`);
   return Object.freeze({ schemaVersion: version, abilities, actors, encounters });

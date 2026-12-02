@@ -21,6 +21,21 @@ Import from `src/combat/tacticalTurn.ts`:
 - Dead/downed units remain in the board. All occupied cells are traversable but invalid movement destinations, including dead units as confirmed by the user.
 - Starting a turn is separate from loading. Loading never schedules, rolls, heals, ticks conditions or refreshes movement.
 
+## Escape objective
+
+When the encounter declares `escape`, the session carries an `escape` clock (`null` without the rule):
+`combatantId`, `afterTurns`, `turnsElapsed`, `blocked` and `fired`.
+
+- The clock advances once per completed turn, wherever a turn ends (`endTacticalTurn` or an automatic
+  end inside `finishTacticalCommand`).
+- It fires when `turnsElapsed` reaches `afterTurns`, the rule is not blocked and the escapee is alive.
+  A blocked clock stops at its limit and never fires retroactively; a dead escapee never fires.
+- A fired escape is terminal: `tacticalOutcome` returns `escaped`, further commands are rejected, and
+  the battle setup supplies `escapeBlocked` from campaign state. Downed allies still die at closure;
+  the escaped enemy is never marked dead.
+- The serialized session validates the clock against the encounter declaration and rejects malformed
+  values (unknown combatant, wrong limit, out-of-range progress, inconsistent fired flag).
+
 ## Ability execution
 
 Abilities require explicit W4 `tactical` metadata. Area offsets and factions come from data; no canonical kits are invented.

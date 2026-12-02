@@ -40,6 +40,8 @@ describe('independent S16/T15 routing probes', () => {
     expect(resultMessage('completed', 'victory').title).toBe('Campaign complete');
     expect(resultMessage('completed', null).title).toBe('Campaign complete');
     expect(resultMessage('ready', 'victory').title).toBe('Victory');
+    expect(resultMessage('ready', 'escaped').title).toBe('Escaped');
+    expect(resultMessage('completed', 'escaped').title).toBe('Campaign complete');
     expect(resultMessage('ready', 'ongoing').title).toBe('Result');
     expect(resultMessage('ready', null).title).toBe('Result');
   });

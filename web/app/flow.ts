@@ -11,7 +11,7 @@ export function activityScreen(kind: StepDefinition['type']): ActivityScreenKind
   return null;
 }
 
-export type BattleOutcome = 'victory' | 'defeat' | 'ongoing' | null;
+export type BattleOutcome = 'victory' | 'defeat' | 'escaped' | 'ongoing' | null;
 
 export interface ResultMessage {
   readonly title: string;
@@ -24,5 +24,6 @@ export function resultMessage(phase: CampaignView['phase'], outcome: BattleOutco
   }
   if (phase === 'completed') return { title: 'Campaign complete', detail: 'The fixture campaign is finished.' };
   if (outcome === 'victory') return { title: 'Victory', detail: 'Return to the map to continue.' };
+  if (outcome === 'escaped') return { title: 'Escaped', detail: 'The enemy got away — return to the map to continue.' };
   return { title: 'Result', detail: 'Return to the map.' };
 }

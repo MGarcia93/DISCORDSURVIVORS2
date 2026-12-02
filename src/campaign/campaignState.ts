@@ -1,10 +1,10 @@
 import { validateCampaignDefinition } from './campaignDefinition.js';
 import { validateCampaignCheckpoint } from './campaignCheckpoint.js';
 import type { CampaignCheckpoint } from './campaignCheckpoint.js';
-import type { CampaignReferences, CampaignRouteContext, CampaignScalar, StepDefinition } from './campaignDefinition.js';
+import type { ActivityMethod, CampaignReferences, CampaignRouteContext, CampaignScalar, StepDefinition } from './campaignDefinition.js';
 import type { CommandHandler, FactDraft, PreparedTransition, Rejection } from '../application/events/dispatcher.js';
 
-export type ActivityMethod = 'completed' | 'victory' | 'defeat' | 'negotiated';
+export type { ActivityMethod } from './campaignDefinition.js';
 export interface CampaignDeath { readonly memberId: string; readonly sheetId: string; readonly encounterId?: string }
 export interface CampaignActivity {
   readonly id: string; readonly nodeId: string; readonly kind: StepDefinition['type']; readonly definitionId: string;
@@ -170,7 +170,7 @@ export function createCampaign(input: unknown, references: CampaignReferences, o
     const activity = state.activeActivity;
     if (state.phase !== 'active' || !activity || activity.id !== request.activityInstanceId) return reject('stale-target', 'Activity is not current');
     const combat = activity.kind === 'combat' || activity.kind === 'boss';
-    if (!(combat ? ['victory', 'defeat', 'negotiated'] : ['completed']).includes(request.method)) {
+    if (!(combat ? ['victory', 'defeat', 'negotiated', 'escaped'] : ['completed']).includes(request.method)) {
       return reject('ineligible', 'Result does not match the activity capability');
     }
     if (Object.hasOwn(request, 'deaths') && (!combat || !Array.isArray(request.deaths))) return reject('invalid-command', 'Expected confirmed combat deaths');
@@ -199,7 +199,8 @@ export function createCampaign(input: unknown, references: CampaignReferences, o
         pendingDialogue: { reason: 'defeat', activityInstanceId: activity.id } }, facts);
     }
     let targetId: string | null = null;
-    const context: CampaignRouteContext = seal({ flags: state.flags, choices: state.choices, deadSheetIds: deaths.map((death) => death.sheetId) });
+    const context: CampaignRouteContext = seal({ flags: state.flags, choices: state.choices,
+      deadSheetIds: deaths.map((death) => death.sheetId), method: request.method });
     try {
       for (const route of entries.get(activity.nodeId)!.step.routes) {
         const matches: unknown = route.when ? route.when(context) : true;

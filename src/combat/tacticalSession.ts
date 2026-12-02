@@ -1,4 +1,5 @@
 import type { ConditionResult } from './conditionCombat.js';
+import type { EscapeState } from './escape.js';
 import { exportTacticalCombatSnapshot, importTacticalCombatSnapshot, type TacticalCombatSnapshot } from './tacticalSnapshot.js';
 import { tileAt, type Cell } from './board.js';
 
@@ -22,6 +23,8 @@ export interface TacticalSession {
   readonly inventory: readonly InventoryEntry[];
   readonly searches: readonly SearchPoint[];
   readonly checks: readonly InspectionCheck[];
+  /** Optional escape objective clock; null when the encounter declares no escape rule. */
+  readonly escape: EscapeState | null;
 }
 
 class SessionFailure extends Error {
@@ -57,7 +60,7 @@ function unique(values: readonly string[], path: string): void {
   if (new Set(values).size !== values.length) fail(path, 'Duplicate identity');
 }
 function decode(value: unknown): TacticalSession {
-  const root = record(value, '$', ['schemaVersion', 'snapshot', 'allowances', 'potions', 'inventory', 'searches', 'checks']);
+  const root = record(value, '$', ['schemaVersion', 'snapshot', 'allowances', 'potions', 'inventory', 'searches', 'checks', 'escape']);
   if (root.schemaVersion !== 1) fail('schemaVersion', 'Only tactical session version 1 is supported');
   const encoded = exportTacticalCombatSnapshot(root.snapshot as TacticalCombatSnapshot);
   if (!encoded.ok) throw new SessionFailure(`snapshot.${encoded.error.path}`, encoded.error.message, encoded.error.code);
@@ -110,7 +113,27 @@ function decode(value: unknown): TacticalSession {
       modifier: integer(row.modifier, `${path}.modifier`, Number.MIN_SAFE_INTEGER + 20, Number.MAX_SAFE_INTEGER - 20) });
   });
   unique(checks.map((entry) => JSON.stringify([entry.unitId, entry.statistic])), 'checks');
-  return Object.freeze({ schemaVersion: 1, snapshot, allowances, potions, inventory, searches, checks });
+  const declared = snapshot.content.encounters.find((entry) => entry.id === snapshot.combat.encounter.encounterId)?.escape;
+  let escape: EscapeState | null = null;
+  if (root.escape !== null) {
+    const row = record(root.escape, 'escape', ['combatantId', 'afterTurns', 'turnsElapsed', 'blocked', 'fired']);
+    const combatantId = text(row.combatantId, 'escape.combatantId');
+    const afterTurns = integer(row.afterTurns, 'escape.afterTurns', 1, 999);
+    const turnsElapsed = integer(row.turnsElapsed, 'escape.turnsElapsed', 0, afterTurns);
+    const blocked = boolean(row.blocked, 'escape.blocked');
+    const fired = boolean(row.fired, 'escape.fired');
+    if (!declared || declared.combatantId !== combatantId || declared.afterTurns !== afterTurns) {
+      fail('escape', 'Escape clock does not match the encounter declaration');
+    }
+    const escapee = snapshot.combat.encounter.combatants.find((actor) => actor.id === combatantId);
+    if (!escapee || escapee.side !== 'enemy') fail('escape.combatantId', 'Escape clock requires that enemy combatant');
+    if (fired && (blocked || turnsElapsed < afterTurns || escapee.status !== 'alive')) {
+      fail('escape.fired', 'A fired escape requires an unblocked living escapee at the turn limit');
+    }
+    if (!fired && !blocked && turnsElapsed >= afterTurns) fail('escape.fired', 'A reached unblocked limit must have fired');
+    escape = Object.freeze({ combatantId, afterTurns, turnsElapsed, blocked, fired });
+  }
+  return Object.freeze({ schemaVersion: 1, snapshot, allowances, potions, inventory, searches, checks, escape });
 }
 function attempt<T>(work: () => T): ConditionResult<T> {
   try { return { ok: true, value: work() }; }

@@ -81,3 +81,9 @@ Feedback: floating d20 result per affected unit, combat log, HP list and turn/mo
 
 The browser test asserts domain outcomes (movement spent, damage logged, acting side) rather than
 pixels, so it survives visual iteration.
+
+## Terminal banner
+
+Victory, defeat and escaped outcomes share `battleOutcomeText`: `Victory` / `The enemies are down.`,
+`Defeat` / `The party has fallen.`, `Escaped` / `The enemy got away.`. The campaign result screen labels
+an escaped combat `Escaped` and returns to the map; it is not a defeat.

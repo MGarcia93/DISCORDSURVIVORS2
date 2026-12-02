@@ -11,7 +11,7 @@ import { beginTacticalTurn, endTacticalTurn, moveTacticalUnit, confirmTacticalAb
 import { useTacticalPotion, inspectTacticalLocation } from '../combat/interaction.js';
 import { chooseEnemyPlan, executeEnemyPlan, type TacticalAiProfile } from '../combat/planEnemyTurn.js';
 import { createTacticalSession, type TacticalSession } from '../combat/tacticalSession.js';
-import { combatOutcome } from '../combat/outcome.js';
+import { tacticalOutcome } from '../combat/escape.js';
 import { BattleFacts } from './battleFacts.js';
 import type { BattleFact } from './battleFacts.js';
 import type { ContentAbilityExecution } from '../combat/useContentAbility.js';
@@ -22,7 +22,7 @@ export interface TacticalBattleView {
   /** Projection for consumers that only know the legacy snapshot (dialogue, carry, tests). */
   readonly snapshot: CombatSnapshot;
   readonly phase: 'player' | 'finished' | 'blocked';
-  readonly outcome: 'ongoing' | 'victory' | 'defeat';
+  readonly outcome: 'ongoing' | 'victory' | 'defeat' | 'escaped';
   readonly events: readonly string[];
   readonly error: string | null;
 }
@@ -55,11 +55,10 @@ function view(session: TacticalSession, phase: TacticalBattleView['phase'], outc
 }
 
 function finishedView(session: TacticalSession, events: readonly string[]): TacticalBattleView {
-  const outcome = combatOutcome(session.snapshot.combat.encounter);
-  const value = outcome.ok ? outcome.value.outcome : 'ongoing';
+  const outcome = tacticalOutcome(session.escape, session.snapshot.combat.encounter);
+  const value = outcome.ok ? outcome.value : 'ongoing';
   return view(session, value === 'ongoing' ? 'blocked' : 'finished',
-    value === 'ongoing' ? 'ongoing' : value, events,
-    outcome.ok ? null : outcome.error.message);
+    value, events, outcome.ok ? null : outcome.error.message);
 }
 
 /** Start the encounter and settle automatic turns until a player turn or a terminal result. */
@@ -72,11 +71,11 @@ export function openTacticalBattle(input: TacticalSession, profile: TacticalAiPr
 function settle(start: TacticalSession, profile: TacticalAiProfile, trace: BattleFacts, events: string[]): TacticalBattleView {
   let session = start;
   for (let guard = 0; guard < 400; guard++) {
-    const outcome = combatOutcome(session.snapshot.combat.encounter);
+    const outcome = tacticalOutcome(session.escape, session.snapshot.combat.encounter);
     if (!outcome.ok) return view(session, 'blocked', 'ongoing', events, outcome.error.message);
-    if (outcome.value.outcome !== 'ongoing') {
-      trace.add({ type: 'encounter.completed', outcome: outcome.value.outcome });
-      events.push(`Outcome: ${outcome.value.outcome}`);
+    if (outcome.value !== 'ongoing') {
+      trace.add({ type: 'encounter.completed', outcome: outcome.value });
+      events.push(`Outcome: ${outcome.value}`);
       return finishedView(session, events);
     }
     if (!session.snapshot.combat.turn) {

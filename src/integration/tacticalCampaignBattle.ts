@@ -11,7 +11,8 @@ import { createAbilityUses, contentAbilityLimits } from '../combat/abilityUses.j
 import { createRandomState } from '../combat/random.js';
 import { createBoard, type Cell, type TacticalBoard } from '../combat/board.js';
 import { createTacticalSession, type TacticalSession, type PotionDefinition, type SearchPoint, type InspectionCheck } from '../combat/tacticalSession.js';
-import { combatOutcome } from '../combat/outcome.js';
+import { createEscapeState } from '../combat/escape.js';
+import { tacticalOutcome } from '../combat/escape.js';
 import type { Combatant } from '../combat/createEncounter.js';
 import type { ActorBinding, RunResources } from './campaignBattle.js';
 import type { AbilityUse } from '../combat/abilityUses.js';
@@ -23,13 +24,15 @@ export interface TacticalBattleSetup {
   readonly inventory?: readonly { readonly potionId: string; readonly quantity: number }[];
   readonly searches?: readonly SearchPoint[];
   readonly checks?: readonly InspectionCheck[];
+  /** Campaign-authored escape blocker; absence means the declared escape rule is active. */
+  readonly escapeBlocked?: boolean;
 }
 export interface PreparedTacticalBattle {
   readonly session: TacticalSession;
   readonly bindings: readonly ActorBinding[];
 }
 export interface TacticalCampaignResult {
-  readonly method: 'victory' | 'defeat';
+  readonly method: 'victory' | 'defeat' | 'escaped';
   readonly deaths: readonly CampaignDeath[];
 }
 
@@ -124,6 +127,7 @@ export function prepareTacticalCampaignBattle(
     inventory: setup.inventory ?? [],
     searches: setup.searches ?? [],
     checks: setup.checks ?? [],
+    escape: createEscapeState(encounter.escape, setup.escapeBlocked ?? false),
   });
   if (!session.ok) {
     return { ok: false, error: { code: 'invalid-roster', path: 'session', message: session.error.message } };
@@ -148,13 +152,13 @@ export function carryTacticalResources(resources: RunResources, bindings: readon
 export function tacticalCampaignResult(
   session: TacticalSession, bindings: readonly ActorBinding[], encounterInstanceId: string,
 ): ConditionResult<TacticalCampaignResult> {
-  const outcome = combatOutcome(session.snapshot.combat.encounter);
+  const outcome = tacticalOutcome(session.escape, session.snapshot.combat.encounter);
   if (!outcome.ok) return outcome;
-  if (outcome.value.outcome === 'ongoing') {
+  if (outcome.value === 'ongoing') {
     return { ok: false, error: { code: 'combat-ongoing', path: 'session', message: 'Tactical battle is still ongoing' } };
   }
   return { ok: true, value: {
-    method: outcome.value.outcome,
+    method: outcome.value,
     deaths: bindings.filter((binding) => session.snapshot.combat.encounter.combatants
       .some((actor) => actor.id === binding.actorInstanceId && actor.status === 'dead'))
       .map((binding) => ({ sheetId: binding.sheetId, memberId: binding.memberId, encounterId: encounterInstanceId })),

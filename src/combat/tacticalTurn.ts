@@ -1,5 +1,5 @@
 import { beginCombatTurn, endCombatTurn, type ConditionCombat, type ConditionResult } from './conditionCombat.js';
-import { combatOutcome, finalizeCombat } from './outcome.js';
+import { advanceEscape, closeTacticalEncounter, tacticalOutcome } from './escape.js';
 import { moveUnit } from './movement.js';
 import { createTargeting, previewTarget, targetableCells, type TargetPreview } from './targeting.js';
 import { useContentAbility, type ContentAbilityExecution } from './useContentAbility.js';
@@ -13,9 +13,9 @@ export function tacticalFailure(path: string, message: string, code = 'invalid-t
 }
 /** Shared guard for movement, abilities, items and inspection. */
 export function activeTacticalActor(session: TacticalSession, needsAction: boolean): ConditionResult<Combatant> {
-  const outcome = combatOutcome(session.snapshot.combat.encounter);
+  const outcome = tacticalOutcome(session.escape, session.snapshot.combat.encounter);
   if (!outcome.ok) return outcome;
-  if (outcome.value.outcome !== 'ongoing') return tacticalFailure('combat', 'Combat is already finished');
+  if (outcome.value !== 'ongoing') return tacticalFailure('combat', 'Combat is already finished');
   const turn = session.snapshot.combat.turn;
   const actor = session.snapshot.combat.encounter.combatants.find((actor) => actor.id === turn?.actorId);
   if (!turn || !actor || !session.snapshot.movement) return tacticalFailure('turn', 'Expected an active tactical turn');
@@ -26,25 +26,42 @@ export function activeTacticalActor(session: TacticalSession, needsAction: boole
   return { ok: true, value: actor };
 }
 
+/** Close the active turn and advance the escape clock exactly once per completed turn. */
+function closeTurn(session: TacticalSession): ConditionResult<TacticalSession> {
+  const ended = endCombatTurn(session.snapshot.combat);
+  if (!ended.ok) return ended;
+  return { ok: true, value: { ...session, escape: advanceEscape(session.escape, ended.value.encounter),
+    snapshot: { ...session.snapshot, combat: ended.value, movement: null } } };
+}
+
+function closeEncounter(session: TacticalSession): ConditionResult<TacticalSession> {
+  const closed = closeTacticalEncounter(session.escape, session.snapshot.combat.encounter);
+  if (!closed.ok) return closed;
+  return { ok: true, value: { ...session, snapshot: { ...session.snapshot,
+    combat: { ...session.snapshot.combat, encounter: closed.value } } } };
+}
+
 /** Publish once, with terminal/incapacitated cleanup separate from the normal two-resource auto-end. */
 export function finishTacticalCommand(session: TacticalSession): ConditionResult<TacticalSession> {
-  let snapshot = session.snapshot;
-  const outcome = combatOutcome(snapshot.combat.encounter);
+  let state = session;
+  let outcome = tacticalOutcome(state.escape, state.snapshot.combat.encounter);
   if (!outcome.ok) return outcome;
-  if (outcome.value.outcome !== 'ongoing') {
-    const finalized = finalizeCombat(snapshot.combat.encounter);
-    if (!finalized.ok) return finalized;
-    snapshot = { ...snapshot, combat: { ...snapshot.combat, encounter: finalized.value.encounter } };
-  }
-  const turn = snapshot.combat.turn;
-  const actor = snapshot.combat.encounter.combatants.find((actor) => actor.id === turn?.actorId);
-  const blocked = actor?.status !== 'alive' || snapshot.combat.conditions.some((condition) => condition.actorId === actor?.id && condition.type === 'stunned');
-  if (turn && (outcome.value.outcome !== 'ongoing' || blocked || (turn.acted && snapshot.movement?.remaining === 0))) {
-    const ended = endCombatTurn(snapshot.combat);
+  const turn = state.snapshot.combat.turn;
+  const actor = state.snapshot.combat.encounter.combatants.find((entry) => entry.id === turn?.actorId);
+  const blocked = actor?.status !== 'alive' || state.snapshot.combat.conditions.some((condition) => condition.actorId === actor?.id && condition.type === 'stunned');
+  if (turn && (outcome.value !== 'ongoing' || blocked || (turn.acted && state.snapshot.movement?.remaining === 0))) {
+    const ended = closeTurn(state);
     if (!ended.ok) return ended;
-    snapshot = { ...snapshot, combat: ended.value, movement: null };
+    state = ended.value;
+    outcome = tacticalOutcome(state.escape, state.snapshot.combat.encounter);
+    if (!outcome.ok) return outcome;
   }
-  return createTacticalSession({ ...session, snapshot });
+  if (outcome.value !== 'ongoing') {
+    const closed = closeEncounter(state);
+    if (!closed.ok) return closed;
+    state = closed.value;
+  }
+  return createTacticalSession(state);
 }
 
 export function beginTacticalTurn(input: TacticalSession): ConditionResult<TacticalSession> {
@@ -52,9 +69,9 @@ export function beginTacticalTurn(input: TacticalSession): ConditionResult<Tacti
   if (!checked.ok) return checked;
   const session = checked.value;
   if (session.snapshot.combat.turn) return tacticalFailure('turn', 'Finish the current turn first');
-  const outcome = combatOutcome(session.snapshot.combat.encounter);
+  const outcome = tacticalOutcome(session.escape, session.snapshot.combat.encounter);
   if (!outcome.ok) return outcome;
-  if (outcome.value.outcome !== 'ongoing') return tacticalFailure('combat', 'Combat is already finished');
+  if (outcome.value !== 'ongoing') return tacticalFailure('combat', 'Combat is already finished');
   const started = beginCombatTurn(session.snapshot.combat);
   if (!started.ok) return started;
   const unitId = started.value.turn!.actorId;
@@ -66,9 +83,9 @@ export function beginTacticalTurn(input: TacticalSession): ConditionResult<Tacti
 export function endTacticalTurn(input: TacticalSession): ConditionResult<TacticalSession> {
   const checked = createTacticalSession(input);
   if (!checked.ok) return checked;
-  const ended = endCombatTurn(checked.value.snapshot.combat);
+  const ended = closeTurn(checked.value);
   if (!ended.ok) return ended;
-  return finishTacticalCommand({ ...checked.value, snapshot: { ...checked.value.snapshot, combat: ended.value, movement: null } });
+  return finishTacticalCommand(ended.value);
 }
 
 export function moveTacticalUnit(input: TacticalSession, destination: Cell): ConditionResult<TacticalSession> {

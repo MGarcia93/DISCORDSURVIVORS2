@@ -11,7 +11,7 @@ import { combatOutcome } from '../src/combat/outcome.js';
 import { createTacticalSession } from '../src/combat/tacticalSession.js';
 import { DEFAULT_TACTICAL_AI_PROFILE } from '../src/combat/planEnemyTurn.js';
 
-const content = (overrides: { bruteHp?: number } = {}): Content => {
+const content = (overrides: { bruteHp?: number; escape?: unknown } = {}): Content => {
   const source = {
     schemaVersion: 2,
     abilities: [
@@ -31,7 +31,7 @@ const content = (overrides: { bruteHp?: number } = {}): Content => {
         abilityIds: ['claw'], movement: { allowance: 3, maxStep: 1 },
         ai: [{ abilityId: 'claw', rating: 5, condition: { type: 'always' }, target: { type: 'random-opponent' } }] },
     ],
-    encounters: [{ id: 'fight', combatants: [
+    encounters: [{ id: 'fight', ...(overrides.escape ? { escape: overrides.escape } : {}), combatants: [
       { id: 'hero', actorId: 'hero', side: 'ally', position: 0, cell: { x: 0, y: 3 }, elevation: 0 },
       { id: 'scout', actorId: 'scout', side: 'ally', position: 1, cell: { x: 1, y: 3 }, elevation: 0 },
       { id: 'brute', actorId: 'brute', side: 'enemy', position: 0, cell: { x: 4, y: 0 }, elevation: 0 },
@@ -158,5 +158,27 @@ describe('tactical campaign bridge', () => {
     raw.snapshot.combat.timeline.actors = raw.snapshot.combat.timeline.actors.filter((actor: { id: string }) => actor.id !== 'scout');
     const downed = value(createTacticalSession(raw));
     expect(() => carryTacticalResources(resources(), bindings, downed)).toThrow(/unclosed downed/);
+  });
+
+  it('reports an escaped encounter as its own method without killing the escapee', () => {
+    const prepared = value(prepareTacticalCampaignBattle(content({ escape: { combatantId: 'brute', afterTurns: 1 } }),
+      'fight', 7, bindings, resources(), [], { terrain }));
+    expect(prepared.session.escape).toMatchObject({ combatantId: 'brute', afterTurns: 1, blocked: false, fired: false });
+    let session = value(beginTacticalTurn(prepared.session));
+    session = value(endTacticalTurn(session));
+    expect(session.escape?.fired).toBe(true);
+    const result = value(tacticalCampaignResult(session, bindings, 'fight.encounter'));
+    expect(result.method).toBe('escaped');
+    expect(result.deaths).toEqual([]);
+    expect(session.snapshot.combat.encounter.combatants.find((actor) => actor.id === 'brute')?.status).toBe('alive');
+  });
+
+  it('honours a blocked escape and keeps the encounter running', () => {
+    const prepared = value(prepareTacticalCampaignBattle(content({ escape: { combatantId: 'brute', afterTurns: 1 } }),
+      'fight', 7, bindings, resources(), [], { terrain, escapeBlocked: true }));
+    let session = value(beginTacticalTurn(prepared.session));
+    session = value(endTacticalTurn(session));
+    expect(session.escape).toMatchObject({ turnsElapsed: 1, blocked: true, fired: false });
+    expect(tacticalCampaignResult(session, bindings, 'fight.encounter')).toMatchObject({ ok: false });
   });
 });

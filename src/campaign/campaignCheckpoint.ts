@@ -43,7 +43,7 @@ export function validateCampaignCheckpoint(input: unknown, definition: CampaignD
       const resolution = v.resolutions[i];
       const entry = entries.get(current)!;
       if (!record(resolution) || !same(Object.keys(resolution).sort(), ['method', 'stepId']) || resolution.stepId !== current
-        || !entry || !(['combat', 'boss'].includes(entry.step.type) ? ['victory', 'negotiated'] : ['completed']).includes(resolution.method)) return null;
+        || !entry || !(['combat', 'boss'].includes(entry.step.type) ? ['victory', 'negotiated', 'escaped'] : ['completed']).includes(resolution.method)) return null;
       if (!entered.includes(entry.stage)) entered.push(entry.stage);
       const target = i + 1 < v.resolutions.length ? v.resolutions[i + 1]?.stepId
         : v.phase === 'completed' ? null : v.currentStepId;
