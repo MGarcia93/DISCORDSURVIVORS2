@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "c1.cragmaw-reinforcements",
+  "tileset": "forest",
+  "legend": {
+    ".": { "material": "grass", "elevation": 0, "blocked": false, "blocksSight": false },
+    "=": { "material": "dirt", "elevation": 0, "blocked": false, "blocksSight": false },
+    "T": { "material": "grass", "elevation": 0, "blocked": true, "blocksSight": true, "prop": "tree_big_02" },
+    "R": { "material": "grass", "elevation": 0, "blocked": true, "blocksSight": false, "prop": "rock_cluster_01" }
+  },
+  "rows": [
+    "T.....T......T....T.",
+    "....T..........T....",
+    "........===.........",
+    "..R....=====....R...",
+    ".....=======........",
+    "...===========..T...",
+    "====================",
+    "====================",
+    "...====R======......",
+    ".T...=======..R.....",
+    "...R...=====........",
+    "........===.....T...",
+    "....T.........T.....",
+    "T......T..........T."
+  ]
+}

@@ -16,7 +16,7 @@ import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
 import { createAppShell } from './shell.js';
 import { openMenuScreen } from './menuScreen.js';
-import { shellFixtures as appFixtures } from './fixtures.js';
+import { shellFixtures as appFixtures, resolveFixtureTactical } from './fixtures.js';
 import type { AppFixture } from './fixtures.js';
 import { activityScreen, resultMessage } from './flow.js';
 import { decodeCampaignSnapshot, encodeCampaignSnapshot } from '../../src/persistence/campaignSnapshot.js';
@@ -97,11 +97,9 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   const resources = restored ? { ok: true as const, value: restored.snapshot.resources }
     : initializeRunResources(content, encounterId, BINDINGS);
   if (!resources.ok) throw new Error(resources.error.message);
-  const tactical = fixture.tactical;
   const controller = createEncounterController({ campaign: created.value, resources: resources.value,
     roster: () => ({ content, seed: 2, bindings: BINDINGS }), rests: fixture.rests ?? new Set<string>(),
-    tactical: (activity: { readonly definitionId: string }) =>
-      activity.definitionId === encounterId ? { setup: tactical.setup, profile: tactical.profile } : undefined });
+    tactical: (activity: { readonly definitionId: string }) => resolveFixtureTactical(fixture, activity.definitionId) });
   const dispatcher = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: `shell-${generation}`,
     streamId: `shell-stream-${generation}`, onSubscriberError: () => {} });
   dispatcher.registerHandler('activity.start', controller.startHandler);
@@ -465,12 +463,14 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       return;
     }
     if (battle.phase === 'finished') { active.dialogue?.consumer.end(); autosave(active); scheduleResult(gen); return; }
+    const presentation = resolveFixtureTactical(active.fixture, battle.snapshot.combat.encounter.encounterId);
+    if (!presentation) { shell.setMessage('This encounter has no tactical map'); return; }
     battleHost.dataset.active = 'true';
     battleHost.classList.add('is-tactical');
     const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
       submit: (command) => submitTactical(active, gen, command),
-      theme: active.fixture.tactical.theme, props: active.fixture.tactical.props, road: active.fixture.tactical.road,
-      appearance: active.fixture.tactical.appearance });
+      theme: presentation.theme, props: presentation.props, road: presentation.road,
+      appearance: presentation.appearance });
     tacticalScreen = tactical;
     // Mount on the battle host: docking inside the scrollable, click-through party panel clipped
     // the comment card and made its controls unreachable.

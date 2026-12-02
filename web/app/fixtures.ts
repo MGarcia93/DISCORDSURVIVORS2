@@ -22,6 +22,7 @@ import {
 import type { BoardProp } from '../tactical/themes.js';
 import type { BoardAppearance } from '../tactical/tileset.js';
 import { FOREST_PACK } from '../tactical/environments.js';
+import { storyBattleContent, storyBattleSetups } from './storyBattles.js';
 
 /** Every campaign fixture resolves combat on the tactical board with the same v2 content. */
 const tacticalCampaign = {
@@ -51,6 +52,14 @@ export interface AppFixture {
   readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile;
     readonly theme?: 'stone' | 'forest'; readonly props?: readonly BoardProp[];
     readonly road?: readonly { readonly x: number; readonly y: number }[]; readonly appearance?: BoardAppearance };
+  readonly tacticalEncounters?: Readonly<Record<string, AppFixture['tactical']>>;
+}
+
+/** Explicit per-encounter bindings take precedence; legacy fixtures keep their single setup. */
+export function resolveFixtureTactical(fixture: AppFixture, encounterId: string): AppFixture['tactical'] | undefined {
+  if (fixture.tacticalEncounters) return Object.hasOwn(fixture.tacticalEncounters, encounterId)
+    ? fixture.tacticalEncounters[encounterId] : undefined;
+  return encounterId === (fixture.encounterId ?? 'test-4v2') ? fixture.tactical : undefined;
 }
 
 interface FixtureText {
@@ -164,7 +173,10 @@ export const firstStageFixture: AppFixture = {
   rests: firstStageReferences.rests, notice: firstStageNotice,
   unavailableSteps: { [firstStageBoundary]: firstStageBoundaryMessage },
   firstDeath: { id: 'global.first-death', load: loadFirstDeathScene },
-  ...tacticalCampaign,
+  content: storyBattleContent,
+  encounterId: 'c1-s1-ambush',
+  tactical: storyBattleSetups['c1-s1-ambush']!,
+  tacticalEncounters: storyBattleSetups,
 };
 
 /** Content schema v2: the same campaign circuit resolved on the tactical board. */
