@@ -580,9 +580,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const delay = start + index * anim(70);
         const sheetId = kind === 'bolt' && ability?.sprite && abilitySprites.has(ability.sprite.sheet)
           ? ability.sprite.sheet : undefined;
-        if (showVfx) vfx.push({ kind: sheetId ? 'sheet' : kind, ...(sheetId ? { sheetId } : {}),
-          from: kind === 'bolt' || sheetId ? from : null, to: targetPoint, start: delay,
-          duration: sheetId ? anim(900) : anim(kind === 'burst' ? 680 : 460), color });
+        if (showVfx) {
+          vfx.push({ kind: sheetId ? 'sheet' : kind, ...(sheetId ? { sheetId } : {}),
+            from: kind === 'bolt' || sheetId ? from : null, to: targetPoint, start: delay,
+            duration: sheetId ? anim(900) : anim(kind === 'burst' ? 680 : 460), color });
+        }
         entry.attacks.forEach((attack, attackIndex) => {
           const at = delay + anim(120) + attackIndex * anim(110);
           if (showHits && attack.hit) hits.push({ unitId: entry.targetId,
