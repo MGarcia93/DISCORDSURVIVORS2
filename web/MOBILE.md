@@ -7,7 +7,10 @@ characters, and artwork are unchanged.
 ## Playing
 
 1. Open the game in landscape. In portrait, a rotation notice blocks controls
-   without replacing the screen or resetting the run.
+   without replacing the screen or resetting the run. Choose **Play rotated** to
+   play anyway when the device rotation is locked: the landscape frame turns to
+   fill the portrait screen, and touch input follows the rotation. Turning the
+   device back to landscape restores the normal view.
 2. Start a fixture or load a slot. On mobile, that gesture requests fullscreen,
    then attempts landscape lock. Unsupported or denied APIs do not block play;
    the viewport uses `100dvh` instead.

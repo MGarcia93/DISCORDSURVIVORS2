@@ -85,3 +85,38 @@ test.describe('portable frame', () => {
     await expect(page.locator('#vitals li').filter({ hasText: 'Arquera' })).toHaveAttribute('data-cell', '2,5');
   });
 });
+
+test.describe('portrait fallback', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('the notice offers rotated play, and touch still selects the visible tile', async ({ page }) => {
+    await page.goto('/tactical-battle.html');
+    const notice = page.getByTestId('rotate-device');
+    await expect(notice).toBeVisible();
+    await expect(page.locator('.game-frame')).toHaveAttribute('inert', '');
+    await expect(notice).toContainText('Rotate your device');
+    await page.getByTestId('rotate-play').tap();
+    await expect(notice).toBeHidden();
+    await expect(page.locator('.game-frame')).toHaveAttribute('data-rotated', 'true');
+    const geometry = await page.locator('.game-frame').evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      return { width: box.width, height: box.height, x: box.x, y: box.y,
+        scrollX: document.documentElement.scrollWidth - innerWidth,
+        scrollY: document.documentElement.scrollHeight - innerHeight };
+    });
+    // The landscape frame (1280×720) turns to fill a 390-wide portrait screen.
+    expect(geometry.width).toBeCloseTo(390, 0);
+    expect(geometry.height).toBeCloseTo(390 * (1280 / 720), 0);
+    expect(geometry.x).toBeCloseTo(0, 0);
+    expect(geometry.y).toBeGreaterThan(50);
+    expect(geometry.scrollX).toBeLessThanOrEqual(0);
+    expect(geometry.scrollY).toBeLessThanOrEqual(0);
+    await page.getByRole('button', { name: /^Move/ }).tap();
+    const point = await page.evaluate(() => (window as any).__tacticalClientPoint({ x: 2, y: 5 }));
+    await page.touchscreen.tap(point.x, point.y);
+    await expect(page.locator('#turn')).toHaveText('Arquera · move 4/5 · action ready');
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('.game-frame')).toHaveAttribute('data-rotated', 'false');
+    await expect(notice).toBeHidden();
+  });
+});

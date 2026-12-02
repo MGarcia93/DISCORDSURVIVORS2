@@ -21,6 +21,7 @@ import { BOARD_THEMES, type BoardProp, type BoardThemeName } from './themes.js';
 import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
+import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
 import './screen.css';
 import { planSurface, planWalls, spritePlacement, tileHash, validateAtlas } from './tileset.js';
 import type { AtlasFrame, BoardAppearance, TerrainCell } from './tileset.js';
@@ -392,15 +393,26 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       .map((tile) => tile.cell);
   }
   function cellFromEvent(event: PointerEvent | MouseEvent): Cell | null {
-    const bounds = canvas.getBoundingClientRect();
-    const point = { x: (event.clientX - bounds.left) * (VIEW_W / bounds.width),
-      y: (event.clientY - bounds.top) * (VIEW_H / bounds.height) };
+    const point = pointerPoint(event);
     const cells = sortedCells();
     for (let index = cells.length - 1; index >= 0; index--) {
       const cell = cells[index]!;
       if (pointInDiamond(point, cell)) return cell;
     }
     return null;
+  }
+
+  /** Board coordinates for a pointer, inverting the portable frame transform when it is rotated. */
+  function pointerPoint(event: { clientX: number; clientY: number }): { x: number; y: number } {
+    const box = elementBoxInFrame(canvas);
+    const framePoint = clientToFrame(event.clientX, event.clientY);
+    if (box && framePoint && box.width > 0 && box.height > 0) {
+      return { x: (framePoint.x - box.x) * (VIEW_W / box.width),
+        y: (framePoint.y - box.y) * (VIEW_H / box.height) };
+    }
+    const bounds = canvas.getBoundingClientRect();
+    return { x: (event.clientX - bounds.left) * (VIEW_W / Math.max(1, bounds.width)),
+      y: (event.clientY - bounds.top) * (VIEW_H / Math.max(1, bounds.height)) };
   }
 
   function pushLog(text: string): void {
@@ -1634,22 +1646,23 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   canvas.style.cursor = 'grab';
   canvas.addEventListener('contextmenu', (event) => { event.preventDefault(); cancelMode(); }, { signal: lifetime.signal });
   let lastPointerType = 'mouse';
-  let drag: { id: number; x: number; y: number; panX: number; panY: number; moved: boolean } | null = null;
+  let drag: { id: number; clientX: number; clientY: number; x: number; y: number; panX: number; panY: number; moved: boolean } | null = null;
   canvas.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 || !event.isPrimary) return;
     lastPointerType = event.pointerType;
     suppressClick = false;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, panX, panY, moved: false };
+    const start = pointerPoint(event);
+    drag = { id: event.pointerId, clientX: event.clientX, clientY: event.clientY, x: start.x, y: start.y, panX, panY, moved: false };
     canvas.setPointerCapture(event.pointerId);
     canvas.style.cursor = 'grabbing';
   }, { signal: lifetime.signal });
   canvas.addEventListener('pointermove', (event) => {
     if (drag) {
       if (event.pointerId !== drag.id) return;
-      const bounds = canvas.getBoundingClientRect();
-      const dx = (event.clientX - drag.x) * (VIEW_W / Math.max(1, bounds.width));
-      const dy = (event.clientY - drag.y) * (VIEW_H / Math.max(1, bounds.height));
-      if (Math.abs(event.clientX - drag.x) + Math.abs(event.clientY - drag.y) > 3) drag.moved = true;
+      const point = pointerPoint(event);
+      const dx = point.x - drag.x;
+      const dy = point.y - drag.y;
+      if (Math.abs(event.clientX - drag.clientX) + Math.abs(event.clientY - drag.clientY) > 3) drag.moved = true;
       if (drag.moved) {
         panX = drag.panX + dx;
         panY = drag.panY + dy;
@@ -1711,6 +1724,17 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const bounds = canvas.getBoundingClientRect();
     return { x: point.x * (bounds.width / VIEW_W), y: point.y * (bounds.height / VIEW_H) };
   };
+  // Client coordinates for a cell, valid even when the portable frame is rotated.
+  (window as unknown as { __tacticalClientPoint?: (cell: Cell) => { x: number; y: number } }).__tacticalClientPoint = (cell) => {
+    const point = project(cell);
+    const box = elementBoxInFrame(canvas);
+    if (box) {
+      const framePoint = frameToClient(box.x + point.x * (box.width / VIEW_W), box.y + point.y * (box.height / VIEW_H));
+      if (framePoint) return framePoint;
+    }
+    const bounds = canvas.getBoundingClientRect();
+    return { x: bounds.x + point.x * (bounds.width / VIEW_W), y: bounds.y + point.y * (bounds.height / VIEW_H) };
+  };
   // Read-only painter evidence for the browser regressions: same labels the frame painted.
   (window as unknown as { __tacticalDrawOrder?: () => readonly { label: string; depth: number }[] })
     .__tacticalDrawOrder = () => lastDrawOrder;
@@ -1748,6 +1772,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (unlockTimer !== null) clearTimeout(unlockTimer);
       if (revealTimer !== null) clearTimeout(revealTimer);
       delete (window as unknown as { __tacticalProject?: unknown }).__tacticalProject;
+      delete (window as unknown as { __tacticalClientPoint?: unknown }).__tacticalClientPoint;
       delete (window as unknown as { __tacticalDrawOrder?: unknown }).__tacticalDrawOrder;
       root.remove();
     },
