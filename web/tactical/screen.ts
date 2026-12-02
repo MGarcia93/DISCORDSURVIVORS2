@@ -92,8 +92,13 @@ const TILE_H = 64;
 const LEVEL_H = 32;
 const ORIGIN_Y = 110;
 /** Camera zoom: the board may overflow the viewport instead of shrinking into it. */
-const CAMERA_COVER = 1.2;
+const CAMERA_COVER = 1.32;
 const CAMERA_FIT_MIN = 0.55;
+/**
+ * Atlas pixel art is drawn at 1:1 so the source pixels stay crisp. This floor lifts the board
+ * slightly above 1:1 so the scene reads ~10% larger; any overflow is panned, never fitted away.
+ */
+const ATLAS_BASE_ZOOM = 1.1;
 const FIGURE_H = 160;
 const FIGURE_FEET_OFFSET = 10;
 const ENEMY_FIGURE_H = 160;
@@ -359,7 +364,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const margin = 16;
     const halfWidth = Math.max(Math.abs(minX - VIEW_W / 2), Math.abs(maxX - VIEW_W / 2));
     const halfHeight = Math.max(Math.abs(minY - VIEW_H / 2), Math.abs(maxY - VIEW_H / 2));
-    const camera = Math.max(1, Math.min(CAMERA_COVER,
+    const camera = Math.max(ATLAS_BASE_ZOOM, Math.min(CAMERA_COVER,
       (VIEW_W / 2 - margin) / Math.max(1, halfWidth),
       (VIEW_H / 2 - margin) / Math.max(1, halfHeight)));
     // Centre the content instead of shrinking it; pan absorbs any overflow.
@@ -1947,6 +1952,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const bounds = canvas.getBoundingClientRect();
     return { x: point.x * (bounds.width / VIEW_W), y: point.y * (bounds.height / VIEW_H) };
   };
+  // Read-only zoom evidence so the browser regressions can assert the base tile geometry
+  // instead of hardcoding the current camera constant.
+  (window as unknown as { __tacticalCamera?: () => number }).__tacticalCamera = () => camera;
   // Client coordinates for a cell, valid even when the portable frame is rotated.
   (window as unknown as { __tacticalClientPoint?: (cell: Cell) => { x: number; y: number } }).__tacticalClientPoint = (cell) => {
     const point = project(cell);
@@ -1995,6 +2003,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (unlockTimer !== null) clearTimeout(unlockTimer);
       if (revealTimer !== null) clearTimeout(revealTimer);
       delete (window as unknown as { __tacticalProject?: unknown }).__tacticalProject;
+      delete (window as unknown as { __tacticalCamera?: unknown }).__tacticalCamera;
       delete (window as unknown as { __tacticalClientPoint?: unknown }).__tacticalClientPoint;
       delete (window as unknown as { __tacticalDrawOrder?: unknown }).__tacticalDrawOrder;
       root.remove();

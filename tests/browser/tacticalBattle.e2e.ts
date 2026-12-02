@@ -24,7 +24,7 @@ test('projects the board at the forest tileset dimensions', async ({ page }) => 
       .find((node) => Number(node.dataset.elevation) > 0)!;
     const [x, y] = elevated.dataset.cell!.split(',').map(Number);
     const point = project({ x, y });
-    const zoom = 1.2;
+    const zoom = (window as any).__tacticalCamera() as number;
     return {
       halfWidth: (next.x - origin.x) * canvas.width / bounds.width / zoom,
       halfHeight: (next.y - origin.y) * canvas.height / bounds.height / zoom,
