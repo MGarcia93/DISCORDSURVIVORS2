@@ -194,7 +194,7 @@ function decode(value: unknown): Content {
   if (root.schemaVersion !== 1 && root.schemaVersion !== 2) fail('schemaVersion', 'Only content schema versions 1 and 2 are supported');
   const version = root.schemaVersion;
   const abilities = list(root.abilities, 'abilities', (value, path) => {
-    const row = record(value, path, ['id', 'name', 'effects', 'onHit', 'target', 'uses', 'sprite',
+    const row = record(value, path, ['id', 'name', 'description', 'effects', 'onHit', 'target', 'uses', 'sprite',
       ...(version === 2 ? ['tactical'] : [])]);
     const abilityId = id(row.id, `${path}.id`);
     const name = text(row.name, `${path}.name`);
@@ -203,12 +203,14 @@ function decode(value: unknown): Content {
     const target = Object.hasOwn(row, 'target') ? abilityTarget(row.target, `${path}.target`) : undefined;
     const uses = Object.hasOwn(row, 'uses') ? integer(row.uses, `${path}.uses`, 1, 99) : undefined;
     const tactical = Object.hasOwn(row, 'tactical') ? tacticalAbility(row.tactical, `${path}.tactical`) : undefined;
+    const description = Object.hasOwn(row, 'description') ? text(row.description, `${path}.description`) : undefined;
     if (onHit && effects.some((entry) => entry.type !== 'damage')) {
       fail(`${path}.onHit`, 'On-hit conditions require only damage effects');
     }
     return Object.freeze({
       id: abilityId,
       name,
+      ...(description === undefined ? {} : { description }),
       effects,
       ...(onHit ? { onHit } : {}),
       ...(target ? { target } : {}),

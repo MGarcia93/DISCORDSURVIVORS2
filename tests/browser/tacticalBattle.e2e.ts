@@ -75,6 +75,26 @@ test('plays a tactical turn on the real domain: move, area attack and enemy repl
   expect(errors).toEqual([]);
 });
 
+test('previews an action on hover with its authored facts and its reach', async ({ page }) => {
+  await page.goto('/tactical-battle.html');
+  await page.getByRole('button', { name: 'Action', exact: true }).click();
+  const info = page.locator('#ability-info');
+  await expect(info).toBeHidden();
+
+  const bow = page.getByRole('button', { name: /^Bow/ });
+  await bow.hover();
+  await expect(info).toBeVisible();
+  await expect(info).toContainText('Bow');
+  await expect(info).toContainText('Damage 3 · Range 5');
+  await expect(info).toContainText('Single cell · Enemies');
+  await expect(info).toContainText('Unlimited uses');
+  await expect(info).toHaveAttribute('data-cells', /^[1-9]\d*$/);
+
+  await page.getByRole('button', { name: /^Heal/ }).hover();
+  await expect(info).toContainText('Heal 5 · Range 3');
+  await expect(info).toContainText('2 uses left');
+});
+
 test('opens battle actions from the translucent side menu with nested items', async ({ page }) => {
   await page.goto('/tactical-battle.html');
   await expect(page.locator('#battle-menu')).toBeVisible();

@@ -52,6 +52,14 @@ describe('versioned combat snapshots', () => {
     expect(Object.isFrozen(first.content)).toBe(true);
     expect(Object.isFrozen(first.content.abilities[0]?.effects[0])).toBe(true);
   });
+  it('round-trips an optional ability description inside the saved content', () => {
+    const original = initial();
+    const source = { ...original.content, abilities: original.content.abilities.map((ability, index) => index === 0
+      ? { ...ability, description: 'A measured swing.' } : ability) };
+    const content = value(loadContent(JSON.stringify(source)));
+    const restored = value(importCombatSnapshot(saved({ ...original, content })));
+    expect(restored.content.abilities[0]?.description).toBe('A measured swing.');
+  });
   it('resumes identically across repeated saves with partial readiness, RNG and spent charges', () => {
     let original = next(initial());
     original = { ...original, combat: value(inflictCondition(original.combat, 'enemy-2', { type: 'poisoned', turns: 3, damage: 2 })) };

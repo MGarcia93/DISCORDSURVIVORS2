@@ -42,6 +42,15 @@ test('every hero has finite numbers, one free attack and reachable stats', () =>
   }
 });
 
+test('every hero ability declares a description for the HUD', () => {
+  const heroAbilityIds = new Set(heroes.flatMap((hero) => Object.values(hero.abilitiesByLevel).flat()));
+  for (const id of heroAbilityIds) {
+    const ability = abilities.find((entry) => entry.id === id)!;
+    expect(typeof ability.description, id).toBe('string');
+    expect(String(ability.description).trim().length, id).toBeGreaterThan(0);
+  }
+});
+
 test('ability targets, uses and sprite references stay coherent', () => {
   for (const ability of abilities) {
     const effects = ability.effects as readonly { type: string }[];

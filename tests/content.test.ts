@@ -49,6 +49,7 @@ describe('content loading and encounter construction', () => {
     ['encounters[0].combatants[1].position', (data: typeof prototype) => { data.encounters[0]!.combatants[1]!.position = 0; }],
     ['abilities[0].effects[0].type', (data: typeof prototype) => { data.abilities[0]!.effects[0]!.type = 'execute-code'; }],
     ['abilities[0].effects[0].amount', (data: typeof prototype) => { data.abilities[0]!.effects[0]!.amount = 1.5; }],
+    ['abilities[0].description', (data: typeof prototype) => { Reflect.set(data.abilities[0]!, 'description', '   '); }],
   ])('rejects invalid content at %s', (path, change) => {
     const data = structuredClone(prototype);
     change(data);
@@ -70,6 +71,18 @@ describe('content loading and encounter construction', () => {
 
   it('rejects malformed JSON without throwing', () => {
     expect(loadContent('{')).toMatchObject({ ok: false, error: { code: 'invalid-json', path: '$' } });
+  });
+
+  it('accepts an optional ability description without changing the rest', () => {
+    const data = structuredClone(prototype);
+    Reflect.set(data.abilities[0]!, 'description', 'A measured swing.');
+    const result = loadContent(JSON.stringify(data));
+    if (!result.ok) throw new Error(result.error.message);
+    expect(result.value.abilities[0]!.description).toBe('A measured swing.');
+    expect(Object.isFrozen(result.value.abilities[0])).toBe(true);
+    const plain = loadContent(JSON.stringify(prototype));
+    if (!plain.ok) throw new Error(plain.error.message);
+    expect(plain.value.abilities[0]!.description).toBeUndefined();
   });
 
   it('rejects an unknown encounter without changing content', () => {

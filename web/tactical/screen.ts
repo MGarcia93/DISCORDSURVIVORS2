@@ -11,6 +11,7 @@ import type { ConditionResult } from '../../src/combat/conditionCombat.js';
 import type { TacticalSession } from '../../src/combat/tacticalSession.js';
 import { reachableMoves, type ReachableMove } from '../../src/combat/movement.js';
 import { previewTacticalAbility, tacticalTargetableCells } from '../../src/combat/tacticalTurn.js';
+import { describeAbility } from './abilityInfo.js';
 import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import { battleOutcomeText } from '../../src/presentation/battleOutcomeText.js';
@@ -127,6 +128,7 @@ const MARKUP = `
       <div class="tactical-menu" id="battle-menu" data-ref="battle-menu" hidden>
         <header class="tactical-menu-head" id="menu-head" data-ref="menu-head">Menu</header>
         <div class="tactical-actions" id="actions" data-ref="actions"></div>
+        <div class="tactical-ability-info" id="ability-info" data-ref="ability-info" role="tooltip" hidden></div>
       </div>
       <div class="tactical-unit-card" id="unit-card" data-ref="unit-card" hidden>
         <img class="tactical-unit-portrait" id="unit-portrait" data-ref="unit-portrait" alt="" />
@@ -151,7 +153,7 @@ const MARKUP = `
         <h2>Log</h2>
         <ol class="tactical-log" id="log" data-ref="log"></ol>
       </div>
-      <p class="tactical-hint">Move any time before or after acting. Click a highlighted cell. Hover an ability target to preview its area. Dead units keep their cell: you can cross it, not stop on it.</p>
+      <p class="tactical-hint">Move any time before or after acting. Click a highlighted cell. Hover an action to preview its reach, then hover a highlighted cell to preview its area. Dead units keep their cell: you can cross it, not stop on it.</p>
     </aside>
   </div>
 </div>`;
@@ -186,6 +188,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const turnEl = ref<HTMLElement>('turn');
   const vitalsEl = ref<HTMLUListElement>('vitals');
   const actionsEl = ref<HTMLElement>('actions');
+  const abilityInfoEl = ref<HTMLElement>('ability-info');
   const logEl = ref<HTMLOListElement>('log');
   const bannerEl = ref<HTMLElement>('banner');
   const bannerTextEl = ref<HTMLElement>('banner-text');
@@ -401,6 +404,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let moves: readonly ReachableMove[] = [];
   let targets: readonly Cell[] = [];
   let area: readonly Cell[] = [];
+  let rangePreview: readonly Cell[] = [];
   let busy = false;
   let disposed = false;
   let frame = 0;
@@ -844,7 +848,50 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     area = preview.ok ? preview.value.cells : [];
   }
 
+  /** Contextual reading of the focused ability; every value comes from content or the charge ledger. */
+  function hideAbilityInfo(): void {
+    abilityInfoEl.hidden = true;
+    abilityInfoEl.replaceChildren();
+    delete abilityInfoEl.dataset.cells;
+    rangePreview = [];
+  }
+
+  function showAbilityInfo(node: HTMLButtonElement | undefined): void {
+    const abilityId = node?.dataset.abilityId;
+    const ability = abilityId === undefined
+      ? undefined : session.snapshot.content.abilities.find((entry) => entry.id === abilityId);
+    if (!abilityId || !ability?.tactical || busy || mode === 'over') { hideAbilityInfo(); return; }
+    const actorId = session.snapshot.combat.turn?.actorId;
+    const remaining = session.snapshot.uses
+      .find((entry) => entry.actorId === actorId && entry.abilityId === abilityId)?.remaining;
+    const facts = describeAbility(ability, remaining);
+    const title = document.createElement('b');
+    title.textContent = ability.name;
+    const line = (text: string) => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      return paragraph;
+    };
+    const uses = facts.uses === 'Unlimited' ? 'Unlimited uses' : facts.uses;
+    abilityInfoEl.replaceChildren(title);
+    if (facts.description) {
+      const flavour = line(facts.description);
+      flavour.className = 'ability-description';
+      abilityInfoEl.append(flavour);
+    }
+    abilityInfoEl.append(
+      line(`${facts.effect} · ${facts.reach} · ${facts.elevation}`),
+      line(`${facts.area} · ${facts.target}`),
+      line(uses));
+    if (facts.onHit) abilityInfoEl.append(line(`On hit: ${facts.onHit}`));
+    abilityInfoEl.hidden = false;
+    const preview = tacticalTargetableCells(session, abilityId);
+    rangePreview = preview.ok ? preview.value : [];
+    abilityInfoEl.dataset.cells = String(rangePreview.length);
+  }
+
   function renderActions(): void {
+    hideAbilityInfo();
     aimControlsEl.hidden = hudHidden || busy || (mode !== 'move' && mode !== 'target');
     confirmTargetEl.hidden = mode !== 'target' || touchAim === null;
     actionsEl.replaceChildren();
@@ -860,9 +907,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const chestSpent = !chest || chest.found || (chest.attempted && !chest.retryOnFailure);
     menuHeadEl.textContent = 'Menu';
     const add = (label: string, onClick: () => void,
-      options: { disabled?: boolean; active?: boolean; hint?: string | undefined; title?: string | undefined } = {}) => {
+      options: { disabled?: boolean; active?: boolean; hint?: string | undefined; title?: string | undefined;
+        abilityId?: string | undefined } = {}) => {
       const node = document.createElement('button');
       node.type = 'button';
+      if (options.abilityId) node.dataset.abilityId = options.abilityId;
       const cursorEl = document.createElement('span');
       cursorEl.className = 'cursor';
       cursorEl.textContent = '▶';
@@ -883,7 +932,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       node.addEventListener('mouseenter', () => {
         cursor = menuButtons.indexOf(node);
         paintCursor();
+        if (options.abilityId) showAbilityInfo(node);
+        else hideAbilityInfo();
       }, { signal: lifetime.signal });
+      node.addEventListener('mouseleave', hideAbilityInfo, { signal: lifetime.signal });
+      node.addEventListener('focus', () => showAbilityInfo(node), { signal: lifetime.signal });
+      node.addEventListener('blur', hideAbilityInfo, { signal: lifetime.signal });
       actionsEl.append(node);
       menuButtons.push(node);
     };
@@ -901,6 +955,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const exhausted = uses === 0;
         add(ability.name, () => chooseAbility(abilityId), { disabled: actionUsed || exhausted,
           active: selectedAbility === abilityId, hint: uses === undefined || uses === null ? undefined : String(uses),
+          abilityId,
           title: exhausted ? 'No uses left until a rest' : undefined });
       }
       add('Items', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || potions === 0, hint: String(potions) });
@@ -1185,6 +1240,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   function drawHighlights(only?: Cell): void {
     drawMoveRange(only);
+    for (const cell of rangePreview) {
+      if (only && !same(cell, only)) continue;
+      tintSides(cell, 'rgba(90,220,210,0.10)');
+      drawDiamond(cell, 'rgba(90,220,210,0.09)', 'rgba(130,240,230,0.42)');
+    }
     for (const target of targets) {
       if (only && !same(target, only)) continue;
       tintSides(target, 'rgba(170,60,60,0.14)');
@@ -1749,6 +1809,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const delta = event.key === 'ArrowDown' ? 1 : -1;
         cursor = (cursor + delta + menuButtons.length) % menuButtons.length;
         paintCursor();
+        showAbilityInfo(menuButtons[cursor]);
         return;
       }
       if (event.key === 'Enter') {

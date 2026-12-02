@@ -28,6 +28,8 @@ export interface SpriteReference {
 export interface AbilityDefinition {
   readonly id: string;
   readonly name: string;
+  /** Optional flavour text for the HUD; mechanics stay in effects and tactical. */
+  readonly description?: string;
   readonly effects: readonly Effect[];
   readonly onHit?: readonly ConditionDefinition[];
   /** Optional for backward compatibility; omitted means 'any', the pre-policy behaviour. */

@@ -123,6 +123,8 @@ Las habilidades de curación o con varios efectos devuelven `unsupported-effects
 
 Prueba focalizada: `npm test -- tests/contentAttack.test.ts`.
 
+Cada habilidad puede declarar además `description` opcional: un texto no vacío que la pantalla táctica muestra al enfocar la acción. Es solo presentación; no cambia el combate, el alcance, las cargas ni el guardado. Omitirlo mantiene exactamente el contorno anterior.
+
 ## Curación definida en JSON
 
 `useContentHeal(content, combat, uses, { abilityId, targetId })` ejecuta una habilidad con un único efecto `heal`. Recupera su `amount` fijo del JSON, sin tirada ni consumo del RNG. Devuelve `{ combat, uses, healed }`, donde `healed` es la recuperación real después de limitarla al HP máximo.

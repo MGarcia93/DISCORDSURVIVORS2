@@ -4,6 +4,7 @@
     {
       "id": "weapon-strike",
       "name": "Golpe",
+      "description": "Un golpe honesto de quien no leyó la build.",
       "effects": [
         {
           "type": "damage",
@@ -28,6 +29,7 @@
     {
       "id": "bow-shot",
       "name": "Flechazo",
+      "description": "Dispara sin levantarse del sillón.",
       "effects": [
         {
           "type": "damage",
@@ -60,6 +62,7 @@
     {
       "id": "dagger-strike",
       "name": "Daga",
+      "description": "Para cuando el sillón queda lejos.",
       "effects": [
         {
           "type": "damage",
@@ -156,6 +159,7 @@
     {
       "id": "shield-bash",
       "name": "Golpe de escudo",
+      "description": "Se tapa la cara; los dientes igual asoman.",
       "effects": [
         {
           "type": "damage",
@@ -796,6 +800,7 @@
     {
       "id": "pickaxe-strike",
       "name": "Picazo",
+      "description": "No es magia, pero el pico abre igual.",
       "effects": [
         {
           "type": "damage",
@@ -820,6 +825,7 @@
     {
       "id": "eldritch-blast",
       "name": "Rayo láser",
+      "description": "Es magia de pacto; él la llama rayo láser y suena mejor.",
       "effects": [
         {
           "type": "damage",
@@ -852,6 +858,7 @@
     {
       "id": "maxi-object-study",
       "name": "Objeto de estudio",
+      "description": "Lo examina como un bug que no piensa reportar.",
       "effects": [
         {
           "type": "damage",
@@ -885,6 +892,7 @@
     {
       "id": "maxi-involuntary-response",
       "name": "Respuesta involuntaria",
+      "description": "La entidad contesta antes de que termine la pregunta.",
       "effects": [
         {
           "type": "damage",
@@ -924,6 +932,7 @@
     {
       "id": "maxi-need-touch",
       "name": "Necesito tocarlo",
+      "description": "La mano espectral toca primero y pregunta después.",
       "effects": [
         {
           "type": "damage",
@@ -949,6 +958,7 @@
     {
       "id": "maxi-is-this-real",
       "name": "¿Esto es real?",
+      "description": "Una ilusión tan buena que hasta el mapa duda.",
       "effects": [
         {
           "type": "damage",
@@ -998,6 +1008,7 @@
     {
       "id": "maxi-survival-instinct",
       "name": "Instinto de supervivencia",
+      "description": "El primer instinto de un autognomo: no apagarse.",
       "effects": [
         {
           "type": "damage",
@@ -1031,6 +1042,7 @@
     {
       "id": "negro-lazy",
       "name": "Me da paja",
+      "description": "El esfuerzo justo para el daño máximo.",
       "effects": [
         {
           "type": "damage",
@@ -1064,6 +1076,7 @@
     {
       "id": "negro-drift",
       "name": "Joystick con drift",
+      "description": "El stick se mueve solo; el tiro también.",
       "effects": [
         {
           "type": "damage",
@@ -1103,6 +1116,7 @@
     {
       "id": "negro-otaku",
       "name": "Modo Otaku",
+      "description": "Se conecta con su poder interior y con el wifi del vecino.",
       "effects": [
         {
           "type": "damage",
@@ -1136,6 +1150,7 @@
     {
       "id": "negro-vulture",
       "name": "El buitre",
+      "description": "Espera el error, lo marca y después cobra.",
       "effects": [
         {
           "type": "damage",
@@ -1185,6 +1200,7 @@
     {
       "id": "negro-perfect-shot",
       "name": "No pienso levantarme",
+      "description": "El tiro más fuerte de alguien que no se va a mover.",
       "effects": [
         {
           "type": "damage",
@@ -1218,6 +1234,7 @@
     {
       "id": "papafrita-axes",
       "name": "Doble hacha",
+      "description": "Una hacha para cada mano y ninguna para pensar.",
       "effects": [
         {
           "type": "damage",
@@ -1242,6 +1259,7 @@
     {
       "id": "papafrita-more",
       "name": "¿Y sabés qué más?",
+      "description": "Empieza a hablar y el enemigo se rinde antes de que termine.",
       "effects": [
         {
           "type": "damage",
@@ -1267,6 +1285,7 @@
     {
       "id": "papafrita-podcast",
       "name": "Podcast infinito",
+      "description": "Un episodio de tres horas, pero en onda expansiva.",
       "effects": [
         {
           "type": "damage",
@@ -1316,6 +1335,7 @@
     {
       "id": "papafrita-no-farm",
       "name": "¡NO VINIMOS A FARMEAR!",
+      "description": "Lo grita mientras guarda tres ítems en la mochila.",
       "effects": [
         {
           "type": "damage",
@@ -1357,6 +1377,7 @@
     {
       "id": "papafrita-berserk",
       "name": "Modo berserker",
+      "description": "Perdió Boca y el mundo se enteró.",
       "effects": [
         {
           "type": "damage",
@@ -1382,6 +1403,7 @@
     {
       "id": "papafrita-bonebreaker",
       "name": "Quebrantahuesos",
+      "description": "El apellido no es decorativo.",
       "effects": [
         {
           "type": "damage",
@@ -1413,6 +1435,7 @@
     {
       "id": "johnny-fists",
       "name": "Puñetazos",
+      "description": "La build más barata: dos manos y una guía.",
       "effects": [
         {
           "type": "damage",
@@ -1437,6 +1460,7 @@
     {
       "id": "johnny-stomp",
       "name": "Pisotón accidental",
+      "description": "Iba a caminar y se le cruzó el enemigo.",
       "effects": [
         {
           "type": "damage",
@@ -1468,6 +1492,7 @@
     {
       "id": "johnny-circle",
       "name": "¡ERA UN CÍRCULO!",
+      "description": "El área es redonda. Él lo va a explicar igual.",
       "effects": [
         {
           "type": "damage",
@@ -1509,6 +1534,7 @@
     {
       "id": "johnny-2000",
       "name": "2.000 horas al pedo",
+      "description": "Todo Project Zomboid condensado en un golpe.",
       "effects": [
         {
           "type": "damage",
@@ -1534,6 +1560,7 @@
     {
       "id": "johnny-rage",
       "name": "¡La concha de tu madre!",
+      "description": "Se calentó y el enemigo quedó aturdido.",
       "effects": [
         {
           "type": "damage",
@@ -1565,6 +1592,7 @@
     {
       "id": "johnny-combo",
       "name": "Combo de 2.000 horas",
+      "description": "La guía decía que esto se podía encadenar.",
       "effects": [
         {
           "type": "damage",
@@ -1590,6 +1618,7 @@
     {
       "id": "papasito-shut-up",
       "name": "¡Callate la boca!",
+      "description": "El insulto más educado del reino.",
       "effects": [
         {
           "type": "damage",
@@ -1622,6 +1651,7 @@
     {
       "id": "papasito-chipa",
       "name": "Chipá calentito",
+      "description": "Cura con chipá recién hecho y una sonrisa.",
       "effects": [
         {
           "type": "heal",
@@ -1655,6 +1685,7 @@
     {
       "id": "papasito-uuuuy",
       "name": "¡UUUUYYYY, HIJO DE PUTA!",
+      "description": "Se le acabó la paciencia paraguaya.",
       "effects": [
         {
           "type": "damage",
@@ -1694,6 +1725,7 @@
     {
       "id": "papasito-song",
       "name": "Serenata paraguaya",
+      "description": "Cura en ronda; el volumen hace el resto.",
       "effects": [
         {
           "type": "heal",
@@ -1743,6 +1775,7 @@
     {
       "id": "papasito-fake",
       "name": "Paraguayo trucho",
+      "description": "No habla guaraní, pero la ilusión cuela igual.",
       "effects": [
         {
           "type": "damage",
@@ -1776,6 +1809,7 @@
     {
       "id": "papasito-feast",
       "name": "Sopa paraguaya",
+      "description": "El plato más contundente del inventario.",
       "effects": [
         {
           "type": "heal",
@@ -1825,6 +1859,7 @@
     {
       "id": "solago-bite",
       "name": "Mordisco de murganeo",
+      "description": "Yorick se lo enseñó; los dientes ayudan.",
       "effects": [
         {
           "type": "damage",
@@ -1849,6 +1884,7 @@
     {
       "id": "solago-devotion",
       "name": "Devoción a la jermu",
+      "description": "Cura con la fe de quien no tiene voz ni voto en su casa.",
       "effects": [
         {
           "type": "heal",
@@ -1874,6 +1910,7 @@
     {
       "id": "solago-smite",
       "name": "Castigo de la jermu",
+      "description": "El castigo llega con retraso de conexión.",
       "effects": [
         {
           "type": "damage",
@@ -1899,6 +1936,7 @@
     {
       "id": "solago-scissors",
       "name": "La tijera",
+      "description": "La jermu aparece, corta el área y se va.",
       "effects": [
         {
           "type": "damage",
@@ -1940,6 +1978,7 @@
     {
       "id": "solago-protection",
       "name": "Por la jermu",
+      "description": "Se planta adelante, aunque en su casa no le hagan caso.",
       "effects": [
         {
           "type": "heal",
@@ -1973,6 +2012,7 @@
     {
       "id": "warrior-spores",
       "name": "Esporas",
+      "description": "Un estornudo del bosque.",
       "effects": [
         {
           "type": "damage",
@@ -2005,6 +2045,7 @@
     {
       "id": "warrior-mushrooms",
       "name": "Hongos mágicos",
+      "description": "Cura, alimenta y deja una charla interesante.",
       "effects": [
         {
           "type": "heal",
@@ -2038,6 +2079,7 @@
     {
       "id": "warrior-smoke",
       "name": "Humo jujeño",
+      "description": "Cubre la zona con humo y una calma sospechosa.",
       "effects": [
         {
           "type": "damage",
@@ -2094,6 +2136,7 @@
     {
       "id": "warrior-pachamama",
       "name": "Bendición de la Pachamama",
+      "description": "La tierra devuelve un poco de lo que le sacaron.",
       "effects": [
         {
           "type": "heal",
@@ -2143,6 +2186,7 @@
     {
       "id": "warrior-understood",
       "name": "Entiendo",
+      "description": "Dijo que sí. Igual se lanzó.",
       "effects": [
         {
           "type": "damage",
@@ -2198,6 +2242,7 @@
     {
       "id": "warrior-circle",
       "name": "Círculo de las Esporas",
+      "description": "El círculo cura; el humo hace el resto.",
       "effects": [
         {
           "type": "heal",
