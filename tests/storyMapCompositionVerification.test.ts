@@ -72,8 +72,9 @@ test('existing fixtures preserve the independently captured public-controller ba
       output.push({ id: fixture.id, step: step.id, presentation: fixture.tactical, log: run.log });
     }
   }
-  // Independently compared byte-for-byte on archived baseline and candidate; no history access at test time.
-  expect(hash(output)).toBe('a2a585ac091827dfbf626f696e4a42d6e4bf3ba1dce0d349cf4471b4a471b19e');
+  // Independently compared byte-for-byte against this branch's merge base, master; no history access at test time.
+  // The previous value came from the escape-feature base, whose battle snapshot carried escape state.
+  expect(hash(output)).toBe('0511f4203d915c08c58fab9c94a7270803f26128e0d8ac70b90012e5a4d663a9');
 });
 
 test('incompatible prototype story saves are rejected without altering their bytes', () => {
