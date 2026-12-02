@@ -63,10 +63,18 @@ function render(now) {
   });
   gridCases.forEach(({ to }) => {
     const angle = Math.atan2(to.y - center.y, to.x - center.x);
-    const travel = t < 0.2 ? 0 : t < 0.85 ? (t - 0.2) / 0.65 : 1;
-    const x = center.x + (to.x - center.x) * travel;
-    const y = center.y + (to.y - center.y) * travel;
-    const rect = t < 0.85 ? frameAt('travel', travel) : frameAt('impact', (t - 0.85) / 0.15);
+    let rect = null, x = center.x, y = center.y;
+    if (t < 0.2) {
+      rect = frameAt('windup', t / 0.2);
+    } else if (t < 0.85) {
+      const travel = (t - 0.2) / 0.65;
+      x = center.x + (to.x - center.x) * travel;
+      y = center.y + (to.y - center.y) * travel;
+      rect = frameAt('travel', travel);
+    } else {
+      x = to.x; y = to.y;
+      rect = frameAt('impact', (t - 0.85) / 0.15);
+    }
     if (rect) drawFrame(rect, x, y, angle, 0.5);
     ctx.fillStyle = 'rgba(255,220,120,.9)';
     ctx.font = '16px sans-serif';
