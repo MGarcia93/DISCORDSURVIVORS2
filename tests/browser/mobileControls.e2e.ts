@@ -60,4 +60,32 @@ test.describe('touch controls', () => {
     await expect(page.getByRole('button', { name: /^Move/ })).toBeVisible();
     expect(await page.evaluate(() => ({ x: scrollX, y: scrollY }))).toEqual({ x: 0, y: 0 });
   });
+
+  test('a full party log never covers the action menu', async ({ page }) => {
+    for (const size of [{ width: 844, height: 390 }, { width: 915, height: 412 }, { width: 740, height: 360 }]) {
+      await page.setViewportSize(size);
+      await page.goto('/tactical-battle.html');
+      await expect(page.locator('#battle-menu')).toBeVisible();
+      const layers = await page.evaluate(() => {
+        const log = document.querySelector('#log')!;
+        for (let index = 0; index < 8; index++) {
+          const item = document.createElement('li');
+          item.textContent = 'Escupidor → Arquera: 3 damage';
+          log.append(item);
+        }
+        const read = (selector: string) => {
+          const node = document.querySelector(selector) as HTMLElement;
+          const box = node.getBoundingClientRect();
+          return { top: box.top, bottom: box.bottom, left: box.left, right: box.right,
+            z: Number(getComputedStyle(node).zIndex) };
+        };
+        const panel = read('.tactical-panel');
+        const menu = read('#battle-menu');
+        return { panel, menu, overlap: Math.max(0, Math.min(panel.right, menu.right) - Math.max(panel.left, menu.left))
+          * Math.max(0, Math.min(panel.bottom, menu.bottom) - Math.max(panel.top, menu.top)) };
+      });
+      expect(layers.overlap, `panel covers the menu at ${size.width}x${size.height}`).toBe(0);
+      expect(layers.menu.z, `menu stacking at ${size.width}x${size.height}`).toBeGreaterThan(layers.panel.z);
+    }
+  });
 });

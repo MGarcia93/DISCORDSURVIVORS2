@@ -39,14 +39,16 @@
   overflow: hidden;
 }
 .tactical-board-wrap canvas { display: block; width: 100%; height: 100%; aspect-ratio: auto; touch-action: none; image-rendering: pixelated; }
-.tactical-aim-controls { position: fixed; right: 16px; bottom: 16px; z-index: 7; display: flex; gap: 10px; }
+.tactical-aim-controls { position: fixed; right: 16px; bottom: 16px; z-index: 8; display: flex; gap: 10px; }
 .tactical-aim-controls[hidden], .tactical-map-exit[hidden] { display: none; }
-.tactical-map-exit { position: fixed; top: 16px; right: 16px; z-index: 7; }
+.tactical-map-exit { position: fixed; top: 16px; right: 16px; z-index: 8; }
 /* Only the controls that were too small after uniform scaling need portable overrides. */
 .game-frame[data-portable="true"] .tactical-actions button { min-height: 52px; font-size: 18px; padding: 8px 12px; }
 .game-frame[data-portable="true"] .tactical-menu { width: 220px; }
 .game-frame[data-portable="true"] .tactical-restart { min-height: 52px; font-size: 18px; }
 .game-frame[data-portable="true"] .tactical-message { font-size: 18px; }
+/* Informational, click-through panel: reserve the lower area for the action menu. */
+.game-frame[data-portable="true"] .tactical-panel { max-height: calc(45 * var(--game-vh, 1vh)); }
 .tactical-banner {
   position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center;
   background: rgba(9,5,14,0.78);
@@ -58,17 +60,17 @@
 }
 .tactical-banner p { margin: 0; color: #cdbce0; font-size: 13px; }
 .tactical-panel {
-  position: fixed; top: 70px; right: 16px; width: 258px; z-index: 6;
+  position: fixed; top: 70px; right: 16px; width: 258px; z-index: 4;
   max-height: calc(100 * var(--game-vh, 1dvh) - 90px); overflow: auto; pointer-events: none;
   border: 3px solid var(--tactical-copper); border-radius: 6px;
   background: rgba(25, 17, 38, 0.82); backdrop-filter: blur(3px); padding: 14px; box-shadow: 0 0 0 2px #3a2450 inset;
 }
 .tactical-panel h2 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tactical-gold); }
 .tactical-menu {
-  position: fixed; right: 16px; bottom: 16px; width: 178px; z-index: 6; padding: 0 0 4px; border-radius: 3px;
+  position: fixed; right: 16px; bottom: 16px; width: 178px; z-index: 7; padding: 0 0 4px; border-radius: 3px;
   background: linear-gradient(180deg, rgba(52, 46, 120, 0.9), rgba(30, 24, 78, 0.9));
   border: 2px solid #c9a06a; box-shadow: 0 0 0 1px rgba(20,12,32,0.9) inset, 0 8px 22px rgba(0,0,0,0.55);
-  backdrop-filter: blur(3px); z-index: 3;
+  backdrop-filter: blur(3px);
 }
 .tactical-menu[hidden] { display: none; }
 .tactical-menu-head {
@@ -79,7 +81,7 @@
 .tactical-unit-card {
   position: fixed; left: 16px; bottom: 16px; display: flex; gap: 9px; align-items: flex-end; z-index: 6;
   padding: 7px 10px 7px 7px; border-radius: 3px; background: rgba(14, 9, 24, 0.82);
-  border: 2px solid #c9a06a; box-shadow: 0 8px 22px rgba(0,0,0,0.5); backdrop-filter: blur(3px); z-index: 3;
+  border: 2px solid #c9a06a; box-shadow: 0 8px 22px rgba(0,0,0,0.5); backdrop-filter: blur(3px);
 }
 .tactical-unit-card[hidden] { display: none; }
 .tactical-unit-portrait {
