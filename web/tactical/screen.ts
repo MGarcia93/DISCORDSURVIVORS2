@@ -560,7 +560,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
             bonus: attack.total - attack.naturalRoll, total: attack.total, label: '',
             result: attack.critical ? `CRIT -${attack.damage}` : attack.hit ? `HIT -${attack.damage}` : 'MISS',
             color: attack.hit ? color : '#9d8ab3', start: at });
-          if (showLog) pushLog(`${actorName(group.actorId)} → ${actorName(entry.targetId)}: ${attack.hit ? `${attack.damage} damage` : 'miss'}`);
+          if (showLog) pushLog(`${actorName(group.actorId)} → ${actorName(entry.targetId)}: ${attack.hit ? `${attack.damage} damage` : 'blocked'}`);
         });
       });
     }
