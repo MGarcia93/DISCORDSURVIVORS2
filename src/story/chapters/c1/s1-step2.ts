@@ -1071,8 +1071,8 @@ const document = {
         ],
         "activityType": "combat",
         "binding": {
-          "status": "pending",
-          "issueId": "c1.s1.step2.issue.encounter-binding"
+          "status": "specified",
+          "key": "c1-s1-ambush"
         },
         "outcomes": [
           {

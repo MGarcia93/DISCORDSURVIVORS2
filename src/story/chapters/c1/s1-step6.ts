@@ -703,8 +703,8 @@ const document = {
         ],
         "activityType": "rest",
         "binding": {
-          "status": "pending",
-          "issueId": "c1.s1.step6.issue.rest-binding"
+          "status": "specified",
+          "key": "c1.s1.step6.activity.rest"
         },
         "outcomes": [
           {

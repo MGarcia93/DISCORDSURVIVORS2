@@ -5,6 +5,7 @@
  */
 import type { CampaignDefinition, CampaignReferences, StepDefinition } from '../campaign/campaignDefinition.js';
 import type { Cue, StoryDocument } from '../story/storyDocument.js';
+import type { NarrativeScene, NarrativeSpeaker, NarrativeStep } from '../narrative/narrativeScene.js';
 
 export type StoryActivityType = 'combat' | 'boss' | 'rest' | 'shop' | 'exploration';
 
@@ -25,10 +26,15 @@ export function deriveStageSteps(
     const next = steps[index + 1]?.id ?? options.nextStageStepId ?? null;
     const routes: StepDefinition['routes'] = [{ id: `${doc.id}.next`,
       target: next ? { kind: 'step' as const, id: next } : { kind: 'end' as const } }];
-    const type = activity(doc)?.activityType;
-    if (type === 'combat' || type === 'boss') return { id: doc.id, type, encounterId: doc.id, routes };
-    if (type === 'rest') return { id: doc.id, type: 'rest', restId: doc.id, routes };
-    return { id: doc.id, type: 'event', eventId: doc.id, routes };
+    const completed = activity(doc);
+    const type = completed?.activityType;
+    const presentation = type === undefined || type === 'exploration'
+      ? {} : { beforeSceneId: `${doc.id}.before`, afterSceneId: `${doc.id}.after` };
+    // A specified authored binding names the content entry; a pending one falls back to the step id.
+    const key = completed?.binding.status === 'specified' ? completed.binding.key : doc.id;
+    if (type === 'combat' || type === 'boss') return { id: doc.id, type, encounterId: key, ...presentation, routes };
+    if (type === 'rest') return { id: doc.id, type: 'rest', restId: key, ...presentation, routes };
+    return { id: doc.id, type: 'event', eventId: `${doc.id}.event`, routes };
   });
 }
 
@@ -55,7 +61,85 @@ export function deriveStageDefinition(input: StageDefinitionInput): {
     encounters: new Set(steps.flatMap((step) => step.type === 'combat' || step.type === 'boss' ? [step.encounterId] : [])),
     events: new Set(steps.flatMap((step) => step.type === 'event' ? [step.eventId] : [])),
     rests: new Set(steps.flatMap((step) => step.type === 'rest' ? [step.restId] : [])),
-    specials: new Set(), scenes: new Set(),
+    specials: new Set(), scenes: new Set(deriveStageSceneIds(input.documents)),
   };
   return { definition, references };
+}
+
+/** Scene ids an authored step document renders: an event scene, or before/after activity scenes. */
+export function deriveStageSceneIds(documents: readonly StoryDocument[]): readonly string[] {
+  return documents.filter((doc) => doc.kind === 'step').flatMap((doc) => {
+    const type = activity(doc)?.activityType;
+    return type === undefined || type === 'exploration'
+      ? [`${doc.id}.event`] : [`${doc.id}.before`, `${doc.id}.after`];
+  });
+}
+
+export interface StoryCatalogLoader { load(id: string): Promise<StoryDocument> }
+
+function sceneLines(document: StoryDocument, blocks: readonly string[]): Pick<NarrativeScene, 'cast' | 'steps'> {
+  const cast = new Map<string, NarrativeSpeaker>();
+  const steps: NarrativeStep[] = [];
+  for (const blockId of [...new Set(blocks)]) {
+    const block = document.blocks.find((entry) => entry.id === blockId);
+    if (!block) throw new Error(`Missing authored block: ${blockId}`);
+    let speaker: NarrativeSpeaker;
+    let text: string;
+    if (block.kind === 'dialogue' && block.speaker && block.text) {
+      speaker = block.speaker; text = block.text;
+    } else if (block.kind === 'system') {
+      speaker = { id: 'system', label: 'SISTEMA' };
+      text = block.lines.map((line) => line.replace(/^>\s?/, '')).join('\n').trim();
+      if (text === '**SISTEMA:**') continue;
+    } else if (block.kind === 'direction' || block.kind === 'text') {
+      speaker = { id: 'direction', label: 'Escena' };
+      text = block.lines.join('\n').replace(/^\*|\*$/g, '');
+    } else continue;
+    if (!text.trim()) continue;
+    cast.set(speaker.id, speaker);
+    steps.push({ kind: 'line', id: block.id, speakerId: speaker.id, text,
+      ...(block.expression === undefined ? {} : { expression: block.expression }) });
+  }
+  return { cast: [...cast.values()], steps };
+}
+
+/**
+ * Render one authored scene: `before` and `event` follow the document entry, `after` follows the
+ * first authored activity outcome. A check cue renders its first authored outcome; effects are not
+ * presentation and are skipped.
+ */
+export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: readonly string[]) {
+  return async function loadScene(id: string): Promise<NarrativeScene> {
+    if (!sceneIds.includes(id)) throw new Error(`Unbound story scene: ${id}`);
+    const suffix = id.slice(id.lastIndexOf('.') + 1);
+    const document = await catalog.load(id.slice(0, id.lastIndexOf('.')));
+    const blocks: string[] = [];
+    const activity = document.cues.find((cue) => cue.type === 'activity');
+    if (suffix !== 'after') {
+      for (const cueId of document.entry ?? []) {
+        if (activity && cueId === activity.id) continue;
+        const cue = document.cues.find((entry) => entry.id === cueId);
+        if (!cue) continue;
+        if (cue.type === 'scene') blocks.push(...cue.blocks);
+        else if (cue.type === 'check') {
+          const outcome = cue.outcomes[0];
+          if (outcome) blocks.push(...outcome.blocks);
+        } else if (cue.type === 'effect' || cue.type === 'trigger') continue;
+        else if (cue.type === 'activity') continue;
+        else if (cue.type === 'branch' || cue.type === 'choice') continue;
+      }
+    }
+    if (suffix !== 'before') {
+      const outcome = activity?.outcomes?.[0];
+      if (!outcome) throw new Error(`Missing authored result: ${activity?.id ?? document.id}`);
+      blocks.push(...outcome.blocks);
+      for (const cueId of outcome.sequence ?? []) {
+        const cue = document.cues.find((entry) => entry.id === cueId);
+        if (cue?.type === 'effect') continue;
+        if (cue?.type !== 'scene') continue;
+        blocks.push(...cue.blocks);
+      }
+    }
+    return { schemaVersion: 1, id, title: document.title, oneShot: false, ...sceneLines(document, blocks) };
+  };
 }

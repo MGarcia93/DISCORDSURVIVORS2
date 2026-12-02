@@ -16,7 +16,7 @@ import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
 import { createAppShell } from './shell.js';
 import { openMenuScreen } from './menuScreen.js';
-import { shellFixtures as appFixtures, partyOf, resolveFixtureTactical } from './fixtures.js';
+import { shellFixtures as appFixtures, cachedStoryStageFixture, loadStoryStageFixture, partyOf, resolveFixtureTactical, storyStageDescriptor } from './fixtures.js';
 import type { AppFixture } from './fixtures.js';
 import { activityScreen, resultMessage } from './flow.js';
 import { decodeCampaignSnapshot, encodeCampaignSnapshot } from '../../src/persistence/campaignSnapshot.js';
@@ -69,7 +69,8 @@ function fixtureContent(fixture: AppFixture): Content {
 const fixtureEncounter = (fixture: AppFixture): string => fixture.encounterId ?? 'test-4v2';
 
 function saveContext(id: string): CampaignSaveContext | undefined {
-  const fixture = appFixtures.find((entry) => entry.id === id);
+  const fixture = appFixtures.find((entry) => entry.id === id)
+    ?? (id === storyStageDescriptor.id ? cachedStoryStageFixture() ?? undefined : undefined);
   if (!fixture) return undefined;
   const content = fixtureContent(fixture);
   const resources = initializeRunResources(content, fixtureEncounter(fixture), partyOf(fixture));
@@ -187,16 +188,27 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     run?.bus.dispose();
     run = null;
   }
-  function showMenu(): void {
+  async function showMenu(): Promise<void> {
     if (disposed) return;
     generation++;
     disposeRun();
+    // A stored story save needs the authored fixture to decode; load it only when a slot references it.
+    if (!cachedStoryStageFixture()) {
+      for (const slot of campaignSlots) {
+        const stored = storage.read(slot);
+        if (stored.ok && stored.value?.includes(`"fixtureId":"${storyStageDescriptor.id}"`)) {
+          try { await loadStoryStageFixture(); } catch { /* decode reports the failure */ }
+          break;
+        }
+      }
+      if (disposed) return;
+    }
     shell.setTitle('Discord Survivors 2');
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
     shell.show(openMenuScreen(shell.content, {
-      fixtures: appFixtures.map(({ id, label }) => ({ id, label })),
-      onStart: (fixtureId) => startRun(fixtureId),
+      fixtures: [...appFixtures.map(({ id, label }) => ({ id, label })), { ...storyStageDescriptor }],
+      onStart: (fixtureId) => { void startRun(fixtureId); },
       selectedSlot,
       slots: campaignSlots.map((id) => {
         const stored = storage.read(id);
@@ -206,17 +218,24 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         return { id, label: decoded.ok ? `${decoded.snapshot.fixtureId} · ${decoded.owner.view().phase}`
           : `${decoded.code}: ${decoded.message}`, loadable: decoded.ok };
       }),
-      onSelectSlot(slot) { selectedSlot = slot; showMenu(); },
-      onLoad: loadRun,
+      onSelectSlot(slot) { selectedSlot = slot; void showMenu(); },
+      onLoad: () => { void loadRun(); },
     }));
   }
-  function loadRun(): void {
+  async function loadRun(): Promise<void> {
     const stored = storage.read(selectedSlot);
     if (!stored.ok) { shell.setMessage(stored.message); return; }
     if (stored.value === null) { shell.setMessage('Save slot is empty'); return; }
     const decoded = decodeCampaignSnapshot(stored.value, saveContext);
     if (!decoded.ok) { shell.setMessage(decoded.message); return; }
-    const fixture = appFixtures.find((entry) => entry.id === decoded.snapshot.fixtureId)!;
+    let fixture = appFixtures.find((entry) => entry.id === decoded.snapshot.fixtureId);
+    if (!fixture && decoded.snapshot.fixtureId === storyStageDescriptor.id) {
+      try { fixture = await loadStoryStageFixture(); } catch (error) {
+        shell.setMessage(`Story unavailable: ${messageOf(error)}`); return;
+      }
+    }
+    if (!fixture) { shell.setMessage(`Unknown fixture: ${decoded.snapshot.fixtureId}`); return; }
+    if (disposed) return;
     try {
       const candidate = createRun(fixture, generation + 1, selectedSlot, stored.value, decoded);
       generation++;
@@ -246,10 +265,16 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.content.replaceChildren(section);
     shell.show({ dispose() { lifetime.abort(); section.remove(); } });
   }
-  function startRun(fixtureId: string, confirmation?: { slot: CampaignSlot; bytes: string }): void {
+  async function startRun(fixtureId: string, confirmation?: { slot: CampaignSlot; bytes: string }): Promise<void> {
     if (disposed) return;
-    const fixture = appFixtures.find((entry) => entry.id === fixtureId);
+    let fixture = appFixtures.find((entry) => entry.id === fixtureId);
+    if (!fixture && fixtureId === storyStageDescriptor.id) {
+      try { fixture = await loadStoryStageFixture(); } catch (error) {
+        shell.setMessage(`Story unavailable: ${messageOf(error)}`); return;
+      }
+    }
     if (!fixture) { shell.setMessage(`Unknown fixture: ${fixtureId}`); return; }
+    if (disposed) return;
     const stored = storage.read(selectedSlot);
     if (!stored.ok) { shell.setMessage(stored.message); return; }
     if (confirmation && (confirmation.slot !== selectedSlot || confirmation.bytes !== stored.value)) {
@@ -264,7 +289,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       autosave(candidate);
     } catch (error) {
       shell.setMessage(messageOf(error));
-      showMenu();
+      void showMenu();
       return;
     }
     showMap();
@@ -273,7 +298,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     deathSceneToken++;
     storySceneToken++;
     const active = run;
-    if (disposed || !active) { showMenu(); return; }
+    if (disposed || !active) { void showMenu(); return; }
     shell.setTitle(active.fixture.label);
     shell.setMenuVisible(true);
     shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
@@ -509,7 +534,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         else showMap();
         return { ok: true };
       },
-      cancel() { if (!disposed && gen === generation && run === active) showMenu(); },
+      cancel() { if (!disposed && gen === generation && run === active) void showMenu(); },
     }));
   }
   async function startNode(nodeId: string): Promise<void> {
@@ -604,8 +629,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.show({ dispose() { lifetime.abort(); section.remove(); } });
   }
 
-  shell.onMenu(() => showMenu());
-  showMenu();
+  shell.onMenu(() => { void showMenu(); });
+  void showMenu();
 
   return {
     dispose() {

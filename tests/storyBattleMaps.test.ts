@@ -3,8 +3,7 @@ import { loadBattleMap } from '../src/content/battleMap.js';
 import { loadContent } from '../src/content/loadContent.js';
 import { initializeRunResources } from '../src/integration/campaignBattle.js';
 import { prepareTacticalCampaignBattle } from '../src/integration/tacticalCampaignBattle.js';
-import { firstStageDefinition } from '../src/integration/firstStage.js';
-import { firstStageFixture, appFixtures, resolveFixtureTactical } from '../web/app/fixtures.js';
+import { loadStoryStageFixture, appFixtures, resolveFixtureTactical } from '../web/app/fixtures.js';
 import { campaignContent, campaignSetup } from '../web/app/tacticalContent.js';
 
 test('decodes a map independently of actors and encounters, without mutating input', () => {
@@ -28,18 +27,19 @@ test('decodes a map independently of actors and encounters, without mutating inp
   }
 });
 
-test('each playable story fight resolves its own JSON map, valid spawns and meaningful traversal', () => {
-  const content = loadContent(JSON.stringify(firstStageFixture.content));
+test('each playable story fight resolves its own JSON map, valid spawns and meaningful traversal', async () => {
+  const storyStageFixture = await loadStoryStageFixture();
+  const content = loadContent(JSON.stringify(storyStageFixture.content));
   if (!content.ok) throw new Error(content.error.message);
   const bindings = [1, 2, 3, 4].map((n) => ({ actorInstanceId: `ally-${n}`, actorDefinitionId: 'test-ally',
     sheetId: `sheet-${n}`, memberId: `member-${n}` }));
-  const resources = initializeRunResources(content.value, firstStageFixture.encounterId!, bindings);
+  const resources = initializeRunResources(content.value, storyStageFixture.encounterId!, bindings);
   if (!resources.ok) throw new Error(resources.error.message);
-  const steps = firstStageDefinition.chapters[0]!.stages[0]!.steps
+  const steps = storyStageFixture.definition.chapters[0]!.stages[0]!.steps
     .filter((s): s is Extract<typeof s, { encounterId: string }> => s.type === 'combat');
   expect(new Set(steps.map((s) => s.encounterId)).size).toBe(3);
   for (const [index, step] of steps.entries()) {
-    const tactical = resolveFixtureTactical(firstStageFixture, step.encounterId);
+    const tactical = resolveFixtureTactical(storyStageFixture, step.encounterId);
     expect(tactical).toBeDefined();
     if (!tactical) throw new Error('Missing story map');
     expect([tactical.setup.terrain.width, tactical.setup.terrain.height]).toEqual([[12, 10], [18, 12], [20, 14]][index]);
@@ -70,11 +70,12 @@ test('each playable story fight resolves its own JSON map, valid spawns and mean
   }
 });
 
-test('development fixtures retain their original content and setup; unknown encounters do not fall back', () => {
+test('development fixtures retain their original content and setup; unknown encounters do not fall back', async () => {
+  const storyStageFixture = await loadStoryStageFixture();
   for (const fixture of appFixtures) {
     expect(fixture.content).toBe(campaignContent);
     expect(resolveFixtureTactical(fixture, 'test-4v2')?.setup).toBe(campaignSetup);
     expect(resolveFixtureTactical(fixture, 'unknown')).toBeUndefined();
   }
-  expect(resolveFixtureTactical(firstStageFixture, 'unknown')).toBeUndefined();
+  expect(resolveFixtureTactical(storyStageFixture, 'unknown')).toBeUndefined();
 });

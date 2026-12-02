@@ -4,7 +4,7 @@ import { validateNarrativeScene } from '../src/narrative/narrativeScene.js';
 import { createNarrativePlayer } from '../src/narrative/narrativeSession.js';
 import { narrativeContext, narrativeFixtures } from '../web/narrative/fixtures.js';
 import opening from '../src/story/chapters/c1/s1-step1.js';
-import { firstStageSceneIds, loadFirstStageScene } from '../src/integration/firstStage.js';
+import { loadStoryStageFixture } from '../web/app/fixtures.js';
 import { loadFirstDeathScene } from '../src/integration/firstDeathScene.js';
 import firstDeath from '../src/story/chapters/global/global-first-death.js';
 
@@ -38,7 +38,8 @@ describe('authored expressions', () => {
   });
 
   it('forwards authored expressions through both live scene adapters', async () => {
-    const scenes = [await loadFirstStageScene(firstStageSceneIds[0]!), await loadFirstDeathScene()];
+    const storyFixture = await loadStoryStageFixture();
+    const scenes = [await storyFixture.loadScene!('c1.s1.step1.event'), await loadFirstDeathScene()];
     const blocks = [...opening.blocks, ...firstDeath.blocks];
     for (const scene of scenes) {
       let checked = 0;

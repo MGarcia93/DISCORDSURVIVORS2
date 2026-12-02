@@ -11,8 +11,9 @@ import { battleDialogueRules } from '../narrative/battleDialogueFixtures.js';
  */
 import type { DeathSceneBinding } from '../../src/narrative/deathScene.js';
 import { loadFirstDeathScene } from '../../src/integration/firstDeathScene.js';
-import { firstStageDefinition, firstStageReferences, firstStageSceneIds, loadFirstStageScene,
-  firstStageNotice, firstStageBoundary, firstStageBoundaryMessage } from '../../src/integration/firstStage.js';
+import { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor } from './storyStageFixture.js';
+
+export { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor };
 import type { TacticalBattleSetup } from '../../src/integration/tacticalCampaignBattle.js';
 import type { TacticalAiProfile } from '../../src/combat/planEnemyTurn.js';
 import {
@@ -22,7 +23,6 @@ import {
 import type { BoardProp } from '../tactical/themes.js';
 import type { BoardAppearance } from '../tactical/tileset.js';
 import { FOREST_PACK } from '../tactical/environments.js';
-import { storyBattleContent, storyBattleSetups } from './storyBattles.js';
 import type { ActorBinding } from '../../src/integration/campaignBattle.js';
 
 /** Every campaign fixture resolves combat on the tactical board with the same v2 content. */
@@ -177,20 +177,6 @@ export const firstDeathFixture: AppFixture = {
   firstDeath: { id: 'global.first-death', load: loadFirstDeathScene },
 };
 
-export const firstStageFixture: AppFixture = {
-  id: 'story-c1-stage1', label: 'La emboscada del camino (prototype combat)',
-  definition: firstStageDefinition, references: firstStageReferences,
-  scenes: {}, sceneIds: firstStageSceneIds, loadScene: loadFirstStageScene,
-  context: { flags: {}, actors: {}, members: {}, inventory: {}, history: [], results: {}, consumed: [] },
-  rests: firstStageReferences.rests, notice: firstStageNotice,
-  unavailableSteps: { [firstStageBoundary]: firstStageBoundaryMessage },
-  firstDeath: { id: 'global.first-death', load: loadFirstDeathScene },
-  content: storyBattleContent,
-  encounterId: 'c1-s1-ambush',
-  tactical: storyBattleSetups['c1-s1-ambush']!,
-  tacticalEncounters: storyBattleSetups,
-};
-
 /** Content schema v2: the same campaign circuit resolved on the tactical board. */
 export const tacticalFixture: AppFixture = {
   id: 'app-tactical', label: 'Tactical campaign battle (v2 content)',
@@ -209,5 +195,5 @@ export const tacticalFixture: AppFixture = {
     appearance: { pack: FOREST_PACK } },
 };
 
-export const shellFixtures: readonly AppFixture[] = [...appFixtures, restFixture, battleDialogueFixture, firstDeathFixture, firstStageFixture,
+export const shellFixtures: readonly AppFixture[] = [...appFixtures, restFixture, battleDialogueFixture, firstDeathFixture,
   tacticalFixture];

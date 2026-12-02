@@ -19,7 +19,7 @@ test('derives one routed step per authored document, in authored order', () => {
   const derived = deriveStageSteps(documents, { nextStageStepId: 'next.stage' });
   expect(derived).toHaveLength(3);
   expect(derived[0]).toMatchObject({ id: 's.one', type: 'event', routes: [{ target: { kind: 'step', id: 's.two' } }] });
-  expect(derived[1]).toMatchObject({ id: 's.two', type: 'combat', encounterId: 's.two',
+  expect(derived[1]).toMatchObject({ id: 's.two', type: 'combat', encounterId: 'goblins',
     routes: [{ target: { kind: 'step', id: 's.three' } }] });
   expect(derived[2]).toMatchObject({ routes: [{ target: { kind: 'step', id: 'next.stage' } }] });
 });
@@ -33,7 +33,7 @@ test('takes the activity type from the document and the content key from the ste
   expect(deriveStageSteps(documents)).toMatchObject([
     { id: 's.boss', type: 'boss', encounterId: 's.boss' },
     { id: 's.rest', type: 'rest', restId: 's.rest' },
-    { id: 's.talk', type: 'event', eventId: 's.talk' },
+    { id: 's.talk', type: 'event', eventId: 's.talk.event' },
   ]);
 });
 
@@ -51,8 +51,8 @@ test('derives the real c1.s1 stage from its authored documents', async () => {
   const derived = deriveStageSteps(documents);
   expect(derived.map((step) => step.id)).toEqual(ids);
   expect(derived.map((step) => step.type)).toEqual(['event', 'combat', 'combat', 'combat', 'event', 'rest']);
-  expect(derived[1]).toMatchObject({ type: 'combat', encounterId: 'c1.s1.step2' });
-  expect(derived[5]).toMatchObject({ type: 'rest', restId: 'c1.s1.step6' });
+  expect(derived[1]).toMatchObject({ type: 'combat', encounterId: 'c1-s1-ambush' });
+  expect(derived[5]).toMatchObject({ type: 'rest', restId: 'c1.s1.step6.activity.rest' });
 });
 
 test('derives a validated one-stage definition and its capability registries', async () => {
@@ -71,8 +71,8 @@ test('derives a validated one-stage definition and its capability registries', a
   expect(definition.chapters[0]!.stages[0]!.steps.map((step) => step.type))
     .toEqual(['event', 'combat', 'combat', 'combat', 'event', 'rest']);
   expect(definition.chapters[0]!.stages[0]!.steps.at(-1)!.routes[0]!.target).toEqual({ kind: 'end' });
-  expect([...references.encounters]).toEqual(['c1.s1.step2', 'c1.s1.step3', 'c1.s1.step4']);
-  expect([...references.events]).toEqual(['c1.s1.step1', 'c1.s1.step5']);
-  expect([...references.rests]).toEqual(['c1.s1.step6']);
+  expect([...references.encounters]).toEqual(['c1-s1-ambush', 'c1-s1-patrol', 'c1-s1-reinforcements']);
+  expect([...references.events]).toEqual(['c1.s1.step1.event', 'c1.s1.step5.event']);
+  expect([...references.rests]).toEqual(['c1.s1.step6.activity.rest']);
   expect(validateCampaignDefinition(definition, references).ok).toBe(true);
 });
