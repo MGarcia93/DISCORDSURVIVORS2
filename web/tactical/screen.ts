@@ -203,6 +203,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
   centerEl.addEventListener('click', () => { panX = 0; panY = 0; }, { signal: lifetime.signal });
   function fitCamera(): number {
+    if (pack) return atlasCamera();
     const board = session.snapshot.board;
     const span = (board.width + board.height - 2) / 2;
     const width = span * TILE_W + TILE_W;
@@ -299,6 +300,46 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     surface: pack ? planSurface(pack.terrain, tile, terrainCells) : undefined,
     walls: pack ? planWalls(pack.terrain, tile, terrainCells, pack.elevationStep) : [],
   }]));
+  /**
+   * Fit the whole island, not just the tile centres: elevated front walls and tall prop sprites
+   * must stay inside the viewport, or objects at the back look like they float over the void.
+   */
+  function atlasCamera(): number {
+    if (!pack) return CAMERA_COVER;
+    const board = options.initial.session.snapshot.board;
+    const half = TILE_W / 2;
+    const halfH = TILE_H / 2;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    const include = (x: number, y: number): void => {
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    };
+    const centre = (cell: Cell, elevation: number): { x: number; y: number } => ({
+      x: ORIGIN_X + (cell.x - cell.y) * half,
+      y: ORIGIN_Y + (cell.x + cell.y) * halfH - elevation * LEVEL_H,
+    });
+    for (const tile of board.tiles) {
+      const point = centre(tile.cell, tile.elevation);
+      include(point.x - half, point.y - halfH);
+      include(point.x + half, point.y + halfH + tile.elevation * LEVEL_H);
+    }
+    const scale = TILE_W / pack.tileWidth;
+    for (const prop of options.props ?? []) {
+      const point = centre(prop.cell, tileAt(board, prop.cell)?.elevation ?? 0);
+      const sprite = pack.props.frames[prop.sprite ?? pack.propAliases[prop.kind] ?? ''];
+      const width = (sprite?.frame.w ?? pack.tileWidth) * scale;
+      const anchorY = (sprite?.anchor?.y ?? pack.tileHeight) * scale;
+      include(point.x - width / 2, point.y - anchorY);
+      include(point.x + width / 2, point.y);
+    }
+    if (!Number.isFinite(minX)) return CAMERA_COVER;
+    const margin = 16;
+    const halfWidth = Math.max(Math.abs(minX - VIEW_W / 2), Math.abs(maxX - VIEW_W / 2));
+    const halfHeight = Math.max(Math.abs(minY - VIEW_H / 2), Math.abs(maxY - VIEW_H / 2));
+    return Math.min(CAMERA_COVER,
+      (VIEW_W / 2 - margin) / Math.max(1, halfWidth),
+      (VIEW_H / 2 - margin) / Math.max(1, halfHeight));
+  }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = (ms: number): number => reducedMotion ? 0 : ms;
 
@@ -336,9 +377,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     canvas.height = VIEW_H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (pack) {
-      const elevation = Math.max(...session.snapshot.board.tiles.map((tile) => tile.elevation));
-      // Keep the northernmost elevated surface inside the viewport at initial atlas zoom.
-      camera = Math.min(camera, (VIEW_H / 2 - 16) / (VIEW_H / 2 - ORIGIN_Y + (elevation + 1) * LEVEL_H));
+      // Fit the authored atlas board including elevated walls and prop sprites at initial zoom.
+      camera = Math.min(CAMERA_COVER, atlasCamera());
     }
     if (hudHidden) camera = fitCamera();
   }
@@ -1353,7 +1393,20 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const spriteName = prop.sprite ?? pack?.propAliases[prop.kind];
     if (pack && spriteName) {
       const sprite = pack.props.frames[spriteName];
-      if (atlasReady && propsImage && sprite) drawAtlas(propsImage, sprite, point);
+      if (atlasReady && propsImage && sprite) {
+        // Contact shadow only for upright props: flat ground art (rugs, leaves) must stay flat.
+        if (prop.layer !== 'ground') {
+          const content = sprite.contentBounds ?? { x: 0, y: 0, w: sprite.frame.w, h: sprite.frame.h };
+          const radiusX = Math.max(10, Math.min(sprite.frame.w * 0.22, content.w * 0.36)) * camera * TILE_W / pack.tileWidth;
+          ctx.save();
+          ctx.fillStyle = 'rgba(0,0,0,0.24)';
+          ctx.beginPath();
+          ctx.ellipse(point.x, point.y, radiusX, radiusX * 0.38, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        drawAtlas(propsImage, sprite, point);
+      }
       return;
     }
     const scale = camera;

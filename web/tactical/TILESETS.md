@@ -34,6 +34,8 @@ Define a `TilesetPack` in `environments.ts` with image imports, unchanged JSON a
 | Terrain | Coordinate hashing chooses stable base variants. Supported neighbor edges/corners use descriptor metadata; unsupported combinations fall back to the base material. An explicit valid surface frame takes precedence. |
 | Cliffs | Front faces outline with a thin dark contour. A positive height difference against a front neighbor stacks a material lip over rock. An open board edge is the island rim: the same lip plus one rock segment, so flat ground keeps a visible border instead of ending at the void. Road cliffs fall back to earth because no road cliff is supplied, and equal-height interior seams stay flat. |
 | Depth | Terrain, props and animated units stay interleaved. Ground decoration and selection overlays precede upright objects at the same depth; foreground platforms can still occlude units. |
+| Framing | Initial zoom fits the whole island, including elevated front walls and the full height of every prop sprite, so nothing is cropped into the void. `Map` refits with the same bounds. |
+| Grounding | Props anchor at their descriptor anchor point, which is the centre of their cell. Upright props also draw a soft contact shadow; flat ground art (rugs, leaves, pebbles) stays flat. |
 | Gameplay | Atlas `walkable`, `blocksMovement`, cover, sight and footprints are not applied to combat. The domain board remains authoritative. Fixture obstacles are authored explicitly. |
 | Missing artwork | Existing horse/wreck/arrows decorations retain their old rendering: the supplied pack has no equivalent. A failed configured atlas is reported explicitly, not replaced with generated terrain. |
 

@@ -14,6 +14,7 @@ export interface AtlasFrame {
   readonly blocksMovement?: boolean;
   readonly blocksSight?: boolean;
   readonly layer?: string;
+  readonly contentBounds?: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
 }
 export interface AtlasMeta {
   readonly size: { readonly w: number; readonly h: number };

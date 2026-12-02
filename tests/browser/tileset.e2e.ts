@@ -153,12 +153,14 @@ test('walk depth stays interpolated behind trees and foreground platforms', asyn
   await page.reload();
   await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
   await page.getByRole('button', { name: /^Move/ }).click();
-  await clickTacticalCell(page, { x: 0, y: 3 });
+  // (0,3) shares its exact projected centre with the elevated (1,4), so the hit test would
+  // legitimately pick the front cell. (1,2) is unambiguous and still sits behind the platform.
+  await clickTacticalCell(page, { x: 1, y: 2 });
   await expect.poll(() => page.evaluate(() => {
     const order = (window as any).__tacticalDrawOrder();
     const unit = order.find((entry: any) => entry.label === 'unit:ranger');
     return (window as any).__tacticalAnimation().walks.length > 0 && unit.depth < 4 &&
-      order.findIndex((entry: any) => entry.label === 'unit:ranger') < order.findIndex((entry: any) => entry.label === 'tile:1,3');
+      order.findIndex((entry: any) => entry.label === 'unit:ranger') < order.findIndex((entry: any) => entry.label === 'tile:2,2');
   }), { intervals: [10] }).toBe(true);
 });
 
@@ -223,5 +225,25 @@ for (const environment of ['cave', 'dungeon', 'mine', 'ruins', 'village']) {
     await expect(page.getByRole('button', { name: 'Wait', exact: true })).toBeVisible();
     await page.screenshot({ path: info.outputPath(`${environment}-board.png`) });
     expect(errors).toEqual([]);
+  });
+}
+
+for (const environment of ['forest', 'cave', 'village']) {
+  test(`keeps every ${environment} prop inside the visible board`, async ({ page }) => {
+    await page.goto(`/tactical-battle.html?scene=${environment}`);
+    await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
+    await expect.poll(() => page.evaluate(() => (window as any).__atlasDraws.length)).toBeGreaterThan(20);
+    const placement = await page.evaluate(() => {
+      const canvas = document.querySelector<HTMLCanvasElement>('#board')!;
+      const height = canvas.getBoundingClientRect().height;
+      const props = (window as any).__atlasDraws.filter((draw: any) => draw.src.includes('_props'));
+      return { height, count: props.length,
+        tops: props.map((draw: any) => draw.rect[5] as number),
+        bottoms: props.map((draw: any) => draw.rect[5] + draw.rect[7] as number) };
+    });
+    expect(placement.count).toBeGreaterThanOrEqual(4);
+    // A prop cropped by the canvas reads as hovering over the void.
+    expect(placement.tops.every((top: number) => top >= 0)).toBe(true);
+    expect(placement.bottoms.every((bottom: number) => bottom <= placement.height)).toBe(true);
   });
 }

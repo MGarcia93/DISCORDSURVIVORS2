@@ -43,7 +43,7 @@ export function atlasScene(pack: TilesetPack): AtlasScene {
   const cart = blocking.find((name) => /cart|wagon/i.test(name));
   const upright = blocking.filter((name) => name !== cart);
   const standing: { sprite: string; cell: Cell }[] = [];
-  for (const [cell, index] of [[{ x: 3, y: 3 }, 0], [{ x: 2, y: 2 }, 1], [{ x: 0, y: 1 }, 2]] as const) {
+  for (const [cell, index] of [[{ x: 3, y: 3 }, 0], [{ x: 2, y: 3 }, 1], [{ x: 4, y: 4 }, 2]] as const) {
     const sprite = upright[index];
     if (sprite) standing.push({ sprite, cell });
   }
