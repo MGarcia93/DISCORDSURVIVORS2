@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('chapter terrain leads into only the current stage; entry/back never advance or save', async ({ page }, testInfo) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-rest').click();
   const map = page.getByTestId('campaign-map');
   await expect(map).toHaveAttribute('data-level', 'overview');
@@ -48,7 +48,7 @@ test('overview shows real stage forks and terminal detail remains read-only', as
 });
 
 test('loaded and replaced runs reject detached map controls', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-rest').click();
   await page.getByTestId('map-enter-stage').click();
   const step = await page.locator('[data-node-id="app-rest.skirmish"]').elementHandle();

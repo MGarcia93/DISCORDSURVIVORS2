@@ -5,7 +5,7 @@ import { waitOutBattle, winTacticalBattle } from './tacticalPlay.js';
 test('fixture A full circuit: single canvas, committed route text, honest completion', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await expect(page.getByTestId('app-menu-screen')).toBeVisible();
   expect(await page.locator('canvas').count()).toBe(0);
   await page.getByTestId('menu-start-app-a').click();
@@ -64,7 +64,7 @@ test('fixture A full circuit: single canvas, committed route text, honest comple
 });
 
 test('defeat ends the run once, no retry, failed map keeps deferred text', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-a.briefing"]').click();
@@ -101,7 +101,7 @@ test('defeat ends the run once, no retry, failed map keeps deferred text', async
 });
 
 test('stale controls from a replaced run and replaced screens cannot act', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
   const staleNode = await page.locator('[data-node-id="app-a.briefing"]').elementHandle();
@@ -133,7 +133,7 @@ test('stale controls from a replaced run and replaced screens cannot act', async
 });
 
 test('abandoning a live battle via the shell bar disposes it and late result cannot navigate', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-a.briefing"]').click();
@@ -156,7 +156,7 @@ test('abandoning a live battle via the shell bar disposes it and late result can
 });
 
 test('fixture B completes through the same shell modules', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-b').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-b.briefing"]').click();
@@ -179,7 +179,7 @@ test('fixture B completes through the same shell modules', async ({ page }) => {
 test('narrow menu, map, dialogue and result avoid horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await expect(page.getByTestId('menu-start-app-a')).toBeVisible();
   expect(await overflow()).toBeLessThanOrEqual(0);
   await page.getByTestId('menu-start-app-a').click();

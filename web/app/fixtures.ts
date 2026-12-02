@@ -1,29 +1,23 @@
-import type { CampaignDefinition, CampaignReferences } from '../../src/campaign/campaignDefinition.js';
 import type { NarrativeScene } from '../../src/narrative/narrativeScene.js';
-import type { StoryContext } from '../../src/story/storyTypes.js';
 import { narrativeContext, narrativeFixtures } from '../narrative/fixtures.js';
-import type { BattleDialogueRule } from '../../src/narrative/battleDialogue.js';
 import { battleDialogueRules } from '../narrative/battleDialogueFixtures.js';
 
 /**
  * Development-only application fixtures: the same shell circuit with different
  * content identities and text. Combat uses the existing `test-4v2` content.
  */
-import type { DeathSceneBinding } from '../../src/narrative/deathScene.js';
 import { loadFirstDeathScene } from '../../src/integration/firstDeathScene.js';
+export { DEFAULT_PARTY, partyOf, resolveFixtureTactical } from './fixtureTypes.js';
+export type { AppFixture } from './fixtureTypes.js';
+import type { AppFixture } from './fixtureTypes.js';
 import { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor } from './storyStageFixture.js';
 
 export { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor };
-import type { TacticalBattleSetup } from '../../src/integration/tacticalCampaignBattle.js';
-import type { TacticalAiProfile } from '../../src/combat/planEnemyTurn.js';
 import {
   CAMPAIGN_ENCOUNTER_ID, campaignContent, campaignSetup, firstStageProps, firstStageRoad, firstStageSetup,
   TACTICAL_AI_PROFILE, TACTICAL_ENCOUNTER_ID, tacticalFixtureContent,
 } from './tacticalContent.js';
-import type { BoardProp } from '../tactical/themes.js';
-import type { BoardAppearance } from '../tactical/tileset.js';
 import { FOREST_PACK } from '../tactical/environments.js';
-import type { ActorBinding } from '../../src/integration/campaignBattle.js';
 
 /** Every campaign fixture resolves combat on the tactical board with the same v2 content. */
 const tacticalCampaign = {
@@ -33,47 +27,6 @@ const tacticalCampaign = {
 } as const;
 
 /** Development default: four prototype allies. Story fixtures may declare their own party. */
-export const DEFAULT_PARTY: readonly ActorBinding[] = Object.freeze([1, 2, 3, 4].map((index) => Object.freeze({
-  actorInstanceId: `ally-${index}`, actorDefinitionId: 'test-ally',
-  sheetId: `sheet-${index}`, memberId: `member-${index}`,
-})));
-
-/** Party used to start a fresh run. */
-export function partyOf(fixture: AppFixture): readonly ActorBinding[] { return fixture.party ?? DEFAULT_PARTY; }
-
-export interface AppFixture {
-  readonly id: string;
-  readonly label: string;
-  readonly definition: CampaignDefinition;
-  readonly references: CampaignReferences;
-  readonly scenes: Readonly<Record<string, NarrativeScene>>;
-  readonly context: StoryContext;
-  readonly rests?: ReadonlySet<string>;
-  readonly battleDialogue?: readonly BattleDialogueRule[];
-  readonly firstDeath?: DeathSceneBinding;
-  readonly sceneIds?: readonly string[];
-  readonly loadScene?: (id: string) => Promise<NarrativeScene>;
-  readonly notice?: string;
-  readonly unavailableSteps?: Readonly<Record<string, string>>;
-  /** Content JSON for this fixture; omitted keeps the shared prototype content. */
-  readonly content?: unknown;
-  /** Encounter used to initialize persistent sheets and to resolve combat activities. */
-  readonly encounterId?: string;
-  /** Active party for a fresh run; the persistent snapshot owns it once the run starts. */
-  readonly party?: readonly ActorBinding[];
-  readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile;
-    readonly theme?: 'stone' | 'forest'; readonly props?: readonly BoardProp[];
-    readonly road?: readonly { readonly x: number; readonly y: number }[]; readonly appearance?: BoardAppearance };
-  readonly tacticalEncounters?: Readonly<Record<string, AppFixture['tactical']>>;
-}
-
-/** Explicit per-encounter bindings take precedence; legacy fixtures keep their single setup. */
-export function resolveFixtureTactical(fixture: AppFixture, encounterId: string): AppFixture['tactical'] | undefined {
-  if (fixture.tacticalEncounters) return Object.hasOwn(fixture.tacticalEncounters, encounterId)
-    ? fixture.tacticalEncounters[encounterId] : undefined;
-  return encounterId === (fixture.encounterId ?? 'test-4v2') ? fixture.tactical : undefined;
-}
-
 interface FixtureText {
   readonly chapter: string;
   readonly stage: string;

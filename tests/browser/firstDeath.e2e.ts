@@ -4,7 +4,7 @@ import { passTurn, readTacticalUnits, winTacticalBattle } from './tacticalPlay.j
 import type { Page } from '@playwright/test';
 
 async function startWounded(page: Page, all = true) {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-first-death').click();
   await page.evaluate((all) => {
     const key = 'ds2.campaign.slot.1';
@@ -34,7 +34,7 @@ async function win(page: Page) {
 }
 
 test('confirmed first death precedes result, interrupted playback returns and completed playback stays consumed', async ({ page }, testInfo) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-first-death').click();
   await page.evaluate(() => {
     const key = 'ds2.campaign.slot.1';
@@ -154,7 +154,7 @@ test('victory without permanent deaths keeps the ordinary result and never loads
   page.on('request', (request) => {
     if (request.url().includes('/global-first-death.ts')) loads.push(request.url());
   });
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-first-death').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-rest.skirmish"]').click();

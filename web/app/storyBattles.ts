@@ -6,7 +6,7 @@ import kits from '../../data/combat/story-prototype.json' with { type: 'json' };
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import { DEFAULT_TACTICAL_AI_PROFILE } from '../../src/combat/planEnemyTurn.js';
 import { atlasPack } from '../tactical/environments.js';
-import type { AppFixture } from './fixtures.js';
+import type { AppFixture } from './fixtureTypes.js';
 
 const maps = [ambush, patrol, reinforcements].map(loadBattleMap);
 export const storyBattleContent = { ...kits, encounters: encounters.map(({ mapId: _mapId, ...encounter }) => encounter) };

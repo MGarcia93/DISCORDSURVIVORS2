@@ -3,7 +3,7 @@ import { enterCurrentStage } from './mapNavigation.js';
 import { passTurn } from './tacticalPlay.js';
 
 test('three slots save at boundaries and restore across an actual reload', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await expect(page.getByTestId('save-slot')).toHaveCount(3);
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
@@ -42,7 +42,7 @@ test('three slots save at boundaries and restore across an actual reload', async
 
 test('storage write failure remains visible after dialogue navigation', async ({ page }) => {
   await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('Quota exceeded'); }; });
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
   await expect(page.getByTestId('app-message')).toContainText('Autosave failed for slot 1');
@@ -55,7 +55,7 @@ test('storage write failure remains visible after dialogue navigation', async ({
 });
 
 test('corrupt and incompatible slots are identified without rewriting saved bytes', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.evaluate(() => {
     localStorage.setItem('ds2.campaign.slot.1', '{broken');
     localStorage.setItem('ds2.campaign.slot.2', JSON.stringify({ saveVersion: 999 }));
@@ -70,7 +70,7 @@ test('corrupt and incompatible slots are identified without rewriting saved byte
 });
 
 test('conflicting replacement and detached confirmation preserve other slot bytes', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await page.getByTestId('app-menu').click();
   await page.getByTestId('menu-start-app-b').click();
@@ -95,7 +95,7 @@ test('conflicting replacement and detached confirmation preserve other slot byte
 });
 
 test('pending activity completion cannot navigate or save into a replacement run', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   const before = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
   await enterCurrentStage(page);
@@ -111,7 +111,7 @@ test('pending activity completion cannot navigate or save into a replacement run
 });
 
 test('loaded wounds and exhausted uses survive real battle closure and terminal reload', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-a.briefing"]').click();

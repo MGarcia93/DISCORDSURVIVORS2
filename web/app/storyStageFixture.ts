@@ -3,7 +3,7 @@ import { createStageSceneLoader, deriveStageDefinition, deriveStageSceneIds } fr
 import { createStoryCatalog } from '../../src/story/storyCatalog.js';
 import { loadFirstDeathScene } from '../../src/integration/firstDeathScene.js';
 import { storyBattleContent, storyBattleSetups } from './storyBattles.js';
-import type { AppFixture } from './fixtures.js';
+import type { AppFixture } from './fixtureTypes.js';
 
 const storyStageBoundaryStepId = 'c1.s2.step1';
 const storyStageBoundaryEventId = 'c1.s2.integration-pending';

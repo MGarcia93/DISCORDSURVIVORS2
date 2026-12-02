@@ -7,7 +7,7 @@ const key = 'ds2.campaign.slot.1';
 const bytes = (page: Page) => page.evaluate(key => localStorage.getItem(key)!, key);
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
 async function closeWithOneDeath(page: Page) {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-first-death').click();
   await page.evaluate(key => {
     const save = JSON.parse(localStorage.getItem(key)!);

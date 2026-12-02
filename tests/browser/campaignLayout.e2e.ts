@@ -19,7 +19,7 @@ async function fillsGameArea(page: Page, selector: string) {
 test('menu, map and dialogue keep the same full-height frame on desktop and narrow screens', async ({ page }, testInfo) => {
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
-    await page.goto('/shell.html');
+    await page.goto('/shell.html?fixtures=dev');
     await fillsGameArea(page, '.app-menu');
     const frameTop = (await page.getByTestId('app-content').boundingBox())!.y;
     await page.getByTestId('menu-start-app-a').click();
@@ -60,7 +60,7 @@ test('the atlas draws the authored fork and keeps future landmarks non-interacti
 });
 
 test('battle result and confirmed-rest screen use the same full-height frame', async ({ page }, testInfo) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-rest').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-rest.skirmish"]').click();

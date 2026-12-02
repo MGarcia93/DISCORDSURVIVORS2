@@ -13,7 +13,7 @@ async function readScene(page: Page) {
 
 test('real first stage preserves boundary saves, plays authored scenes and unlocks next stage only after rest', async ({ page }, testInfo) => {
   test.setTimeout(240_000);
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-story-c1-stage1').click();
   await expect(page.getByTestId('app-title')).toContainText('prototype combat');
   await enterCurrentStage(page);
@@ -86,7 +86,7 @@ test('real first stage preserves boundary saves, plays authored scenes and unloc
 test('story loads only its own stage and never mutates a save when switching runs', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (request) => { if (request.url().includes('/src/story/chapters/')) requests.push(request.url()); });
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-story-c1-stage1').click();
   await enterCurrentStage(page);
   // The stage definition is derived from the authored stage documents; other chapters stay unloaded.

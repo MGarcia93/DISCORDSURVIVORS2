@@ -5,7 +5,7 @@ import { waitOutBattle, winTacticalBattle } from './tacticalPlay.js';
 test('runs the full fixture circuit: dialogue choice, combat, result and completion', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await expect(page.getByTestId('app-menu-screen')).toBeVisible();
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
@@ -35,7 +35,7 @@ test('runs the full fixture circuit: dialogue choice, combat, result and complet
 });
 
 test('serves a second compatible fixture through the same shell and modules', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-b').click();
   await enterCurrentStage(page);
   await expect(page.getByTestId('app-title')).toHaveText('Fixture route B');
@@ -51,7 +51,7 @@ test('serves a second compatible fixture through the same shell and modules', as
 });
 
 test('menu navigation replaces the run without duplicating screens', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await expect(page.getByTestId('app-menu')).toBeVisible();
   await page.getByTestId('app-menu').click();
@@ -67,7 +67,7 @@ test('menu navigation replaces the run without duplicating screens', async ({ pa
 });
 
 test('reports defeat and returns to the failed map without inventing dialogue', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-a.briefing"]').click();
@@ -86,7 +86,7 @@ test('reports defeat and returns to the failed map without inventing dialogue', 
 
 test('stays usable at a narrow viewport without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await expect(page.getByTestId('menu-start-app-a')).toBeVisible();
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);

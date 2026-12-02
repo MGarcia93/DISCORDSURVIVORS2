@@ -11,7 +11,7 @@ async function finishBattle(page: Page) {
 const readSave = (page: Page) => page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
 
 test('stage-ending rest confirms full recovery once and next stage reloads recovered', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-rest').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-rest.skirmish"]').click();
@@ -44,7 +44,7 @@ test('stage-ending rest confirms full recovery once and next stage reloads recov
 });
 
 test('cancel and reload before confirmation retain wounded checkpoint and offer rest again', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-rest').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-rest.skirmish"]').click();
@@ -68,7 +68,7 @@ test('cancel and reload before confirmation retain wounded checkpoint and offer 
 });
 
 test('rest preserves loaded permanent death and recharges spent uses; failed save stays visible', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.evaluate(() => {
     localStorage.setItem('ds2.campaign.slot.2', 'slot-two');
     localStorage.setItem('ds2.campaign.slot.3', 'slot-three');
@@ -130,7 +130,7 @@ test('rest preserves loaded permanent death and recharges spent uses; failed sav
 });
 
 test('async rest controls allow one pending confirmation and stay inert after disposal', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   const result = await page.evaluate(async () => {
     const modulePath = '/rest/restScreen.ts';
     const { openRestScreen } = await import(modulePath);

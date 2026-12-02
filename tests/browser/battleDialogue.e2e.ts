@@ -4,7 +4,7 @@ import { clickTacticalCell, winTacticalBattle } from './tacticalPlay.js';
 import { resolve } from 'node:path';
 
 test('opening comments buffer before mount; pausing comments never blocks combat and disposed controls stay inert', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-banter').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-banter.battle"]').click();
@@ -42,7 +42,7 @@ test('opening comments buffer before mount; pausing comments never blocks combat
 });
 
 test('warning presenter is text-only, fits desktop/narrow and clears its timer on disposal', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.clock.install();
   const result = await page.evaluate(async (consumerPath) => {
     const overlayPath = '/narrative/battleDialogueOverlay.ts';
@@ -72,7 +72,7 @@ test('warning presenter is text-only, fits desktop/narrow and clears its timer o
 });
 
 test('speaker death invalidates a paused visible line without removing the resume control', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.clock.install();
   await page.evaluate(async (path) => {
     const { createBattleDialogue } = await import(path);
@@ -102,7 +102,7 @@ test('speaker death invalidates a paused visible line without removing the resum
 });
 
 test('paused comments do not delay the existing 700 ms result transition', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-banter').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-banter.battle"]').click();
@@ -113,7 +113,7 @@ test('paused comments do not delay the existing 700 ms result transition', async
 });
 
 test('terminal opening drops buffered comments instead of mounting a stale screen', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.evaluate(async (path) => {
     const module = await import(path);
     module.campaignContent.actors[0].speed = 1;
@@ -130,7 +130,7 @@ test('terminal opening drops buffered comments instead of mounting a stale scree
 });
 
 test('immediate replacement during opening cannot mount comments from the old run', async ({ page }) => {
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-banter').click();
   await enterCurrentStage(page);
   await page.evaluate(() => {

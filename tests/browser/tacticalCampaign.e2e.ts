@@ -41,7 +41,7 @@ test('plays a campaign encounter on the tactical board and closes the stage', as
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
-  await page.goto('/shell.html');
+  await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-tactical').click();
   await enterCurrentStage(page);
   await page.locator('[data-node-id="app-tactical.battle"]').click();

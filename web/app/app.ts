@@ -16,8 +16,9 @@ import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
 import { createAppShell } from './shell.js';
 import { openMenuScreen } from './menuScreen.js';
-import { shellFixtures as appFixtures, cachedStoryStageFixture, loadStoryStageFixture, partyOf, resolveFixtureTactical, storyStageDescriptor } from './fixtures.js';
-import type { AppFixture } from './fixtures.js';
+import { partyOf, resolveFixtureTactical } from './fixtureTypes.js';
+import { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor } from './storyStageFixture.js';
+import type { AppFixture } from './fixtureTypes.js';
 import { activityScreen, resultMessage } from './flow.js';
 import { decodeCampaignSnapshot, encodeCampaignSnapshot } from '../../src/persistence/campaignSnapshot.js';
 import type { CampaignSnapshot, CampaignSaveContext } from '../../src/persistence/campaignSnapshot.js';
@@ -58,6 +59,14 @@ interface ActiveRun {
 }
 
 const messageOf = (error: unknown): string => error instanceof Error ? error.message : String(error);
+/** Development fixtures stay out of the product menu unless explicitly requested. */
+const devFixturesVisible = (): boolean => new URLSearchParams(location.search).get('fixtures') === 'dev';
+let devFixtureCache: readonly AppFixture[] | null = null;
+async function devFixtures(): Promise<readonly AppFixture[]> {
+  if (!devFixturesVisible()) return [];
+  if (!devFixtureCache) devFixtureCache = (await import('./fixtures.js')).shellFixtures;
+  return devFixtureCache;
+}
 const failure = (message: string, code = 'invalid-command'): ConditionResult<never> =>
   ({ ok: false, error: { code, path: 'command', message } });
 
@@ -69,7 +78,7 @@ function fixtureContent(fixture: AppFixture): Content {
 const fixtureEncounter = (fixture: AppFixture): string => fixture.encounterId ?? 'test-4v2';
 
 function saveContext(id: string): CampaignSaveContext | undefined {
-  const fixture = appFixtures.find((entry) => entry.id === id)
+  const fixture = devFixtureCache?.find((entry) => entry.id === id)
     ?? (id === storyStageDescriptor.id ? cachedStoryStageFixture() ?? undefined : undefined);
   if (!fixture) return undefined;
   const content = fixtureContent(fixture);
@@ -207,7 +216,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
     shell.show(openMenuScreen(shell.content, {
-      fixtures: [...appFixtures.map(({ id, label }) => ({ id, label })), { ...storyStageDescriptor }],
+      fixtures: [...(await devFixtures()).map(({ id, label }) => ({ id, label })), { ...storyStageDescriptor }],
       onStart: (fixtureId) => { void startRun(fixtureId); },
       selectedSlot,
       slots: campaignSlots.map((id) => {
@@ -228,7 +237,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (stored.value === null) { shell.setMessage('Save slot is empty'); return; }
     const decoded = decodeCampaignSnapshot(stored.value, saveContext);
     if (!decoded.ok) { shell.setMessage(decoded.message); return; }
-    let fixture = appFixtures.find((entry) => entry.id === decoded.snapshot.fixtureId);
+    let fixture = (await devFixtures()).find((entry) => entry.id === decoded.snapshot.fixtureId);
     if (!fixture && decoded.snapshot.fixtureId === storyStageDescriptor.id) {
       try { fixture = await loadStoryStageFixture(); } catch (error) {
         shell.setMessage(`Story unavailable: ${messageOf(error)}`); return;
@@ -267,7 +276,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   }
   async function startRun(fixtureId: string, confirmation?: { slot: CampaignSlot; bytes: string }): Promise<void> {
     if (disposed) return;
-    let fixture = appFixtures.find((entry) => entry.id === fixtureId);
+    let fixture = (await devFixtures()).find((entry) => entry.id === fixtureId);
     if (!fixture && fixtureId === storyStageDescriptor.id) {
       try { fixture = await loadStoryStageFixture(); } catch (error) {
         shell.setMessage(`Story unavailable: ${messageOf(error)}`); return;

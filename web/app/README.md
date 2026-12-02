@@ -25,7 +25,8 @@ Campaign flows drive the board through `tests/browser/tacticalPlay.ts`.
 - `shell.ts` keeps exactly one active screen, a shared title/Menu bar and an alert line.
   `show(screen)` disposes the previous screen; `dispose()` aborts listeners and the
   active screen. It owns navigation lifetime only.
-- `menuScreen.ts` offers the two compatible fixtures and nothing else.
+- `menuScreen.ts` offers the story entry by default. Development fixtures stay out of the product
+  menu and load only with `?fixtures=dev`, in a separate chunk (`fixtures.ts`).
 - `flow.ts` maps supported activity kinds to a screen (`event` → dialogue,
   `combat`/`boss` → battle, `rest`/`special` → unimplemented) and produces the result
   title/detail. It is pure and unit-tested.
