@@ -108,7 +108,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "goblin-guard",
@@ -198,7 +201,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "redbrand",
@@ -236,7 +242,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "redbrand-archer",
@@ -274,7 +283,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-arquero"
+      }
     },
     {
       "id": "redbrand-captain",
@@ -323,7 +335,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "bugbear",
@@ -361,7 +376,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "nothic",
@@ -399,7 +417,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "mage",
@@ -437,7 +458,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "spider",
@@ -475,7 +499,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "glasstaff",
@@ -524,7 +551,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "goblin-veteran",
@@ -603,7 +633,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "veteran-guard",
@@ -641,7 +674,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guardia"
+      }
     },
     {
       "id": "hobgoblin",
@@ -690,7 +726,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "dire-wolf",
@@ -728,7 +767,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "giant-spider",
@@ -777,7 +819,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "cultist",
@@ -815,7 +860,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "zombie",
@@ -842,7 +890,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "orc",
@@ -880,7 +931,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "ogre",
@@ -929,7 +983,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "mercenary",
@@ -967,7 +1024,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "grol",
@@ -1016,7 +1076,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "brughor",
@@ -1065,7 +1128,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "gog",
@@ -1114,7 +1180,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "venomfang",
@@ -1163,7 +1232,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "skeleton",
@@ -1190,7 +1262,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "skeleton-archer",
@@ -1228,7 +1303,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-arquero"
+      }
     },
     {
       "id": "ooze",
@@ -1266,7 +1344,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "stirge",
@@ -1293,7 +1374,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "bat",
@@ -1320,7 +1404,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "bugbear-veteran",
@@ -1369,7 +1456,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "ghoul",
@@ -1407,7 +1497,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "wraith",
@@ -1445,7 +1538,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "mine-zombie",
@@ -1472,7 +1568,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "mine-giant-spider",
@@ -1521,7 +1620,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "mormesk",
@@ -1570,7 +1672,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "spectator",
@@ -1619,7 +1724,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     },
     {
       "id": "nezznar",
@@ -1668,7 +1776,10 @@
             "type": "random-opponent"
           }
         }
-      ]
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
     }
   ]
 }
