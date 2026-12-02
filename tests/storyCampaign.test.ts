@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { deriveStageSteps } from '../src/integration/storyCampaign.js';
+import { deriveStageDefinition, deriveStageSteps } from '../src/integration/storyCampaign.js';
+import { validateCampaignDefinition } from '../src/campaign/campaignDefinition.js';
 import { createStoryCatalog } from '../src/story/storyCatalog.js';
 import type { StoryDocument } from '../src/story/storyDocument.js';
 
@@ -52,4 +53,26 @@ test('derives the real c1.s1 stage from its authored documents', async () => {
   expect(derived.map((step) => step.type)).toEqual(['event', 'combat', 'combat', 'combat', 'event', 'rest']);
   expect(derived[1]).toMatchObject({ type: 'combat', encounterId: 'c1.s1.step2' });
   expect(derived[5]).toMatchObject({ type: 'rest', restId: 'c1.s1.step6' });
+});
+
+test('derives a validated one-stage definition and its capability registries', async () => {
+  const catalog = createStoryCatalog({
+    'c1.s1.step1': () => import('../src/story/chapters/c1/s1-step1.js'),
+    'c1.s1.step2': () => import('../src/story/chapters/c1/s1-step2.js'),
+    'c1.s1.step3': () => import('../src/story/chapters/c1/s1-step3.js'),
+    'c1.s1.step4': () => import('../src/story/chapters/c1/s1-step4.js'),
+    'c1.s1.step5': () => import('../src/story/chapters/c1/s1-step5.js'),
+    'c1.s1.step6': () => import('../src/story/chapters/c1/s1-step6.js'),
+  });
+  const documents = await Promise.all(catalog.ids.map((id) => catalog.load(id)));
+  const { definition, references } = deriveStageDefinition({ stageId: 'c1.s1', stageTitle: 'La emboscada',
+    chapterId: 'c1', chapterTitle: 'Goblin Arrows', contentRevision: 'story-1', documents });
+  expect(definition.entryStepId).toBe('c1.s1.step1');
+  expect(definition.chapters[0]!.stages[0]!.steps.map((step) => step.type))
+    .toEqual(['event', 'combat', 'combat', 'combat', 'event', 'rest']);
+  expect(definition.chapters[0]!.stages[0]!.steps.at(-1)!.routes[0]!.target).toEqual({ kind: 'end' });
+  expect([...references.encounters]).toEqual(['c1.s1.step2', 'c1.s1.step3', 'c1.s1.step4']);
+  expect([...references.events]).toEqual(['c1.s1.step1', 'c1.s1.step5']);
+  expect([...references.rests]).toEqual(['c1.s1.step6']);
+  expect(validateCampaignDefinition(definition, references).ok).toBe(true);
 });

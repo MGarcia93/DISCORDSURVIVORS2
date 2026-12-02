@@ -3,7 +3,7 @@
  * activity type and routes — while the encounter or rest content is resolved by the content layer.
  * The authored `binding` field is authoring metadata and never gates the run.
  */
-import type { StepDefinition } from '../campaign/campaignDefinition.js';
+import type { CampaignDefinition, CampaignReferences, StepDefinition } from '../campaign/campaignDefinition.js';
 import type { Cue, StoryDocument } from '../story/storyDocument.js';
 
 export type StoryActivityType = 'combat' | 'boss' | 'rest' | 'shop' | 'exploration';
@@ -30,4 +30,32 @@ export function deriveStageSteps(
     if (type === 'rest') return { id: doc.id, type: 'rest', restId: doc.id, routes };
     return { id: doc.id, type: 'event', eventId: doc.id, routes };
   });
+}
+
+export interface StageDefinitionInput {
+  readonly stageId: string;
+  readonly stageTitle: string;
+  readonly chapterId: string;
+  readonly chapterTitle: string;
+  readonly contentRevision: string;
+  readonly documents: readonly StoryDocument[];
+  readonly nextStageStepId?: string | null;
+}
+
+/** One stage definition and its capability registries, derived from the authored documents. */
+export function deriveStageDefinition(input: StageDefinitionInput): {
+  readonly definition: CampaignDefinition; readonly references: CampaignReferences;
+} {
+  const steps = deriveStageSteps(input.documents, { nextStageStepId: input.nextStageStepId ?? null });
+  const definition: CampaignDefinition = { schemaVersion: 1, id: `story-${input.stageId}`,
+    contentRevision: input.contentRevision, entryStepId: steps[0]!.id,
+    chapters: [{ id: input.chapterId, title: input.chapterTitle,
+      stages: [{ id: input.stageId, title: input.stageTitle, steps }] }] };
+  const references: CampaignReferences = {
+    encounters: new Set(steps.flatMap((step) => step.type === 'combat' || step.type === 'boss' ? [step.encounterId] : [])),
+    events: new Set(steps.flatMap((step) => step.type === 'event' ? [step.eventId] : [])),
+    rests: new Set(steps.flatMap((step) => step.type === 'rest' ? [step.restId] : [])),
+    specials: new Set(), scenes: new Set(),
+  };
+  return { definition, references };
 }
