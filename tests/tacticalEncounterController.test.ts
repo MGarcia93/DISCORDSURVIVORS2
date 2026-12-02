@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest';
 import { loadContent } from '../src/content/loadContent.js';
+import type { Content } from '../src/content/types.js';
 import type { ConditionResult } from '../src/combat/conditionCombat.js';
 import { createCampaign } from '../src/campaign/campaignState.js';
+import type { CampaignDefinition, CampaignReferences } from '../src/campaign/campaignDefinition.js';
 import { createDispatcher } from '../src/application/events/dispatcher.js';
 import type { Command, Fact } from '../src/application/events/dispatcher.js';
 import { createEncounterController } from '../src/application/encounters/encounterController.js';
@@ -34,13 +36,8 @@ const bindings: readonly ActorBinding[] = [{ actorInstanceId: 'hero', actorDefin
 const resources: RunResources = [{ sheetId: 'sheet-hero', memberId: 'member-hero', actorDefinitionId: 'hero', hp: 17, maxHp: 20,
   status: 'alive', uses: [{ abilityId: 'bolt', maxUses: null, remaining: null }] }];
 
-it('runs a campaign encounter through the tactical battle and returns the same result contract', async () => {
-  const content = value(loadContent(JSON.stringify(source)));
-  const definition = { schemaVersion: 1, id: 'tac', contentRevision: '1', entryStepId: 'tac.one',
-    chapters: [{ id: 'tac.chapter', title: 'Tactical', stages: [{ id: 'tac.stage', title: 'Tactical', steps: [
-      { id: 'tac.one', type: 'combat', encounterId: 'fight', routes: [{ id: 'tac.end', target: { kind: 'end' } }] },
-    ] }] }] };
-  const created = createCampaign(definition, { encounters: new Set(['fight']), events: new Set(), rests: new Set(), specials: new Set(), scenes: new Set() }, { instanceId: 'run' });
+function wire(content: Content, definition: CampaignDefinition, references: CampaignReferences) {
+  const created = createCampaign(definition, references, { instanceId: 'run' });
   if (!created.ok) throw new Error(created.error.message);
   const campaign = created.value;
   const controller = createEncounterController({
@@ -62,6 +59,17 @@ it('runs a campaign encounter through the tactical battle and returns the same r
         ? { owner: 'campaign', instanceId: 'run', expectedRevision: campaign.view().revision }
         : { owner: 'encounter', instanceId: encounter?.instanceId ?? 'missing', expectedRevision: encounter?.revision ?? 0 } } as Command<EncounterCommands>);
   };
+  return { campaign, controller, facts, send };
+}
+
+it('runs a campaign encounter through the tactical battle and returns the same result contract', async () => {
+  const content = value(loadContent(JSON.stringify(source)));
+  const definition = { schemaVersion: 1, id: 'tac', contentRevision: '1', entryStepId: 'tac.one',
+    chapters: [{ id: 'tac.chapter', title: 'Tactical', stages: [{ id: 'tac.stage', title: 'Tactical', steps: [
+      { id: 'tac.one', type: 'combat', encounterId: 'fight', routes: [{ id: 'tac.end', target: { kind: 'end' } }] },
+    ] }] }] } as const satisfies CampaignDefinition;
+  const references: CampaignReferences = { encounters: new Set(['fight']), events: new Set(), rests: new Set(), specials: new Set(), scenes: new Set() };
+  const { campaign, controller, facts, send } = wire(content, definition, references);
 
   expect((await send('activity.start', { nodeId: 'tac.one' })).ok).toBe(true);
   expect((await send('combat.open', {})).ok).toBe(true);
@@ -88,4 +96,38 @@ it('runs a campaign encounter through the tactical battle and returns the same r
   expect(facts.some((fact) => fact.type === 'combat.transition' && fact.payload.fact.type === 'action.resolved')).toBe(true);
   expect(facts.some((fact) => fact.type === 'combat.transition' && fact.payload.fact.type === 'encounter.completed')).toBe(true);
   expect(facts.some((fact) => fact.type === 'activity.completed')).toBe(true);
+});
+
+it('ends a campaign combat as escaped through the tactical board and routes on the method', async () => {
+  const escaped = { ...source, encounters: [{ id: 'fight', escape: { combatantId: 'brute', afterTurns: 1 },
+    combatants: source.encounters[0]!.combatants }] };
+  const content = value(loadContent(JSON.stringify(escaped)));
+  const definition = { schemaVersion: 1, id: 'tac', contentRevision: '1', entryStepId: 'tac.one',
+    chapters: [{ id: 'tac.chapter', title: 'Tactical', stages: [{ id: 'tac.stage', title: 'Tactical', steps: [
+      { id: 'tac.one', type: 'combat', encounterId: 'fight', routes: [
+        { id: 'tac.escaped', when: (context) => context.method === 'escaped', target: { kind: 'step', id: 'tac.after' } },
+        { id: 'tac.end', target: { kind: 'end' } },
+      ] },
+      { id: 'tac.after', type: 'event', eventId: 'scene', routes: [{ id: 'tac.after-end', target: { kind: 'end' } }] },
+    ] }] }] } as const satisfies CampaignDefinition;
+  const references: CampaignReferences = { encounters: new Set(['fight']), events: new Set(['scene']), rests: new Set(), specials: new Set(), scenes: new Set() };
+  const { campaign, controller, facts, send } = wire(content, definition, references);
+
+  expect((await send('activity.start', { nodeId: 'tac.one' })).ok).toBe(true);
+  expect((await send('combat.open', {})).ok).toBe(true);
+  expect((await send('combat.act', { action: { type: 'wait' } })).ok).toBe(true);
+
+  const battle = controller.view()!.battle!;
+  expect(battle.phase).toBe('finished');
+  expect(battle.outcome).toBe('escaped');
+  expect(battle.snapshot.combat.encounter.combatants.find((actor) => actor.id === 'brute')?.status).toBe('alive');
+  expect(campaign.view()).toMatchObject({ phase: 'ready', availableStepId: 'tac.after' });
+  expect(campaign.view().resolutions.at(-1)).toEqual({ stepId: 'tac.one', method: 'escaped' });
+  expect(campaign.view().deaths).toEqual([]);
+  expect(facts.some((fact) => fact.type === 'sheet.died')).toBe(false);
+
+  const restored = createCampaign(definition, references, { instanceId: 'run', checkpoint: campaign.checkpoint() });
+  expect(restored.ok).toBe(true);
+  if (!restored.ok) return;
+  expect(restored.value.view()).toEqual(campaign.view());
 });
