@@ -1543,7 +1543,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           if (rect) drawFrame(rect, fromPoint.x, fromPoint.y, angle);
         } else if (progress < 0.85) {
           const travel = (progress - 0.2) / 0.65;
-          const rect = frameAt('travel', (travel * 3) % 1);
+          const rect = frameAt('travel', travel);
           if (rect) drawFrame(rect, fromPoint.x + (toPoint.x - fromPoint.x) * travel,
             fromPoint.y + (toPoint.y - fromPoint.y) * travel, angle);
         } else {

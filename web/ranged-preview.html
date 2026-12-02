@@ -11,6 +11,12 @@ const sheet = new Image();
 sheet.src = '/assets/sprites/abilities/ranged-generic/sheet.png';
 const map = await (await fetch('/assets/sprites/abilities/ranged-generic/map.json')).json();
 const center = { x: canvas.width / 2, y: canvas.height / 2 };
+const TILE_W = 128, TILE_H = 64;
+const iso = (cx, cy) => ({ x: center.x + (cx - cy) * TILE_W / 2, y: center.y + (cx + cy) * TILE_H / 2 });
+const gridCases = [
+  { label: '+4 X (derecha en grilla)', to: iso(4, 0) },
+  { label: '-4 Y (arriba en grilla)', to: iso(0, -4) },
+];
 const angles = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => d * Math.PI / 180);
 const radius = 240;
 function frameRect(map, index) {
@@ -46,7 +52,7 @@ function render(now) {
       if (rect) drawFrame(rect, center.x, center.y, angle, scale);
     } else if (t < 0.85) {
       const travel = (t - 0.2) / 0.65;
-      const rect = frameAt('travel', (travel * 3) % 1);
+      const rect = frameAt('travel', travel);
       if (rect) drawFrame(rect, center.x + (to.x - center.x) * travel, center.y + (to.y - center.y) * travel, angle, scale);
     } else {
       const rect = frameAt('impact', (t - 0.85) / 0.15);
@@ -54,6 +60,19 @@ function render(now) {
     }
     ctx.strokeStyle = 'rgba(255,255,255,.15)';
     ctx.beginPath(); ctx.moveTo(center.x, center.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+  });
+  gridCases.forEach(({ to }) => {
+    const angle = Math.atan2(to.y - center.y, to.x - center.x);
+    const travel = t < 0.2 ? 0 : t < 0.85 ? (t - 0.2) / 0.65 : 1;
+    const x = center.x + (to.x - center.x) * travel;
+    const y = center.y + (to.y - center.y) * travel;
+    const rect = t < 0.85 ? frameAt('travel', travel) : frameAt('impact', (t - 0.85) / 0.15);
+    if (rect) drawFrame(rect, x, y, angle, 0.5);
+    ctx.fillStyle = 'rgba(255,220,120,.9)';
+    ctx.font = '16px sans-serif';
+    ctx.fillText(`${(angle * 180 / Math.PI).toFixed(1)}°  grid ${to === gridCases[0].to ? '+4 X' : '-4 Y'}`, to.x - 40, to.y + 40);
+    ctx.strokeStyle = 'rgba(255,220,120,.5)';
+    ctx.beginPath(); ctx.moveTo(to.x - 8, to.y); ctx.lineTo(to.x + 8, to.y); ctx.stroke();
   });
   requestAnimationFrame(render);
 }
