@@ -69,7 +69,7 @@ it('runs a campaign encounter through the tactical battle and returns the same r
       { id: 'tac.one', type: 'combat', encounterId: 'fight', routes: [{ id: 'tac.end', target: { kind: 'end' } }] },
     ] }] }] } as const satisfies CampaignDefinition;
   const references: CampaignReferences = { encounters: new Set(['fight']), events: new Set(), rests: new Set(), specials: new Set(), scenes: new Set() };
-  const { campaign, controller, facts, send } = wire(content, definition, references);
+  const { controller, facts, send } = wire(content, definition, references);
 
   expect((await send('activity.start', { nodeId: 'tac.one' })).ok).toBe(true);
   expect((await send('combat.open', {})).ok).toBe(true);

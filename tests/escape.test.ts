@@ -107,4 +107,39 @@ describe('escape in the tactical turn', () => {
       .toMatchObject({ ok: false, error: { path: expect.stringContaining('escape') } });
     expect(createTacticalSession({ ...exported, escape: null })).toMatchObject({ ok: true });
   });
+
+  it('lets the escapee death win the tie: the clock rests unfired at the limit', () => {
+    const started = value(beginTacticalTurn(sessionWithEscape({ afterTurns: 1 })));
+    const ended = endTacticalTurn(killEscapee(started));
+    expect(ended).toMatchObject({ ok: true });
+    if (ended.ok) expect(ended.value.escape).toMatchObject({ turnsElapsed: 1, fired: false });
+    if (!ended.ok) return;
+    expect(tacticalOutcome(ended.value.escape, ended.value.snapshot.combat.encounter))
+      .toMatchObject({ ok: true, value: 'ongoing' });
+  });
+
+  it('keeps counting to the limit after the escapee died on an earlier turn', () => {
+    let session = value(beginTacticalTurn(sessionWithEscape({ afterTurns: 2 })));
+    session = value(endTacticalTurn(killEscapee(session)));
+    session = value(endTacticalTurn(value(beginTacticalTurn(session))));
+    expect(session.escape).toMatchObject({ turnsElapsed: 2, fired: false });
+  });
+
+  it('reports a party wipe as defeat even when the clock fires on the same turn', () => {
+    const session = sessionWithEscape({ afterTurns: 1 });
+    const encounter = { ...session.snapshot.combat.encounter, combatants: session.snapshot.combat.encounter.combatants
+      .map((actor) => actor.side === 'ally' ? { ...actor, hp: 0, status: 'downed' as const } : actor) };
+    const fired = advanceEscape(createEscapeState({ combatantId: 'enemy-1', afterTurns: 1 })!, encounter)!;
+    expect(fired.fired).toBe(true);
+    expect(tacticalOutcome(fired, encounter)).toMatchObject({ ok: true, value: 'defeat' });
+  });
 });
+
+/** A dead unit leaves the timeline, so the escapee has to be removed there as well. */
+function killEscapee(session: ReturnType<typeof sessionWithEscape>) {
+  return value(createTacticalSession({ ...session, snapshot: { ...session.snapshot, combat: { ...session.snapshot.combat,
+    timeline: { ...session.snapshot.combat.timeline,
+      actors: session.snapshot.combat.timeline.actors.filter((actor) => actor.id !== 'enemy-1') },
+    encounter: { ...session.snapshot.combat.encounter, combatants: session.snapshot.combat.encounter.combatants
+      .map((actor) => actor.id === 'enemy-1' ? { ...actor, hp: 0, status: 'dead' as const } : actor) } } } }));
+}

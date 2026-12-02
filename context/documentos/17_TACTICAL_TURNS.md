@@ -29,10 +29,13 @@ When the encounter declares `escape`, the session carries an `escape` clock (`nu
 - The clock advances once per completed turn, wherever a turn ends (`endTacticalTurn` or an automatic
   end inside `finishTacticalCommand`).
 - It fires when `turnsElapsed` reaches `afterTurns`, the rule is not blocked and the escapee is alive.
-  A blocked clock stops at its limit and never fires retroactively; a dead escapee never fires.
+  A blocked clock stops at its limit and never fires retroactively; a dead escapee never fires, and its
+  clock rests unfired at the limit, which the serialized session accepts for that state only.
 - A fired escape is terminal: `tacticalOutcome` returns `escaped`, further commands are rejected, and
   the battle setup supplies `escapeBlocked` from campaign state. Downed allies still die at closure;
   the escaped enemy is never marked dead.
+- A party wipe is a defeat even when the clock fires on the same completed turn, so the campaign never
+  continues with no living combatant.
 - The serialized session validates the clock against the encounter declaration and rejects malformed
   values (unknown combatant, wrong limit, out-of-range progress, inconsistent fired flag).
 

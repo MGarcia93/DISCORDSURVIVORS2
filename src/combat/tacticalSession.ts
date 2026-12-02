@@ -130,7 +130,11 @@ function decode(value: unknown): TacticalSession {
     if (fired && (blocked || turnsElapsed < afterTurns || escapee.status !== 'alive')) {
       fail('escape.fired', 'A fired escape requires an unblocked living escapee at the turn limit');
     }
-    if (!fired && !blocked && turnsElapsed >= afterTurns) fail('escape.fired', 'A reached unblocked limit must have fired');
+    // An unblocked clock at the limit must have fired unless the escapee stopped being alive:
+    // its death (or capture) wins the tie and the clock then rests unfired at the limit.
+    if (!fired && !blocked && turnsElapsed >= afterTurns && escapee.status === 'alive') {
+      fail('escape.fired', 'A reached unblocked limit must have fired');
+    }
     escape = Object.freeze({ combatantId, afterTurns, turnsElapsed, blocked, fired });
   }
   return Object.freeze({ schemaVersion: 1, snapshot, allowances, potions, inventory, searches, checks, escape });

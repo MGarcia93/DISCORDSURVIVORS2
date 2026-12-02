@@ -37,9 +37,13 @@ export function advanceEscape(state: EscapeState | null, encounter: EncounterSta
 }
 
 export function tacticalOutcome(escape: EscapeState | null, encounter: EncounterState): ConditionResult<TacticalOutcome> {
-  if (escape?.fired) return { ok: true, value: 'escaped' };
   const outcome = combatOutcome(encounter);
-  return outcome.ok ? { ok: true, value: outcome.value.outcome } : outcome;
+  if (!outcome.ok) return outcome;
+  // A party wipe is a defeat even when the clock fires on the same completed turn: the campaign
+  // would otherwise continue with no living combatant.
+  if (outcome.value.outcome === 'defeat') return { ok: true, value: 'defeat' };
+  if (escape?.fired) return { ok: true, value: 'escaped' };
+  return { ok: true, value: outcome.value.outcome };
 }
 
 /** Terminal closure: downed allies still die, but the escaped enemy is never killed by closure. */

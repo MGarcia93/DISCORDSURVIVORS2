@@ -35,9 +35,12 @@ Runner: `npx vitest run` for the domain, `npx playwright test` for the web scree
   (persisted checkpoint and campaign contract).
 - T3 | S2,S3,S5 | inline — complete — `tests/tacticalEncounterController.test.ts` runs the whole circuit:
   campaign activity → tactical battle → escape clock fires on a wait → `escaped` method → route by method
-  → reload from checkpoint. Docs 10/15/17/19 updated. Full suite 719 tests, web typecheck, build and web
-  build passed; root `tsc --noEmit` still reports 17 pre-existing errors in untouched browser and sheet
-  files. Risk: item 3.
+  → reload from checkpoint. Docs 10/15/17/19 updated. Full suite 742 tests, web typecheck, build and web
+  build passed; root `tsc --noEmit` still reports only the 17 pre-existing errors in untouched browser
+  and sheet files. Risk: item 3.
+- T4 | S3,S5 | independent verification — complete after one correction batch — verifier found the codec
+  rejecting a dead escapee's clock at the limit and an unused test binding; both fixed with RED→GREEN
+  regression tests. Verified probes adopted as `tests/escape.independent.test.ts`. Risk: item 3.
 
 ## Log
 
@@ -57,7 +60,23 @@ Runner: `npx vitest run` for the domain, `npx playwright test` for the web scree
   the encounter controller, opens the battle, waits one turn and observes `finished`/`escaped`, the
   campaign resolution `{ stepId, method: 'escaped' }`, the method-based route to `tac.after`, no death,
   and an identical view after reloading `campaign.checkpoint()`.
-- L6 — Checks: `npx vitest run` 719/719; `npm run typecheck:web`, `npm run build`, `npm run build:web`
-  pass. Root `npm run typecheck` fails on 17 errors in files untouched here (`tests/browser/*`,
-  `web/characterSheets.ts`, `web/enemySheets.ts`, `tests/characterSheet.test.ts`), pre-existing at HEAD.
+- L6 — Checks: `npx vitest run` 742/742 in 82 files; `npm run typecheck:web`, `npm run build`,
+  `npm run build:web` pass. Root `npm run typecheck` reports only the 17 errors that already exist at
+  baseline (`tests/browser/*`, `web/characterSheets.ts`, `web/enemySheets.ts`, `tests/characterSheet.test.ts`).
 - L7 — User resumed the session with "segimos conque?" and the remaining T3 closure continued inline.
+- L8 — Independent verifier (`gentle-ai-verify`, baseline `16e3cc4`): S1,S2,S4,S5,S6 met; S3 unmet with one
+  change-caused blocker — the session codec rejected `turnsElapsed >= afterTurns, fired: false` even when
+  the escapee was already dead, so a realistic battle (kill the fleeing enemy, clock reaches the limit)
+  failed with `invalid-tactical-session`. One correction batch: the codec now requires a living escapee for
+  that rule, with RED→GREEN regressions in `tests/escape.test.ts`; the unused test binding was removed.
+  Adopted verifier probes as `tests/escape.independent.test.ts` (17 tests). Advisory accepted: a
+  pre-change serialized tactical session lacks the now-required `escape` key; no production persistence
+  of active sessions exists.
+- L9 — Assumption added during the correction: a party wipe wins over a same-turn escape, because an
+  `escaped` result with every party sheet dead would leave the campaign with no eligible combatant.
+  Regression test added in `tests/escape.test.ts`; the frozen S3 tie rule for the escapee's own death is
+  unchanged.
+- L10 — Native assess over `16e3cc4..HEAD` (untracked files from a concurrent session excluded) reports
+  `medium` / `under_budget`, so no native review is due; no consent envelope was raised. The change only
+  adds an optional v2 content field, a new method value and a session field with no production
+  persistence, so the earlier item-3 risk note was wider than the diff warrants.
