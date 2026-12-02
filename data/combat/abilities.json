@@ -1,0 +1,2538 @@
+{
+  "schemaVersion": 1,
+  "abilities": [
+    {
+      "id": "weapon-strike",
+      "name": "Golpe",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 6
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "bow-shot",
+      "name": "Flechazo",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 5
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "dagger-strike",
+      "name": "Daga",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 5
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "heavy-strike",
+      "name": "Golpe pesado",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 9
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "bite",
+      "name": "Mordida",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 6
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "claw",
+      "name": "Garra",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "shield-bash",
+      "name": "Golpe de escudo",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 6
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "arcane-bolt",
+      "name": "Proyectil arcano",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "poison-bite",
+      "name": "Mordida venenosa",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 5
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "poisoned",
+          "turns": 2,
+          "damage": 2
+        }
+      ]
+    },
+    {
+      "id": "web-shot",
+      "name": "Telaraña",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 3
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "stunned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "sweep",
+      "name": "Barrido",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "crushing-blow",
+      "name": "Golpe aplastante",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 12
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "necrotic-touch",
+      "name": "Toque necrótico",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 9
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "life-drain",
+      "name": "Drenaje vital",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 10
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 2,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "poison-spit",
+      "name": "Escupitajo venenoso",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 6
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 3,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "poisoned",
+          "turns": 2,
+          "damage": 3
+        }
+      ]
+    },
+    {
+      "id": "arcane-burst",
+      "name": "Explosión arcana",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 8
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "veteran-strike",
+      "name": "Golpe veterano",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 9
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "veteran-shot",
+      "name": "Flechazo veterano",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 8
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "veteran-bite",
+      "name": "Mordida feroz",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 9
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "veteran-claw",
+      "name": "Garra feroz",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 10
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "pounce",
+      "name": "Embestida",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 8
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "acid-splash",
+      "name": "Salpicadura ácida",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 9
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 2,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "blood-bite",
+      "name": "Picadura",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "paralyzing-claw",
+      "name": "Garra paralizante",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 8
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "stunned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "fire-burst",
+      "name": "Estallido de fuego",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 10
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "pickaxe-strike",
+      "name": "Picazo",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 6
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "eldritch-blast",
+      "name": "Rayo láser",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "maxi-object-study",
+      "name": "Objeto de estudio",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 10
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "maxi-involuntary-response",
+      "name": "Respuesta involuntaria",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 8
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 3,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "stunned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "maxi-need-touch",
+      "name": "Necesito tocarlo",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 14
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "maxi-is-this-real",
+      "name": "¿Esto es real?",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 10
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "maxi-survival-instinct",
+      "name": "Instinto de supervivencia",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 19
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "negro-lazy",
+      "name": "Me da paja",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 10
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "negro-drift",
+      "name": "Joystick con drift",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 6
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "negro-otaku",
+      "name": "Modo Otaku",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 13
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "negro-vulture",
+      "name": "El buitre",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 9
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "negro-perfect-shot",
+      "name": "No pienso levantarme",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 19
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 6,
+        "maxElevationDelta": 3,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "papafrita-axes",
+      "name": "Doble hacha",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 8
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "papafrita-more",
+      "name": "¿Y sabés qué más?",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 12
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "papafrita-podcast",
+      "name": "Podcast infinito",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 6
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 2,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "papafrita-no-farm",
+      "name": "¡NO VINIMOS A FARMEAR!",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 14
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "papafrita-berserk",
+      "name": "Modo berserker",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 17
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "papafrita-bonebreaker",
+      "name": "Quebrantahuesos",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 20
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "johnny-fists",
+      "name": "Puñetazos",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "johnny-stomp",
+      "name": "Pisotón accidental",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 9
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "johnny-circle",
+      "name": "¡ERA UN CÍRCULO!",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "johnny-2000",
+      "name": "2.000 horas al pedo",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 14
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "johnny-rage",
+      "name": "¡La concha de tu madre!",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 11
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "stunned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "johnny-combo",
+      "name": "Combo de 2.000 horas",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 19
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "papasito-shut-up",
+      "name": "¡Callate la boca!",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 5
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "papasito-chipa",
+      "name": "Chipá calentito",
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 10
+        }
+      ],
+      "target": "ally",
+      "tactical": {
+        "range": 3,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "ally"
+        ]
+      },
+      "uses": 3
+    },
+    {
+      "id": "papasito-uuuuy",
+      "name": "¡UUUUYYYY, HIJO DE PUTA!",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 3,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "stunned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "papasito-song",
+      "name": "Serenata paraguaya",
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 8
+        }
+      ],
+      "target": "ally",
+      "tactical": {
+        "range": 3,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "ally"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "papasito-fake",
+      "name": "Paraguayo trucho",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 12
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "papasito-feast",
+      "name": "Sopa paraguaya",
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 15
+        }
+      ],
+      "target": "ally",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "ally"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "solago-bite",
+      "name": "Mordisco de murganeo",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "solago-devotion",
+      "name": "Devoción a la jermu",
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 9
+        }
+      ],
+      "target": "ally",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "ally"
+        ]
+      },
+      "uses": 3
+    },
+    {
+      "id": "solago-smite",
+      "name": "Castigo de la jermu",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 14
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "solago-scissors",
+      "name": "La tijera",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 9
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "solago-protection",
+      "name": "Por la jermu",
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 16
+        }
+      ],
+      "target": "ally",
+      "tactical": {
+        "range": 2,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "ally"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "warrior-spores",
+      "name": "Esporas",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 5
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 3,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "warrior-mushrooms",
+      "name": "Hongos mágicos",
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 13
+        }
+      ],
+      "target": "ally",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "ally"
+        ]
+      },
+      "uses": 3
+    },
+    {
+      "id": "warrior-smoke",
+      "name": "Humo jujeño",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 4
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 3,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "poisoned",
+          "turns": 2,
+          "damage": 2
+        }
+      ]
+    },
+    {
+      "id": "warrior-pachamama",
+      "name": "Bendición de la Pachamama",
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 10
+        }
+      ],
+      "target": "ally",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "ally"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "warrior-understood",
+      "name": "Entiendo",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 7
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 3,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "warrior-circle",
+      "name": "Círculo de las Esporas",
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 18
+        }
+      ],
+      "target": "ally",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "ally"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "klarg-crush",
+      "name": "Martillazo de Klarg",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 13
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "captain-cleave",
+      "name": "Tajo del capitán",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 10
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "nothic-gaze",
+      "name": "Mirada corruptora",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 12
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "poisoned",
+          "turns": 2,
+          "damage": 2
+        }
+      ]
+    },
+    {
+      "id": "glasstaff-blast",
+      "name": "Descarga de Glasstaff",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 13
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "grol-cleave",
+      "name": "Hachazo de Grol",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 14
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "brughor-axe",
+      "name": "Hacha de Brughor",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 15
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "dragon-bite",
+      "name": "Mordida de dragón",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 13
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 1,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "dragon-breath",
+      "name": "Aliento venenoso",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 13
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 3,
+        "area": [
+          {
+            "x": -1,
+            "y": -1
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": -1
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "poisoned",
+          "turns": 2,
+          "damage": 3
+        }
+      ]
+    },
+    {
+      "id": "dragon-tail",
+      "name": "Coletazo",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 10
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 1,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "prone",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "mormesk-curse",
+      "name": "Maldición de Mormesk",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 14
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 3,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "poisoned",
+          "turns": 2,
+          "damage": 3
+        }
+      ]
+    },
+    {
+      "id": "spectator-ray",
+      "name": "Rayo ocular",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 12
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 3,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "spectator-paralysis",
+      "name": "Rayo paralizante",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 8
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 3,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "stunned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "nezznar-bolt",
+      "name": "Descarga de Nezznar",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 14
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      }
+    },
+    {
+      "id": "nezznar-web",
+      "name": "Red de la Araña Negra",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 6
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 4,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2,
+      "onHit": [
+        {
+          "type": "stunned",
+          "turns": 1
+        }
+      ]
+    },
+    {
+      "id": "nezznar-darkness",
+      "name": "Estallido de sombras",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 16
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 2,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -1
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    },
+    {
+      "id": "spectator-wound",
+      "name": "Rayo hiriente",
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 17
+        }
+      ],
+      "target": "enemy",
+      "tactical": {
+        "range": 5,
+        "maxElevationDelta": 3,
+        "area": [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "targetFactions": [
+          "enemy"
+        ]
+      },
+      "uses": 2
+    }
+  ]
+}

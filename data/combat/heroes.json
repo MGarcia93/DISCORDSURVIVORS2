@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "heroes": [
+    {
+      "id": "papafrita",
+      "name": "Maximliano, Quebrantahuesos",
+      "maxHp": 32,
+      "speed": 8,
+      "attackBonus": 5,
+      "defense": 13,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilitiesByLevel": {
+        "1": [
+          "papafrita-axes",
+          "papafrita-more"
+        ],
+        "2": [
+          "papafrita-podcast"
+        ],
+        "3": [
+          "papafrita-no-farm"
+        ],
+        "4": [
+          "papafrita-berserk"
+        ],
+        "5": [
+          "papafrita-bonebreaker"
+        ]
+      },
+      "sprite": {
+        "sheet": "papafrita"
+      }
+    },
+    {
+      "id": "negro",
+      "name": "Broferatus",
+      "maxHp": 22,
+      "speed": 14,
+      "attackBonus": 5,
+      "defense": 12,
+      "movement": {
+        "allowance": 5,
+        "maxStep": 2
+      },
+      "abilitiesByLevel": {
+        "1": [
+          "bow-shot",
+          "dagger-strike",
+          "negro-lazy"
+        ],
+        "2": [
+          "negro-drift"
+        ],
+        "3": [
+          "negro-otaku"
+        ],
+        "4": [
+          "negro-vulture"
+        ],
+        "5": [
+          "negro-perfect-shot"
+        ]
+      },
+      "sprite": {
+        "sheet": "negro"
+      }
+    },
+    {
+      "id": "maxi",
+      "name": "7R41D0R",
+      "maxHp": 24,
+      "speed": 10,
+      "attackBonus": 5,
+      "defense": 12,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilitiesByLevel": {
+        "1": [
+          "pickaxe-strike",
+          "eldritch-blast",
+          "maxi-object-study"
+        ],
+        "2": [
+          "maxi-involuntary-response"
+        ],
+        "3": [
+          "maxi-need-touch"
+        ],
+        "4": [
+          "maxi-is-this-real"
+        ],
+        "5": [
+          "maxi-survival-instinct"
+        ]
+      },
+      "sprite": {
+        "sheet": "maxi"
+      }
+    },
+    {
+      "id": "johnny",
+      "name": "Johnny",
+      "maxHp": 26,
+      "speed": 16,
+      "attackBonus": 4,
+      "defense": 13,
+      "movement": {
+        "allowance": 6,
+        "maxStep": 2
+      },
+      "abilitiesByLevel": {
+        "1": [
+          "johnny-fists",
+          "johnny-stomp"
+        ],
+        "2": [
+          "johnny-circle"
+        ],
+        "3": [
+          "johnny-2000"
+        ],
+        "4": [
+          "johnny-rage"
+        ],
+        "5": [
+          "johnny-combo"
+        ]
+      },
+      "sprite": {
+        "sheet": "johnny"
+      }
+    },
+    {
+      "id": "papasito",
+      "name": "Rowan",
+      "maxHp": 24,
+      "speed": 11,
+      "attackBonus": 3,
+      "defense": 12,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilitiesByLevel": {
+        "1": [
+          "papasito-shut-up",
+          "papasito-chipa"
+        ],
+        "2": [
+          "papasito-uuuuy"
+        ],
+        "3": [
+          "papasito-song"
+        ],
+        "4": [
+          "papasito-fake"
+        ],
+        "5": [
+          "papasito-feast"
+        ]
+      },
+      "sprite": {
+        "sheet": "papasito"
+      }
+    },
+    {
+      "id": "solago",
+      "name": "Solago",
+      "maxHp": 36,
+      "speed": 7,
+      "attackBonus": 4,
+      "defense": 16,
+      "movement": {
+        "allowance": 3,
+        "maxStep": 1
+      },
+      "abilitiesByLevel": {
+        "1": [
+          "weapon-strike",
+          "solago-bite",
+          "solago-devotion"
+        ],
+        "2": [
+          "shield-bash"
+        ],
+        "3": [
+          "solago-smite"
+        ],
+        "4": [
+          "solago-scissors"
+        ],
+        "5": [
+          "solago-protection"
+        ]
+      },
+      "sprite": {
+        "sheet": "solago"
+      }
+    },
+    {
+      "id": "warrior",
+      "name": "Warrior",
+      "maxHp": 28,
+      "speed": 9,
+      "attackBonus": 3,
+      "defense": 13,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilitiesByLevel": {
+        "1": [
+          "warrior-spores",
+          "warrior-mushrooms"
+        ],
+        "2": [
+          "warrior-smoke"
+        ],
+        "3": [
+          "warrior-pachamama"
+        ],
+        "4": [
+          "warrior-understood"
+        ],
+        "5": [
+          "warrior-circle"
+        ]
+      },
+      "sprite": {
+        "sheet": "warrior"
+      }
+    }
+  ]
+}

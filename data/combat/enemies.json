@@ -1,0 +1,1674 @@
+{
+  "schemaVersion": 1,
+  "enemies": [
+    {
+      "id": "goblin",
+      "name": "Goblin",
+      "maxHp": 12,
+      "speed": 10,
+      "attackBonus": 3,
+      "defense": 11,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "weapon-strike"
+      ],
+      "ai": [
+        {
+          "abilityId": "weapon-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
+    },
+    {
+      "id": "goblin-archer",
+      "name": "Goblin arquero",
+      "maxHp": 10,
+      "speed": 12,
+      "attackBonus": 4,
+      "defense": 10,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "bow-shot",
+        "dagger-strike"
+      ],
+      "ai": [
+        {
+          "abilityId": "bow-shot",
+          "rating": 6,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "dagger-strike",
+          "rating": 4,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-arquero"
+      }
+    },
+    {
+      "id": "wolf",
+      "name": "Lobo",
+      "maxHp": 16,
+      "speed": 15,
+      "attackBonus": 4,
+      "defense": 11,
+      "movement": {
+        "allowance": 6,
+        "maxStep": 2
+      },
+      "abilityIds": [
+        "bite",
+        "pounce"
+      ],
+      "ai": [
+        {
+          "abilityId": "pounce",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "bite",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "goblin-guard",
+      "name": "Guardia goblin",
+      "maxHp": 20,
+      "speed": 8,
+      "attackBonus": 4,
+      "defense": 13,
+      "movement": {
+        "allowance": 3,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "weapon-strike",
+        "shield-bash"
+      ],
+      "ai": [
+        {
+          "abilityId": "shield-bash",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "weapon-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guardia"
+      }
+    },
+    {
+      "id": "klarg",
+      "name": "Klarg",
+      "maxHp": 65,
+      "speed": 9,
+      "attackBonus": 6,
+      "defense": 14,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "heavy-strike",
+        "klarg-crush",
+        "sweep"
+      ],
+      "ai": [
+        {
+          "abilityId": "klarg-crush",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "sweep",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "heavy-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redbrand",
+      "name": "Redbrand",
+      "maxHp": 22,
+      "speed": 10,
+      "attackBonus": 4,
+      "defense": 12,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "weapon-strike",
+        "dagger-strike"
+      ],
+      "ai": [
+        {
+          "abilityId": "weapon-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "dagger-strike",
+          "rating": 3,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redbrand-archer",
+      "name": "Redbrand arquero",
+      "maxHp": 18,
+      "speed": 12,
+      "attackBonus": 5,
+      "defense": 11,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "bow-shot",
+        "dagger-strike"
+      ],
+      "ai": [
+        {
+          "abilityId": "bow-shot",
+          "rating": 6,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "dagger-strike",
+          "rating": 4,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redbrand-captain",
+      "name": "Capitán Marca Roja",
+      "maxHp": 62,
+      "speed": 11,
+      "attackBonus": 6,
+      "defense": 15,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "heavy-strike",
+        "captain-cleave",
+        "shield-bash"
+      ],
+      "ai": [
+        {
+          "abilityId": "captain-cleave",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "shield-bash",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "heavy-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugbear",
+      "name": "Bugbear",
+      "maxHp": 36,
+      "speed": 8,
+      "attackBonus": 6,
+      "defense": 13,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "heavy-strike",
+        "crushing-blow"
+      ],
+      "ai": [
+        {
+          "abilityId": "crushing-blow",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "heavy-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nothic",
+      "name": "Nothic",
+      "maxHp": 75,
+      "speed": 12,
+      "attackBonus": 6,
+      "defense": 14,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "claw",
+        "nothic-gaze"
+      ],
+      "ai": [
+        {
+          "abilityId": "nothic-gaze",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "claw",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Mago",
+      "maxHp": 24,
+      "speed": 9,
+      "attackBonus": 6,
+      "defense": 11,
+      "movement": {
+        "allowance": 3,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "arcane-bolt",
+        "fire-burst"
+      ],
+      "ai": [
+        {
+          "abilityId": "fire-burst",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "arcane-bolt",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spider",
+      "name": "Araña",
+      "maxHp": 16,
+      "speed": 13,
+      "attackBonus": 4,
+      "defense": 11,
+      "movement": {
+        "allowance": 5,
+        "maxStep": 2
+      },
+      "abilityIds": [
+        "bite",
+        "poison-bite"
+      ],
+      "ai": [
+        {
+          "abilityId": "poison-bite",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "bite",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glasstaff",
+      "name": "Glasstaff",
+      "maxHp": 85,
+      "speed": 12,
+      "attackBonus": 7,
+      "defense": 15,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "arcane-bolt",
+        "glasstaff-blast",
+        "arcane-burst"
+      ],
+      "ai": [
+        {
+          "abilityId": "glasstaff-blast",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "arcane-burst",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "arcane-bolt",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "goblin-veteran",
+      "name": "Goblin veterano",
+      "maxHp": 24,
+      "speed": 12,
+      "attackBonus": 5,
+      "defense": 13,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "veteran-shot"
+      ],
+      "ai": [
+        {
+          "abilityId": "veteran-shot",
+          "rating": 6,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ],
+      "sprite": {
+        "sheet": "enemies/goblin-guerrero"
+      }
+    },
+    {
+      "id": "bandit",
+      "name": "Bandido",
+      "maxHp": 28,
+      "speed": 11,
+      "attackBonus": 5,
+      "defense": 13,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "bow-shot"
+      ],
+      "ai": [
+        {
+          "abilityId": "veteran-strike",
+          "rating": 6,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "bow-shot",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "veteran-guard",
+      "name": "Guardia veterano",
+      "maxHp": 36,
+      "speed": 8,
+      "attackBonus": 6,
+      "defense": 15,
+      "movement": {
+        "allowance": 3,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "shield-bash"
+      ],
+      "ai": [
+        {
+          "abilityId": "shield-bash",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hobgoblin",
+      "name": "Hobgoblin",
+      "maxHp": 40,
+      "speed": 10,
+      "attackBonus": 6,
+      "defense": 16,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "shield-bash",
+        "sweep"
+      ],
+      "ai": [
+        {
+          "abilityId": "shield-bash",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "sweep",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dire-wolf",
+      "name": "Lobo feroz",
+      "maxHp": 30,
+      "speed": 16,
+      "attackBonus": 6,
+      "defense": 13,
+      "movement": {
+        "allowance": 6,
+        "maxStep": 2
+      },
+      "abilityIds": [
+        "veteran-bite",
+        "pounce"
+      ],
+      "ai": [
+        {
+          "abilityId": "pounce",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-bite",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "giant-spider",
+      "name": "Araña gigante",
+      "maxHp": 36,
+      "speed": 13,
+      "attackBonus": 6,
+      "defense": 13,
+      "movement": {
+        "allowance": 5,
+        "maxStep": 2
+      },
+      "abilityIds": [
+        "veteran-bite",
+        "poison-bite",
+        "web-shot"
+      ],
+      "ai": [
+        {
+          "abilityId": "web-shot",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "poison-bite",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-bite",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cultist",
+      "name": "Cultista",
+      "maxHp": 28,
+      "speed": 10,
+      "attackBonus": 6,
+      "defense": 12,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "arcane-bolt",
+        "dagger-strike"
+      ],
+      "ai": [
+        {
+          "abilityId": "arcane-bolt",
+          "rating": 6,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "dagger-strike",
+          "rating": 4,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zombie",
+      "name": "Zombi",
+      "maxHp": 32,
+      "speed": 4,
+      "attackBonus": 5,
+      "defense": 10,
+      "movement": {
+        "allowance": 3,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "claw"
+      ],
+      "ai": [
+        {
+          "abilityId": "claw",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orc",
+      "name": "Orco",
+      "maxHp": 42,
+      "speed": 9,
+      "attackBonus": 7,
+      "defense": 14,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "heavy-strike"
+      ],
+      "ai": [
+        {
+          "abilityId": "veteran-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "heavy-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ogre",
+      "name": "Ogro",
+      "maxHp": 76,
+      "speed": 5,
+      "attackBonus": 8,
+      "defense": 12,
+      "movement": {
+        "allowance": 3,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "heavy-strike",
+        "crushing-blow",
+        "sweep"
+      ],
+      "ai": [
+        {
+          "abilityId": "crushing-blow",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "sweep",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "heavy-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercenary",
+      "name": "Mercenario",
+      "maxHp": 40,
+      "speed": 11,
+      "attackBonus": 7,
+      "defense": 15,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "veteran-shot"
+      ],
+      "ai": [
+        {
+          "abilityId": "veteran-strike",
+          "rating": 6,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-shot",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grol",
+      "name": "Grol",
+      "maxHp": 110,
+      "speed": 9,
+      "attackBonus": 8,
+      "defense": 16,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "grol-cleave",
+        "crushing-blow"
+      ],
+      "ai": [
+        {
+          "abilityId": "grol-cleave",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "crushing-blow",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brughor",
+      "name": "Brughor",
+      "maxHp": 95,
+      "speed": 10,
+      "attackBonus": 8,
+      "defense": 15,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "brughor-axe",
+        "sweep"
+      ],
+      "ai": [
+        {
+          "abilityId": "brughor-axe",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "sweep",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gog",
+      "name": "Gog",
+      "maxHp": 105,
+      "speed": 6,
+      "attackBonus": 9,
+      "defense": 13,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "heavy-strike",
+        "crushing-blow",
+        "sweep"
+      ],
+      "ai": [
+        {
+          "abilityId": "crushing-blow",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "sweep",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "heavy-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "venomfang",
+      "name": "Venomfang",
+      "maxHp": 200,
+      "speed": 15,
+      "attackBonus": 9,
+      "defense": 17,
+      "movement": {
+        "allowance": 6,
+        "maxStep": 3
+      },
+      "abilityIds": [
+        "dragon-bite",
+        "dragon-breath",
+        "dragon-tail"
+      ],
+      "ai": [
+        {
+          "abilityId": "dragon-breath",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "dragon-tail",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "dragon-bite",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "Esqueleto",
+      "maxHp": 32,
+      "speed": 10,
+      "attackBonus": 6,
+      "defense": 13,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike"
+      ],
+      "ai": [
+        {
+          "abilityId": "veteran-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skeleton-archer",
+      "name": "Esqueleto arquero",
+      "maxHp": 26,
+      "speed": 12,
+      "attackBonus": 7,
+      "defense": 12,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-shot",
+        "dagger-strike"
+      ],
+      "ai": [
+        {
+          "abilityId": "veteran-shot",
+          "rating": 6,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "dagger-strike",
+          "rating": 4,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ooze",
+      "name": "Gelatina",
+      "maxHp": 65,
+      "speed": 3,
+      "attackBonus": 7,
+      "defense": 9,
+      "movement": {
+        "allowance": 2,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "heavy-strike",
+        "acid-splash"
+      ],
+      "ai": [
+        {
+          "abilityId": "acid-splash",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "heavy-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stirge",
+      "name": "Stirge",
+      "maxHp": 14,
+      "speed": 18,
+      "attackBonus": 6,
+      "defense": 12,
+      "movement": {
+        "allowance": 6,
+        "maxStep": 3
+      },
+      "abilityIds": [
+        "blood-bite"
+      ],
+      "ai": [
+        {
+          "abilityId": "blood-bite",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bat",
+      "name": "Murciélago",
+      "maxHp": 12,
+      "speed": 19,
+      "attackBonus": 5,
+      "defense": 12,
+      "movement": {
+        "allowance": 6,
+        "maxStep": 3
+      },
+      "abilityIds": [
+        "bite"
+      ],
+      "ai": [
+        {
+          "abilityId": "bite",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bugbear-veteran",
+      "name": "Bugbear veterano",
+      "maxHp": 54,
+      "speed": 9,
+      "attackBonus": 8,
+      "defense": 15,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-strike",
+        "crushing-blow",
+        "sweep"
+      ],
+      "ai": [
+        {
+          "abilityId": "crushing-blow",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "sweep",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-strike",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghoul",
+      "name": "Ghoul",
+      "maxHp": 44,
+      "speed": 13,
+      "attackBonus": 7,
+      "defense": 14,
+      "movement": {
+        "allowance": 5,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-claw",
+        "paralyzing-claw"
+      ],
+      "ai": [
+        {
+          "abilityId": "paralyzing-claw",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-claw",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wraith",
+      "name": "Wraith",
+      "maxHp": 58,
+      "speed": 15,
+      "attackBonus": 8,
+      "defense": 14,
+      "movement": {
+        "allowance": 5,
+        "maxStep": 3
+      },
+      "abilityIds": [
+        "necrotic-touch",
+        "life-drain"
+      ],
+      "ai": [
+        {
+          "abilityId": "life-drain",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "necrotic-touch",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mine-zombie",
+      "name": "Zombi de la mina",
+      "maxHp": 46,
+      "speed": 5,
+      "attackBonus": 7,
+      "defense": 11,
+      "movement": {
+        "allowance": 3,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "veteran-claw"
+      ],
+      "ai": [
+        {
+          "abilityId": "veteran-claw",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mine-giant-spider",
+      "name": "Araña gigante de la mina",
+      "maxHp": 48,
+      "speed": 15,
+      "attackBonus": 8,
+      "defense": 14,
+      "movement": {
+        "allowance": 5,
+        "maxStep": 2
+      },
+      "abilityIds": [
+        "veteran-bite",
+        "poison-spit",
+        "web-shot"
+      ],
+      "ai": [
+        {
+          "abilityId": "web-shot",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "poison-spit",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "veteran-bite",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mormesk",
+      "name": "Mormesk",
+      "maxHp": 130,
+      "speed": 13,
+      "attackBonus": 9,
+      "defense": 16,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 3
+      },
+      "abilityIds": [
+        "necrotic-touch",
+        "mormesk-curse",
+        "life-drain"
+      ],
+      "ai": [
+        {
+          "abilityId": "mormesk-curse",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "life-drain",
+          "rating": 7,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "necrotic-touch",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spectator",
+      "name": "Espectador",
+      "maxHp": 150,
+      "speed": 12,
+      "attackBonus": 9,
+      "defense": 17,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 3
+      },
+      "abilityIds": [
+        "spectator-ray",
+        "spectator-paralysis",
+        "spectator-wound"
+      ],
+      "ai": [
+        {
+          "abilityId": "spectator-wound",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "spectator-paralysis",
+          "rating": 8,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "spectator-ray",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nezznar",
+      "name": "Nezznar",
+      "maxHp": 190,
+      "speed": 14,
+      "attackBonus": 10,
+      "defense": 17,
+      "movement": {
+        "allowance": 4,
+        "maxStep": 1
+      },
+      "abilityIds": [
+        "nezznar-bolt",
+        "nezznar-web",
+        "nezznar-darkness"
+      ],
+      "ai": [
+        {
+          "abilityId": "nezznar-darkness",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "nezznar-web",
+          "rating": 9,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        },
+        {
+          "abilityId": "nezznar-bolt",
+          "rating": 5,
+          "condition": {
+            "type": "always"
+          },
+          "target": {
+            "type": "random-opponent"
+          }
+        }
+      ]
+    }
+  ]
+}
