@@ -20,6 +20,8 @@ import {
   TACTICAL_AI_PROFILE, TACTICAL_ENCOUNTER_ID, tacticalFixtureContent,
 } from './tacticalContent.js';
 import type { BoardProp } from '../tactical/themes.js';
+import type { BoardAppearance } from '../tactical/tileset.js';
+import { FOREST_PACK } from '../tactical/environments.js';
 
 /** Every campaign fixture resolves combat on the tactical board with the same v2 content. */
 const tacticalCampaign = {
@@ -48,7 +50,7 @@ export interface AppFixture {
   readonly encounterId?: string;
   readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile;
     readonly theme?: 'stone' | 'forest'; readonly props?: readonly BoardProp[];
-    readonly road?: readonly { readonly x: number; readonly y: number }[] };
+    readonly road?: readonly { readonly x: number; readonly y: number }[]; readonly appearance?: BoardAppearance };
 }
 
 interface FixtureText {
@@ -179,7 +181,8 @@ export const tacticalFixture: AppFixture = {
     events: new Set<string>(), scenes: new Set<string>(), specials: new Set<string>() },
   scenes: {}, context: appFixtures[0]!.context,
   content: tacticalFixtureContent, encounterId: TACTICAL_ENCOUNTER_ID,
-  tactical: { setup: firstStageSetup, profile: TACTICAL_AI_PROFILE, theme: 'forest', props: firstStageProps, road: firstStageRoad },
+  tactical: { setup: firstStageSetup, profile: TACTICAL_AI_PROFILE, theme: 'forest', props: firstStageProps, road: firstStageRoad,
+    appearance: { pack: FOREST_PACK } },
 };
 
 export const shellFixtures: readonly AppFixture[] = [...appFixtures, restFixture, battleDialogueFixture, firstDeathFixture, firstStageFixture,

@@ -1,0 +1,1626 @@
+{
+  "frames": {
+    "tree_big_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 35,
+        "y": 30,
+        "w": 186,
+        "h": 194
+      },
+      "category": "vegetation",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "tree_big_02": {
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 42,
+        "y": 34,
+        "w": 172,
+        "h": 190
+      },
+      "category": "vegetation",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "tree_small_01": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 72,
+        "y": 94,
+        "w": 111,
+        "h": 130
+      },
+      "category": "vegetation",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "tree_small_02": {
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 63,
+        "y": 54,
+        "w": 130,
+        "h": 170
+      },
+      "category": "vegetation",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "dead_tree_01": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 46,
+        "y": 48,
+        "w": 163,
+        "h": 176
+      },
+      "category": "vegetation",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "stump_01": {
+      "frame": {
+        "x": 1280,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 94,
+        "y": 177,
+        "w": 67,
+        "h": 47
+      },
+      "category": "wood",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "half"
+    },
+    "rock_small_01": {
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 100,
+        "y": 190,
+        "w": 56,
+        "h": 34
+      },
+      "category": "rock",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "rock_small_02": {
+      "frame": {
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 96,
+        "y": 186,
+        "w": 63,
+        "h": 38
+      },
+      "category": "rock",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "rock_medium_01": {
+      "frame": {
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 74,
+        "y": 149,
+        "w": 108,
+        "h": 75
+      },
+      "category": "rock",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "rock_medium_02": {
+      "frame": {
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 72,
+        "y": 147,
+        "w": 112,
+        "h": 77
+      },
+      "category": "rock",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "rock_cluster_01": {
+      "frame": {
+        "x": 1024,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 77,
+        "y": 146,
+        "w": 101,
+        "h": 78
+      },
+      "category": "rock",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "log_01": {
+      "frame": {
+        "x": 1280,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 93,
+        "y": 177,
+        "w": 70,
+        "h": 47
+      },
+      "category": "wood",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "half"
+    },
+    "log_02": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 90,
+        "y": 176,
+        "w": 75,
+        "h": 48
+      },
+      "category": "wood",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "half"
+    },
+    "branch_pile_01": {
+      "frame": {
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 99,
+        "y": 185,
+        "w": 58,
+        "h": 39
+      },
+      "category": "wood",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "half"
+    },
+    "wagon_01": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 91,
+        "w": 143,
+        "h": 133
+      },
+      "category": "object",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "broken_fence_01": {
+      "frame": {
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 76,
+        "y": 149,
+        "w": 103,
+        "h": 75
+      },
+      "category": "object",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "half"
+    },
+    "broken_fence_02": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 73,
+        "y": 157,
+        "w": 110,
+        "h": 67
+      },
+      "category": "object",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "half"
+    },
+    "wood_sign_01": {
+      "frame": {
+        "x": 1280,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 93,
+        "y": 141,
+        "w": 70,
+        "h": 83
+      },
+      "category": "object",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "wood_sign_02": {
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 89,
+        "y": 134,
+        "w": 77,
+        "h": 90
+      },
+      "category": "object",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "barrel_01": {
+      "frame": {
+        "x": 256,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 100,
+        "y": 158,
+        "w": 55,
+        "h": 66
+      },
+      "category": "object",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "half"
+    },
+    "crate_01": {
+      "frame": {
+        "x": 512,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 98,
+        "y": 163,
+        "w": 60,
+        "h": 61
+      },
+      "category": "object",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "half"
+    },
+    "crate_stack_01": {
+      "frame": {
+        "x": 768,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 80,
+        "y": 133,
+        "w": 96,
+        "h": 91
+      },
+      "category": "object",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "full"
+    },
+    "sack_01": {
+      "frame": {
+        "x": 1024,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 104,
+        "y": 175,
+        "w": 47,
+        "h": 49
+      },
+      "category": "object",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "bush_01": {
+      "frame": {
+        "x": 1280,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 98,
+        "y": 178,
+        "w": 60,
+        "h": 46
+      },
+      "category": "vegetation",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "bush_02": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 97,
+        "y": 179,
+        "w": 61,
+        "h": 45
+      },
+      "category": "vegetation",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "bush_flowers_01": {
+      "frame": {
+        "x": 256,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 98,
+        "y": 177,
+        "w": 60,
+        "h": 47
+      },
+      "category": "vegetation",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "grass_tuft_01": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 109,
+        "y": 195,
+        "w": 38,
+        "h": 29
+      },
+      "category": "vegetation",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "grass_tuft_02": {
+      "frame": {
+        "x": 768,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 107,
+        "y": 189,
+        "w": 41,
+        "h": 35
+      },
+      "category": "vegetation",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "grass_tuft_03": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 106,
+        "y": 192,
+        "w": 44,
+        "h": 32
+      },
+      "category": "vegetation",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "fern_01": {
+      "frame": {
+        "x": 1280,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 97,
+        "y": 184,
+        "w": 62,
+        "h": 40
+      },
+      "category": "vegetation",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "pebble_patch_01": {
+      "frame": {
+        "x": 0,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 112,
+        "y": 206,
+        "w": 32,
+        "h": 18
+      },
+      "category": "rock",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "stone_scatter_01": {
+      "frame": {
+        "x": 256,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 108,
+        "y": 202,
+        "w": 40,
+        "h": 22
+      },
+      "category": "rock",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "mushroom_patch_01": {
+      "frame": {
+        "x": 512,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 103,
+        "y": 188,
+        "w": 50,
+        "h": 36
+      },
+      "category": "ground_detail",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "fallen_leaves_01": {
+      "frame": {
+        "x": 768,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 112,
+        "y": 207,
+        "w": 31,
+        "h": 17
+      },
+      "category": "ground_detail",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "root_patch_01": {
+      "frame": {
+        "x": 1024,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 105,
+        "y": 194,
+        "w": 46,
+        "h": 30
+      },
+      "category": "ground_detail",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "campfire_01": {
+      "frame": {
+        "x": 1280,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 86,
+        "y": 159,
+        "w": 83,
+        "h": 65
+      },
+      "category": "object",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "half"
+    }
+  },
+  "meta": {
+    "image": "forest_props_v3.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1536,
+      "h": 1536
+    },
+    "scale": "1",
+    "cellWidth": 256,
+    "cellHeight": 256,
+    "groundTileWidth": 128,
+    "groundTileHeight": 64,
+    "anchor": {
+      "x": 128,
+      "y": 224
+    },
+    "notes": "Footprint and collision are suggested defaults; anchor is visual ground contact, offsets relative to occupied cell."
+  }
+}

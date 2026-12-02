@@ -9,6 +9,8 @@ import type { TracedTacticalBattle } from '../src/presentation/tacticalBattleSes
 import { createTacticalBattleScreen } from './tactical/screen.js';
 import type { TacticalScreen, TacticalTurnResult } from './tactical/screen.js';
 import { createGameViewport } from './gameViewport.js';
+import { FOREST_PACK } from './tactical/environments.js';
+import { createForestDemoSession, FOREST_DEMO_APPEARANCE, FOREST_DEMO_PROPS } from './tactical/forestDemo.js';
 
 const host = document.getElementById('tactical-root');
 if (!host) throw new Error('Missing tactical root');
@@ -21,10 +23,15 @@ function must<T>(result: ConditionResult<T>): T {
 }
 
 function mount(): TacticalScreen {
-  let traced: TracedTacticalBattle = openTacticalBattle(must(createDemoSession()), DEMO_AI_PROFILE);
+  const forestScene = new URLSearchParams(location.search).get('scene') === 'forest';
+  let traced: TracedTacticalBattle = openTacticalBattle(must(forestScene ? createForestDemoSession() : createDemoSession()), DEMO_AI_PROFILE);
   return createTacticalBattleScreen({
     host: root,
     initial: traced.view,
+    appearance: forestScene ? FOREST_DEMO_APPEARANCE :
+      new URLSearchParams(location.search).get('environment') === 'forest' ? { pack: FOREST_PACK } : undefined,
+    theme: forestScene ? 'forest' : 'stone',
+    props: forestScene ? FOREST_DEMO_PROPS : undefined,
     submit(command): ConditionResult<TacticalTurnResult> {
       const result = performTacticalCommand(traced.view, command, DEMO_AI_PROFILE);
       if (!result.ok) return result;

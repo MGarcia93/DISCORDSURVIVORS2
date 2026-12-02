@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-const VIEW = { w: 980, h: 600, halfW: 66, halfH: 33, level: 34, originX: 490, originY: 110 };
+const VIEW = { w: 980, h: 600, halfW: 64, halfH: 32, level: 32, originX: 490, originY: 110 };
 function projected(cell: { x: number; y: number }, elevation: number) {
   const baseX = VIEW.originX + (cell.x - cell.y) * VIEW.halfW;
   const baseY = VIEW.originY + (cell.x + cell.y) * VIEW.halfH - elevation * VIEW.level;
@@ -16,6 +16,32 @@ async function clickCell(page: Page, cell: { x: number; y: number }, _elevation 
 async function action(page: Page, name: RegExp) {
   await page.getByRole('button', { name }).first().click();
 }
+
+test('projects the board at the forest tileset dimensions', async ({ page }) => {
+  await page.goto('/tactical-battle.html');
+  await expect(page.locator('#turn')).toBeVisible();
+  const geometry = await page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('#board')!;
+    const bounds = canvas.getBoundingClientRect();
+    const project = (window as any).__tacticalProject;
+    const origin = project({ x: -1, y: -1 });
+    const next = project({ x: 0, y: -1 });
+    const elevated = [...document.querySelectorAll<HTMLElement>('#vitals li')]
+      .find((node) => Number(node.dataset.elevation) > 0)!;
+    const [x, y] = elevated.dataset.cell!.split(',').map(Number);
+    const point = project({ x, y });
+    const zoom = 1.2;
+    return {
+      halfWidth: (next.x - origin.x) * canvas.width / bounds.width / zoom,
+      halfHeight: (next.y - origin.y) * canvas.height / bounds.height / zoom,
+      elevationStep: (((x! + y! + 2) * 32) -
+        (point.y - origin.y) * canvas.height / bounds.height / zoom) / Number(elevated.dataset.elevation),
+    };
+  });
+  expect(geometry.halfWidth).toBeCloseTo(64);
+  expect(geometry.halfHeight).toBeCloseTo(32);
+  expect(geometry.elevationStep).toBeCloseTo(32);
+});
 
 test('plays a tactical turn on the real domain: move, area attack and enemy reply', async ({ page }) => {
   const errors: string[] = [];

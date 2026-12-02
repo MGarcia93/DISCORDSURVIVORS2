@@ -94,7 +94,10 @@ export function planSurface(atlas: AtlasData, tile: TerrainCell, cells: readonly
 export function planWalls(atlas: AtlasData, tile: TerrainCell, cells: readonly TerrainCell[], step = atlas.meta.elevationStep ?? 32) {
   const segments: { frame: string; drop: number }[] = [];
   for (const [side, dx, dy] of [['left', 0, 1], ['right', 1, 0]] as const) {
-    const difference = tile.elevation - (at(cells, tile.cell.x + dx, tile.cell.y + dy)?.elevation ?? 0);
+    const front = at(cells, tile.cell.x + dx, tile.cell.y + dy);
+    // The open board edge is the island rim: a material lip over rock even on flat ground,
+    // so the floor does not end abruptly at the void.
+    const difference = front ? tile.elevation - front.elevation : Math.max(2, tile.elevation);
     for (let level = 0; level < difference; level++) {
       const material = level === 0 ? tile.material : 'rock';
       const cliffs = Object.entries(atlas.frames).filter(([, frame]) => frame.type === 'cliff' && frame.side === side);

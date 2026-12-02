@@ -1,0 +1,1187 @@
+{
+  "frames": {
+    "grass_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "grass",
+      "walkable": true
+    },
+    "grass_02": {
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "grass",
+      "walkable": true
+    },
+    "grass_03": {
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "grass",
+      "walkable": true
+    },
+    "grass_04": {
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "grass",
+      "walkable": true
+    },
+    "dirt_01": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "dirt",
+      "walkable": true
+    },
+    "dirt_02": {
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "dirt",
+      "walkable": true
+    },
+    "dirt_03": {
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "dirt",
+      "walkable": true
+    },
+    "road_01": {
+      "frame": {
+        "x": 896,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "road",
+      "walkable": true
+    },
+    "road_02": {
+      "frame": {
+        "x": 0,
+        "y": 96,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "road",
+      "walkable": true
+    },
+    "road_03": {
+      "frame": {
+        "x": 128,
+        "y": 96,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "ground",
+      "terrain": "road",
+      "walkable": true
+    },
+    "grass_dirt_edge_n": {
+      "frame": {
+        "x": 256,
+        "y": 96,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "edge",
+      "walkable": true,
+      "secondaryRegion": "n"
+    },
+    "grass_dirt_edge_e": {
+      "frame": {
+        "x": 384,
+        "y": 96,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "edge",
+      "walkable": true,
+      "secondaryRegion": "e"
+    },
+    "grass_dirt_edge_s": {
+      "frame": {
+        "x": 512,
+        "y": 96,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "edge",
+      "walkable": true,
+      "secondaryRegion": "s"
+    },
+    "grass_dirt_edge_w": {
+      "frame": {
+        "x": 640,
+        "y": 96,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "edge",
+      "walkable": true,
+      "secondaryRegion": "w"
+    },
+    "grass_dirt_corner_out_ne": {
+      "frame": {
+        "x": 768,
+        "y": 96,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "outer_corner",
+      "walkable": true,
+      "secondaryRegion": "ne"
+    },
+    "grass_dirt_corner_in_ne": {
+      "frame": {
+        "x": 896,
+        "y": 96,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "inner_corner",
+      "walkable": true,
+      "secondaryRegion": "ne"
+    },
+    "grass_dirt_corner_out_se": {
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "outer_corner",
+      "walkable": true,
+      "secondaryRegion": "se"
+    },
+    "grass_dirt_corner_in_se": {
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "inner_corner",
+      "walkable": true,
+      "secondaryRegion": "se"
+    },
+    "grass_dirt_corner_out_sw": {
+      "frame": {
+        "x": 256,
+        "y": 192,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "outer_corner",
+      "walkable": true,
+      "secondaryRegion": "sw"
+    },
+    "grass_dirt_corner_in_sw": {
+      "frame": {
+        "x": 384,
+        "y": 192,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "inner_corner",
+      "walkable": true,
+      "secondaryRegion": "sw"
+    },
+    "grass_dirt_corner_out_nw": {
+      "frame": {
+        "x": 512,
+        "y": 192,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "outer_corner",
+      "walkable": true,
+      "secondaryRegion": "nw"
+    },
+    "grass_dirt_corner_in_nw": {
+      "frame": {
+        "x": 640,
+        "y": 192,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "dirt",
+      "transition": "inner_corner",
+      "walkable": true,
+      "secondaryRegion": "nw"
+    },
+    "dirt_road_edge_n": {
+      "frame": {
+        "x": 768,
+        "y": 192,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "edge",
+      "walkable": true,
+      "secondaryRegion": "n"
+    },
+    "dirt_road_edge_e": {
+      "frame": {
+        "x": 896,
+        "y": 192,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "edge",
+      "walkable": true,
+      "secondaryRegion": "e"
+    },
+    "dirt_road_edge_s": {
+      "frame": {
+        "x": 0,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "edge",
+      "walkable": true,
+      "secondaryRegion": "s"
+    },
+    "dirt_road_edge_w": {
+      "frame": {
+        "x": 128,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "edge",
+      "walkable": true,
+      "secondaryRegion": "w"
+    },
+    "dirt_road_corner_out_ne": {
+      "frame": {
+        "x": 256,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "outer_corner",
+      "walkable": true,
+      "secondaryRegion": "ne"
+    },
+    "dirt_road_corner_in_ne": {
+      "frame": {
+        "x": 384,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "inner_corner",
+      "walkable": true,
+      "secondaryRegion": "ne"
+    },
+    "dirt_road_corner_out_se": {
+      "frame": {
+        "x": 512,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "outer_corner",
+      "walkable": true,
+      "secondaryRegion": "se"
+    },
+    "dirt_road_corner_in_se": {
+      "frame": {
+        "x": 640,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "inner_corner",
+      "walkable": true,
+      "secondaryRegion": "se"
+    },
+    "dirt_road_corner_out_sw": {
+      "frame": {
+        "x": 768,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "outer_corner",
+      "walkable": true,
+      "secondaryRegion": "sw"
+    },
+    "dirt_road_corner_in_sw": {
+      "frame": {
+        "x": 896,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "inner_corner",
+      "walkable": true,
+      "secondaryRegion": "sw"
+    },
+    "dirt_road_corner_out_nw": {
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "outer_corner",
+      "walkable": true,
+      "secondaryRegion": "nw"
+    },
+    "dirt_road_corner_in_nw": {
+      "frame": {
+        "x": 128,
+        "y": 384,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "transition",
+      "terrain": "dirt",
+      "secondaryTerrain": "road",
+      "transition": "inner_corner",
+      "walkable": true,
+      "secondaryRegion": "nw"
+    },
+    "cliff_grass_left": {
+      "frame": {
+        "x": 256,
+        "y": 384,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "cliff",
+      "terrain": "grass",
+      "side": "left",
+      "heightPixels": 32
+    },
+    "cliff_grass_right": {
+      "frame": {
+        "x": 384,
+        "y": 384,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "cliff",
+      "terrain": "grass",
+      "side": "right",
+      "heightPixels": 32
+    },
+    "cliff_dirt_left": {
+      "frame": {
+        "x": 512,
+        "y": 384,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "cliff",
+      "terrain": "dirt",
+      "side": "left",
+      "heightPixels": 32
+    },
+    "cliff_dirt_right": {
+      "frame": {
+        "x": 640,
+        "y": 384,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "cliff",
+      "terrain": "dirt",
+      "side": "right",
+      "heightPixels": 32
+    },
+    "cliff_rock_left": {
+      "frame": {
+        "x": 768,
+        "y": 384,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "cliff",
+      "terrain": "rock",
+      "side": "left",
+      "heightPixels": 32
+    },
+    "cliff_rock_right": {
+      "frame": {
+        "x": 896,
+        "y": 384,
+        "w": 128,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      },
+      "type": "cliff",
+      "terrain": "rock",
+      "side": "right",
+      "heightPixels": 32
+    }
+  },
+  "meta": {
+    "image": "forest_terrain_v3.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1024,
+      "h": 480
+    },
+    "scale": "1",
+    "tileWidth": 128,
+    "tileHeight": 64,
+    "cellWidth": 128,
+    "cellHeight": 96,
+    "elevationStep": 32,
+    "anchorPixels": {
+      "x": 64,
+      "y": 32
+    },
+    "directionConvention": {
+      "n": "grid y-1",
+      "e": "grid x+1",
+      "s": "grid y+1",
+      "w": "grid x-1"
+    },
+    "notes": "Top surface diamond 128x64; side walls anchored at same center; repeat lower rock segments with +32 y per level. Transition suffix denotes secondary terrain region."
+  }
+}

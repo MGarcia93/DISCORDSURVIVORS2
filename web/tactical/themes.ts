@@ -24,10 +24,14 @@ export interface BoardTheme {
   readonly roadAlt: string;
 }
 
-export type BoardPropKind = 'tree' | 'cart' | 'wreck' | 'horse' | 'arrows';
+export type BoardPropKind = 'tree' | 'cart' | 'wreck' | 'horse' | 'arrows' | 'rock' | 'bush' | 'decoration';
 export interface BoardProp {
   readonly cell: { x: number; y: number };
   readonly kind: BoardPropKind;
+  readonly sprite?: string;
+  readonly layer?: 'ground' | 'standing';
+  /** Presentation footprint only; never used for collisions or pathfinding. */
+  readonly footprint?: readonly { readonly x: number; readonly y: number }[];
 }
 
 export type BoardThemeName = 'stone' | 'forest';

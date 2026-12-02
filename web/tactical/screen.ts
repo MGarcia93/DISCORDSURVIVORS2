@@ -22,6 +22,8 @@ import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { portraitSource } from '../portraits.js';
 import './screen.css';
+import { planSurface, planWalls, spritePlacement, tileHash, validateAtlas } from './tileset.js';
+import type { AtlasFrame, BoardAppearance, TerrainCell } from './tileset.js';
 
 type Snapshot = TacticalSession['snapshot'];
 type Mode = 'idle' | 'move' | 'target' | 'over' | 'busy';
@@ -41,6 +43,7 @@ export interface TacticalScreenOptions {
   readonly theme?: BoardThemeName | undefined;
   readonly props?: readonly BoardProp[] | undefined;
   readonly road?: readonly { x: number; y: number }[] | undefined;
+  readonly appearance?: BoardAppearance | undefined;
 }
 export interface TacticalScreen {
   readonly update: (view: TacticalBattleView) => void;
@@ -72,9 +75,10 @@ interface TacticalAnimationProbe {
   readonly hits: readonly { readonly unitId: string; readonly start: number }[];
 }
 
-const TILE_W = 132;
-const TILE_H = 66;
-const LEVEL_H = 34;
+// Forest atlas: 128×64 top diamond and 32 pixels per elevation level.
+const TILE_W = 128;
+const TILE_H = 64;
+const LEVEL_H = 32;
 const ORIGIN_Y = 110;
 /** Camera zoom: the board may overflow the viewport instead of shrinking into it. */
 const CAMERA_COVER = 1.2;
@@ -259,6 +263,41 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
   const theme = BOARD_THEMES[options.theme ?? 'stone'];
   const roadSet = new Set((options.road ?? []).map((cell) => `${cell.x},${cell.y}`));
+  const pack = options.appearance?.pack;
+  const terrainImage = pack ? new Image() : null;
+  const propsImage = pack ? new Image() : null;
+  let atlasReady = false;
+  if (pack && terrainImage && propsImage) {
+    root.dataset.environment = pack.id;
+    root.dataset.atlas = 'loading';
+    const errors = [...validateAtlas(pack.terrain), ...validateAtlas(pack.props)];
+    const load = (image: HTMLImageElement, url: string, width: number, height: number) => new Promise<void>((resolve, reject) => {
+      image.onload = () => image.naturalWidth === width && image.naturalHeight === height ? resolve() : reject();
+      image.onerror = () => reject();
+      image.src = url;
+    });
+    void (errors.length ? Promise.reject() : Promise.all([
+      load(terrainImage, pack.terrainImage, pack.terrain.meta.size.w, pack.terrain.meta.size.h),
+      load(propsImage, pack.propsImage, pack.props.meta.size.w, pack.props.meta.size.h),
+    ])).then(() => {
+      if (disposed) return;
+      atlasReady = true;
+      root.dataset.atlas = 'ready';
+    }).catch(() => {
+      if (disposed) return;
+      root.dataset.atlas = 'failed';
+      setMessage('Terrain assets could not be loaded. Reload to retry.');
+    });
+  }
+  const terrainCells: readonly TerrainCell[] = options.initial.session.snapshot.board.tiles.map((tile) => {
+    const authored = options.appearance?.materials?.find((entry) => same(entry.cell, tile.cell));
+    return { ...tile, material: authored?.material ?? (roadSet.has(`${tile.cell.x},${tile.cell.y}`) ? 'road' : pack?.defaultMaterial ?? 'grass'),
+      ...(authored?.frame ? { frame: authored.frame } : {}) };
+  });
+  const terrainPlans = new Map(terrainCells.map((tile) => [`${tile.cell.x},${tile.cell.y}`, {
+    surface: pack ? planSurface(pack.terrain, tile, terrainCells) : undefined,
+    walls: pack ? planWalls(pack.terrain, tile, terrainCells, pack.elevationStep) : [],
+  }]));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = (ms: number): number => reducedMotion ? 0 : ms;
 
@@ -295,6 +334,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     canvas.width = VIEW_W * dpr;
     canvas.height = VIEW_H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (pack) {
+      const elevation = Math.max(...session.snapshot.board.tiles.map((tile) => tile.elevation));
+      // Keep the northernmost elevated surface inside the viewport at initial atlas zoom.
+      camera = Math.min(camera, (VIEW_H / 2 - 16) / (VIEW_H / 2 - ORIGIN_Y + (elevation + 1) * LEVEL_H));
+    }
     if (hudHidden) camera = fitCamera();
   }
   resizeCanvas();
@@ -852,9 +896,51 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
   }
 
+  function drawAtlas(image: HTMLImageElement, sprite: AtlasFrame, point: { x: number; y: number }): void {
+    const scale = camera * TILE_W / pack!.tileWidth;
+    const destination = spritePlacement(sprite, point, scale);
+    const source = sprite.frame;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(image, source.x, source.y, source.w, source.h,
+      destination.x, destination.y, destination.w, destination.h);
+    ctx.restore();
+  }
+
   function drawTile(cell: Cell): void {
     const tile = tileAt(session.snapshot.board, cell);
     if (!tile) return;
+    if (pack) {
+      if (!atlasReady || !terrainImage) return;
+      const plan = terrainPlans.get(`${cell.x},${cell.y}`)!;
+      const point = project(cell);
+      for (const wall of plan.walls) {
+        drawAtlas(terrainImage, pack.terrain.frames[wall.frame]!,
+          { x: point.x, y: point.y + wall.drop * camera * TILE_W / pack.tileWidth });
+      }
+      if (plan.surface) drawAtlas(terrainImage, pack.terrain.frames[plan.surface]!, point);
+      // Outline each exposed front face once, not the individual stacked rock segments.
+      const corners = diamond(cell);
+      ctx.save();
+      ctx.strokeStyle = theme.edge;
+      ctx.lineWidth = Math.max(1, 2 * camera);
+      ctx.lineJoin = 'bevel';
+      for (const [side, start, end] of [['left', 3, 2], ['right', 2, 1]] as const) {
+        const walls = plan.walls.filter((wall) => pack.terrain.frames[wall.frame]?.side === side);
+        if (!walls.length) continue;
+        const drop = Math.max(...walls.map((wall) => wall.drop + pack.elevationStep)) * camera * TILE_W / pack.tileWidth;
+        const a = corners[start]!, b = corners[end]!;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.lineTo(b.x, b.y + drop); ctx.lineTo(a.x, a.y + drop);
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.restore();
+      drawDiamond(cell, 'rgba(0,0,0,0)', theme.edge);
+      if (tile.blocked) drawDiamond(cell, 'rgba(0,0,0,0.18)', theme.blockedMark);
+      return;
+    }
     const palette = theme.ground[Math.min(tile.elevation, 3)]!;
     if (tile.elevation > 0) {
       const drop = tile.elevation * LEVEL_H * camera;
@@ -940,12 +1026,6 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }
 
-  const tileHash = (x: number, y: number): number => {
-    let h = (x * 374761393 + y * 668265263) | 0;
-    h = Math.imul(h ^ (h >>> 13), 1274126177);
-    return (h ^ (h >>> 16)) >>> 0;
-  };
-
   function tileElevation(cell: Cell): number {
     return tileAt(session.snapshot.board, cell)?.elevation ?? 0;
   }
@@ -969,10 +1049,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   /** Reachable cells merge into one tinted region with an outline only on its outer boundary. */
-  function drawMoveRange(): void {
+  function drawMoveRange(only?: Cell): void {
     if (!moves.length) return;
     const reachable = new Set(moves.map((move) => `${move.cell.x},${move.cell.y}`));
     for (const move of moves) {
+      if (only && !same(move.cell, only)) continue;
       tintSides(move.cell, 'rgba(72,124,200,0.18)');
       drawDiamond(move.cell, 'rgba(96,170,255,0.16)', null);
     }
@@ -982,6 +1063,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     };
     for (const move of moves) {
+      if (only && !same(move.cell, only)) continue;
       const points = diamond(move.cell);
       const top = points[0]!, right = points[1]!, bottom = points[2]!, left = points[3]!;
       const elevation = tileElevation(move.cell);
@@ -996,17 +1078,19 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }
 
-  function drawHighlights(): void {
-    drawMoveRange();
+  function drawHighlights(only?: Cell): void {
+    drawMoveRange(only);
     for (const target of targets) {
+      if (only && !same(target, only)) continue;
       tintSides(target, 'rgba(170,60,60,0.14)');
       drawDiamond(target, 'rgba(255,96,96,0.14)', 'rgba(255,140,140,0.30)');
     }
     for (const cell of area) {
+      if (only && !same(cell, only)) continue;
       tintSides(cell, 'rgba(190,110,40,0.18)');
       drawDiamond(cell, 'rgba(255,176,80,0.24)', 'rgba(255,200,120,0.34)');
     }
-    if (hover && mode !== 'over') drawDiamond(hover, 'rgba(255,255,255,0.05)', 'rgba(255,240,200,0.30)');
+    if (hover && mode !== 'over' && (!only || same(hover, only))) drawDiamond(hover, 'rgba(255,255,255,0.05)', 'rgba(255,240,200,0.30)');
   }
 
   function drawEnemy(point: { x: number; y: number }, index: number, state: 'idle' | 'hurt' | 'dead', alpha: number): void {
@@ -1254,6 +1338,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   function drawProp(prop: BoardProp): void {
     const point = project(prop.cell);
+    const spriteName = prop.sprite ?? pack?.propAliases[prop.kind];
+    if (pack && spriteName) {
+      const sprite = pack.props.frames[spriteName];
+      if (atlasReady && propsImage && sprite) drawAtlas(propsImage, sprite, point);
+      return;
+    }
     const scale = camera;
     ctx.save();
     ctx.translate(Math.round(point.x), Math.round(point.y));
@@ -1473,22 +1563,28 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const cells = sortedCells();
     const items: { depth: number; order: number; cell?: Cell; unit?: { id: string; cell: Cell; maxStep: number }; prop?: BoardProp }[] = [
       ...cells.map((cell) => ({ depth: cell.x + cell.y, order: 0, cell })),
-      ...(options.props ?? []).map((prop) => ({ depth: prop.cell.x + prop.cell.y, order: 1, prop })),
+      ...(options.props ?? []).map((prop) => ({ depth: prop.cell.x + prop.cell.y +
+        Math.max(0, ...(prop.footprint ?? []).map((offset) => offset.x + offset.y)),
+        order: prop.layer === 'ground' ? 0.25 : 1, prop })),
+      ...(pack ? cells.map((cell) => ({ depth: cell.x + cell.y, order: 0.5, cell, highlight: true })) : []),
       ...session.snapshot.board.units.map((unit) =>
         ({ depth: walkProgress(unit.id, unit.cell, now).depth, order: 2, unit })),
     ];
     items.sort((a, b) => a.depth - b.depth || a.order - b.order);
-    lastDrawOrder = items.map((item) => item.unit
+    lastDrawOrder = items.filter((item) => !('highlight' in item)).map((item) => item.unit
       ? { label: `unit:${item.unit.id}`, depth: item.depth }
       : item.prop
         ? { label: `prop:${item.prop.cell.x},${item.prop.cell.y}`, depth: item.depth }
         : { label: `tile:${item.cell!.x},${item.cell!.y}`, depth: item.depth });
     for (const item of items) {
-      if (item.cell) drawTile(item.cell);
+      if (item.cell) {
+        if ('highlight' in item) { if (atlasReady) drawHighlights(item.cell); }
+        else drawTile(item.cell);
+      }
       else if (item.prop) drawProp(item.prop);
       else if (item.unit) drawUnit(item.unit, now);
     }
-    drawHighlights();
+    if (!pack) drawHighlights();
     drawVfx(now);
     drawMarks(now);
     for (let index = hits.length - 1; index >= 0; index--) {
