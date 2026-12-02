@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { createHash } from 'node:crypto';
 import { shellFixtures, loadStoryStageFixture, resolveFixtureTactical } from '../web/app/fixtures.js';
+import { partyOf } from '../web/app/fixtureTypes.js';
 import type { AppFixture } from '../web/app/fixtures.js';
 import { loadContent } from '../src/content/loadContent.js';
 import { initializeRunResources } from '../src/integration/campaignBattle.js';
@@ -21,7 +22,7 @@ function value<T>(result: { ok: true; value: T } | { ok: false }): T {
 }
 function setup(fixture: AppFixture, step: StepDefinition) {
   const content = value(loadContent(JSON.stringify(fixture.content)));
-  const resources = value(initializeRunResources(content, fixture.encounterId!, bindings));
+  const resources = value(initializeRunResources(content, fixture.encounterId!, partyOf(fixture)));
   const campaign = value(createCampaign({ ...fixture.definition, entryStepId: step.id }, fixture.references, { instanceId: 'probe' }));
   const controller = createEncounterController({ campaign, resources, roster: () => ({ content, seed: 2, bindings }),
     ...(fixture.rests ? { rests: fixture.rests } : {}), tactical: (activity) => resolveFixtureTactical(fixture, activity.definitionId) });

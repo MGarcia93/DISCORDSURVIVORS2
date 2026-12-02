@@ -31,8 +31,7 @@ test('each playable story fight resolves its own JSON map, valid spawns and mean
   const storyStageFixture = await loadStoryStageFixture();
   const content = loadContent(JSON.stringify(storyStageFixture.content));
   if (!content.ok) throw new Error(content.error.message);
-  const bindings = [1, 2, 3, 4].map((n) => ({ actorInstanceId: `ally-${n}`, actorDefinitionId: 'test-ally',
-    sheetId: `sheet-${n}`, memberId: `member-${n}` }));
+  const bindings = storyStageFixture.party!;
   const resources = initializeRunResources(content.value, storyStageFixture.encounterId!, bindings);
   if (!resources.ok) throw new Error(resources.error.message);
   const steps = storyStageFixture.definition.chapters[0]!.stages[0]!.steps

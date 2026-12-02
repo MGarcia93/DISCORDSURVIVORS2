@@ -110,7 +110,9 @@ export function prepareTacticalCampaignBattle(
   if (!random.ok) return random;
   const combat = createConditionCombat({ encounterId, combatants }, random.value);
   if (!combat.ok) return combat;
-  const ledger = createAbilityUses({ encounterId, combatants }, contentAbilityLimits(content));
+  const equipped = new Set(combatants.flatMap((actor) => actor.abilityIds));
+  const ledger = createAbilityUses({ encounterId, combatants },
+    contentAbilityLimits(content).filter((limit) => equipped.has(limit.abilityId)));
   if (!ledger.ok) return ledger;
   const uses = ledger.value.map((entry) => {
     const binding = eligible.find((candidate) => candidate.actorInstanceId === entry.actorId);

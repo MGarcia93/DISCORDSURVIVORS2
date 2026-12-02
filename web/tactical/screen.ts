@@ -66,7 +66,8 @@ interface MoveAnim {
   readonly step: number; readonly move: number;
 }
 interface Vfx {
-  readonly kind: 'slash' | 'bolt' | 'burst' | 'heal';
+  readonly kind: 'slash' | 'bolt' | 'burst' | 'heal' | 'sheet';
+  readonly sheetId?: string;
   readonly from: { x: number; y: number } | null; readonly to: { x: number; y: number };
   readonly start: number; readonly duration: number; readonly color: string;
 }
@@ -264,6 +265,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     return image;
   });
   const actorSprites = new Map<string, { readonly sprite: ResolvedSprite; readonly image: HTMLImageElement }>();
+  const abilitySprites = new Map<string, { readonly sprite: ResolvedSprite; readonly image: HTMLImageElement }>();
   const enemySheetImages = new Map<number, HTMLImageElement>();
   for (let variant = 0; variant < ENEMY_SHEET_VARIANTS; variant++) {
     const sheet = enemySheet(variant);
@@ -357,10 +359,25 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       panY: -(centreY - VIEW_H / 2) * camera };
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const anim = (ms: number): number => reducedMotion ? 0 : ms;
+  // Dev aid: `?anim=4` slows every animation so frames can be inspected; default is unchanged.
+  const animScale = (() => {
+    const raw = new URLSearchParams(location.search).get('anim');
+    if (raw === null) return 1;
+    const value = Number(raw);
+    return Number.isFinite(value) && value >= 1 && value <= 20 ? value : 1;
+  })();
+  const anim = (ms: number): number => reducedMotion ? 0 : ms * animScale;
 
   let view: TacticalBattleView = options.initial;
   let session: TacticalSession = options.initial.session;
+  for (const ability of session.snapshot.content.abilities) {
+    if (!ability.sprite || abilitySprites.has(ability.sprite.sheet)) continue;
+    const sprite = resolveSprite(ability.sprite.sheet);
+    if (!sprite) continue;
+    const image = new Image();
+    image.src = sprite.image;
+    abilitySprites.set(ability.sprite.sheet, { sprite, image });
+  }
   for (const actor of session.snapshot.content.actors) {
     if (!actor.sprite || actorSprites.has(actor.sprite.sheet)) continue;
     const sprite = resolveSprite(actor.sprite.sheet);
@@ -560,8 +577,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const anchor = { x: averageX + (index - (group.entries.length - 1) / 2) * 124,
           y: Math.max(DICE_MIN_Y, highestY - DICE_LIFT) };
         const delay = start + index * anim(70);
-        if (showDice) vfx.push({ kind, from: kind === 'bolt' ? from : null, to: targetPoint, start: delay,
-          duration: anim(kind === 'burst' ? 680 : 460), color });
+        const sheetId = kind === 'bolt' && ability?.sprite && abilitySprites.has(ability.sprite.sheet)
+          ? ability.sprite.sheet : undefined;
+        if (showDice) vfx.push({ kind: sheetId ? 'sheet' : kind, ...(sheetId ? { sheetId } : {}),
+          from: kind === 'bolt' || sheetId ? from : null, to: targetPoint, start: delay,
+          duration: sheetId ? anim(900) : anim(kind === 'burst' ? 680 : 460), color });
         entry.attacks.forEach((attack, attackIndex) => {
           const at = delay + anim(120) + attackIndex * anim(110);
           if (showHits && attack.hit) hits.push({ unitId: entry.targetId,
@@ -1492,6 +1512,41 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         ctx.fillStyle = effect.color;
         ctx.shadowColor = effect.color; ctx.shadowBlur = 14;
         ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      } else if (effect.kind === 'sheet' && effect.from && effect.sheetId) {
+        const entry = abilitySprites.get(effect.sheetId);
+        if (!entry || !entry.image.complete) continue;
+        const map = entry.sprite.map;
+        const fromPoint = { x: effect.from.x, y: effect.from.y - 22 };
+        const toPoint = { x: effect.to.x, y: effect.to.y - 22 };
+        const angle = Math.atan2(toPoint.y - fromPoint.y, toPoint.x - fromPoint.x);
+        const scale = 0.55 * camera;
+        const frameAt = (state: string, t: number) => {
+          const anim = map.animations[state];
+          if (!anim) return null;
+          const index = anim.indices[Math.min(anim.frames - 1, Math.max(0, Math.floor(t * anim.frames)))] ?? anim.indices[0] ?? 0;
+          return frameRect(map, index);
+        };
+        const drawFrame = (rect: { x: number; y: number; w: number; h: number }, x: number, y: number, rotation: number) => {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rotation);
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(entry.image, rect.x, rect.y, rect.w, rect.h,
+            -rect.w * scale / 2, -rect.h * scale / 2, rect.w * scale, rect.h * scale);
+          ctx.restore();
+        };
+        if (progress < 0.2) {
+          const rect = frameAt('windup', progress / 0.2);
+          if (rect) drawFrame(rect, fromPoint.x, fromPoint.y, angle);
+        } else if (progress < 0.85) {
+          const travel = (progress - 0.2) / 0.65;
+          const rect = frameAt('travel', (travel * 3) % 1);
+          if (rect) drawFrame(rect, fromPoint.x + (toPoint.x - fromPoint.x) * travel,
+            fromPoint.y + (toPoint.y - fromPoint.y) * travel, angle);
+        } else {
+          const rect = frameAt('impact', (progress - 0.85) / 0.15);
+          if (rect) drawFrame(rect, toPoint.x, toPoint.y, angle);
+        }
       } else if (effect.kind === 'slash') {
         ctx.globalAlpha = 1 - progress;
         ctx.translate(effect.to.x, effect.to.y - 26);
