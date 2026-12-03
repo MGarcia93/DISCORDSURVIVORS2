@@ -1,0 +1,228 @@
+import ambush from '../../data/maps/c1/road-ambush.json' with { type: 'json' };
+import patrol from '../../data/maps/c1/goblin-patrol.json' with { type: 'json' };
+import reinforcements from '../../data/maps/c1/cragmaw-reinforcements.json' with { type: 'json' };
+import { loadBattleMap } from '../../src/content/battleMap.js';
+import type { BattleMap } from '../../src/content/battleMap.js';
+import { atlasPack } from '../tactical/environments.js';
+import type { TilesetPack } from '../tactical/tileset.js';
+import { characterSheet } from '../characterSheets.js';
+import { enemySheet } from '../enemySheets.js';
+import type { CharacterSheet } from '../characterSheets.js';
+import { element } from './shared.js';
+
+/**
+ * World sandbox: draws an authored battle map with the real tileset atlas and lets one
+ * actor walk it with WASD. Read-only; combat rules live in the engine, not here.
+ */
+interface World { readonly id: string; readonly map: BattleMap; readonly pack: TilesetPack }
+
+interface Actor {
+  readonly id: string;
+  readonly label: string;
+  readonly sheet: CharacterSheet;
+}
+
+const worlds: readonly World[] = [
+  { id: 'c1.road-ambush', map: loadBattleMap(ambush), pack: atlasPack(loadBattleMap(ambush).tileset)! },
+  { id: 'c1.goblin-patrol', map: loadBattleMap(patrol), pack: atlasPack(loadBattleMap(patrol).tileset)! },
+  { id: 'c1.cragmaw-reinforcements', map: loadBattleMap(reinforcements), pack: atlasPack(loadBattleMap(reinforcements).tileset)! },
+];
+
+const heroIds = ['negro', 'jhony', 'papasito', 'papafrita'] as const;
+const actors: readonly Actor[] = [
+  ...heroIds.map((id) => ({ id, label: id, sheet: characterSheet(id) })),
+  ...[0, 1, 2].flatMap((variant) => {
+    const sheet = enemySheet(variant);
+    return sheet ? [{ id: `enemy-${variant}`, label: ['goblin-guerrero', 'goblin-arquero', 'goblin-guardia'][variant]!, sheet }] : [];
+  }),
+];
+
+const images = new Map<string, HTMLImageElement>();
+const imageOf = (src: string): HTMLImageElement => {
+  const existing = images.get(src);
+  if (existing) return existing;
+  const image = new Image();
+  image.src = src;
+  images.set(src, image);
+  return image;
+};
+
+const TILE_W = 128;
+const TILE_H = 64;
+const scale = 0.72;
+
+export function mountWorld(host: HTMLElement): void {
+  const controls = element('div', 'filters');
+  const worldSelect = element('select');
+  for (const world of worlds) {
+    const option = element('option', undefined, world.id);
+    option.value = world.id;
+    worldSelect.append(option);
+  }
+  const actorSelect = element('select');
+  for (const actor of actors) {
+    const option = element('option', undefined, actor.label);
+    option.value = actor.id;
+    actorSelect.append(option);
+  }
+  const castToggle = element('input');
+  castToggle.type = 'checkbox';
+  castToggle.id = 'dev-show-cast';
+  const castLabel = element('label', 'note', ' Show the cast');
+  castLabel.htmlFor = 'dev-show-cast';
+  const castWrap = element('span', 'filters');
+  castWrap.append(castToggle, castLabel);
+  worldSelect.style.cssText = actorSelect.style.cssText =
+    'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit;';
+  controls.append(element('span', 'note', 'World'), worldSelect, element('span', 'note', 'Actor'), actorSelect, castWrap);
+  const canvas = element('canvas');
+  canvas.style.cssText = 'width: 100%; max-width: 1040px; border: 1px solid #3a2c46; border-radius: 6px; background: #0d0b12; image-rendering: pixelated;';
+  const status = element('p', 'note', 'Move with WASD or the arrow keys.');
+  host.append(controls, canvas, status);
+
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D unavailable');
+
+  const state = {
+    world: worlds[0]!,
+    actor: actors[0]!,
+    cell: { x: 2, y: 8 },
+    from: { x: 2, y: 8 },
+    started: 0,
+    moving: false,
+    frame: 0,
+    cast: false,
+  };
+
+  const blocked = (world: World, x: number, y: number): boolean => {
+    const tile = world.map.terrain.tiles.find((entry) => entry.cell.x === x && entry.cell.y === y);
+    return !tile || tile.blocked;
+  };
+
+  /** Size the canvas to the whole board; the browser scales it down to the card. */
+  const fit = (world: World): void => {
+    const span = world.map.terrain.width + world.map.terrain.height;
+    canvas.width = Math.round(span * (TILE_W / 2) + 200);
+    canvas.height = Math.round(span * (TILE_H / 2) + 280);
+  };
+
+  /** Start near the middle of the board, on the closest walkable cell. */
+  const place = (world: World): void => {
+    const cx = world.map.terrain.width / 2;
+    const cy = world.map.terrain.height / 2;
+    let best: { x: number; y: number } | null = null;
+    let bestDistance = Infinity;
+    for (let y = 0; y < world.map.terrain.height; y++) {
+      for (let x = 0; x < world.map.terrain.width; x++) {
+        if (blocked(world, x, y)) continue;
+        const distance = (x - cx) ** 2 + (y - cy) ** 2;
+        if (distance < bestDistance) { bestDistance = distance; best = { x, y }; }
+      }
+    }
+    if (best) state.cell = { ...best };
+    state.from = { ...state.cell };
+  };
+
+  const drawFrame = (sheet: CharacterSheet, animation: 'idle' | 'walk', frame: number,
+    screenX: number, screenY: number): void => {
+    const map = sheet.map;
+    const indices = map.animations[animation]?.indices ?? map.animations.idle?.indices ?? [0];
+    const index = indices[frame % indices.length]!;
+    const column = index % map.columns;
+    const row = Math.floor(index / map.columns);
+    const image = imageOf(sheet.image);
+    if (!image.complete) return;
+    const anchor = map.anchorPixels;
+    const width = map.frameWidth * scale;
+    const height = map.frameHeight * scale;
+    context.drawImage(image,
+      column * map.frameWidth, row * map.frameHeight, map.frameWidth, map.frameHeight,
+      screenX - anchor.x * scale, screenY - anchor.y * scale, width, height);
+  };
+
+  const render = (): void => {
+    const world = state.world;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    const originX = canvas.width / 2;
+    const originY = 140;
+    const project = (x: number, y: number, elevation: number): { x: number; y: number } => ({
+      x: originX + (x - y) * (TILE_W / 2),
+      y: originY + (x + y) * (TILE_H / 2) - elevation * world.pack.elevationStep,
+    });
+
+    const tiles = [...world.map.terrain.tiles].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
+    for (const tile of tiles) {
+      const material = world.map.materials.find((entry) => entry.cell.x === tile.cell.x && entry.cell.y === tile.cell.y)?.material;
+      const frame = material === undefined ? undefined
+        : Object.values(world.pack.terrain.frames).find((entry) => entry.terrain === material);
+      if (!frame) continue;
+      const image = imageOf(world.pack.terrainImage);
+      if (!image.complete) continue;
+      const point = project(tile.cell.x, tile.cell.y, tile.elevation);
+      context.drawImage(image, frame.frame.x, frame.frame.y, frame.frame.w, frame.frame.h,
+        point.x - frame.frame.w / 2, point.y - (frame.pivot?.y ?? 0) * frame.frame.h,
+        frame.frame.w, frame.frame.h);
+    }
+
+    const actorPoint = project(state.cell.x, state.cell.y, 1);
+    drawFrame(state.actor.sheet, state.moving ? 'walk' : 'idle', state.frame, actorPoint.x, actorPoint.y);
+
+    if (state.cast) {
+      const cast = [actors[0]!, actors[1]!, actors[2]!, actors[3]!, actors[4]!, actors[5]!];
+      cast.forEach((actor, index) => {
+        const point = project(3 + index, world.map.terrain.height - 4, 1);
+        drawFrame(actor.sheet, 'idle', state.frame + index, point.x, point.y);
+      });
+    }
+  };
+
+  const animate = (now: number): void => {
+    if (state.moving) {
+      const ratio = Math.min(1, (now - state.started) / 220);
+      state.cell = {
+        x: Math.round(state.from.x + (state.cell.x - state.from.x) * ratio),
+        y: Math.round(state.from.y + (state.cell.y - state.from.y) * ratio),
+      };
+      if (ratio >= 1) state.moving = false;
+    }
+    state.frame = Math.floor(now / 120);
+    render();
+    requestAnimationFrame(animate);
+  };
+
+  const move = (dx: number, dy: number): void => {
+    if (state.moving) return;
+    const target = { x: state.cell.x + dx, y: state.cell.y + dy };
+    if (blocked(state.world, target.x, target.y)) return;
+    state.from = { ...state.cell };
+    state.cell = target;
+    state.moving = true;
+    state.started = performance.now();
+  };
+
+  window.addEventListener('keydown', (event) => {
+    const keys: Record<string, readonly [number, number]> = {
+      ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+      w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0],
+    };
+    const delta = keys[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    move(delta[0], delta[1]);
+  });
+
+  worldSelect.addEventListener('change', () => {
+    state.world = worlds.find((entry) => entry.id === worldSelect.value) ?? worlds[0]!;
+    state.moving = false;
+    fit(state.world);
+    place(state.world);
+  });
+  actorSelect.addEventListener('change', () => {
+    state.actor = actors.find((entry) => entry.id === actorSelect.value) ?? actors[0]!;
+  });
+  castToggle.addEventListener('change', () => { state.cast = castToggle.checked; });
+
+  fit(state.world);
+  place(state.world);
+  requestAnimationFrame(animate);
+}

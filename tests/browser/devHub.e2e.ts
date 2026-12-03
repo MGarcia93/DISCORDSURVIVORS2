@@ -12,9 +12,12 @@ test('every development page is its own route and reads the real data', async ({
   await expect(page.locator('.row')).toHaveCount(30);
 
   await page.goto('/dev/maps.html');
-  await expect(page.getByTestId('campaign-map')).toBeVisible();
-  await expect(page.locator('.card.wide')).toHaveCount(3);
-  await expect(page.locator('.card.wide strong').first()).toHaveText('c1.road-ambush');
+  await expect(page.locator('canvas')).toBeVisible();
+  await expect(page.locator('select').first().locator('option')).toHaveCount(3);
+  await expect(page.locator('select').nth(1).locator('option')).toHaveCount(7);
+  await page.locator('select').first().selectOption('c1.cragmaw-reinforcements');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(300);
 
   await page.goto('/dev/cinematics.html');
   await expect(page.getByRole('button', { name: '▶ Play' })).toBeVisible();

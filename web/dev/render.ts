@@ -1,24 +1,14 @@
 import abilitiesJson from '../../data/combat/abilities.json' with { type: 'json' };
 import heroesJson from '../../data/combat/heroes.json' with { type: 'json' };
-import encountersJson from '../../data/encounters/c1-stage1.json' with { type: 'json' };
 import enemiesJson from '../../data/combat/enemies.json' with { type: 'json' };
-import ambush from '../../data/maps/c1/road-ambush.json' with { type: 'json' };
-import patrol from '../../data/maps/c1/goblin-patrol.json' with { type: 'json' };
-import reinforcements from '../../data/maps/c1/cragmaw-reinforcements.json' with { type: 'json' };
 import '../cinematic/cinematic.css';
-import '../campaign/map.css';
 import { audioCatalog } from '../audio/catalogData.js';
 import { findAudio } from '../audio/catalog.js';
 import type { AudioRole } from '../audio/catalog.js';
-import { atlasPack } from '../tactical/environments.js';
-import { createCampaign } from '../../src/campaign/campaignState.js';
-import { projectCampaignMap } from '../campaign/mapModel.js';
-import { openCampaignMap } from '../campaign/mapScreen.js';
-import { loadStoryStageFixture } from '../app/storyStageFixture.js';
-import { catalogIds } from '../audio/catalog.js';
 import { openCinematicScreen } from '../cinematic/screen.js';
 import type { CinematicScreen } from '../cinematic/screen.js';
 import { prologueSceneOne } from '../cinematic/prologueScene.js';
+import { mountWorld } from './world.js';
 import { element, mountNav, pages, playButton, player, row } from './shared.js';
 import type { PageId } from './shared.js';
 
@@ -89,44 +79,11 @@ function renderAudio(): HTMLElement {
 
 function renderMaps(): HTMLElement {
   const block = element('section');
-  block.append(element('h2', undefined, 'Campaign map'),
-    element('p', 'note', 'The real campaign map screen over the authored story graph.'));
-  const mapHost = element('div', 'campaign-map-host');
-  const mapStatus = element('p', 'note', 'Loading the authored campaign…');
-  block.append(mapStatus, mapHost);
-  void loadStoryStageFixture().then((fixture) => {
-    const created = createCampaign(fixture.definition, fixture.references,
-      { instanceId: 'dev-campaign', audioIds: catalogIds(audioCatalog) });
-    if (!created.ok) { mapStatus.textContent = created.error.message; return; }
-    mapStatus.remove();
-    const screen = openCampaignMap(mapHost, {
-      initialLevel: 'overview',
-      onLevelChange() {},
-      onStart() {},
-    });
-    screen.present(projectCampaignMap(fixture.definition, created.value.view()));
-  }).catch((error: unknown) => {
-    mapStatus.textContent = `Campaign unavailable: ${error instanceof Error ? error.message : String(error)}`;
-  });
-  block.append(element('h2', undefined, 'Battle maps'),
-    element('p', 'note', 'Authored map JSON and its ambience palette; each chip plays that event.'));
-  const list = element('div', 'rows');
-  for (const map of [ambush, patrol, reinforcements]) {
-    const card = element('div', 'card wide');
-    card.append(element('strong', undefined, map.id), element('span', 'note', `tileset: ${map.tileset}`));
-    const encounters = encountersJson.filter((encounter) => encounter.mapId === map.id).map((encounter) => encounter.id);
-    card.append(element('span', 'note', encounters.length ? `encounters: ${encounters.join(', ')}` : 'no encounter wired'));
-    const chips = element('span');
-    for (const id of map.ambience ?? []) {
-      const entry = findAudio(audioCatalog, id);
-      if (entry) chips.append(playButton(entry.file, id));
-    }
-    card.append(chips);
-    const pack = atlasPack(map.tileset);
-    card.append(element('span', 'note', pack ? `tileset pack: ${pack.id}` : 'no tileset pack for this map'));
-    list.append(card);
-  }
-  block.append(list);
+  block.append(element('h2', undefined, 'World sandbox'),
+    element('p', 'note', 'Authored map, real tileset atlas and real sprite sheets. Move with WASD or the arrow keys.'));
+  const host = element('div');
+  block.append(host);
+  mountWorld(host);
   return block;
 }
 
