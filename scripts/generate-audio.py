@@ -32,17 +32,19 @@ def equal_power(t: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def loop_seal(data: np.ndarray, seconds: float = 2.0) -> np.ndarray:
-    """Crossfade the tail into the head so the seam is inaudible when looping."""
+    """Start the loop with the tail so the seam continues from the last sample.
+
+    At the loop point the file ends on sample L-1 and restarts on sample L of the
+    source; the head then crossfades back into the original beginning by sample X.
+    """
     overlap = min(int(seconds * RATE), len(data) // 4)
     if overlap <= 0:
         return data
-    fade_in, fade_out = equal_power(np.linspace(0, 1, overlap, endpoint=False))
-    if data.ndim == 1:
-        fade_in, fade_out = fade_in.reshape(-1), fade_out.reshape(-1)
-    else:
-        fade_in, fade_out = fade_in.reshape(-1, 1), fade_out.reshape(-1, 1)
+    fall, rise = equal_power(np.linspace(0, 1, overlap, endpoint=False))
+    shape = (-1,) if data.ndim == 1 else (-1, 1)
+    rise, fall = rise.reshape(shape), fall.reshape(shape)
     result = data[:-overlap].copy()
-    result[:overlap] = data[:overlap] * fade_in + data[-overlap:] * fade_out
+    result[:overlap] = data[-overlap:] * fall + data[:overlap] * rise
     return result
 
 

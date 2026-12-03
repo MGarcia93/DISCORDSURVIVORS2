@@ -119,6 +119,26 @@
 @media (prefers-reduced-motion: reduce) {
   .app-product-menu .app-menu-fixture { transition: none; }
 }
+/* A dark veil marks the illustration as scenery; only the controls above it are interactive. */
+.app-menu.app-product-menu {
+  position: relative;
+  isolation: isolate;
+}
+.app-menu.app-product-menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(8, 4, 14, .68);
+}
+.app-menu.app-product-menu > * {
+  position: relative;
+  z-index: 1;
+}
+.app-product-menu[data-mode="home"]::before {
+  background: rgba(8, 4, 14, .56);
+}
 /* Home controls sit inside the illustration's central opening, below its logo. */
 .app-menu.app-product-menu[data-mode="home"] {
   display: flex;

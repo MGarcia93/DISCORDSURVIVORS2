@@ -1,4 +1,13 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+/** A brand-new campaign opens the prologue first; slot selection is what these tests cover. */
+async function reachMap(page: Page): Promise<void> {
+  const first = page.getByTestId('campaign-map').or(page.getByTestId('cinematic-screen'));
+  await expect(first).toBeVisible();
+  if (await page.getByTestId('cinematic-skip').count()) await page.getByTestId('cinematic-skip').click();
+  await expect(page.getByTestId('campaign-map')).toBeVisible();
+}
 
 test('product menu loads its provisional artwork and keeps controls readable', async ({ page }, info) => {
   await page.goto('/');
@@ -6,6 +15,12 @@ test('product menu loads its provisional artwork and keeps controls readable', a
   const background = await menu.evaluate((element) => getComputedStyle(element).backgroundImage);
   expect(background).toContain('fondo_actulizado');
   await expect(menu).toHaveCSS('background-repeat', 'no-repeat');
+  const veil = await menu.evaluate((element) => {
+    const style = getComputedStyle(element, '::before');
+    return { color: style.backgroundColor, events: style.pointerEvents };
+  });
+  expect(veil.events).toBe('none');
+  expect(veil.color).not.toBe('rgba(0, 0, 0, 0)');
   const imageUrl = background.match(/url\(["']?(.*?)["']?\)/)?.[1];
   expect(imageUrl).toBeTruthy();
   expect((await page.request.get(imageUrl!)).ok()).toBe(true);
@@ -28,7 +43,7 @@ test('new game and continue choose a slot without changing other saves', async (
   await page.getByTestId('save-slot').nth(1).click();
   await expect(page.getByTestId('save-slot').nth(1)).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Start new game', exact: true }).click();
-  await expect(page.getByTestId('campaign-map')).toBeVisible();
+  await reachMap(page);
   const saved = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.2'));
   expect(saved).not.toBeNull();
   expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBeNull();

@@ -14,6 +14,9 @@ import type { NarrativePlayer, NarrativeSession } from '../../src/narrative/narr
 import { projectCampaignMap } from '../campaign/mapModel.js';
 import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
+import { openCinematicScreen } from '../cinematic/screen.js';
+import { prologueSceneOne } from '../cinematic/prologueScene.js';
+import '../cinematic/cinematic.css';
 import { createAppShell } from './shell.js';
 import { openMenuScreen } from './menuScreen.js';
 import { openProductMenuScreen } from './productMenuScreen.js';
@@ -36,6 +39,7 @@ import { createGameAudio, gameAudioIds } from '../audio/gameAudio.js';
 import { audioCatalog } from '../audio/catalogData.js';
 import { catalogIds } from '../audio/catalog.js';
 import { openAudioSettingsScreen } from './audioSettingsScreen.js';
+import { musicForChapter } from './chapterMusic.js';
 
 import { openDeathScene } from '../../src/narrative/deathScene.js';
 
@@ -174,6 +178,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   let saveError = '';
   let deathSceneToken = 0;
   let storySceneToken = 0;
+  let prologueToken = 0;
 
   function autosave(active: ActiveRun): void {
     if (disposed || run !== active || active.generation !== generation) return;
@@ -197,6 +202,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   function disposeRun(): void {
     deathSceneToken++;
     storySceneToken++;
+    prologueToken++;
     clearTimer();
     dialogueOverlay?.dispose();
     dialogueOverlay = null;
@@ -260,6 +266,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   async function showMenu(): Promise<void> {
     if (disposed) return;
     generation++;
+    prologueToken++;
     disposeRun();
     // A stored story save needs the authored fixture to decode; load it only when a slot references it.
     if (!cachedStoryStageFixture()) {
@@ -367,20 +374,41 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       disposeRun();
       run = candidate;
       autosave(candidate);
+      if (fixture.id === storyStageDescriptor.id) playPrologue(candidate, showMap);
+      else showMap();
     } catch (error) {
       shell.setMessage(messageOf(error));
       void showMenu();
       return;
     }
-    showMap();
+  }
+  /**
+   * The approved prologue belongs to a brand-new campaign only. A restored save
+   * resumes at its saved map boundary, never rewatches the cinematic.
+   */
+  function playPrologue(active: ActiveRun, continuation: () => void): void {
+    const token = ++prologueToken;
+    const isCurrent = () => !disposed && run === active && generation === active.generation && token === prologueToken;
+    shell.setTitle(`${active.fixture.label} · Prólogo`);
+    shell.setMenuVisible(false);
+    shell.setMessage(saveError);
+    const screen = openCinematicScreen(shell.content, prologueSceneOne, {
+      onFinish(result) {
+        if (!isCurrent()) return;
+        if (result === 'failed') shell.setMessage('Prologue cinematic failed; continuing to the campaign.');
+        continuation();
+      },
+    });
+    shell.show({ dispose() { screen.dispose(); } });
   }
   function showMap(): void {
     deathSceneToken++;
     storySceneToken++;
     const active = run;
     if (disposed || !active) { void showMenu(); return; }
-    const chapter = active.fixture.definition.chapters.find((entry) => entry.id === active.campaign.view().chapterId);
-    audio.setMusic(chapter?.music);
+    const chapterId = active.campaign.view().chapterId;
+    const chapter = active.fixture.definition.chapters.find((entry) => entry.id === chapterId);
+    audio.setMusic(musicForChapter(chapterId, chapter?.music));
     shell.setTitle(active.fixture.label);
     shell.setMenuVisible(true);
     shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
@@ -550,7 +578,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     for (const chapter of active.fixture.definition.chapters) {
       for (const stage of chapter.stages) {
         const belongs = stage.steps.some((step) => step.beforeSceneId === sceneId || step.afterSceneId === sceneId);
-        if (belongs) return stage.music ?? chapter.music;
+        if (belongs) return musicForChapter(chapter.id, stage.music ?? chapter.music);
       }
     }
     return undefined;
@@ -583,7 +611,10 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!presentation) { shell.setMessage('This encounter has no tactical map'); return; }
     battleHost.dataset.active = 'true';
     battleHost.classList.add('is-tactical');
-    audio.setMusic(gameAudioIds.battleMusic);
+    const campaignView = active.campaign.view();
+    const step = active.fixture.definition.chapters.flatMap((chapter) => chapter.stages)
+      .flatMap((stage) => stage.steps).find((entry) => entry.id === campaignView.currentStepId);
+    audio.setMusic(step?.type === 'boss' ? gameAudioIds.bossMusic : gameAudioIds.battleMusic);
     audio.startAmbience(presentation.ambience ?? []);
     const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
       submit: (command) => submitTactical(active, gen, command),
@@ -616,6 +647,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!activity || activity.kind !== 'rest') { shell.setMessage('No current rest'); return; }
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
+    audio.setMusic(gameAudioIds.restMusic);
     shell.show(openRestScreen(shell.content, { resources: active.controller.resources(),
       async confirm() {
         if (disposed || gen !== generation || run !== active) return { ok: false, message: 'Run replaced' };

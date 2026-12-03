@@ -8,6 +8,8 @@ import type { AudioLevels, AudioSaveResult, AudioStoragePort } from './settings.
 export const gameAudioIds = Object.freeze({
   menuMusic: 'menu-theme',
   battleMusic: 'battle-theme',
+  bossMusic: 'boss-theme',
+  restMusic: 'rest-theme',
   ui: Object.freeze({
     confirm: 'ui-confirm',
     cancel: 'ui-cancel',
