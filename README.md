@@ -12,7 +12,7 @@ Verificación: `npm run test:browser -- tests/browser/productMenu.e2e.ts`.
 
 ## Herramientas de desarrollo
 
-`/dev.html` reúne las vistas previas del tablero, sprites, retratos, mapa, diálogo y prólogo, y permite escuchar el catálogo de audio, los eventos de ambiente de cada mapa y el sonido de las 82 habilidades. `/audio-preview.html` sigue siendo la página mínima de audio.
+`/dev/` reúne las vistas previas del tablero, sprites, retratos, mapa, diálogo y prólogo, y permite escuchar el catálogo de audio, los eventos de ambiente de cada mapa y el sonido de las 82 habilidades. `/dev/audio.html` filtra por rol y `/audio-preview.html` sigue siendo la página mínima de audio.
 
 ## Pantalla visual de combate
 
