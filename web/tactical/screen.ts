@@ -24,6 +24,7 @@ import { BOARD_THEMES, type BoardProp, type BoardThemeName } from './themes.js';
 import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { resolveSprite, type ResolvedSprite } from './spriteRegistry.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
+import { facingToward } from './facing.js';
 import { portraitSource } from '../portraits.js';
 import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
 import './screen.css';
@@ -74,6 +75,13 @@ interface Vfx {
   readonly start: number; readonly duration: number; readonly color: string;
 }
 interface HitMark { readonly unitId: string; readonly start: number }
+/** Scheduled orientation change so a defender turns when the swing starts, not when it is queued. */
+interface TurnMark {
+  readonly unitId: string;
+  readonly mirror: 1 | -1 | null;
+  readonly view: 'front' | 'back';
+  readonly start: number;
+}
 /** Read-only snapshot of scheduled feedback, exposed for the browser regressions. */
 interface TacticalAnimationProbe {
   readonly walks: readonly { readonly unitId: string; readonly start: number; readonly end: number }[];
@@ -444,6 +452,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const marks: DiceMark[] = [];
   const vfx: Vfx[] = [];
   const hits: HitMark[] = [];
+  const turns: TurnMark[] = [];
   const deadSince = new Map<string, number>();
   const moveAnims = new Map<string, MoveAnim>();
   const facing = new Map<string, 1 | -1>();
@@ -542,6 +551,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   };
   const isStrike = (action: Extract<BattleFact, { type: 'action.resolved' }>['action']): action is StrikeAction =>
     action.kind === 'attack' || action.kind === 'multi-attack';
+  /** A struck ally turns to face whoever hit it when the swing starts, so a blow to the back visibly spins it. */
+  function scheduleTurnTowardAttacker(targetId: string, targetPoint: { x: number; y: number },
+    attackerPoint: { x: number; y: number }, start: number): void {
+    const target = session.snapshot.combat.encounter.combatants.find((actor) => actor.id === targetId);
+    if (target?.side !== 'ally') return;
+    const turn = facingToward(targetPoint, attackerPoint);
+    turns.push({ unitId: targetId, mirror: turn.mirror, view: turn.view, start });
+  }
   function applyFacts(facts: readonly BattleFact[], start: number,
     options: { dice?: boolean; log?: boolean; hits?: boolean; hitsAt?: number; vfx?: boolean } = {}): void {
     const showDice = options.dice !== false;
@@ -578,8 +595,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (showDice) attackFx.set(group.actorId, start);
       const actorPoint = project(cellOf(group.actorId));
       const targetPoint = project(cellOf(group.entries[0]?.targetId ?? group.actorId));
-      if (targetPoint.x !== actorPoint.x) facing.set(group.actorId, targetPoint.x < actorPoint.x ? -1 : 1);
-      unitView.set(group.actorId, targetPoint.y < actorPoint.y ? 'back' : 'front');
+      const look = facingToward(actorPoint, targetPoint);
+      if (look.mirror !== null) facing.set(group.actorId, look.mirror);
+      unitView.set(group.actorId, look.view);
       if (showLog) pushLog(`${actorName(group.actorId)} used ${group.abilityId}`);
       const ability = session.snapshot.content.abilities.find((entry) => entry.id === group.abilityId);
       const color = ABILITY_COLORS[group.abilityId] ?? '#ffb066';
@@ -592,6 +610,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const highestY = anchors.length ? Math.min(...anchors.map((point) => point.y)) : from.y;
       group.entries.forEach((entry, index) => {
         const targetPoint = project(cellOf(entry.targetId));
+        // Turn when the swing begins, before the dice settle: the defender sees the blow coming and
+        // faces it, then the roll, damage and hurt frame resolve in that orientation. The reveal pass
+        // (dice: false) must not reschedule it.
+        if (showDice && entry.attacks.some((attack) => attack.hit)) {
+          scheduleTurnTowardAttacker(entry.targetId, targetPoint, from, start);
+        }
         const anchor = { x: averageX + (index - (group.entries.length - 1) / 2) * 124,
           y: Math.max(DICE_MIN_Y, highestY - DICE_LIFT) };
         const delay = start + index * anim(70);
@@ -1462,8 +1486,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const sheet = declared ? { image: declared.image, map: declared.sprite.map } : characterSheet(character);
         if (sheet) {
           const back = !declared && 'back' in sheet ? sheet.back : undefined;
-          const useBack = !declared && (!dead && !hit && !walk.moving ? unitView.get(unit.id) === 'back'
-            : walk.moving && unitView.get(unit.id) === 'back');
+          // A hit no longer forces the front sheet: when the unit turned toward its attacker it must
+          // show the back hurt frame instead of snapping back to the camera.
+          const useBack = !declared && !dead && unitView.get(unit.id) === 'back';
           const layer = useBack && back ? back : sheet;
           const sheetImage = declared ? declared.image : (useBack && back ? backSheetImages : sheetImages).get(character);
           if (!sheetImage?.complete) { /* keep the traced fallback */ }
@@ -1797,6 +1822,13 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   function draw(now: number): void {
     if (disposed) return;
+    for (let index = turns.length - 1; index >= 0; index--) {
+      const turn = turns[index]!;
+      if (now < turn.start) continue;
+      if (turn.mirror !== null) facing.set(turn.unitId, turn.mirror);
+      unitView.set(turn.unitId, turn.view);
+      turns.splice(index, 1);
+    }
     ctx.clearRect(0, 0, VIEW_W, VIEW_H);
     drawBackdrop();
     const cells = sortedCells();
