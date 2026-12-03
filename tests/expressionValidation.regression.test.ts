@@ -48,7 +48,7 @@ it('preserves every authored frame despite conflicting text', () => {
     opened.value.advance();
     expect(opened.value.view().line?.expression).toBe(expression);
     expect(cinematicPortrait('Negro', expression)?.expression).toBe(expression);
-    for (const name of ['Tomy', 'Tomi', 'Bugbear', 'Espectador']) {
+    for (const name of ['Bugbear', 'Espectador']) {
       expect(cinematicPortrait(name, expression)).toBeNull();
     }
   }

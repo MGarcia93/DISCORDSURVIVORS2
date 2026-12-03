@@ -25,6 +25,7 @@ export function openProductMenuScreen(root: HTMLElement, options: ProductMenuOpt
   }
 
   function render(mode: 'home' | 'new' | 'continue', focus = true): void {
+    section.dataset.mode = mode;
     const heading = document.createElement('h1');
     heading.textContent = mode === 'home' ? 'Discord Survivors 2'
       : mode === 'new' ? 'New game — choose a save slot' : 'Continue — choose a save slot';
@@ -45,6 +46,10 @@ export function openProductMenuScreen(root: HTMLElement, options: ProductMenuOpt
       note.className = 'app-menu-note';
       note.textContent = 'Playable chapter preview · saves between activities. Party selection is not available yet.';
       section.append(note);
+      const composition = document.createElement('div');
+      composition.className = 'app-menu-composition';
+      composition.append(heading, intro, list, note);
+      section.replaceChildren(composition);
     } else {
       const slots = document.createElement('fieldset');
       slots.className = 'app-save-slots';

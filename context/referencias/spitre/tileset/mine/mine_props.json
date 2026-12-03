@@ -1,0 +1,1638 @@
+{
+  "frames": {
+    "mine_support_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 28,
+        "y": 21,
+        "w": 200,
+        "h": 203
+      },
+      "category": "obstacle",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "mine_entrance_01": {
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 28,
+        "y": 25,
+        "w": 200,
+        "h": 199
+      },
+      "category": "structure",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "mine_gate_01": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 30,
+        "y": 29,
+        "w": 196,
+        "h": 195
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "winch_01": {
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 28,
+        "y": 28,
+        "w": 201,
+        "h": 196
+      },
+      "category": "structure",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "empty_cart_01": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 28,
+        "y": 57,
+        "w": 200,
+        "h": 167
+      },
+      "category": "structure",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "crystal_cart_01": {
+      "frame": {
+        "x": 1280,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 40,
+        "y": 44,
+        "w": 176,
+        "h": 180
+      },
+      "category": "structure",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "crystal_small_01": {
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 32,
+        "w": 145,
+        "h": 192
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "crystal_large_01": {
+      "frame": {
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 39,
+        "y": 28,
+        "w": 179,
+        "h": 196
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "crystal_ore_01": {
+      "frame": {
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 35,
+        "y": 74,
+        "w": 187,
+        "h": 150
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "gold_ore_01": {
+      "frame": {
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 30,
+        "y": 75,
+        "w": 196,
+        "h": 149
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "rune_column_01": {
+      "frame": {
+        "x": 1024,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 48,
+        "y": 26,
+        "w": 160,
+        "h": 198
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "rune_stone_01": {
+      "frame": {
+        "x": 1280,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 32,
+        "y": 65,
+        "w": 193,
+        "h": 159
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "forge_01": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 27,
+        "y": 15,
+        "w": 202,
+        "h": 209
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "magic_forge_01": {
+      "frame": {
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 24,
+        "y": 15,
+        "w": 209,
+        "h": 209
+      },
+      "category": "structure",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "anvil_01": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 30,
+        "y": 58,
+        "w": 197,
+        "h": 166
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "tool_rack_01": {
+      "frame": {
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 83,
+        "w": 145,
+        "h": 141
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "barrel_01": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 87,
+        "w": 145,
+        "h": 137
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "crate_01": {
+      "frame": {
+        "x": 1280,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 77,
+        "w": 145,
+        "h": 147
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "crate_stack_01": {
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 34,
+        "y": 20,
+        "w": 188,
+        "h": 204
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "sack_01": {
+      "frame": {
+        "x": 256,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 72,
+        "w": 145,
+        "h": 152
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "timber_bundle_01": {
+      "frame": {
+        "x": 512,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 25,
+        "y": 68,
+        "w": 206,
+        "h": 156
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "lantern_post_01": {
+      "frame": {
+        "x": 768,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 21,
+        "w": 144,
+        "h": 203
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "rope_01": {
+      "frame": {
+        "x": 1024,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 116,
+        "w": 145,
+        "h": 108
+      },
+      "category": "decoration",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "miner_banner_01": {
+      "frame": {
+        "x": 1280,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 50,
+        "y": 18,
+        "w": 157,
+        "h": 206
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "map_table_01": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 26,
+        "y": 50,
+        "w": 205,
+        "h": 174
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "bedroll_01": {
+      "frame": {
+        "x": 256,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 137,
+        "w": 145,
+        "h": 87
+      },
+      "category": "decoration",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "tent_01": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 24,
+        "y": 42,
+        "w": 208,
+        "h": 182
+      },
+      "category": "structure",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "rubble_01": {
+      "frame": {
+        "x": 768,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 72,
+        "w": 145,
+        "h": 152
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "stalagmites_01": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 24,
+        "y": 48,
+        "w": 209,
+        "h": 176
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "broken_cart_01": {
+      "frame": {
+        "x": 1280,
+        "y": 1024,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 27,
+        "y": 32,
+        "w": 202,
+        "h": 192
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "rail_ne_01": {
+      "frame": {
+        "x": 0,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 89,
+        "w": 145,
+        "h": 135
+      },
+      "category": "decoration",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "rail_nw_01": {
+      "frame": {
+        "x": 256,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 106,
+        "w": 145,
+        "h": 118
+      },
+      "category": "decoration",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "rail_curve_01": {
+      "frame": {
+        "x": 512,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 117,
+        "w": 145,
+        "h": 107
+      },
+      "category": "decoration",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "rope_bridge_01": {
+      "frame": {
+        "x": 768,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 25,
+        "y": 30,
+        "w": 207,
+        "h": 194
+      },
+      "category": "structure",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "none"
+    },
+    "underground_pool_01": {
+      "frame": {
+        "x": 1024,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 56,
+        "y": 116,
+        "w": 145,
+        "h": 108
+      },
+      "category": "obstacle",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cover": "partial"
+    },
+    "rune_arch_01": {
+      "frame": {
+        "x": 1280,
+        "y": 1280,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      },
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "contentBounds": {
+        "x": 27,
+        "y": 34,
+        "w": 202,
+        "h": 190
+      },
+      "category": "structure",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cover": "none"
+    }
+  },
+  "meta": {
+    "image": "mine_props.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1536,
+      "h": 1536
+    },
+    "scale": "1",
+    "cellWidth": 256,
+    "cellHeight": 256,
+    "groundTileWidth": 128,
+    "groundTileHeight": 64,
+    "anchor": {
+      "x": 128,
+      "y": 224
+    },
+    "notes": "Anchor 128,224; footprint and collision are suggested."
+  }
+}

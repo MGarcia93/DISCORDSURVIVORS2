@@ -1,5 +1,25 @@
 import { expect, test } from '@playwright/test';
 
+test('product menu loads its provisional artwork and keeps controls readable', async ({ page }, info) => {
+  await page.goto('/');
+  const menu = page.getByTestId('app-menu-screen');
+  const background = await menu.evaluate((element) => getComputedStyle(element).backgroundImage);
+  expect(background).toContain('fondo_actulizado');
+  await expect(menu).toHaveCSS('background-repeat', 'no-repeat');
+  const imageUrl = background.match(/url\(["']?(.*?)["']?\)/)?.[1];
+  expect(imageUrl).toBeTruthy();
+  expect((await page.request.get(imageUrl!)).ok()).toBe(true);
+  const start = await page.getByRole('button', { name: 'New game', exact: true }).boundingBox();
+  expect(Math.abs(start!.x + start!.width / 2 - 720)).toBeLessThan(10);
+  await page.screenshot({ path: info.outputPath('background-desktop.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole('button', { name: 'New game', exact: true })).toBeInViewport();
+  await page.screenshot({ path: info.outputPath('background-narrow.png') });
+  await page.getByRole('button', { name: 'New game', exact: true }).click();
+  await expect(page.getByTestId('save-slot').last()).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+});
+
 test('new game and continue choose a slot without changing other saves', async ({ page }, testInfo) => {
   await page.goto('/');
   await page.screenshot({ path: testInfo.outputPath('menu-before.png') });

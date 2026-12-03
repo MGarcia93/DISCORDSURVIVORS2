@@ -35,6 +35,35 @@
 **Objetivo:** incorporar fichas reales, clases, nuevos enemigos, misiones y sistemas con feedback de Tomi; consolidar estilo y audio.  
 **Hecho si:** plantillas/efectos reutilizables permiten agregar contenido sin duplicación sustancial y las regresiones están cubiertas.
 
+## Bloque pendiente — Menús, grupo y configuración (2026-12-03)
+
+Este bloque agrega experiencia de producto al circuito de desarrollo. No está implementado ni implica que las entregas 0–5 estén cerradas: los sistemas funcionales no sustituyen las pantallas y sus criterios de aceptación.
+
+### Decisiones confirmadas
+
+- Seleccionar un grupo de **hasta cuatro integrantes** antes del acto 1, no un protagonista individual.
+- Mientras el jugador esté en el mapa de nodos, permitir abrir la gestión del grupo y cambiar sus integrantes; no limitarlo al comienzo de cada etapa.
+- Permitir usar ítems para curar desde esa gestión en el mapa. Abrirla o cambiar integrantes no constituye un descanso ni restaura recursos automáticamente; mantener las reglas de muerte permanente.
+- La disponibilidad para cambiar integrantes será una regla configurable de balance: **mapa de nodos** por defecto, con alternativa **solo en descansos** para probar después. No se presupone que sea una opción del jugador.
+- Sigue pendiente decidir si una futura restricción a descansos afectaría también al uso de ítems; actualmente se permite curar en el mapa.
+
+### Trabajo pendiente y orden
+
+| Orden | Unidad | Criterio de aceptación / decisión pendiente |
+|---|---|---|
+| 1 | Inicio y navegación de producto | Nueva partida, continuar y acceso a configuración; distinguir el juego del banco de pruebas. |
+| 2 | Selección y gestión del grupo | Selección antes del acto 1; acceso desde el mapa; máximo cuatro; cambios persistidos sin restablecer HP, usos ni fichas muertas. Probar ambas políticas de disponibilidad. |
+| 3 | Ítems fuera del combate | Curación explícita desde el mapa, consumo y HP persistidos; rechazos sin modificar recursos; no duplicar consumibles al recargar. |
+| 4 | Configuración, controles y pausa | Definir pantallas y alcance; incluir zoom, animaciones y sonido. Verificar preferencias tras recarga y navegación sin perder el estado de la partida. |
+| 5 | Audio | Comparar reutilización del sistema de DS1 con una biblioteca antes de elegir; definir música, efectos y controles de volumen. No hay biblioteca seleccionada. |
+| 6 | Inventario y equipamiento | Definir el alcance de la pantalla y sus reglas antes de implementarla; no asumir que usar ítems ya cubre equipamiento. |
+
+Antes de implementar cada unidad, cerrar sus decisiones abiertas y precisar pruebas funcionales y revisión visual en escritorio y móvil. Este bloque es planificación, no autorización para implementar todas las pantallas de una vez.
+
+### Decisión del usuario — disponibilidad del grupo
+
+> cada vez que esta ene l mapa de nodo lo dejo pero que sea algo configurable porque capas si veo que es muy ope lo hago aen lso descaso pero todabia no se por ahroa lo dejamo en cada nodo que pueda entar mdoficar quien esta en la parti y usar items par aucrar
+
 ## Lo que NO hacer en la primera semana de trabajo
 
 - No programar 30 escenas, cientos de ítems y todas las mazmorras a la vez.

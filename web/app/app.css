@@ -60,6 +60,123 @@
 .app-menu-fixture:hover, .app-menu-fixture:focus-visible { border-color: var(--gold); background: #35203f; }
 .app-product-menu .app-menu-fixture:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .app-product-menu .app-menu-fixture:disabled { opacity: .5; }
+/* Provisional artwork: replace this URL when the final title illustration arrives. */
+.app-menu.app-product-menu {
+  background:
+    linear-gradient(90deg, #100a1caa 0%, #100a1c55 37%, transparent 65%),
+    url('../../context/fondo_actulizado.png') center center / cover no-repeat;
+  border: 0;
+  box-shadow: none;
+  padding: clamp(24px, 6vw, 110px);
+  gap: 20px;
+}
+.app-product-menu > * {
+  width: min(440px, 40vw);
+  margin-inline: 0;
+}
+.app-product-menu h1 {
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  color: #ffe4b3;
+  text-shadow: 0 3px 2px #100a1c, 0 0 24px #100a1c;
+}
+.app-product-menu .app-menu-intro {
+  color: #ead8ed;
+  line-height: 1.5;
+  text-shadow: 0 2px 3px #100a1c;
+}
+.app-product-menu .app-menu-fixture {
+  padding: 14px 20px;
+  border: 1px solid #ab746f;
+  border-left: 4px solid #cc8b80;
+  border-radius: 0;
+  background: linear-gradient(90deg, #1a1029ed, #23172ed9);
+  box-shadow: 0 3px 0 #09051088;
+  font-size: 1.05rem;
+  transition: background-color 120ms, border-color 120ms;
+}
+.app-product-menu .app-menu-fixture:hover,
+.app-product-menu .app-menu-fixture:focus-visible {
+  background: #412441ed;
+  border-color: var(--gold);
+}
+.app-product-menu .app-menu-note {
+  color: #d1bdcf;
+  line-height: 1.5;
+  text-shadow: 0 2px 3px #100a1c;
+}
+.app-product-menu .app-save-slots { background: #100a1cbb; }
+@media (max-width: 720px) {
+  .app-menu.app-product-menu {
+    padding: 24px;
+    background-image: linear-gradient(90deg, #100a1cdd, #100a1c88), url('../../context/fondo_actulizado.png');
+    background-position: center, 70% center;
+  }
+  .app-product-menu > * { width: min(100%, 440px); }
+  .app-product-menu h1 { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-product-menu .app-menu-fixture { transition: none; }
+}
+/* Home controls sit inside the illustration's central opening, below its logo. */
+.app-menu.app-product-menu[data-mode="home"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-color: #100b1d;
+  background-image: url('../../context/fondo_actulizado.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+.app-product-menu .app-menu-composition {
+  position: relative;
+  width: min(100%, calc((100 * var(--game-vh, 1dvh) - 56px) * 1.776));
+  aspect-ratio: 1672 / 941;
+  margin: 0;
+  container-type: inline-size;
+}
+.app-menu-composition > h1,
+.app-menu-composition > .app-menu-intro,
+.app-menu-composition > .app-menu-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.app-menu-composition .app-menu-list {
+  position: absolute;
+  top: 30%;
+  left: 37%;
+  width: 26%;
+  gap: .8cqw;
+}
+.app-menu-composition .app-menu-fixture {
+  text-align: center;
+  border: 2px solid #cc8baf;
+  border-radius: 5px;
+  padding: .6cqw 1cqw;
+  font-size: clamp(14px, 1.5cqw, 24px);
+  line-height: 1.25;
+}
+@media (max-width: 720px) {
+  .app-menu.app-product-menu[data-mode="home"] {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+  .app-product-menu .app-menu-composition { width: 100%; height: 100%; aspect-ratio: auto; }
+  .app-menu-composition .app-menu-list {
+    top: max(250px, 36%);
+    left: 24px;
+    width: calc(100% - 48px);
+    gap: 12px;
+  }
+  .app-menu-composition .app-menu-fixture { padding: 14px 18px; font-size: 1.05rem; }
+}
 .app-menu-note { color: #8f7f93; font-size: .82rem; }
 .app-save-slots { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 2px solid #835767; }
 .app-save-slots legend { padding: 0 6px; color: #f7e6c6; }

@@ -10,7 +10,7 @@ interface SheetJson {
   readonly meta: { readonly size: { readonly w: number; readonly h: number } };
 }
 
-const CHARACTERS = ['negro', 'jhony', 'papafrita', 'papasito', 'solago', 'warrior', 'maxi_blanco'] as const;
+const CHARACTERS = ['negro', 'jhony', 'papafrita', 'papasito', 'solago', 'warrior', 'maxi_blanco', 'tomi'] as const;
 
 function sheetOf(character: string): SheetJson {
   const path = fileURLToPath(new URL(`../web/assets/portraits/cinematic/${character}/portraits.json`, import.meta.url));
@@ -37,11 +37,12 @@ describe('cinematic portrait sheets', () => {
   it('maps existing characters and leaves missing artwork text-only', () => {
     for (const [label, character] of [['Negro', 'negro'], ['Maxi Blanco', 'maxi_blanco'],
       ['Jhony', 'jhony'], ['Papafrita', 'papafrita'], ['Papasito', 'papasito'],
-      ['Solago', 'solago'], ['Warrior', 'warrior']]) {
+      ['Solago', 'solago'], ['Warrior', 'warrior'], ['Tomi', 'tomi'], ['Tomy', 'tomi']]) {
       expect(cinematicPortrait(label!, 'talking')?.character).toBe(character);
     }
     expect(cinematicPortrait('Negro')?.sheet).toContain('cinematic/negro');
-    for (const label of ['Maxi', 'Tomi', 'Tomy', 'Goblin', 'Klarg', 'Glasstaff', '']) {
+    expect(cinematicPortrait('Tomy')?.sheet).toContain('cinematic/tomi');
+    for (const label of ['Maxi', 'Goblin', 'Klarg', 'Glasstaff', '']) {
       expect(cinematicPortrait(label, 'angry')).toBeNull();
     }
   });

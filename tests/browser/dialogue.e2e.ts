@@ -214,7 +214,7 @@ test('crops the cinematic portrait frame for the expression the line carries', a
       square: box ? Math.round(box.width) === Math.round(box.height) : false,
       size: box ? Math.round(box.width) : 0,
     };
-    screen.present({ ...view, line: { ...view.line, speakerLabel: 'Tomy', text: 'Hola.' } });
+    screen.present({ ...view, line: { ...view.line, speakerLabel: 'Goblin', text: 'Hola.' } });
     const withoutSheet = host.querySelectorAll('[data-testid="dialogue-portrait"]').length;
     screen.dispose();
     return { ...result, withoutSheet };

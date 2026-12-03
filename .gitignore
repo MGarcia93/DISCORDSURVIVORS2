@@ -8,3 +8,6 @@ coverage/
 *.tsbuildinfo
 # Local AI runtime state
 .atl/
+
+# Windows download metadata written next to files
+*:Zone.Identifier

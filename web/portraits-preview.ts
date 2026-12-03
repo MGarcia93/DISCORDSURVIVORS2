@@ -10,6 +10,7 @@ const LABELS: Readonly<Record<CinematicCharacter, string>> = {
   solago: 'Solago',
   warrior: 'Warrior',
   maxi_blanco: 'Maxi Blanco',
+  tomi: 'Tomi',
 };
 
 const EXPRESSION_LABELS: Readonly<Record<CinematicExpression, string>> = {

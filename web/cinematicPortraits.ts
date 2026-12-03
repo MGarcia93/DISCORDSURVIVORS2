@@ -10,6 +10,7 @@ import negroSheet from './assets/portraits/cinematic/negro/portraits.png';
 import papafritaSheet from './assets/portraits/cinematic/papafrita/portraits.png';
 import papasitoSheet from './assets/portraits/cinematic/papasito/portraits.png';
 import solagoSheet from './assets/portraits/cinematic/solago/portraits.png';
+import tomiSheet from './assets/portraits/cinematic/tomi/portraits.png';
 import warriorSheet from './assets/portraits/cinematic/warrior/portraits.png';
 import { DIALOGUE_EXPRESSIONS, type DialogueExpression } from '../src/narrative/dialogueExpression.js';
 
@@ -21,11 +22,11 @@ export type CinematicExpression = DialogueExpression;
 /** Grid geometry read from the reference `portraits.json`. */
 export const CINEMATIC_GRID = { columns: 4, rows: 3, cell: 256 } as const;
 
-export type CinematicCharacter = 'negro' | 'jhony' | 'papafrita' | 'papasito' | 'solago' | 'warrior' | 'maxi_blanco';
+export type CinematicCharacter = 'negro' | 'jhony' | 'papafrita' | 'papasito' | 'solago' | 'warrior' | 'maxi_blanco' | 'tomi';
 
 /** Every character that ships a cinematic sheet, in roster order. */
 export const CINEMATIC_CHARACTERS: readonly CinematicCharacter[] = [
-  'negro', 'jhony', 'papafrita', 'papasito', 'solago', 'warrior', 'maxi_blanco',
+  'negro', 'jhony', 'papafrita', 'papasito', 'solago', 'warrior', 'maxi_blanco', 'tomi',
 ];
 
 const SHEETS: Record<CinematicCharacter, string> = {
@@ -36,6 +37,7 @@ const SHEETS: Record<CinematicCharacter, string> = {
   solago: solagoSheet,
   warrior: warriorSheet,
   maxi_blanco: maxiBlancoSheet,
+  tomi: tomiSheet,
 };
 
 /**
@@ -50,6 +52,8 @@ const SPEAKER_LABELS: Readonly<Record<string, CinematicCharacter>> = {
   solago: 'solago',
   warrior: 'warrior',
   'maxi blanco': 'maxi_blanco',
+  tomi: 'tomi',
+  tomy: 'tomi',
 };
 
 export interface CinematicFrame {
