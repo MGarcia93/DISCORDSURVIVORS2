@@ -85,9 +85,12 @@ export function mountWorld(host: HTMLElement): void {
   const context = canvas.getContext('2d');
   if (!context) throw new Error('Canvas 2D unavailable');
 
+  const params = new URLSearchParams(location.search);
+  const pick = <T extends { id: string }>(list: readonly T[], key: string): T =>
+    list.find((entry) => entry.id === params.get(key)) ?? list[0]!;
   const state = {
-    world: worlds[0]!,
-    actor: actors[0]!,
+    world: pick(worlds, 'world'),
+    actor: pick(actors, 'actor'),
     cell: { x: 2, y: 8 },
     from: { x: 2, y: 8 },
     started: 0,
@@ -95,6 +98,8 @@ export function mountWorld(host: HTMLElement): void {
     frame: 0,
     cast: false,
   };
+  worldSelect.value = state.world.id;
+  actorSelect.value = state.actor.id;
 
   const blocked = (world: World, x: number, y: number): boolean => {
     const tile = world.map.terrain.tiles.find((entry) => entry.cell.x === x && entry.cell.y === y);
@@ -229,14 +234,24 @@ export function mountWorld(host: HTMLElement): void {
     move(delta[0], delta[1]);
   });
 
+  /** The page is id-driven: the URL is the source of truth, like the battle scene param. */
+  const syncUrl = (): void => {
+    const next = new URLSearchParams(location.search);
+    next.set('world', state.world.id);
+    next.set('actor', state.actor.id);
+    history.replaceState(null, '', `${location.pathname}?${next.toString()}`);
+  };
+
   worldSelect.addEventListener('change', () => {
     state.world = worlds.find((entry) => entry.id === worldSelect.value) ?? worlds[0]!;
     state.moving = false;
     fit(state.world);
     place(state.world);
+    syncUrl();
   });
   actorSelect.addEventListener('change', () => {
     state.actor = actors.find((entry) => entry.id === actorSelect.value) ?? actors[0]!;
+    syncUrl();
   });
   castToggle.addEventListener('change', () => { state.cast = castToggle.checked; });
 

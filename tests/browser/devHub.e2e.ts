@@ -18,6 +18,11 @@ test('every development page is its own route and reads the real data', async ({
   await page.locator('select').first().selectOption('c1.cragmaw-reinforcements');
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(300);
+  expect(page.url()).toContain('world=c1.cragmaw-reinforcements');
+
+  await page.goto('/dev/maps.html?world=c1.goblin-patrol&actor=enemy-1');
+  await expect(page.locator('select').first()).toHaveValue('c1.goblin-patrol');
+  await expect(page.locator('select').nth(1)).toHaveValue('enemy-1');
 
   await page.goto('/dev/cinematics.html');
   await expect(page.getByRole('button', { name: '▶ Play' })).toBeVisible();
