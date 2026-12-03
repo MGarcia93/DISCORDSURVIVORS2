@@ -1,14 +1,21 @@
 import abilitiesJson from '../../data/combat/abilities.json' with { type: 'json' };
 import heroesJson from '../../data/combat/heroes.json' with { type: 'json' };
 import encountersJson from '../../data/encounters/c1-stage1.json' with { type: 'json' };
+import enemiesJson from '../../data/combat/enemies.json' with { type: 'json' };
 import ambush from '../../data/maps/c1/road-ambush.json' with { type: 'json' };
 import patrol from '../../data/maps/c1/goblin-patrol.json' with { type: 'json' };
 import reinforcements from '../../data/maps/c1/cragmaw-reinforcements.json' with { type: 'json' };
 import '../cinematic/cinematic.css';
+import '../campaign/map.css';
 import { audioCatalog } from '../audio/catalogData.js';
 import { findAudio } from '../audio/catalog.js';
 import type { AudioRole } from '../audio/catalog.js';
 import { atlasPack } from '../tactical/environments.js';
+import { createCampaign } from '../../src/campaign/campaignState.js';
+import { projectCampaignMap } from '../campaign/mapModel.js';
+import { openCampaignMap } from '../campaign/mapScreen.js';
+import { loadStoryStageFixture } from '../app/storyStageFixture.js';
+import { catalogIds } from '../audio/catalog.js';
 import { openCinematicScreen } from '../cinematic/screen.js';
 import type { CinematicScreen } from '../cinematic/screen.js';
 import { prologueSceneOne } from '../cinematic/prologueScene.js';
@@ -28,7 +35,7 @@ const abilitiesById = new Map(abilitiesJson.abilities.map((ability) => [ability.
 let audioRole: AudioRole | 'all' = 'all';
 let audioQuery = '';
 let abilityQuery = '';
-let selectedHero: string | null = null;
+let selected: { kind: 'hero' | 'enemy'; id: string } | null = null;
 let cinematic: CinematicScreen | null = null;
 
 const disposeCinematic = (): void => {
@@ -82,8 +89,27 @@ function renderAudio(): HTMLElement {
 
 function renderMaps(): HTMLElement {
   const block = element('section');
-  block.append(element('h2', undefined, 'Maps'),
-    element('p', 'note', 'Authored map JSON, its ambience palette and the share board for its tileset.'));
+  block.append(element('h2', undefined, 'Campaign map'),
+    element('p', 'note', 'The real campaign map screen over the authored story graph.'));
+  const mapHost = element('div', 'campaign-map-host');
+  const mapStatus = element('p', 'note', 'Loading the authored campaign…');
+  block.append(mapStatus, mapHost);
+  void loadStoryStageFixture().then((fixture) => {
+    const created = createCampaign(fixture.definition, fixture.references,
+      { instanceId: 'dev-campaign', audioIds: catalogIds(audioCatalog) });
+    if (!created.ok) { mapStatus.textContent = created.error.message; return; }
+    mapStatus.remove();
+    const screen = openCampaignMap(mapHost, {
+      initialLevel: 'overview',
+      onLevelChange() {},
+      onStart() {},
+    });
+    screen.present(projectCampaignMap(fixture.definition, created.value.view()));
+  }).catch((error: unknown) => {
+    mapStatus.textContent = `Campaign unavailable: ${error instanceof Error ? error.message : String(error)}`;
+  });
+  block.append(element('h2', undefined, 'Battle maps'),
+    element('p', 'note', 'Authored map JSON and its ambience palette; each chip plays that event.'));
   const list = element('div', 'rows');
   for (const map of [ambush, patrol, reinforcements]) {
     const card = element('div', 'card wide');
@@ -97,13 +123,7 @@ function renderMaps(): HTMLElement {
     }
     card.append(chips);
     const pack = atlasPack(map.tileset);
-    if (pack) {
-      const open = element('a', 'button', 'Open board');
-      open.href = `/tactical-battle.html?scene=${encodeURIComponent(pack.id)}`;
-      card.append(open);
-    } else {
-      card.append(element('span', 'button', 'No tileset pack'));
-    }
+    card.append(element('span', 'note', pack ? `tileset pack: ${pack.id}` : 'no tileset pack for this map'));
     list.append(card);
   }
   block.append(list);
@@ -139,54 +159,97 @@ function renderCinematics(): HTMLElement {
   return block;
 }
 
+function abilityLine(abilityId: string, level?: string): HTMLTableRowElement | null {
+  const ability = abilitiesById.get(abilityId);
+  if (!ability) return null;
+  const line = element('tr');
+  if (level !== undefined) line.append(element('td', undefined, level));
+  line.append(element('td', undefined, ability.name),
+    element('td', undefined, ability.effects.map((effect) => effect.type).join(', ')));
+  const cast = findAudio(audioCatalog, ability.audio?.cast);
+  const cell = element('td');
+  if (cast) cell.append(playButton(cast.file, cast.id));
+  else cell.append(document.createTextNode('—'));
+  line.append(cell);
+  return line;
+}
+
+function detailTable(headers: readonly string[], lines: readonly (HTMLTableRowElement | null)[]): HTMLTableElement {
+  const table = element('table');
+  const head = element('tr');
+  for (const title of headers) head.append(element('th', undefined, title));
+  table.append(head);
+  for (const line of lines) if (line) table.append(line);
+  return table;
+}
+
 function renderCharacters(): HTMLElement {
   const block = element('section');
   block.append(element('h2', undefined, 'Characters'),
-    element('p', 'note', 'Pick a hero to see its stats and full kit; every ability plays its real cast sound.'));
-  const grid = element('div', 'grid');
+    element('p', 'note', 'Heroes and enemies shipped with the game. Pick one to see stats, kit and art; every ability plays its real cast sound.'));
   const detail = element('div', 'detail');
-  const show = (id: string): void => {
-    selectedHero = id;
-    for (const card of grid.querySelectorAll<HTMLButtonElement>('button[data-hero]')) {
-      card.setAttribute('aria-pressed', String(card.dataset.hero === id));
+  const show = (kind: 'hero' | 'enemy', id: string): void => {
+    selected = { kind, id };
+    for (const card of block.querySelectorAll<HTMLButtonElement>('button[data-kind]')) {
+      card.setAttribute('aria-pressed', String(card.dataset.kind === kind && card.dataset.id === id));
     }
-    const hero = heroesJson.heroes.find((entry) => entry.id === id);
-    if (!hero) return;
     detail.replaceChildren();
-    detail.append(element('h3', undefined, hero.name),
-      element('p', 'note', `HP ${hero.maxHp} · speed ${hero.speed} · attack ${hero.attackBonus} · defense ${hero.defense}`));
-    const table = element('table');
-    const head = element('tr');
-    for (const title of ['Level', 'Ability', 'Effect', 'Sound']) head.append(element('th', undefined, title));
-    table.append(head);
-    for (const level of ['1', '2', '3', '4', '5'] as const) {
-      for (const abilityId of hero.abilitiesByLevel[level] ?? []) {
-        const ability = abilitiesById.get(abilityId);
-        if (!ability) continue;
-        const line = element('tr');
-        line.append(element('td', undefined, level), element('td', undefined, ability.name),
-          element('td', undefined, ability.effects.map((effect) => effect.type).join(', ')));
-        const cast = findAudio(audioCatalog, ability.audio?.cast);
-        line.append(element('td').appendChild(cast ? playButton(cast.file, cast.id) : document.createTextNode('—')));
-        table.append(line);
+    if (kind === 'hero') {
+      const hero = heroesJson.heroes.find((entry) => entry.id === id);
+      if (!hero) return;
+      detail.append(element('h3', undefined, hero.name),
+        element('p', 'note', `HP ${hero.maxHp} · speed ${hero.speed} · attack ${hero.attackBonus} · defense ${hero.defense}`));
+      const lines = (['1', '2', '3', '4', '5'] as const).flatMap((level) =>
+        (hero.abilitiesByLevel[level] ?? []).map((abilityId) => abilityLine(abilityId, level)));
+      detail.append(detailTable(['Level', 'Ability', 'Effect', 'Sound'], lines));
+    } else {
+      const enemy = enemiesJson.enemies.find((entry) => entry.id === id);
+      if (!enemy) return;
+      detail.append(element('h3', undefined, enemy.name),
+        element('p', 'note', `HP ${enemy.maxHp} · speed ${enemy.speed} · attack ${enemy.attackBonus} · defense ${enemy.defense}`));
+      const sheet = (enemy as { sprite?: { sheet?: string } }).sprite?.sheet;
+      if (sheet) {
+        const image = element('img');
+        image.src = `/assets/sprites/${sheet}/sheet.png`;
+        image.alt = `${enemy.name} sprite sheet`;
+        image.style.cssText = 'width: min(100%, 420px); border: 1px solid #3a2c46; border-radius: 4px; image-rendering: pixelated; background: #0d0b12;';
+        image.addEventListener('error', () => image.remove(), { once: true });
+        detail.append(image);
       }
+      detail.append(detailTable(['Ability', 'Effect', 'Sound'],
+        enemy.abilityIds.map((abilityId) => abilityLine(abilityId))));
     }
-    detail.append(table);
   };
+  const heroGrid = element('div', 'grid');
   for (const hero of heroesJson.heroes) {
     const card = element('button', 'card');
     card.type = 'button';
-    card.dataset.hero = hero.id;
-    card.setAttribute('aria-pressed', String(hero.id === selectedHero));
+    card.dataset.kind = 'hero';
+    card.dataset.id = hero.id;
+    card.setAttribute('aria-pressed', 'false');
     card.append(element('strong', undefined, hero.name),
       element('span', 'note', `HP ${hero.maxHp} · speed ${hero.speed}`),
       element('span', undefined, (hero.abilitiesByLevel['1'] ?? []).join(' · ')));
-    card.addEventListener('click', () => show(hero.id));
-    grid.append(card);
+    card.addEventListener('click', () => show('hero', hero.id));
+    heroGrid.append(card);
   }
-  block.append(grid, detail);
-  if (selectedHero) show(selectedHero);
-  else detail.append(element('p', 'note', 'No hero selected yet. Click one above.'));
+  const enemyGrid = element('div', 'grid');
+  for (const enemy of enemiesJson.enemies) {
+    const card = element('button', 'card');
+    card.type = 'button';
+    card.dataset.kind = 'enemy';
+    card.dataset.id = enemy.id;
+    card.setAttribute('aria-pressed', 'false');
+    card.append(element('strong', undefined, enemy.name),
+      element('span', 'note', `HP ${enemy.maxHp} · speed ${enemy.speed}`),
+      element('span', undefined, enemy.abilityIds.join(' · ')));
+    card.addEventListener('click', () => show('enemy', enemy.id));
+    enemyGrid.append(card);
+  }
+  block.append(element('h3', undefined, `Heroes (${heroesJson.heroes.length})`), heroGrid,
+    element('h3', undefined, `Enemies (${enemiesJson.enemies.length})`), enemyGrid, detail);
+  if (selected) show(selected.kind, selected.id);
+  else detail.append(element('p', 'note', 'Nothing selected yet. Click a hero or an enemy above.'));
   return block;
 }
 

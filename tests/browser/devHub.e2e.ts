@@ -12,21 +12,26 @@ test('every development page is its own route and reads the real data', async ({
   await expect(page.locator('.row')).toHaveCount(30);
 
   await page.goto('/dev/maps.html');
+  await expect(page.getByTestId('campaign-map')).toBeVisible();
   await expect(page.locator('.card.wide')).toHaveCount(3);
   await expect(page.locator('.card.wide strong').first()).toHaveText('c1.road-ambush');
-  await expect(page.locator('a.button').first()).toHaveAttribute('href', '/tactical-battle.html?scene=forest');
 
   await page.goto('/dev/cinematics.html');
   await expect(page.getByRole('button', { name: '▶ Play' })).toBeVisible();
   await expect(page.locator('select option')).toHaveText(['Prologue']);
 
   await page.goto('/dev/characters.html');
-  await expect(page.getByRole('button', { name: /Papafrita|Maximliano/ }).first()).toBeVisible();
-  const first = page.locator('button[data-hero]').first();
-  await expect(first).toHaveAttribute('aria-pressed', 'false');
-  await first.click();
-  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('button[data-kind="hero"]')).toHaveCount(7);
+  await expect(page.locator('button[data-kind="enemy"]')).toHaveCount(41);
+  const hero = page.locator('button[data-kind="hero"]').first();
+  await expect(hero).toHaveAttribute('aria-pressed', 'false');
+  await hero.click();
+  await expect(hero).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.detail table tr')).not.toHaveCount(0);
+  const enemy = page.locator('button[data-kind="enemy"]').first();
+  await enemy.click();
+  await expect(enemy).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.detail h3')).toHaveText('Goblin');
 
   await page.goto('/dev/abilities.html');
   await expect(page.locator('.row')).toHaveCount(82);
