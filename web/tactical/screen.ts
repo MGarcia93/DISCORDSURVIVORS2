@@ -28,8 +28,10 @@ import { facingToward } from './facing.js';
 import { portraitSource } from '../portraits.js';
 import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
 import './screen.css';
-import { planSurface, planWalls, spritePlacement, tileHash, validateAtlas } from './tileset.js';
+import { planSurface, planWalls, tileHash, validateAtlas } from './tileset.js';
 import type { AtlasFrame, BoardAppearance, TerrainCell } from './tileset.js';
+import { projectCell, cellDiamond, drawAtlasFrame, paintTerrainCell } from './boardPainter.js';
+import type { IsoCamera } from './boardPainter.js';
 
 type Snapshot = TacticalSession['snapshot'];
 type Mode = 'idle' | 'move' | 'target' | 'over' | 'busy';
@@ -470,21 +472,16 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const cellOf = (id: string): Cell => session.snapshot.board.units.find((unit) => unit.id === id)?.cell ?? { x: 0, y: 0 };
   const activeId = (): string | null => session.snapshot.combat.turn?.actorId ?? null;
 
+  function isoCamera(): IsoCamera {
+    return { originX: ORIGIN_X, originY: ORIGIN_Y, viewWidth: VIEW_W, viewHeight: VIEW_H,
+      tileWidth: TILE_W, tileHeight: TILE_H, elevationStep: LEVEL_H, zoom: camera, panX, panY };
+  }
+
   function project(cell: Cell): { x: number; y: number } {
-    const elevation = tileAt(session.snapshot.board, cell)?.elevation ?? 0;
-    const baseX = ORIGIN_X + (cell.x - cell.y) * (TILE_W / 2);
-    const baseY = ORIGIN_Y + (cell.x + cell.y) * (TILE_H / 2) - elevation * LEVEL_H;
-    return { x: ORIGIN_X + (baseX - ORIGIN_X) * camera + panX, y: VIEW_H / 2 + (baseY - VIEW_H / 2) * camera + panY };
+    return projectCell(cell, tileAt(session.snapshot.board, cell)?.elevation ?? 0, isoCamera());
   }
   function diamond(cell: Cell): { x: number; y: number }[] {
-    const center = project(cell);
-    const halfW = (TILE_W / 2) * camera, halfH = (TILE_H / 2) * camera;
-    return [
-      { x: center.x, y: center.y - halfH },
-      { x: center.x + halfW, y: center.y },
-      { x: center.x, y: center.y + halfH },
-      { x: center.x - halfW, y: center.y },
-    ];
+    return [...cellDiamond(cell, tileAt(session.snapshot.board, cell)?.elevation ?? 0, isoCamera())];
   }
   function pointInDiamond(point: { x: number; y: number }, cell: Cell): boolean {
     const center = project(cell);
@@ -1111,14 +1108,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function drawAtlas(image: HTMLImageElement, sprite: AtlasFrame, point: { x: number; y: number }): void {
-    const scale = camera * TILE_W / pack!.tileWidth;
-    const destination = spritePlacement(sprite, point, scale);
-    const source = sprite.frame;
-    ctx.save();
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(image, source.x, source.y, source.w, source.h,
-      destination.x, destination.y, destination.w, destination.h);
-    ctx.restore();
+    drawAtlasFrame(ctx, image, sprite, point, camera * TILE_W / pack!.tileWidth);
   }
 
   function drawTile(cell: Cell): void {
@@ -1127,33 +1117,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (pack) {
       if (!atlasReady || !terrainImage) return;
       const plan = terrainPlans.get(`${cell.x},${cell.y}`)!;
-      const point = project(cell);
-      for (const wall of plan.walls) {
-        drawAtlas(terrainImage, pack.terrain.frames[wall.frame]!,
-          { x: point.x, y: point.y + wall.drop * camera * TILE_W / pack.tileWidth });
-      }
-      if (plan.surface) drawAtlas(terrainImage, pack.terrain.frames[plan.surface]!, point);
-      // Outline each exposed front face once, not the individual stacked rock segments.
-      const corners = diamond(cell);
-      ctx.save();
-      ctx.strokeStyle = theme.edge;
-      ctx.lineWidth = Math.max(1, 2 * camera);
-      ctx.lineJoin = 'bevel';
-      for (const [side, start, end] of [['left', 3, 2], ['right', 2, 1]] as const) {
-        const walls = plan.walls.filter((wall) => pack.terrain.frames[wall.frame]?.side === side);
-        if (!walls.length) continue;
-        const drop = Math.max(...walls.map((wall) => wall.drop + pack.elevationStep)) * camera * TILE_W / pack.tileWidth;
-        const a = corners[start]!, b = corners[end]!;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-        ctx.lineTo(b.x, b.y + drop); ctx.lineTo(a.x, a.y + drop);
-        ctx.closePath();
-        ctx.stroke();
-      }
-      ctx.restore();
-      // The atlas art carries its own cell seams; a dark grid would read as separate plates.
-      drawDiamond(cell, 'rgba(0,0,0,0)', null);
-      if (tile.blocked) drawDiamond(cell, 'rgba(0,0,0,0.18)', theme.blockedMark);
+      paintTerrainCell({ ctx, camera: isoCamera(), pack, image: terrainImage, cell,
+        elevation: tileAt(session.snapshot.board, cell)?.elevation ?? 0, plan,
+        outline: { color: theme.edge, width: Math.max(1, 2 * camera) },
+        blocked: tile.blocked ? { fill: 'rgba(0,0,0,0.18)', stroke: theme.blockedMark } : undefined });
       return;
     }
     const palette = theme.ground[Math.min(tile.elevation, 3)]!;

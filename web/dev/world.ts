@@ -4,7 +4,9 @@ import reinforcements from '../../data/maps/c1/cragmaw-reinforcements.json' with
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import type { BattleMap } from '../../src/content/battleMap.js';
 import { atlasPack } from '../tactical/environments.js';
-import { planSurface, planWalls, spritePlacement } from '../tactical/tileset.js';
+import { planSurface, planWalls } from '../tactical/tileset.js';
+import { projectCell, drawAtlasFrame, paintTerrainCell } from '../tactical/boardPainter.js';
+import type { IsoCamera } from '../tactical/boardPainter.js';
 import type { AtlasFrame, TerrainCell } from '../tactical/tileset.js';
 import type { TilesetPack } from '../tactical/tileset.js';
 import { characterSheet } from '../characterSheets.js';
@@ -151,12 +153,12 @@ export function mountWorld(host: HTMLElement): void {
   const render = (): void => {
     const world = state.world;
     context.clearRect(0, 0, canvas.width, canvas.height);
-    const originX = canvas.width / 2;
-    const originY = 140;
-    const project = (x: number, y: number, elevation: number): { x: number; y: number } => ({
-      x: originX + (x - y) * (TILE_W / 2),
-      y: originY + (x + y) * (TILE_H / 2) - elevation * world.pack.elevationStep,
-    });
+    const camera: IsoCamera = {
+      originX: canvas.width / 2, originY: 140, viewWidth: canvas.width, viewHeight: canvas.height,
+      tileWidth: TILE_W, tileHeight: TILE_H, elevationStep: world.pack.elevationStep, zoom: 1,
+    };
+    const project = (x: number, y: number, elevation: number): { x: number; y: number } =>
+      projectCell({ x, y }, elevation, camera);
 
     const cells: TerrainCell[] = world.map.terrain.tiles.map((tile) => ({
       cell: tile.cell,
@@ -167,19 +169,15 @@ export function mountWorld(host: HTMLElement): void {
     const terrainImage = imageOf(world.pack.terrainImage);
     const propsImage = imageOf(world.pack.propsImage);
     const drawAtlas = (image: HTMLImageElement, frame: AtlasFrame | undefined, point: { x: number; y: number }): void => {
-      if (!image.complete || !frame) return;
-      const place = spritePlacement(frame, point, 1);
-      context.drawImage(image, frame.frame.x, frame.frame.y, frame.frame.w, frame.frame.h,
-        place.x, place.y, place.w, place.h);
+      if (frame) drawAtlasFrame(context, image, frame, point, 1);
     };
 
     const ordered = [...cells].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
     for (const tile of ordered) {
-      const point = project(tile.cell.x, tile.cell.y, tile.elevation);
-      for (const wall of planWalls(world.pack.terrain, tile, cells, world.pack.elevationStep)) {
-        drawAtlas(terrainImage, world.pack.terrain.frames[wall.frame], { x: point.x, y: point.y + wall.drop });
-      }
-      drawAtlas(terrainImage, world.pack.terrain.frames[planSurface(world.pack.terrain, tile, cells) ?? ''], point);
+      paintTerrainCell({ ctx: context, camera, pack: world.pack, image: terrainImage, cell: tile.cell,
+        elevation: tile.elevation,
+        plan: { surface: planSurface(world.pack.terrain, tile, cells),
+          walls: planWalls(world.pack.terrain, tile, cells, world.pack.elevationStep) } });
     }
     for (const prop of [...world.map.props].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y))) {
       const tile = cells.find((entry) => entry.cell.x === prop.cell.x && entry.cell.y === prop.cell.y);
