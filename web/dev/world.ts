@@ -4,6 +4,8 @@ import reinforcements from '../../data/maps/c1/cragmaw-reinforcements.json' with
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import type { BattleMap } from '../../src/content/battleMap.js';
 import { atlasPack } from '../tactical/environments.js';
+import { planSurface, planWalls, spritePlacement } from '../tactical/tileset.js';
+import type { AtlasFrame, TerrainCell } from '../tactical/tileset.js';
 import type { TilesetPack } from '../tactical/tileset.js';
 import { characterSheet } from '../characterSheets.js';
 import { enemySheet } from '../enemySheets.js';
@@ -115,6 +117,7 @@ export function mountWorld(host: HTMLElement): void {
     for (let y = 0; y < world.map.terrain.height; y++) {
       for (let x = 0; x < world.map.terrain.width; x++) {
         if (blocked(world, x, y)) continue;
+        if (world.map.props.some((prop) => prop.cell.x === x && prop.cell.y === y)) continue;
         const distance = (x - cx) ** 2 + (y - cy) ** 2;
         if (distance < bestDistance) { bestDistance = distance; best = { x, y }; }
       }
@@ -150,18 +153,33 @@ export function mountWorld(host: HTMLElement): void {
       y: originY + (x + y) * (TILE_H / 2) - elevation * world.pack.elevationStep,
     });
 
-    const tiles = [...world.map.terrain.tiles].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
-    for (const tile of tiles) {
-      const material = world.map.materials.find((entry) => entry.cell.x === tile.cell.x && entry.cell.y === tile.cell.y)?.material;
-      const frame = material === undefined ? undefined
-        : Object.values(world.pack.terrain.frames).find((entry) => entry.terrain === material);
-      if (!frame) continue;
-      const image = imageOf(world.pack.terrainImage);
-      if (!image.complete) continue;
-      const point = project(tile.cell.x, tile.cell.y, tile.elevation);
+    const cells: TerrainCell[] = world.map.terrain.tiles.map((tile) => ({
+      cell: tile.cell,
+      elevation: tile.elevation,
+      material: world.map.materials.find((entry) => entry.cell.x === tile.cell.x && entry.cell.y === tile.cell.y)?.material
+        ?? world.pack.defaultMaterial,
+    }));
+    const terrainImage = imageOf(world.pack.terrainImage);
+    const propsImage = imageOf(world.pack.propsImage);
+    const drawAtlas = (image: HTMLImageElement, frame: AtlasFrame | undefined, point: { x: number; y: number }): void => {
+      if (!image.complete || !frame) return;
+      const place = spritePlacement(frame, point, 1);
       context.drawImage(image, frame.frame.x, frame.frame.y, frame.frame.w, frame.frame.h,
-        point.x - frame.frame.w / 2, point.y - (frame.pivot?.y ?? 0) * frame.frame.h,
-        frame.frame.w, frame.frame.h);
+        place.x, place.y, place.w, place.h);
+    };
+
+    const ordered = [...cells].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
+    for (const tile of ordered) {
+      const point = project(tile.cell.x, tile.cell.y, tile.elevation);
+      for (const wall of planWalls(world.pack.terrain, tile, cells, world.pack.elevationStep)) {
+        drawAtlas(terrainImage, world.pack.terrain.frames[wall.frame], { x: point.x, y: point.y + wall.drop });
+      }
+      drawAtlas(terrainImage, world.pack.terrain.frames[planSurface(world.pack.terrain, tile, cells) ?? ''], point);
+    }
+    for (const prop of [...world.map.props].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y))) {
+      const tile = cells.find((entry) => entry.cell.x === prop.cell.x && entry.cell.y === prop.cell.y);
+      drawAtlas(propsImage, world.pack.props.frames[prop.sprite],
+        project(prop.cell.x, prop.cell.y, tile?.elevation ?? 0));
     }
 
     const actorPoint = project(state.cell.x, state.cell.y, 1);
