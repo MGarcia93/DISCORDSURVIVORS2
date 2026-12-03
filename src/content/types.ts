@@ -25,6 +25,13 @@ export interface SpriteReference {
   readonly states?: readonly string[];
 }
 
+/** Catalog references resolved by the audio layer; absent slots stay silent. */
+export interface AbilityAudio {
+  readonly cast?: string;
+  readonly hit?: string;
+  readonly miss?: string;
+}
+
 export interface AbilityDefinition {
   readonly id: string;
   readonly name: string;
@@ -38,6 +45,7 @@ export interface AbilityDefinition {
   readonly uses?: number;
   readonly tactical?: TacticalAbilityDefinition;
   readonly sprite?: SpriteReference;
+  readonly audio?: AbilityAudio;
 }
 
 export type EnemyActionCondition =

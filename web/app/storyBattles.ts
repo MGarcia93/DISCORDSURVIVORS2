@@ -9,9 +9,11 @@ import { mergeCombatContent } from '../../src/content/combatFiles.js';
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import { DEFAULT_TACTICAL_AI_PROFILE } from '../../src/combat/planEnemyTurn.js';
 import { atlasPack } from '../tactical/environments.js';
+import { catalogIds } from '../audio/catalog.js';
+import { audioCatalog } from '../audio/catalogData.js';
 import type { AppFixture } from './fixtureTypes.js';
 
-const maps = [ambush, patrol, reinforcements].map(loadBattleMap);
+const maps = [ambush, patrol, reinforcements].map((map) => loadBattleMap(map, catalogIds(audioCatalog)));
 export const storyBattleContent = mergeCombatContent(
   { abilities, heroes, enemies } as never,
   encounters.map(({ mapId: _mapId, ...encounter }) => encounter) as never,
@@ -32,5 +34,6 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
   return [encounter.id, { setup: { terrain: map.terrain, sightBlockers: map.sightBlockers },
     profile: { ...DEFAULT_TACTICAL_AI_PROFILE, slack: 2 }, ...(pack.theme === undefined ? {} : { theme: pack.theme }),
     props: map.props.map((prop) => ({ ...prop, kind: 'decoration' as const })),
+    ...(map.ambience === undefined ? {} : { ambience: map.ambience }),
     appearance: { pack, materials: map.materials } }];
 }));

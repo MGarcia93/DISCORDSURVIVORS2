@@ -39,7 +39,9 @@ export interface AppFixture {
   readonly party?: readonly ActorBinding[];
   readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile;
     readonly theme?: 'stone' | 'forest'; readonly props?: readonly BoardProp[];
-    readonly road?: readonly { readonly x: number; readonly y: number }[]; readonly appearance?: BoardAppearance };
+    readonly road?: readonly { readonly x: number; readonly y: number }[]; readonly appearance?: BoardAppearance;
+    /** Event palette declared by the battle map; scheduled over silence. */
+    readonly ambience?: readonly string[] };
   readonly tacticalEncounters?: Readonly<Record<string, AppFixture['tactical']>>;
 }
 

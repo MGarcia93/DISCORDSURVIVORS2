@@ -58,6 +58,8 @@
   color: #f4e7d2;
 }
 .app-menu-fixture:hover, .app-menu-fixture:focus-visible { border-color: var(--gold); background: #35203f; }
+.app-product-menu .app-menu-fixture:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.app-product-menu .app-menu-fixture:disabled { opacity: .5; }
 .app-menu-note { color: #8f7f93; font-size: .82rem; }
 .app-save-slots { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 2px solid #835767; }
 .app-save-slots legend { padding: 0 6px; color: #f7e6c6; }
@@ -122,4 +124,14 @@
 @container game-frame (max-width: 720px) {
   .app-content .dialogue-panel { padding: 12px 14px; gap: 10px; }
   .app-content .dialogue-head { padding-bottom: 8px; }
+}
+
+/* Audio settings: one ruler per bus, same frame as the menu screens. */
+.app-audio-levels { display: grid; gap: 14px; margin: 18px 0 24px; }
+.app-audio-level { display: grid; grid-template-columns: 120px 1fr 56px; align-items: center; gap: 14px; }
+.app-audio-level span { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+.app-audio-level output { font-variant-numeric: tabular-nums; text-align: right; }
+.app-audio-level input[type="range"] { width: 100%; accent-color: var(--gold); }
+@container game-frame (max-width: 720px) {
+  .app-audio-level { grid-template-columns: 84px 1fr 44px; gap: 10px; }
 }

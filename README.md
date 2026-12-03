@@ -2,6 +2,14 @@
 
 Motor de combate modular, jugable por navegador y consola con datos de prueba 4 contra 2. **Pantalla visual: `npm run dev`. Consola: `npm run play -- --seed 2`.** Incluye acciones, turnos por velocidad, IA configurable y guardado/carga del combate por consola. No incluye campaña ni habilidades o arte definitivos de personajes.
 
+## Menú de inicio
+
+La entrada `/` muestra **New game** y **Continue**. Ambas opciones permiten elegir entre tres espacios de guardado: una partida nueva usa el espacio elegido y pide confirmación si está ocupado; continuar solo se habilita para un guardado válido. **Back** vuelve al inicio sin modificar datos. Se guarda entre actividades, no durante ellas.
+
+Esta entrada inicia el tramo de campaña integrado, todavía incompleto. La selección del grupo sigue pendiente; el volumen se ajusta desde **Audio settings**. El banco de pruebas se conserva en `/shell.html?fixtures=dev`.
+
+Verificación: `npm run test:browser -- tests/browser/productMenu.e2e.ts`.
+
 ## Pantalla visual de combate
 
 ```sh
@@ -9,7 +17,7 @@ npm run dev
 # Abrir la URL local que muestra Vite; por ejemplo http://127.0.0.1:5173/?seed=2
 ```
 
-La pantalla usa Phaser 4 y el mismo motor probado por consola, sin cambiar el balance. Los cuatro aliados y dos enemigos son figuras genéricas creadas para este prototipo, no arte ni kits canónicos.
+La pantalla usa Canvas 2D y el mismo motor probado por consola, sin cambiar el balance. Los cuatro aliados y dos enemigos son figuras genéricas creadas para este prototipo, no arte ni kits canónicos.
 
 1. Elegir una habilidad: se muestran sus efectos y usos disponibles.
 2. Elegir objetivo mediante la figura o la tarjeta de HP.

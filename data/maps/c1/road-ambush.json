@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "c1.road-ambush",
   "tileset": "forest",
+  "ambience": ["amb-bird-a", "amb-bird-b", "amb-bird-c", "amb-cricket-a", "amb-leaves-a"],
   "legend": {
     ".": { "material": "grass", "elevation": 0, "blocked": false, "blocksSight": false },
     "=": { "material": "road", "elevation": 0, "blocked": false, "blocksSight": false },

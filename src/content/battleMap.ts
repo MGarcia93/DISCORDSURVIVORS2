@@ -3,6 +3,8 @@ import type { Cell, TacticalBoard } from '../combat/board.js';
 export interface BattleMap {
   readonly id: string;
   readonly tileset: string;
+  /** Event palette for the place; the runtime schedules them over silence. */
+  readonly ambience?: readonly string[];
   readonly terrain: Omit<TacticalBoard, 'units'>;
   readonly sightBlockers: readonly Cell[];
   readonly materials: readonly { readonly cell: Cell; readonly material: string }[];
@@ -17,10 +19,21 @@ function keys(value: Record<string, unknown>, allowed: readonly string[], path: 
 }
 
 /** Decode authored JSON only; maps never own actors, encounter balance or campaign progression. */
-export function loadBattleMap(input: unknown): BattleMap {
+export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): BattleMap {
   if (!object(input)) return invalid('$');
-  keys(input, ['schemaVersion', 'id', 'tileset', 'rows', 'legend'], '$');
+  keys(input, ['schemaVersion', 'id', 'tileset', 'rows', 'legend', 'ambience'], '$');
   if (input.schemaVersion !== 1 || !text(input.id) || !text(input.tileset)) return invalid('header');
+  if (Object.hasOwn(input, 'ambience')) {
+    const palette = input.ambience;
+    if (!Array.isArray(palette) || palette.length === 0) return invalid('ambience: Expected a non-empty array');
+    const seen = new Set<string>();
+    for (const [index, id] of palette.entries()) {
+      if (!text(id) || !/^[a-z][a-z0-9-]*$/.test(id)) return invalid(`ambience[${index}]: Expected a kebab-case audio ID`);
+      if (seen.has(id)) return invalid(`ambience[${index}]: Duplicate audio ID`);
+      seen.add(id);
+      if (audioIds && !audioIds.has(id)) return invalid(`ambience[${index}]: unknown audio ${id}`);
+    }
+  }
   if (!Array.isArray(input.rows) || !input.rows.length || !input.rows.every(text)) return invalid('rows');
   const rows = input.rows as string[];
   const width = rows[0]!.length;
@@ -49,6 +62,9 @@ export function loadBattleMap(input: unknown): BattleMap {
     if (tile.blocksSight) sightBlockers.push(cell);
     if (tile.prop) props.push({ cell, sprite: tile.prop });
   }));
-  return { id: input.id, tileset: input.tileset, terrain: { width, height: rows.length, tiles },
+  return { id: input.id, tileset: input.tileset,
+    ...(Object.hasOwn(input, 'ambience')
+      ? { ambience: Object.freeze([...(input.ambience as string[])]) } : {}),
+    terrain: { width, height: rows.length, tiles },
     sightBlockers, materials, props };
 }

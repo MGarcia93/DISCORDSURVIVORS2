@@ -5,6 +5,8 @@ import enemies from '../data/combat/enemies.json' with { type: 'json' };
 import { combatFileProblems, heroAbilityIds, mergeCombatContent } from '../src/content/combatFiles.js';
 import type { CombatFiles, HeroRecord } from '../src/content/combatFiles.js';
 import { loadContent } from '../src/content/loadContent.js';
+import { catalogIds } from '../web/audio/catalog.js';
+import { audioCatalog } from '../web/audio/catalogData.js';
 
 const files = { abilities, heroes, enemies } as unknown as CombatFiles;
 
@@ -31,7 +33,7 @@ test('merged files validate as engine content', () => {
     { id: 'enemy-1', actorId: enemy!.id, side: 'enemy' as const, position: 0, cell: { x: 2, y: 1 }, elevation: 0 },
   ] }];
   const merged = mergeCombatContent(files, encounters);
-  const loaded = loadContent(JSON.stringify(merged));
+  const loaded = loadContent(JSON.stringify(merged), catalogIds(audioCatalog));
   expect(loaded.ok).toBe(true);
   if (!loaded.ok) return;
   expect(loaded.value.actors).toHaveLength(48);

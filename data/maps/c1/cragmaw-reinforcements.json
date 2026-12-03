@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "c1.cragmaw-reinforcements",
   "tileset": "forest",
+  "ambience": ["amb-drip-a", "amb-drip-b", "amb-drip-c"],
   "legend": {
     ".": { "material": "grass", "elevation": 0, "blocked": false, "blocksSight": false },
     "=": { "material": "dirt", "elevation": 0, "blocked": false, "blocksSight": false },

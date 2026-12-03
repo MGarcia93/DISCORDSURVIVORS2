@@ -78,8 +78,8 @@ function dictionary<T>(source: Readonly<Record<string, T>> = {}): Record<string,
 }
 
 /** Creates a new or validated boundary owner; never initializes resources or replays authored callbacks. */
-export function createCampaign(input: unknown, references: CampaignReferences, options: { readonly instanceId: string; readonly checkpoint?: unknown }): CampaignCreationResult {
-  const validated = validateCampaignDefinition(input, references);
+export function createCampaign(input: unknown, references: CampaignReferences, options: { readonly instanceId: string; readonly checkpoint?: unknown; readonly audioIds?: ReadonlySet<string> }): CampaignCreationResult {
+  const validated = validateCampaignDefinition(input, references, options.audioIds);
   if (!validated.ok) return validated;
   if (!text(options.instanceId)) return { ok: false, error: { code: 'invalid-campaign', path: '$.instanceId', message: 'Expected run instance ID' } };
   const definition = validated.value;

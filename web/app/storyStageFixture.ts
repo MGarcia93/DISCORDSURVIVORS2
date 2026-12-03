@@ -30,7 +30,7 @@ export async function loadStoryStageFixture(): Promise<AppFixture> {
   const storyStageSceneIds = deriveStageSceneIds(storyStageDocuments);
   const storyStageDerived = deriveStageDefinition({ stageId: 'c1.s1', stageTitle: 'La emboscada del camino',
     chapterId: 'c1', chapterTitle: 'Capítulo 1 — Goblin Arrows', contentRevision: 'story-stage1-authored-1',
-    documents: storyStageDocuments });
+    chapterMusic: 'chapter-1-theme', documents: storyStageDocuments });
   const storyStageSteps = storyStageDerived.definition.chapters[0]!.stages[0]!.steps;
   const storyStageDefinition: CampaignDefinition = { ...storyStageDerived.definition,
     chapters: [{ ...storyStageDerived.definition.chapters[0]!, stages: [

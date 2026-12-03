@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
 import { loadBattleMap } from '../src/content/battleMap.js';
 import { loadContent } from '../src/content/loadContent.js';
+import { catalogIds } from '../web/audio/catalog.js';
+import { audioCatalog } from '../web/audio/catalogData.js';
 import { initializeRunResources } from '../src/integration/campaignBattle.js';
 import { prepareTacticalCampaignBattle } from '../src/integration/tacticalCampaignBattle.js';
 import { loadStoryStageFixture, appFixtures, resolveFixtureTactical } from '../web/app/fixtures.js';
@@ -29,7 +31,7 @@ test('decodes a map independently of actors and encounters, without mutating inp
 
 test('each playable story fight resolves its own JSON map, valid spawns and meaningful traversal', async () => {
   const storyStageFixture = await loadStoryStageFixture();
-  const content = loadContent(JSON.stringify(storyStageFixture.content));
+  const content = loadContent(JSON.stringify(storyStageFixture.content), catalogIds(audioCatalog));
   if (!content.ok) throw new Error(content.error.message);
   const bindings = storyStageFixture.party!;
   const resources = initializeRunResources(content.value, storyStageFixture.encounterId!, bindings);

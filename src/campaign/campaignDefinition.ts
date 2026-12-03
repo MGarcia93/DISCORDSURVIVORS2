@@ -52,11 +52,15 @@ export type StepDefinition = StepBase & (
 export interface StageDefinition {
   readonly id: string;
   readonly title: string;
+  /** Optional override of the chapter track for this stage only. */
+  readonly music?: string;
   readonly steps: readonly StepDefinition[];
 }
 export interface ChapterDefinition {
   readonly id: string;
   readonly title: string;
+  /** Narrative track for the chapter; a stage may override it. */
+  readonly music?: string;
   readonly stages: readonly StageDefinition[];
 }
 export interface CampaignDefinition {
@@ -132,8 +136,17 @@ function immutableCopy(input: unknown): unknown {
   return input;
 }
 
+/** Authored audio IDs are lowercase kebab-case, the same shape content IDs use. */
+function audioId(input: unknown, path: string, audioIds?: ReadonlySet<string>): string {
+  const value = text(input, path);
+  if (!/^[a-z][a-z0-9-]*$/.test(value)) fail(path, 'Expected a lowercase kebab-case audio ID');
+  if (audioIds && !audioIds.has(value)) fail(path, `Unknown audio: ${value}`);
+  return value;
+}
+
 /** Validate trusted TS callbacks structurally, never execute them or resolve routes here. */
-export function validateCampaignDefinition(input: unknown, references: CampaignReferences): CampaignDefinitionResult {
+export function validateCampaignDefinition(input: unknown, references: CampaignReferences,
+  audioIds?: ReadonlySet<string>): CampaignDefinitionResult {
   try {
     const campaign = object(input, '$', ['schemaVersion', 'id', 'contentRevision', 'entryStepId', 'chapters']);
     if (campaign.schemaVersion !== 1) fail('$.schemaVersion', 'Unsupported campaign version');
@@ -153,12 +166,14 @@ export function validateCampaignDefinition(input: unknown, references: CampaignR
     };
     for (const [ci, rawChapter] of entries(campaign.chapters, '$.chapters').entries()) {
       const cp = `$.chapters[${ci}]`;
-      const chapter = object(rawChapter, cp, ['id', 'title', 'stages']);
+      const chapter = object(rawChapter, cp, ['id', 'title', 'stages'], ['music']);
       define(chapter.id, `${cp}.id`); text(chapter.title, `${cp}.title`);
+      if (Object.hasOwn(chapter, 'music')) audioId(chapter.music, `${cp}.music`, audioIds);
       for (const [si, rawStage] of entries(chapter.stages, `${cp}.stages`).entries()) {
         const sp = `${cp}.stages[${si}]`;
-        const stage = object(rawStage, sp, ['id', 'title', 'steps']);
+        const stage = object(rawStage, sp, ['id', 'title', 'steps'], ['music']);
         define(stage.id, `${sp}.id`); text(stage.title, `${sp}.title`);
+        if (Object.hasOwn(stage, 'music')) audioId(stage.music, `${sp}.music`, audioIds);
         for (const [ni, rawStep] of entries(stage.steps, `${sp}.steps`).entries()) {
           const np = `${sp}.steps[${ni}]`;
           // Decode the discriminant before selecting its exact payload fields.

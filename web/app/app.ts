@@ -16,6 +16,7 @@ import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
 import { createAppShell } from './shell.js';
 import { openMenuScreen } from './menuScreen.js';
+import { openProductMenuScreen } from './productMenuScreen.js';
 import { partyOf, resolveFixtureTactical } from './fixtureTypes.js';
 import { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor } from './storyStageFixture.js';
 import type { AppFixture } from './fixtureTypes.js';
@@ -31,6 +32,10 @@ import { createTacticalBattleScreen } from '../tactical/screen.js';
 import type { TacticalScreen, TacticalTurnResult } from '../tactical/screen.js';
 import type { TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
+import { createGameAudio, gameAudioIds } from '../audio/gameAudio.js';
+import { audioCatalog } from '../audio/catalogData.js';
+import { catalogIds } from '../audio/catalog.js';
+import { openAudioSettingsScreen } from './audioSettingsScreen.js';
 
 import { openDeathScene } from '../../src/narrative/deathScene.js';
 
@@ -71,7 +76,7 @@ const failure = (message: string, code = 'invalid-command'): ConditionResult<nev
   ({ ok: false, error: { code, path: 'command', message } });
 
 function fixtureContent(fixture: AppFixture): Content {
-  const loaded = loadContent(JSON.stringify(fixture.content ?? data));
+  const loaded = loadContent(JSON.stringify(fixture.content ?? data), catalogIds(audioCatalog));
   if (!loaded.ok) throw new Error(loaded.error.message);
   return loaded.value;
 }
@@ -94,12 +99,14 @@ function saveContext(id: string): CampaignSaveContext | undefined {
 }
 
 function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, savedBytes: string | null,
-  restored?: { readonly snapshot: CampaignSnapshot; readonly owner: CampaignOwner }): ActiveRun {
+  restored?: { readonly snapshot: CampaignSnapshot; readonly owner: CampaignOwner },
+  onFact?: (fact: BattleFact, causationId: string) => void): ActiveRun {
   const content = fixtureContent(fixture);
   const encounterId = fixtureEncounter(fixture);
   const party = restored ? restored.snapshot.party : partyOf(fixture);
   const created = restored ? { ok: true as const, value: restored.owner }
-    : createCampaign(fixture.definition, fixture.references, { instanceId: `${fixture.id}-run-${generation}` });
+    : createCampaign(fixture.definition, fixture.references, { instanceId: `${fixture.id}-run-${generation}`,
+      audioIds: catalogIds(audioCatalog) });
   if (!created.ok) throw new Error(created.error.message);
   const resources = restored ? { ok: true as const, value: restored.snapshot.resources }
     : initializeRunResources(content, encounterId, party);
@@ -122,6 +129,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
     list.push(event.payload.fact);
     factBuffer.set(event.causationId, list);
   });
+  if (onFact) dispatcher.subscribe('combat.transition', (event) => onFact(event.payload.fact, event.causationId));
   if (dialogue) dialogue.unsubscribe = dispatcher.subscribe('combat.transition', (event) => {
     const battle = controller.view()?.battle;
     if (!battle) return;
@@ -147,6 +155,13 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
 /** Development application composition: menu → map → dialogue or battle → result → map. */
 export function startApplication(root: HTMLElement, battleHost: HTMLElement): { readonly dispose: () => void } {
   const shell = createAppShell(root);
+  const appLifetime = new AbortController();
+  const audio = createGameAudio(() => window.localStorage);
+  // Interface sounds are global: menu, HUD and battle overlays all live under the document.
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest('button')) audio.playUi(gameAudioIds.ui.confirm);
+  }, { signal: appLifetime.signal });
   let run: ActiveRun | null = null;
   let generation = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -191,12 +206,57 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     dialogueSession = null;
     tacticalScreen?.dispose();
     tacticalScreen = null;
+    audio.stopAmbience();
+    craftedAbility.clear();
     battleHost.classList.remove('is-tactical');
     battleHost.dataset.active = 'false';
     run?.controller.dispose();
     run?.bus.dispose();
     run = null;
   }
+  function playAbilityAudio(active: ActiveRun, abilityId: string, slot: 'cast' | 'hit' | 'miss'): void {
+    const ability = active.content.abilities.find((entry) => entry.id === abilityId);
+    audio.playEffect(ability?.audio?.[slot]);
+  }
+
+  /** One ability command can produce several facts; remember its ability while they arrive. */
+  const craftedAbility = new Map<string, string>();
+  function playCombatAudio(active: ActiveRun, fact: BattleFact, causationId: string): void {
+    if (fact.type === 'action.resolved') {
+      const action = fact.action;
+      if (action.kind === 'attack' || action.kind === 'multi-attack') {
+        craftedAbility.set(causationId, action.abilityId);
+        playAbilityAudio(active, action.abilityId, 'cast');
+        if (action.attacks.length > 0 && action.attacks.every((attack) => !attack.hit)) {
+          playAbilityAudio(active, action.abilityId, 'miss');
+        }
+      } else if (action.kind === 'heal') {
+        craftedAbility.set(causationId, action.abilityId);
+        playAbilityAudio(active, action.abilityId, 'cast');
+      }
+    } else if (fact.type === 'damage.applied' && fact.cause === 'action') {
+      const abilityId = craftedAbility.get(causationId);
+      if (abilityId) playAbilityAudio(active, abilityId, 'hit');
+    } else if (fact.type === 'encounter.completed') {
+      craftedAbility.clear();
+    }
+  }
+
+  function showAudioSettings(): void {
+    if (disposed) return;
+    shell.setMenuVisible(true);
+    shell.setTitle('Audio settings');
+    shell.setMessage(saveError);
+    shell.show(openAudioSettingsScreen(shell.content, {
+      levels: audio.levels,
+      onChange(levels) {
+        const saved = audio.setLevels(levels);
+        if (!saved.ok) shell.setMessage(saved.message);
+      },
+      onClose() { void showMenu(); },
+    }));
+  }
+
   async function showMenu(): Promise<void> {
     if (disposed) return;
     generation++;
@@ -215,9 +275,11 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setTitle('Discord Survivors 2');
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
-    shell.show(openMenuScreen(shell.content, {
+    audio.stopAmbience();
+    audio.setMusic(gameAudioIds.menuMusic);
+    const menuOptions = {
       fixtures: [...(await devFixtures()).map(({ id, label }) => ({ id, label })), { ...storyStageDescriptor }],
-      onStart: (fixtureId) => { void startRun(fixtureId); },
+      onStart: (fixtureId: string) => { void startRun(fixtureId); },
       selectedSlot,
       slots: campaignSlots.map((id) => {
         const stored = storage.read(id);
@@ -227,9 +289,16 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         return { id, label: decoded.ok ? `${decoded.snapshot.fixtureId} · ${decoded.owner.view().phase}`
           : `${decoded.code}: ${decoded.message}`, loadable: decoded.ok };
       }),
-      onSelectSlot(slot) { selectedSlot = slot; void showMenu(); },
+      onSelectSlot(slot: CampaignSlot) {
+        selectedSlot = slot;
+        if (devFixturesVisible()) void showMenu();
+      },
       onLoad: () => { void loadRun(); },
-    }));
+    };
+    shell.show(devFixturesVisible() ? openMenuScreen(shell.content, menuOptions)
+      : openProductMenuScreen(shell.content, { ...menuOptions,
+        onNewGame: () => { void startRun(storyStageDescriptor.id); },
+        onAudioSettings: showAudioSettings }));
   }
   async function loadRun(): Promise<void> {
     const stored = storage.read(selectedSlot);
@@ -246,7 +315,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!fixture) { shell.setMessage(`Unknown fixture: ${decoded.snapshot.fixtureId}`); return; }
     if (disposed) return;
     try {
-      const candidate = createRun(fixture, generation + 1, selectedSlot, stored.value, decoded);
+      const candidate = createRun(fixture, generation + 1, selectedSlot, stored.value, decoded,
+        (fact, causationId) => { if (run) playCombatAudio(run, fact, causationId); });
       generation++;
       disposeRun();
       run = candidate;
@@ -291,7 +361,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     }
     if (stored.value !== null && !confirmation) { confirmReplacement(fixtureId, selectedSlot, stored.value); return; }
     try {
-      const candidate = createRun(fixture, generation + 1, selectedSlot, stored.value);
+      const candidate = createRun(fixture, generation + 1, selectedSlot, stored.value, undefined,
+        (fact, causationId) => { if (run) playCombatAudio(run, fact, causationId); });
       generation++;
       disposeRun();
       run = candidate;
@@ -308,6 +379,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     storySceneToken++;
     const active = run;
     if (disposed || !active) { void showMenu(); return; }
+    const chapter = active.fixture.definition.chapters.find((entry) => entry.id === active.campaign.view().chapterId);
+    audio.setMusic(chapter?.music);
     shell.setTitle(active.fixture.label);
     shell.setMenuVisible(true);
     shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
@@ -436,6 +509,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     try {
       const scene = await active.fixture.loadScene!(id);
       if (!isCurrent()) return;
+      const music = sceneMusic(active, id);
+      if (music) audio.setMusic(music);
       if (scene.id !== id || scene.oneShot || scene.steps.some((step) => step.kind === 'choice')) {
         throw new Error('Authored stage scene must match its non-choice presentation binding');
       }
@@ -470,6 +545,16 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       shell.setMessage(`Unable to load the story. Return to the menu to retry from the saved boundary. ${messageOf(error)}`);
     }
   }
+  /** Chapter track with an optional stage override; steps never carry music. */
+  function sceneMusic(active: ActiveRun, sceneId: string): string | undefined {
+    for (const chapter of active.fixture.definition.chapters) {
+      for (const stage of chapter.stages) {
+        const belongs = stage.steps.some((step) => step.beforeSceneId === sceneId || step.afterSceneId === sceneId);
+        if (belongs) return stage.music ?? chapter.music;
+      }
+    }
+    return undefined;
+  }
   function resolvedAfterScene(active: ActiveRun): string | undefined {
     const id = active.campaign.view().resolutions.at(-1)?.stepId;
     return active.fixture.definition.chapters.flatMap((chapter) => chapter.stages)
@@ -498,6 +583,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!presentation) { shell.setMessage('This encounter has no tactical map'); return; }
     battleHost.dataset.active = 'true';
     battleHost.classList.add('is-tactical');
+    audio.setMusic(gameAudioIds.battleMusic);
+    audio.startAmbience(presentation.ambience ?? []);
     const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
       submit: (command) => submitTactical(active, gen, command),
       theme: presentation.theme, props: presentation.props, road: presentation.road,
@@ -516,6 +603,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         if (dialogueOverlay === overlay) dialogueOverlay = null;
         if (active.dialogue) { active.dialogue.notify = null; active.dialogue.consumer.end(); }
         tactical.dispose();
+        audio.stopAmbience();
         if (tacticalScreen === tactical) tacticalScreen = null;
         battleHost.classList.remove('is-tactical');
         battleHost.dataset.active = 'false';
@@ -646,6 +734,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       if (disposed) return;
       disposed = true;
       disposeRun();
+      audio.dispose();
+      appLifetime.abort();
       shell.dispose();
     },
   };

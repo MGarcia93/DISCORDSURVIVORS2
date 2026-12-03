@@ -1,6 +1,6 @@
 import type {
   SpriteReference,
-  AbilityTarget, ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition,
+  AbilityAudio, AbilityTarget, ActorDefinition, CombatantDefinition, ConditionDefinition, Content, Effect, EnemyActionCondition,
   EnemyActionRule, EnemyTargetPolicy, EscapeDefinition, Result, TacticalAbilityDefinition, TacticalCell,
 } from './types.js';
 
@@ -116,6 +116,23 @@ function spriteReference(value: unknown, path: string): SpriteReference {
   return Object.freeze({ sheet: text(row.sheet, `${path}.sheet`), ...(states ? { states } : {}) });
 }
 
+/** Audio slots resolve against the catalog; an unknown reference names its exact JSON path. */
+function abilityAudio(value: unknown, path: string, audioIds?: ReadonlySet<string>): AbilityAudio {
+  const row = record(value, path, ['cast', 'hit', 'miss']);
+  const read = (key: 'cast' | 'hit' | 'miss'): string | undefined => {
+    if (!Object.hasOwn(row, key)) return undefined;
+    const reference = id(row[key], `${path}.${key}`);
+    if (audioIds && !audioIds.has(reference)) fail(`${path}.${key}`, `Unknown audio: ${reference}`);
+    return reference;
+  };
+  const cast = read('cast');
+  const hit = read('hit');
+  const miss = read('miss');
+  if (cast === undefined && hit === undefined && miss === undefined) fail(path, 'Expected at least one audio reference');
+  return Object.freeze({ ...(cast === undefined ? {} : { cast }), ...(hit === undefined ? {} : { hit }),
+    ...(miss === undefined ? {} : { miss }) });
+}
+
 function tacticalAbility(value: unknown, path: string): TacticalAbilityDefinition {
   const row = record(value, path, ['range', 'maxElevationDelta', 'area', 'targetFactions']);
   const area = list(row.area, `${path}.area`, (cell, cellPath) => tacticalCell(cell, cellPath, true));
@@ -189,12 +206,12 @@ function escapeRule(value: unknown, path: string, combatants: readonly Combatant
   return Object.freeze({ combatantId, afterTurns: integer(row.afterTurns, `${path}.afterTurns`, 1, 999) });
 }
 
-function decode(value: unknown): Content {
+function decode(value: unknown, audioIds?: ReadonlySet<string>): Content {
   const root = record(value, '', ['schemaVersion', 'abilities', 'actors', 'encounters']);
   if (root.schemaVersion !== 1 && root.schemaVersion !== 2) fail('schemaVersion', 'Only content schema versions 1 and 2 are supported');
   const version = root.schemaVersion;
   const abilities = list(root.abilities, 'abilities', (value, path) => {
-    const row = record(value, path, ['id', 'name', 'description', 'effects', 'onHit', 'target', 'uses', 'sprite',
+    const row = record(value, path, ['id', 'name', 'description', 'effects', 'onHit', 'target', 'uses', 'sprite', 'audio',
       ...(version === 2 ? ['tactical'] : [])]);
     const abilityId = id(row.id, `${path}.id`);
     const name = text(row.name, `${path}.name`);
@@ -203,6 +220,7 @@ function decode(value: unknown): Content {
     const target = Object.hasOwn(row, 'target') ? abilityTarget(row.target, `${path}.target`) : undefined;
     const uses = Object.hasOwn(row, 'uses') ? integer(row.uses, `${path}.uses`, 1, 99) : undefined;
     const tactical = Object.hasOwn(row, 'tactical') ? tacticalAbility(row.tactical, `${path}.tactical`) : undefined;
+    const audio = Object.hasOwn(row, 'audio') ? abilityAudio(row.audio, `${path}.audio`, audioIds) : undefined;
     const description = Object.hasOwn(row, 'description') ? text(row.description, `${path}.description`) : undefined;
     if (onHit && effects.some((entry) => entry.type !== 'damage')) {
       fail(`${path}.onHit`, 'On-hit conditions require only damage effects');
@@ -216,6 +234,7 @@ function decode(value: unknown): Content {
       ...(target ? { target } : {}),
       ...(uses === undefined ? {} : { uses }),
       ...(tactical === undefined ? {} : { tactical }),
+      ...(audio === undefined ? {} : { audio }),
       ...(Object.hasOwn(row, 'sprite') ? { sprite: spriteReference(row.sprite, `${path}.sprite`) } : {}),
     });
   });
@@ -252,7 +271,7 @@ function decode(value: unknown): Content {
 }
 
 /** Load untrusted JSON. Structural and reference errors report the first failing path. */
-export function loadContent(source: string): Result<Content> {
+export function loadContent(source: string, audioIds?: ReadonlySet<string>): Result<Content> {
   let input: unknown;
   try {
     input = JSON.parse(source);
@@ -261,7 +280,7 @@ export function loadContent(source: string): Result<Content> {
     return { ok: false, error: { code: 'invalid-json', path: '$', message: 'Invalid JSON syntax' } };
   }
   try {
-    return { ok: true, value: decode(input) };
+    return { ok: true, value: decode(input, audioIds) };
   } catch (error) {
     if (!(error instanceof InvalidContent)) throw error;
     return { ok: false, error: { code: 'invalid-content', path: error.path, message: error.message } };

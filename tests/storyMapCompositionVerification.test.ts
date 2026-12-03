@@ -4,6 +4,8 @@ import { shellFixtures, loadStoryStageFixture, resolveFixtureTactical } from '..
 import { partyOf } from '../web/app/fixtureTypes.js';
 import type { AppFixture } from '../web/app/fixtures.js';
 import { loadContent } from '../src/content/loadContent.js';
+import { catalogIds } from '../web/audio/catalog.js';
+import { audioCatalog } from '../web/audio/catalogData.js';
 import { initializeRunResources } from '../src/integration/campaignBattle.js';
 import { createCampaign } from '../src/campaign/campaignState.js';
 import type { StepDefinition } from '../src/campaign/campaignDefinition.js';
@@ -21,9 +23,9 @@ function value<T>(result: { ok: true; value: T } | { ok: false }): T {
   return result.value;
 }
 function setup(fixture: AppFixture, step: StepDefinition) {
-  const content = value(loadContent(JSON.stringify(fixture.content)));
+  const content = value(loadContent(JSON.stringify(fixture.content), catalogIds(audioCatalog)));
   const resources = value(initializeRunResources(content, fixture.encounterId!, partyOf(fixture)));
-  const campaign = value(createCampaign({ ...fixture.definition, entryStepId: step.id }, fixture.references, { instanceId: 'probe' }));
+  const campaign = value(createCampaign({ ...fixture.definition, entryStepId: step.id }, fixture.references, { instanceId: 'probe', audioIds: catalogIds(audioCatalog) }));
   const controller = createEncounterController({ campaign, resources, roster: () => ({ content, seed: 2, bindings }),
     ...(fixture.rests ? { rests: fixture.rests } : {}), tactical: (activity) => resolveFixtureTactical(fixture, activity.definitionId) });
   let sequence = 0;

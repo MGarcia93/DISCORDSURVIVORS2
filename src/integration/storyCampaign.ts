@@ -43,6 +43,8 @@ export interface StageDefinitionInput {
   readonly stageTitle: string;
   readonly chapterId: string;
   readonly chapterTitle: string;
+  /** Narrative track for the chapter; a stage document keeps its own optional override. */
+  readonly chapterMusic?: string;
   readonly contentRevision: string;
   readonly documents: readonly StoryDocument[];
   readonly nextStageStepId?: string | null;
@@ -56,6 +58,7 @@ export function deriveStageDefinition(input: StageDefinitionInput): {
   const definition: CampaignDefinition = { schemaVersion: 1, id: `story-${input.stageId}`,
     contentRevision: input.contentRevision, entryStepId: steps[0]!.id,
     chapters: [{ id: input.chapterId, title: input.chapterTitle,
+      ...(input.chapterMusic === undefined ? {} : { music: input.chapterMusic }),
       stages: [{ id: input.stageId, title: input.stageTitle, steps }] }] };
   const references: CampaignReferences = {
     encounters: new Set(steps.flatMap((step) => step.type === 'combat' || step.type === 'boss' ? [step.encounterId] : [])),
