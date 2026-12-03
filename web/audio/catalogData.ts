@@ -20,6 +20,8 @@ const entries: readonly AudioCatalogEntry[] = [
   { id: 'sfx-bow', file: '/assets/audio/sfx/sfx-bow.wav', role: 'effect', loop: false, gain: 0.85 },
   { id: 'sfx-spell', file: '/assets/audio/sfx/sfx-spell.wav', role: 'effect', loop: false, gain: 0.8 },
   { id: 'sfx-fist', file: '/assets/audio/sfx/sfx-fist.wav', role: 'effect', loop: false, gain: 0.8 },
+  { id: 'sfx-bite', file: '/assets/audio/sfx/sfx-bite.wav', role: 'effect', loop: false, gain: 0.85 },
+  { id: 'sfx-claw', file: '/assets/audio/sfx/sfx-claw.wav', role: 'effect', loop: false, gain: 0.8 },
   { id: 'ui-confirm', file: '/assets/audio/sfx/ui-confirm.wav', role: 'ui', loop: false, gain: 0.4 },
   { id: 'ui-cancel', file: '/assets/audio/sfx/ui-cancel.wav', role: 'ui', loop: false, gain: 0.4 },
   { id: 'ui-open', file: '/assets/audio/sfx/ui-open.wav', role: 'ui', loop: false, gain: 0.4 },

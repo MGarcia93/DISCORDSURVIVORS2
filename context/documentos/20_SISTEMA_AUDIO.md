@@ -11,7 +11,7 @@ Reproducción de música, ambiente y efectos con buses de volumen independientes
 | `chapter-1-theme` | music | Escenas del capítulo 1. |
 | `amb-bird-*`, `amb-cricket-*`, `amb-leaves-a` | ambience | Paleta del camino y la patrulla. |
 | `amb-drip-*` | ambience | Paleta de la cueva de Cragmaw. |
-| `sfx-swing`, `sfx-bow`, `sfx-spell`, `sfx-fist` | effect | Lanzamiento según el arma. |
+| `sfx-swing`, `sfx-bow`, `sfx-spell`, `sfx-fist`, `sfx-bite`, `sfx-claw` | effect | Lanzamiento según el arma o la criatura. |
 | `sfx-hit`, `sfx-miss` | effect | Impacto y fallo de cualquier ataque. |
 | `sfx-heal` | effect | Habilidades de curación. |
 | `ui-confirm`, `ui-cancel`, `ui-open`, `ui-error` | ui | Interfaz global. |
@@ -27,7 +27,7 @@ Los archivos viven en `web/assets/audio/{music,ambience,sfx}`. La música y los 
 | Nivel | Campo | Qué declara |
 | --- | --- | --- |
 | Global del juego | `web/audio/gameAudio.ts` | Música de menú y sonidos de interfaz/HUD. |
-| Habilidad | `abilities.json` → `audio` | `cast`, `hit`, `miss`. |
+| Habilidad | `abilities.json` → `audio` | `cast`, `hit`, `miss`; las 82 habilidades lo declaran. |
 | Escenario de combate | mapa → `ambience` | Paleta de eventos del lugar; se programan sobre silencio. |
 | Historia | capítulo → `music`, etapa → `music` | Pista narrativa; la etapa puede sobrescribir la del capítulo. |
 | Catálogo | `web/audio/catalogData.ts` | ID → archivo, rol, loop y ganancia. |

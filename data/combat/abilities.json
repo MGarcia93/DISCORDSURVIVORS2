@@ -121,6 +121,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -145,6 +150,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bite",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -169,6 +179,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-claw",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -201,7 +216,12 @@
           "type": "prone",
           "turns": 1
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "arcane-bolt",
@@ -233,6 +253,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -265,7 +290,12 @@
           "turns": 2,
           "damage": 2
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-bite",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "web-shot",
@@ -304,6 +334,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -345,7 +380,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "crushing-blow",
@@ -376,7 +416,12 @@
           "type": "prone",
           "turns": 1
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "necrotic-touch",
@@ -400,6 +445,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -433,6 +483,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -473,6 +528,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -522,6 +582,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -546,6 +611,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -578,6 +648,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bow",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -602,6 +677,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bite",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -626,6 +706,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-claw",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -657,7 +742,12 @@
           "type": "prone",
           "turns": 1
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-claw",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "acid-splash",
@@ -706,6 +796,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -730,6 +825,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bite",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -761,7 +861,12 @@
           "type": "stunned",
           "turns": 1
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-claw",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "fire-burst",
@@ -810,6 +915,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -957,6 +1067,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -983,7 +1098,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "maxi-is-this-real",
@@ -1033,6 +1153,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1067,6 +1192,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1146,6 +1276,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bow",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1180,6 +1315,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bow",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1230,6 +1370,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bow",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1264,6 +1409,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bow",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1375,6 +1525,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1417,7 +1572,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "papafrita-berserk",
@@ -1443,7 +1603,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-swing",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "papafrita-bonebreaker",
@@ -1475,7 +1640,12 @@
           "type": "prone",
           "turns": 1
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-swing",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "johnny-fists",
@@ -1584,7 +1754,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "johnny-2000",
@@ -1610,7 +1785,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "johnny-rage",
@@ -1642,7 +1822,12 @@
           "type": "stunned",
           "turns": 1
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "johnny-combo",
@@ -1668,7 +1853,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "papasito-shut-up",
@@ -1783,6 +1973,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1833,6 +2028,9 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-heal"
       }
     },
     {
@@ -1867,6 +2065,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -1917,6 +2120,9 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-heal"
       }
     },
     {
@@ -2002,7 +2208,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "solago-scissors",
@@ -2044,7 +2255,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-swing",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "solago-protection",
@@ -2078,6 +2294,9 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-heal"
       }
     },
     {
@@ -2210,6 +2429,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2260,6 +2484,9 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-heal"
       }
     },
     {
@@ -2316,6 +2543,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-swing",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2366,6 +2598,9 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-heal"
       }
     },
     {
@@ -2397,7 +2632,12 @@
           "type": "prone",
           "turns": 1
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "captain-cleave",
@@ -2438,7 +2678,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-swing",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "nothic-gaze",
@@ -2478,6 +2723,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2511,6 +2761,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2552,7 +2807,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-swing",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "brughor-axe",
@@ -2577,7 +2837,12 @@
           "enemy"
         ]
       },
-      "uses": 2
+      "uses": 2,
+      "audio": {
+        "cast": "sfx-swing",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "dragon-bite",
@@ -2601,6 +2866,11 @@
         "targetFactions": [
           "enemy"
         ]
+      },
+      "audio": {
+        "cast": "sfx-bite",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2673,6 +2943,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2720,7 +2995,12 @@
           "type": "prone",
           "turns": 1
         }
-      ]
+      ],
+      "audio": {
+        "cast": "sfx-fist",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
+      }
     },
     {
       "id": "mormesk-curse",
@@ -2760,6 +3040,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2792,6 +3077,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2831,6 +3121,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2863,6 +3158,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2918,6 +3218,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -2967,6 +3272,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     },
     {
@@ -3000,6 +3310,11 @@
           "travel",
           "impact"
         ]
+      },
+      "audio": {
+        "cast": "sfx-spell",
+        "hit": "sfx-hit",
+        "miss": "sfx-miss"
       }
     }
   ]

@@ -279,6 +279,20 @@ def sfx() -> dict[str, np.ndarray]:
     fist = np.sin(2 * np.pi * np.cumsum(95 - 40 * (fist_t / 0.3)) / RATE) * np.exp(-15 * fist_t)
     fist = np.tanh((fist * 1.2 + noise_burst(0.3, 150, 900, 26.0) * 0.5) * 2.0) * 0.75
 
+    bite_t = np.arange(int(0.34 * RATE)) / RATE
+    snap = np.zeros_like(bite_t)
+    for offset, gain in ((0.0, 1.0), (0.055, 0.6)):
+        begin = int(offset * RATE)
+        length = int(0.05 * RATE)
+        chunk = RNG.normal(0, 1, length) * np.hanning(length)
+        snap[begin:begin + length] += chunk * gain
+    crunch = np.sin(2 * np.pi * np.cumsum(120 - 60 * (bite_t / 0.34)) / RATE) * np.exp(-20 * bite_t)
+    bite = np.tanh((snap * 0.7 + crunch * 0.5) * 2.4) * 0.75
+
+    claw_t = np.arange(int(0.3 * RATE)) / RATE
+    scratch = band_noise(0.3, 1800, 7000)[:claw_t.size] * np.exp(-18 * claw_t)
+    claw = np.tanh(scratch * 2.6) * 0.7
+
     return {
         'sfx-swing': swing,
         'sfx-hit': hit,
@@ -291,6 +305,8 @@ def sfx() -> dict[str, np.ndarray]:
         'sfx-bow': bow,
         'sfx-spell': spell,
         'sfx-fist': fist,
+        'sfx-bite': bite,
+        'sfx-claw': claw,
     }
 
 
