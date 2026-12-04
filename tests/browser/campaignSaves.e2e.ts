@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { enterCurrentStage } from './mapNavigation.js';
+import { enterCurrentStage, leaveRunToTitle } from './mapNavigation.js';
 import { passTurn } from './tacticalPlay.js';
 
 test('three slots save at boundaries and restore across an actual reload', async ({ page }) => {
@@ -21,11 +21,11 @@ test('three slots save at boundaries and restore across an actual reload', async
   await page.getByTestId('menu-load').click();
   await enterCurrentStage(page);
   await expect(page.locator('[data-node-id="app-a.skirmish"]')).toHaveAttribute('data-available', 'true');
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await page.getByTestId('save-slot').nth(1).click();
   await page.getByTestId('menu-start-app-b').click();
   expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBe(saved);
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await page.getByTestId('save-slot').nth(0).click();
   await page.getByTestId('menu-start-app-b').click();
   await expect(page.getByTestId('save-overwrite-confirm')).toBeVisible();
@@ -33,7 +33,7 @@ test('three slots save at boundaries and restore across an actual reload', async
   await page.getByTestId('save-overwrite-cancel').click();
   await page.getByTestId('menu-load').click();
   await expect(page.getByTestId('app-title')).toHaveText('Fixture route A');
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await page.getByTestId('menu-start-app-b').click();
   await page.getByTestId('save-overwrite-confirm').click();
   await expect(page.getByTestId('app-title')).toHaveText('Fixture route B');
@@ -72,7 +72,7 @@ test('corrupt and incompatible slots are identified without rewriting saved byte
 test('conflicting replacement and detached confirmation preserve other slot bytes', async ({ page }) => {
   await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await page.getByTestId('menu-start-app-b').click();
   const staleConfirm = await page.getByTestId('save-overwrite-confirm').elementHandle();
   await page.evaluate(() => localStorage.setItem('ds2.campaign.slot.1', 'intervening bytes'));
@@ -103,6 +103,8 @@ test('pending activity completion cannot navigate or save into a replacement run
     (document.querySelector('[data-node-id="app-a.briefing"]') as HTMLElement).click();
     (document.querySelector('[data-testid="app-menu"]') as HTMLElement).click();
   });
+  await page.getByTestId('pause-quit').click();
+  await expect(page.getByTestId('app-menu-screen')).toBeVisible();
   await page.getByTestId('save-slot').nth(1).click();
   await page.getByTestId('menu-start-app-b').click();
   await expect(page.getByTestId('app-title')).toHaveText('Fixture route B');

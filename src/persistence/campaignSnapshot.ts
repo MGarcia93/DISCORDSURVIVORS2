@@ -22,18 +22,20 @@ export interface CampaignSaveContext {
 }
 export type CampaignLoadResult = { readonly ok: true; readonly snapshot: CampaignSnapshot; readonly owner: CampaignOwner }
   | { readonly ok: false; readonly code: 'invalid' | 'incompatible'; readonly message: string };
+/** The saved party selects its own roster, so the context must resolve per party. */
+export type CampaignSaveResolver = (id: string, party?: readonly ActorBinding[]) => CampaignSaveContext | undefined;
 const record = (v: unknown): v is Record<string, any> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const keys = (v: object, expected: readonly string[]) => JSON.stringify(Object.keys(v).sort()) === JSON.stringify([...expected].sort());
 
 /** Data validation only: no browser, command replay, route evaluation, encounter opening or resource initialization. */
-export function decodeCampaignSnapshot(raw: string, resolve: (id: string) => CampaignSaveContext | undefined): CampaignLoadResult {
+export function decodeCampaignSnapshot(raw: string, resolve: CampaignSaveResolver): CampaignLoadResult {
   const invalid = (message: string, code: 'invalid' | 'incompatible' = 'invalid'): CampaignLoadResult => ({ ok: false, code, message });
   try {
     const value: unknown = JSON.parse(raw);
     if (!record(value)) return invalid('Invalid campaign save');
     if (value.saveVersion !== 2) return invalid('Unsupported campaign save version', 'incompatible');
     if (!keys(value, ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes']) || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
-    const context = resolve(value.fixtureId);
+    const context = resolve(value.fixtureId, Array.isArray(value.party) ? value.party as readonly ActorBinding[] : undefined);
     if (!context) return invalid('Saved content is unavailable', 'incompatible');
     if (!record(value.campaign) || !record(value.campaign.view)) return invalid('Invalid campaign state');
     if (value.campaign.view.contentRevision !== context.definition.contentRevision) return invalid('Saved content revision is incompatible', 'incompatible');
@@ -79,7 +81,7 @@ export function decodeCampaignSnapshot(raw: string, resolve: (id: string) => Cam
   } catch { return invalid('Invalid campaign save data'); }
 }
 
-export function encodeCampaignSnapshot(snapshot: CampaignSnapshot, resolve: (id: string) => CampaignSaveContext | undefined): string {
+export function encodeCampaignSnapshot(snapshot: CampaignSnapshot, resolve: CampaignSaveResolver): string {
   const raw = JSON.stringify(snapshot);
   const result = decodeCampaignSnapshot(raw, resolve);
   if (!result.ok) throw new Error(result.message);

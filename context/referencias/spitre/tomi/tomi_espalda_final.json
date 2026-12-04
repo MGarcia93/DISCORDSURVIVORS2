@@ -1,0 +1,88 @@
+{
+  "frameWidth": 256,
+  "frameHeight": 224,
+  "columns": 8,
+  "rows": 6,
+  "anchorPixels": {
+    "x": 128,
+    "y": 204
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "walk": {
+      "row": 1,
+      "frames": 8,
+      "indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "dash": {
+      "row": 2,
+      "frames": 6,
+      "indices": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "attack": {
+      "row": 3,
+      "frames": 8,
+      "indices": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    "hurt": {
+      "row": 4,
+      "frames": 4,
+      "indices": [
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    "death": {
+      "row": 5,
+      "frames": 6,
+      "indices": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    }
+  },
+  "direction": "back",
+  "texture": "tomi_espalda_final.png"
+}

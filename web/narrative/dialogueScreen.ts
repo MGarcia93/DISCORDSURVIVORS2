@@ -4,6 +4,11 @@ import {
 } from '../cinematicPortraits.js';
 import type { CinematicCharacter, CinematicExpression, CinematicFrame } from '../cinematicPortraits.js';
 import { paintSceneBackdrop } from './sceneBackdrop.js';
+import { drawBody } from '../cinematic/ds2Bodies.js';
+import type { BodyId } from '../cinematic/ds2Bodies.js';
+import { createStage } from '../cinematic/stage.js';
+import type { StagePlan } from '../cinematic/stage.js';
+import { paintStage } from '../cinematic/stagePainter.js';
 import type { BoardThemeName } from '../tactical/themes.js';
 
 /**
@@ -16,6 +21,10 @@ export type NarrativeScreenResult =
   | { readonly ok: false; readonly message: string };
 
 export interface DialogueScreenOptions {
+  /** Explicit map and line-keyed choreography; the narrative session still owns speech. */
+  readonly stagePlan?: StagePlan | undefined;
+  /** The prologue's interstitial void is not a campaign location. */
+  readonly backdrop?: 'world' | 'void' | undefined;
   readonly advance: () => NarrativeScreenResult;
   readonly choose: (optionId: string) => NarrativeScreenResult;
   /** Board palette reused for the scene backdrop; it does not change the stage data. */
@@ -25,6 +34,21 @@ export interface DialogueScreenOptions {
    * window, so a live board or any other screen stays visible behind it.
    */
   readonly presentation?: 'cinematic' | 'stage' | undefined;
+  /** Optional prologue atmosphere: drifting spores/embers behind the cast. */
+  readonly motion?: 'spores' | 'embers' | 'none' | undefined;
+  /** One-shot black reveal when the scene opens. */
+  readonly reveal?: boolean | undefined;
+  /** Optional static full-body cast for scenes without registered choreography. */
+  readonly stageBodies?: readonly {
+    readonly id: BodyId;
+    /** Horizontal and vertical placement as a fraction of the scene. */
+    readonly x: number;
+    readonly y: number;
+    readonly facing?: 1 | -1 | undefined;
+    readonly scale?: number | undefined;
+  }[] | undefined;
+  /** `bodies` hides the portrait row and uses the moving full-body cast instead. */
+  readonly castStyle?: 'portraits' | 'bodies' | undefined;
 }
 
 export interface DialogueScreen {
@@ -45,6 +69,26 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
   const section = el('section', 'dialogue-scene');
   section.dataset.testid = 'dialogue-scene';
   section.dataset.presentation = cinematic ? 'cinematic' : 'stage';
+  const motion = options.motion ?? 'none';
+  if (options.reveal) section.dataset.reveal = 'true';
+  const motionCanvas = el('canvas', 'dialogue-motion-canvas');
+  motionCanvas.setAttribute('aria-hidden', 'true');
+  const bodyCanvas = el('canvas', 'dialogue-body-canvas');
+  bodyCanvas.setAttribute('aria-hidden', 'true');
+  const stage = cinematic && options.stagePlan ? createStage(options.stagePlan) : null;
+  let showingAction = false;
+  let stageTime = 0;
+  let lastStageTime: number | null = null;
+  section.dataset.beat = showingAction ? 'action' : 'dialogue';
+  let bodyFrame = 0;
+  const motionParticles = Array.from({ length: 26 }, (_, index) => ({
+    x: ((index * 37) % 97) / 97,
+    y: ((index * 61) % 89) / 89,
+    speed: 0.000012 + (index % 5) * 0.000004,
+    sway: 0.006 + (index % 3) * 0.004,
+    size: index % 4 === 0 ? 2 : 1,
+  }));
+  let motionFrame = 0;
   section.setAttribute('aria-label', 'Dialogue');
   root.replaceChildren(section);
   const lifetime = new AbortController();
@@ -55,12 +99,24 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
   const backdrop = el('canvas', 'dialogue-backdrop');
   backdrop.setAttribute('aria-hidden', 'true');
   const paintBackdrop = (): void => {
-    if (!disposed && cinematic) paintSceneBackdrop(backdrop, options.theme ?? 'stone');
+    if (disposed || !cinematic) return;
+    if (options.backdrop !== 'void') {
+      paintSceneBackdrop(backdrop, options.theme ?? 'stone');
+      return;
+    }
+    backdrop.width = Math.max(1, backdrop.clientWidth);
+    backdrop.height = Math.max(1, backdrop.clientHeight);
+    const ctx = backdrop.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, backdrop.width, backdrop.height);
+    }
   };
   const resizer = new ResizeObserver(paintBackdrop);
   resizer.observe(section);
 
   function actionResult(action: string): NarrativeScreenResult | null {
+    if (showingAction) return null;
     if (action === 'continue') return options.advance();
     if (action.startsWith('option:')) return options.choose(action.slice('option:'.length));
     return null;
@@ -88,10 +144,18 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     const ordered: { readonly character: CinematicCharacter; readonly label: string }[] = [];
     const seen = new Set<string>();
     for (const member of members) {
+      if (stage?.frame.actors[member.id]?.variant === 'hidden') continue;
       const character = cinematicCharacterFor(member.label);
       if (!character || seen.has(character)) continue;
       seen.add(character);
       ordered.push({ character, label: member.label });
+    }
+    if (options.stagePlan) {
+      const position = (label: string): number => {
+        const member = members.find((entry) => entry.label === label);
+        return member ? options.stagePlan!.map.points[member.id]?.[0] ?? Number.MAX_SAFE_INTEGER : Number.MAX_SAFE_INTEGER;
+      };
+      ordered.sort((a, b) => position(a.label) - position(b.label));
     }
     if (!ordered.some((entry) => entry.label === line.speakerLabel)) {
       const character = cinematicCharacterFor(line.speakerLabel);
@@ -108,10 +172,20 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     });
   }
   function render(): void {
+    section.dataset.system = String(Boolean(stage && view.line?.speakerId === 'agent'));
     const previous = document.activeElement;
     const previousAction = previous instanceof HTMLElement && section.contains(previous) ? previous.dataset.action : undefined;
     const stageEl = el('div', 'dialogue-stage');
     if (cinematic) stageEl.append(backdrop);
+    if (cinematic && motion !== 'none') stageEl.append(motionCanvas);
+    if (cinematic && (options.stageBodies?.length || stage)) stageEl.append(bodyCanvas);
+    if (showingAction) {
+      const skipAction = el('button', 'dialogue-action-skip', 'Skip action');
+      skipAction.type = 'button';
+      skipAction.dataset.action = 'stage-skip';
+      skipAction.dataset.testid = 'dialogue-action-skip';
+      stageEl.append(skipAction);
+    }
     const panel = el('div', 'dialogue-panel');
     const header = el('header', 'dialogue-head');
     const title = el('h1', 'dialogue-title', view.title);
@@ -119,7 +193,21 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     header.append(el('p', 'dialogue-eyebrow', 'Dialogue'), title);
     panel.append(header);
 
-    if (view.line && cinematic) {
+    if (view.line && cinematic && options.castStyle === 'bodies') {
+      const hasBody = options.stageBodies?.some((body) => body.id === view.line!.speakerId) ?? false;
+      const character = hasBody ? null : cinematicCharacterFor(view.line.speakerLabel);
+      if (character) {
+        const solo = el('div', 'dialogue-solo-portrait');
+        solo.dataset.testid = 'dialogue-solo-portrait';
+        solo.setAttribute('role', 'img');
+        solo.setAttribute('aria-label', `${view.line.speakerLabel} portrait`);
+        solo.style.backgroundImage = `url("${cinematicSheet(character)}")`;
+        const frame = expressionFrame(view.line.expression ?? 'neutral');
+        solo.style.backgroundPosition = `${(frame.column / 3) * 100}% ${(frame.row / 2) * 100}%`;
+        stageEl.append(solo);
+      }
+    }
+    if (view.line && cinematic && options.castStyle !== 'bodies') {
       const entries = castEntries(view.line);
       if (entries.length) {
         const cast = el('div', 'dialogue-cast');
@@ -221,6 +309,13 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     if (!(button instanceof HTMLButtonElement) || !section.contains(button) || busy) return;
     const action = button.dataset.action;
     if (!action) return;
+    if (action === 'stage-skip') {
+      stage?.skipAction();
+      showingAction = stage?.active ?? false;
+      section.dataset.beat = showingAction ? 'action' : 'dialogue';
+      render();
+      return;
+    }
     if (action === 'skip') {
       if (busy || view.choice || view.phase !== 'active') return;
       busy = true;
@@ -258,9 +353,88 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     view = next;
     message = '';
     busy = false;
+    if (next.line) stage?.atLine(next.line.id);
+    showingAction = stage?.active ?? false;
+    section.dataset.beat = showingAction ? 'action' : 'dialogue';
+    if (options.stagePlan) section.dataset.stageMap = options.stagePlan.map.id;
     render();
   }
   present(initial);
+
+  function drawMotion(now: number): void {
+    if (disposed || motion === 'none') return;
+    const width = section.clientWidth;
+    const height = section.clientHeight;
+    if (!width || !height) { motionFrame = requestAnimationFrame(drawMotion); return; }
+    const ratio = Math.min(2, globalThis.devicePixelRatio || 1);
+    if (motionCanvas.width !== Math.round(width * ratio) || motionCanvas.height !== Math.round(height * ratio)) {
+      motionCanvas.width = Math.round(width * ratio);
+      motionCanvas.height = Math.round(height * ratio);
+    }
+    const ctx = motionCanvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const color = motion === 'embers' ? '#d475ff' : '#d8e79a';
+    for (const particle of motionParticles) {
+      const progress = (particle.y - now * particle.speed + 1) % 1;
+      const x = (particle.x + Math.sin(now * 0.0006 + particle.x * 20) * particle.sway + 1) % 1;
+      ctx.globalAlpha = 0.16 + (particle.size === 2 ? 0.18 : 0);
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(x * width), Math.round(progress * height), particle.size, particle.size);
+    }
+    ctx.globalAlpha = 1;
+    motionFrame = requestAnimationFrame(drawMotion);
+  }
+  if (motion !== 'none') motionFrame = requestAnimationFrame(drawMotion);
+
+  function drawBodies(now: number): void {
+    const bodies = options.stageBodies;
+    if (disposed || (!bodies?.length && !stage)) return;
+    if (stage && options.stagePlan) {
+      const dt = lastStageTime === null ? 0 : Math.min(0.05, Math.max(0, (now - lastStageTime) / 1000));
+      lastStageTime = now;
+      stageTime += dt;
+      stage.tick(dt);
+      paintStage(bodyCanvas, options.stagePlan.map, stage.frame, stageTime);
+      if (showingAction !== stage.active || (stage.error && message !== stage.error)) {
+        showingAction = stage.active;
+        section.dataset.beat = showingAction ? 'action' : 'dialogue';
+        if (stage.error) message = stage.error;
+        render();
+      }
+      bodyFrame = requestAnimationFrame(drawBodies);
+      return;
+    }
+    if (!bodies?.length) return;
+    const width = section.clientWidth;
+    const height = section.clientHeight;
+    if (!width || !height) { bodyFrame = requestAnimationFrame(drawBodies); return; }
+    const ratio = Math.min(2, globalThis.devicePixelRatio || 1);
+    if (bodyCanvas.width !== Math.round(width * ratio) || bodyCanvas.height !== Math.round(height * ratio)) {
+      bodyCanvas.width = Math.round(width * ratio);
+      bodyCanvas.height = Math.round(height * ratio);
+    }
+    const ctx = bodyCanvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const speaker = view.line?.speakerId;
+    bodies.forEach((body) => {
+      const targetX = body.x * width;
+      const targetY = body.y * height;
+      ctx.globalAlpha = body.id === speaker ? 1 : 0.7;
+      drawBody(ctx, body.id, targetX, targetY, {
+        time: now / 1000,
+        facing: body.facing ?? (targetX < width / 2 ? 1 : -1),
+        moving: false,
+        scale: body.scale ?? Math.min(0.95, (width * 0.95) / (bodies.length * 256)),
+      });
+    });
+    ctx.globalAlpha = 1;
+    bodyFrame = requestAnimationFrame(drawBodies);
+  }
+  if (options.stageBodies?.length || stage) bodyFrame = requestAnimationFrame(drawBodies);
 
   return {
     present,
@@ -268,6 +442,10 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
       if (disposed) return;
       disposed = true;
       lifetime.abort();
+      cancelAnimationFrame(motionFrame);
+      cancelAnimationFrame(bodyFrame);
+      stage?.dispose();
+      backdrop.style.transform = '';
       resizer.disconnect();
       section.remove();
     },

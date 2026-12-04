@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { enterCurrentStage } from './mapNavigation.js';
+import { enterCurrentStage, leaveRunToTitle } from './mapNavigation.js';
 import { winTacticalBattle } from './tacticalPlay.js';
 
 const saved = (page: Page) => page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
@@ -97,7 +97,7 @@ test('story loads only its own stage and never mutates a save when switching run
   await page.getByTestId('menu-load').click();
   await enterCurrentStage(page);
   expect(requests.every((url) => /\/chapters\/c1\/s1-step\d\.ts/.test(url))).toBe(true);
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await page.getByTestId('save-slot').nth(1).click();
   await page.getByTestId('menu-start-app-b').click();
   await expect(page.getByTestId('app-title')).toHaveText('Fixture route B');

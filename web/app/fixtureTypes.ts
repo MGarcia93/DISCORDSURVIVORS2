@@ -37,6 +37,8 @@ export interface AppFixture {
   readonly encounterId?: string;
   /** Active party for a fresh run; the persistent snapshot owns it once the run starts. */
   readonly party?: readonly ActorBinding[];
+  /** Encounters are rebuilt from the chosen squad instead of their authored ally slots. */
+  readonly squad?: boolean;
   readonly tactical: { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile;
     readonly theme?: 'stone' | 'forest'; readonly props?: readonly BoardProp[];
     readonly road?: readonly { readonly x: number; readonly y: number }[]; readonly appearance?: BoardAppearance;

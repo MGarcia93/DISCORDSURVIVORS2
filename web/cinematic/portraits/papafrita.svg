@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="714" viewBox="-12 -38 184 238" shape-rendering="crispEdges" data-expression="neutral">
+  <title>Papafrita — neutral</title>
+  <desc>Casual outfit: Negro-sized body with a short-sleeved black tee over bare forearms. No armour, no spikes and no creature; the face, hair and expressions are the approved ones.</desc>
+  <g id="neck" transform="translate(0 -20)">
+    <path fill="#97644e" d="M56 118h58v24h7v16H49v-16h7z" />
+    <path fill="#c58f68" d="M62 126h45v17h7v8H56v-8h6z" />
+    <path fill="#dda67b" d="M66 134h35v10h7v3H66z" />
+  </g>
+  <g id="casual-body" transform="translate(-10 0) scale(1.12 1)">
+    <path d="M52 108h60v4h16v6h13v9h7v14h5v19h3v40H5v-35h3v-22h5v-16h8v-11h13v-8h18z" />
+    <path fill="#20212a" d="M36 119h15v12h24v-4h17v5h22v-9h14v5h12v11h7v20h5v41H8v-35h3v-22h6v-13h10v-6h9z" />
+    <path fill="#20212a" d="M31 126h16v12h27v-5h23v6h27v-9h10v14h7v22h5v34H31v-9h-9v-20h-5v-21h5v-14h9z" />
+    <path fill="#20212a" d="M48 137h20v-3h8v5h20v4h14v14H96v7H71v-5H51v-8h-8v-8h5z" />
+    <path fill="#20212a" d="M54 138h12v3h-12zM45 144h8v7h-5v-4h-3zM72 140h20v3H72z" />
+    <path fill="#20212a" d="M21 131h8v12h-6v20h5v19h8v18H10v-34h4v-23h7zM132 139h7v22h7v39h-17v-19h-4v-16h7z" />
+    <path fill="#20212a" d="M16 143h5v21h-5zM12 170h8v16h6v14H9v-25h3zM140 170h6v30h-7v-17h-4v-10h5z" />
+    <path fill="#20212a" d="M27 135h6v20h5v17h-4v10h-6v-19h-4v-16h3zM119 145h9v17h-6v19h-6v-19h3z" />
+    <path fill="#20212a" d="M32 133h6v19h-4v-10h-2zM38 160h6v16h-4v-9h-2zM127 134h5v12h-4v-5h-1z" />
+    <path fill="#20212a" d="M48 165h15v4H49v4H37v-4h11zM90 168h24v4H93v3H71v-4h19zM45 183h30v4H55v4H37v-4h8zM107 186h19v5h-12v4H85v-4h22z" />
+    <path fill="#20212a" d="M48 174h20v3H48zM76 177h30v3H76zM51 192h29v3H51zM100 182h12v3h-12z" />
+    <path fill="#20212a" d="M33 193h7v7h-7zM120 193h9v7h-9zM80 197h29v3H80z" />
+    <rect x="24" y="134" width="9" height="60" fill="#343440" />
+    <rect x="118" y="134" width="9" height="60" fill="#15161e" />
+    <rect x="10" y="150" width="34" height="4" fill="#101118" />
+    <rect x="120" y="150" width="34" height="4" fill="#101118" />
+    <rect x="8" y="154" width="36" height="48" fill="#1b1923" />
+    <rect x="120" y="154" width="36" height="48" fill="#1b1923" />
+    <rect x="12" y="156" width="29" height="46" fill="#c58f68" />
+    <rect x="12" y="156" width="8" height="46" fill="#e0aa7b" />
+    <rect x="124" y="156" width="29" height="46" fill="#97644e" />
+    <rect x="148" y="156" width="5" height="46" fill="#b47d5c" />
+    <rect x="50" y="114" width="76" height="16" fill="#101118" />
+    <rect x="56" y="130" width="64" height="4" fill="#15161e" />
+  </g>
+  <g id="hair-back" transform="translate(0 -38)">
+    <path fill="#211e26" d="M45 69h15v-7h40v6h17v12h8v27h-7v16h-9v7H51v-7H40v-17h-5V85h10z" />
+    <path fill="#3b3031" d="M39 89h7v15h-4v14h-4v-14h-3V96h4zM111 82h7v23h-5v15h-6v-9h4z" />
+    <path fill="#51403b" d="M39 96h3v11h-3z" />
+  </g>
+  <g id="ponytail" transform="translate(0 -38)">
+    <path fill="#211e26" d="M28 53h7v-7h14v5h8v12h-5v10h-8v16h-5v19h-7V85h-5V72h-5V59h6z" />
+    <path fill="#3b3031" d="M30 57h8v-6h9v6h6v8h-7v8h-9v12h-5V72h-6V61h4zM35 82h6v14h-3v9h-3z" />
+    <path fill="#56413b" d="M35 54h10v3H35zM29 62h4v7h-4zM37 82h2v12h-2z" />
+    <path fill="#211e26" d="M35 70h14v5H35z" />
+    <path fill="#a49a90" d="M36 71h12v2H36z" />
+  </g>
+  <g id="head" transform="translate(0 -38)">
+    <path fill="#211e26" d="M57 73h40v4h17v8h11v12h7v14h4v17h-4v11h-9v9h-14v6H76v-4H62v-7H51v-11h-6v-14h-3V99h6V85h9z" />
+    <path fill="#97644e" d="M60 78h35v5h18v8h10v13h7v11h3v12h-5v10h-9v8h-13v5H78v-5H65v-7H55v-11h-6v-13h-3v-13h6V89h8z" />
+    <path fill="#c58f68" d="M65 80h29v7h17v8h9v12h7v12h3v9h-6v9h-12v8H80v-5H68v-9H58v-12h-6v-15h5V94h8z" />
+    <path fill="#e0aa7b" d="M72 84h20v5h15v8h9v14h8v15h-7v9h-13v5H83v-5H73v-10H63v-13h-4v-9h7V91h6z" />
+    <path fill="#ebba8c" d="M76 85h16v5h11v4H70v-5h6zM65 111h16v7h7v8H75v-4H65zM105 112h16v12h-16z" />
+    <path fill="#b17b58" d="M52 109h7v13h8v11h12v8H68v-6H58v-10h-6zM123 114h6v14h-6v9h-12v7h-11v-5h11v-9h8v-8h4z" />
+  </g>
+  <g id="double-chin" transform="translate(0 -38)">
+    <path fill="#97644e" d="M62 134h14v8h28v-7h16v12h-9v9H99v5H78v-5H66v-8h-4z" />
+    <path fill="#c58f68" d="M67 139h9v8h28v-6h10v9h-13v6H80v-5H70v-6h-3z" />
+    <path fill="#dda67b" d="M76 148h26v5H82v-2h-6z" />
+    <path fill="#ad7658" d="M72 143h7v3h23v-3h6v6H79v-2h-7z" />
+  </g>
+  <g id="ears" transform="translate(0 -38)">
+    <path fill="#97644e" d="M46 99h9v5h5v16h-5v6h-9v-7h-4v-15h4z" />
+    <path fill="#c58f68" d="M47 103h6v5h4v10h-6v5h-4z" />
+    <path fill="#e0aa7b" d="M47 104h3v7h-3z" />
+    <path fill="#865443" d="M51 109h3v9h-3z" />
+  </g>
+  <g id="hair-front" transform="translate(0 -38)">
+    <path fill="#211e26" d="M45 90V76h8v-8h14v-5h30v4h15v8h9v18h-7v-8h-11v-5H83v5H69v8H59v10h-8v13h-6v-14h-3V92h3z" />
+    <path fill="#3b3031" d="M50 79h9v-7h12v-4h24v4h15v7h7v6h-9v-7H82v4H67v8H56v10h-6z" />
+    <path fill="#56413b" d="M58 76h12v-5h22v3H74v5H61v6h-6v-4h3zM95 74h10v4H95zM49 96h4v10h-4z" />
+    <path fill="#71534a" d="M68 74h9v2h-9zM82 69h9v2h-9z" />
+  </g>
+  <g id="facial-hair" transform="translate(0 -38)">
+    <path fill="#3b3031" d="M54 119h6v9h8v7h11v5h24v-4h12v-8h9v-7h5v15h-8v9h-13v6H78v-4H65v-7H56v-10h-5v-9h3z" />
+    <path fill="#29252c" d="M65 133h9v8h29v-4h14v7h-10v8H78v-5H65z" />
+    <path fill="#56413b" d="M55 124h4v8h8v6h-5v-3h-7zM74 141h7v4h-7zM109 136h5v6h-5z" />
+    <path fill="#34282b" d="M77 122h8v-2h9v2h8v-1h9v4h-8v1H92v-2h-7v3h-8z" />
+  </g>
+  <g id="expression-brows" transform="translate(0 -38)">
+    <path fill="#34282b" d="M68 98h8v-3h13v4H77v2h-9zM102 97h12v2h6v4h-10v-2h-8z" />
+  </g>
+  <g id="expression-eyes" transform="translate(0 -38)">
+    <path fill="#ac7557" d="M68 104h22v10H68zM102 104h18v10h-18z" />
+    <path fill="#f0dfc1" d="M71 106h17v6H71zM105 106h13v6h-13z" />
+    <path fill="#433334" d="M81 106h5v6h-5zM112 106h5v6h-5z" />
+    <path fill="#241f28" d="M83 106h3v6h-3zM114 106h3v6h-3zM69 103h20v3H69zM103 103h16v3h-16z" />
+    <path fill="#c58f68" d="M72 114h15v2H72zM106 114h11v2h-11z" />
+  </g>
+  <g id="nose" transform="translate(0 -38)">
+    <path fill="#b17b58" d="M94 105h4v13h5v6h-9v-2h-5v-4h5z" />
+    <path fill="#ebba8c" d="M98 112h4v6h7v4H98z" />
+    <path fill="#865443" d="M91 121h5v3h-5zM106 121h5v2h-5z" />
+  </g>
+  <g id="expression-mouth" transform="translate(0 -38)">
+    <path fill="#825140" d="M79 128h26v-1h7v6h-7v4H86v-3h-7z" />
+    <path fill="#422c30" d="M83 129h23v4h-5v2H88v-2h-5z" />
+    <path fill="#eddbba" d="M85 129h20v2H85z" />
+    <path fill="#d8a074" d="M88 137h15v2H88z" />
+  </g>
+</svg>

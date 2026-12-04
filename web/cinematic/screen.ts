@@ -1,7 +1,6 @@
-import { prologueCharacters, prologueDrawers, prologueLabels } from './cast';
-import { advanceTowardPortal } from './staging';
+import { prologueCast, prologueCharacters, prologueDrawers, prologueLabels, prologuePortraits } from './cast';
 import { ScenePlayer } from './runtime';
-import zomboidBase from './ds1/zomboid-base';
+import creatorDesk from './ds1/creator-desk';
 
 /**
  * Owns one cinematic playback lifetime. Playback (which beat is current, when
@@ -19,7 +18,7 @@ export interface CinematicScreen {
 
 interface Point { readonly 0: number; readonly 1: number }
 
-const VIEW = { width: 1144, height: 748 };
+const VIEW = { width: 1440, height: 748 };
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -82,8 +81,8 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
 
   const player = new ScenePlayer(scene, {
     characters: prologueCharacters,
-    actions: { advanceTowardPortal },
-    backgrounds: { 'zomboid-base': zomboidBase },
+    actions: {},
+    backgrounds: { 'creator-desk': creatorDesk },
   }) as unknown as {
     status: string;
     error: string | null;
@@ -110,9 +109,24 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
   const worldCtx = world.getContext('2d');
   if (worldCtx) {
     worldCtx.imageSmoothingEnabled = false;
-    zomboidBase.draw(worldCtx, { width: world.width, height: world.height });
+    creatorDesk.draw(worldCtx, { width: world.width, height: world.height });
   }
   const points = player.scene.stage?.points ?? {};
+  const stageActors = (scene as {
+    stage?: { actors?: Record<string, { character?: string; at?: string }> };
+  }).stage?.actors ?? {};
+  const portraitSlots = Object.entries(stageActors).flatMap(([id, actor]) => {
+    const character = actor.character ?? id;
+    const point = actor.at ? points[actor.at] : undefined;
+    if (!point) return [];
+    return [{ id: character, x: point[0] }];
+  }).sort((a, b) => a.x - b.x);
+  const midpointX = portraitSlots.length
+    ? (Math.min(...portraitSlots.map((slot) => slot.x)) + Math.max(...portraitSlots.map((slot) => slot.x))) / 2
+    : 0;
+  const stageMidX = portraitSlots.length
+    ? portraitSlots.reduce((sum, slot) => sum + slot.x, 0) / portraitSlots.length
+    : 0;
 
   let disposed = false;
   let finished = false;
@@ -144,40 +158,72 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
     if (!force && next === signature) return;
     signature = next;
     panel.replaceChildren();
-    const skip = el('button', 'cinematic-skip', 'Saltar');
+    panel.dataset.kind = player.notice ? 'notice' : player.dialogue ? 'dialogue' : 'idle';
+    const skip = el('button', 'cinematic-skip', 'SKIP SCENE');
     skip.type = 'button';
     skip.dataset.action = 'skip';
     skip.dataset.testid = 'cinematic-skip';
     const box = el('div', 'cinematic-box');
+    const actions = el('div', 'cinematic-actions');
+    const nextButton = el('button', 'cinematic-next', player.error ? 'CLOSE' : 'CONTINUE');
+    nextButton.type = 'button';
+    nextButton.dataset.action = 'advance';
+    nextButton.dataset.testid = 'cinematic-continue';
+
     if (player.error) {
       box.append(el('p', 'cinematic-error', `Cinematic failed: ${player.error}`));
-    } else if (player.notice) {
+      actions.append(nextButton);
+      box.append(actions);
+      panel.append(box);
+      return;
+    }
+    if (player.notice) {
       box.dataset.kind = 'notice';
       box.append(el('p', 'cinematic-notice-title', player.notice.title));
       const list = el('div', 'cinematic-notice-lines');
       for (const line of player.notice.lines) list.append(el('p', 'cinematic-notice-line', line));
       box.append(list);
-    } else if (player.splash) {
+      actions.append(nextButton, skip);
+      box.append(actions);
+      panel.append(box);
+      return;
+    }
+    if (player.splash) {
       box.dataset.kind = 'splash';
       box.append(el('p', 'cinematic-splash', player.splash.text));
-    } else if (player.dialogue) {
+      actions.append(nextButton, skip);
+      box.append(actions);
+      panel.append(box);
+      return;
+    }
+    if (player.dialogue) {
       box.dataset.kind = 'line';
+      const portraits = el('div', 'cinematic-portraits');
+      portraits.dataset.testid = 'cinematic-portraits';
+      portraits.style.setProperty('--portrait-count', String(Math.max(1, portraitSlots.length)));
+      for (const slot of portraitSlots) {
+        const entry = prologueCast.find((item) => item.id === slot.id);
+        if (!entry) continue;
+        const figure = el('figure', 'cinematic-portrait');
+        figure.dataset.character = entry.id;
+        figure.dataset.speaking = String(entry.id === player.dialogue.speaker);
+        figure.dataset.mirrored = String(slot.x > midpointX);
+        const image = el('img', 'cinematic-portrait-image');
+        image.src = prologuePortraits.get(entry.id) ?? '';
+        image.alt = entry.label;
+        figure.append(image);
+        portraits.append(figure);
+      }
       const speaker = el('p', 'cinematic-speaker', prologueLabels.get(player.dialogue.speaker) ?? player.dialogue.speaker);
       speaker.dataset.speakerId = player.dialogue.speaker;
       const text = el('p', 'cinematic-line', player.dialogue.text);
       text.dataset.testid = 'cinematic-line';
-      box.append(speaker, text);
-    }
-    const hasBeat = Boolean(player.error || player.notice || player.splash || player.dialogue);
-    if (!hasBeat) {
-      panel.append(skip);
+      actions.append(nextButton, skip);
+      box.append(speaker, text, actions);
+      panel.append(portraits, box);
       return;
     }
-    const nextButton = el('button', 'cinematic-next', player.error ? 'Cerrar' : 'Continuar');
-    nextButton.type = 'button';
-    nextButton.dataset.action = 'advance';
-    nextButton.dataset.testid = 'cinematic-continue';
-    panel.append(skip, box, nextButton);
+    panel.append(skip);
   }
 
   function act(action: string): void {
@@ -238,7 +284,8 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
       const drawActor = prologueDrawers.get(actor.character);
       if (!drawActor) continue;
       drawActor(ctx, actor.x, actor.y, {
-        scale: 2, facing: actor.facing, moving: actor.animation === 'walk', time: player.time,
+        scale: 2, moving: actor.animation === 'walk', time: player.time,
+        facing: actor.animation === 'walk' ? actor.facing : actor.x > stageMidX ? -1 : 1,
       });
     }
     ctx.restore();

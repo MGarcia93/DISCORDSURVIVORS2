@@ -6,9 +6,14 @@ export interface AppScreen {
   readonly dispose: () => void;
 }
 
+export interface ShowOptions {
+  /** Product screens that own their own branding hide the shared title bar. */
+  readonly bar?: boolean;
+}
+
 export interface AppShell {
   readonly content: HTMLElement;
-  readonly show: (screen: AppScreen) => void;
+  readonly show: (screen: AppScreen, options?: ShowOptions) => void;
   readonly setTitle: (title: string) => void;
   readonly setMenuVisible: (visible: boolean) => void;
   readonly setMessage: (message: string) => void;
@@ -25,7 +30,9 @@ export function createAppShell(root: HTMLElement): AppShell {
   const menu = document.createElement('button');
   menu.type = 'button';
   menu.className = 'app-menu-button';
-  menu.textContent = 'Menu';
+  menu.textContent = '☰';
+  menu.title = 'Menu';
+  menu.setAttribute('aria-label', 'Menu');
   menu.dataset.testid = 'app-menu';
   menu.hidden = true;
   const title = document.createElement('p');
@@ -51,10 +58,12 @@ export function createAppShell(root: HTMLElement): AppShell {
 
   return {
     content,
-    show(screen) {
+    show(screen, options = {}) {
       if (disposed) { screen.dispose(); return; }
       current?.dispose();
       current = screen;
+      bar.hidden = options.bar === false;
+      shell.dataset.bar = bar.hidden ? 'hidden' : 'shown';
     },
     setTitle(text) { title.textContent = text; },
     setMenuVisible(visible) { menu.hidden = !visible; },

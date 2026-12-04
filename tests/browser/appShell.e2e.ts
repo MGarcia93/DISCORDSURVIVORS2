@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { enterCurrentStage } from './mapNavigation.js';
+import { enterCurrentStage, leaveRunToTitle } from './mapNavigation.js';
 import { waitOutBattle, winTacticalBattle } from './tacticalPlay.js';
 
 test('runs the full fixture circuit: dialogue choice, combat, result and completion', async ({ page }) => {
@@ -54,7 +54,7 @@ test('menu navigation replaces the run without duplicating screens', async ({ pa
   await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-a').click();
   await expect(page.getByTestId('app-menu')).toBeVisible();
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await expect(page.getByTestId('app-menu-screen')).toBeVisible();
   await page.getByTestId('save-slot').nth(1).click();
   await page.getByTestId('menu-start-app-b').click();

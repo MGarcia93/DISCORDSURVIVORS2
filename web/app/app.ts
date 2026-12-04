@@ -9,17 +9,25 @@ import { createEncounterController } from '../../src/application/encounters/enco
 import type { EncounterCommands, EncounterEvents } from '../../src/application/encounters/encounterController.js';
 import { initializeRunResources } from '../../src/integration/campaignBattle.js';
 import type { ActorBinding, RunResources } from '../../src/integration/campaignBattle.js';
-import { createNarrativePlayer } from '../../src/narrative/narrativeSession.js';
+import { createNarrativePlayer, createNarrativeSession } from '../../src/narrative/narrativeSession.js';
 import type { NarrativePlayer, NarrativeSession } from '../../src/narrative/narrativeSession.js';
 import { projectCampaignMap } from '../campaign/mapModel.js';
 import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
 import { openCinematicScreen } from '../cinematic/screen.js';
 import { prologueSceneOne } from '../cinematic/prologueScene.js';
+import { openWorldTransfer } from '../cinematic/worldTransfer.js';
+import { prologueDndSceneA, prologueDndSceneB } from '../cinematic/prologueDndScenes.js';
+import { cinematicStages } from '../cinematic/prologueStage.js';
 import '../cinematic/cinematic.css';
 import { createAppShell } from './shell.js';
 import { openMenuScreen } from './menuScreen.js';
 import { openProductMenuScreen } from './productMenuScreen.js';
+import type { ProductSlot } from './productMenuScreen.js';
+import { openPauseMenu } from './pauseMenu.js';
+import { squadBindings, squadPortraitFor, squadRoster, DEFAULT_SQUAD } from './squad.js';
+import { openSquadScreen } from './squadScreen.js';
+import { squadContent } from '../../src/content/squadEncounters.js';
 import { partyOf, resolveFixtureTactical } from './fixtureTypes.js';
 import { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor } from './storyStageFixture.js';
 import type { AppFixture } from './fixtureTypes.js';
@@ -79,35 +87,46 @@ async function devFixtures(): Promise<readonly AppFixture[]> {
 const failure = (message: string, code = 'invalid-command'): ConditionResult<never> =>
   ({ ok: false, error: { code, path: 'command', message } });
 
-function fixtureContent(fixture: AppFixture): Content {
+function saveStateLabel(phase: string): string {
+  if (phase === 'completed') return 'Campaign complete';
+  if (phase === 'defeated') return 'Defeat recorded';
+  return 'In progress';
+}
+
+function fixtureContent(fixture: AppFixture, party?: readonly ActorBinding[]): Content {
   const loaded = loadContent(JSON.stringify(fixture.content ?? data), catalogIds(audioCatalog));
   if (!loaded.ok) throw new Error(loaded.error.message);
-  return loaded.value;
+  if (!fixture.squad || !party?.length) return loaded.value;
+  return squadContent(loaded.value, party.map((binding) => binding.actorDefinitionId));
 }
 const fixtureEncounter = (fixture: AppFixture): string => fixture.encounterId ?? 'test-4v2';
 
-function saveContext(id: string): CampaignSaveContext | undefined {
+function saveContext(id: string, party?: readonly ActorBinding[]): CampaignSaveContext | undefined {
   const fixture = devFixtureCache?.find((entry) => entry.id === id)
     ?? (id === storyStageDescriptor.id ? cachedStoryStageFixture() ?? undefined : undefined);
   if (!fixture) return undefined;
-  const content = fixtureContent(fixture);
-  const resources = initializeRunResources(content, fixtureEncounter(fixture), partyOf(fixture));
-  if (!resources.ok) throw new Error(resources.error.message);
-  const choices: Record<string, readonly string[]> = Object.create(null);
-  for (const scene of Object.values(fixture.scenes)) for (const step of scene.steps) {
-    if (step.kind === 'choice') choices[step.choiceId] = step.options.map((option) => option.id);
-  }
-  return { definition: fixture.definition, references: fixture.references, initialResources: resources.value,
-    sceneIds: [...Object.values(fixture.scenes).map((scene) => scene.id), ...(fixture.sceneIds ?? []),
-      ...(fixture.firstDeath ? [fixture.firstDeath.id] : [])], choices };
+  try {
+    const chosen = party?.length ? party : partyOf(fixture);
+    const content = fixtureContent(fixture, chosen);
+    const resources = initializeRunResources(content, fixtureEncounter(fixture), chosen);
+    if (!resources.ok) throw new Error(resources.error.message);
+    const choices: Record<string, readonly string[]> = Object.create(null);
+    for (const scene of Object.values(fixture.scenes)) for (const step of scene.steps) {
+      if (step.kind === 'choice') choices[step.choiceId] = step.options.map((option) => option.id);
+    }
+    return { definition: fixture.definition, references: fixture.references, initialResources: resources.value,
+      sceneIds: [...Object.values(fixture.scenes).map((scene) => scene.id), ...(fixture.sceneIds ?? []),
+        ...(fixture.firstDeath ? [fixture.firstDeath.id] : [])], choices };
+  } catch { return undefined; }
 }
 
 function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, savedBytes: string | null,
   restored?: { readonly snapshot: CampaignSnapshot; readonly owner: CampaignOwner },
-  onFact?: (fact: BattleFact, causationId: string) => void): ActiveRun {
-  const content = fixtureContent(fixture);
+  onFact?: (fact: BattleFact, causationId: string) => void,
+  squad?: readonly ActorBinding[]): ActiveRun {
   const encounterId = fixtureEncounter(fixture);
-  const party = restored ? restored.snapshot.party : partyOf(fixture);
+  const party = restored ? restored.snapshot.party : squad ?? partyOf(fixture);
+  const content = fixtureContent(fixture, party);
   const created = restored ? { ok: true as const, value: restored.owner }
     : createCampaign(fixture.definition, fixture.references, { instanceId: `${fixture.id}-run-${generation}`,
       audioIds: catalogIds(audioCatalog) });
@@ -179,6 +198,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   let deathSceneToken = 0;
   let storySceneToken = 0;
   let prologueToken = 0;
+  let pauseScreen: ReturnType<typeof openPauseMenu> | null = null;
+  let audioOverlay: ReturnType<typeof openAudioSettingsScreen> | null = null;
 
   function autosave(active: ActiveRun): void {
     if (disposed || run !== active || active.generation !== generation) return;
@@ -199,10 +220,42 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (timer !== null) clearTimeout(timer);
     timer = null;
   }
+  function closeAudioOverlay(): void {
+    audioOverlay?.dispose();
+    audioOverlay = null;
+  }
+  function closePause(): void {
+    closeAudioOverlay();
+    pauseScreen?.dispose();
+    pauseScreen = null;
+  }
+  function openAudioOverlay(): void {
+    if (audioOverlay || !run) return;
+    audioOverlay = openAudioSettingsScreen(root, {
+      levels: audio.levels,
+      onChange(levels) {
+        const saved = audio.setLevels(levels);
+        if (!saved.ok) shell.setMessage(saved.message);
+      },
+      onClose() {
+        audioOverlay = null;
+        root.querySelector<HTMLButtonElement>('[data-testid="pause-settings"]')?.focus();
+      },
+    });
+  }
+  function openPause(): void {
+    if (disposed || !run || pauseScreen) return;
+    pauseScreen = openPauseMenu(root, {
+      onResume: closePause,
+      onSettings: openAudioOverlay,
+      onQuit() { closePause(); void showMenu(); },
+    });
+  }
   function disposeRun(): void {
     deathSceneToken++;
     storySceneToken++;
     prologueToken++;
+    closePause();
     clearTimer();
     dialogueOverlay?.dispose();
     dialogueOverlay = null;
@@ -249,18 +302,18 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   }
 
   function showAudioSettings(): void {
-    if (disposed) return;
-    shell.setMenuVisible(true);
-    shell.setTitle('Audio settings');
-    shell.setMessage(saveError);
-    shell.show(openAudioSettingsScreen(shell.content, {
+    if (disposed || audioOverlay) return;
+    audioOverlay = openAudioSettingsScreen(root, {
       levels: audio.levels,
       onChange(levels) {
         const saved = audio.setLevels(levels);
         if (!saved.ok) shell.setMessage(saved.message);
       },
-      onClose() { void showMenu(); },
-    }));
+      onClose() {
+        audioOverlay = null;
+        root.querySelector<HTMLButtonElement>('[data-testid="menu-audio-settings"]')?.focus();
+      },
+    });
   }
 
   async function showMenu(): Promise<void> {
@@ -284,8 +337,43 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMessage(saveError);
     audio.stopAmbience();
     audio.setMusic(gameAudioIds.menuMusic);
+    const fixtures = await devFixtures();
+    const story = cachedStoryStageFixture() ?? undefined;
+    const contents = new Map<string, Content>();
+    const productSlots: ProductSlot[] = campaignSlots.map((id) => {
+      const title = `Game ${id}`;
+      const stored = storage.read(id);
+      if (!stored.ok) return { id, title, chapter: null, stage: null, state: 'Save unavailable', loadable: false, empty: false, party: [] };
+      if (stored.value === null) return { id, title, chapter: null, stage: null, state: 'Empty', loadable: false, empty: true, party: [] };
+      const decoded = decodeCampaignSnapshot(stored.value, saveContext);
+      if (!decoded.ok) return { id, title, chapter: null, stage: null, state: 'Cannot be loaded', loadable: false, empty: false, party: [] };
+      const fixture = fixtures.find((entry) => entry.id === decoded.snapshot.fixtureId)
+        ?? (decoded.snapshot.fixtureId === storyStageDescriptor.id ? story : undefined);
+      const view = decoded.owner.view();
+      const chapterIndex = fixture?.definition.chapters.findIndex((entry) => entry.id === view.chapterId) ?? -1;
+      const chapter = chapterIndex >= 0 ? fixture!.definition.chapters[chapterIndex] : undefined;
+      const stageIndex = chapter?.stages.findIndex((entry) => entry.id === view.stageId) ?? -1;
+      const stage = stageIndex >= 0 ? chapter!.stages[stageIndex] : undefined;
+      let content = fixture ? contents.get(fixture.id) : undefined;
+      if (fixture && !content) {
+        try { content = fixtureContent(fixture); contents.set(fixture.id, content); } catch { content = undefined; }
+      }
+      const party = decoded.snapshot.party.flatMap((binding) => {
+        const art = squadPortraitFor(binding.actorDefinitionId);
+        if (!art) return [];
+        const name = content?.actors.find((entry) => entry.id === binding.actorDefinitionId)?.name
+          ?? binding.actorDefinitionId;
+        return [{ name, ...art }];
+      });
+      return {
+        id, title,
+        chapter: chapter ? chapter.title : null,
+        stage: stage ? stage.title : null,
+        state: saveStateLabel(view.phase), loadable: true, empty: false, party,
+      };
+    });
     const menuOptions = {
-      fixtures: [...(await devFixtures()).map(({ id, label }) => ({ id, label })), { ...storyStageDescriptor }],
+      fixtures: [...fixtures.map(({ id, label }) => ({ id, label })), { ...storyStageDescriptor }],
       onStart: (fixtureId: string) => { void startRun(fixtureId); },
       selectedSlot,
       slots: campaignSlots.map((id) => {
@@ -302,10 +390,21 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       },
       onLoad: () => { void loadRun(); },
     };
-    shell.show(devFixturesVisible() ? openMenuScreen(shell.content, menuOptions)
-      : openProductMenuScreen(shell.content, { ...menuOptions,
-        onNewGame: () => { void startRun(storyStageDescriptor.id); },
-        onAudioSettings: showAudioSettings }));
+    shell.show(devFixturesVisible()
+      ? openMenuScreen(shell.content, menuOptions)
+      : openProductMenuScreen(shell.content, { ...menuOptions, slots: productSlots,
+        onNewGame: startNewGame,
+        onAudioSettings: showAudioSettings }), { bar: devFixturesVisible() });
+  }
+  function startNewGame(): void {
+    if (disposed) return;
+    const screen = openSquadScreen(shell.content, {
+      roster: squadRoster(),
+      initial: DEFAULT_SQUAD,
+      onConfirm(ids) { void startRun(storyStageDescriptor.id, undefined, ids); },
+      onCancel() { void showMenu(); },
+    });
+    shell.show(screen, { bar: false });
   }
   async function loadRun(): Promise<void> {
     const stored = storage.read(selectedSlot);
@@ -331,7 +430,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       if (!showDeathScene(candidate, showMap)) showMap();
     } catch (error) { shell.setMessage(messageOf(error)); }
   }
-  function confirmReplacement(fixtureId: string, slot: CampaignSlot, bytes: string): void {
+  function confirmReplacement(fixtureId: string, slot: CampaignSlot, bytes: string, squad?: readonly string[]): void {
     const lifetime = new AbortController();
     const section = document.createElement('section');
     section.className = 'app-result';
@@ -345,13 +444,16 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const cancel = document.createElement('button');
     cancel.textContent = 'Cancel';
     cancel.dataset.testid = 'save-overwrite-cancel';
-    confirm.addEventListener('click', () => startRun(fixtureId, { slot, bytes }), { signal: lifetime.signal });
+    confirm.addEventListener('click', () => startRun(fixtureId,
+      squad ? { slot, bytes, squad } : { slot, bytes }), { signal: lifetime.signal });
     cancel.addEventListener('click', showMenu, { signal: lifetime.signal });
     section.append(heading, detail, confirm, cancel);
     shell.content.replaceChildren(section);
     shell.show({ dispose() { lifetime.abort(); section.remove(); } });
   }
-  async function startRun(fixtureId: string, confirmation?: { slot: CampaignSlot; bytes: string }): Promise<void> {
+  async function startRun(fixtureId: string,
+    confirmation?: { slot: CampaignSlot; bytes: string; squad?: readonly string[] },
+    squad?: readonly string[]): Promise<void> {
     if (disposed) return;
     let fixture = (await devFixtures()).find((entry) => entry.id === fixtureId);
     if (!fixture && fixtureId === storyStageDescriptor.id) {
@@ -361,15 +463,20 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     }
     if (!fixture) { shell.setMessage(`Unknown fixture: ${fixtureId}`); return; }
     if (disposed) return;
+    const chosenSquad = squad ?? confirmation?.squad;
     const stored = storage.read(selectedSlot);
     if (!stored.ok) { shell.setMessage(stored.message); return; }
     if (confirmation && (confirmation.slot !== selectedSlot || confirmation.bytes !== stored.value)) {
       shell.setMessage('Save slot changed; cancel and try again'); return;
     }
-    if (stored.value !== null && !confirmation) { confirmReplacement(fixtureId, selectedSlot, stored.value); return; }
+    if (stored.value !== null && !confirmation) {
+      confirmReplacement(fixtureId, selectedSlot, stored.value, chosenSquad);
+      return;
+    }
     try {
       const candidate = createRun(fixture, generation + 1, selectedSlot, stored.value, undefined,
-        (fact, causationId) => { if (run) playCombatAudio(run, fact, causationId); });
+        (fact, causationId) => { if (run) playCombatAudio(run, fact, causationId); },
+        chosenSquad ? squadBindings(chosenSquad) : undefined);
       generation++;
       disposeRun();
       run = candidate;
@@ -392,14 +499,56 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setTitle(`${active.fixture.label} · Prólogo`);
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
-    const screen = openCinematicScreen(shell.content, prologueSceneOne, {
-      onFinish(result) {
+    audio.setMusic(gameAudioIds.prologueMusic);
+    const playNarrative = (
+      scene: Parameters<typeof createNarrativeSession>[0],
+      done: (result: 'completed' | 'skipped' | 'failed') => void,
+    ): { readonly dispose: () => void } => {
+      const opened = createNarrativeSession(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
+      if (!opened.ok) { done('failed'); return { dispose() {} }; }
+      const session = opened.value;
+      let finished = false;
+      const screen = openDialogueScreen(shell.content, session.view(), {
+        backdrop: 'void',
+        motion: 'none',
+        stagePlan: cinematicStages[scene.id],
+        castStyle: 'portraits',
+        advance() {
+          if (finished) return { ok: false, message: 'Scene finished' };
+          const result = session.advance();
+          if (!result.ok) return { ok: false, message: result.message };
+          if (result.value.phase === 'finished') {
+            finished = true;
+            queueMicrotask(() => { if (isCurrent()) done('completed'); });
+          }
+          return { ok: true, view: result.value };
+        },
+        choose() { return { ok: false, message: 'This scene has no campaign choices' }; },
+      });
+      return { dispose() { finished = true; session.dispose(); screen.dispose(); } };
+    };
+    const playlist = [
+      (root: HTMLElement, done: (result: 'completed' | 'skipped' | 'failed') => void) =>
+        openCinematicScreen(root, prologueSceneOne, { onFinish: done }),
+      (root: HTMLElement, done: (result: 'completed' | 'skipped' | 'failed') => void) =>
+        openWorldTransfer(root, () => done('completed')),
+      (_root: HTMLElement, done: (result: 'completed' | 'skipped' | 'failed') => void) =>
+        playNarrative(prologueDndSceneA, done),
+      (_root: HTMLElement, done: (result: 'completed' | 'skipped' | 'failed') => void) =>
+        playNarrative(prologueDndSceneB, done),
+    ];
+    const playAt = (index: number): void => {
+      if (!isCurrent()) return;
+      const step = playlist[index];
+      if (!step) { continuation(); return; }
+      const screen = step(shell.content, (result) => {
         if (!isCurrent()) return;
         if (result === 'failed') shell.setMessage('Prologue cinematic failed; continuing to the campaign.');
-        continuation();
-      },
-    });
-    shell.show({ dispose() { screen.dispose(); } });
+        playAt(index + 1);
+      });
+      shell.show({ dispose() { screen.dispose(); } });
+    };
+    playAt(0);
   }
   function showMap(): void {
     deathSceneToken++;
@@ -758,7 +907,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.show({ dispose() { lifetime.abort(); section.remove(); } });
   }
 
-  shell.onMenu(() => { void showMenu(); });
+  shell.onMenu(() => { if (run) openPause(); else void showMenu(); });
   void showMenu();
 
   return {

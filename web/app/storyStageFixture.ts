@@ -54,6 +54,7 @@ export async function loadStoryStageFixture(): Promise<AppFixture> {
     unavailableSteps: { [storyStageBoundaryStepId]: 'Stage 2 is not integrated. This checkpoint preserves the unlocked continuation; the campaign is not complete.' },
     firstDeath: { id: 'global.first-death', load: loadFirstDeathScene },
     content: storyBattleContent,
+    squad: true,
     party: ['papafrita', 'negro', 'papasito', 'johnny'].map((actorDefinitionId, index) => ({
       actorInstanceId: `ally-${index + 1}`, actorDefinitionId,
       sheetId: `sheet-${index + 1}`, memberId: `member-${index + 1}`,

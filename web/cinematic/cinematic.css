@@ -24,11 +24,11 @@
 }
 .cinematic-panel {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: 0 0 auto 0;
   display: grid;
-  gap: 10px;
-  padding: 18px clamp(16px, 4vw, 48px) 22px;
-  background: linear-gradient(180deg, transparent 0%, rgba(5, 3, 9, .82) 32%, rgba(5, 3, 9, .96) 100%);
+  gap: 8px;
+  padding: 12px clamp(16px, 4vw, 48px) 26px;
+  background: linear-gradient(180deg, rgba(5, 3, 9, .94) 0%, rgba(5, 3, 9, .78) 62%, transparent 100%);
   color: #fff0d9;
 }
 .cinematic-skip {
@@ -124,3 +124,198 @@
 .cinematic-preview-bar button:hover, .cinematic-preview-bar button:focus-visible { border-color: #f1bb67; }
 .cinematic-preview-root { min-height: 0; position: relative; }
 .cinematic-preview-status { margin: 0; min-height: 1.5rem; padding: 4px 16px; color: #e9bd89; font-size: .82rem; }
+
+/* Conversation portraits: the speaker is lit, listeners stay quiet. */
+.cinematic-portraits {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(2px, 1vw, 14px);
+  width: 100%;
+  min-width: 0;
+}
+.cinematic-portrait {
+  margin: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 76px;
+  filter: brightness(.48) saturate(.75);
+  transition: filter .12s ease;
+}
+.cinematic-portrait[data-speaking='true'] { filter: none; }
+.cinematic-portrait-image {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 7vw, 76px);
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+}
+.cinematic-panel[data-kind='dialogue'] { gap: 8px; }
+.cinematic-panel[data-kind='dialogue'] .cinematic-box { gap: 4px; }
+
+/* The Administrator's screen: full layer, Discord-blue frame, monospace log. */
+.cinematic-panel[data-kind='notice'] {
+  inset: 0;
+  padding: 24px;
+  place-content: center;
+  gap: 8px;
+  background: #0b0f1af0;
+  border: 3px solid #5865f2;
+}
+.cinematic-panel[data-kind='notice'] .cinematic-skip {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.cinematic-panel[data-kind='notice'] .cinematic-box {
+  width: min(100%, 900px);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.cinematic-panel[data-kind='notice'] .cinematic-notice-title {
+  color: #9fb1ff;
+  font: 15px/1.4 ui-monospace, monospace;
+  letter-spacing: .18em;
+}
+.cinematic-panel[data-kind='notice'] .cinematic-notice-line {
+  color: #f4e9dc;
+  font: 15px/1.6 ui-monospace, monospace;
+}
+.cinematic-panel[data-kind='notice'] .cinematic-next {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+}
+
+/* Last-cinematic composition: large portraits above the footer box. */
+.cinematic-panel[data-kind='dialogue'] {
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  background: none;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-portraits {
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(2px, 1.6vw, 26px);
+  padding: 0 clamp(10px, 3vw, 36px);
+  overflow: hidden;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-portrait {
+  flex: 0 1 auto;
+  max-width: clamp(110px, 22vw, 270px);
+  filter: brightness(.38) saturate(.55);
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-portrait[data-speaking='true'] {
+  filter: brightness(1.12) drop-shadow(0 0 6px rgba(230, 240, 176, .5));
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-portrait-image {
+  width: auto;
+  max-width: 100%;
+  height: clamp(120px, 33vh, 360px);
+  object-fit: contain;
+  object-position: bottom;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-box {
+  width: 100%;
+  max-width: none;
+  padding: 12px 20px;
+  border: 2px solid #b8c98a;
+  border-radius: 0;
+  background: #141422f2;
+  box-shadow: none;
+  text-align: left;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-speaker {
+  color: #d7e8a0;
+  font: 12px/1.3 ui-monospace, monospace;
+  letter-spacing: .05em;
+  text-transform: lowercase;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-line {
+  min-height: 2.4em;
+  color: #f4f4f6;
+  font: 15px/1.45 ui-monospace, monospace;
+}
+.cinematic-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.cinematic-next, .cinematic-skip {
+  justify-self: auto;
+  min-width: 0;
+  padding: 7px 18px;
+  border-radius: 0;
+  font: 700 11px/1.2 ui-monospace, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cinematic-next { background: #e6f0b0; color: #171720; border: 2px solid #b8c98a; }
+.cinematic-next:hover, .cinematic-next:focus-visible { background: #f4ffc8; border-color: #e6f0b0; }
+.cinematic-skip { background: #241a30; color: #f4e7d2; border: 2px solid #835767; }
+.cinematic-skip:hover, .cinematic-skip:focus-visible { border-color: #f1bb67; background: #35203f; }
+
+/* Administrator screen: same footer actions as the reference, no top skip. */
+.cinematic-panel[data-kind='notice'] .cinematic-actions {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  margin: 0;
+}
+.cinematic-panel[data-kind='notice'] .cinematic-next,
+.cinematic-panel[data-kind='notice'] .cinematic-skip { position: static; }
+.cinematic-panel[data-kind='notice'] .cinematic-notice-title,
+.cinematic-panel[data-kind='notice'] .cinematic-notice-line { text-transform: uppercase; }
+.cinematic-panel[data-kind='notice'] .cinematic-notice-line { font-size: 14px; letter-spacing: .04em; }
+
+/* Fixed portrait slots: everyone who speaks keeps their place and facing. */
+.cinematic-panel[data-kind='dialogue'] .cinematic-portrait {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 13.2%;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-portrait-image {
+  width: 100%;
+  height: auto;
+  max-height: 33vh;
+  object-fit: contain;
+  object-position: bottom;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-portrait[data-mirrored='true'] .cinematic-portrait-image {
+  transform: scaleX(-1);
+}
+
+/* Equal slots, always inside the screen: no edge clipping. */
+.cinematic-panel[data-kind='dialogue'],
+.cinematic-panel[data-kind='dialogue'] .cinematic-portraits { box-sizing: border-box; }
+.cinematic-panel[data-kind='dialogue'] .cinematic-portraits {
+  display: grid;
+  grid-template-columns: repeat(var(--portrait-count, 7), minmax(0, 1fr));
+  gap: clamp(2px, .8vw, 12px);
+  width: 100%;
+  padding: 0 clamp(8px, 2vw, 24px);
+  justify-items: center;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-portrait {
+  width: 100%;
+  max-width: none;
+}
+.cinematic-panel[data-kind='dialogue'] .cinematic-portrait-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(150px, 31vh, 330px);
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* Every layer measures its border and padding inside its own box. */
+.cinematic-screen,
+.cinematic-screen *,
+.cinematic-screen *::before,
+.cinematic-screen *::after { box-sizing: border-box; }
+.cinematic-actions { flex-wrap: wrap; }

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { enterCurrentStage } from './mapNavigation.js';
+import { enterCurrentStage, leaveRunToTitle } from './mapNavigation.js';
 import { waitOutBattle, winTacticalBattle } from './tacticalPlay.js';
 
 test('fixture A full circuit: single canvas, committed route text, honest completion', async ({ page }) => {
@@ -105,7 +105,7 @@ test('stale controls from a replaced run and replaced screens cannot act', async
   await page.getByTestId('menu-start-app-a').click();
   await enterCurrentStage(page);
   const staleNode = await page.locator('[data-node-id="app-a.briefing"]').elementHandle();
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await page.getByTestId('menu-start-app-b').click();
   await page.getByTestId('save-overwrite-confirm').click();
   await enterCurrentStage(page);

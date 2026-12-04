@@ -21,7 +21,7 @@
   font-size: .92rem;
 }
 
-.dialogue-scene { display: grid; grid-template-columns: minmax(0, 1fr); }
+.dialogue-scene { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 /* Characters stand above the window, as in the first game; the speaker is lit, listeners dimmed. */
 .dialogue-stage {
   position: relative;
@@ -53,8 +53,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(4px, calc(2 * var(--game-vw, 1vw)), 28px);
-  padding: 0 8px;
+  gap: clamp(2px, calc(.5 * var(--game-vw, 1vw)), 8px);
+  padding: 0 4px;
   margin-bottom: -12px;
   min-width: 0;
   max-width: 100%;
@@ -97,7 +97,7 @@
 }
 /* Square slot shared by every character: the sheet frame is cropped by position, never resized. */
 .dialogue-portrait-sheet {
-  --portrait-size: min(clamp(148px, calc(26 * var(--game-vh, 1svh)), 280px), calc((100 * var(--game-vw, 1vw) - 3rem) / var(--cast-count, 3)));
+  --portrait-size: min(clamp(148px, calc(26 * var(--game-vh, 1svh)), 280px), calc((100 * var(--game-vw, 1vw) - 4rem) / var(--cast-count, 3)));
   width: var(--portrait-size);
   height: var(--portrait-size);
   background-repeat: no-repeat;
@@ -113,7 +113,7 @@
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.dialogue-line { color: #f4e7d2; font-size: clamp(1rem, calc(1.6 * var(--game-vw, 1vw)), 1.14rem); line-height: 1.5; overflow-wrap: anywhere; }
+.dialogue-line { color: #f4e7d2; font-size: clamp(1rem, calc(1.6 * var(--game-vw, 1vw)), 1.14rem); line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
 
 .dialogue-choice { display: grid; gap: 8px; }
 .dialogue-prompt { color: var(--ds2-muted); font-size: .95rem; }
@@ -172,4 +172,79 @@
     --portrait-size: min(clamp(88px, calc(20 * var(--game-vh, 1svh)), 148px), calc((100 * var(--game-vw, 1vw) - 1.5rem) / var(--cast-count, 3)));
   }
   .dialogue-option, .dialogue-next { padding: 10px; }
+}
+
+/* Prologue atmosphere: drifting spores/embers behind the cast. */
+.dialogue-motion-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dialogue-scene[data-reveal='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  pointer-events: none;
+  animation: dialogue-reveal .8s ease-out forwards;
+}
+@keyframes dialogue-reveal {
+  0% { opacity: 1; }
+  70% { opacity: .85; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Full-body prologue cast: walks in, then idles behind the portrait row. */
+.dialogue-scene[data-beat='action'] .dialogue-panel,
+.dialogue-scene[data-beat='action'] .dialogue-cast,
+.dialogue-scene[data-beat='action'] .dialogue-solo-portrait {
+  display: none;
+}
+.dialogue-body-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dialogue-action-skip {
+  position: absolute;
+  z-index: 6;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px 14px;
+  border: 2px solid #835767;
+  border-radius: 4px;
+  background: #281a30;
+  color: #f7e6c6;
+  cursor: pointer;
+}
+/* Long in-world terminal logs remain readable without pushing controls off-screen. */
+.dialogue-scene[data-system='true'] .dialogue-cast { display: none; }
+.dialogue-scene[data-system='true'] .dialogue-panel {
+  height: min(88%, 720px);
+  display: flex;
+  flex-direction: column;
+  border-color: #5865f2;
+}
+.dialogue-scene[data-system='true'] .dialogue-line-block { min-height: 0; overflow: auto; flex: 1; }
+.dialogue-scene[data-system='true'] .dialogue-line { font-family: ui-monospace, monospace; }
+
+/* A bodiless speaker (the DM) still gets a face instead of a voice-only panel. */
+.dialogue-solo-portrait {
+  position: absolute;
+  right: clamp(12px, 4vw, 72px);
+  bottom: clamp(120px, 17vh, 168px);
+  z-index: 1;
+  width: clamp(150px, 19vw, 270px);
+  aspect-ratio: 4 / 5;
+  background-repeat: no-repeat;
+  background-size: 400% 300%;
+  filter: drop-shadow(0 8px 14px #000000b0) drop-shadow(0 0 16px rgba(255, 214, 140, .28));
+  pointer-events: none;
 }

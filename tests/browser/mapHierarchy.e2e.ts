@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { leaveRunToTitle } from './mapNavigation.js';
 
 test('chapter terrain leads into only the current stage; entry/back never advance or save', async ({ page }, testInfo) => {
   await page.goto('/shell.html?fixtures=dev');
@@ -55,7 +56,7 @@ test('loaded and replaced runs reject detached map controls', async ({ page }) =
   const back = await page.getByTestId('map-back-overview').elementHandle();
   const read = () => page.evaluate(() => ({ ...localStorage }));
   const before = await read();
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await page.getByTestId('menu-load').click();
   await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
   await step!.evaluate((element) => (element as HTMLButtonElement).click());
@@ -64,7 +65,7 @@ test('loaded and replaced runs reject detached map controls', async ({ page }) =
   await expect(page.locator('canvas')).toHaveCount(0);
   await expect(page.locator('button[data-node-id]')).toHaveCount(0);
   await page.getByTestId('map-enter-stage').click();
-  await page.getByTestId('app-menu').click();
+  await leaveRunToTitle(page);
   await page.getByTestId('menu-start-app-rest').click();
   await page.getByTestId('save-overwrite-confirm').click();
   await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');

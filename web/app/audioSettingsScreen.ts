@@ -16,16 +16,24 @@ const labels: Readonly<Record<AudioBus, string>> = Object.freeze({
   effects: 'Effects',
 });
 
-export function openAudioSettingsScreen(root: HTMLElement, options: AudioSettingsScreenOptions): AppScreen {
+/** Modal mixer: it layers over the title menu or an active pause without unmounting either. */
+export function openAudioSettingsScreen(host: HTMLElement, options: AudioSettingsScreenOptions): AppScreen {
   const lifetime = new AbortController();
   let levels = options.levels;
-  const section = document.createElement('section');
-  section.className = 'app-menu app-audio-settings';
-  section.dataset.testid = 'audio-settings-screen';
-  const heading = document.createElement('h1');
+  const overlay = document.createElement('div');
+  overlay.className = 'app-modal-overlay';
+  const panel = document.createElement('section');
+  panel.className = 'app-audio-modal';
+  panel.dataset.testid = 'audio-settings-screen';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-modal', 'true');
+  panel.setAttribute('aria-labelledby', 'audio-title');
+
+  const heading = document.createElement('h2');
+  heading.id = 'audio-title';
   heading.textContent = 'Audio settings';
   const intro = document.createElement('p');
-  intro.className = 'app-menu-intro';
+  intro.className = 'app-audio-intro';
   intro.textContent = 'Independent buses: master scales music, ambience and effects.';
   const list = document.createElement('div');
   list.className = 'app-audio-levels';
@@ -64,12 +72,27 @@ export function openAudioSettingsScreen(root: HTMLElement, options: AudioSetting
 
   const back = document.createElement('button');
   back.type = 'button';
-  back.className = 'app-menu-fixture';
+  back.className = 'app-modal-close';
   back.textContent = 'Back';
   back.dataset.testid = 'audio-back';
-  back.addEventListener('click', () => options.onClose(), { signal: lifetime.signal });
 
-  section.append(heading, intro, list, back);
-  root.replaceChildren(section);
-  return { dispose() { lifetime.abort(); section.remove(); } };
+  const close = () => {
+    if (lifetime.signal.aborted) return;
+    lifetime.abort();
+    overlay.remove();
+    options.onClose();
+  };
+  back.addEventListener('click', close, { signal: lifetime.signal });
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) close();
+  }, { signal: lifetime.signal });
+  panel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { event.preventDefault(); close(); }
+  }, { signal: lifetime.signal });
+
+  panel.append(heading, intro, list, back);
+  overlay.append(panel);
+  host.append(overlay);
+  back.focus();
+  return { dispose() { lifetime.abort(); overlay.remove(); } };
 }

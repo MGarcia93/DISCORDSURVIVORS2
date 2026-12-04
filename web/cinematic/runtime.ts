@@ -1,4 +1,4 @@
-// Vendored verbatim from Discord Survivors 1 for the prologue cinematic; untyped only here.
+// Adapted from Discord Survivors 1: wider viewport and native, parallel-safe facing.
 // @ts-nocheck
 // Pure scene execution. No DOM, combat imports, storage, or wall-clock timers.
 const animations = new Set(['idle', 'walk', 'point', 'celebrate', 'kneel']);
@@ -7,7 +7,7 @@ const timedTypes = new Set(['move', 'camera', 'animate', 'wait', 'flash', 'fade'
 const own = (object, key) => Object.hasOwn(object ?? {}, key);
 // The viewport stays fixed; a scene may provide a larger world behind it.
 // Clamp the visible frame to that world, including during zoom interpolation.
-const STAGE_WIDTH = 1144;
+const STAGE_WIDTH = 1440;
 const STAGE_HEIGHT = 748;
 
 function clampCamera({ x, y, zoom }, { width, height }) {
@@ -106,6 +106,9 @@ export function validateScene(scene, { characters = {}, sounds = {}, actions = {
           }
           break;
         case 'move': resources.push(`actor:${step.actor}`); break;
+        case 'face':
+          requireValue(own(actors, step.actor) && [-1, 1].includes(step.facing), 'Invalid stage facing');
+          resources.push(`actor:${step.actor}`); break;
         case 'animate':
           requireValue(animations.has(step.animation), `Unknown animation: ${step.animation}`);
           resources.push(`actor:${step.actor}`); break;
@@ -185,7 +188,7 @@ export class ScenePlayer {
     this.fade = 0;
     const [width, height] = this.scene.stage?.size ?? [STAGE_WIDTH, STAGE_HEIGHT];
     this.stageSize = { width, height };
-    this.camera = { x: 572, y: 374, zoom: 1 };
+    this.camera = { x: 720, y: 374, zoom: 1 };
     this.actors = Object.fromEntries(Object.entries(scene.stage?.actors ?? {}).map(([id, actor]) => {
       const [x, y] = scene.stage.points[actor.at];
       return [id, {
@@ -252,6 +255,10 @@ export class ScenePlayer {
         skip() { for (const item of tasks) if (!item.done) item.task.skip(); },
         cancel() { for (const item of tasks) if (!item.done) item.task.cancel?.(); },
       };
+    }
+    if (step.type === 'face') {
+      this.actors[step.actor].facing = step.facing;
+      return { tick: () => true, skip() {} };
     }
     if (step.type === 'move') {
       const actor = this.actors[step.actor], from = { x: actor.x, y: actor.y };
@@ -396,7 +403,7 @@ export class ScenePlayer {
   _finish(status) {
     this.status = status;
     this.dialogue = null; this.splash = null; this.notice = null; this.flash = null; this.fade = 0;
-    this.camera = { x: 572, y: 374, zoom: 1 };
+    this.camera = { x: 720, y: 374, zoom: 1 };
     for (const actor of Object.values(this.actors)) actor.animation = 'idle';
     if (['completed', 'skipped'].includes(status)) {
       for (const effect of this.scene.effects ?? []) this.options.onEffect?.(effect);
