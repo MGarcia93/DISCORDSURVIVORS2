@@ -9,6 +9,7 @@ const entries: readonly AudioCatalogEntry[] = [
   { id: 'chapter-4-theme', file: '/assets/audio/music/chapter-4-theme.mp3', role: 'music', loop: true, gain: 0.8 },
   { id: 'boss-theme', file: '/assets/audio/music/boss-theme.mp3', role: 'music', loop: true, gain: 0.9 },
   { id: 'rest-theme', file: '/assets/audio/music/rest-theme.mp3', role: 'music', loop: true, gain: 0.75 },
+  { id: 'prologue-theme', file: '/assets/audio/music/prologue-theme.mp3', role: 'music', loop: true, gain: 0.85 },
   { id: 'amb-bird-a', file: '/assets/audio/ambience/amb-bird-a.mp3', role: 'ambience', loop: false, gain: 0.9 },
   { id: 'amb-bird-b', file: '/assets/audio/ambience/amb-bird-b.mp3', role: 'ambience', loop: false, gain: 0.9 },
   { id: 'amb-bird-c', file: '/assets/audio/ambience/amb-bird-c.mp3', role: 'ambience', loop: false, gain: 0.9 },

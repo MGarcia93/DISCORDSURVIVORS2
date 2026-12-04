@@ -14,6 +14,7 @@ Reproducción de música, ambiente y efectos con buses de volumen independientes
 | `chapter-4-theme` | music | Capítulo 4. |
 | `boss-theme` | music | Pasos de tipo `boss`. |
 | `rest-theme` | music | Pantalla de descanso. |
+| `prologue-theme` | music | Prólogo cinemático. |
 | `amb-bird-*`, `amb-cricket-*`, `amb-leaves-a` | ambience | Paleta del camino y la patrulla. |
 | `amb-drip-*` | ambience | Paleta de la cueva de Cragmaw. |
 | `sfx-swing`, `sfx-bow`, `sfx-spell`, `sfx-fist`, `sfx-bite`, `sfx-claw` | effect | Lanzamiento según el arma o la criatura. |
@@ -37,7 +38,7 @@ Los archivos viven en `web/assets/audio/{music,ambience,sfx}`. La música y los 
 | Historia | capítulo → `music`, etapa → `music` | Pista narrativa; la etapa puede sobrescribir la del capítulo. |
 | Catálogo | `web/audio/catalogData.ts` | ID → archivo, rol, loop y ganancia. |
 
-Los pasos de historia no llevan música: cambiar de pista en cada línea corta el tema. El combate usa `boss-theme` en pasos `boss` y `battle-theme` en el resto; el descanso usa `rest-theme`. Si un capítulo no declara `music`, `web/app/chapterMusic.ts` aporta el tema por ID.
+Los pasos de historia no llevan música: cambiar de pista en cada línea corta el tema. El combate usa `boss-theme` en pasos `boss` y `battle-theme` en el resto; el descanso usa `rest-theme`. El prólogo cinemático usa `prologue-theme` y al terminar vuelve al tema del capítulo. Si un capítulo no declara `music`, `web/app/chapterMusic.ts` aporta el tema por ID.
 
 ## Volumen
 

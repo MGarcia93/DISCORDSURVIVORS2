@@ -10,6 +10,7 @@ export const gameAudioIds = Object.freeze({
   battleMusic: 'battle-theme',
   bossMusic: 'boss-theme',
   restMusic: 'rest-theme',
+  prologueMusic: 'prologue-theme',
   ui: Object.freeze({
     confirm: 'ui-confirm',
     cancel: 'ui-cancel',
