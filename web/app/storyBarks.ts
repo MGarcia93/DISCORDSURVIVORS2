@@ -24,7 +24,8 @@ function toStoryEvent(fact: BattleFact, encounterId: string): StoryEvent | null 
   }
   if (fact.type === 'damage.applied') {
     return { type: 'damage.applied', encounterId, actorId: fact.sourceActorId ?? fact.actorId,
-      targetId: fact.actorId, amount: fact.amount };
+      targetId: fact.actorId, amount: fact.amount,
+      ...(fact.actorDefinitionId === undefined ? {} : { targetDefinitionId: fact.actorDefinitionId }) };
   }
   if (fact.type === 'actor.defeated') return { type: 'actor.defeated', encounterId, actorId: fact.actorId,
     ...(fact.sourceActorId === undefined ? {} : { sourceActorId: fact.sourceActorId }),

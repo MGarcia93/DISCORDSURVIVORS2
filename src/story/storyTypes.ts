@@ -13,7 +13,7 @@ export type StoryEvent =
       readonly tags: readonly string[]; readonly hit?: boolean; readonly critical?: boolean;
       readonly damage?: number; readonly healed?: number }
   | { readonly type: 'damage.applied'; readonly encounterId: string; readonly actorId: string;
-      readonly targetId: string; readonly amount: number; readonly damageType?: string }
+      readonly targetId: string; readonly amount: number; readonly damageType?: string; readonly targetDefinitionId?: string }
   | { readonly type: 'status.applied' | 'status.removed'; readonly encounterId: string;
       readonly actorId: string; readonly status: string; readonly sourceActorId?: string }
   | { readonly type: 'actor.defeated'; readonly encounterId: string; readonly actorId: string; readonly sourceActorId?: string;
