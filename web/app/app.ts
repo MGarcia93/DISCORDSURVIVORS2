@@ -883,7 +883,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.show(screen);
   }
   /** Play the authored follow-up text of a chosen option, then continue the activity. */
-  async function playOutcomeScene(active: ActiveRun, gen: number, scene: NarrativeScene,
+  async function playOutcomeScene(active: ActiveRun, gen: number, scene: NarrativeScene, docSceneId: string,
     continuation: () => void | Promise<void>): Promise<void> {
     const token = ++storySceneToken;
     const isCurrent = () => !disposed && run === active && gen === generation && token === storySceneToken;
@@ -893,6 +893,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMenuVisible(true);
     shell.show({ dispose() { loading.remove(); } });
     try {
+      const checks = storyChecks(active, docSceneId);
+      const optionEffects = (await active.fixture.loadOptionEffects?.(docSceneId, checks)) ?? {};
       const opened = active.player.open(scene, storyContextOf(active));
       if (!opened.ok) throw new Error(opened.message);
       if (!isCurrent()) return;
@@ -915,7 +917,39 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
           }
           return { ok: true, view: result.value };
         },
-        choose() { return { ok: false, message: 'No choice is bound in this scene' }; },
+        async choose(optionId) {
+          if (!isCurrent() || finished) return { ok: false, message: 'Story scene replaced' };
+          const narrative = session.prepareChoice(optionId);
+          if (!narrative.ok) return { ok: false, message: narrative.message };
+          const flags = { ...(narrative.value.proposal.flags ?? {}), ...(optionEffects[optionId] ?? {}) };
+          const view = active.campaign.view();
+          const dispatched = await active.bus.dispatch({ schemaVersion: 1,
+            id: `${active.fixture.id}-cmd-${++active.sequence}`, type: 'choice.resolve',
+            sessionId: `shell-${gen}`,
+            target: { owner: 'campaign', instanceId: view.instanceId, expectedRevision: view.revision },
+            payload: { choiceId: narrative.value.proposal.choiceId, optionId,
+              ...(Object.keys(flags).length > 0 ? { flags } : {}) } });
+          if (!dispatched.ok) return { ok: false, message: dispatched.message };
+          narrative.value.commit();
+          const next = session.view();
+          if (next.phase === 'finished') {
+            finished = true;
+            const nestedToken = storySceneToken;
+            const complete = async (outcome?: { readonly scene: NarrativeScene;
+              readonly effects: Readonly<Record<string, StoryScalar>>; readonly startsActivity: boolean }) => {
+              if (!isCurrent() || nestedToken !== storySceneToken) return;
+              active.pendingFlags = { ...active.pendingFlags, ...(outcome?.effects ?? {}) };
+              session.dispose();
+              if (dialogueSession === session) dialogueSession = null;
+              if (outcome) await playOutcomeScene(active, gen, outcome.scene, docSceneId, continuation);
+              else await continuation();
+            };
+            const load = active.fixture.loadChoiceOutcome;
+            if (load) void load(docSceneId, optionId, checks).then(complete).catch(() => void complete(undefined));
+            else void complete(undefined);
+          }
+          return { ok: true, view: next };
+        },
       });
       shell.show(screen);
     } catch (error) {
@@ -1014,7 +1048,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
               const after = combat && outcome && !outcome.startsActivity
                 ? () => finishEscaped(active)
                 : continuation;
-              if (outcome) await playOutcomeScene(active, gen, outcome.scene, after);
+              if (outcome) await playOutcomeScene(active, gen, outcome.scene, id, after);
               else await after();
             };
             const load = active.fixture.loadChoiceOutcome;

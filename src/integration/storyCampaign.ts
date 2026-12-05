@@ -265,6 +265,21 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
     const option = choices.flatMap((cue) => cue.options).find((entry) => entry.id === optionId);
     if (!option) return undefined;
     const blocks: string[] = [...option.blocks];
+    let nested: Extract<Cue, { type: 'choice' }> | undefined;
+    const collect = (cueIds: readonly string[] | undefined): void => {
+      for (const cueId of cueIds ?? []) {
+        const cue = document.cues.find((entry) => entry.id === cueId);
+        if (!cue) continue;
+        if (cue.type === 'scene') blocks.push(...cue.blocks);
+        else if (cue.type === 'check') {
+          const outcome = cue.outcomes[checkOutcomeIndex(cue, checks)] ?? cue.outcomes[0];
+          if (outcome) { blocks.push(...outcome.blocks); collect(outcome.sequence); }
+        } else if (cue.type === 'branch') {
+          collect(cue.thenSequence); collect(cue.elseSequence);
+        } else if (cue.type === 'choice' && !nested) nested = cue;
+      }
+    };
+    collect(option.sequence);
     const effects = optionEffectFlags(document, optionId, checks);
     const startsActivity = (cueIds: readonly string[] | undefined): boolean => (cueIds ?? []).some((cueId) => {
       const cue = document.cues.find((entry) => entry.id === cueId);
@@ -276,21 +291,22 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
       }
       return false;
     });
-    for (const cueId of option.sequence ?? []) {
-      const cue = document.cues.find((entry) => entry.id === cueId);
-      if (!cue) continue;
-      if (cue.type === 'scene') blocks.push(...cue.blocks);
-      else if (cue.type === 'check') {
-        const outcome = cue.outcomes[checkOutcomeIndex(cue, checks)] ?? cue.outcomes[0];
-        if (outcome) blocks.push(...outcome.blocks);
-      }
-    }
     const order = new Map(document.blocks.map((block, index) => [block.id, index]));
     const ordered = [...new Set(blocks)].sort((left, right) => (order.get(left) ?? 0) - (order.get(right) ?? 0));
     const lines = sceneLines(document, ordered);
-    if (lines.steps.length === 0) return undefined;
+    const steps: NarrativeStep[] = [...lines.steps];
+    const choice = nested;
+    if (choice) {
+      const options: NarrativeChoiceOption[] = choice.options.map((entry, index) => {
+        const last = index === choice.options.length - 1;
+        return last ? { id: entry.id, label: entry.label }
+          : { id: entry.id, label: entry.label, when: predicateOf(entry.when) ?? (() => true) };
+      });
+      steps.push({ kind: 'choice', id: choice.id, choiceId: choice.id, options });
+    }
+    if (steps.length === 0) return undefined;
     return { scene: { schemaVersion: 1, id: `${sceneId}.${optionId}.outcome`, title: document.title, oneShot: false,
-      cast: lines.cast.length > 0 ? lines.cast : [{ id: 'system', label: 'SISTEMA' }], steps: lines.steps },
+      cast: lines.cast.length > 0 ? lines.cast : [{ id: 'system', label: 'SISTEMA' }], steps },
       effects, startsActivity: startsActivity(option.sequence) };
   };
 }

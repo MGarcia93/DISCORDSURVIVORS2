@@ -72,3 +72,18 @@ test('c3.s2 after-combat scene presents the authored route choice', async () => 
   expect(ids).toContain('c3.s2.step7.option.thundertree');
   expect(ids).toContain('c3.s2.step7.option.wyvern-tor');
 });
+
+test('a successful check surfaces the authored nested choice', async () => {
+  let found = false;
+  for (let index = 0; index < 60 && !found; index += 1) {
+    const outcome = await storyCampaignFixture.loadChoiceOutcome!('c1.s3.step3.event',
+      'c1.s3.step3.option.negotiate', { seed: `nested-${index}` });
+    const choice = outcome?.scene.steps.find((step) => step.kind === 'choice');
+    if (choice?.kind === 'choice') {
+      expect(choice.choiceId).toBe('c1.s3.step3.choice.trade');
+      expect(choice.options.map((option) => option.id)).toContain('c1.s3.step3.option.accept');
+      found = true;
+    }
+  }
+  expect(found).toBe(true);
+});
