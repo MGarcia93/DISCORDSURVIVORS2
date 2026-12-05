@@ -828,7 +828,7 @@ const document = {
       },
       {
         "id": "c1.s2.step4.check.trap",
-        "type": "check",
+        "type": "check", "dc": 12,
         "sourceBlocks": [
           "c1.s2.step4.b0031",
           "c1.s2.step4.b0032",

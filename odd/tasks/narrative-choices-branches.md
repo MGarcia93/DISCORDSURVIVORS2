@@ -23,7 +23,8 @@ Objective: make the authored conditional lines and player choices actually appea
 - Evidence: 17 selected browser cases (dev dialogue choices, campaign saves, progression) and 111 files/909 unit tests pass; both typechecks, builds and `git diff --check` pass.
 
 ## Check execution and live context
-- The engine owns the check resolution: `src/combat/skillCheck.ts` (`resolveSkillCheck`, d20 + modifier vs DC) returns success/roll/total and knows no story or outcome. The story layer supplies the DC/modifier/seed and the authored outcome presentation. Provisional story config in `data/story/checks.json`: trap 12, step5/6 stealth 13, flat modifier +3. DCs are story config and may be tuned freely.
+- The engine owns the check resolution: `src/combat/skillCheck.ts` (`resolveSkillCheck`, d20 + modifier vs DC) returns success/roll/total and knows no story or outcome. The story layer supplies the DC/seed and the authored outcome presentation.
+- Each check's DC is authored inline on its own cue (`dc`) in the story document, with a value chosen for that scene; there is no cross-document DC table. The runtime reads `cue.dc`. `data/story/checks.json` was deleted. The party d20 modifier (+3) stays an engine-side default and is never part of the story DC.
 - The roll is seeded from the run instance plus scene id, so a reload cannot reroll the same check. The authored success/failure outcome blocks and their effects are selected from the result; the investigate trap branch now sets `cragmaw_trampa_resultado` correctly.
 - `createChoiceOutcomeLoader` reports `startsActivity`: true when the selected outcome's sequence includes an authored activity cue. The app uses that generic conditional: a combat step whose chosen outcome does not start an activity resolves as `escaped` (no encounter opened); an outcome that includes the activity opens the battle. No story flag name is read by the engine.
 - `buildStoryContext` (`web/app/storyContext.ts`) builds members/actors from the live party, reserves, HP and deaths, including the `jhony` alias; flags, results and consumed scenes come from the campaign run. It is used by prologue, dialogue, outcome and death scenes.
@@ -45,10 +46,11 @@ Objective: make the authored conditional lines and player choices actually appea
 - Campaign routes and encounter rules do not branch from flags/choices yet.
 - Effects in before/after combat scenes are collected but only applied when the activity result transition accepts them; a combat result does not yet carry them.
 - Unsupported effect commands (grantReward, exchangeInventory, selectRoute, recordChoice, etc.) remain explicit no-ops.
-- The stealth success now skips the encounter and resolves the step as `escaped`; the failure opens the battle. The authored check bindings remain `pending`; the runtime table overrides them by cue id.
-- The authored check bindings remain `pending` in the documents; the runtime check table overrides them by cue id.
+- The stealth success now skips the encounter and resolves the step as `escaped`; the failure opens the battle. Every check now carries its own authored `dc`; the legacy `binding: pending` remains inert authoring metadata.
+- All 40 authored checks carry an inline DC (3x12, 10x13, 18x14, 9x15). The removed `data/story/checks.json` table no longer exists.
 
 ## Log
+- L6 (2026-12-05): User correction: "porque todo tiene que ser generico no se que parte no entendes y quieres seguir acoplado" / "si se necesita algo que no pueda ser [generico], bueno, pero que sea por historia". The blanket 12/13 `data/story/checks.json` was rejected: values must be authored per check in the story, not in a cross-document generic table. Removed the table, added a required `dc` to the check cue contract, and authored a scene-specific DC on all 40 checks. `data/story/checks.json` deleted. 115 files/918 tests, both typechecks, both builds and `git diff --check` pass.
 - L1 (2026-12-05): User: "dale" to T14 after asking about all dialogues.
 - L2: Implemented branch lines with `when` and menu-style choice steps. Because the narrative contract requires a condition on every non-final option, unconditional menu entries use an always-true predicate; the final option stays the fallback.
 - L3: The choice catalog is generated into `src/story/storyIndex.ts` (revision `a9fc680a92d7dd97`) and used by the fixture and save validation.

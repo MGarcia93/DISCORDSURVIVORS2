@@ -4046,7 +4046,7 @@ const document = {
         { "id": "c2.s4.step5.persuade", "label": "Persuadirlo", "when": (context) => context.flags["c2.glasstaff.resultado"] === "capturado", "blocks": ["c2.s4.step5.b0029"], "next": { "kind": "pending", "issueId": "c2.s4.step5.i.persuade" }, "sequence": ["c2.s4.step5.persuadeCheck"] },
         { "id": "c2.s4.step5.intimidate", "label": "Intimidarlo", "when": (context) => context.flags["c2.glasstaff.resultado"] === "capturado", "blocks": ["c2.s4.step5.b0063", "c2.s4.step5.b0065", "c2.s4.step5.b0067", "c2.s4.step5.b0069", "c2.s4.step5.b0071", "c2.s4.step5.b0073", "c2.s4.step5.b0075", "c2.s4.step5.b0077"], "next": { "kind": "pending", "issueId": "c2.s4.step5.i.intimidate" }, "sequence": ["c2.s4.step5.intimidateTarget"] }
       ] },
-      { "id": "c2.s4.step5.persuadeCheck", "type": "check", "sourceBlocks": ["c2.s4.step5.b0029"], "skills": ["Persuasion"], "binding": { "status": "pending", "issueId": "c2.s4.step5.i.persuade" }, "outcomes": [
+      { "id": "c2.s4.step5.persuadeCheck", "type": "check", "dc": 13, "sourceBlocks": ["c2.s4.step5.b0029"], "skills": ["Persuasion"], "binding": { "status": "pending", "issueId": "c2.s4.step5.i.persuade" }, "outcomes": [
         { "id": "c2.s4.step5.persuadeOk", "blocks": ["c2.s4.step5.b0033", "c2.s4.step5.b0035", "c2.s4.step5.b0037", "c2.s4.step5.b0039", "c2.s4.step5.b0041", "c2.s4.step5.b0043", "c2.s4.step5.b0045", "c2.s4.step5.b0047"], "sequence": ["c2.s4.step5.flagIntel"] },
         { "id": "c2.s4.step5.persuadeFail", "blocks": ["c2.s4.step5.b0051", "c2.s4.step5.b0053", "c2.s4.step5.b0055", "c2.s4.step5.b0057"], "sequence": ["c2.s4.step5.flagNoIntel"] }
       ] },

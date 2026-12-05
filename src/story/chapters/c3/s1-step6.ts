@@ -3257,7 +3257,7 @@ const document = {
       },
       {
         "id": "c3.s1.step6.check.athletics",
-        "type": "check",
+        "type": "check", "dc": 13,
         "sourceBlocks": [
           "c3.s1.step6.b0026",
           "c3.s1.step6.b0027",
@@ -3467,7 +3467,7 @@ const document = {
       },
       {
         "id": "c3.s1.step6.check.religion",
-        "type": "check",
+        "type": "check", "dc": 12,
         "sourceBlocks": [
           "c3.s1.step6.b0108",
           "c3.s1.step6.b0109",
@@ -3759,7 +3759,7 @@ const document = {
       },
       {
         "id": "c3.s1.step6.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s1.step6.b0179",
           "c3.s1.step6.b0180",

@@ -1584,7 +1584,7 @@ const document = {
       },
       {
         "id": "c1.s3.step3.check.persuasion",
-        "type": "check",
+        "type": "check", "dc": 13,
         "sourceBlocks": [
           "c1.s3.step3.b0047",
           "c1.s3.step3.b0048",

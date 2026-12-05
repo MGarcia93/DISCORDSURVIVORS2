@@ -3129,7 +3129,7 @@ const document = {
       },
       {
         "id": "c4.s2.step4.mormesk-negotiation",
-        "type": "check",
+        "type": "check", "dc": 15,
         "skills": [
           "Persuasion"
         ],
@@ -3354,7 +3354,7 @@ const document = {
       },
       {
         "id": "c4.s2.step4.investigation",
-        "type": "check",
+        "type": "check", "dc": 15,
         "skills": [
           "Investigation"
         ],

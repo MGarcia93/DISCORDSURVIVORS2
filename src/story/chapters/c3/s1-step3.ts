@@ -2759,7 +2759,7 @@ const document = {
       },
       {
         "id": "c3.s1.step3.check.survival",
-        "type": "check",
+        "type": "check", "dc": 13,
         "sourceBlocks": [
           "c3.s1.step3.b0130",
           "c3.s1.step3.b0131",

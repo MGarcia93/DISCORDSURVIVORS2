@@ -4501,7 +4501,7 @@ const document = {
       },
       {
         "id": "c3.s1.step7.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s1.step7.b0062",
           "c3.s1.step7.b0063",
@@ -4586,7 +4586,7 @@ const document = {
       },
       {
         "id": "c3.s1.step7.check.deception",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s1.step7.b0099",
           "c3.s1.step7.b0100",
@@ -4667,7 +4667,7 @@ const document = {
       },
       {
         "id": "c3.s1.step7.check.solago-deception",
-        "type": "check",
+        "type": "check", "dc": 13,
         "sourceBlocks": [
           "c3.s1.step7.b0134",
           "c3.s1.step7.b0135",

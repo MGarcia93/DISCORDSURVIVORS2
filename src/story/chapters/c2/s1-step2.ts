@@ -1593,7 +1593,7 @@ const document = {
         { "id": "c2.s1.step2.lotNegotiate", "label": "Negociar un lote de provisiones", "blocks": ["c2.s1.step2.b0044", "c2.s1.step2.b0046"], "next": { "kind": "pending", "issueId": "c2.s1.step2.i.negotiation" }, "sequence": ["c2.s1.step2.negotiation"] },
         { "id": "c2.s1.step2.lotSkip", "label": "Comprar sin negociar o seguir a la taberna", "blocks": ["c2.s1.step2.b0062"], "next": { "kind": "block", "id": "c2.s1.step2.b0074" } }
       ] },
-      { "id": "c2.s1.step2.negotiation", "type": "check", "sourceBlocks": ["c2.s1.step2.b0046"], "skills": ["Persuasion"], "binding": { "status": "pending", "issueId": "c2.s1.step2.i.negotiation" }, "outcomes": [
+      { "id": "c2.s1.step2.negotiation", "type": "check", "dc": 13, "sourceBlocks": ["c2.s1.step2.b0046"], "skills": ["Persuasion"], "binding": { "status": "pending", "issueId": "c2.s1.step2.i.negotiation" }, "outcomes": [
         { "id": "c2.s1.step2.negotiationOk", "blocks": ["c2.s1.step2.b0050", "c2.s1.step2.b0052"], "sequence": ["c2.s1.step2.offer"] },
         { "id": "c2.s1.step2.negotiationFail", "blocks": ["c2.s1.step2.b0056", "c2.s1.step2.b0058"] }
       ] },

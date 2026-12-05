@@ -2721,7 +2721,7 @@ const document = {
       },
       {
         "id": "c4.s1.step5.chest-check",
-        "type": "check",
+        "type": "check", "dc": 15,
         "skills": [
           "Thieves tools"
         ],

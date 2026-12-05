@@ -6,7 +6,6 @@
 import type { CampaignDefinition, CampaignReferences, StepDefinition } from '../campaign/campaignDefinition.js';
 import type { Condition, Cue, StoryDocument } from '../story/storyDocument.js';
 import type { StoryEvent, StoryPredicate, StoryScalar } from '../story/storyTypes.js';
-import checksData from '../../data/story/checks.json' with { type: 'json' };
 import { createRandomState } from '../combat/random.js';
 import { resolveSkillCheck } from '../combat/skillCheck.js';
 import type { NarrativeChoiceOption, NarrativePredicate, NarrativeScene, NarrativeSpeaker, NarrativeStep } from '../narrative/narrativeScene.js';
@@ -133,20 +132,19 @@ export interface StoryCheckContext {
   readonly seed: string;
   readonly modifier?: number;
 }
-const checkTable = checksData as { readonly checks: Readonly<Record<string, number>>; readonly modifier: number };
+/** Party d20 modifier used when the runtime does not supply the rolling member's own bonus. */
+const DEFAULT_CHECK_MODIFIER = 3;
 function checkSeed(value: string): number {
   let hash = 5381;
   for (const character of value) hash = (((hash * 33) ^ character.charCodeAt(0)) >>> 0);
   return hash % 2147483647;
 }
 /** Deterministic per run/scene so a reload cannot reroll the same authored check. */
-function checkOutcomeIndex(id: string, context?: StoryCheckContext): number {
+function checkOutcomeIndex(cue: Extract<Cue, { type: 'check' }>, context?: StoryCheckContext): number {
   if (!context) return 0;
-  const dc = checkTable.checks[id];
-  if (dc === undefined) return 0;
-  const random = createRandomState(checkSeed(`${context.seed}:${id}`));
+  const random = createRandomState(checkSeed(`${context.seed}:${cue.id}`));
   if (!random.ok) return 0;
-  const resolved = resolveSkillCheck({ dc, modifier: context.modifier ?? checkTable.modifier, random: random.value });
+  const resolved = resolveSkillCheck({ dc: cue.dc, modifier: context.modifier ?? DEFAULT_CHECK_MODIFIER, random: random.value });
   return resolved.ok && resolved.value.success ? 0 : 1;
 }
 
@@ -166,7 +164,7 @@ function collectCueEffects(document: StoryDocument, cueId: string, checks: Story
   if (!cue) return;
   if (cue.type === 'effect') { collectSetFlag(cue, flags); return; }
   if (cue.type === 'check') {
-    const outcome = cue.outcomes[checkOutcomeIndex(cue.id, checks)] ?? cue.outcomes[0];
+    const outcome = cue.outcomes[checkOutcomeIndex(cue, checks)] ?? cue.outcomes[0];
     for (const nestedId of outcome?.sequence ?? []) collectCueEffects(document, nestedId, checks, flags);
   }
 }
@@ -267,7 +265,7 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
       if (!cue) return false;
       if (cue.type === 'activity') return true;
       if (cue.type === 'check') {
-        const outcome = cue.outcomes[checkOutcomeIndex(cue.id, checks)] ?? cue.outcomes[0];
+        const outcome = cue.outcomes[checkOutcomeIndex(cue, checks)] ?? cue.outcomes[0];
         return startsActivity(outcome?.sequence);
       }
       return false;
@@ -277,7 +275,7 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
       if (!cue) continue;
       if (cue.type === 'scene') blocks.push(...cue.blocks);
       else if (cue.type === 'check') {
-        const outcome = cue.outcomes[checkOutcomeIndex(cue.id, checks)] ?? cue.outcomes[0];
+        const outcome = cue.outcomes[checkOutcomeIndex(cue, checks)] ?? cue.outcomes[0];
         if (outcome) blocks.push(...outcome.blocks);
       }
     }
@@ -304,7 +302,7 @@ export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: re
     const collectCue = (cue: Cue, when?: NarrativePredicate): void => {
       if (cue.type === 'scene') pushBlocks(cue.blocks, when);
       else if (cue.type === 'check') {
-        const outcome = cue.outcomes[checkOutcomeIndex(cue.id, checks)] ?? cue.outcomes[0];
+        const outcome = cue.outcomes[checkOutcomeIndex(cue, checks)] ?? cue.outcomes[0];
         if (outcome) {
           pushBlocks(outcome.blocks, when);
           for (const cueId of outcome.sequence ?? []) {

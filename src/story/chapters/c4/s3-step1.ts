@@ -2669,7 +2669,7 @@ const document = {
       },
       {
         "id": "c4.s3.step1.rescue-check",
-        "type": "check",
+        "type": "check", "dc": 15,
         "skills": [
           "Thieves tools"
         ],

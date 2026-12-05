@@ -1685,7 +1685,7 @@ const document = {
       },
       {
         "id": "c3.s2.step4.check.deception",
-        "type": "check",
+        "type": "check", "dc": 15,
         "sourceBlocks": [
           "c3.s2.step4.b0071",
           "c3.s2.step4.b0072",
@@ -1717,7 +1717,7 @@ const document = {
       },
       {
         "id": "c3.s2.step4.check.bargain",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s2.step4.b0081",
           "c3.s2.step4.b0082",
@@ -1776,7 +1776,7 @@ const document = {
       },
       {
         "id": "c3.s2.step4.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s2.step4.b0077"
         ],

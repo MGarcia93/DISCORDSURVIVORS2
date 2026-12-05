@@ -3483,7 +3483,7 @@ const document = {
       },
       {
         "id": "c3.s1.step5.check.persuasion",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s1.step5.b0084",
           "c3.s1.step5.b0085",
@@ -3582,7 +3582,7 @@ const document = {
       },
       {
         "id": "c3.s1.step5.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s1.step5.b0141",
           "c3.s1.step5.b0142",

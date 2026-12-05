@@ -30,7 +30,7 @@ export type Cue = CueBase & (
   | { type: 'scene'; blocks: string[] }
   | { type: 'branch'; condition: Condition; thenBlocks: string[]; elseBlocks: string[]; thenSequence?: string[]; elseSequence?: string[] }
   | { type: 'choice'; options: (Outcome & { label: string; when?: Condition })[] }
-  | { type: 'check'; skills: string[]; binding: Binding; outcomes: Outcome[] }
+  | { type: 'check'; skills: string[]; binding: Binding; dc: number; outcomes: Outcome[] }
   | { type: 'activity'; activityType: 'combat' | 'boss' | 'rest' | 'shop' | 'exploration'; binding: Binding; outcomes?: Outcome[] }
   | { type: 'effect'; command: EffectCommand; parameters: Record<string, Scalar>; binding?: Binding }
   | { type: 'trigger'; event: StoryEvent['type']; condition?: Condition; blocks: string[];

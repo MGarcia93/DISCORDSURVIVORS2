@@ -1019,7 +1019,7 @@ const document = {
       },
       {
         "id": "c1.s2.step5.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 13,
         "sourceBlocks": [
           "c1.s2.step5.b0031",
           "c1.s2.step5.b0032",

@@ -1913,7 +1913,7 @@ const document = {
       },
       {
         "id": "c3.s2.step3.check.animal",
-        "type": "check",
+        "type": "check", "dc": 13,
         "sourceBlocks": [
           "c3.s2.step3.b0103",
           "c3.s2.step3.b0104",
@@ -2088,7 +2088,7 @@ const document = {
       },
       {
         "id": "c3.s2.step3.check.deception",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s2.step3.b0153"
         ],
@@ -2115,7 +2115,7 @@ const document = {
       },
       {
         "id": "c3.s2.step3.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s2.step3.b0154"
         ],

@@ -2088,7 +2088,7 @@ const document = {
       },
       {
         "id": "c3.s2.step7.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s2.step7.b0029",
           "c3.s2.step7.b0030",
@@ -2118,7 +2118,7 @@ const document = {
       },
       {
         "id": "c3.s2.step7.check.deception",
-        "type": "check",
+        "type": "check", "dc": 15,
         "sourceBlocks": [
           "c3.s2.step7.b0037",
           "c3.s2.step7.b0038",

@@ -3454,7 +3454,7 @@ const document = {
       },
       {
         "id": "c4.s2.step5.deception-check",
-        "type": "check",
+        "type": "check", "dc": 15,
         "skills": [
           "Deception"
         ],

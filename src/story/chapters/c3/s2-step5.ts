@@ -1765,7 +1765,7 @@ const document = {
       },
       {
         "id": "c3.s2.step5.check.negotiation",
-        "type": "check",
+        "type": "check", "dc": 15,
         "sourceBlocks": [
           "c3.s2.step5.b0039",
           "c3.s2.step5.b0040",
@@ -1820,7 +1820,7 @@ const document = {
       },
       {
         "id": "c3.s2.step5.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 15,
         "sourceBlocks": [
           "c3.s2.step5.b0084",
           "c3.s2.step5.b0085",

@@ -928,7 +928,7 @@ const document = {
       },
       {
         "id": "c1.s2.step6.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 13,
         "sourceBlocks": [
           "c1.s2.step6.b0027",
           "c1.s2.step6.b0028",

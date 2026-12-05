@@ -1827,11 +1827,11 @@ const document = {
         { "id": "c2.s4.step3.followTrail", "label": "Seguir el rastro", "blocks": ["c2.s4.step3.b0037", "c2.s4.step3.b0039"], "next": { "kind": "pending", "issueId": "c2.s4.step3.i.track" }, "sequence": ["c2.s4.step3.track"] },
         { "id": "c2.s4.step3.cutPath", "label": "Cortarle el camino", "blocks": ["c2.s4.step3.b0065", "c2.s4.step3.b0067", "c2.s4.step3.b0069", "c2.s4.step3.b0071", "c2.s4.step3.b0073"], "next": { "kind": "pending", "issueId": "c2.s4.step3.i.shortcut" }, "sequence": ["c2.s4.step3.shortcut"] }
       ] },
-      { "id": "c2.s4.step3.track", "type": "check", "sourceBlocks": ["c2.s4.step3.b0037"], "skills": ["Survival", "Investigation"], "binding": { "status": "pending", "issueId": "c2.s4.step3.i.track" }, "outcomes": [
+      { "id": "c2.s4.step3.track", "type": "check", "dc": 14, "sourceBlocks": ["c2.s4.step3.b0037"], "skills": ["Survival", "Investigation"], "binding": { "status": "pending", "issueId": "c2.s4.step3.i.track" }, "outcomes": [
         { "id": "c2.s4.step3.trackOk", "blocks": ["c2.s4.step3.b0043", "c2.s4.step3.b0045", "c2.s4.step3.b0047", "c2.s4.step3.b0049"], "sequence": ["c2.s4.step3.flagNear"] },
         { "id": "c2.s4.step3.trackFail", "blocks": ["c2.s4.step3.b0055", "c2.s4.step3.b0057", "c2.s4.step3.b0059", "c2.s4.step3.b0061"], "sequence": ["c2.s4.step3.flagFar"] }
       ] },
-      { "id": "c2.s4.step3.shortcut", "type": "check", "sourceBlocks": ["c2.s4.step3.b0073"], "skills": ["Perception", "Investigation"], "binding": { "status": "pending", "issueId": "c2.s4.step3.i.shortcut" }, "outcomes": [
+      { "id": "c2.s4.step3.shortcut", "type": "check", "dc": 14, "sourceBlocks": ["c2.s4.step3.b0073"], "skills": ["Perception", "Investigation"], "binding": { "status": "pending", "issueId": "c2.s4.step3.i.shortcut" }, "outcomes": [
         { "id": "c2.s4.step3.shortcutOk", "blocks": ["c2.s4.step3.b0079", "c2.s4.step3.b0081", "c2.s4.step3.b0083", "c2.s4.step3.b0085"], "sequence": ["c2.s4.step3.flagIntercepted"] },
         { "id": "c2.s4.step3.shortcutFail", "blocks": ["c2.s4.step3.b0091", "c2.s4.step3.b0093", "c2.s4.step3.b0095", "c2.s4.step3.b0097", "c2.s4.step3.b0099"], "sequence": ["c2.s4.step3.flagFar"] }
       ] },

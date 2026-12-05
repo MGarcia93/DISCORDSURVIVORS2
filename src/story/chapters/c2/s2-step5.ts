@@ -1394,7 +1394,7 @@ const document = {
         { "id": "c2.s2.step5.routeMain", "label": "Entrar directamente", "blocks": ["c2.s2.step5.b0099", "c2.s2.step5.b0101", "c2.s2.step5.b0103", "c2.s2.step5.b0105", "c2.s2.step5.b0107", "c2.s2.step5.b0109", "c2.s2.step5.b0111"], "next": { "kind": "block", "id": "c2.s2.step5.b0124" }, "sequence": ["c2.s2.step5.enterDirect"] }
       ] },
       { "id": "c2.s2.step5.explore", "type": "activity", "sourceBlocks": ["c2.s2.step5.b0033"], "activityType": "exploration", "binding": { "status": "pending", "issueId": "c2.s2.step5.i.exploration" }, "sequence": ["c2.s2.step5.search"], "outcomes": [{ "id": "c2.s2.step5.explored", "blocks": ["c2.s2.step5.b0047"], "next": { "kind": "block", "id": "c2.s2.step5.b0049" } }] },
-      { "id": "c2.s2.step5.search", "type": "check", "sourceBlocks": ["c2.s2.step5.b0053"], "skills": ["Investigation", "Perception"], "binding": { "status": "pending", "issueId": "c2.s2.step5.i.search" }, "outcomes": [
+      { "id": "c2.s2.step5.search", "type": "check", "dc": 14, "sourceBlocks": ["c2.s2.step5.b0053"], "skills": ["Investigation", "Perception"], "binding": { "status": "pending", "issueId": "c2.s2.step5.i.search" }, "outcomes": [
         { "id": "c2.s2.step5.searchOk", "blocks": ["c2.s2.step5.b0057", "c2.s2.step5.b0059", "c2.s2.step5.b0061", "c2.s2.step5.b0063", "c2.s2.step5.b0065", "c2.s2.step5.b0067", "c2.s2.step5.b0069", "c2.s2.step5.b0071"], "sequence": ["c2.s2.step5.flagHidden"] },
         { "id": "c2.s2.step5.searchFail", "blocks": ["c2.s2.step5.b0078", "c2.s2.step5.b0080", "c2.s2.step5.b0082", "c2.s2.step5.b0084", "c2.s2.step5.b0086", "c2.s2.step5.b0088", "c2.s2.step5.b0090"], "sequence": ["c2.s2.step5.flagMain"] }
       ] },

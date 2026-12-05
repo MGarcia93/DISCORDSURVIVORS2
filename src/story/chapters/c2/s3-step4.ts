@@ -3327,7 +3327,7 @@ const document = {
         { "id": "c2.s3.step4.negotiate", "label": "Negociar una ofrenda", "blocks": ["c2.s3.step4.b0215"], "next": { "kind": "pending", "issueId": "c2.s3.step4.i.negotiation" }, "sequence": ["c2.s3.step4.bargain"] },
         { "id": "c2.s3.step4.attack", "label": "Atacar al nothic", "blocks": ["c2.s3.step4.b0248", "c2.s3.step4.b0250", "c2.s3.step4.b0252"], "next": { "kind": "block", "id": "c2.s3.step4.b0258" }, "sequence": ["c2.s3.step4.combat"] }
       ] },
-      { "id": "c2.s3.step4.bargain", "type": "check", "sourceBlocks": ["c2.s3.step4.b0217"], "skills": ["Persuasion"], "binding": { "status": "pending", "issueId": "c2.s3.step4.i.negotiation" }, "outcomes": [
+      { "id": "c2.s3.step4.bargain", "type": "check", "dc": 13, "sourceBlocks": ["c2.s3.step4.b0217"], "skills": ["Persuasion"], "binding": { "status": "pending", "issueId": "c2.s3.step4.i.negotiation" }, "outcomes": [
         { "id": "c2.s3.step4.bargainOk", "blocks": ["c2.s3.step4.b0219", "c2.s3.step4.b0221", "c2.s3.step4.b0223", "c2.s3.step4.b0225", "c2.s3.step4.b0227", "c2.s3.step4.b0229", "c2.s3.step4.b0231", "c2.s3.step4.b0233", "c2.s3.step4.b0235"], "sequence": ["c2.s3.step4.flagNegotiated"] },
         { "id": "c2.s3.step4.bargainFail", "blocks": ["c2.s3.step4.b0240", "c2.s3.step4.b0242"], "sequence": ["c2.s3.step4.combat"] }
       ] },

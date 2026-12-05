@@ -182,9 +182,13 @@ export function validateStoryDocument(input: unknown): StoryValidation {
       } else if (raw.type === 'choice') {
         const row = object(raw, at, [...base, 'options'], common); outcomes(row.options, `${at}.options`, true, 2);
       } else if (raw.type === 'check') {
-        const row = object(raw, at, [...base, 'skills', 'binding', 'outcomes'], common);
+        const row = object(raw, at, [...base, 'skills', 'binding', 'dc', 'outcomes'], common);
         array(row.skills, `${at}.skills`, 1).forEach((s) => string(s, `${at}.skills`));
-        binding(row.binding, `${at}.binding`); outcomes(row.outcomes, `${at}.outcomes`, false, 2);
+        binding(row.binding, `${at}.binding`);
+        if (!Number.isInteger(row.dc) || (row.dc as number) < 1 || (row.dc as number) > 30) {
+          fail(`${at}.dc`, 'Expected an authored DC between 1 and 30');
+        }
+        outcomes(row.outcomes, `${at}.outcomes`, false, 2);
       } else if (raw.type === 'activity') {
         const row = object(raw, at, [...base, 'activityType', 'binding'], [...common, 'outcomes']);
         enumeration(row.activityType, ['combat', 'boss', 'rest', 'shop', 'exploration'], `${at}.activityType`);

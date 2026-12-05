@@ -2539,7 +2539,7 @@ const document = {
       },
       {
         "id": "c3.s2.step1.check.deception",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s2.step1.b0149",
           "c3.s2.step1.b0150",
@@ -2598,7 +2598,7 @@ const document = {
       },
       {
         "id": "c3.s2.step1.check.stealth",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s2.step1.b0183",
           "c3.s2.step1.b0184",
@@ -2627,7 +2627,7 @@ const document = {
       },
       {
         "id": "c3.s2.step1.check.climb",
-        "type": "check",
+        "type": "check", "dc": 14,
         "sourceBlocks": [
           "c3.s2.step1.b0187",
           "c3.s2.step1.b0188",

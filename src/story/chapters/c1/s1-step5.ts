@@ -2147,7 +2147,7 @@ const document = {
       },
       {
         "id": "c1.s1.step5.check.perception",
-        "type": "check",
+        "type": "check", "dc": 12,
         "sourceBlocks": [
           "c1.s1.step5.b0021",
           "c1.s1.step5.b0022",
