@@ -2190,10 +2190,7 @@ const document = {
           "c3.s3b.step1.b0116"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s3b.step1.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.negro']?.combatActorId && event.abilityId === 'bow-shot' && event.hit === false,
         "blocks": [
           "c3.s3b.step1.b0111",
           "c3.s3b.step1.b0112",
@@ -2218,10 +2215,7 @@ const document = {
           "c3.s3b.step1.b0124"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s3b.step1.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papafrita']?.combatActorId && event.abilityId === 'papafrita-berserk',
         "blocks": [
           "c3.s3b.step1.b0119",
           "c3.s3b.step1.b0120",
@@ -2270,10 +2264,7 @@ const document = {
           "c3.s3b.step1.b0138"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s3b.step1.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papasito']?.combatActorId && (event.abilityId?.startsWith('papasito-') ?? false),
         "blocks": [
           "c3.s3b.step1.b0133",
           "c3.s3b.step1.b0134",

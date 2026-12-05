@@ -1569,10 +1569,7 @@ const document = {
           "c3.s2.step6.b0064"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s2.step6.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId) && event.targetIds.some((id) => id === context.members['member.jhony']?.combatActorId),
         "blocks": [
           "c3.s2.step6.b0059",
           "c3.s2.step6.b0060",
@@ -1595,10 +1592,7 @@ const document = {
           "c3.s2.step6.b0070"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s2.step6.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.negro']?.combatActorId && event.hit === true && (event.damage ?? 0) > 0,
         "blocks": [
           "c3.s2.step6.b0067",
           "c3.s2.step6.b0068",
@@ -1653,10 +1647,7 @@ const document = {
           "c3.s2.step6.b0090"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s2.step6.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.solago']?.combatActorId && event.abilityId === 'solago-protection',
         "blocks": [
           "c3.s2.step6.b0081",
           "c3.s2.step6.b0082",

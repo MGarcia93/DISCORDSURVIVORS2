@@ -2822,10 +2822,7 @@ const document = {
           "c3.s1.step4.b0087"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.negro']?.combatActorId && event.abilityId === 'bow-shot' && event.hit === true,
         "blocks": [
           "c3.s1.step4.b0084",
           "c3.s1.step4.b0085",
@@ -2844,10 +2841,7 @@ const document = {
           "c3.s1.step4.b0091"
         ],
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'actor.defeated' && event.sourceActorId === context.members['member.jhony']?.combatActorId,
         "blocks": [
           "c3.s1.step4.b0090",
           "c3.s1.step4.b0091"
@@ -2866,10 +2860,7 @@ const document = {
           "c3.s1.step4.b0097"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papafrita']?.combatActorId && event.action === 'attack',
         "blocks": [
           "c3.s1.step4.b0094",
           "c3.s1.step4.b0095",
@@ -2890,10 +2881,7 @@ const document = {
           "c3.s1.step4.b0103"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.solago']?.combatActorId && event.abilityId === 'solago-protection',
         "blocks": [
           "c3.s1.step4.b0100",
           "c3.s1.step4.b0101",
@@ -2914,10 +2902,7 @@ const document = {
           "c3.s1.step4.b0109"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papasito']?.combatActorId && (event.abilityId?.startsWith('papasito-') ?? false),
         "blocks": [
           "c3.s1.step4.b0106",
           "c3.s1.step4.b0107",
@@ -2938,10 +2923,7 @@ const document = {
           "c3.s1.step4.b0115"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.warrior']?.combatActorId && event.abilityId === 'warrior-spores',
         "blocks": [
           "c3.s1.step4.b0112",
           "c3.s1.step4.b0113",
@@ -2966,10 +2948,7 @@ const document = {
           "c3.s1.step4.b0125"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.maxi']?.combatActorId && (event.abilityId === 'eldritch-blast' || (event.abilityId?.startsWith('maxi-') ?? false)),
         "blocks": [
           "c3.s1.step4.b0118",
           "c3.s1.step4.b0119",

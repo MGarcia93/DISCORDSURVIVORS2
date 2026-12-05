@@ -3492,10 +3492,7 @@ const document = {
           "c3.s1.step2.b0085"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId) && event.action === 'attack',
         "blocks": [
           "c3.s1.step2.b0080",
           "c3.s1.step2.b0081",
@@ -3518,10 +3515,7 @@ const document = {
           "c3.s1.step2.b0091"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.negro']?.combatActorId && event.abilityId === 'bow-shot' && event.hit === true,
         "blocks": [
           "c3.s1.step2.b0088",
           "c3.s1.step2.b0089",
@@ -3544,10 +3538,7 @@ const document = {
           "c3.s1.step2.b0099"
         ],
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'actor.defeated' && event.sourceActorId === context.members['member.jhony']?.combatActorId,
         "blocks": [
           "c3.s1.step2.b0094",
           "c3.s1.step2.b0095",
@@ -3570,10 +3561,7 @@ const document = {
           "c3.s1.step2.b0105"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papafrita']?.combatActorId && event.action === 'attack',
         "blocks": [
           "c3.s1.step2.b0102",
           "c3.s1.step2.b0103",
@@ -3594,10 +3582,7 @@ const document = {
           "c3.s1.step2.b0111"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.solago']?.combatActorId && event.abilityId === 'solago-protection',
         "blocks": [
           "c3.s1.step2.b0108",
           "c3.s1.step2.b0109",
@@ -3618,10 +3603,7 @@ const document = {
           "c3.s1.step2.b0117"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.warrior']?.combatActorId && event.abilityId === 'warrior-spores',
         "blocks": [
           "c3.s1.step2.b0114",
           "c3.s1.step2.b0115",
@@ -3644,10 +3626,7 @@ const document = {
           "c3.s1.step2.b0125"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papasito']?.combatActorId && (event.abilityId?.startsWith('papasito-') ?? false),
         "blocks": [
           "c3.s1.step2.b0120",
           "c3.s1.step2.b0121",
@@ -3676,10 +3655,7 @@ const document = {
           "c3.s1.step2.b0137"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.maxi']?.combatActorId && (event.abilityId === 'eldritch-blast' || (event.abilityId?.startsWith('maxi-') ?? false)),
         "blocks": [
           "c3.s1.step2.b0128",
           "c3.s1.step2.b0129",
