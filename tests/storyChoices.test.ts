@@ -87,3 +87,14 @@ test('a successful check surfaces the authored nested choice', async () => {
   }
   expect(found).toBe(true);
 });
+
+test('c3.s2.step3 surfaces the guards choice after the kennel', async () => {
+  const before = await storyCampaignFixture.loadScene!('c3.s2.step3.before');
+  const dogs = before.steps.find((step) => step.kind === 'choice');
+  expect(dogs?.kind === 'choice' && dogs.choiceId).toBe('c3.s2.step3.choice.dogs');
+  for (const option of ['c3.s2.step3.option.calm', 'c3.s2.step3.option.ignore']) {
+    const outcome = await storyCampaignFixture.loadChoiceOutcome!('c3.s2.step3.before', option, { seed: 'guards' });
+    const guards = outcome?.scene.steps.find((step) => step.kind === 'choice');
+    expect(guards?.kind === 'choice' && guards.choiceId).toBe('c3.s2.step3.choice.guards');
+  }
+});

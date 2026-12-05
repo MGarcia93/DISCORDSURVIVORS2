@@ -1888,6 +1888,7 @@ const document = {
             "id": "c3.s2.step3.option.ignore",
             "label": "Ignorar la habitación",
             "blocks": [],
+            "sequence": ["c3.s2.step3.scene.guards", "c3.s2.step3.choice.guards"],
             "next": {
               "kind": "block",
               "id": "c3.s2.step3.b0116"
@@ -1937,13 +1938,15 @@ const document = {
         "outcomes": [
           {
             "id": "c3.s2.step3.outcome.success",
-            "blocks": []
+            "blocks": [],
+            "sequence": ["c3.s2.step3.scene.guards", "c3.s2.step3.choice.guards"]
           },
           {
             "id": "c3.s2.step3.outcome.failure",
             "blocks": [
               "c3.s2.step3.b0112"
-            ]
+            ],
+            "sequence": ["c3.s2.step3.scene.guards", "c3.s2.step3.choice.guards"]
           }
         ]
       },
@@ -2311,9 +2314,7 @@ const document = {
       "c3.s2.step3.scene.corridor",
       "c3.s2.step3.scene.dining",
       "c3.s2.step3.scene.kennel",
-      "c3.s2.step3.choice.dogs",
-      "c3.s2.step3.scene.guards",
-      "c3.s2.step3.choice.guards"
+      "c3.s2.step3.choice.dogs"
     ]
   } satisfies StoryDocument;
 
