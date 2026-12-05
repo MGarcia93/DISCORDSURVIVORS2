@@ -1,6 +1,7 @@
 import data from '../../data/prototype/console.json';
 import heroCatalog from '../../data/combat/heroes.json';
-import type { StoryScalar } from '../../src/story/storyTypes.js';
+import type { StoryContext, StoryScalar } from '../../src/story/storyTypes.js';
+import { buildStoryContext } from './storyContext.js';
 import type { NarrativeScene } from '../../src/narrative/narrativeScene.js';
 import { awardEncounter, encounterXp, HERO_SOURCES, initialProgression, normalizeProgression, progressionContent } from '../../src/progression/progression.js';
 import type { ProgressionReward, ProgressionState } from '../../src/progression/progression.js';
@@ -675,7 +676,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       scene: Parameters<typeof createNarrativeSession>[0],
       done: (result: 'completed' | 'skipped' | 'failed') => void,
     ): { readonly dispose: () => void } => {
-      const opened = createNarrativeSession(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
+      const opened = createNarrativeSession(scene, storyContextOf(active));
       if (!opened.ok) { done('failed'); return { dispose() {} }; }
       const session = opened.value;
       let finished = false;
@@ -761,7 +762,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.content.replaceChildren(loading);
     shell.show({ dispose() { loading.remove(); } });
     void openDeathScene({ binding, deaths, player: active.player,
-      context: { ...active.fixture.context, flags: active.campaign.view().flags }, isCurrent }).then((opened) => {
+      context: storyContextOf(active), isCurrent }).then((opened) => {
       if (!isCurrent()) return;
       if (!opened) { continuation(); return; }
       if (!opened.ok) {
@@ -793,19 +794,31 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     });
     return true;
   }
-  async function finishEvent(active: ActiveRun): Promise<string | null> {
+  async function resolveActivity(active: ActiveRun, method: 'completed' | 'escaped',
+    flags: Readonly<Record<string, StoryScalar>>): Promise<string | null> {
     const view = active.campaign.view();
     if (!view.activeActivity) return 'No active activity';
-    const flags = active.pendingFlags;
-    active.pendingFlags = {};
     const result = await active.bus.dispatch({ schemaVersion: 1, id: `${active.fixture.id}-cmd-${++active.sequence}`,
       type: 'activity.resolve', sessionId: `shell-${active.generation}`,
       target: { owner: 'campaign', instanceId: view.instanceId, expectedRevision: view.revision },
-      payload: { activityInstanceId: view.activeActivity.id, method: 'completed',
+      payload: { activityInstanceId: view.activeActivity.id, method,
         ...(Object.keys(flags).length > 0 ? { flags } : {}) } });
     if (!result.ok) return result.message;
     autosave(active);
     return null;
+  }
+  async function finishEvent(active: ActiveRun): Promise<string | null> {
+    const flags = active.pendingFlags;
+    active.pendingFlags = {};
+    return resolveActivity(active, 'completed', flags);
+  }
+  /** A successful authored check that did not route into the encounter resolves the step as escaped. */
+  async function finishEscaped(active: ActiveRun): Promise<void> {
+    const flags = active.pendingFlags;
+    active.pendingFlags = {};
+    const rejection = await resolveActivity(active, 'escaped', flags);
+    if (rejection) shell.setMessage(rejection);
+    showMap();
   }
   async function leaveDialogue(active: ActiveRun): Promise<void> {
     dialogueSession?.dispose();
@@ -823,7 +836,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     }
     const scene = active.fixture.scenes[activity.definitionId];
     if (!scene) { shell.setMessage(`Unresolved dialogue scene: ${activity.definitionId}`); return; }
-    const opened = active.player.open(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
+    const opened = active.player.open(scene, storyContextOf(active));
     if (!opened.ok) { shell.setMessage(opened.message); return; }
     dialogueSession = opened.value;
     shell.setMenuVisible(false);
@@ -868,7 +881,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMenuVisible(true);
     shell.show({ dispose() { loading.remove(); } });
     try {
-      const opened = active.player.open(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
+      const opened = active.player.open(scene, storyContextOf(active));
       if (!opened.ok) throw new Error(opened.message);
       if (!isCurrent()) return;
       const session = opened.value;
@@ -900,6 +913,23 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     }
   }
 
+  /** Deterministic per run/scene so a reload cannot reroll an authored check. */
+  function storyChecks(active: ActiveRun, sceneId: string): { readonly seed: string } {
+    return { seed: `${active.campaign.view().instanceId}:${sceneId}` };
+  }
+
+  /** Narrative context derived from the live run: party, reserves, HP/deaths, flags and consumption. */
+  function storyContextOf(active: ActiveRun): StoryContext {
+    return buildStoryContext({
+      base: active.fixture.context,
+      view: active.campaign.view(),
+      party: active.party,
+      resources: active.controller.resources(),
+      reserves: active.reserves,
+      consumed: active.player.consumedScenes(),
+    });
+  }
+
   async function playStoryScene(active: ActiveRun, gen: number, id: string,
     continuation: () => void | Promise<void>): Promise<void> {
     const token = ++storySceneToken;
@@ -910,17 +940,18 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMenuVisible(true);
     shell.show({ dispose() { loading.remove(); } });
     try {
-      const scene = await active.fixture.loadScene!(id);
+      const checks = storyChecks(active, id);
+      const scene = await active.fixture.loadScene!(id, checks);
       if (!isCurrent()) return;
       const music = sceneMusic(active, id);
       if (music) audio.setMusic(music);
       if (scene.id !== id || scene.oneShot) {
         throw new Error('Authored stage scene must match its presentation binding');
       }
-      const sceneEffects = (await active.fixture.loadSceneEffects?.(id)) ?? {};
-      const optionEffects = (await active.fixture.loadOptionEffects?.(id)) ?? {};
+      const sceneEffects = (await active.fixture.loadSceneEffects?.(id, checks)) ?? {};
+      const optionEffects = (await active.fixture.loadOptionEffects?.(id, checks)) ?? {};
       dialogueSession?.dispose();
-      const opened = active.player.open(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
+      const opened = active.player.open(scene, storyContextOf(active));
       if (!opened.ok) throw new Error(opened.message);
       const session = opened.value;
       dialogueSession = session;
@@ -960,16 +991,22 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
           if (next.phase === 'finished') {
             finished = true;
             const token = storySceneToken;
-            const complete = async (outcome?: { readonly scene: NarrativeScene; readonly effects: Readonly<Record<string, StoryScalar>> }) => {
+            const complete = async (outcome?: { readonly scene: NarrativeScene;
+              readonly effects: Readonly<Record<string, StoryScalar>>; readonly startsActivity: boolean }) => {
               if (!isCurrent() || token !== storySceneToken) return;
               active.pendingFlags = { ...sceneEffects, ...(outcome?.effects ?? {}) };
               session.dispose();
               if (dialogueSession === session) dialogueSession = null;
-              if (outcome) await playOutcomeScene(active, gen, outcome.scene, continuation);
-              else await continuation();
+              const activity = active.campaign.view().activeActivity;
+              const combat = !!activity && (activity.kind === 'combat' || activity.kind === 'boss');
+              const after = combat && outcome && !outcome.startsActivity
+                ? () => finishEscaped(active)
+                : continuation;
+              if (outcome) await playOutcomeScene(active, gen, outcome.scene, after);
+              else await after();
             };
             const load = active.fixture.loadChoiceOutcome;
-            if (load) void load(id, optionId).then(complete).catch(() => void complete(undefined));
+            if (load) void load(id, optionId, checks).then(complete).catch(() => void complete(undefined));
             else void complete(undefined);
           }
           return { ok: true, view: next };

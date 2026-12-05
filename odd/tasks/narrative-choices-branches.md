@@ -22,6 +22,13 @@ Objective: make the authored conditional lines and player choices actually appea
 - The dialogue presenter callbacks are async-capable (`advance`/`choose` may return a promise); the click and skip flows await the queue.
 - Evidence: 17 selected browser cases (dev dialogue choices, campaign saves, progression) and 111 files/909 unit tests pass; both typechecks, builds and `git diff --check` pass.
 
+## Check execution and live context
+- The engine owns the check resolution: `src/combat/skillCheck.ts` (`resolveSkillCheck`, d20 + modifier vs DC) returns success/roll/total and knows no story or outcome. The story layer supplies the DC/modifier/seed and the authored outcome presentation. Provisional story config in `data/story/checks.json`: trap 12, step5/6 stealth 13, flat modifier +3. DCs are story config and may be tuned freely.
+- The roll is seeded from the run instance plus scene id, so a reload cannot reroll the same check. The authored success/failure outcome blocks and their effects are selected from the result; the investigate trap branch now sets `cragmaw_trampa_resultado` correctly.
+- `createChoiceOutcomeLoader` reports `startsActivity`: true when the selected outcome's sequence includes an authored activity cue. The app uses that generic conditional: a combat step whose chosen outcome does not start an activity resolves as `escaped` (no encounter opened); an outcome that includes the activity opens the battle. No story flag name is read by the engine.
+- `buildStoryContext` (`web/app/storyContext.ts`) builds members/actors from the live party, reserves, HP and deaths, including the `jhony` alias; flags, results and consumed scenes come from the campaign run. It is used by prologue, dialogue, outcome and death scenes.
+- Evidence: `tests/skillCheck.test.ts` covers the engine, `tests/storyChecks.test.ts` proves both outcomes occur and the same seed is deterministic, and `tests/storyContext.test.ts` proves members/actors come from the saved run. 114 files/915 tests, typechecks, builds and `git diff --check` pass.
+
 ## Battle dialogue facts
 - Combat already uses the dispatcher: `combat.act` → encounter controller commits `combat.transition` facts → dispatcher publishes → the app's subscription feeds `createBattleDialogue` and the overlay. A miss (`action.resolved` with `hit:false`) or an escape (`encounter.completed`/`activity.completed` with `escaped`) is available as a fact today.
 - The missing piece is the story trigger listener: authored `trigger` cues are not loaded/evaluated, and their Stage 2 conditions are `op: pending`. Without a resolved condition there is nothing to fire. Setting a flag from a battle fact would be another listener on the same stream, subject to the same authoring gaps.
@@ -32,6 +39,8 @@ Objective: make the authored conditional lines and player choices actually appea
 - Campaign routes and encounter rules do not branch from flags/choices yet.
 - Effects in before/after combat scenes are collected but only applied when the activity result transition accepts them; a combat result does not yet carry them.
 - Unsupported effect commands (grantReward, exchangeInventory, selectRoute, recordChoice, etc.) remain explicit no-ops.
+- The stealth success now skips the encounter and resolves the step as `escaped`; the failure opens the battle. The authored check bindings remain `pending`; the runtime table overrides them by cue id.
+- The authored check bindings remain `pending` in the documents; the runtime check table overrides them by cue id.
 
 ## Log
 - L1 (2026-12-05): User: "dale" to T14 after asking about all dialogues.

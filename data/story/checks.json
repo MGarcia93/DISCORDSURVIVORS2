@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "modifier": 3,
+  "checks": {
+    "c1.s2.step4.check.trap": 12,
+    "c1.s2.step5.check.stealth": 13,
+    "c1.s2.step6.check.stealth": 13
+  }
+}

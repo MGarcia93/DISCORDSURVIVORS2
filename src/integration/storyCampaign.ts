@@ -6,6 +6,9 @@
 import type { CampaignDefinition, CampaignReferences, StepDefinition } from '../campaign/campaignDefinition.js';
 import type { Condition, Cue, StoryDocument } from '../story/storyDocument.js';
 import type { StoryScalar } from '../story/storyTypes.js';
+import checksData from '../../data/story/checks.json' with { type: 'json' };
+import { createRandomState } from '../combat/random.js';
+import { resolveSkillCheck } from '../combat/skillCheck.js';
 import type { NarrativeChoiceOption, NarrativePredicate, NarrativeScene, NarrativeSpeaker, NarrativeStep } from '../narrative/narrativeScene.js';
 
 export type StoryActivityType = 'combat' | 'boss' | 'rest' | 'shop' | 'exploration';
@@ -126,6 +129,27 @@ export class EmptyAuthoredScene extends Error {
 }
 
 /** Follow-up presentation for a chosen option: its authored blocks and scene/check sequence. */
+export interface StoryCheckContext {
+  readonly seed: string;
+  readonly modifier?: number;
+}
+const checkTable = checksData as { readonly checks: Readonly<Record<string, number>>; readonly modifier: number };
+function checkSeed(value: string): number {
+  let hash = 5381;
+  for (const character of value) hash = (((hash * 33) ^ character.charCodeAt(0)) >>> 0);
+  return hash % 2147483647;
+}
+/** Deterministic per run/scene so a reload cannot reroll the same authored check. */
+function checkOutcomeIndex(id: string, context?: StoryCheckContext): number {
+  if (!context) return 0;
+  const dc = checkTable.checks[id];
+  if (dc === undefined) return 0;
+  const random = createRandomState(checkSeed(`${context.seed}:${id}`));
+  if (!random.ok) return 0;
+  const resolved = resolveSkillCheck({ dc, modifier: context.modifier ?? checkTable.modifier, random: random.value });
+  return resolved.ok && resolved.value.success ? 0 : 1;
+}
+
 function collectSetFlag(cue: Cue | undefined, into: Record<string, StoryScalar>): void {
   if (!cue || cue.type !== 'effect' || cue.command !== 'setFlag') return;
   const key = cue.parameters.key;
@@ -136,30 +160,38 @@ function collectSetFlag(cue: Cue | undefined, into: Record<string, StoryScalar>)
   into[key] = value;
 }
 
-function optionEffectFlags(document: StoryDocument, optionId: string): Record<string, StoryScalar> {
+function collectCueEffects(document: StoryDocument, cueId: string, checks: StoryCheckContext | undefined,
+  flags: Record<string, StoryScalar>): void {
+  const cue = document.cues.find((entry) => entry.id === cueId);
+  if (!cue) return;
+  if (cue.type === 'effect') { collectSetFlag(cue, flags); return; }
+  if (cue.type === 'check') {
+    const outcome = cue.outcomes[checkOutcomeIndex(cue.id, checks)] ?? cue.outcomes[0];
+    for (const nestedId of outcome?.sequence ?? []) collectCueEffects(document, nestedId, checks, flags);
+  }
+}
+function optionEffectFlags(document: StoryDocument, optionId: string,
+  checks?: StoryCheckContext): Record<string, StoryScalar> {
   const flags: Record<string, StoryScalar> = {};
   const choice = document.cues.find((cue) => cue.type === 'choice');
   const option = choice?.options.find((entry) => entry.id === optionId);
-  for (const cueId of option?.sequence ?? []) {
-    collectSetFlag(document.cues.find((entry) => entry.id === cueId), flags);
-  }
+  for (const cueId of option?.sequence ?? []) collectCueEffects(document, cueId, checks, flags);
   return flags;
 }
 
 /** Unconditional scene effects plus the option's sequence effects; branch-scoped effects stay explicit. */
-function sceneEffectFlags(document: StoryDocument, suffix: string): Record<string, StoryScalar> {
+function sceneEffectFlags(document: StoryDocument, suffix: string,
+  checks?: StoryCheckContext): Record<string, StoryScalar> {
   const flags: Record<string, StoryScalar> = {};
   const activity = document.cues.find((cue) => cue.type === 'activity');
   if (suffix !== 'after') {
     for (const cueId of document.entry ?? []) {
       if (activity && cueId === activity.id) continue;
-      collectSetFlag(document.cues.find((entry) => entry.id === cueId), flags);
+      collectCueEffects(document, cueId, checks, flags);
     }
   }
   if (suffix !== 'before' && activity) {
-    for (const cueId of activity.outcomes?.[0]?.sequence ?? []) {
-      collectSetFlag(document.cues.find((entry) => entry.id === cueId), flags);
-    }
+    for (const cueId of activity.outcomes?.[0]?.sequence ?? []) collectCueEffects(document, cueId, checks, flags);
   }
   return flags;
 }
@@ -167,35 +199,46 @@ function sceneEffectFlags(document: StoryDocument, suffix: string): Record<strin
 /** Story-owned effect readers; the scene contract stays presentation-only. */
 export function createStoryEffectLoader(catalog: StoryCatalogLoader) {
   return {
-    async scene(sceneId: string): Promise<Record<string, StoryScalar>> {
+    async scene(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, StoryScalar>> {
       return sceneEffectFlags(await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.'))),
-        sceneId.slice(sceneId.lastIndexOf('.') + 1));
+        sceneId.slice(sceneId.lastIndexOf('.') + 1), checks);
     },
-    async options(sceneId: string): Promise<Record<string, Record<string, StoryScalar>>> {
+    async options(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, Record<string, StoryScalar>>> {
       const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));
       const choice = document.cues.find((cue) => cue.type === 'choice');
       return Object.fromEntries((choice?.options ?? []).map((option) =>
-        [option.id, optionEffectFlags(document, option.id)] as const));
+        [option.id, optionEffectFlags(document, option.id, checks)] as const));
     },
   };
 }
 
 /** Follow-up presentation for a chosen option plus its authored effect payload. */
 export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
-  return async function loadOutcome(sceneId: string, optionId: string):
-  Promise<{ readonly scene: NarrativeScene; readonly effects: Record<string, StoryScalar> } | undefined> {
+  return async function loadOutcome(sceneId: string, optionId: string, checks?: StoryCheckContext):
+  Promise<{ readonly scene: NarrativeScene; readonly effects: Record<string, StoryScalar>;
+    readonly startsActivity: boolean } | undefined> {
     const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));
     const choice = document.cues.find((cue) => cue.type === 'choice');
     const option = choice?.options.find((entry) => entry.id === optionId);
     if (!option) return undefined;
     const blocks: string[] = [...option.blocks];
-    const effects = optionEffectFlags(document, optionId);
+    const effects = optionEffectFlags(document, optionId, checks);
+    const startsActivity = (cueIds: readonly string[] | undefined): boolean => (cueIds ?? []).some((cueId) => {
+      const cue = document.cues.find((entry) => entry.id === cueId);
+      if (!cue) return false;
+      if (cue.type === 'activity') return true;
+      if (cue.type === 'check') {
+        const outcome = cue.outcomes[checkOutcomeIndex(cue.id, checks)] ?? cue.outcomes[0];
+        return startsActivity(outcome?.sequence);
+      }
+      return false;
+    });
     for (const cueId of option.sequence ?? []) {
       const cue = document.cues.find((entry) => entry.id === cueId);
       if (!cue) continue;
       if (cue.type === 'scene') blocks.push(...cue.blocks);
       else if (cue.type === 'check') {
-        const outcome = cue.outcomes[0];
+        const outcome = cue.outcomes[checkOutcomeIndex(cue.id, checks)] ?? cue.outcomes[0];
         if (outcome) blocks.push(...outcome.blocks);
       }
     }
@@ -204,12 +247,13 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
     const lines = sceneLines(document, ordered);
     if (lines.steps.length === 0) return undefined;
     return { scene: { schemaVersion: 1, id: `${sceneId}.${optionId}.outcome`, title: document.title, oneShot: false,
-      cast: lines.cast.length > 0 ? lines.cast : [{ id: 'system', label: 'SISTEMA' }], steps: lines.steps }, effects };
+      cast: lines.cast.length > 0 ? lines.cast : [{ id: 'system', label: 'SISTEMA' }], steps: lines.steps },
+      effects, startsActivity: startsActivity(option.sequence) };
   };
 }
 
 export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: readonly string[]) {
-  return async function loadScene(id: string): Promise<NarrativeScene> {
+  return async function loadScene(id: string, checks?: StoryCheckContext): Promise<NarrativeScene> {
     if (!sceneIds.includes(id)) throw new Error(`Unbound story scene: ${id}`);
     const suffix = id.slice(id.lastIndexOf('.') + 1);
     const document = await catalog.load(id.slice(0, id.lastIndexOf('.')));
@@ -220,7 +264,16 @@ export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: re
     };
     const collectCue = (cue: Cue, when?: NarrativePredicate): void => {
       if (cue.type === 'scene') pushBlocks(cue.blocks, when);
-      else if (cue.type === 'check') { const outcome = cue.outcomes[0]; if (outcome) pushBlocks(outcome.blocks, when); }
+      else if (cue.type === 'check') {
+        const outcome = cue.outcomes[checkOutcomeIndex(cue.id, checks)] ?? cue.outcomes[0];
+        if (outcome) {
+          pushBlocks(outcome.blocks, when);
+          for (const cueId of outcome.sequence ?? []) {
+            const nested = document.cues.find((entry) => entry.id === cueId);
+            if (nested) collectCue(nested, when);
+          }
+        }
+      }
       else if (cue.type === 'branch') {
         const condition = predicateOf(cue.condition);
         if (condition) {

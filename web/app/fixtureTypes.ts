@@ -2,6 +2,7 @@ import type { TacticalBattleSetup } from '../../src/integration/tacticalCampaign
 import type { TacticalAiProfile } from '../../src/combat/planEnemyTurn.js';
 import type { NarrativeScene } from '../../src/narrative/narrativeScene.js';
 import type { StoryContext, StoryScalar } from '../../src/story/storyTypes.js';
+import type { StoryCheckContext } from '../../src/integration/storyCampaign.js';
 import type { DeathSceneBinding } from '../../src/narrative/deathScene.js';
 import type { BattleDialogueRule } from '../../src/narrative/battleDialogue.js';
 import type { CampaignDefinition, CampaignReferences } from '../../src/campaign/campaignDefinition.js';
@@ -28,14 +29,15 @@ export interface AppFixture {
   readonly battleDialogue?: readonly BattleDialogueRule[];
   readonly firstDeath?: DeathSceneBinding;
   readonly sceneIds?: readonly string[];
-  readonly loadScene?: (id: string) => Promise<NarrativeScene>;
+  readonly loadScene?: (id: string, checks?: StoryCheckContext) => Promise<NarrativeScene>;
   /** Story-owned effect readers; the scene contract stays presentation-only. */
-  readonly loadSceneEffects?: (sceneId: string) => Promise<Readonly<Record<string, StoryScalar>>>;
-  readonly loadOptionEffects?: (sceneId: string) =>
+  readonly loadSceneEffects?: (sceneId: string, checks?: StoryCheckContext) => Promise<Readonly<Record<string, StoryScalar>>>;
+  readonly loadOptionEffects?: (sceneId: string, checks?: StoryCheckContext) =>
     Promise<Readonly<Record<string, Readonly<Record<string, StoryScalar>>>>>;
   /** Follow-up scene for a chosen option, built from its authored blocks/sequence. */
-  readonly loadChoiceOutcome?: (sceneId: string, optionId: string) =>
-    Promise<{ readonly scene: NarrativeScene; readonly effects: Readonly<Record<string, StoryScalar>> } | undefined>;
+  readonly loadChoiceOutcome?: (sceneId: string, optionId: string, checks?: StoryCheckContext) =>
+    Promise<{ readonly scene: NarrativeScene; readonly effects: Readonly<Record<string, StoryScalar>>;
+      readonly startsActivity: boolean } | undefined>;
   /** Authored choice catalog: choice id to its offered option ids, for save validation. */
   readonly choices?: Readonly<Record<string, readonly string[]>>;
   readonly notice?: string;
