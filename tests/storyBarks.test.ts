@@ -77,3 +77,27 @@ test('does not load a trigger whose condition is still unauthored', async () => 
   const triggers = await storyCampaignFixture.loadBattleTriggers!('c1.s2.step5');
   expect(triggers.some((trigger) => trigger.id.includes('horn'))).toBe(false);
 });
+
+test('fires the authored Solago block bark from a missed hit event', async () => {
+  const triggers = await storyCampaignFixture.loadBattleTriggers!('c1.s1.step3');
+  const block = triggers.find((trigger) => trigger.id === 'c1.s1.step3.trigger.solago-blocks');
+  expect(block).toBeDefined();
+  const miss: AttackResolution = { naturalRoll: 3, total: 5, hit: false, critical: false, damage: 0, random };
+  const barks = createStoryBarks({
+    triggers,
+    context: () => ({ flags: {}, actors: {}, inventory: {}, history: [], results: {}, consumed: [],
+      members: { 'member.solago': { present: true, combatActorId: 'ally-5', sheetAlive: true } } }),
+    memberFor: (speakerId) => speakerId === 'member.solago' ? 'member-5'
+      : speakerId === 'member.maxi' ? 'member-7' : undefined,
+  });
+  barks.begin({ encounterId: 'enc-1', activityInstanceId: 'act-1', streamId: 'stream-1' });
+  const added = barks.accept({ id: 'fact-block', sequence: 1, streamId: 'stream-1', encounterId: 'enc-1',
+    activityInstanceId: 'act-1', fact: { type: 'action.resolved', actorId: 'enemy-1',
+      action: { kind: 'attack', abilityId: 'weapon-strike', targetId: 'ally-5', attacks: [miss] } } }, [
+    { memberId: 'member-5', label: 'Solago 5', present: true, sheetAlive: true, combatActorId: 'ally-5', combatAlive: true },
+    { memberId: 'member-7', label: '7R41D0R 7', present: true, sheetAlive: true, combatActorId: 'ally-7', combatAlive: true },
+  ]);
+  expect(added).toBeGreaterThan(0);
+  expect(barks.next()?.text).toBe('¿Vieron? Ni me hizo daño.');
+  barks.dispose();
+});
