@@ -3401,10 +3401,7 @@ const document = {
         "id": "c4.s3.step2.darkness",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s3.step2.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
         "blocks": [
           "c4.s3.step2.b0157",
           "c4.s3.step2.b0159",

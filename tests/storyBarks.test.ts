@@ -82,7 +82,7 @@ test('fires the authored Solago block bark from a missed hit event', async () =>
   const triggers = await storyCampaignFixture.loadBattleTriggers!('c1.s1.step3');
   const block = triggers.find((trigger) => trigger.id === 'c1.s1.step3.trigger.solago-blocks');
   expect(block).toBeDefined();
-  const miss: AttackResolution = { naturalRoll: 3, total: 5, hit: false, critical: false, damage: 0, random };
+  const miss: AttackResolution = { naturalRoll: 3, total: 5, hit: false, critical: false, damage: 0, random: random.value };
   const barks = createStoryBarks({
     triggers,
     context: () => ({ flags: {}, actors: {}, inventory: {}, history: [], results: {}, consumed: [],

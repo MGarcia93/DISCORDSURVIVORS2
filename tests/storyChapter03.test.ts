@@ -185,13 +185,18 @@ describe('Chapter 3 semantic annotation', () => {
     expect(issue?.description).toMatch(/stage-scoped history/i);
   });
 
-  it('keeps Venomfang and Brughor rules unresolved instead of inventing thresholds or order counts', () => {
+  it('resolves Venomfang from the engine bloodied fact while keeping Brughor unresolved', () => {
     const tower = loaded.get('c3.s3a.step4')!;
     const retreat = tower.issues.find((row) => row.id.endsWith('retreat-threshold'));
     expect(retreat?.description).toMatch(/threshold/i);
     const retreatTrigger = cue(tower, 'trigger.retreat');
     if (retreatTrigger.type !== 'trigger') throw new Error('Expected the retreat trigger');
-    expect(retreatTrigger.condition).toEqual({ op: 'pending', issueId: retreat?.id });
+    if (typeof retreatTrigger.condition !== 'function') throw new Error('Expected an authored retreat condition');
+    const enemy: StoryEvent = { type: 'actor.bloodied', encounterId: 'tower', actorId: 'enemy-1' };
+    expect(retreatTrigger.condition(context(), enemy)).toBe(true);
+    const ally: StoryEvent = { type: 'actor.bloodied', encounterId: 'tower', actorId: 'ally-1' };
+    expect(retreatTrigger.condition(context({
+      members: { 'member.negro': { present: true, combatActorId: 'ally-1' } } }), ally)).toBe(false);
     const towerText = readFileSync(join(process.cwd(), 'src/story/chapters/c3/s3a-step4.ts'), 'utf8');
     expect(towerText).not.toMatch(/maxHp\s*\*?\s*0?\.5|hp\s*<=\s*maxHp\s*\/\s*2/);
 

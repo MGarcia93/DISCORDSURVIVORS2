@@ -1615,10 +1615,7 @@ const document = {
           "c3.s2.step6.b0078"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s2.step6.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
         "blocks": [
           "c3.s2.step6.b0073",
           "c3.s2.step6.b0074",

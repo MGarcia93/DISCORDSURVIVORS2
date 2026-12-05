@@ -4351,11 +4351,8 @@ const document = {
           "c3.s3a.step4.b0233",
           "c3.s3a.step4.b0234"
         ],
-        "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s3a.step4.issue.retreat-threshold"
-        },
+        "event": "actor.bloodied",
+        "condition": (context, event) => event.type === 'actor.bloodied' && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
         "blocks": [
           "c3.s3a.step4.b0292",
           "c3.s3a.step4.b0293",

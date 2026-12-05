@@ -15,6 +15,7 @@ export type BattleFact =
   | { readonly type: 'healing.applied'; readonly actorId: string; readonly amount: number; readonly sourceActorId: string }
   | { readonly type: 'status.applied' | 'status.removed'; readonly actorId: string; readonly condition: ActiveCondition; readonly cause: 'action' | 'turn-start' | 'turn-end' | 'closure'; readonly sourceActorId?: string }
   | { readonly type: 'actor.defeated'; readonly actorId: string; readonly status: 'downed' | 'dead'; readonly cause: 'action' | 'turn-start' | 'closure'; readonly sourceActorId?: string }
+  | { readonly type: 'actor.bloodied'; readonly actorId: string; readonly cause: 'action' | 'turn-start' | 'turn-end' | 'closure'; readonly sourceActorId?: string }
   | { readonly type: 'encounter.completed'; readonly outcome: 'victory' | 'defeat' | 'escaped' };
 
 /** Isolate data, never freeze a caller's legacy snapshot or an executor's result. */
@@ -48,6 +49,10 @@ export class BattleFacts {
       const previous = before.encounter.combatants.find((entry) => entry.id === actor.id)!;
       if (actor.hp < previous.hp && (cause === 'action' || cause === 'turn-start')) {
         this.add({ type: 'damage.applied', actorId: actor.id, amount: previous.hp - actor.hp, cause, ...source });
+        // Story-owned retreat rules can key off the authored half-health threshold without reading combat state.
+        if (previous.hp > actor.maxHp / 2 && actor.hp <= actor.maxHp / 2) {
+          this.add({ type: 'actor.bloodied', actorId: actor.id, cause, ...source });
+        }
       }
       if (actor.hp > previous.hp && sourceActorId) this.add({ type: 'healing.applied', actorId: actor.id, amount: actor.hp - previous.hp, sourceActorId });
       if (actor.status !== previous.status && actor.status !== 'alive' && cause !== 'turn-end') {
