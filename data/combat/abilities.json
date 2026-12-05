@@ -3008,7 +3008,7 @@
       "effects": [
         {
           "type": "damage",
-          "amount": 14
+          "amount": 12
         }
       ],
       "target": "enemy",

@@ -76,6 +76,11 @@ test('every authored fight is within the first-pass survival envelope', () => {
   }
   expect(fights).toHaveLength(50);
   for (const fight of fights) {
-    expect(fight.kill, fight.id).toBeLessThanOrEqual(fight.survive * 1.3 + 1);
+    // The party must outlast the fight, not merely pass the old 30% slack.
+    expect(fight.kill, fight.id).toBeLessThanOrEqual(fight.survive);
+  }
+  for (const id of ['c3.s3a.step4', 'c3.s3b.step3', 'c4.s2.step4']) {
+    const fight = fights.find((entry) => entry.id === id)!;
+    expect(fight.survive - fight.kill, id).toBeGreaterThanOrEqual(0.9);
   }
 });

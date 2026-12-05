@@ -1084,7 +1084,7 @@
     {
       "id": "brughor",
       "name": "Brughor",
-      "maxHp": 95,
+      "maxHp": 85,
       "speed": 10,
       "attackBonus": 8,
       "defense": 15,
@@ -1136,7 +1136,7 @@
     {
       "id": "gog",
       "name": "Gog",
-      "maxHp": 105,
+      "maxHp": 90,
       "speed": 6,
       "attackBonus": 9,
       "defense": 13,
@@ -1188,7 +1188,7 @@
     {
       "id": "venomfang",
       "name": "Venomfang",
-      "maxHp": 200,
+      "maxHp": 175,
       "speed": 15,
       "attackBonus": 9,
       "defense": 17,
@@ -1628,7 +1628,7 @@
     {
       "id": "mormesk",
       "name": "Mormesk",
-      "maxHp": 130,
+      "maxHp": 100,
       "speed": 13,
       "attackBonus": 9,
       "defense": 16,
