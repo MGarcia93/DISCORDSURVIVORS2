@@ -5,7 +5,7 @@ import { catalogIds } from '../web/audio/catalog.js';
 import { audioCatalog } from '../web/audio/catalogData.js';
 import { initializeRunResources } from '../src/integration/campaignBattle.js';
 import { prepareTacticalCampaignBattle } from '../src/integration/tacticalCampaignBattle.js';
-import { loadStoryStageFixture, appFixtures, resolveFixtureTactical } from '../web/app/fixtures.js';
+import { storyCampaignFixture, appFixtures, resolveFixtureTactical } from '../web/app/fixtures.js';
 import { campaignContent, campaignSetup } from '../web/app/tacticalContent.js';
 
 test('decodes a map independently of actors and encounters, without mutating input', () => {
@@ -30,7 +30,7 @@ test('decodes a map independently of actors and encounters, without mutating inp
 });
 
 test('each playable story fight resolves its own JSON map, valid spawns and meaningful traversal', async () => {
-  const storyStageFixture = await loadStoryStageFixture();
+  const storyStageFixture = storyCampaignFixture;
   const content = loadContent(JSON.stringify(storyStageFixture.content), catalogIds(audioCatalog));
   if (!content.ok) throw new Error(content.error.message);
   const bindings = storyStageFixture.party!;
@@ -72,7 +72,7 @@ test('each playable story fight resolves its own JSON map, valid spawns and mean
 });
 
 test('development fixtures retain their original content and setup; unknown encounters do not fall back', async () => {
-  const storyStageFixture = await loadStoryStageFixture();
+  const storyStageFixture = storyCampaignFixture;
   for (const fixture of appFixtures) {
     expect(fixture.content).toBe(campaignContent);
     expect(resolveFixtureTactical(fixture, 'test-4v2')?.setup).toBe(campaignSetup);

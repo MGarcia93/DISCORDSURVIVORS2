@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/chapter-02-phandalin/stage-02/04_step_4_capitan_marca_roja.md
 // Reviewed semantic cues must be authored on top of these exact source blocks.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
     "schemaVersion": 1,
@@ -1447,7 +1447,10 @@ const document = {
     "entry": ["c2.s2.step4.pre", "c2.s2.step4.combat", "c2.s2.step4.after", "c2.s2.step4.survivors", "c2.s2.step4.close"],
     "cues": [
       { "id": "c2.s2.step4.pre", "type": "scene", "sourceBlocks": ["c2.s2.step4.b0005"], "blocks": ["c2.s2.step4.b0005", "c2.s2.step4.b0007", "c2.s2.step4.b0009", "c2.s2.step4.b0011", "c2.s2.step4.b0013", "c2.s2.step4.b0015", "c2.s2.step4.b0017", "c2.s2.step4.b0019", "c2.s2.step4.b0021", "c2.s2.step4.b0023", "c2.s2.step4.b0025", "c2.s2.step4.b0027", "c2.s2.step4.b0029", "c2.s2.step4.b0031", "c2.s2.step4.b0033"] },
-      { "id": "c2.s2.step4.combat", "type": "activity", "sourceBlocks": ["c2.s2.step4.b0035"], "activityType": "combat", "binding": { "status": "pending", "issueId": "c2.s2.step4.i.combat" }, "outcomes": [{ "id": "c2.s2.step4.victory", "blocks": ["c2.s2.step4.b0095"], "next": { "kind": "block", "id": "c2.s2.step4.b0097" } }] },
+      { "id": "c2.s2.step4.combat", "type": "activity", "sourceBlocks": ["c2.s2.step4.b0035"], "activityType": "combat", "binding": {
+  "status": "specified",
+  "key": "c2-s2-cells"
+}, "outcomes": [{ "id": "c2.s2.step4.victory", "blocks": ["c2.s2.step4.b0095"], "next": { "kind": "block", "id": "c2.s2.step4.b0097" } }] },
       { "id": "c2.s2.step4.ordersLine", "type": "trigger", "sourceBlocks": ["c2.s2.step4.b0043"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s2.step4.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s2.step4.i.triggers" }, "blocks": ["c2.s2.step4.b0045", "c2.s2.step4.b0047", "c2.s2.step4.b0049"] },
       { "id": "c2.s2.step4.furyLine", "type": "trigger", "sourceBlocks": ["c2.s2.step4.b0067"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s2.step4.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s2.step4.i.triggers" }, "blocks": ["c2.s2.step4.b0069", "c2.s2.step4.b0071", "c2.s2.step4.b0073"] },
       { "id": "c2.s2.step4.after", "type": "scene", "sourceBlocks": ["c2.s2.step4.b0095"], "blocks": ["c2.s2.step4.b0095", "c2.s2.step4.b0097", "c2.s2.step4.b0099", "c2.s2.step4.b0101", "c2.s2.step4.b0103", "c2.s2.step4.b0105", "c2.s2.step4.b0107", "c2.s2.step4.b0109", "c2.s2.step4.b0111"] },

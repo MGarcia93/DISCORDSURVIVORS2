@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/chapter-02-phandalin/stage-04/01_step_1_despacho_del_mago.md
 // Reviewed semantic cues must be authored on top of these exact source blocks.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
     "schemaVersion": 1,
@@ -1704,7 +1704,10 @@ const document = {
     "cues": [
       { "id": "c2.s4.step1.arrive", "type": "scene", "sourceBlocks": ["c2.s4.step1.b0005"], "blocks": ["c2.s4.step1.b0005", "c2.s4.step1.b0007", "c2.s4.step1.b0009", "c2.s4.step1.b0011", "c2.s4.step1.b0013", "c2.s4.step1.b0015"] },
       { "id": "c2.s4.step1.enter", "type": "scene", "sourceBlocks": ["c2.s4.step1.b0017"], "blocks": ["c2.s4.step1.b0017", "c2.s4.step1.b0019", "c2.s4.step1.b0021", "c2.s4.step1.b0023", "c2.s4.step1.b0025", "c2.s4.step1.b0027", "c2.s4.step1.b0029", "c2.s4.step1.b0031", "c2.s4.step1.b0035", "c2.s4.step1.b0037", "c2.s4.step1.b0039", "c2.s4.step1.b0041", "c2.s4.step1.b0043", "c2.s4.step1.b0045"] },
-      { "id": "c2.s4.step1.combat", "type": "activity", "sourceBlocks": ["c2.s4.step1.b0047"], "activityType": "combat", "binding": { "status": "pending", "issueId": "c2.s4.step1.i.combat" }, "outcomes": [{ "id": "c2.s4.step1.victory", "blocks": ["c2.s4.step1.b0067"], "next": { "kind": "block", "id": "c2.s4.step1.b0069" } }] },
+      { "id": "c2.s4.step1.combat", "type": "activity", "sourceBlocks": ["c2.s4.step1.b0047"], "activityType": "combat", "binding": {
+  "status": "specified",
+  "key": "c2-s4-clerk"
+}, "outcomes": [{ "id": "c2.s4.step1.victory", "blocks": ["c2.s4.step1.b0067"], "next": { "kind": "block", "id": "c2.s4.step1.b0069" } }] },
       { "id": "c2.s4.step1.jhonyKill", "type": "trigger", "sourceBlocks": ["c2.s4.step1.b0051"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s4.step1.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s4.step1.i.triggers" }, "blocks": ["c2.s4.step1.b0053", "c2.s4.step1.b0055"] },
       { "id": "c2.s4.step1.papafritaStrike", "type": "trigger", "sourceBlocks": ["c2.s4.step1.b0057"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s4.step1.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s4.step1.i.triggers" }, "blocks": ["c2.s4.step1.b0059", "c2.s4.step1.b0061", "c2.s4.step1.b0063"] },
       { "id": "c2.s4.step1.sildar", "type": "branch", "sourceBlocks": ["c2.s4.step1.b0091"], "condition": (context) => context.flags["c2.sildar.rescued"] === true, "thenBlocks": ["c2.s4.step1.b0093", "c2.s4.step1.b0095", "c2.s4.step1.b0097", "c2.s4.step1.b0099"], "elseBlocks": ["c2.s4.step1.b0103", "c2.s4.step1.b0105", "c2.s4.step1.b0107", "c2.s4.step1.b0109", "c2.s4.step1.b0111"] },

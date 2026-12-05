@@ -1,0 +1,1059 @@
+[
+  {
+    "id": "c2-s1-redbrands",
+    "mapId": "c2.village-street",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s1-street",
+    "mapId": "c2.village-street",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "bandit",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s2-entry",
+    "mapId": "c2.tresendar-hall",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "bandit",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s2-hall",
+    "mapId": "c2.tresendar-vault",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s2-cells",
+    "mapId": "c2.tresendar-hall",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s2-passage",
+    "mapId": "c2.tresendar-vault",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "bandit",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s3-upper",
+    "mapId": "c2.tresendar-hall",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s3-nothic",
+    "mapId": "c2.tresendar-vault",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "nothic",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "bandit",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s3-cellar",
+    "mapId": "c2.tresendar-hall",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "nothic",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s3-guards",
+    "mapId": "c2.tresendar-vault",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "bandit",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s4-clerk",
+    "mapId": "c2.tresendar-hall",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s4-tunnel",
+    "mapId": "c2.tresendar-vault",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "bandit",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "bandit",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c2-s4-glasstaff",
+    "mapId": "c2.tresendar-study",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "glasstaff",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "redbrand",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "redbrand-archer",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "c4.mine-gallery",
+  "tileset": "mine",
+  "ambience": [
+    "amb-drip-a",
+    "amb-drip-b"
+  ],
+  "legend": {
+    ".": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "wood",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "#": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "mine_support_01"
+    },
+    "C": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "crystal_large_01"
+    },
+    "c": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false,
+      "prop": "crystal_small_01"
+    },
+    "r": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "empty_cart_01"
+    },
+    "F": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "forge_01"
+    },
+    "M": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "magic_forge_01"
+    },
+    "A": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "anvil_01"
+    },
+    "~": {
+      "material": "water",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "rows": [
+    "#....#....#....#..",
+    ".c....C....c......",
+    "....#........#....",
+    "..C....r......C...",
+    "..................",
+    "==================",
+    "==================",
+    "..c.....C....c....",
+    "....#........#....",
+    "...C....r....C....",
+    "....c......c......",
+    "#....#....#....#.."
+  ]
+}

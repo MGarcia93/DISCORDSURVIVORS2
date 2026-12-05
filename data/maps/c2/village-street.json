@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "c2.village-street",
+  "tileset": "village",
+  "ambience": [
+    "amb-bird-a",
+    "amb-bird-b",
+    "amb-leaves-a"
+  ],
+  "legend": {
+    ".": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "H": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "cottage_timber_01"
+    },
+    "h": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "cottage_stone_01"
+    },
+    "F": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "fence_01"
+    },
+    "B": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "barrel_01"
+    },
+    "w": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "well_01"
+    }
+  },
+  "rows": [
+    "HH..H......H...HH.",
+    "H.......B.......H.",
+    "H...............H.",
+    "..F....w....F.....",
+    "..................",
+    "==================",
+    "==================",
+    "==================",
+    "..F....B....F.....",
+    "H...............H.",
+    "H.......B.......H.",
+    "HH..H......H...HH."
+  ]
+}

@@ -11,11 +11,28 @@ async function readScene(page: Page) {
   }
 }
 
+/** A new story run plays the prologue, its dialogue and the party panel before the map. */
+async function reachMap(page: Page): Promise<void> {
+  for (let attempt = 0; attempt < 400; attempt++) {
+    if (await page.getByTestId('party-screen').isVisible()) { await page.getByTestId('party-close').click(); continue; }
+    if (await page.getByTestId('campaign-map').isVisible()) break;
+    for (const id of ['cinematic-skip', 'cinematic-continue', 'dialogue-skip', 'dialogue-continue']) {
+      const control = page.getByTestId(id);
+      if (await control.isVisible()) { await control.click(); break; }
+    }
+    await page.waitForTimeout(50);
+  }
+  await page.waitForTimeout(150);
+  if (await page.getByTestId('party-screen').isVisible()) await page.getByTestId('party-close').click();
+  await expect(page.getByTestId('campaign-map')).toBeVisible();
+}
+
 test('real first stage preserves boundary saves, plays authored scenes and unlocks next stage only after rest', async ({ page }, testInfo) => {
   test.setTimeout(240_000);
   await page.goto('/shell.html?fixtures=dev');
-  await page.getByTestId('menu-start-story-c1-stage1').click();
-  await expect(page.getByTestId('app-title')).toContainText('prototype combat');
+  await page.getByTestId('menu-start-story-campaign').click();
+  await reachMap(page);
+  await expect(page.getByTestId('app-title')).toContainText('Discord Survivors 2');
   await enterCurrentStage(page);
   const initial = await saved(page);
   await page.locator('[data-node-id="c1.s1.step1"]').click();
@@ -75,8 +92,8 @@ test('real first stage preserves boundary saves, plays authored scenes and unloc
   await page.screenshot({ path: testInfo.outputPath('next-stage.png') });
   await enterCurrentStage(page);
   await page.locator('[data-node-id="c1.s2.step1"]').click();
-  await expect(page.getByTestId('app-message')).toContainText('not integrated');
-  expect(await saved(page)).toBe(afterRest);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
+  expect(await saved(page)).not.toBe(afterRest);
   await page.reload();
   await page.getByTestId('menu-load').click();
   await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
@@ -87,16 +104,21 @@ test('story loads only its own stage and never mutates a save when switching run
   const requests: string[] = [];
   page.on('request', (request) => { if (request.url().includes('/src/story/chapters/')) requests.push(request.url()); });
   await page.goto('/shell.html?fixtures=dev');
-  await page.getByTestId('menu-start-story-c1-stage1').click();
+  await page.getByTestId('menu-start-story-campaign').click();
+  await reachMap(page);
   await enterCurrentStage(page);
-  // The stage definition is derived from the authored stage documents; other chapters stay unloaded.
-  expect(requests.length).toBeGreaterThan(0);
-  expect(requests.every((url) => /\/chapters\/c1\/s1-step\d\.ts/.test(url))).toBe(true);
+  // The campaign graph is generated metadata; no step module loads until a scene is played.
+  const stepRequests = () => requests.filter((url) => /\/s\d+[a-z]?-step\d+\.ts/.test(url));
+  expect(stepRequests()).toEqual([]);
+  await page.locator('[data-node-id="c1.s1.step1"]').click();
+  await readScene(page);
+  expect(stepRequests().length).toBeGreaterThan(0);
+  expect(stepRequests().every((url) => /\/chapters\/c1\/s1-step\d\.ts/.test(url))).toBe(true);
   const initial = await saved(page);
   await page.reload();
   await page.getByTestId('menu-load').click();
   await enterCurrentStage(page);
-  expect(requests.every((url) => /\/chapters\/c1\/s1-step\d\.ts/.test(url))).toBe(true);
+  expect(stepRequests().every((url) => /\/chapters\/c1\/s1-step\d\.ts/.test(url))).toBe(true);
   await leaveRunToTitle(page);
   await page.getByTestId('save-slot').nth(1).click();
   await page.getByTestId('menu-start-app-b').click();

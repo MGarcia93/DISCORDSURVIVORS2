@@ -111,6 +111,10 @@ function sceneLines(document: StoryDocument, blocks: readonly string[]): Pick<Na
  * first authored activity outcome. A check cue renders its first authored outcome; effects are not
  * presentation and are skipped.
  */
+export class EmptyAuthoredScene extends Error {
+  constructor(readonly sceneId: string) { super(`Empty authored scene: ${sceneId}`); }
+}
+
 export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: readonly string[]) {
   return async function loadScene(id: string): Promise<NarrativeScene> {
     if (!sceneIds.includes(id)) throw new Error(`Unbound story scene: ${id}`);
@@ -132,9 +136,9 @@ export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: re
         else if (cue.type === 'branch' || cue.type === 'choice') continue;
       }
     }
-    if (suffix !== 'before') {
-      const outcome = activity?.outcomes?.[0];
-      if (!outcome) throw new Error(`Missing authored result: ${activity?.id ?? document.id}`);
+    if (suffix !== 'before' && activity) {
+      const outcome = activity.outcomes?.[0];
+      if (!outcome) throw new EmptyAuthoredScene(id);
       blocks.push(...outcome.blocks);
       for (const cueId of outcome.sequence ?? []) {
         const cue = document.cues.find((entry) => entry.id === cueId);
@@ -143,6 +147,11 @@ export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: re
         blocks.push(...cue.blocks);
       }
     }
-    return { schemaVersion: 1, id, title: document.title, oneShot: false, ...sceneLines(document, blocks) };
+    // Cue composition can interleave entry and outcome blocks; presentation always follows source order.
+    const order = new Map(document.blocks.map((block, index) => [block.id, index]));
+    const ordered = [...new Set(blocks)].sort((left, right) => (order.get(left) ?? 0) - (order.get(right) ?? 0));
+    const lines = sceneLines(document, ordered);
+    if (lines.steps.length === 0) throw new EmptyAuthoredScene(id);
+    return { schemaVersion: 1, id, title: document.title, oneShot: false, ...lines };
   };
 }

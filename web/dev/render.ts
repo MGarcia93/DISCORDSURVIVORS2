@@ -5,9 +5,7 @@ import '../cinematic/cinematic.css';
 import { audioCatalog } from '../audio/catalogData.js';
 import { findAudio } from '../audio/catalog.js';
 import type { AudioRole } from '../audio/catalog.js';
-import { openCinematicScreen } from '../cinematic/screen.js';
-import type { CinematicScreen } from '../cinematic/screen.js';
-import { prologueSceneOne } from '../cinematic/prologueScene.js';
+import { cinematic } from '../cinematic/play.js';
 import { mountWorld } from './world.js';
 import { element, mountNav, pages, playButton, player, row } from './shared.js';
 import type { PageId } from './shared.js';
@@ -26,12 +24,7 @@ let audioRole: AudioRole | 'all' = 'all';
 let audioQuery = '';
 let abilityQuery = '';
 let selected: { kind: 'hero' | 'enemy'; id: string } | null = null;
-let cinematic: CinematicScreen | null = null;
 
-const disposeCinematic = (): void => {
-  cinematic?.dispose();
-  cinematic = null;
-};
 
 function renderIndex(): HTMLElement {
   const block = element('section');
@@ -90,29 +83,22 @@ function renderMaps(): HTMLElement {
 function renderCinematics(): HTMLElement {
   const block = element('section');
   block.append(element('h2', undefined, 'Cinematics'),
-    element('p', 'note', 'Plays the real scenes through the shared player.'));
-  const stage = element('div', 'cinematic-host');
+    element('p', 'note', 'Pick an authored scene and open it on its own page, addressed by id. No need to replay the campaign.'));
   const controls = element('div', 'filters');
-  const label = element('span', 'note', 'Scene');
   const select = element('select');
   select.style.cssText = 'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit;';
-  const option = element('option', undefined, 'Prologue');
-  option.value = 'prologue';
-  select.append(option);
-  const play = element('button', undefined, '▶ Play');
-  play.type = 'button';
-  play.addEventListener('click', () => {
-    disposeCinematic();
-    stage.replaceChildren();
-    cinematic = openCinematicScreen(stage, prologueSceneOne, {
-      onFinish(result) { stage.append(element('p', 'note', `Finished: ${result}`)); },
-    });
-  });
-  const stop = element('button', undefined, 'Stop');
-  stop.type = 'button';
-  stop.addEventListener('click', () => { disposeCinematic(); stage.replaceChildren(); });
-  controls.append(label, select, play, stop);
-  block.append(controls, stage);
+  for (const entry of cinematic.scenes) {
+    const option = element('option', undefined, entry.label);
+    option.value = entry.id;
+    select.append(option);
+  }
+  const open = element('a', 'button', '▶ Play scene');
+  const sync = (): void => { open.href = `/cinematic.html?scene=${encodeURIComponent(select.value)}`; };
+  select.addEventListener('change', sync);
+  sync();
+  const count = element('span', 'note', `${cinematic.scenes.length} scenes available — open the list to pick another`);
+  controls.append(element('span', 'note', 'Scene'), select, open);
+  block.append(controls, count);
   return block;
 }
 
@@ -234,7 +220,6 @@ function renderAbilities(): HTMLElement {
 }
 
 function render(): void {
-  if (view !== 'cinematics') disposeCinematic();
   host!.replaceChildren(
     view === 'index' ? renderIndex()
     : view === 'audio' ? renderAudio()

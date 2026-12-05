@@ -1,4 +1,5 @@
-import { prologueCast, prologueCharacters, prologueDrawers, prologueLabels, prologuePortraits } from './cast';
+import { prologueCinematicCast } from './cast';
+import type { CinematicCast } from './cast';
 import { ScenePlayer } from './runtime';
 import creatorDesk from './ds1/creator-desk';
 
@@ -10,6 +11,8 @@ import creatorDesk from './ds1/creator-desk';
 
 export interface CinematicScreenOptions {
   readonly onFinish?: (status: 'completed' | 'skipped' | 'failed') => void;
+  /** Authored cast for this scene; defaults to the prologue cast. */
+  readonly cast?: CinematicCast;
 }
 
 export interface CinematicScreen {
@@ -62,6 +65,7 @@ function paintPortal(ctx: CanvasRenderingContext2D, x: number, y: number, state:
 
 export function openCinematicScreen(root: HTMLElement, scene: unknown,
   options: CinematicScreenOptions = {}): CinematicScreen {
+  const cast = options.cast ?? prologueCinematicCast;
   const section = el('section', 'cinematic-screen');
   section.dataset.testid = 'cinematic-screen';
   section.setAttribute('aria-label', 'Prologue cinematic');
@@ -80,7 +84,7 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
   const lifetime = new AbortController();
 
   const player = new ScenePlayer(scene, {
-    characters: prologueCharacters,
+    characters: cast.characters,
     actions: {},
     backgrounds: { 'creator-desk': creatorDesk },
   }) as unknown as {
@@ -202,19 +206,19 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
       portraits.dataset.testid = 'cinematic-portraits';
       portraits.style.setProperty('--portrait-count', String(Math.max(1, portraitSlots.length)));
       for (const slot of portraitSlots) {
-        const entry = prologueCast.find((item) => item.id === slot.id);
+        const entry = cast.entries.find((item) => item.id === slot.id);
         if (!entry) continue;
         const figure = el('figure', 'cinematic-portrait');
         figure.dataset.character = entry.id;
         figure.dataset.speaking = String(entry.id === player.dialogue.speaker);
         figure.dataset.mirrored = String(slot.x > midpointX);
         const image = el('img', 'cinematic-portrait-image');
-        image.src = prologuePortraits.get(entry.id) ?? '';
+        image.src = cast.portraits.get(entry.id) ?? '';
         image.alt = entry.label;
         figure.append(image);
         portraits.append(figure);
       }
-      const speaker = el('p', 'cinematic-speaker', prologueLabels.get(player.dialogue.speaker) ?? player.dialogue.speaker);
+      const speaker = el('p', 'cinematic-speaker', cast.labels.get(player.dialogue.speaker) ?? player.dialogue.speaker);
       speaker.dataset.speakerId = player.dialogue.speaker;
       const text = el('p', 'cinematic-line', player.dialogue.text);
       text.dataset.testid = 'cinematic-line';
@@ -281,7 +285,7 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
       .filter(([, actor]) => !actor.hidden)
       .sort(([, a], [, b]) => a.y - b.y);
     for (const [, actor] of actors) {
-      const drawActor = prologueDrawers.get(actor.character);
+      const drawActor = cast.drawers.get(actor.character);
       if (!drawActor) continue;
       drawActor(ctx, actor.x, actor.y, {
         scale: 2, moving: actor.animation === 'walk', time: player.time,

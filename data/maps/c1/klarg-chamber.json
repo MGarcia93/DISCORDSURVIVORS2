@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "c1.klarg-chamber",
+  "tileset": "cave",
+  "ambience": [
+    "amb-drip-a",
+    "amb-drip-b",
+    "amb-drip-c"
+  ],
+  "legend": {
+    ".": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "mud",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "~": {
+      "material": "water",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "S": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "stalagmite_01"
+    },
+    "R": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "boulder_medium_01"
+    },
+    "r": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false,
+      "prop": "rubble_01"
+    },
+    "b": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false,
+      "prop": "bones_01"
+    },
+    "B": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "brazier_lit_01"
+    }
+  },
+  "rows": [
+    "SSSSS...~~~~~~~~..SS",
+    "S...R..~~~~~~~~~..SS",
+    "S.......~~~~~~~...S.",
+    "..S......~~~~.....S.",
+    "....R..............S",
+    "....................",
+    "....................",
+    "........B...........",
+    "....................",
+    "..S........S........",
+    "....R..........R....",
+    "S.....S............S",
+    "SS..S....S........SS",
+    "SSS..S......S...SSSS"
+  ]
+}

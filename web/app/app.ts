@@ -1,5 +1,7 @@
 import data from '../../data/prototype/console.json';
 import heroCatalog from '../../data/combat/heroes.json';
+import { awardEncounter, encounterXp, HERO_SOURCES, initialProgression, normalizeProgression, progressionContent } from '../../src/progression/progression.js';
+import type { ProgressionReward, ProgressionState } from '../../src/progression/progression.js';
 import { loadContent } from '../../src/index.js';
 import type { ConditionResult, Content } from '../../src/index.js';
 import { createCampaign } from '../../src/campaign/campaignState.js';
@@ -10,6 +12,7 @@ import { createEncounterController } from '../../src/application/encounters/enco
 import type { EncounterCommands, EncounterEvents } from '../../src/application/encounters/encounterController.js';
 import { initializeRunResources } from '../../src/integration/campaignBattle.js';
 import type { ActorBinding, RunResources } from '../../src/integration/campaignBattle.js';
+import { EmptyAuthoredScene } from '../../src/integration/storyCampaign.js';
 import { createNarrativePlayer, createNarrativeSession } from '../../src/narrative/narrativeSession.js';
 import type { NarrativePlayer, NarrativeSession } from '../../src/narrative/narrativeSession.js';
 import { projectCampaignMap } from '../campaign/mapModel.js';
@@ -31,7 +34,7 @@ import { openPartyScreen, type PartyTab } from './partyScreen.js';
 import { POTION_HEALING, STARTING_POTIONS } from './storyLoot.js';
 import { squadContent } from '../../src/content/squadEncounters.js';
 import { partyOf, resolveFixtureTactical } from './fixtureTypes.js';
-import { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor } from './storyStageFixture.js';
+import { storyCampaignDescriptor, storyCampaignFixture } from './storyCampaign.js';
 import type { AppFixture } from './fixtureTypes.js';
 import { activityScreen, resultMessage } from './flow.js';
 import { decodeCampaignSnapshot, encodeCampaignSnapshot } from '../../src/persistence/campaignSnapshot.js';
@@ -67,7 +70,11 @@ interface ActiveRun {
   readonly controller: ReturnType<typeof createEncounterController>;
   readonly bus: CommandBus;
   readonly player: NarrativePlayer;
-  readonly content: Content;
+  content: Content;
+  readonly fullContent: Content;
+  readonly rosterState: { content: Content };
+  progression: ProgressionState;
+  lastReward: ProgressionReward | null;
   readonly resources: RunResources;
   readonly party: readonly ActorBinding[];
   readonly inventory: readonly { readonly potionId: string; readonly quantity: number }[];
@@ -108,7 +115,7 @@ const fixtureEncounter = (fixture: AppFixture): string => fixture.encounterId ??
 
 function saveContext(id: string, party?: readonly ActorBinding[]): CampaignSaveContext | undefined {
   const fixture = devFixtureCache?.find((entry) => entry.id === id)
-    ?? (id === storyStageDescriptor.id ? cachedStoryStageFixture() ?? undefined : undefined);
+    ?? (id === storyCampaignDescriptor.id ? storyCampaignFixture : undefined);
   if (!fixture) return undefined;
   try {
     const chosen = party?.length ? party : partyOf(fixture);
@@ -131,18 +138,26 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   squad?: readonly ActorBinding[]): ActiveRun {
   const encounterId = fixtureEncounter(fixture);
   const party = restored ? restored.snapshot.party : squad ?? partyOf(fixture);
-  const content = fixtureContent(fixture, party);
+  const fullContent = fixtureContent(fixture, party);
+  const canProgress = party.every((binding) => heroCatalog.heroes.some((hero) => hero.id === binding.actorDefinitionId));
+  const progression = canProgress
+    ? (restored?.snapshot.progression
+      ? normalizeProgression(restored.snapshot.progression, party, heroCatalog.heroes)
+      : initialProgression(party, heroCatalog.heroes))
+    : { characters: [], awardedSteps: [] };
+  const content = canProgress ? progressionContent(fullContent, progression) : fullContent;
+  const rosterState = { content };
   const created = restored ? { ok: true as const, value: restored.owner }
     : createCampaign(fixture.definition, fixture.references, { instanceId: `${fixture.id}-run-${generation}`,
       audioIds: catalogIds(audioCatalog) });
   if (!created.ok) throw new Error(created.error.message);
   const resources = restored ? { ok: true as const, value: restored.snapshot.resources }
-    : initializeRunResources(content, encounterId, party);
+    : initializeRunResources(fullContent, encounterId, party);
   if (!resources.ok) throw new Error(resources.error.message);
   const inventory = restored ? restored.snapshot.inventory ?? []
     : [{ potionId: 'potion', quantity: STARTING_POTIONS }];
   const controller = createEncounterController({ campaign: created.value, resources: resources.value,
-    roster: () => ({ content, seed: 2, bindings: party }), rests: fixture.rests ?? new Set<string>(),
+    roster: () => ({ content: rosterState.content, seed: 2, bindings: party }), rests: fixture.rests ?? new Set<string>(),
     tactical: (activity: { readonly definitionId: string }) => resolveFixtureTactical(fixture, activity.definitionId) });
   const dispatcher = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: `shell-${generation}`,
     streamId: `shell-stream-${generation}`, onSubscriberError: () => {} });
@@ -179,7 +194,8 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   });
   return { fixture, generation, slot, savedBytes, campaign: created.value, controller, bus: dispatcher,
     player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
-    content, resources: resources.value, party, inventory, factBuffer, partyPrompted: !!restored,
+    content, fullContent, rosterState, progression, lastReward: null,
+    resources: resources.value, party, inventory, factBuffer, partyPrompted: !!restored,
     sequence: 0, selectedMapStageId: null, dialogue };
 }
 
@@ -216,13 +232,37 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     try {
       const bytes = encodeCampaignSnapshot({ saveVersion: 2, fixtureId: active.fixture.id, campaign: checkpoint,
         party: active.party, resources: active.controller.resources(), consumedScenes: active.player.consumedScenes(),
-        inventory: active.inventory }, saveContext);
+        inventory: active.inventory,
+        ...(active.progression.characters.length > 0 ? { progression: active.progression } : {}) }, saveContext);
       const result = storage.write(active.slot, bytes, active.savedBytes);
       if (!result.ok) throw new Error(result.message);
       active.savedBytes = bytes;
       saveError = '';
     } catch (error) { saveError = `Autosave failed for slot ${active.slot}: ${messageOf(error)}`; }
     shell.setMessage(saveError);
+  }
+
+  /** Awards XP once per resolved combat step; level-ups refresh the roster used by the next battle. */
+  function awardFinishedEncounter(active: ActiveRun): void {
+    if (disposed || run !== active || active.progression.characters.length === 0) return;
+    const view = active.campaign.view();
+    const resolution = view.resolutions.at(-1);
+    if (!resolution || resolution.method === 'defeat') { active.lastReward = null; return; }
+    const step = active.fixture.definition.chapters.flatMap((chapter) => chapter.stages)
+      .flatMap((stage) => stage.steps).find((entry) => entry.id === resolution.stepId);
+    if (!step || (step.type !== 'combat' && step.type !== 'boss')) return;
+    const xp = encounterXp(step.encounterId);
+    if (xp <= 0) return;
+    try {
+      const reward = awardEncounter(active.progression, { stepId: step.id, party: active.party, xp,
+        heroes: heroCatalog.heroes });
+      if (!reward.awarded) return;
+      active.progression = reward.state;
+      active.content = progressionContent(active.fullContent, active.progression);
+      active.rosterState.content = active.content;
+      active.lastReward = reward;
+      autosave(active);
+    } catch (error) { shell.setMessage(`Progression failed: ${messageOf(error)}`); }
   }
 
   function clearTimer(): void {
@@ -330,24 +370,13 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     generation++;
     prologueToken++;
     disposeRun();
-    // A stored story save needs the authored fixture to decode; load it only when a slot references it.
-    if (!cachedStoryStageFixture()) {
-      for (const slot of campaignSlots) {
-        const stored = storage.read(slot);
-        if (stored.ok && stored.value?.includes(`"fixtureId":"${storyStageDescriptor.id}"`)) {
-          try { await loadStoryStageFixture(); } catch { /* decode reports the failure */ }
-          break;
-        }
-      }
-      if (disposed) return;
-    }
     shell.setTitle('Discord Survivors 2');
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
     audio.stopAmbience();
     audio.setMusic(gameAudioIds.menuMusic);
     const fixtures = await devFixtures();
-    const story = cachedStoryStageFixture() ?? undefined;
+    const story = storyCampaignFixture;
     const contents = new Map<string, Content>();
     const productSlots: ProductSlot[] = campaignSlots.map((id) => {
       const title = `Game ${id}`;
@@ -357,7 +386,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       const decoded = decodeCampaignSnapshot(stored.value, saveContext);
       if (!decoded.ok) return { id, title, chapter: null, stage: null, state: 'Cannot be loaded', loadable: false, empty: false, party: [] };
       const fixture = fixtures.find((entry) => entry.id === decoded.snapshot.fixtureId)
-        ?? (decoded.snapshot.fixtureId === storyStageDescriptor.id ? story : undefined);
+        ?? (decoded.snapshot.fixtureId === storyCampaignDescriptor.id ? story : undefined);
       const view = decoded.owner.view();
       const chapterIndex = fixture?.definition.chapters.findIndex((entry) => entry.id === view.chapterId) ?? -1;
       const chapter = chapterIndex >= 0 ? fixture!.definition.chapters[chapterIndex] : undefined;
@@ -382,7 +411,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       };
     });
     const menuOptions = {
-      fixtures: [...fixtures.map(({ id, label }) => ({ id, label })), { ...storyStageDescriptor }],
+      fixtures: [...fixtures.map(({ id, label }) => ({ id, label })), { ...storyCampaignDescriptor }],
       onStart: (fixtureId: string) => { void startRun(fixtureId); },
       selectedSlot,
       slots: campaignSlots.map((id) => {
@@ -402,12 +431,12 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.show(devFixturesVisible()
       ? openMenuScreen(shell.content, menuOptions)
       : openProductMenuScreen(shell.content, { ...menuOptions, slots: productSlots,
-        onNewGame: () => { void startRun(storyStageDescriptor.id); },
+        onNewGame: () => { void startRun(storyCampaignDescriptor.id); },
         onAudioSettings: showAudioSettings }), { bar: devFixturesVisible() });
   }
   function showParty(initialTab: PartyTab = 'summary', notice = ''): void {
     const active = run;
-    if (disposed || !active || active.fixture.id !== storyStageDescriptor.id) return;
+    if (disposed || !active || active.fixture.id !== storyCampaignDescriptor.id) return;
     const sheets = active.controller.resources();
     const roster = squadRoster().map((hero) => {
       const sheet = sheets.find((entry) => entry.actorDefinitionId === hero.id);
@@ -454,7 +483,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         { instanceId: checkpoint.view.instanceId, checkpoint, audioIds: catalogIds(audioCatalog) });
       if (!created.ok) throw new Error(created.error.message);
       const snapshot: CampaignSnapshot = { saveVersion: 2, fixtureId: active.fixture.id,
-        campaign: checkpoint, party, resources, consumedScenes: active.player.consumedScenes(), inventory };
+        campaign: checkpoint, party, resources, consumedScenes: active.player.consumedScenes(), inventory,
+        ...(active.progression.characters.length > 0 ? { progression: active.progression } : {}) };
       const candidate = createRun(active.fixture, generation + 1, active.slot, active.savedBytes,
         { snapshot, owner: created.value },
         (fact, causationId) => { if (run) playCombatAudio(run, fact, causationId); }, party);
@@ -512,11 +542,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const decoded = decodeCampaignSnapshot(stored.value, saveContext);
     if (!decoded.ok) { shell.setMessage(decoded.message); return; }
     let fixture = (await devFixtures()).find((entry) => entry.id === decoded.snapshot.fixtureId);
-    if (!fixture && decoded.snapshot.fixtureId === storyStageDescriptor.id) {
-      try { fixture = await loadStoryStageFixture(); } catch (error) {
-        shell.setMessage(`Story unavailable: ${messageOf(error)}`); return;
-      }
-    }
+    if (!fixture && decoded.snapshot.fixtureId === storyCampaignDescriptor.id) fixture = storyCampaignFixture;
     if (!fixture) { shell.setMessage(`Unknown fixture: ${decoded.snapshot.fixtureId}`); return; }
     if (disposed) return;
     try {
@@ -555,11 +581,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     squad?: readonly string[]): Promise<void> {
     if (disposed) return;
     let fixture = (await devFixtures()).find((entry) => entry.id === fixtureId);
-    if (!fixture && fixtureId === storyStageDescriptor.id) {
-      try { fixture = await loadStoryStageFixture(); } catch (error) {
-        shell.setMessage(`Story unavailable: ${messageOf(error)}`); return;
-      }
-    }
+    if (!fixture && fixtureId === storyCampaignDescriptor.id) fixture = storyCampaignFixture;
     if (!fixture) { shell.setMessage(`Unknown fixture: ${fixtureId}`); return; }
     if (disposed) return;
     const chosenSquad = squad ?? confirmation?.squad;
@@ -580,7 +602,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       disposeRun();
       run = candidate;
       autosave(candidate);
-      if (fixture.id === storyStageDescriptor.id) playPrologue(candidate, showMap);
+      if (fixture.id === storyCampaignDescriptor.id) playPrologue(candidate, showMap);
       else showMap();
     } catch (error) {
       shell.setMessage(messageOf(error));
@@ -671,7 +693,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     });
     screen.present(projectCampaignMap(active.fixture.definition, active.campaign.view()));
     shell.show(screen);
-    if (!devFixturesVisible() && active.fixture.id === storyStageDescriptor.id && !active.partyPrompted) {
+    if (!devFixturesVisible() && active.fixture.id === storyCampaignDescriptor.id && !active.partyPrompted) {
       active.partyPrompted = true;
       showParty();
     }
@@ -822,6 +844,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       shell.show(screen);
     } catch (error) {
       if (!isCurrent()) return;
+      // Conditional authored blocks are not rendered yet; an empty scene must not block the run.
+      if (error instanceof EmptyAuthoredScene) { continuation(); return; }
       shell.setMenuVisible(true);
       shell.setMessage(`Unable to load the story. Return to the menu to retry from the saved boundary. ${messageOf(error)}`);
     }
@@ -859,7 +883,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       shell.setMessage('This encounter requires the tactical board');
       return;
     }
-    if (battle.phase === 'finished') { active.dialogue?.consumer.end(); autosave(active); scheduleResult(gen); return; }
+    if (battle.phase === 'finished') { active.dialogue?.consumer.end(); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); return; }
     const presentation = resolveFixtureTactical(active.fixture, battle.snapshot.combat.encounter.encounterId);
     if (!presentation) { shell.setMessage('This encounter has no tactical map'); return; }
     battleHost.dataset.active = 'true';
@@ -933,6 +957,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!result.ok) { shell.setMessage(`${result.code}: ${result.message}`); return; }
     const activity = active.campaign.view().activeActivity;
     if (!activity) { shell.setMessage('No activity was started'); showMap(); return; }
+    active.lastReward = null;
     const startActivityScreen = () => {
       if (disposed || gen !== generation || run !== active) return;
       const screen = activityScreen(activity.kind);
@@ -960,7 +985,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!result.ok) return failure(result.message, result.code);
     const view = active.controller.view()?.battle;
     if (!view) return failure('No active battle');
-    if (view.phase === 'finished') { autosave(active); scheduleResult(gen); }
+    if (view.phase === 'finished') { awardFinishedEncounter(active); autosave(active); scheduleResult(gen); }
     if (!('kind' in view) || view.kind !== 'tactical') return failure('The encounter is no longer tactical');
     return { ok: true, value: { view, facts } };
   }
@@ -992,6 +1017,28 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const detail = document.createElement('p');
     detail.textContent = message.detail;
     detail.dataset.testid = 'app-result-detail';
+    const reward = active.lastReward;
+    if (reward && reward.xp > 0) {
+      const block = document.createElement('section');
+      block.className = 'app-progression';
+      block.dataset.testid = 'app-progression';
+      const xpLine = document.createElement('p');
+      xpLine.className = 'app-progression-xp';
+      xpLine.textContent = `Tomy: +${reward.xp} XP para la party.`;
+      block.append(xpLine);
+      for (const level of reward.levelUps) {
+        const hero = heroCatalog.heroes.find((entry) => entry.id === level.actorDefinitionId);
+        const source = HERO_SOURCES[level.actorDefinitionId as keyof typeof HERO_SOURCES];
+        const abilities = level.abilities.map((id) =>
+          active.fullContent.abilities.find((ability) => ability.id === id)?.name ?? id);
+        const line = document.createElement('p');
+        line.className = 'app-progression-level';
+        line.textContent = `${hero?.name ?? level.actorDefinitionId} sube a nivel ${level.to}. `
+          + `${source?.line ?? 'Aprende algo nuevo.'} Aprende: ${abilities.join(', ')}.`;
+        block.append(line);
+      }
+      section.append(block);
+    }
     const back = document.createElement('button');
     back.type = 'button';
     back.className = 'app-result-return';

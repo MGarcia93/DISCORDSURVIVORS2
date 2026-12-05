@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/chapter-02-phandalin/stage-02/02_step_2_venganza_redbrands.md
 // Reviewed semantic cues must be authored on top of these exact source blocks.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
     "schemaVersion": 1,
@@ -1480,7 +1480,10 @@ const document = {
     "cues": [
       { "id": "c2.s2.step2.pre", "type": "scene", "sourceBlocks": ["c2.s2.step2.b0005"], "blocks": ["c2.s2.step2.b0005", "c2.s2.step2.b0007", "c2.s2.step2.b0009", "c2.s2.step2.b0011", "c2.s2.step2.b0013", "c2.s2.step2.b0015", "c2.s2.step2.b0017", "c2.s2.step2.b0019"] },
       { "id": "c2.s2.step2.fame", "type": "branch", "sourceBlocks": ["c2.s2.step2.b0023"], "condition": (context) => context.members["member.negro"]?.sheetAlive === true, "thenBlocks": ["c2.s2.step2.b0027", "c2.s2.step2.b0029", "c2.s2.step2.b0031"], "elseBlocks": ["c2.s2.step2.b0035", "c2.s2.step2.b0037", "c2.s2.step2.b0039", "c2.s2.step2.b0041"] },
-      { "id": "c2.s2.step2.combat", "type": "activity", "sourceBlocks": ["c2.s2.step2.b0045"], "activityType": "combat", "binding": { "status": "pending", "issueId": "c2.s2.step2.i.combat" }, "outcomes": [{ "id": "c2.s2.step2.victory", "blocks": ["c2.s2.step2.b0093"], "next": { "kind": "block", "id": "c2.s2.step2.b0095" } }] },
+      { "id": "c2.s2.step2.combat", "type": "activity", "sourceBlocks": ["c2.s2.step2.b0045"], "activityType": "combat", "binding": {
+  "status": "specified",
+  "key": "c2-s2-entry"
+}, "outcomes": [{ "id": "c2.s2.step2.victory", "blocks": ["c2.s2.step2.b0093"], "next": { "kind": "block", "id": "c2.s2.step2.b0095" } }] },
       { "id": "c2.s2.step2.fameAttack", "type": "trigger", "sourceBlocks": ["c2.s2.step2.b0053"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s2.step2.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s2.step2.i.triggers" }, "blocks": ["c2.s2.step2.b0055", "c2.s2.step2.b0057"] },
       { "id": "c2.s2.step2.bardLine", "type": "trigger", "sourceBlocks": ["c2.s2.step2.b0067"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s2.step2.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s2.step2.i.triggers" }, "blocks": ["c2.s2.step2.b0069", "c2.s2.step2.b0071", "c2.s2.step2.b0073"] },
       { "id": "c2.s2.step2.after", "type": "scene", "sourceBlocks": ["c2.s2.step2.b0093"], "blocks": ["c2.s2.step2.b0093", "c2.s2.step2.b0095", "c2.s2.step2.b0097", "c2.s2.step2.b0099", "c2.s2.step2.b0101", "c2.s2.step2.b0103", "c2.s2.step2.b0105", "c2.s2.step2.b0107", "c2.s2.step2.b0109"] },

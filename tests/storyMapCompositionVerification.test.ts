@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { createHash } from 'node:crypto';
-import { shellFixtures, loadStoryStageFixture, resolveFixtureTactical } from '../web/app/fixtures.js';
+import { shellFixtures, storyCampaignFixture, resolveFixtureTactical } from '../web/app/fixtures.js';
 import { partyOf } from '../web/app/fixtureTypes.js';
 import type { AppFixture } from '../web/app/fixtures.js';
 import { loadContent } from '../src/content/loadContent.js';
@@ -54,7 +54,7 @@ function setup(fixture: AppFixture, step: StepDefinition) {
 
 test('existing fixtures preserve the independently captured public-controller baseline', () => {
   const output: unknown[] = [];
-  for (const fixture of shellFixtures.filter((f) => f.id !== 'story-c1-stage1')) {
+  for (const fixture of shellFixtures.filter((f) => f.id !== 'story-campaign')) {
     const steps = fixture.definition.chapters.flatMap((c) => c.stages.flatMap((s) => s.steps)).filter((s) => s.type === 'combat');
     for (const step of steps) {
       const run = setup(fixture, step);
@@ -82,7 +82,7 @@ test('existing fixtures preserve the independently captured public-controller ba
 });
 
 test('incompatible prototype story saves are rejected without altering their bytes', async () => {
-  const fixture = await loadStoryStageFixture();
+  const fixture = storyCampaignFixture;
   const step = fixture.definition.chapters[0]!.stages[0]!.steps[1]!;
   const run = setup(fixture, step);
   const checkpoint = run.campaign.checkpoint()!;

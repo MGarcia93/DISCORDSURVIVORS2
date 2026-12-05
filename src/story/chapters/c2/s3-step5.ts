@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/chapter-02-phandalin/stage-03/05_step_5_guardianes_celdas.md
 // Reviewed semantic cues must be authored on top of these exact source blocks.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
     "schemaVersion": 1,
@@ -1699,7 +1699,10 @@ const document = {
     "entry": ["c2.s3.step5.pre", "c2.s3.step5.combat", "c2.s3.step5.after", "c2.s3.step5.key", "c2.s3.step5.close"],
     "cues": [
       { "id": "c2.s3.step5.pre", "type": "scene", "sourceBlocks": ["c2.s3.step5.b0007"], "blocks": ["c2.s3.step5.b0007", "c2.s3.step5.b0009", "c2.s3.step5.b0011", "c2.s3.step5.b0013", "c2.s3.step5.b0015", "c2.s3.step5.b0017", "c2.s3.step5.b0019", "c2.s3.step5.b0021", "c2.s3.step5.b0023", "c2.s3.step5.b0025"] },
-      { "id": "c2.s3.step5.combat", "type": "activity", "sourceBlocks": ["c2.s3.step5.b0027"], "activityType": "combat", "binding": { "status": "pending", "issueId": "c2.s3.step5.i.combat" }, "outcomes": [{ "id": "c2.s3.step5.victory", "blocks": ["c2.s3.step5.b0100"], "next": { "kind": "block", "id": "c2.s3.step5.b0102" }, "sequence": ["c2.s3.step5.flagWarden"] }] },
+      { "id": "c2.s3.step5.combat", "type": "activity", "sourceBlocks": ["c2.s3.step5.b0027"], "activityType": "combat", "binding": {
+  "status": "specified",
+  "key": "c2-s3-guards"
+}, "outcomes": [{ "id": "c2.s3.step5.victory", "blocks": ["c2.s3.step5.b0100"], "next": { "kind": "block", "id": "c2.s3.step5.b0102" }, "sequence": ["c2.s3.step5.flagWarden"] }] },
       { "id": "c2.s3.step5.wardenOrder", "type": "trigger", "sourceBlocks": ["c2.s3.step5.b0042"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s3.step5.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s3.step5.i.triggers" }, "blocks": ["c2.s3.step5.b0044", "c2.s3.step5.b0046", "c2.s3.step5.b0048"] },
       { "id": "c2.s3.step5.cureLine", "type": "trigger", "sourceBlocks": ["c2.s3.step5.b0088"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s3.step5.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s3.step5.i.triggers" }, "blocks": ["c2.s3.step5.b0090", "c2.s3.step5.b0092", "c2.s3.step5.b0094"] },
       { "id": "c2.s3.step5.after", "type": "scene", "sourceBlocks": ["c2.s3.step5.b0100"], "blocks": ["c2.s3.step5.b0100", "c2.s3.step5.b0102", "c2.s3.step5.b0104", "c2.s3.step5.b0106", "c2.s3.step5.b0108", "c2.s3.step5.b0110", "c2.s3.step5.b0112", "c2.s3.step5.b0114", "c2.s3.step5.b0116", "c2.s3.step5.b0118", "c2.s3.step5.b0120"] },

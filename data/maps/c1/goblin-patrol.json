@@ -7,7 +7,8 @@
     ".": { "material": "grass", "elevation": 0, "blocked": false, "blocksSight": false },
     "=": { "material": "road", "elevation": 0, "blocked": false, "blocksSight": false },
     "T": { "material": "grass", "elevation": 0, "blocked": true, "blocksSight": true, "prop": "tree_small_01" },
-    "R": { "material": "dirt", "elevation": 0, "blocked": true, "blocksSight": false, "prop": "rock_medium_02" }
+    "R": { "material": "dirt", "elevation": 0, "blocked": true, "blocksSight": false, "prop": "rock_medium_02" },
+    "C": { "material": "dirt", "elevation": 0, "blocked": true, "blocksSight": false, "prop": "crate_stack_01" }
   },
   "rows": [
     "T....T......T...T.",
@@ -15,7 +16,7 @@
     ".......T.....T....",
     ".T........R.......",
     ".....T......T.....",
-    "==================",
+    "====C=============",
     "==================",
     ".....R...T........",
     "..T.........R..T..",

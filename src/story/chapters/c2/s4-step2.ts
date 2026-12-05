@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/chapter-02-phandalin/stage-04/02_step_2_ultimos_redbrands.md
 // Reviewed semantic cues must be authored on top of these exact source blocks.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
     "schemaVersion": 1,
@@ -1997,7 +1997,10 @@ const document = {
     "entry": ["c2.s4.step2.approach", "c2.s4.step2.combat", "c2.s4.step2.after", "c2.s4.step2.desk", "c2.s4.step2.chase", "c2.s4.step2.close"],
     "cues": [
       { "id": "c2.s4.step2.approach", "type": "branch", "sourceBlocks": ["c2.s4.step2.b0008"], "condition": (context) => context.flags["c2.glasstaff.persecucion"] === "inmediata", "thenBlocks": ["c2.s4.step2.b0010", "c2.s4.step2.b0012", "c2.s4.step2.b0014", "c2.s4.step2.b0016", "c2.s4.step2.b0018", "c2.s4.step2.b0020", "c2.s4.step2.b0022", "c2.s4.step2.b0024", "c2.s4.step2.b0026", "c2.s4.step2.b0028"], "elseBlocks": ["c2.s4.step2.b0033", "c2.s4.step2.b0035", "c2.s4.step2.b0037", "c2.s4.step2.b0039", "c2.s4.step2.b0041", "c2.s4.step2.b0043", "c2.s4.step2.b0045", "c2.s4.step2.b0047", "c2.s4.step2.b0049"] },
-      { "id": "c2.s4.step2.combat", "type": "activity", "sourceBlocks": ["c2.s4.step2.b0051"], "activityType": "combat", "binding": { "status": "pending", "issueId": "c2.s4.step2.i.combat" }, "outcomes": [{ "id": "c2.s4.step2.victory", "blocks": ["c2.s4.step2.b0109"], "next": { "kind": "block", "id": "c2.s4.step2.b0111" } }] },
+      { "id": "c2.s4.step2.combat", "type": "activity", "sourceBlocks": ["c2.s4.step2.b0051"], "activityType": "combat", "binding": {
+  "status": "specified",
+  "key": "c2-s4-tunnel"
+}, "outcomes": [{ "id": "c2.s4.step2.victory", "blocks": ["c2.s4.step2.b0109"], "next": { "kind": "block", "id": "c2.s4.step2.b0111" } }] },
       { "id": "c2.s4.step2.veteranOrder", "type": "trigger", "sourceBlocks": ["c2.s4.step2.b0057"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s4.step2.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s4.step2.i.triggers" }, "blocks": ["c2.s4.step2.b0059", "c2.s4.step2.b0061", "c2.s4.step2.b0063"] },
       { "id": "c2.s4.step2.archerKill", "type": "trigger", "sourceBlocks": ["c2.s4.step2.b0065"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s4.step2.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s4.step2.i.triggers" }, "blocks": ["c2.s4.step2.b0067", "c2.s4.step2.b0069"] },
       { "id": "c2.s4.step2.after", "type": "scene", "sourceBlocks": ["c2.s4.step2.b0109"], "blocks": ["c2.s4.step2.b0109", "c2.s4.step2.b0111", "c2.s4.step2.b0113", "c2.s4.step2.b0115", "c2.s4.step2.b0117", "c2.s4.step2.b0119", "c2.s4.step2.b0121", "c2.s4.step2.b0123"] },

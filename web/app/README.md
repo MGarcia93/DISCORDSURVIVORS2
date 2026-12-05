@@ -37,9 +37,10 @@ Campaign flows drive the board through `tests/browser/tacticalPlay.ts`.
   cursor. Event completion uses the campaign coordinator result.
 - `fixtures.ts` holds the development fixtures only (event → content-v2 tactical combat → event,
   with conditional debrief text). It loads exclusively with `?fixtures=dev`, in its own chunk.
-- `storyStageFixture.ts` loads the authored first stage on demand: steps, encounter bindings,
-  rest and before/after scenes are derived from the story documents; nothing from the chapter
-  modules loads before the player enters the story.
+- `storyCampaign.ts` composes the whole authored campaign from the generated story index
+  (`src/story/storyIndex.ts`, produced by `npm run story:index`). Steps, activity types, bindings,
+  stages and inter-stage routes come from that metadata plus `stageTransitions`; documents and
+  scenes still load on demand, and combat nodes without authored content stay explicitly blocked.
 
 The campaign shell mounts the tactical component in `#battle-view`; there is no embedded legacy
 battle markup and no retry control.

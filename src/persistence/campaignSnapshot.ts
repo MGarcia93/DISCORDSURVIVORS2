@@ -3,6 +3,7 @@ import type { CampaignOwner } from '../campaign/campaignState.js';
 import type { CampaignCheckpoint } from '../campaign/campaignCheckpoint.js';
 import type { CampaignDefinition, CampaignReferences } from '../campaign/campaignDefinition.js';
 import type { ActorBinding, RunResources } from '../integration/campaignBattle.js';
+import type { ProgressionState } from '../progression/progression.js';
 
 export interface CampaignSnapshot {
   readonly saveVersion: 2;
@@ -14,6 +15,8 @@ export interface CampaignSnapshot {
   readonly consumedScenes: readonly string[];
   /** Carried consumables; absent in older saves, which start with no stock. */
   readonly inventory?: readonly { readonly potionId: string; readonly quantity: number }[];
+  /** Character XP, levels and learned abilities; absent in older saves, which start at level one. */
+  readonly progression?: ProgressionState;
 }
 export interface CampaignSaveContext {
   readonly definition: CampaignDefinition;
@@ -37,10 +40,29 @@ export function decodeCampaignSnapshot(raw: string, resolve: CampaignSaveResolve
     if (!record(value)) return invalid('Invalid campaign save');
     if (value.saveVersion !== 2) return invalid('Unsupported campaign save version', 'incompatible');
     const optionalInventory = Object.hasOwn(value, 'inventory');
-    if (!keys(value, optionalInventory
-      ? ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes', 'inventory']
-      : ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes'])
-      || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
+    const optionalProgression = Object.hasOwn(value, 'progression');
+    const saveKeys = ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes',
+      ...(optionalInventory ? ['inventory'] : []), ...(optionalProgression ? ['progression'] : [])];
+    if (!keys(value, saveKeys) || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
+    if (optionalProgression) {
+      const progression = value.progression;
+      if (!record(progression) || !keys(progression, ['characters', 'awardedSteps'])
+        || !Array.isArray(progression.characters) || !Array.isArray(progression.awardedSteps)) return invalid('Invalid progression');
+      const actors = new Set<string>();
+      for (const character of progression.characters) {
+        if (!record(character) || !keys(character, ['actorDefinitionId', 'xp', 'level', 'learnedAbilityIds'])
+          || typeof character.actorDefinitionId !== 'string' || !character.actorDefinitionId.trim()
+          || actors.has(character.actorDefinitionId)
+          || !Number.isSafeInteger(character.xp) || character.xp < 0
+          || !Number.isSafeInteger(character.level) || character.level < 1 || character.level > 5
+          || !Array.isArray(character.learnedAbilityIds)
+          || !character.learnedAbilityIds.every((id: unknown) => typeof id === 'string' && id.trim())
+          || new Set(character.learnedAbilityIds).size !== character.learnedAbilityIds.length) return invalid('Invalid progression character');
+        actors.add(character.actorDefinitionId);
+      }
+      if (!progression.awardedSteps.every((id: unknown) => typeof id === 'string' && id.trim())
+        || new Set(progression.awardedSteps).size !== progression.awardedSteps.length) return invalid('Invalid progression rewards');
+    }
     if (optionalInventory && (!Array.isArray(value.inventory)
       || !value.inventory.every((entry: unknown) => record(entry) && keys(entry, ['potionId', 'quantity'])
         && typeof entry.potionId === 'string' && entry.potionId.trim()

@@ -15,7 +15,8 @@
     "build:web": "vite build",
     "preview:web": "vite preview",
     "typecheck:web": "tsc -p tsconfig.web.json",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "story:index": "node scripts/generate-story-index.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

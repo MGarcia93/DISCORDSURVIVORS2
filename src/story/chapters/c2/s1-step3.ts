@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/chapter-02-phandalin/stage-01/03_step_3_problemas_con_los_redbrands.md
 // Reviewed semantic cues must be authored on top of these exact source blocks.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
     "schemaVersion": 1,
@@ -1489,7 +1489,10 @@ const document = {
         { "id": "c2.s1.step3.negotiate", "label": "Intentar negociar", "blocks": ["c2.s1.step3.b0026"], "next": { "kind": "pending", "issueId": "c2.s1.step3.i.negotiation" } },
         { "id": "c2.s1.step3.attack", "label": "Atacar", "blocks": ["c2.s1.step3.b0032", "c2.s1.step3.b0034"], "next": { "kind": "block", "id": "c2.s1.step3.b0036" } }
       ] },
-      { "id": "c2.s1.step3.combat", "type": "activity", "sourceBlocks": ["c2.s1.step3.b0036"], "activityType": "combat", "binding": { "status": "pending", "issueId": "c2.s1.step3.i.combat" }, "outcomes": [{ "id": "c2.s1.step3.victory", "blocks": ["c2.s1.step3.b0086"], "next": { "kind": "block", "id": "c2.s1.step3.b0088" } }] },
+      { "id": "c2.s1.step3.combat", "type": "activity", "sourceBlocks": ["c2.s1.step3.b0036"], "activityType": "combat", "binding": {
+  "status": "specified",
+  "key": "c2-s1-redbrands"
+}, "outcomes": [{ "id": "c2.s1.step3.victory", "blocks": ["c2.s1.step3.b0086"], "next": { "kind": "block", "id": "c2.s1.step3.b0088" } }] },
       { "id": "c2.s1.step3.archerLine", "type": "trigger", "sourceBlocks": ["c2.s1.step3.b0044"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s1.step3.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s1.step3.i.triggers" }, "blocks": ["c2.s1.step3.b0046", "c2.s1.step3.b0048"] },
       { "id": "c2.s1.step3.furyLine", "type": "trigger", "sourceBlocks": ["c2.s1.step3.b0056"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s1.step3.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s1.step3.i.triggers" }, "blocks": ["c2.s1.step3.b0058", "c2.s1.step3.b0060", "c2.s1.step3.b0062"] },
       { "id": "c2.s1.step3.after", "type": "scene", "sourceBlocks": ["c2.s1.step3.b0086"], "blocks": ["c2.s1.step3.b0086", "c2.s1.step3.b0088", "c2.s1.step3.b0090", "c2.s1.step3.b0092", "c2.s1.step3.b0094", "c2.s1.step3.b0096", "c2.s1.step3.b0098", "c2.s1.step3.b0100", "c2.s1.step3.b0102", "c2.s1.step3.b0104", "c2.s1.step3.b0106"] },

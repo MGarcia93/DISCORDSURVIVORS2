@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "c1.trail-bend",
+  "tileset": "forest",
+  "ambience": [
+    "amb-bird-a",
+    "amb-cricket-a",
+    "amb-leaves-a",
+    "amb-bird-b"
+  ],
+  "legend": {
+    ".": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "T": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "tree_big_02"
+    },
+    "R": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "rock_medium_01"
+    },
+    "b": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false,
+      "prop": "bush_01"
+    }
+  },
+  "rows": [
+    "T..b.T......T...b.",
+    "...T....R.........",
+    "..b....T.....T....",
+    ".T........R.......",
+    ".....T......T.....",
+    "=====..T.........b",
+    "=======..R........",
+    "......===....T....",
+    "..T.....====......",
+    ".......T...====...",
+    "...R.........=====",
+    "T....T...T.......T"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.thundertree",
+  "tileset": "ruins",
+  "ambience": [
+    "amb-bird-c",
+    "amb-leaves-a",
+    "amb-cricket-b"
+  ],
+  "legend": {
+    ".": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "U": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "ruined_cottage_01"
+    },
+    "T": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "ruined_tower_01"
+    },
+    "C": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "broken_column_01"
+    },
+    "R": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false,
+      "prop": "rubble_01"
+    },
+    "d": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "dead_tree_01"
+    },
+    "w": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "broken_wall_left_01"
+    },
+    "W": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "broken_wall_right_01"
+    }
+  },
+  "rows": [
+    "U..d....T....d..U.",
+    "...R....C....R....",
+    "..T....C.....T....",
+    ".....R....d.......",
+    "..d..........R....",
+    "==================",
+    "==================",
+    "....R....C........",
+    "..T....d.....T....",
+    ".....C....R.......",
+    "U..d....T....d..U.",
+    "...R....C....R...."
+  ]
+}

@@ -1,0 +1,251 @@
+[
+  {
+    "id": "c1-s3-interior-guards",
+    "mapId": "c1.cave-interior",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "goblin-guard",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "goblin",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "goblin-archer",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c1-s3-sildar-guards",
+    "mapId": "c1.cave-interior",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "goblin-guard",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 3
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "goblin-archer",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "goblin",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c1-s3-klarg",
+    "mapId": "c1.klarg-chamber",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 1,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 1,
+          "y": 7
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 7
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "klarg",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 16,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "goblin",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 17,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "wolf",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 16,
+          "y": 8
+        },
+        "elevation": 0
+      }
+    ]
+  }
+]

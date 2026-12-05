@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/chapter-02-phandalin/stage-04/04_step_4_boss_glasstaff.md
 // Reviewed semantic cues must be authored on top of these exact source blocks.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
     "schemaVersion": 1,
@@ -2552,7 +2552,10 @@ const document = {
       { "id": "c2.s4.step4.arrivalNear", "type": "branch", "sourceBlocks": ["c2.s4.step4.b0021"], "condition": (context) => context.flags["c2.glasstaff.posicion"] === "cerca", "thenBlocks": ["c2.s4.step4.b0023", "c2.s4.step4.b0025", "c2.s4.step4.b0027", "c2.s4.step4.b0029"], "elseBlocks": [], "elseSequence": ["c2.s4.step4.arrivalFar"] },
       { "id": "c2.s4.step4.arrivalFar", "type": "branch", "sourceBlocks": ["c2.s4.step4.b0032"], "condition": (context) => context.flags["c2.glasstaff.posicion"] === "lejos", "thenBlocks": ["c2.s4.step4.b0034", "c2.s4.step4.b0036", "c2.s4.step4.b0038", "c2.s4.step4.b0040", "c2.s4.step4.b0042"], "elseBlocks": [] },
       { "id": "c2.s4.step4.identity", "type": "scene", "sourceBlocks": ["c2.s4.step4.b0044"], "blocks": ["c2.s4.step4.b0046", "c2.s4.step4.b0048", "c2.s4.step4.b0050", "c2.s4.step4.b0052", "c2.s4.step4.b0054", "c2.s4.step4.b0056", "c2.s4.step4.b0058", "c2.s4.step4.b0060", "c2.s4.step4.b0062", "c2.s4.step4.b0064"] },
-      { "id": "c2.s4.step4.boss", "type": "activity", "sourceBlocks": ["c2.s4.step4.b0068"], "activityType": "boss", "binding": { "status": "pending", "issueId": "c2.s4.step4.i.boss" }, "outcomes": [
+      { "id": "c2.s4.step4.boss", "type": "activity", "sourceBlocks": ["c2.s4.step4.b0068"], "activityType": "boss", "binding": {
+  "status": "specified",
+  "key": "c2-s4-glasstaff"
+}, "outcomes": [
         { "id": "c2.s4.step4.victory", "blocks": [], "next": { "kind": "block", "id": "c2.s4.step4.b0186" } },
         { "id": "c2.s4.step4.escaped", "blocks": ["c2.s4.step4.b0176", "c2.s4.step4.b0178", "c2.s4.step4.b0180", "c2.s4.step4.b0182"], "next": { "kind": "block", "id": "c2.s4.step4.b0240" }, "sequence": ["c2.s4.step4.flagEscaped"] }
       ] },

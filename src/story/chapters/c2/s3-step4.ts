@@ -1,6 +1,6 @@
 // REVIEWED ANNOTATION from context/histories/chapter-02-phandalin/stage-03/04_step_4_nothic.md
 // Reviewed semantic cues must be authored on top of these exact source blocks.
-import type { StoryDocument } from '../../storyContract.js';
+import type { StoryDocument } from '../../storyDocument.js';
 
 const document = {
     "schemaVersion": 1,
@@ -3331,7 +3331,10 @@ const document = {
         { "id": "c2.s3.step4.bargainOk", "blocks": ["c2.s3.step4.b0219", "c2.s3.step4.b0221", "c2.s3.step4.b0223", "c2.s3.step4.b0225", "c2.s3.step4.b0227", "c2.s3.step4.b0229", "c2.s3.step4.b0231", "c2.s3.step4.b0233", "c2.s3.step4.b0235"], "sequence": ["c2.s3.step4.flagNegotiated"] },
         { "id": "c2.s3.step4.bargainFail", "blocks": ["c2.s3.step4.b0240", "c2.s3.step4.b0242"], "sequence": ["c2.s3.step4.combat"] }
       ] },
-      { "id": "c2.s3.step4.combat", "type": "activity", "sourceBlocks": ["c2.s3.step4.b0258"], "activityType": "combat", "binding": { "status": "pending", "issueId": "c2.s3.step4.i.combat" }, "outcomes": [{ "id": "c2.s3.step4.victory", "blocks": [], "next": { "kind": "block", "id": "c2.s3.step4.b0314" }, "sequence": ["c2.s3.step4.flagDefeated"] }] },
+      { "id": "c2.s3.step4.combat", "type": "activity", "sourceBlocks": ["c2.s3.step4.b0258"], "activityType": "combat", "binding": {
+  "status": "specified",
+  "key": "c2-s3-cellar"
+}, "outcomes": [{ "id": "c2.s3.step4.victory", "blocks": [], "next": { "kind": "block", "id": "c2.s3.step4.b0314" }, "sequence": ["c2.s3.step4.flagDefeated"] }] },
       { "id": "c2.s3.step4.flagNegotiated", "type": "effect", "sourceBlocks": ["c2.s3.step4.b0233"], "command": "setFlag", "parameters": { "key": "c2.nothic.resolution", "value": "negociado" } },
       { "id": "c2.s3.step4.flagDefeated", "type": "effect", "sourceBlocks": ["c2.s3.step4.b0308"], "command": "setFlag", "parameters": { "key": "c2.nothic.resolution", "value": "derrotado" } },
       { "id": "c2.s3.step4.rotLine", "type": "trigger", "sourceBlocks": ["c2.s3.step4.b0264"], "event": "action.resolved", "scope": "encounter", "once": true, "condition": { "op": "pending", "issueId": "c2.s3.step4.i.triggers" }, "binding": { "status": "pending", "issueId": "c2.s3.step4.i.triggers" }, "blocks": ["c2.s3.step4.b0266", "c2.s3.step4.b0268", "c2.s3.step4.b0270", "c2.s3.step4.b0272", "c2.s3.step4.b0274"] },

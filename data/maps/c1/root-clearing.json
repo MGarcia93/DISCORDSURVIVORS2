@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "c1.root-clearing",
+  "tileset": "forest",
+  "ambience": [
+    "amb-cricket-b",
+    "amb-leaves-a",
+    "amb-bird-c"
+  ],
+  "legend": {
+    ".": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "T": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "tree_small_01"
+    },
+    "R": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "rock_cluster_01"
+    },
+    "L": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "log_01"
+    },
+    "b": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false,
+      "prop": "fern_01"
+    }
+  },
+  "rows": [
+    "T....T......T...T.",
+    "...T.........R....",
+    ".T....L....T......",
+    "......L...........",
+    "....T.....L....T..",
+    "==================",
+    "==================",
+    "....R.....L.......",
+    "..T.....L.....T...",
+    ".......T....R.....",
+    "...R.........L....",
+    "T....T...T.......T"
+  ]
+}

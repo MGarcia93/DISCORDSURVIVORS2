@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.forest-camp",
+  "tileset": "forest",
+  "ambience": [
+    "amb-cricket-b",
+    "amb-leaves-a",
+    "amb-bird-c"
+  ],
+  "legend": {
+    ".": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "T": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "tree_big_01"
+    },
+    "t": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "tree_small_01"
+    },
+    "R": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "rock_medium_01"
+    },
+    "L": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "log_01"
+    },
+    "c": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "crate_01"
+    },
+    "B": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "barrel_01"
+    },
+    "f": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "campfire_01"
+    }
+  },
+  "rows": [
+    "T....T......T...T.",
+    "...T....R.........",
+    "..t....L....T.....",
+    ".....c.....B......",
+    "....T...f..T......",
+    "==================",
+    "==================",
+    "....R.....L.......",
+    "..T.....L....T....",
+    ".......T....R.....",
+    "...R.........L....",
+    "T....T...T.......T"
+  ]
+}

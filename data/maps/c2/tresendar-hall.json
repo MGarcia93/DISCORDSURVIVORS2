@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "c2.tresendar-hall",
+  "tileset": "dungeon",
+  "ambience": [
+    "amb-drip-a",
+    "amb-cricket-a"
+  ],
+  "legend": {
+    ".": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "cracked",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "#": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "P": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "pillar_01"
+    },
+    "B": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "brazier_01"
+    },
+    "T": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "table_01"
+    },
+    "b": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "barrel_01"
+    },
+    "c": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "cage_01"
+    }
+  },
+  "rows": [
+    "##################",
+    "#................#",
+    "#..P..........P..#",
+    "#................#",
+    "#.......T........#",
+    "#................#",
+    "#................#",
+    "#.......B........#",
+    "#..P.........P...#",
+    "#................#",
+    "#................#",
+    "##################"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "c1.wide-path",
+  "tileset": "forest",
+  "ambience": [
+    "amb-bird-b",
+    "amb-cricket-a",
+    "amb-leaves-a",
+    "amb-bird-a"
+  ],
+  "legend": {
+    ".": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "=": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "T": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true,
+      "prop": "tree_big_01"
+    },
+    "R": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false,
+      "prop": "rock_medium_02"
+    }
+  },
+  "rows": [
+    "T....T......T...T.",
+    "...T....R.........",
+    ".......T.....T....",
+    ".T........R.......",
+    ".....T......T.....",
+    "==================",
+    "==================",
+    "==================",
+    ".....R...T........",
+    "..T.........R..T..",
+    ".......T..........",
+    "T....T...T.......T"
+  ]
+}

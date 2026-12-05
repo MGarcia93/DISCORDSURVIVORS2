@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "levels": [0, 300, 900, 2700, 6500],
+  "heroes": {
+    "maxi": { "source": "El pacto", "line": "El pacto responde con algo nuevo, aunque todavía no tenga nombre." },
+    "negro": { "source": "El entrenamiento", "line": "Tantas flechas y dagas le enseñaron algo nuevo." },
+    "papafrita": { "source": "La furia", "line": "La furia de Boca le enseña algo nuevo." },
+    "johnny": { "source": "El ki", "line": "El ki fluye distinto y le muestra algo nuevo." },
+    "papasito": { "source": "La música", "line": "La música le sale sola y le da algo nuevo." },
+    "solago": { "source": "El juramento", "line": "Su juramento le concede algo nuevo." },
+    "warrior": { "source": "El círculo de las esporas", "line": "El círculo de las esporas le muestra algo nuevo." }
+  }
+}

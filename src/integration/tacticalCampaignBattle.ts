@@ -69,8 +69,12 @@ export function prepareTacticalCampaignBattle(
     }
     for (const use of sheet.uses) {
       const ability = content.abilities.find((entry) => entry.id === use.abilityId);
-      const maximum = ability?.uses ?? null;
-      if (!ability || !actor.abilityIds.includes(use.abilityId) || use.maxUses !== maximum
+      if (!ability) return invalid('Persistent ability ledger references an unknown ability');
+      // Progression limits a character to its learned abilities, but the sheet keeps authored
+      // charges for future levels; only the equipped limits are enforced here.
+      if (!actor.abilityIds.includes(use.abilityId)) continue;
+      const maximum = ability.uses ?? null;
+      if (use.maxUses !== maximum
         || (maximum === null ? use.remaining !== null
           : !Number.isSafeInteger(use.remaining) || use.remaining === null || use.remaining < 0 || use.remaining > maximum)) {
         return invalid('Persistent ability ledger does not match equipped ability limits');
@@ -174,9 +178,13 @@ export function carryTacticalResources(resources: RunResources, bindings: readon
     if (!binding) return sheet;
     const actor = session.snapshot.combat.encounter.combatants.find((candidate) => candidate.id === binding.actorInstanceId)!;
     if (actor.status === 'downed') throw new Error('Cannot carry an unclosed downed sheet');
-    return { ...sheet, hp: actor.hp, status: actor.status,
-      uses: session.snapshot.uses.filter((use) => use.actorId === actor.id)
-        .map(({ actorId: _id, ...use }) => use) };
+    const fought = session.snapshot.uses.filter((use) => use.actorId === actor.id)
+      .map(({ actorId: _id, ...use }) => use);
+    // Keep authored charges for abilities the character has not learned yet; only fought
+    // abilities consume their ledger entry in this encounter.
+    const uses = sheet.uses.map((use) => fought.find((entry) => entry.abilityId === use.abilityId) ?? use);
+    for (const use of fought) if (!uses.some((entry) => entry.abilityId === use.abilityId)) uses.push(use);
+    return { ...sheet, hp: actor.hp, status: actor.status, uses };
   });
 }
 

@@ -77,7 +77,7 @@ test('new game and continue choose a slot without changing other saves', async (
   await expect(savedCard).toContainText('Capítulo 1');
   await expect(savedCard).toContainText('La emboscada del camino');
   await expect(savedCard).toContainText('In progress');
-  await expect(savedCard).not.toContainText('story-c1-stage1');
+  await expect(savedCard).not.toContainText('story-campaign');
   await expect(savedCard.locator('.save-card-portrait')).toHaveCount(4);
   await savedCard.click();
   await page.screenshot({ path: testInfo.outputPath('slot-cards-desktop.png') });
@@ -101,7 +101,7 @@ test('new game and continue choose a slot without changing other saves', async (
 
 test('development menu keeps its fixture and selected-slot controls', async ({ page }) => {
   await page.goto('/shell.html?fixtures=dev');
-  await expect(page.getByTestId('menu-start-story-c1-stage1')).toBeVisible();
+  await expect(page.getByTestId('menu-start-story-campaign')).toBeVisible();
   await page.getByTestId('save-slot').nth(2).click();
   await expect(page.getByTestId('save-slot').nth(2)).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('menu-load')).toBeDisabled();

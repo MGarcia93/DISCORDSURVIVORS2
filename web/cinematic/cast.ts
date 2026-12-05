@@ -32,3 +32,20 @@ export const prologuePortraits = new Map(prologueCast.map((entry) => [entry.id, 
 /** Validation registry: bodies only, so every speaker carries the one neutral face. */
 export const prologueCharacters = Object.fromEntries(prologueCast.map((entry) =>
   [entry.id, { name: entry.label, expressions: { neutral: true } }] as const));
+
+/** Everything the screen needs to draw one authored cast. */
+export interface CinematicCast {
+  readonly entries: readonly PrologueCastEntry[];
+  readonly characters: Readonly<Record<string, { readonly name: string; readonly expressions: Record<string, true> }>>;
+  readonly labels: ReadonlyMap<string, string>;
+  readonly drawers: ReadonlyMap<string, PrologueCastEntry['draw']>;
+  readonly portraits: ReadonlyMap<string, string>;
+}
+
+export const prologueCinematicCast: CinematicCast = {
+  entries: prologueCast,
+  characters: prologueCharacters as CinematicCast['characters'],
+  labels: prologueLabels,
+  drawers: prologueDrawers,
+  portraits: prologuePortraits,
+};

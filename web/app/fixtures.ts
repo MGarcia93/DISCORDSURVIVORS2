@@ -10,9 +10,9 @@ import { loadFirstDeathScene } from '../../src/integration/firstDeathScene.js';
 export { DEFAULT_PARTY, partyOf, resolveFixtureTactical } from './fixtureTypes.js';
 export type { AppFixture } from './fixtureTypes.js';
 import type { AppFixture } from './fixtureTypes.js';
-import { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor } from './storyStageFixture.js';
+import { storyCampaignDescriptor, storyCampaignFixture } from './storyCampaign.js';
 
-export { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor };
+export { storyCampaignDescriptor, storyCampaignFixture };
 import {
   CAMPAIGN_ENCOUNTER_ID, campaignContent, campaignSetup, firstStageProps, firstStageRoad, firstStageSetup,
   TACTICAL_AI_PROFILE, TACTICAL_ENCOUNTER_ID, tacticalFixtureContent,

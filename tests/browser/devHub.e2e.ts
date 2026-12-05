@@ -9,7 +9,7 @@ test('every development page is its own route and reads the real data', async ({
   await expect(page.locator('a.card')).toHaveCount(5);
 
   await page.goto('/dev/audio.html');
-  await expect(page.locator('.row')).toHaveCount(30);
+  await expect(page.locator('.row')).toHaveCount(31);
 
   await page.goto('/dev/maps.html');
   await expect(page.locator('canvas')).toBeVisible();
@@ -25,8 +25,12 @@ test('every development page is its own route and reads the real data', async ({
   await expect(page.locator('select').nth(1)).toHaveValue('enemy-1');
 
   await page.goto('/dev/cinematics.html');
-  await expect(page.getByRole('button', { name: '▶ Play' })).toBeVisible();
-  await expect(page.locator('select option')).toHaveText(['Prologue']);
+  await expect(page.locator('select option')).toHaveCount(4);
+  await expect(page.getByRole('link', { name: '▶ Play scene' }))
+    .toHaveAttribute('href', '/cinematic.html?scene=prologue.portal-exit');
+  await page.locator('select').selectOption('prologue.dnd.b');
+  await expect(page.getByRole('link', { name: '▶ Play scene' }))
+    .toHaveAttribute('href', '/cinematic.html?scene=prologue.dnd.b');
 
   await page.goto('/dev/characters.html');
   await expect(page.locator('button[data-kind="hero"]')).toHaveCount(7);
