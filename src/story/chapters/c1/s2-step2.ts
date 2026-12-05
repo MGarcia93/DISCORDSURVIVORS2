@@ -664,10 +664,7 @@ const document = {
           "c1.s2.step2.b0029"
         ],
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s2.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'actor.defeated' && event.sourceActorId === context.members['member.jhony']?.combatActorId,
         "blocks": [
           "c1.s2.step2.b0027",
           "c1.s2.step2.b0028",

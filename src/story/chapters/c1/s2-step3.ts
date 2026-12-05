@@ -692,10 +692,7 @@ const document = {
           "c1.s2.step3.b0025"
         ],
         "event": "status.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s2.step3.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'status.applied' && event.status === 'prone' && Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
         "blocks": [
           "c1.s2.step3.b0023",
           "c1.s2.step3.b0024",
@@ -715,10 +712,7 @@ const document = {
           "c1.s2.step3.b0031"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s2.step3.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.warrior']?.combatActorId && event.abilityId === 'warrior-spores',
         "blocks": [
           "c1.s2.step3.b0029",
           "c1.s2.step3.b0030",
@@ -740,10 +734,7 @@ const document = {
           "c1.s2.step3.b0039"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s2.step3.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papasito']?.combatActorId && (event.abilityId?.startsWith('papasito-') ?? false),
         "blocks": [
           "c1.s2.step3.b0035",
           "c1.s2.step3.b0036",

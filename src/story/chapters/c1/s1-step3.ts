@@ -1285,10 +1285,7 @@ const document = {
           "c1.s1.step3.b0057"
         ],
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s1.step3.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && event.targetId === context.members['member.papafrita']?.combatActorId && event.amount >= 10,
         "blocks": [
           "c1.s1.step3.b0055",
           "c1.s1.step3.b0056",
@@ -1355,10 +1352,7 @@ const document = {
           "c1.s1.step3.b0077"
         ],
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s1.step3.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'actor.defeated' && event.sourceActorId === context.members['member.papasito']?.combatActorId,
         "blocks": [
           "c1.s1.step3.b0075",
           "c1.s1.step3.b0076",

@@ -943,10 +943,7 @@ const document = {
           "c1.s3.step2.b0031"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.negro']?.combatActorId && event.abilityId === 'dagger-strike',
         "blocks": [
           "c1.s3.step2.b0029",
           "c1.s3.step2.b0030",
@@ -966,10 +963,7 @@ const document = {
           "c1.s3.step2.b0037"
         ],
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && event.targetId === context.members['member.solago']?.combatActorId && event.amount >= 10,
         "blocks": [
           "c1.s3.step2.b0035",
           "c1.s3.step2.b0036",
@@ -990,11 +984,8 @@ const document = {
           "c1.s3.step2.b0044",
           "c1.s3.step2.b0045"
         ],
-        "event": "status.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step2.issue.reactive-events"
-        },
+        "event": "action.resolved",
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papafrita']?.combatActorId && event.abilityId === 'papafrita-berserk',
         "blocks": [
           "c1.s3.step2.b0041",
           "c1.s3.step2.b0042",
@@ -1016,10 +1007,7 @@ const document = {
           "c1.s3.step2.b0051"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.warrior']?.combatActorId && event.abilityId === 'warrior-spores',
         "blocks": [
           "c1.s3.step2.b0049",
           "c1.s3.step2.b0050",
@@ -1043,10 +1031,7 @@ const document = {
           "c1.s3.step2.b0061"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step2.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papasito']?.combatActorId && (event.abilityId?.startsWith('papasito-') ?? false),
         "blocks": [
           "c1.s3.step2.b0055",
           "c1.s3.step2.b0056",

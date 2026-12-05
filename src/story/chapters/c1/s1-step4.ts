@@ -1200,10 +1200,7 @@ const document = {
           "c1.s1.step4.b0045"
         ],
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'actor.defeated' && event.sourceActorId === context.members['member.jhony']?.combatActorId && event.actorId !== context.members['member.jhony']?.combatActorId,
         "blocks": [
           "c1.s1.step4.b0043",
           "c1.s1.step4.b0044",
@@ -1227,10 +1224,7 @@ const document = {
           "c1.s1.step4.b0055"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s1.step4.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.maxi']?.combatActorId && (event.abilityId === 'eldritch-blast' || (event.abilityId?.startsWith('maxi-') ?? false)),
         "blocks": [
           "c1.s1.step4.b0049",
           "c1.s1.step4.b0050",

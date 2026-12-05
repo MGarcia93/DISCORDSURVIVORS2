@@ -3085,10 +3085,7 @@ const document = {
           "c1.s3.step5.b0095"
         ],
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step5.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && Object.values(context.members).some((entry) => entry?.combatActorId === event.targetId) && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId) && event.amount >= 12,
         "blocks": [
           "c1.s3.step5.b0091",
           "c1.s3.step5.b0092",
@@ -3113,11 +3110,8 @@ const document = {
           "c1.s3.step5.b0104",
           "c1.s3.step5.b0105"
         ],
-        "event": "status.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step5.issue.reactive-events"
-        },
+        "event": "action.resolved",
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papafrita']?.combatActorId && event.abilityId === 'papafrita-berserk',
         "blocks": [
           "c1.s3.step5.b0099",
           "c1.s3.step5.b0100",
@@ -3143,10 +3137,7 @@ const document = {
           "c1.s3.step5.b0113"
         ],
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step5.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && event.targetId === context.members['member.solago']?.combatActorId && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
         "blocks": [
           "c1.s3.step5.b0109",
           "c1.s3.step5.b0110",
@@ -3168,10 +3159,7 @@ const document = {
           "c1.s3.step5.b0119"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step5.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.negro']?.combatActorId && event.hit === true && (event.damage ?? 0) > 0,
         "blocks": [
           "c1.s3.step5.b0117",
           "c1.s3.step5.b0118",
@@ -3193,10 +3181,7 @@ const document = {
           "c1.s3.step5.b0127"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step5.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.warrior']?.combatActorId && event.abilityId === 'warrior-spores',
         "blocks": [
           "c1.s3.step5.b0123",
           "c1.s3.step5.b0124",
@@ -3222,10 +3207,7 @@ const document = {
           "c1.s3.step5.b0137"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step5.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papasito']?.combatActorId && (event.abilityId?.startsWith('papasito-') ?? false),
         "blocks": [
           "c1.s3.step5.b0131",
           "c1.s3.step5.b0132",
@@ -3251,10 +3233,7 @@ const document = {
           "c1.s3.step5.b0145"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step5.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.maxi']?.combatActorId && (event.abilityId === 'eldritch-blast' || (event.abilityId?.startsWith('maxi-') ?? false)) && event.hit === false,
         "blocks": [
           "c1.s3.step5.b0141",
           "c1.s3.step5.b0142",
@@ -3332,10 +3311,7 @@ const document = {
           "c1.s3.step5.b0179"
         ],
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s3.step5.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && event.actorId === context.members['member.papafrita']?.combatActorId && !Object.values(context.members).some((entry) => entry?.combatActorId === event.targetId) && event.amount >= 10,
         "blocks": [
           "c1.s3.step5.b0175",
           "c1.s3.step5.b0176",

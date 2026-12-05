@@ -1150,10 +1150,7 @@ const document = {
           "c1.s2.step6.b0055"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s2.step6.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.jhony']?.combatActorId && event.action === 'attack',
         "blocks": [
           "c1.s2.step6.b0053",
           "c1.s2.step6.b0054",
@@ -1172,11 +1169,8 @@ const document = {
           "c1.s2.step6.b0060",
           "c1.s2.step6.b0061"
         ],
-        "event": "status.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s2.step6.issue.reactive-events"
-        },
+        "event": "action.resolved",
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papafrita']?.combatActorId && event.abilityId === 'papafrita-berserk',
         "blocks": [
           "c1.s2.step6.b0059",
           "c1.s2.step6.b0060",
@@ -1196,10 +1190,7 @@ const document = {
           "c1.s2.step6.b0067"
         ],
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c1.s2.step6.issue.reactive-events"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.solago']?.combatActorId && event.abilityId === 'solago-protection',
         "blocks": [
           "c1.s2.step6.b0065",
           "c1.s2.step6.b0066",
