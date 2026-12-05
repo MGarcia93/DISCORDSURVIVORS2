@@ -63,3 +63,12 @@ test('builds the follow-up scene for a chosen option', async () => {
   expect(validateNarrativeScene(hide!.scene).ok).toBe(true);
   expect(await storyCampaignFixture.loadChoiceOutcome!('c1.s2.step4.event', 'missing')).toBeUndefined();
 });
+
+test('c3.s2 after-combat scene presents the authored route choice', async () => {
+  const scene = await storyCampaignFixture.loadScene!('c3.s2.step7.after');
+  const choice = scene.steps.find((step) => step.kind === 'choice');
+  expect(choice?.kind === 'choice' && choice.choiceId).toBe('c3.s2.step7.choice.stage3');
+  const ids = choice?.kind === 'choice' ? choice.options.map((option) => option.id) : [];
+  expect(ids).toContain('c3.s2.step7.option.thundertree');
+  expect(ids).toContain('c3.s2.step7.option.wyvern-tor');
+});

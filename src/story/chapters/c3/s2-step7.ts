@@ -2182,7 +2182,10 @@ const document = {
         "binding": {
           "status": "specified",
           "key": "c3-s2-no-alarm"
-        }
+        },
+        "outcomes": [
+          { "id": "c3.s2.step7.after-combat", "blocks": [], "sequence": ["c3.s2.step7.scene.return", "c3.s2.step7.branch.gundren-continuity", "c3.s2.step7.scene.mission", "c3.s2.step7.branch.map", "c3.s2.step7.choice.stage3"] }
+        ]
       },
       {
         "id": "c3.s2.step7.scene.return",
