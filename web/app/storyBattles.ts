@@ -11,6 +11,7 @@ import { DEFAULT_TACTICAL_AI_PROFILE } from '../../src/combat/planEnemyTurn.js';
 import { atlasPack } from '../tactical/environments.js';
 import { catalogIds } from '../audio/catalog.js';
 import { audioCatalog } from '../audio/catalogData.js';
+import { POTION_HEALING } from './storyLoot.js';
 import type { AppFixture } from './fixtureTypes.js';
 
 const maps = [ambush, patrol, reinforcements].map((map) => loadBattleMap(map, catalogIds(audioCatalog)));
@@ -31,7 +32,8 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
     }
   }
   for (const prop of map.props) if (!pack.props.frames[prop.sprite]) throw new Error(`Unknown story prop: ${prop.sprite}`);
-  return [encounter.id, { setup: { terrain: map.terrain, sightBlockers: map.sightBlockers },
+  return [encounter.id, { setup: { terrain: map.terrain, sightBlockers: map.sightBlockers,
+    potions: [{ id: 'potion', healing: POTION_HEALING, target: 'self' as const, range: 0, maxElevationDelta: 0 }] },
     profile: { ...DEFAULT_TACTICAL_AI_PROFILE, slack: 2 }, ...(pack.theme === undefined ? {} : { theme: pack.theme }),
     props: map.props.map((prop) => ({ ...prop, kind: 'decoration' as const })),
     ...(map.ambience === undefined ? {} : { ambience: map.ambience }),

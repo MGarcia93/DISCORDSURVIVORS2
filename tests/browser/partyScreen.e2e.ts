@@ -169,6 +169,66 @@ test('shared inventory targets only wounded applied heroes and persists healing 
   await expect(page.getByTestId('party-potion-stock')).toContainText('1');
 });
 
+test('reserves retain HP and spent uses after replacement and reload', async ({ page }) => {
+  await startNew(page);
+  await page.getByTestId('party-close').click();
+  await page.evaluate(key => {
+    const save = JSON.parse(localStorage.getItem(key)!);
+    const hero = save.resources.find((entry: { actorDefinitionId: string }) => entry.actorDefinitionId === 'papasito');
+    hero.hp = 10;
+    for (const use of hero.uses) if (use.maxUses !== null) use.remaining = 0;
+    localStorage.setItem(key, JSON.stringify(save));
+  }, KEY);
+  await load(page);
+  const original = JSON.parse((await stored(page))!).resources.find((entry: { actorDefinitionId: string }) => entry.actorDefinitionId === 'papasito');
+  await page.getByTestId('party-tab-formation').click();
+  await page.getByTestId('party-hero-papasito').click();
+  await page.getByTestId('party-hero-solago').click();
+  await page.getByTestId('party-apply').click();
+  await load(page);
+  await page.getByTestId('party-tab-formation').click();
+  await page.getByTestId('party-hero-solago').click();
+  await page.getByTestId('party-hero-papasito').click();
+  await page.getByTestId('party-apply').click();
+  await load(page);
+  const restored = JSON.parse((await stored(page))!).resources.find((entry: { actorDefinitionId: string }) => entry.actorDefinitionId === 'papasito');
+  expect([restored.hp, restored.uses]).toEqual([10, original.uses]);
+  await expect(page.getByTestId('party-overview-papasito')).toContainText('10 /');
+});
+
+test('failed Party saves preserve formation, HP, uses, stock and stored bytes', async ({ page }) => {
+  await startNew(page);
+  await page.getByTestId('party-close').click();
+  await page.evaluate(key => {
+    const save = JSON.parse(localStorage.getItem(key)!);
+    save.resources[0].hp = 10;
+    localStorage.setItem(key, JSON.stringify(save));
+  }, KEY);
+  await load(page);
+  const before = await stored(page);
+  await page.evaluate(() => {
+    Storage.prototype.setItem = function () { throw new DOMException('Storage full', 'QuotaExceededError'); };
+  });
+  await page.getByTestId('party-tab-formation').click();
+  await page.getByTestId('party-hero-papasito').click();
+  await page.getByTestId('party-hero-solago').click();
+  await page.getByTestId('party-apply').click();
+  await expect(page.getByTestId('party-screen')).toBeVisible();
+  await expect(page.getByTestId('party-current')).toContainText('Rowan');
+  await expect(page.getByTestId('party-current')).not.toContainText('Solago');
+  expect(await stored(page)).toBe(before);
+  await page.getByTestId('party-tab-inventory').click();
+  await page.getByTestId('party-potion-stock').click();
+  await page.getByTestId('party-hero-papafrita').click();
+  await expect(page.getByTestId('party-notice')).toContainText('Party save failed');
+  await expect(page.getByTestId('party-potion-stock')).toContainText('2');
+  await page.getByTestId('party-tab-summary').click();
+  await expect(page.getByTestId('party-overview-papafrita')).toContainText('10 / 32');
+  expect(await stored(page)).toBe(before);
+  await load(page);
+  await expect(page.getByTestId('party-overview-papafrita')).toContainText('10 / 32');
+});
+
 test('smaller squads reload and an empty formation cannot be confirmed', async ({ page }) => {
   await startNew(page);
   await page.getByTestId('party-tab-formation').click();

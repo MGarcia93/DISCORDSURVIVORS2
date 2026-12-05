@@ -71,6 +71,7 @@ interface ActiveRun {
   readonly resources: RunResources;
   readonly party: readonly ActorBinding[];
   readonly inventory: readonly { readonly potionId: string; readonly quantity: number }[];
+  readonly reserves: NonNullable<CampaignSnapshot['reserves']>;
   readonly factBuffer: Map<string, BattleFact[]>;
   /** The party panel opens by itself only on the first map entry of a new run. */
   partyPrompted: boolean;
@@ -119,7 +120,13 @@ function saveContext(id: string, party?: readonly ActorBinding[]): CampaignSaveC
     for (const scene of Object.values(fixture.scenes)) for (const step of scene.steps) {
       if (step.kind === 'choice') choices[step.choiceId] = step.options.map((option) => option.id);
     }
-    return { definition: fixture.definition, references: fixture.references, initialResources: resources.value,
+    const initialReserves = fixture.squad ? squadRoster().flatMap((hero) => {
+      const bindings = squadBindings([hero.id]);
+      const initial = initializeRunResources(fixtureContent(fixture, bindings), fixtureEncounter(fixture), bindings);
+      if (!initial.ok) throw new Error(initial.error.message);
+      return initial.value.map(({ sheetId: _sheet, memberId: _member, ...entry }) => entry);
+    }) : [];
+    return { definition: fixture.definition, references: fixture.references, initialResources: resources.value, initialReserves,
       sceneIds: [...Object.values(fixture.scenes).map((scene) => scene.id), ...(fixture.sceneIds ?? []),
         ...(fixture.firstDeath ? [fixture.firstDeath.id] : [])], choices };
   } catch { return undefined; }
@@ -141,7 +148,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   if (!resources.ok) throw new Error(resources.error.message);
   const inventory = restored ? restored.snapshot.inventory ?? []
     : [{ potionId: 'potion', quantity: STARTING_POTIONS }];
-  const controller = createEncounterController({ campaign: created.value, resources: resources.value,
+  const controller = createEncounterController({ campaign: created.value, resources: resources.value, inventory,
     roster: () => ({ content, seed: 2, bindings: party }), rests: fixture.rests ?? new Set<string>(),
     tactical: (activity: { readonly definitionId: string }) => resolveFixtureTactical(fixture, activity.definitionId) });
   const dispatcher = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: `shell-${generation}`,
@@ -179,7 +186,8 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   });
   return { fixture, generation, slot, savedBytes, campaign: created.value, controller, bus: dispatcher,
     player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
-    content, resources: resources.value, party, inventory, factBuffer, partyPrompted: !!restored,
+    content, resources: resources.value, party, get inventory() { return controller.inventory(); },
+    reserves: restored?.snapshot.reserves ?? [], factBuffer, partyPrompted: !!restored,
     sequence: 0, selectedMapStageId: null, dialogue };
 }
 
@@ -216,7 +224,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     try {
       const bytes = encodeCampaignSnapshot({ saveVersion: 2, fixtureId: active.fixture.id, campaign: checkpoint,
         party: active.party, resources: active.controller.resources(), consumedScenes: active.player.consumedScenes(),
-        inventory: active.inventory }, saveContext);
+        inventory: active.inventory, reserves: active.reserves }, saveContext);
       const result = storage.write(active.slot, bytes, active.savedBytes);
       if (!result.ok) throw new Error(result.message);
       active.savedBytes = bytes;
@@ -410,7 +418,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (disposed || !active || active.fixture.id !== storyStageDescriptor.id) return;
     const sheets = active.controller.resources();
     const roster = squadRoster().map((hero) => {
-      const sheet = sheets.find((entry) => entry.actorDefinitionId === hero.id);
+      const sheet = sheets.find((entry) => entry.actorDefinitionId === hero.id)
+        ?? active.reserves.find((entry) => entry.actorDefinitionId === hero.id);
       const actor = active.content.actors.find((entry) => entry.id === hero.id);
       const authored = heroCatalog.heroes.find((entry) => entry.id === hero.id);
       const abilities = (actor?.abilityIds ?? []).map((abilityId) => {
@@ -445,26 +454,41 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     });
   }
   function rebuildRun(active: ActiveRun, party: readonly ActorBinding[], resources: RunResources,
-    inventory: ActiveRun['inventory']): void {
-    if (disposed || run !== active) return;
+    inventory: ActiveRun['inventory'], reserves = active.reserves): boolean {
+    if (disposed || run !== active) return false;
     const checkpoint = active.campaign.checkpoint();
-    if (!checkpoint) { shell.setMessage('Party changes need a saved map boundary'); return; }
+    if (!checkpoint) { saveError = 'Party changes need a saved map boundary'; shell.setMessage(saveError); return false; }
+    let candidate: ActiveRun | undefined;
     try {
       const created = createCampaign(active.fixture.definition, active.fixture.references,
         { instanceId: checkpoint.view.instanceId, checkpoint, audioIds: catalogIds(audioCatalog) });
       if (!created.ok) throw new Error(created.error.message);
       const snapshot: CampaignSnapshot = { saveVersion: 2, fixtureId: active.fixture.id,
-        campaign: checkpoint, party, resources, consumedScenes: active.player.consumedScenes(), inventory };
-      const candidate = createRun(active.fixture, generation + 1, active.slot, active.savedBytes,
+        campaign: checkpoint, party, resources, consumedScenes: active.player.consumedScenes(), inventory, reserves };
+      candidate = createRun(active.fixture, generation + 1, active.slot, active.savedBytes,
         { snapshot, owner: created.value },
         (fact, causationId) => { if (run) playCombatAudio(run, fact, causationId); }, party);
+      // Persist the complete candidate before replacing any live run state.
+      const bytes = encodeCampaignSnapshot(snapshot, saveContext);
+      const saved = storage.write(active.slot, bytes, active.savedBytes);
+      if (!saved.ok) throw new Error(saved.message);
+      candidate.savedBytes = bytes;
       generation++;
       disposeRun();
       candidate.partyPrompted = true;
       run = candidate;
-      autosave(candidate);
+      saveError = '';
       showMap();
-    } catch (error) { shell.setMessage(messageOf(error)); }
+      return true;
+    } catch (error) {
+      candidate?.dialogue?.unsubscribe();
+      candidate?.dialogue?.consumer.dispose();
+      candidate?.controller.dispose();
+      candidate?.bus.dispose();
+      saveError = `Party save failed: ${messageOf(error)}`;
+      shell.setMessage(saveError);
+      return false;
+    }
   }
   function rebuildWithSquad(active: ActiveRun, ids: readonly string[]): void {
     if (disposed || run !== active) return;
@@ -473,13 +497,16 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       const content = fixtureContent(active.fixture, party);
       const initial = initializeRunResources(content, fixtureEncounter(active.fixture), party);
       if (!initial.ok) throw new Error(initial.error.message);
-      const previous = active.controller.resources();
+      const previous = [...active.controller.resources(), ...active.reserves];
+      const reserves = previous.filter((sheet) => !ids.includes(sheet.actorDefinitionId))
+        .map((sheet) => ({ actorDefinitionId: sheet.actorDefinitionId, hp: sheet.hp, maxHp: sheet.maxHp,
+          status: sheet.status, uses: sheet.uses }));
       const resources = party.map((binding) => {
         const kept = previous.find((sheet) => sheet.actorDefinitionId === binding.actorDefinitionId);
         return kept ? { ...kept, sheetId: binding.sheetId, memberId: binding.memberId }
           : initial.value.find((sheet) => sheet.memberId === binding.memberId)!;
       });
-      rebuildRun(active, party, resources, active.inventory);
+      if (!rebuildRun(active, party, resources, active.inventory, reserves)) showParty('formation', saveError);
     } catch (error) { shell.setMessage(messageOf(error)); }
   }
   function usePotion(heroId: string): void {
@@ -499,7 +526,10 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const inventory = active.inventory
       .map((entry) => entry.potionId === 'potion' ? { ...entry, quantity: entry.quantity - 1 } : entry)
       .filter((entry) => entry.quantity > 0);
-    rebuildRun(active, active.party, resources, inventory);
+    if (!rebuildRun(active, active.party, resources, inventory)) {
+      showParty('inventory', saveError);
+      return;
+    }
     if (run) {
       const healed = run.controller.resources().find((entry) => entry.actorDefinitionId === heroId);
       showParty('inventory', healed && healed.hp > sheet.hp ? `HP ${sheet.hp} → ${healed.hp}` : '');

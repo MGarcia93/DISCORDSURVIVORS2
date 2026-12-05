@@ -19,6 +19,23 @@ const initialResources = initial.value;
 const context: CampaignSaveContext = { definition: fixture.definition, references: fixture.references,
   initialResources: initial.value, sceneIds: Object.values(fixture.scenes).map((s) => s.id), choices: {} };
 const resolve = (id: string) => id === fixture.id ? context : undefined;
+test('optional reserves round trip without weakening roster or ability validation', () => {
+  const { sheetId: _sheet, memberId: _member, ...template } = initialResources[0]!;
+  const reserve = { ...template, actorDefinitionId: 'reserve-hero', hp: 1 };
+  const resolveReserves = (id: string) => id === fixture.id
+    ? { ...context, initialReserves: [reserve] } : undefined;
+  const snapshot = { ...setup().snapshot(), reserves: [reserve] };
+  const raw = encodeCampaignSnapshot(snapshot, resolveReserves);
+  const restored = decodeCampaignSnapshot(raw, resolveReserves);
+  expect(restored.ok && restored.snapshot.reserves).toEqual([reserve]);
+  for (const reserves of [null, [reserve, reserve], [{ ...reserve, hp: 0, status: 'dead' }],
+    [{ ...reserve, hp: reserve.maxHp + 1 }], [{ ...reserve, actorDefinitionId: 'unknown' }],
+    [{ ...reserve, actorDefinitionId: template.actorDefinitionId }], [{ ...reserve, uses: [] }],
+    [{ ...reserve, uses: reserve.uses.map(use => ({ ...use, remaining: -1 })) }]]) {
+    expect(decodeCampaignSnapshot(JSON.stringify({ ...snapshot, reserves }), resolveReserves).ok).toBe(false);
+    expect(JSON.stringify(snapshot)).toBe(raw);
+  }
+});
 test('optional inventory preserves legacy bytes and rejects malformed stock', () => {
   const snapshot = setup().snapshot();
   const legacy = JSON.stringify(snapshot);

@@ -80,3 +80,14 @@ test('development fixtures retain their original content and setup; unknown enco
   }
   expect(resolveFixtureTactical(storyStageFixture, 'unknown')).toBeUndefined();
 });
+
+test('every story battle can spend the shared healing potion', async () => {
+  const storyStageFixture = await loadStoryStageFixture();
+  const potions = storyStageFixture.tacticalEncounters;
+  expect(potions).toBeDefined();
+  for (const id of Object.keys(potions!)) {
+    const setup = resolveFixtureTactical(storyStageFixture, id)!.setup;
+    expect(setup.potions).toEqual([{ id: 'potion', healing: 6, target: 'self', range: 0, maxElevationDelta: 0 }]);
+    expect(setup.inventory ?? []).toEqual([]);
+  }
+});

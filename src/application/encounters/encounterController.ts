@@ -34,9 +34,12 @@ export function createEncounterController(options: {
   /** Required for combat activities; every real battle runs on the tactical board. */
   readonly tactical?: (activity: CampaignActivity) => { readonly setup: TacticalBattleSetup; readonly profile: TacticalAiProfile } | undefined;
   readonly rests?: ReadonlySet<string>;
+  /** Omit for standalone fixtures that intentionally use encounter-local stock. */
+  readonly inventory?: TacticalBattleSetup['inventory'];
 }) {
   const { campaign } = options;
   let resources = isolated(options.resources);
+  let inventory = options.inventory === undefined ? undefined : isolated(options.inventory);
   let state: EncounterView | null = null;
   let tacticalSession: TacticalSession | null = null;
   let tacticalProfile: TacticalAiProfile | null = null;
@@ -60,7 +63,9 @@ export function createEncounterController(options: {
       const tacticalOptions = options.tactical?.(activity);
       if (!tacticalOptions) return reject('unsupported-capability', 'Tactical battle setup is required');
       if (roster.content.schemaVersion !== 2) return reject('unsupported-capability', 'Tactical content requires schema version 2');
-      const setup = activity.encounterSetup ? { ...tacticalOptions.setup, ...activity.encounterSetup } : tacticalOptions.setup;
+      const authored = activity.encounterSetup ? { ...tacticalOptions.setup, ...activity.encounterSetup } : tacticalOptions.setup;
+      const setup = inventory === undefined ? authored : { ...authored,
+        inventory: inventory.filter(entry => authored.potions?.some(potion => potion.id === entry.potionId)) };
       const tacticalPrepared = prepareTacticalCampaignBattle(roster.content, activity.definitionId, roster.seed,
         roster.bindings, resources, campaign.view().deaths, setup);
       if (!tacticalPrepared.ok) return reject('ineligible', tacticalPrepared.error.message);
@@ -110,6 +115,11 @@ export function createEncounterController(options: {
       state = next;
       tacticalSession = traced.view.session;
       resources = nextResources;
+      if (finished && inventory !== undefined) {
+        // Items unavailable in this encounter remain in the campaign bag.
+        inventory = isolated([...inventory.filter(entry => !traced.view.session.potions.some(potion => potion.id === entry.potionId)),
+          ...traced.view.session.inventory]);
+      }
     } };
   }
   const openHandler: CommandHandler<EncounterCommands, EncounterEvents, 'combat.open'> = {
@@ -159,5 +169,6 @@ export function createEncounterController(options: {
     },
   };
   return { startHandler, openHandler, actionHandler, restHandler, view: () => state, resources: () => resources,
+    inventory: () => inventory ?? [],
     dispose() { disposed = true; } };
 }

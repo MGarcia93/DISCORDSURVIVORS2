@@ -4,6 +4,9 @@ import type { CampaignCheckpoint } from '../campaign/campaignCheckpoint.js';
 import type { CampaignDefinition, CampaignReferences } from '../campaign/campaignDefinition.js';
 import type { ActorBinding, RunResources } from '../integration/campaignBattle.js';
 
+/** Reserve identities are independent of positional combat sheet bindings. */
+export type ReserveResources = readonly Omit<RunResources[number], 'sheetId' | 'memberId'>[];
+
 export interface CampaignSnapshot {
   readonly saveVersion: 2;
   readonly fixtureId: string;
@@ -14,11 +17,13 @@ export interface CampaignSnapshot {
   readonly consumedScenes: readonly string[];
   /** Carried consumables; absent in older saves, which start with no stock. */
   readonly inventory?: readonly { readonly potionId: string; readonly quantity: number }[];
+  readonly reserves?: ReserveResources;
 }
 export interface CampaignSaveContext {
   readonly definition: CampaignDefinition;
   readonly references: CampaignReferences;
   readonly initialResources: RunResources;
+  readonly initialReserves?: ReserveResources;
   readonly sceneIds: readonly string[];
   readonly choices: Readonly<Record<string, readonly string[]>>;
 }
@@ -37,9 +42,9 @@ export function decodeCampaignSnapshot(raw: string, resolve: CampaignSaveResolve
     if (!record(value)) return invalid('Invalid campaign save');
     if (value.saveVersion !== 2) return invalid('Unsupported campaign save version', 'incompatible');
     const optionalInventory = Object.hasOwn(value, 'inventory');
-    if (!keys(value, optionalInventory
-      ? ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes', 'inventory']
-      : ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes'])
+    const optionalReserves = Object.hasOwn(value, 'reserves');
+    if (!keys(value, ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes',
+      ...(optionalInventory ? ['inventory'] : []), ...(optionalReserves ? ['reserves'] : [])])
       || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
     if (optionalInventory && (!Array.isArray(value.inventory)
       || !value.inventory.every((entry: unknown) => record(entry) && keys(entry, ['potionId', 'quantity'])
@@ -88,6 +93,26 @@ export function decodeCampaignSnapshot(raw: string, resolve: CampaignSaveResolve
       }
     }
     if (view.deaths.some((death) => !value.resources.some((sheet: any) => sheet.sheetId === death.sheetId))) return invalid('Unknown dead sheet');
+    if (optionalReserves) {
+      if (!Array.isArray(value.reserves)) return invalid('Invalid reserve resources');
+      const seen = new Set(value.party.map((binding: ActorBinding) => binding.actorDefinitionId));
+      for (const sheet of value.reserves) {
+        if (!record(sheet) || !keys(sheet, ['actorDefinitionId', 'hp', 'maxHp', 'status', 'uses'])
+          || seen.has(sheet.actorDefinitionId)) return invalid('Invalid reserve resources');
+        seen.add(sheet.actorDefinitionId);
+        const initial = context.initialReserves?.find((entry) => entry.actorDefinitionId === sheet.actorDefinitionId);
+        if (!initial || sheet.maxHp !== initial.maxHp || !Number.isSafeInteger(sheet.hp) || sheet.hp <= 0
+          || sheet.hp > sheet.maxHp || sheet.status !== 'alive' || !Array.isArray(sheet.uses)
+          || sheet.uses.length !== initial.uses.length
+          || new Set(sheet.uses.map((use: any) => use?.abilityId)).size !== sheet.uses.length) return invalid('Invalid reserve resources');
+        for (const use of sheet.uses) {
+          const expected = initial.uses.find((entry) => entry.abilityId === use?.abilityId);
+          if (!record(use) || !keys(use, ['abilityId', 'maxUses', 'remaining']) || !expected
+            || use.maxUses !== expected.maxUses || (expected.maxUses === null ? use.remaining !== null
+              : !Number.isSafeInteger(use.remaining) || use.remaining < 0 || use.remaining > expected.maxUses)) return invalid('Invalid reserve resources');
+        }
+      }
+    }
     return { ok: true, snapshot: value as unknown as CampaignSnapshot, owner: created.value };
   } catch { return invalid('Invalid campaign save data'); }
 }
