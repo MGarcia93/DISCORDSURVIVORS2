@@ -55,7 +55,7 @@ export function openPauseMenu(root: HTMLElement, options: PauseMenuOptions): App
     if (event.target === section) options.onResume();
   }, { signal: lifetime.signal });
   section.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') { event.preventDefault(); options.onResume(); }
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); options.onResume(); }
   }, { signal: lifetime.signal });
 
   root.append(section);

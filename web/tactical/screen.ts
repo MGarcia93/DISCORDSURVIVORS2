@@ -52,6 +52,8 @@ export interface TacticalScreenOptions {
   readonly props?: readonly BoardProp[] | undefined;
   readonly road?: readonly { x: number; y: number }[] | undefined;
   readonly appearance?: BoardAppearance | undefined;
+  /** Opens the host's pause menu when Escape is not consumed by aiming, menus or the HUD. */
+  readonly onPause?: (() => void) | undefined;
 }
 export interface TacticalScreen {
   readonly update: (view: TacticalBattleView) => void;
@@ -1867,7 +1869,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (!battleMenuEl.hidden && menu === 'items') { menu = 'action'; cursor = 0; renderActions(); return; }
       if (!battleMenuEl.hidden && menu === 'status') { menu = 'root'; cursor = 0; renderActions(); return; }
       if (!battleMenuEl.hidden && menu === 'action') { menu = 'root'; cursor = 0; renderActions(); return; }
-      cancelMode();
+      if (mode === 'target' || mode === 'move') { cancelMode(); return; }
+      if (event.key === 'Escape') options.onPause?.();
     }
   }, { signal: lifetime.signal });
   canvas.style.cursor = 'grab';

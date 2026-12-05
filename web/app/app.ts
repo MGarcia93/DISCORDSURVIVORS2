@@ -1095,7 +1095,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const tactical = createTacticalBattleScreen({ host: battleHost, initial: battle,
       submit: (command) => submitTactical(active, gen, command),
       theme: presentation.theme, props: presentation.props, road: presentation.road,
-      appearance: presentation.appearance });
+      appearance: presentation.appearance, onPause: openPause });
     tacticalScreen = tactical;
     // Mount on the battle host: docking inside the scrollable, click-through party panel clipped
     // the comment card and made its controls unreachable.
