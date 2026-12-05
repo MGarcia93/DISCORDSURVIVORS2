@@ -2494,9 +2494,9 @@ const document = {
           "c3.s2.step7.b0155",
           "c3.s2.step7.b0156"
         ],
-        "command": "selectRoute",
+        "command": "setFlag",
         "parameters": {
-          "routeId": "c3.stage3",
+          "key": "c3.route",
           "value": "thundertree"
         },
         "binding": {
@@ -2515,9 +2515,9 @@ const document = {
           "c3.s2.step7.b0162",
           "c3.s2.step7.b0163"
         ],
-        "command": "selectRoute",
+        "command": "setFlag",
         "parameters": {
-          "routeId": "c3.stage3",
+          "key": "c3.route",
           "value": "wyvern-tor"
         },
         "binding": {
@@ -2733,7 +2733,7 @@ const document = {
       {
         "id": "c3.s2.step7.issue.route-binding",
         "category": "binding",
-        "description": "The route offer writes c3.route values declared as authoring placeholders in campaign metadata; selectRoute has no implemented handler in this chapter.",
+        "description": "The route offer writes the authored c3.route flag (thundertree or wyvern-tor) with setFlag, so the c3.stage3 exclusive transition can route.",
         "sourceBlocks": [
           "c3.s2.step7.b0151",
           "c3.s2.step7.b0152",

@@ -51,4 +51,13 @@ describe('generated story campaign graph', () => {
     expect(gap.target.kind === 'step' && gap.target.id.startsWith('story.gap.')).toBe(true);
     expect(c3s2.steps.some((step) => step.id === (gap.target.kind === 'step' ? gap.target.id : ''))).toBe(true);
   });
+
+  it('routes c3.s2 into the chosen chapter-3 branch when c3.route is authored', () => {
+    const c3s2 = storyCampaignGraph.definition.chapters
+      .flatMap((chapter) => chapter.stages).find((stage) => stage.id === 'c3.s2')!;
+    const last = c3s2.steps.filter((step) => !step.id.startsWith('story.gap.')).at(-1)!;
+    const pick = (value: string) => last.routes.find((route) => route.when?.({ flags: { 'c3.route': value }, choices: {} }));
+    expect(pick('thundertree')?.target).toEqual({ kind: 'step', id: 'c3.s3a.step1' });
+    expect(pick('wyvern-tor')?.target).toEqual({ kind: 'step', id: 'c3.s3b.step1' });
+  });
 });

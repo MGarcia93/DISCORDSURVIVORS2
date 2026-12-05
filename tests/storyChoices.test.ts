@@ -45,6 +45,12 @@ test('collects authored setFlag effects for scenes and choice options', async ()
   expect(options['c1.s2.step4.option.advance']).toEqual({ cragmaw_trampa_resultado: 'activada' });
 });
 
+test('the c3 route choice writes the authored c3.route flag', async () => {
+  const options = await storyCampaignFixture.loadOptionEffects!('c3.s2.step7.before');
+  expect(options['c3.s2.step7.option.thundertree']).toEqual({ 'c3.route': 'thundertree' });
+  expect(options['c3.s2.step7.option.wyvern-tor']).toEqual({ 'c3.route': 'wyvern-tor' });
+});
+
 test('builds the follow-up scene for a chosen option', async () => {
   const advance = await storyCampaignFixture.loadChoiceOutcome!('c1.s2.step4.event', 'c1.s2.step4.option.advance');
   expect(advance).toBeDefined();

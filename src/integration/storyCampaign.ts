@@ -171,8 +171,8 @@ function collectCueEffects(document: StoryDocument, cueId: string, checks: Story
 function optionEffectFlags(document: StoryDocument, optionId: string,
   checks?: StoryCheckContext): Record<string, StoryScalar> {
   const flags: Record<string, StoryScalar> = {};
-  const choice = document.cues.find((cue) => cue.type === 'choice');
-  const option = choice?.options.find((entry) => entry.id === optionId);
+  const choices = document.cues.filter((cue): cue is Extract<Cue, { type: 'choice' }> => cue.type === 'choice');
+  const option = choices.flatMap((cue) => cue.options).find((entry) => entry.id === optionId);
   for (const cueId of option?.sequence ?? []) collectCueEffects(document, cueId, checks, flags);
   return flags;
 }
@@ -248,9 +248,9 @@ export function createStoryEffectLoader(catalog: StoryCatalogLoader) {
     },
     async options(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, Record<string, StoryScalar>>> {
       const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));
-      const choice = document.cues.find((cue) => cue.type === 'choice');
-      return Object.fromEntries((choice?.options ?? []).map((option) =>
-        [option.id, optionEffectFlags(document, option.id, checks)] as const));
+      const choices = document.cues.filter((cue): cue is Extract<Cue, { type: 'choice' }> => cue.type === 'choice');
+      return Object.fromEntries(choices.flatMap((choice) => choice.options.map((option) =>
+        [option.id, optionEffectFlags(document, option.id, checks)] as const)));
     },
   };
 }
@@ -261,8 +261,8 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
   Promise<{ readonly scene: NarrativeScene; readonly effects: Record<string, StoryScalar>;
     readonly startsActivity: boolean } | undefined> {
     const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));
-    const choice = document.cues.find((cue) => cue.type === 'choice');
-    const option = choice?.options.find((entry) => entry.id === optionId);
+    const choices = document.cues.filter((cue): cue is Extract<Cue, { type: 'choice' }> => cue.type === 'choice');
+    const option = choices.flatMap((cue) => cue.options).find((entry) => entry.id === optionId);
     if (!option) return undefined;
     const blocks: string[] = [...option.blocks];
     const effects = optionEffectFlags(document, optionId, checks);
