@@ -1274,8 +1274,8 @@ const document = {
           "c1.s2.step5.b0058",
           "c1.s2.step5.b0059"
         ],
-        "event": "turn.ended",
-        "condition": (_context, event) => event.type === 'turn.ended' && event.turn === 2,
+        "event": "deadline.fired",
+        "condition": (_context, event) => event.type === 'deadline.fired' && event.eventId === 'cragmaw-alarm',
         "blocks": [
           "c1.s2.step5.b0057",
           "c1.s2.step5.b0058",
@@ -1296,8 +1296,8 @@ const document = {
           "c1.s2.step5.b0066",
           "c1.s2.step5.b0067"
         ],
-        "event": "turn.ended",
-        "condition": (_context, event) => event.type === 'turn.ended' && event.turn >= 3,
+        "event": "deadline.fired",
+        "condition": (_context, event) => event.type === 'deadline.fired' && event.eventId === 'cragmaw-alarm',
         "blocks": [
           "c1.s2.step5.b0063",
           "c1.s2.step5.b0064",
@@ -1321,7 +1321,7 @@ const document = {
           "c1.s2.step5.b0075"
         ],
         "event": "encounter.completed",
-        "condition": (_context, event) => event.type === 'encounter.completed' && event.outcome === 'victory' && (event.turn ?? 0) < 3,
+        "condition": (_context, event) => event.type === 'encounter.completed' && event.outcome === 'victory' && event.deadlineFired === false,
         "blocks": [
           "c1.s2.step5.b0071",
           "c1.s2.step5.b0072",

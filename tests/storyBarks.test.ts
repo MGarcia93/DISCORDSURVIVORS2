@@ -102,7 +102,7 @@ test('fires the authored Solago block bark from a missed hit event', async () =>
   barks.dispose();
 });
 
-test('fires the alarm bark after the authored turn clock', async () => {
+test('fires the alarm bark from the engine deadline event', async () => {
   const triggers = await storyCampaignFixture.loadBattleTriggers!('c1.s2.step5');
   const barks = createStoryBarks({
     triggers,
@@ -112,10 +112,9 @@ test('fires the alarm bark after the authored turn clock', async () => {
   barks.begin({ encounterId: 'enc-1', activityInstanceId: 'act-1', streamId: 'stream-1' });
   const speakers = [{ memberId: 'member-1', label: 'Party 1', present: true,
     sheetAlive: true, combatActorId: 'ally-1', combatAlive: true }];
-  for (let sequence = 1; sequence <= 3; sequence += 1) {
-    barks.accept({ id: `fact-turn-${sequence}`, sequence, streamId: 'stream-1', encounterId: 'enc-1',
-      activityInstanceId: 'act-1', fact: { type: 'turn.ended', actorId: 'ally-1', skipped: false } }, speakers);
-  }
+  const added = barks.accept({ id: 'fact-deadline', sequence: 1, streamId: 'stream-1', encounterId: 'enc-1',
+    activityInstanceId: 'act-1', fact: { type: 'deadline.fired', eventId: 'cragmaw-alarm' } }, speakers);
+  expect(added).toBeGreaterThan(0);
   const texts: string[] = [];
   for (let line = barks.next(); line; line = barks.next()) texts.push(line.text);
   expect(texts).toContain('Uh. ¿Escucharon eso?');

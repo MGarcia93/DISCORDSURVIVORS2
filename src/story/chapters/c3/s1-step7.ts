@@ -4996,8 +4996,8 @@ const document = {
         "sequence": [
           "c3.s1.step7.effect.alarm"
         ],
-        "event": "turn.ended",
-        "condition": (_context, event) => event.type === 'turn.ended' && event.turn >= 3,
+        "event": "deadline.fired",
+        "condition": (_context, event) => event.type === 'deadline.fired' && event.eventId === 'puesto-cragmaw-alarm',
         "blocks": [
           "c3.s1.step7.b0254",
           "c3.s1.step7.b0255",

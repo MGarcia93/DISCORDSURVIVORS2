@@ -42,6 +42,16 @@ describe('escape declaration in content', () => {
 });
 
 describe('deadline clock', () => {
+  it('fires an event deadline without terminating the battle', () => {
+    const encounter = sessionWithEscape({ afterTurns: 1 }).snapshot.combat.encounter;
+    const fired = advanceDeadline(createDeadlineState({ afterTurns: 1,
+      effect: { kind: 'event', eventId: 'alarm' } })!, encounter)!;
+    expect(fired).toMatchObject({ fired: true, effect: { kind: 'event', eventId: 'alarm' } });
+    const outcome = tacticalOutcome(fired, encounter);
+    expect(outcome.ok).toBe(true);
+    expect(outcome.ok && outcome.value).not.toBe('escaped');
+    expect(outcome.ok && outcome.value).not.toBe('defeat');
+  });
   it('counts completed turns and fires an escape only when the escapee is alive and unblocked', () => {
     const encounter = sessionWithEscape({ afterTurns: 2 }).snapshot.combat.encounter;
     const start = createDeadlineState({ afterTurns: 2, effect: escapeEffect })!;

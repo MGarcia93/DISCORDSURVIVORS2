@@ -61,9 +61,12 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
   }
   for (const prop of map.props) if (!pack.props.frames[prop.sprite]) throw new Error(`Unknown story prop: ${prop.sprite}`);
   const chest = STORY_CHESTS[map.id];
+  const alarmEvent = encounter.id === 'c1-s2-patrol' ? 'cragmaw-alarm'
+    : encounter.id === 'c3-s1-alert' ? 'puesto-cragmaw-alarm' : null;
   return [encounter.id, { setup: {
     terrain: map.terrain,
     sightBlockers: map.sightBlockers,
+    ...(alarmEvent === null ? {} : { deadline: { afterTurns: 3, onExpire: { event: alarmEvent } } }),
     potions: [{ id: 'potion', healing: POTION_HEALING, target: 'self', range: 0, maxElevationDelta: 0 }],
     inventory: [{ potionId: 'potion', quantity: STARTING_POTIONS }],
     ...(chest ? {

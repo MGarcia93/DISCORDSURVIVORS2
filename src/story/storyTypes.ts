@@ -20,7 +20,8 @@ export type StoryEvent =
       readonly actorDefinitionId?: string; readonly lastEnemy?: boolean }
   | { readonly type: 'actor.bloodied'; readonly encounterId: string; readonly actorId: string; readonly sourceActorId?: string }
   | { readonly type: 'sheet.died'; readonly memberId: string; readonly sheetId: string; readonly encounterId?: string }
-  | { readonly type: 'encounter.completed'; readonly encounterId: string; readonly outcome: StoryOutcome; readonly turn?: number }
+  | { readonly type: 'encounter.completed'; readonly encounterId: string; readonly outcome: StoryOutcome; readonly deadlineFired?: boolean }
+  | { readonly type: 'deadline.fired'; readonly encounterId: string; readonly eventId: string }
   | { readonly type: 'rest.confirmed'; readonly restId: string }
   | { readonly type: 'inventory.changed'; readonly ownerId: string; readonly transactionId: string }
   | { readonly type: 'objective.changed'; readonly encounterId: string; readonly objectiveId: string; readonly value: StoryScalar };
@@ -29,7 +30,7 @@ export const STORY_EVENTS: Record<StoryEvent['type'], true> = {
   'story.advanced': true, 'stage.entered': true, 'stage.completed': true,
   'choice.resolved': true, 'check.resolved': true, 'turn.started': true, 'turn.ended': true,
   'action.resolved': true, 'damage.applied': true, 'status.applied': true, 'status.removed': true,
-  'actor.defeated': true, 'actor.bloodied': true, 'sheet.died': true, 'encounter.completed': true,
+  'actor.defeated': true, 'actor.bloodied': true, 'sheet.died': true, 'encounter.completed': true, 'deadline.fired': true,
   'rest.confirmed': true, 'inventory.changed': true, 'objective.changed': true,
 };
 

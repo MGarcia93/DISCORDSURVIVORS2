@@ -20,7 +20,7 @@ import type { AbilityUse } from '../combat/abilityUses.js';
 export interface TacticalDeadlineSetup {
   readonly afterTurns: number;
   /** What happens when the battle runs out of turns. */
-  readonly onExpire: 'defeat' | { readonly escape: string };
+  readonly onExpire: 'defeat' | { readonly escape: string } | { readonly event: string };
 }
 export interface TacticalBattleSetup {
   readonly terrain: Omit<TacticalBoard, 'units'>;
@@ -145,11 +145,18 @@ export function prepareTacticalCampaignBattle(
     }
     const expire = declared.onExpire;
     if (typeof expire === 'object') {
-      const escapee = expire.escape;
-      if (!encounter.combatants.some((actor) => actor.id === escapee && actor.side === 'enemy')) {
-        return invalid(`Unknown enemy escape combatant: ${escapee}`);
+      if ('event' in expire) {
+        if (typeof expire.event !== 'string' || !expire.event.trim()) {
+          return invalid('Expected a non-empty deadline event id');
+        }
+        deadline = { afterTurns: declared.afterTurns, effect: { kind: 'event', eventId: expire.event } };
+      } else {
+        const escapee = expire.escape;
+        if (!encounter.combatants.some((actor) => actor.id === escapee && actor.side === 'enemy')) {
+          return invalid(`Unknown enemy escape combatant: ${escapee}`);
+        }
+        deadline = { afterTurns: declared.afterTurns, effect: { kind: 'escape', combatantId: escapee } };
       }
-      deadline = { afterTurns: declared.afterTurns, effect: { kind: 'escape', combatantId: escapee } };
     } else {
       deadline = { afterTurns: declared.afterTurns, effect: { kind: 'defeat' } };
     }

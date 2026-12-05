@@ -65,7 +65,16 @@ function finishedView(session: TacticalSession, events: readonly string[]): Tact
 export function openTacticalBattle(input: TacticalSession, profile: TacticalAiProfile): TracedTacticalBattle {
   const trace = new BattleFacts();
   const settled = settle(input, profile, trace, []);
+  reportDeadline(input, settled.session, trace);
   return { view: settled, facts: trace.result() };
+}
+
+/** Emit the authored countdown event exactly once, without terminating the battle. */
+function reportDeadline(before: TacticalSession, after: TacticalSession, trace: BattleFacts): void {
+  const deadline = after.deadline;
+  if (deadline?.fired && deadline.effect.kind === 'event' && !before.deadline?.fired) {
+    trace.add({ type: 'deadline.fired', eventId: deadline.effect.eventId });
+  }
 }
 
 function settle(start: TacticalSession, profile: TacticalAiProfile, trace: BattleFacts, events: string[]): TacticalBattleView {
@@ -194,6 +203,7 @@ export function performTacticalCommand(
     trace.add({ type: 'turn.ended', actorId, skipped: false });
   }
   const settled = settle(session, profile, trace, events);
+  reportDeadline(current.session, settled.session, trace);
   return { ok: true, value: { view: settled, facts: trace.result() } };
 }
 

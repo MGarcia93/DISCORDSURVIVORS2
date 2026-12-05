@@ -17,7 +17,8 @@ export type BattleFact =
   | { readonly type: 'actor.defeated'; readonly actorId: string; readonly status: 'downed' | 'dead'; readonly cause: 'action' | 'turn-start' | 'closure'; readonly sourceActorId?: string;
       readonly actorDefinitionId?: string; readonly lastEnemy?: boolean }
   | { readonly type: 'actor.bloodied'; readonly actorId: string; readonly cause: 'action' | 'turn-start' | 'turn-end' | 'closure'; readonly sourceActorId?: string }
-  | { readonly type: 'encounter.completed'; readonly outcome: 'victory' | 'defeat' | 'escaped' };
+  | { readonly type: 'encounter.completed'; readonly outcome: 'victory' | 'defeat' | 'escaped' }
+  | { readonly type: 'deadline.fired'; readonly eventId: string };
 
 /** Isolate data, never freeze a caller's legacy snapshot or an executor's result. */
 export function isolated<T>(input: T): T {

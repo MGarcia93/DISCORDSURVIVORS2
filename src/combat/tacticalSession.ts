@@ -132,12 +132,16 @@ function decode(value: unknown): TacticalSession {
       if (!escapee || escapee.side !== 'enemy') fail('deadline.effect.combatantId', 'A deadline escape requires that enemy combatant');
       effect = Object.freeze({ kind: 'escape' as const, combatantId });
       if (fired && escapee.status !== 'alive') fail('deadline.fired', 'A fired escape requires a living escapee');
+    } else if (kind === 'event') {
+      const rawEffect = record(row.effect, 'deadline.effect', ['kind', 'eventId']);
+      const eventId = text(rawEffect.eventId, 'deadline.effect.eventId');
+      effect = Object.freeze({ kind: 'event' as const, eventId });
     } else {
       fail('deadline.effect.kind', 'Unsupported deadline effect');
     }
     // The clock rests unfired at its limit only when the escapee stopped being alive: its death
     // (or capture) wins the tie. A defeat deadline always applies once the limit is reached.
-    const applies = effect.kind === 'defeat'
+    const applies = effect.kind === 'defeat' || effect.kind === 'event'
       || snapshot.combat.encounter.combatants.find((actor) => actor.id === effect.combatantId)?.status === 'alive';
     if (fired && (blocked || turnsElapsed < afterTurns || !applies)) {
       fail('deadline.fired', 'A fired deadline requires an unblocked limit with a live effect');
