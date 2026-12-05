@@ -6,7 +6,7 @@ import type { StoryContext, StoryEvent } from '../../src/story/storyTypes.js';
 
 type Consumer = ReturnType<typeof createBattleDialogue>;
 
-function toStoryEvent(fact: BattleFact, encounterId: string): StoryEvent | null {
+function toStoryEvent(fact: BattleFact, encounterId: string, turn: number): StoryEvent | null {
   if (fact.type === 'action.resolved') {
     const action = fact.action;
     if (action.kind === 'attack' || action.kind === 'multi-attack') {
@@ -33,9 +33,9 @@ function toStoryEvent(fact: BattleFact, encounterId: string): StoryEvent | null 
     ...(fact.lastEnemy === undefined ? {} : { lastEnemy: fact.lastEnemy }) };
   if (fact.type === 'actor.bloodied') return { type: 'actor.bloodied', encounterId, actorId: fact.actorId,
     ...(fact.sourceActorId === undefined ? {} : { sourceActorId: fact.sourceActorId }) };
-  if (fact.type === 'encounter.completed') return { type: 'encounter.completed', encounterId, outcome: fact.outcome };
+  if (fact.type === 'encounter.completed') return { type: 'encounter.completed', encounterId, outcome: fact.outcome, turn };
   if (fact.type === 'turn.started' || fact.type === 'turn.ended') {
-    return { type: fact.type, encounterId, actorId: fact.actorId, turn: 0 };
+    return { type: fact.type, encounterId, actorId: fact.actorId, turn };
   }
   if (fact.type === 'status.applied' || fact.type === 'status.removed') {
     return { type: fact.type, encounterId, actorId: fact.actorId, status: fact.condition.type,
@@ -58,11 +58,12 @@ export function createStoryBarks(options: {
   let lastSequence = 0;
   let paused = false;
   let disposed = false;
+  let turnCount = 0;
   const queue: BattleDialogueLine[] = [];
   const counts = new Map<string, number>();
   let latestSpeakers: readonly BattleDialogueSpeaker[] = [];
   function end(): void {
-    scope = null; lastSequence = 0; paused = false; queue.length = 0; counts.clear(); latestSpeakers = [];
+    scope = null; lastSequence = 0; paused = false; queue.length = 0; counts.clear(); latestSpeakers = []; turnCount = 0;
   }
   function canDisplay(line: BattleDialogueLine): boolean {
     if (disposed || line.encounterId !== scope?.encounterId) return false;
@@ -83,7 +84,8 @@ export function createStoryBarks(options: {
         || !Number.isSafeInteger(event.sequence) || event.sequence <= lastSequence) return 0;
       lastSequence = event.sequence;
       latestSpeakers = speakers;
-      const storyEvent = toStoryEvent(event.fact, event.encounterId);
+      if (event.fact.type === 'turn.ended') turnCount += 1;
+      const storyEvent = toStoryEvent(event.fact, event.encounterId, turnCount);
       if (!storyEvent) return 0;
       const context = options.context();
       let added = 0;

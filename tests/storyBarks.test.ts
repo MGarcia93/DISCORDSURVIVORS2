@@ -73,9 +73,9 @@ test('fires an authored kill bark from actor.defeated and its source', async () 
   barks.dispose();
 });
 
-test('does not load a trigger whose condition is still unauthored', async () => {
+test('loads the authored alarm triggers', async () => {
   const triggers = await storyCampaignFixture.loadBattleTriggers!('c1.s2.step5');
-  expect(triggers.some((trigger) => trigger.id.includes('horn'))).toBe(false);
+  expect(triggers.some((trigger) => trigger.id.includes('horn'))).toBe(true);
 });
 
 test('fires the authored Solago block bark from a missed hit event', async () => {
@@ -99,5 +99,25 @@ test('fires the authored Solago block bark from a missed hit event', async () =>
   ]);
   expect(added).toBeGreaterThan(0);
   expect(barks.next()?.text).toBe('¿Vieron? Ni me hizo daño.');
+  barks.dispose();
+});
+
+test('fires the alarm bark after the authored turn clock', async () => {
+  const triggers = await storyCampaignFixture.loadBattleTriggers!('c1.s2.step5');
+  const barks = createStoryBarks({
+    triggers,
+    context: () => ({ flags: {}, actors: {}, inventory: {}, history: [], results: {}, consumed: [], members: {} }),
+    memberFor: (speakerId) => speakerId.startsWith('member.') ? 'member-1' : undefined,
+  });
+  barks.begin({ encounterId: 'enc-1', activityInstanceId: 'act-1', streamId: 'stream-1' });
+  const speakers = [{ memberId: 'member-1', label: 'Party 1', present: true,
+    sheetAlive: true, combatActorId: 'ally-1', combatAlive: true }];
+  for (let sequence = 1; sequence <= 3; sequence += 1) {
+    barks.accept({ id: `fact-turn-${sequence}`, sequence, streamId: 'stream-1', encounterId: 'enc-1',
+      activityInstanceId: 'act-1', fact: { type: 'turn.ended', actorId: 'ally-1', skipped: false } }, speakers);
+  }
+  const texts: string[] = [];
+  for (let line = barks.next(); line; line = barks.next()) texts.push(line.text);
+  expect(texts).toContain('Uh. ¿Escucharon eso?');
   barks.dispose();
 });

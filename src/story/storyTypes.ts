@@ -20,7 +20,7 @@ export type StoryEvent =
       readonly actorDefinitionId?: string; readonly lastEnemy?: boolean }
   | { readonly type: 'actor.bloodied'; readonly encounterId: string; readonly actorId: string; readonly sourceActorId?: string }
   | { readonly type: 'sheet.died'; readonly memberId: string; readonly sheetId: string; readonly encounterId?: string }
-  | { readonly type: 'encounter.completed'; readonly encounterId: string; readonly outcome: StoryOutcome }
+  | { readonly type: 'encounter.completed'; readonly encounterId: string; readonly outcome: StoryOutcome; readonly turn?: number }
   | { readonly type: 'rest.confirmed'; readonly restId: string }
   | { readonly type: 'inventory.changed'; readonly ownerId: string; readonly transactionId: string }
   | { readonly type: 'objective.changed'; readonly encounterId: string; readonly objectiveId: string; readonly value: StoryScalar };

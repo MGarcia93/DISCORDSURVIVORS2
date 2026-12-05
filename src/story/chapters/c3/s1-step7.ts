@@ -4996,11 +4996,8 @@ const document = {
         "sequence": [
           "c3.s1.step7.effect.alarm"
         ],
-        "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s1.step7.issue.horn-rule"
-        },
+        "event": "turn.ended",
+        "condition": (_context, event) => event.type === 'turn.ended' && event.turn >= 3,
         "blocks": [
           "c3.s1.step7.b0254",
           "c3.s1.step7.b0255",
