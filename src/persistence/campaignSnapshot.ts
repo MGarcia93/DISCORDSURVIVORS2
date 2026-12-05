@@ -5,6 +5,9 @@ import type { CampaignDefinition, CampaignReferences } from '../campaign/campaig
 import type { ActorBinding, RunResources } from '../integration/campaignBattle.js';
 import type { ProgressionState } from '../progression/progression.js';
 
+/** Reserve identities are independent of positional combat sheet bindings. */
+export type ReserveResources = readonly Omit<RunResources[number], 'sheetId' | 'memberId'>[];
+
 export interface CampaignSnapshot {
   readonly saveVersion: 2;
   readonly fixtureId: string;
@@ -17,11 +20,13 @@ export interface CampaignSnapshot {
   readonly inventory?: readonly { readonly potionId: string; readonly quantity: number }[];
   /** Character XP, levels and learned abilities; absent in older saves, which start at level one. */
   readonly progression?: ProgressionState;
+  readonly reserves?: ReserveResources;
 }
 export interface CampaignSaveContext {
   readonly definition: CampaignDefinition;
   readonly references: CampaignReferences;
   readonly initialResources: RunResources;
+  readonly initialReserves?: ReserveResources;
   readonly sceneIds: readonly string[];
   readonly choices: Readonly<Record<string, readonly string[]>>;
 }
@@ -41,8 +46,10 @@ export function decodeCampaignSnapshot(raw: string, resolve: CampaignSaveResolve
     if (value.saveVersion !== 2) return invalid('Unsupported campaign save version', 'incompatible');
     const optionalInventory = Object.hasOwn(value, 'inventory');
     const optionalProgression = Object.hasOwn(value, 'progression');
+    const optionalReserves = Object.hasOwn(value, 'reserves');
     const saveKeys = ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes',
-      ...(optionalInventory ? ['inventory'] : []), ...(optionalProgression ? ['progression'] : [])];
+      ...(optionalInventory ? ['inventory'] : []), ...(optionalProgression ? ['progression'] : []),
+      ...(optionalReserves ? ['reserves'] : [])];
     if (!keys(value, saveKeys) || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
     if (optionalProgression) {
       const progression = value.progression;
@@ -110,6 +117,26 @@ export function decodeCampaignSnapshot(raw: string, resolve: CampaignSaveResolve
       }
     }
     if (view.deaths.some((death) => !value.resources.some((sheet: any) => sheet.sheetId === death.sheetId))) return invalid('Unknown dead sheet');
+    if (optionalReserves) {
+      if (!Array.isArray(value.reserves)) return invalid('Invalid reserve resources');
+      const seen = new Set(value.party.map((binding: ActorBinding) => binding.actorDefinitionId));
+      for (const sheet of value.reserves) {
+        if (!record(sheet) || !keys(sheet, ['actorDefinitionId', 'hp', 'maxHp', 'status', 'uses'])
+          || seen.has(sheet.actorDefinitionId)) return invalid('Invalid reserve resources');
+        seen.add(sheet.actorDefinitionId);
+        const initial = context.initialReserves?.find((entry) => entry.actorDefinitionId === sheet.actorDefinitionId);
+        if (!initial || sheet.maxHp !== initial.maxHp || !Number.isSafeInteger(sheet.hp) || sheet.hp <= 0
+          || sheet.hp > sheet.maxHp || sheet.status !== 'alive' || !Array.isArray(sheet.uses)
+          || sheet.uses.length !== initial.uses.length
+          || new Set(sheet.uses.map((use: any) => use?.abilityId)).size !== sheet.uses.length) return invalid('Invalid reserve resources');
+        for (const use of sheet.uses) {
+          const expected = initial.uses.find((entry) => entry.abilityId === use?.abilityId);
+          if (!record(use) || !keys(use, ['abilityId', 'maxUses', 'remaining']) || !expected
+            || use.maxUses !== expected.maxUses || (expected.maxUses === null ? use.remaining !== null
+              : !Number.isSafeInteger(use.remaining) || use.remaining < 0 || use.remaining > expected.maxUses)) return invalid('Invalid reserve resources');
+        }
+      }
+    }
     return { ok: true, snapshot: value as unknown as CampaignSnapshot, owner: created.value };
   } catch { return invalid('Invalid campaign save data'); }
 }

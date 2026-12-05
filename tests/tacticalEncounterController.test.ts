@@ -10,6 +10,7 @@ import { createEncounterController } from '../src/application/encounters/encount
 import type { EncounterCommands, EncounterEvents } from '../src/application/encounters/encounterController.js';
 import type { ActorBinding, RunResources } from '../src/integration/campaignBattle.js';
 import { DEFAULT_TACTICAL_AI_PROFILE } from '../src/combat/planEnemyTurn.js';
+import type { TacticalBattleSetup } from '../src/integration/tacticalCampaignBattle.js';
 
 function value<T>(result: ConditionResult<T>): T { if (!result.ok) throw new Error(result.error.message); return result.value; }
 
@@ -36,7 +37,8 @@ const bindings: readonly ActorBinding[] = [{ actorInstanceId: 'hero', actorDefin
 const resources: RunResources = [{ sheetId: 'sheet-hero', memberId: 'member-hero', actorDefinitionId: 'hero', hp: 17, maxHp: 20,
   status: 'alive', uses: [{ abilityId: 'bolt', maxUses: null, remaining: null }] }];
 
-function wire(content: Content, definition: CampaignDefinition, references: CampaignReferences) {
+function wire(content: Content, definition: CampaignDefinition, references: CampaignReferences,
+  inventory?: TacticalBattleSetup['inventory'], setup: TacticalBattleSetup = { terrain }) {
   type Commands = EncounterCommands & {
     'test.choice': { readonly choiceId: string; readonly optionId: string; readonly flags?: Readonly<Record<string, string | number | boolean | null>> };
     'test.result': { readonly activityInstanceId: string; readonly method: 'completed' | 'victory' | 'defeat' | 'negotiated' | 'escaped' };
@@ -46,8 +48,9 @@ function wire(content: Content, definition: CampaignDefinition, references: Camp
   const campaign = created.value;
   const controller = createEncounterController({
     campaign, resources,
+    ...(inventory ? { inventory } : {}),
     roster: () => ({ content, seed: 9, bindings }),
-    tactical: () => ({ setup: { terrain }, profile: DEFAULT_TACTICAL_AI_PROFILE }),
+    tactical: () => ({ setup, profile: DEFAULT_TACTICAL_AI_PROFILE }),
   });
   const bus = createDispatcher<Commands, EncounterEvents>({ sessionId: 'session', streamId: 'stream', onSubscriberError: () => {} });
   bus.registerHandler('activity.start', controller.startHandler);
@@ -71,6 +74,42 @@ function wire(content: Content, definition: CampaignDefinition, references: Camp
   };
   return { campaign, controller, facts, send };
 }
+
+it('carries campaign stock, consumption and loot across consecutive encounters', async () => {
+  const content = value(loadContent(JSON.stringify(source)));
+  const definition = { schemaVersion: 1, id: 'tac', contentRevision: '1', entryStepId: 'one',
+    chapters: [{ id: 'chapter', title: 'Tactical', stages: [{ id: 'stage', title: 'Tactical', steps: [
+      { id: 'one', type: 'combat', encounterId: 'fight', routes: [{ id: 'next', target: { kind: 'step', id: 'two' } }] },
+      { id: 'two', type: 'combat', encounterId: 'fight', routes: [{ id: 'end', target: { kind: 'end' } }] },
+    ] }] }] } as const satisfies CampaignDefinition;
+  const references: CampaignReferences = { encounters: new Set(['fight']), events: new Set(), rests: new Set(), specials: new Set(), scenes: new Set() };
+  const { controller, send } = wire(content, definition, references, [{ potionId: 'potion', quantity: 1 }], {
+    terrain, potions: [{ id: 'potion', healing: 2, target: 'self', range: 0, maxElevationDelta: 0 }],
+    inventory: [{ potionId: 'potion', quantity: 99 }],
+    deadline: { afterTurns: 1, onExpire: { escape: 'brute' } },
+    searches: [{ id: 'chest', cell: { x: 0, y: 3 }, range: 0, maxElevationDelta: 0,
+      statistic: 'search', difficulty: 1, potionId: 'potion', retryOnFailure: false, attempted: false, found: false }],
+    checks: [{ unitId: 'hero', statistic: 'search', modifier: 20 }],
+  });
+  expect((await send('activity.start', { nodeId: 'one' })).ok).toBe(true);
+  expect((await send('combat.open', {})).ok).toBe(true);
+  const battle = () => controller.view()!.battle!;
+  expect(battle().session.inventory).toEqual([{ potionId: 'potion', quantity: 1 }]);
+  const before = JSON.stringify(controller.inventory());
+  expect((await send('combat.act', { action: { type: 'item', potionId: 'missing', targetId: 'hero' } })).ok).toBe(false);
+  expect(JSON.stringify(controller.inventory())).toBe(before);
+  expect((await send('combat.act', { action: { type: 'item', potionId: 'potion', targetId: 'hero' } })).ok).toBe(true);
+  expect((await send('combat.act', { action: { type: 'wait' } })).ok).toBe(true);
+  expect(battle().phase).toBe('finished');
+  expect(controller.inventory().find(entry => entry.potionId === 'potion')?.quantity ?? 0).toBe(0);
+  expect((await send('activity.start', { nodeId: 'two' })).ok).toBe(true);
+  expect((await send('combat.open', {})).ok).toBe(true);
+  expect(battle().session.inventory.find(entry => entry.potionId === 'potion')?.quantity ?? 0).toBe(0);
+  expect((await send('combat.act', { action: { type: 'inspect', locationId: 'chest' } })).ok).toBe(true);
+  expect((await send('combat.act', { action: { type: 'wait' } })).ok).toBe(true);
+  expect(battle().phase).toBe('finished');
+  expect(controller.inventory().find(entry => entry.potionId === 'potion')?.quantity).toBe(1);
+});
 
 it('runs a campaign encounter through the tactical battle and returns the same result contract', async () => {
   const content = value(loadContent(JSON.stringify(source)));
