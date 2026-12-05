@@ -12,6 +12,8 @@ import { mapLandscape } from './mapLandscape.js';
  */
 export interface CampaignMapOptions {
   readonly onStart: (nodeId: string) => void;
+  /** Opens the party manager over the map; the screen itself never changes progress. */
+  readonly onParty?: () => void;
   readonly initialLevel?: MapLevel;
   readonly onLevelChange?: (level: MapLevel, stageId: string | null) => void;
 }
@@ -228,6 +230,13 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
       back.dataset.testid = 'map-back-overview';
       navigation.append(back);
     } else navigation.append(el('span', 'map-navigation-hint', 'Select your current stage to explore its route'));
+    if (options.onParty) {
+      const party = el('button', 'map-party', 'Party');
+      party.type = 'button';
+      party.dataset.testid = 'map-party';
+      party.addEventListener('click', () => options.onParty?.(), { signal: lifetime.signal });
+      navigation.append(party);
+    }
     const strip = el('ol', 'map-stages');
     strip.tabIndex = -1;
     strip.dataset.testid = 'map-stages';

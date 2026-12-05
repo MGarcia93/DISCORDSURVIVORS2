@@ -173,3 +173,13 @@ button.map-node[data-available="true"]:hover .node-glyph { background: #63463e; 
   .map-scroll-hint { width: 100%; margin-left: 0; }
   .atlas-compass { right: 16px; top: 16px; }
 }
+
+.map-party {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 2px solid #835767;
+  border-radius: 4px;
+  background: #281a30;
+  color: #f7e6c6;
+}
+.map-party:hover, .map-party:focus-visible { border-color: var(--gold); background: #35203f; }

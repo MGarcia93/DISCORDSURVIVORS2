@@ -12,6 +12,8 @@ export interface CampaignSnapshot {
   readonly party: readonly ActorBinding[];
   readonly resources: RunResources;
   readonly consumedScenes: readonly string[];
+  /** Carried consumables; absent in older saves, which start with no stock. */
+  readonly inventory?: readonly { readonly potionId: string; readonly quantity: number }[];
 }
 export interface CampaignSaveContext {
   readonly definition: CampaignDefinition;
@@ -34,7 +36,16 @@ export function decodeCampaignSnapshot(raw: string, resolve: CampaignSaveResolve
     const value: unknown = JSON.parse(raw);
     if (!record(value)) return invalid('Invalid campaign save');
     if (value.saveVersion !== 2) return invalid('Unsupported campaign save version', 'incompatible');
-    if (!keys(value, ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes']) || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
+    const optionalInventory = Object.hasOwn(value, 'inventory');
+    if (!keys(value, optionalInventory
+      ? ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes', 'inventory']
+      : ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes'])
+      || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
+    if (optionalInventory && (!Array.isArray(value.inventory)
+      || !value.inventory.every((entry: unknown) => record(entry) && keys(entry, ['potionId', 'quantity'])
+        && typeof entry.potionId === 'string' && entry.potionId.trim()
+        && Number.isSafeInteger(entry.quantity) && entry.quantity >= 0)
+      || new Set(value.inventory.map((entry: any) => entry.potionId)).size !== value.inventory.length)) return invalid('Invalid inventory');
     const context = resolve(value.fixtureId, Array.isArray(value.party) ? value.party as readonly ActorBinding[] : undefined);
     if (!context) return invalid('Saved content is unavailable', 'incompatible');
     if (!record(value.campaign) || !record(value.campaign.view)) return invalid('Invalid campaign state');

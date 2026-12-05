@@ -67,8 +67,6 @@ test('new game and continue choose a slot without changing other saves', async (
   await page.getByTestId('save-slot').nth(1).click();
   await expect(page.getByTestId('save-slot').nth(1)).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Start new game', exact: true }).click();
-  await expect(page.getByTestId('squad-screen')).toBeVisible();
-  await page.getByTestId('squad-confirm').click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('ds2.campaign.slot.2'))).not.toBeNull();
   const saved = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.2'));
   expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBeNull();
@@ -90,7 +88,6 @@ test('new game and continue choose a slot without changing other saves', async (
   await page.getByRole('button', { name: 'New game', exact: true }).click();
   await page.getByTestId('save-slot').nth(1).click();
   await page.getByRole('button', { name: 'Start new game', exact: true }).click();
-  await page.getByTestId('squad-confirm').click();
   await expect(page.getByTestId('save-overwrite-cancel')).toBeVisible();
   await page.getByTestId('save-overwrite-cancel').click();
   expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.2'))).toBe(saved);
@@ -133,13 +130,11 @@ test('keyboard navigation and rejected replacements preserve all slot bytes', as
   await page.getByRole('button', { name: 'New game', exact: true }).click();
   await page.getByTestId('save-slot').first().click();
   await page.getByTestId('menu-new-confirm').click();
-  await page.getByTestId('squad-confirm').click();
   await page.getByTestId('save-overwrite-cancel').click();
   expect(await bytes()).toEqual(before);
   await page.getByRole('button', { name: 'New game', exact: true }).click();
   await page.getByTestId('save-slot').first().click();
   await page.getByTestId('menu-new-confirm').click();
-  await page.getByTestId('squad-confirm').click();
   await page.evaluate(() => localStorage.setItem('ds2.campaign.slot.1', 'intervening bytes'));
   before = await bytes();
   await page.getByTestId('save-overwrite-confirm').click();

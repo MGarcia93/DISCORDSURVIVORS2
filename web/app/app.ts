@@ -1,4 +1,5 @@
 import data from '../../data/prototype/console.json';
+import heroCatalog from '../../data/combat/heroes.json';
 import { loadContent } from '../../src/index.js';
 import type { ConditionResult, Content } from '../../src/index.js';
 import { createCampaign } from '../../src/campaign/campaignState.js';
@@ -25,8 +26,9 @@ import { openMenuScreen } from './menuScreen.js';
 import { openProductMenuScreen } from './productMenuScreen.js';
 import type { ProductSlot } from './productMenuScreen.js';
 import { openPauseMenu } from './pauseMenu.js';
-import { squadBindings, squadPortraitFor, squadRoster, DEFAULT_SQUAD } from './squad.js';
-import { openSquadScreen } from './squadScreen.js';
+import { squadBindings, squadPortraitFor, squadRoster } from './squad.js';
+import { openPartyScreen, type PartyTab } from './partyScreen.js';
+import { POTION_HEALING, STARTING_POTIONS } from './storyLoot.js';
 import { squadContent } from '../../src/content/squadEncounters.js';
 import { partyOf, resolveFixtureTactical } from './fixtureTypes.js';
 import { cachedStoryStageFixture, loadStoryStageFixture, storyStageDescriptor } from './storyStageFixture.js';
@@ -68,7 +70,10 @@ interface ActiveRun {
   readonly content: Content;
   readonly resources: RunResources;
   readonly party: readonly ActorBinding[];
+  readonly inventory: readonly { readonly potionId: string; readonly quantity: number }[];
   readonly factBuffer: Map<string, BattleFact[]>;
+  /** The party panel opens by itself only on the first map entry of a new run. */
+  partyPrompted: boolean;
   sequence: number;
   selectedMapStageId: string | null;
   readonly dialogue: { readonly consumer: ReturnType<typeof createBattleDialogue>;
@@ -134,6 +139,8 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   const resources = restored ? { ok: true as const, value: restored.snapshot.resources }
     : initializeRunResources(content, encounterId, party);
   if (!resources.ok) throw new Error(resources.error.message);
+  const inventory = restored ? restored.snapshot.inventory ?? []
+    : [{ potionId: 'potion', quantity: STARTING_POTIONS }];
   const controller = createEncounterController({ campaign: created.value, resources: resources.value,
     roster: () => ({ content, seed: 2, bindings: party }), rests: fixture.rests ?? new Set<string>(),
     tactical: (activity: { readonly definitionId: string }) => resolveFixtureTactical(fixture, activity.definitionId) });
@@ -172,7 +179,8 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   });
   return { fixture, generation, slot, savedBytes, campaign: created.value, controller, bus: dispatcher,
     player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
-    content, resources: resources.value, party, factBuffer, sequence: 0, selectedMapStageId: null, dialogue };
+    content, resources: resources.value, party, inventory, factBuffer, partyPrompted: !!restored,
+    sequence: 0, selectedMapStageId: null, dialogue };
 }
 
 /** Development application composition: menu → map → dialogue or battle → result → map. */
@@ -207,7 +215,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!checkpoint) return;
     try {
       const bytes = encodeCampaignSnapshot({ saveVersion: 2, fixtureId: active.fixture.id, campaign: checkpoint,
-        party: active.party, resources: active.controller.resources(), consumedScenes: active.player.consumedScenes() }, saveContext);
+        party: active.party, resources: active.controller.resources(), consumedScenes: active.player.consumedScenes(),
+        inventory: active.inventory }, saveContext);
       const result = storage.write(active.slot, bytes, active.savedBytes);
       if (!result.ok) throw new Error(result.message);
       active.savedBytes = bytes;
@@ -393,18 +402,108 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.show(devFixturesVisible()
       ? openMenuScreen(shell.content, menuOptions)
       : openProductMenuScreen(shell.content, { ...menuOptions, slots: productSlots,
-        onNewGame: startNewGame,
+        onNewGame: () => { void startRun(storyStageDescriptor.id); },
         onAudioSettings: showAudioSettings }), { bar: devFixturesVisible() });
   }
-  function startNewGame(): void {
-    if (disposed) return;
-    const screen = openSquadScreen(shell.content, {
-      roster: squadRoster(),
-      initial: DEFAULT_SQUAD,
-      onConfirm(ids) { void startRun(storyStageDescriptor.id, undefined, ids); },
-      onCancel() { void showMenu(); },
+  function showParty(initialTab: PartyTab = 'summary', notice = ''): void {
+    const active = run;
+    if (disposed || !active || active.fixture.id !== storyStageDescriptor.id) return;
+    const sheets = active.controller.resources();
+    const roster = squadRoster().map((hero) => {
+      const sheet = sheets.find((entry) => entry.actorDefinitionId === hero.id);
+      const actor = active.content.actors.find((entry) => entry.id === hero.id);
+      const authored = heroCatalog.heroes.find((entry) => entry.id === hero.id);
+      const abilities = (actor?.abilityIds ?? []).map((abilityId) => {
+        const definition = active.content.abilities.find((entry) => entry.id === abilityId);
+        const use = sheet?.uses.find((entry) => entry.abilityId === abilityId);
+        return { name: definition?.name ?? abilityId,
+          description: definition?.description ?? '',
+          unlockLevel: authored ? Number(Object.entries(authored.abilitiesByLevel)
+            .find(([, ids]) => ids.includes(abilityId))?.[0]) || undefined : undefined,
+          healing: definition?.effects.some((effect) => effect.type === 'heal') ?? false,
+          uses: definition?.uses === undefined ? '∞'
+            : sheet ? `${use?.remaining ?? 0}/${definition.uses}` : '—' };
+      });
+      return { ...hero, hp: sheet?.hp ?? null, maxHp: sheet?.maxHp ?? actor?.maxHp ?? null,
+        // Unlock tiers exist in authored content; persistent sheets do not supply a current level yet.
+        level: null,
+        status: sheet ? sheet.status : 'reserve' as const,
+        stats: { attack: actor?.attackBonus ?? 0, defense: actor?.defense ?? 0,
+          speed: actor?.speed ?? 0, move: actor?.movement?.allowance ?? 0 },
+        abilities };
     });
-    shell.show(screen, { bar: false });
+    const screen = openPartyScreen(root, {
+      roster,
+      initialTab,
+      notice,
+      selected: active.party.map((binding) => binding.actorDefinitionId),
+      applied: active.party.map((binding) => binding.actorDefinitionId),
+      potions: active.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0,
+      onClose() { screen.dispose(); },
+      onApply(ids) { screen.dispose(); rebuildWithSquad(active, ids); },
+      onUsePotion(heroId) { screen.dispose(); usePotion(heroId); },
+    });
+  }
+  function rebuildRun(active: ActiveRun, party: readonly ActorBinding[], resources: RunResources,
+    inventory: ActiveRun['inventory']): void {
+    if (disposed || run !== active) return;
+    const checkpoint = active.campaign.checkpoint();
+    if (!checkpoint) { shell.setMessage('Party changes need a saved map boundary'); return; }
+    try {
+      const created = createCampaign(active.fixture.definition, active.fixture.references,
+        { instanceId: checkpoint.view.instanceId, checkpoint, audioIds: catalogIds(audioCatalog) });
+      if (!created.ok) throw new Error(created.error.message);
+      const snapshot: CampaignSnapshot = { saveVersion: 2, fixtureId: active.fixture.id,
+        campaign: checkpoint, party, resources, consumedScenes: active.player.consumedScenes(), inventory };
+      const candidate = createRun(active.fixture, generation + 1, active.slot, active.savedBytes,
+        { snapshot, owner: created.value },
+        (fact, causationId) => { if (run) playCombatAudio(run, fact, causationId); }, party);
+      generation++;
+      disposeRun();
+      candidate.partyPrompted = true;
+      run = candidate;
+      autosave(candidate);
+      showMap();
+    } catch (error) { shell.setMessage(messageOf(error)); }
+  }
+  function rebuildWithSquad(active: ActiveRun, ids: readonly string[]): void {
+    if (disposed || run !== active) return;
+    try {
+      const party = squadBindings(ids);
+      const content = fixtureContent(active.fixture, party);
+      const initial = initializeRunResources(content, fixtureEncounter(active.fixture), party);
+      if (!initial.ok) throw new Error(initial.error.message);
+      const previous = active.controller.resources();
+      const resources = party.map((binding) => {
+        const kept = previous.find((sheet) => sheet.actorDefinitionId === binding.actorDefinitionId);
+        return kept ? { ...kept, sheetId: binding.sheetId, memberId: binding.memberId }
+          : initial.value.find((sheet) => sheet.memberId === binding.memberId)!;
+      });
+      rebuildRun(active, party, resources, active.inventory);
+    } catch (error) { shell.setMessage(messageOf(error)); }
+  }
+  function usePotion(heroId: string): void {
+    const active = run;
+    if (!active) return;
+    const binding = active.party.find((entry) => entry.actorDefinitionId === heroId);
+    const sheet = binding ? active.controller.resources().find((entry) => entry.sheetId === binding.sheetId) : undefined;
+    const stock = active.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0;
+    if (!binding || !sheet || sheet.status !== 'alive' || sheet.hp >= sheet.maxHp) {
+      shell.setMessage('That ally cannot use a healing potion');
+      showParty();
+      return;
+    }
+    if (stock < 1) { shell.setMessage('No healing potions left'); showParty(); return; }
+    const resources = active.controller.resources().map((entry) => entry.sheetId === sheet.sheetId
+      ? { ...entry, hp: Math.min(entry.maxHp, entry.hp + POTION_HEALING) } : entry);
+    const inventory = active.inventory
+      .map((entry) => entry.potionId === 'potion' ? { ...entry, quantity: entry.quantity - 1 } : entry)
+      .filter((entry) => entry.quantity > 0);
+    rebuildRun(active, active.party, resources, inventory);
+    if (run) {
+      const healed = run.controller.resources().find((entry) => entry.actorDefinitionId === heroId);
+      showParty('inventory', healed && healed.hp > sheet.hp ? `HP ${sheet.hp} → ${healed.hp}` : '');
+    }
   }
   async function loadRun(): Promise<void> {
     const stored = storage.read(selectedSlot);
@@ -568,9 +667,14 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         if (!disposed && run === active && active.generation === generation) active.selectedMapStageId = stageId;
       },
       onStart(nodeId) { void startNode(nodeId); },
+      onParty: () => showParty(),
     });
     screen.present(projectCampaignMap(active.fixture.definition, active.campaign.view()));
     shell.show(screen);
+    if (!devFixturesVisible() && active.fixture.id === storyStageDescriptor.id && !active.partyPrompted) {
+      active.partyPrompted = true;
+      showParty();
+    }
   }
   function showDeathScene(active: ActiveRun, continuation: () => void): boolean {
     const binding = active.fixture.firstDeath;

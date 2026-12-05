@@ -19,6 +19,39 @@ const initialResources = initial.value;
 const context: CampaignSaveContext = { definition: fixture.definition, references: fixture.references,
   initialResources: initial.value, sceneIds: Object.values(fixture.scenes).map((s) => s.id), choices: {} };
 const resolve = (id: string) => id === fixture.id ? context : undefined;
+test('optional inventory preserves legacy bytes and rejects malformed stock', () => {
+  const snapshot = setup().snapshot();
+  const legacy = JSON.stringify(snapshot);
+  const decoded = decodeCampaignSnapshot(legacy, resolve);
+  expect(decoded.ok).toBe(true);
+  if (!decoded.ok) return;
+  expect(Object.hasOwn(decoded.snapshot, 'inventory')).toBe(false);
+  expect(encodeCampaignSnapshot(decoded.snapshot, resolve)).toBe(legacy);
+
+  for (const inventory of [[], [{ potionId: 'potion', quantity: 0 }], [{ potionId: 'potion', quantity: 2 }]]) {
+    const result = decodeCampaignSnapshot(JSON.stringify({ ...snapshot, inventory }), resolve);
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.snapshot.inventory).toEqual(inventory);
+  }
+  for (const inventory of [
+    null, {}, '', [null],
+    [{ potionId: 'potion', quantity: -1 }],
+    [{ potionId: 'potion', quantity: 1.5 }],
+    [{ potionId: 'potion', quantity: '2' }],
+    [{ potionId: '', quantity: 1 }],
+    [{ potionId: ' ', quantity: 1 }],
+    [{ potionId: 'potion' }],
+    [{ potionId: 'potion', quantity: 1, extra: true }],
+    [{ potionId: 'potion', quantity: 1 }, { potionId: 'potion', quantity: 2 }],
+  ]) {
+    const raw = JSON.stringify({ ...snapshot, inventory });
+    expect(decodeCampaignSnapshot(raw, resolve)).toEqual({
+      ok: false, code: 'invalid', message: 'Invalid inventory',
+    });
+    expect(() => encodeCampaignSnapshot(JSON.parse(raw), resolve)).toThrow('Invalid inventory');
+    expect(JSON.stringify(snapshot)).toBe(legacy);
+  }
+});
 function setup() {
   const created = createCampaign(fixture.definition, fixture.references, { instanceId: 'run' });
   if (!created.ok) throw new Error(created.error.message);
