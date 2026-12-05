@@ -205,6 +205,8 @@ export interface StoryBattleTrigger {
   readonly condition: StoryPredicate;
   readonly lines: readonly StoryBattleTriggerLine[];
   readonly once: boolean;
+  /** Story-authored setFlag effects carried by the trigger, applied at the combat result. */
+  readonly effects: Readonly<Record<string, StoryScalar>>;
 }
 /** Story-owned bark listener input: authored trigger lines and their live predicates. */
 export function createStoryTriggerLoader(catalog: StoryCatalogLoader) {
@@ -219,8 +221,12 @@ export function createStoryTriggerLoader(catalog: StoryCatalogLoader) {
         speakerLabel: rendered.cast.find((speaker) => speaker.id === step.speakerId)?.label ?? step.speakerId,
         text: step.text,
       }));
-      if (lines.length > 0) triggers.push({ id: cue.id, event: cue.event, condition: cue.condition,
-        lines, once: cue.once });
+      if (lines.length > 0) {
+        const effects: Record<string, StoryScalar> = {};
+        for (const cueId of cue.sequence ?? []) collectCueEffects(document, cueId, undefined, effects);
+        triggers.push({ id: cue.id, event: cue.event, condition: cue.condition, lines, once: cue.once,
+          effects });
+      }
     }
     return triggers;
   };

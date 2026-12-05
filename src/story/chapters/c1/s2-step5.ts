@@ -1307,7 +1307,8 @@ const document = {
         ],
         "once": false,
         "scope": "encounter"
-      },
+      ,
+        "sequence": ["c1.s2.step5.effect.alarm-true"]},
       {
         "id": "c1.s2.step5.trigger.horn-prevented",
         "type": "trigger",
@@ -1329,7 +1330,8 @@ const document = {
         ],
         "once": false,
         "scope": "encounter"
-      }
+      ,
+        "sequence": ["c1.s2.step5.effect.alarm-false"]}
     ],
     "issues": [
       {

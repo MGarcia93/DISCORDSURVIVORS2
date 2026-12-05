@@ -102,12 +102,16 @@ test('fires the authored Solago block bark from a missed hit event', async () =>
   barks.dispose();
 });
 
-test('fires the alarm bark from the engine deadline event', async () => {
+test('fires the alarm bark and carries its flag from the engine deadline event', async () => {
   const triggers = await storyCampaignFixture.loadBattleTriggers!('c1.s2.step5');
+  const sounds = triggers.find((trigger) => trigger.id === 'c1.s2.step5.trigger.horn-sounds');
+  expect(sounds?.effects).toEqual({ cragmaw_alarma_activada: true });
+  const applied: Record<string, unknown> = {};
   const barks = createStoryBarks({
     triggers,
     context: () => ({ flags: {}, actors: {}, inventory: {}, history: [], results: {}, consumed: [], members: {} }),
     memberFor: (speakerId) => speakerId.startsWith('member.') ? 'member-1' : undefined,
+    onTrigger: (trigger) => Object.assign(applied, trigger.effects),
   });
   barks.begin({ encounterId: 'enc-1', activityInstanceId: 'act-1', streamId: 'stream-1' });
   const speakers = [{ memberId: 'member-1', label: 'Party 1', present: true,
@@ -118,5 +122,6 @@ test('fires the alarm bark from the engine deadline event', async () => {
   const texts: string[] = [];
   for (let line = barks.next(); line; line = barks.next()) texts.push(line.text);
   expect(texts).toContain('Uh. ¿Escucharon eso?');
+  expect(applied).toEqual({ cragmaw_alarma_activada: true });
   barks.dispose();
 });

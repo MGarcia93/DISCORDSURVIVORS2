@@ -53,6 +53,8 @@ export function createStoryBarks(options: {
   readonly triggers: readonly StoryBattleTrigger[];
   readonly context: () => StoryContext;
   readonly memberFor: (speakerId: string) => string | undefined;
+  /** Story-authored effects carried by a matched trigger, applied at the combat result. */
+  readonly onTrigger?: (trigger: StoryBattleTrigger) => void;
 }): Consumer {
   const limit = 8;
   let scope: BattleDialogueScope | null = null;
@@ -97,6 +99,7 @@ export function createStoryBarks(options: {
         let matched = false;
         try { matched = trigger.condition(context, storyEvent); } catch { matched = false; }
         if (!matched) continue;
+        options.onTrigger?.(trigger);
         for (const line of trigger.lines) {
           if (queue.length >= limit) break;
           const memberId = options.memberFor(line.speakerId);

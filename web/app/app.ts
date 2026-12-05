@@ -1062,6 +1062,9 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
             || (actorId === 'jhony' && entry.actorDefinitionId === 'johnny'));
           return binding?.memberId;
         },
+        onTrigger: (trigger) => {
+          Object.assign(active.storyResultFlags.current, trigger.effects);
+        },
       });
     }
     const encounter = active.controller.view();
