@@ -5,7 +5,7 @@
  */
 import type { CampaignDefinition, CampaignReferences, StepDefinition } from '../campaign/campaignDefinition.js';
 import type { Condition, Cue, StoryDocument } from '../story/storyDocument.js';
-import type { StoryScalar } from '../story/storyTypes.js';
+import type { StoryEvent, StoryPredicate, StoryScalar } from '../story/storyTypes.js';
 import checksData from '../../data/story/checks.json' with { type: 'json' };
 import { createRandomState } from '../combat/random.js';
 import { resolveSkillCheck } from '../combat/skillCheck.js';
@@ -196,12 +196,51 @@ function sceneEffectFlags(document: StoryDocument, suffix: string,
   return flags;
 }
 
+export interface StoryBattleTriggerLine {
+  readonly speakerId: string;
+  readonly speakerLabel: string;
+  readonly text: string;
+}
+export interface StoryBattleTrigger {
+  readonly id: string;
+  readonly event: StoryEvent['type'];
+  readonly condition: StoryPredicate;
+  readonly lines: readonly StoryBattleTriggerLine[];
+  readonly once: boolean;
+}
+/** Story-owned bark listener input: authored trigger lines and their live predicates. */
+export function createStoryTriggerLoader(catalog: StoryCatalogLoader) {
+  return async function loadTriggers(stepId: string): Promise<readonly StoryBattleTrigger[]> {
+    const document = await catalog.load(stepId);
+    const triggers: StoryBattleTrigger[] = [];
+    for (const cue of document.cues) {
+      if (cue.type !== 'trigger' || typeof cue.condition !== 'function') continue;
+      const rendered = sceneLines(document, cue.blocks);
+      const lines = rendered.steps.filter((step) => step.kind === 'line').map((step) => ({
+        speakerId: step.speakerId,
+        speakerLabel: rendered.cast.find((speaker) => speaker.id === step.speakerId)?.label ?? step.speakerId,
+        text: step.text,
+      }));
+      if (lines.length > 0) triggers.push({ id: cue.id, event: cue.event, condition: cue.condition,
+        lines, once: cue.once });
+    }
+    return triggers;
+  };
+}
+
 /** Story-owned effect readers; the scene contract stays presentation-only. */
 export function createStoryEffectLoader(catalog: StoryCatalogLoader) {
   return {
     async scene(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, StoryScalar>> {
       return sceneEffectFlags(await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.'))),
         sceneId.slice(sceneId.lastIndexOf('.') + 1), checks);
+    },
+    async activity(stepId: string, checks?: StoryCheckContext): Promise<Record<string, StoryScalar>> {
+      const document = await catalog.load(stepId);
+      const activity = document.cues.find((cue) => cue.type === 'activity');
+      const flags: Record<string, StoryScalar> = {};
+      for (const cueId of activity?.outcomes?.[0]?.sequence ?? []) collectCueEffects(document, cueId, checks, flags);
+      return flags;
     },
     async options(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, Record<string, StoryScalar>>> {
       const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));

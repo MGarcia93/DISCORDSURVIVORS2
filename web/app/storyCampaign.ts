@@ -6,7 +6,7 @@
 import { buildStoryCampaign, STORY_CAMPAIGN_ID } from '../../src/story/campaignGraph.js';
 import { storyIndex } from '../../src/story/storyIndex.js';
 import { createStoryCatalog } from '../../src/story/storyCatalog.js';
-import { createChoiceOutcomeLoader, createStageSceneLoader, createStoryEffectLoader } from '../../src/integration/storyCampaign.js';
+import { createChoiceOutcomeLoader, createStageSceneLoader, createStoryEffectLoader, createStoryTriggerLoader } from '../../src/integration/storyCampaign.js';
 import { loadFirstDeathScene } from '../../src/integration/firstDeathScene.js';
 import { loaders as c1 } from '../../src/story/chapters/c1/catalog.js';
 import { loaders as c2 } from '../../src/story/chapters/c2/catalog.js';
@@ -24,6 +24,7 @@ const graph = buildStoryCampaign();
 const stageSceneIds = [...graph.references.scenes];
 const choices = Object.fromEntries(storyIndex.flatMap((entry) => Object.entries(entry.choices ?? {})));
 const effectLoader = createStoryEffectLoader(storyCatalog);
+const triggerLoader = createStoryTriggerLoader(storyCatalog);
 
 function firstEncounterId(): string {
   for (const chapter of graph.definition.chapters) for (const stage of chapter.stages) for (const step of stage.steps) {
@@ -55,6 +56,8 @@ export const storyCampaignFixture: AppFixture = {
   sceneIds: [...stageSceneIds, 'global.first-death'],
   loadScene: createStageSceneLoader(storyCatalog, stageSceneIds),
   loadSceneEffects: effectLoader.scene,
+  loadActivityEffects: effectLoader.activity,
+  loadBattleTriggers: triggerLoader,
   loadOptionEffects: effectLoader.options,
   loadChoiceOutcome: createChoiceOutcomeLoader(storyCatalog),
   choices,

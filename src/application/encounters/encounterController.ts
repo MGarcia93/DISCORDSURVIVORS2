@@ -1,5 +1,6 @@
 import type { Content } from '../../index.js';
 import type { CampaignActivity, CampaignCommands, CampaignEvents, CampaignOwner } from '../../campaign/campaignState.js';
+import type { CampaignScalar } from '../../campaign/campaignDefinition.js';
 import type { CommandHandler, FactDraft, PreparedTransition, Rejection } from '../events/dispatcher.js';
 import { isolated } from '../../presentation/battleFacts.js';
 import type { BattleFact } from '../../presentation/battleFacts.js';
@@ -36,6 +37,8 @@ export function createEncounterController(options: {
   readonly rests?: ReadonlySet<string>;
   /** Omit for standalone fixtures that intentionally use encounter-local stock. */
   readonly inventory?: TacticalBattleSetup['inventory'];
+  /** Story-layer effects resolved with the finished encounter; applied in the same result transition. */
+  readonly resultFlags?: (activity: CampaignActivity) => Readonly<Record<string, CampaignScalar>>;
 }) {
   const { campaign } = options;
   let resources = isolated(options.resources);
@@ -103,8 +106,11 @@ export function createEncounterController(options: {
       const result = tacticalCampaignResult(traced.view.session, bindings, previous.instanceId);
       if (!result.ok) return reject('invalid-transition', result.error.message);
       nextResources = carryTacticalResources(resources, bindings, traced.view.session);
+      const flags = campaignBefore.activeActivity
+        ? options.resultFlags?.(campaignBefore.activeActivity) ?? {} : {};
       const prepared = campaign.prepareResult({ instanceId: campaignBefore.instanceId, expectedRevision: campaignBefore.revision,
-        activityInstanceId: previous.activityInstanceId, method: result.value.method, deaths: result.value.deaths });
+        activityInstanceId: previous.activityInstanceId, method: result.value.method, deaths: result.value.deaths,
+        ...(Object.keys(flags).length > 0 ? { flags } : {}) });
       if (!prepared.ok) return prepared;
       completion = prepared;
       facts.push(...prepared.facts);

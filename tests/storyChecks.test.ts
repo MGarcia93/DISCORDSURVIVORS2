@@ -41,3 +41,8 @@ test('the same seed produces the same check outcome', async () => {
   expect(second!.scene.steps.map((step) => (step.kind === 'line' ? step.text : step.id)))
     .toEqual(first!.scene.steps.map((step) => (step.kind === 'line' ? step.text : step.id)));
 });
+
+test('reads authored activity-result effects for the combat hook', async () => {
+  expect(await storyCampaignFixture.loadActivityEffects!('c1.s2.step2'))
+    .toEqual({ cragmaw_centinelas_derrotados: true });
+});

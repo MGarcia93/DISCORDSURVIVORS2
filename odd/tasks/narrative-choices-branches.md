@@ -29,12 +29,18 @@ Objective: make the authored conditional lines and player choices actually appea
 - `buildStoryContext` (`web/app/storyContext.ts`) builds members/actors from the live party, reserves, HP and deaths, including the `jhony` alias; flags, results and consumed scenes come from the campaign run. It is used by prologue, dialogue, outcome and death scenes.
 - Evidence: `tests/skillCheck.test.ts` covers the engine, `tests/storyChecks.test.ts` proves both outcomes occur and the same seed is deterministic, and `tests/storyContext.test.ts` proves members/actors come from the saved run. 114 files/915 tests, typechecks, builds and `git diff --check` pass.
 
+## Combat result effects and barks
+- The encounter controller now accepts a story `resultFlags(activity)` hook. When a battle finishes, the story layer supplies the step's activity-outcome effects and the controller passes them to `campaign.prepareResult` in the same transition, so flags stay atomic with the result. `createStoryEffectLoader.activity` reads those effects.
+- `createStoryTriggerLoader` exposes the authored `trigger` cues with their live conditions and rendered lines. `createStoryBarks` subscribes to the existing `combat.transition` facts, maps them to `StoryEvent`, evaluates the authored condition and queues the authored lines in the battle-comments overlay. No combat authority is touched.
+- The `negro-bow` bark is authored and fires on a Negro `bow-shot`: its condition reads the member's `combatActorId` and the fact's `abilityId`. Other Stage 2 barks remain pending because their events (block, prone, horn) are not emitted or their conditions are still `pending`.
+- Evidence: `tests/storyBarks.test.ts` (fires on bow-shot, ignores another ability) and the activity-effect assertion. 115 files/918 tests, typechecks, builds and `git diff --check` pass.
+
 ## Battle dialogue facts
 - Combat already uses the dispatcher: `combat.act` → encounter controller commits `combat.transition` facts → dispatcher publishes → the app's subscription feeds `createBattleDialogue` and the overlay. A miss (`action.resolved` with `hit:false`) or an escape (`encounter.completed`/`activity.completed` with `escaped`) is available as a fact today.
 - The missing piece is the story trigger listener: authored `trigger` cues are not loaded/evaluated, and their Stage 2 conditions are `op: pending`. Without a resolved condition there is nothing to fire. Setting a flag from a battle fact would be another listener on the same stream, subject to the same authoring gaps.
 
 ## Remaining (not this slice)
-- Battle barks/triggers are not wired: their authored Stage 2 conditions are `op: pending`, so there is no condition to evaluate until those authoring gaps are resolved (D11/D12).
+- Battle barks are wired for authored conditions; the remaining Stage 2 triggers still need their event/tag vocabulary (block, prone, horn) or their conditions authored.
 - Conditional branch effects are skipped: only unconditional scene effects and choice-option sequence effects are executed, to avoid setting both branch sides.
 - Campaign routes and encounter rules do not branch from flags/choices yet.
 - Effects in before/after combat scenes are collected but only applied when the activity result transition accepts them; a combat result does not yet carry them.

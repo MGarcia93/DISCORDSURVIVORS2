@@ -2,6 +2,7 @@ import data from '../../data/prototype/console.json';
 import heroCatalog from '../../data/combat/heroes.json';
 import type { StoryContext, StoryScalar } from '../../src/story/storyTypes.js';
 import { buildStoryContext } from './storyContext.js';
+import { createStoryBarks } from './storyBarks.js';
 import type { NarrativeScene } from '../../src/narrative/narrativeScene.js';
 import { awardEncounter, encounterXp, HERO_SOURCES, initialProgression, normalizeProgression, progressionContent } from '../../src/progression/progression.js';
 import type { ProgressionReward, ProgressionState } from '../../src/progression/progression.js';
@@ -85,6 +86,10 @@ interface ActiveRun {
   readonly factBuffer: Map<string, BattleFact[]>;
   /** Authored scene effects waiting for the next activity result transition. */
   pendingFlags: Readonly<Record<string, StoryScalar>>;
+  /** Story effects for the active combat result, applied inside the controller transition. */
+  readonly storyResultFlags: { current: Record<string, StoryScalar> };
+  /** Story-authored combat bark consumer and its overlay pump. */
+  readonly storyBarks: { current: ReturnType<typeof createStoryBarks> | null; pump: (() => void) | null };
   /** The party panel opens by itself only on the first map entry of a new run. */
   partyPrompted: boolean;
   sequence: number;
@@ -169,7 +174,10 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   if (!resources.ok) throw new Error(resources.error.message);
   const inventory = restored ? restored.snapshot.inventory ?? []
     : [{ potionId: 'potion', quantity: STARTING_POTIONS }];
+  const storyResultFlags: { current: Record<string, StoryScalar> } = { current: {} };
+  const storyBarks: ActiveRun['storyBarks'] = { current: null, pump: null };
   const controller = createEncounterController({ campaign: created.value, resources: resources.value, inventory,
+    resultFlags: () => storyResultFlags.current,
     roster: () => ({ content: rosterState.content, seed: 2, bindings: party }), rests: fixture.rests ?? new Set<string>(),
     tactical: (activity: { readonly definitionId: string }) => resolveFixtureTactical(fixture, activity.definitionId) });
   const dispatcher = createDispatcher<EncounterCommands, EncounterEvents>({ sessionId: `shell-${generation}`,
@@ -203,7 +211,9 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
     factBuffer.set(event.causationId, list);
   });
   if (onFact) dispatcher.subscribe('combat.transition', (event) => onFact(event.payload.fact, event.causationId));
-  if (dialogue) dialogue.unsubscribe = dispatcher.subscribe('combat.transition', (event) => {
+  const barkSubscription = dispatcher.subscribe('combat.transition', (event) => {
+    const consumer = dialogue?.consumer ?? storyBarks.current;
+    if (!consumer) return;
     const battle = controller.view()?.battle;
     if (!battle) return;
     const actors = battle.snapshot.combat.encounter.combatants;
@@ -216,15 +226,17 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
         present: true, sheetAlive: sheet?.status === 'alive' && actor?.status !== 'dead',
         combatActorId: actor?.id ?? null, combatAlive: actor?.status === 'alive' };
     });
-    dialogue.consumer.accept({ id: event.id, sequence: event.sequence, streamId: event.streamId,
+    consumer.accept({ id: event.id, sequence: event.sequence, streamId: event.streamId,
       encounterId: event.payload.encounterId, activityInstanceId: event.activityInstanceId ?? '', fact: event.payload.fact }, speakers);
-    dialogue.notify?.();
+    if (dialogue) dialogue.notify?.(); else storyBarks.pump?.();
   });
+  if (dialogue) dialogue.unsubscribe = barkSubscription;
   return { fixture, generation, slot, savedBytes, campaign: created.value, controller, bus: dispatcher,
     player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
     content, fullContent, rosterState, progression, lastReward: null,
     resources: resources.value, party, get inventory() { return controller.inventory(); },
-    reserves: restored?.snapshot.reserves ?? [], factBuffer, pendingFlags: {}, partyPrompted: !!restored,
+    reserves: restored?.snapshot.reserves ?? [], factBuffer, pendingFlags: {}, storyResultFlags, storyBarks,
+    partyPrompted: !!restored,
     sequence: 0, selectedMapStageId: null, dialogue };
 }
 
@@ -1037,8 +1049,24 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       .flatMap((stage) => stage.steps).find((step) => step.id === id)?.afterSceneId;
   }
   async function openBattle(active: ActiveRun, gen: number): Promise<void> {
+    const stepId = active.campaign.view().currentStepId;
+    active.storyResultFlags.current = (await active.fixture.loadActivityEffects?.(stepId)) ?? {};
+    const triggers = (await active.fixture.loadBattleTriggers?.(stepId)) ?? [];
+    if (triggers.length > 0) {
+      active.storyBarks.current = createStoryBarks({
+        triggers,
+        context: () => storyContextOf(active),
+        memberFor: (speakerId) => {
+          const actorId = speakerId.replace(/^member\./, '');
+          const binding = active.party.find((entry) => entry.actorDefinitionId === actorId
+            || (actorId === 'jhony' && entry.actorDefinitionId === 'johnny'));
+          return binding?.memberId;
+        },
+      });
+    }
     const encounter = active.controller.view();
-    if (encounter) active.dialogue?.consumer.begin({ encounterId: encounter.instanceId,
+    const currentConsumer = active.dialogue?.consumer ?? active.storyBarks.current;
+    if (encounter && currentConsumer) currentConsumer.begin({ encounterId: encounter.instanceId,
       activityInstanceId: encounter.activityInstanceId, streamId: `shell-stream-${gen}` });
     if (!encounter || encounter.phase === 'opening') {
       const opened = await active.bus.dispatch({ schemaVersion: 1, id: `${active.fixture.id}-cmd-${++active.sequence}`,
@@ -1071,9 +1099,11 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     tacticalScreen = tactical;
     // Mount on the battle host: docking inside the scrollable, click-through party panel clipped
     // the comment card and made its controls unreachable.
-    const overlay = active.dialogue ? openBattleDialogueOverlay(battleHost, active.dialogue.consumer) : null;
+    const barksConsumer = active.dialogue?.consumer ?? active.storyBarks.current;
+    const overlay = barksConsumer ? openBattleDialogueOverlay(battleHost, barksConsumer) : null;
     dialogueOverlay = overlay;
     if (active.dialogue) active.dialogue.notify = overlay?.pump ?? null;
+    else active.storyBarks.pump = overlay?.pump ?? null;
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
     shell.show({
@@ -1081,6 +1111,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         overlay?.dispose();
         if (dialogueOverlay === overlay) dialogueOverlay = null;
         if (active.dialogue) { active.dialogue.notify = null; active.dialogue.consumer.end(); }
+        else { active.storyBarks.pump = null; active.storyBarks.current?.dispose(); active.storyBarks.current = null; }
         tactical.dispose();
         audio.stopAmbience();
         if (tacticalScreen === tactical) tacticalScreen = null;
