@@ -2039,10 +2039,7 @@ const document = {
         "id": "c4.s2.step3.flameskull-aoe",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId) && event.abilityId === 'fire-burst',
         "blocks": [
           "c4.s2.step3.b0100",
           "c4.s2.step3.b0102",
@@ -2063,10 +2060,7 @@ const document = {
         "id": "c4.s2.step3.solago-zombie",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.solago']?.combatActorId && event.abilityId === 'solago-smite',
         "blocks": [
           "c4.s2.step3.b0118",
           "c4.s2.step3.b0120",
@@ -2084,10 +2078,7 @@ const document = {
         "id": "c4.s2.step3.maxi-skull",
         "type": "trigger",
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'actor.defeated' && event.sourceActorId === context.members['member.maxi']?.combatActorId,
         "blocks": [
           "c4.s2.step3.b0130",
           "c4.s2.step3.b0132",

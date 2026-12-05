@@ -2247,10 +2247,7 @@ const document = {
         "id": "c4.s2.step1.jhony-paralysis",
         "type": "trigger",
         "event": "status.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step1.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'status.applied' && event.status === 'stunned' && event.actorId === context.members['member.jhony']?.combatActorId,
         "blocks": [
           "c4.s2.step1.b0101",
           "c4.s2.step1.b0103",
@@ -2271,10 +2268,7 @@ const document = {
         "id": "c4.s2.step1.papafrita-paralysis",
         "type": "trigger",
         "event": "status.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step1.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'status.applied' && event.status === 'stunned' && event.actorId === context.members['member.papafrita']?.combatActorId,
         "blocks": [
           "c4.s2.step1.b0119",
           "c4.s2.step1.b0121",
@@ -2292,10 +2286,7 @@ const document = {
         "id": "c4.s2.step1.solago-smite",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step1.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.solago']?.combatActorId && event.abilityId === 'solago-smite',
         "blocks": [
           "c4.s2.step1.b0131",
           "c4.s2.step1.b0133",
@@ -2315,10 +2306,7 @@ const document = {
         "id": "c4.s2.step1.papasito-hit",
         "type": "trigger",
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step1.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && event.targetId === context.members['member.papasito']?.combatActorId && event.amount >= 10,
         "blocks": [
           "c4.s2.step1.b0147"
         ],
@@ -2332,10 +2320,7 @@ const document = {
         "id": "c4.s2.step1.warrior-heal",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step1.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.warrior']?.combatActorId && event.action === 'heal',
         "blocks": [
           "c4.s2.step1.b0153",
           "c4.s2.step1.b0155",

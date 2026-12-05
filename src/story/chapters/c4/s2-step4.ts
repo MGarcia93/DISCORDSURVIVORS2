@@ -3261,10 +3261,7 @@ const document = {
         "id": "c4.s2.step4.necrotic-dialogue",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step4.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId) && event.abilityId === 'mormesk-curse',
         "blocks": [
           "c4.s2.step4.b0196",
           "c4.s2.step4.b0198",
@@ -3282,10 +3279,7 @@ const document = {
         "id": "c4.s2.step4.solago-smite",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step4.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.solago']?.combatActorId && event.abilityId === 'solago-smite',
         "blocks": [
           "c4.s2.step4.b0208",
           "c4.s2.step4.b0210",

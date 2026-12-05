@@ -3544,10 +3544,7 @@ const document = {
         "id": "c4.s2.step5.paralysis-dialogue",
         "type": "trigger",
         "event": "status.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step5.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'status.applied' && event.status === 'stunned' && Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId) && context.members['member.jhony']?.present === true,
         "blocks": [
           "c4.s2.step5.b0184",
           "c4.s2.step5.b0186",
@@ -3565,10 +3562,7 @@ const document = {
         "id": "c4.s2.step5.spectator-defeated",
         "type": "trigger",
         "event": "encounter.completed",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step5.spectator-encounter"
-        },
+        "condition": (_context, event) => event.type === 'encounter.completed' && event.outcome === 'victory',
         "blocks": [
           "c4.s2.step5.b0196",
           "c4.s2.step5.b0198",

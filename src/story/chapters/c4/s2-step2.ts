@@ -1951,10 +1951,7 @@ const document = {
         "id": "c4.s2.step2.solago-veteran",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step2.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.solago']?.combatActorId && event.abilityId === 'solago-smite',
         "blocks": [
           "c4.s2.step2.b0102",
           "c4.s2.step2.b0104",
@@ -1973,10 +1970,7 @@ const document = {
         "id": "c4.s2.step2.inspiration-critical",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s2.step2.inspiration-critical-provenance"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.critical === true && Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
         "blocks": [
           "c4.s2.step2.b0116"
         ],

@@ -3477,7 +3477,7 @@ const document = {
           "c3.s3a.step2.b0207"
         ],
         "event": "status.applied",
-        "condition": (context, event) => event.type === 'status.applied' && event.status === 'prone' && event.actorId === context.members['member.negro']?.combatActorId,
+        "condition": (context, event) => event.type === 'status.applied' && event.status === 'stunned' && event.actorId === context.members['member.negro']?.combatActorId,
         "blocks": [
           "c3.s3a.step2.b0202",
           "c3.s3a.step2.b0203",

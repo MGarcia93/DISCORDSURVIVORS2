@@ -2840,10 +2840,7 @@ const document = {
         "id": "c4.s1.step3.stirge-negro",
         "type": "trigger",
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s1.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && event.targetId === context.members['member.negro']?.combatActorId && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
         "blocks": [
           "c4.s1.step3.b0117",
           "c4.s1.step3.b0119",
@@ -2863,10 +2860,7 @@ const document = {
         "id": "c4.s1.step3.stirge-papafrita",
         "type": "trigger",
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s1.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && event.targetId === context.members['member.papafrita']?.combatActorId && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
         "blocks": [
           "c4.s1.step3.b0133",
           "c4.s1.step3.b0135",
@@ -2885,10 +2879,7 @@ const document = {
         "id": "c4.s1.step3.solago-damage",
         "type": "trigger",
         "event": "damage.applied",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s1.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'damage.applied' && event.targetId === context.members['member.solago']?.combatActorId && event.amount >= 1,
         "blocks": [
           "c4.s1.step3.b0147",
           "c4.s1.step3.b0149",
@@ -2907,10 +2898,7 @@ const document = {
         "id": "c4.s1.step3.jhony-defeat",
         "type": "trigger",
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s1.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'actor.defeated' && event.sourceActorId === context.members['member.jhony']?.combatActorId,
         "blocks": [
           "c4.s1.step3.b0161",
           "c4.s1.step3.b0163",
@@ -2927,10 +2915,7 @@ const document = {
         "id": "c4.s1.step3.papasito-inspiration",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s1.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.papasito']?.combatActorId && (event.abilityId?.startsWith('papasito-') ?? false),
         "blocks": [
           "c4.s1.step3.b0171",
           "c4.s1.step3.b0173",
@@ -2947,10 +2932,7 @@ const document = {
         "id": "c4.s1.step3.warrior-heal",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s1.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'action.resolved' && event.actorId === context.members['member.warrior']?.combatActorId && event.action === 'heal',
         "blocks": [
           "c4.s1.step3.b0181",
           "c4.s1.step3.b0183"
@@ -2966,10 +2948,7 @@ const document = {
         "id": "c4.s1.step3.maxi-defeat",
         "type": "trigger",
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c4.s1.step3.combat-dialogue-bindings"
-        },
+        "condition": (context, event) => event.type === 'actor.defeated' && event.sourceActorId === context.members['member.maxi']?.combatActorId,
         "blocks": [
           "c4.s1.step3.b0189",
           "c4.s1.step3.b0191"
