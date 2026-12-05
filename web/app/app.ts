@@ -1,5 +1,7 @@
 import data from '../../data/prototype/console.json';
 import heroCatalog from '../../data/combat/heroes.json';
+import type { StoryScalar } from '../../src/story/storyTypes.js';
+import type { NarrativeScene } from '../../src/narrative/narrativeScene.js';
 import { awardEncounter, encounterXp, HERO_SOURCES, initialProgression, normalizeProgression, progressionContent } from '../../src/progression/progression.js';
 import type { ProgressionReward, ProgressionState } from '../../src/progression/progression.js';
 import { loadContent } from '../../src/index.js';
@@ -80,6 +82,8 @@ interface ActiveRun {
   readonly inventory: readonly { readonly potionId: string; readonly quantity: number }[];
   readonly reserves: NonNullable<CampaignSnapshot['reserves']>;
   readonly factBuffer: Map<string, BattleFact[]>;
+  /** Authored scene effects waiting for the next activity result transition. */
+  pendingFlags: Readonly<Record<string, StoryScalar>>;
   /** The party panel opens by itself only on the first map entry of a new run. */
   partyPrompted: boolean;
   sequence: number;
@@ -127,6 +131,7 @@ function saveContext(id: string, party?: readonly ActorBinding[]): CampaignSaveC
     for (const scene of Object.values(fixture.scenes)) for (const step of scene.steps) {
       if (step.kind === 'choice') choices[step.choiceId] = step.options.map((option) => option.id);
     }
+    Object.assign(choices, fixture.choices ?? {});
     const initialReserves = fixture.squad ? squadRoster().flatMap((hero) => {
       const bindings = squadBindings([hero.id]);
       const initial = initializeRunResources(fixtureContent(fixture, bindings), fixtureEncounter(fixture), bindings);
@@ -172,6 +177,21 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
   dispatcher.registerHandler('combat.open', controller.openHandler);
   dispatcher.registerHandler('combat.act', controller.actionHandler);
   dispatcher.registerHandler('rest.confirm', controller.restHandler);
+  dispatcher.registerHandler('choice.resolve', {
+    owner: 'campaign', currentRevision: created.value.startHandler.currentRevision,
+    prepare: (command) => created.value.prepareChoice({ instanceId: command.target.instanceId,
+      expectedRevision: command.target.expectedRevision, choiceId: command.payload.choiceId,
+      optionId: command.payload.optionId,
+      ...(command.payload.flags === undefined ? {} : { flags: command.payload.flags }) }),
+  });
+  dispatcher.registerHandler('activity.resolve', {
+    owner: 'campaign', currentRevision: created.value.startHandler.currentRevision,
+    prepare: (command) => created.value.prepareResult({ instanceId: command.target.instanceId,
+      expectedRevision: command.target.expectedRevision, activityInstanceId: command.payload.activityInstanceId,
+      method: command.payload.method,
+      ...(command.payload.deaths === undefined ? {} : { deaths: command.payload.deaths }),
+      ...(command.payload.flags === undefined ? {} : { flags: command.payload.flags }) }),
+  });
   const dialogue: ActiveRun['dialogue'] = fixture.battleDialogue ? {
     consumer: createBattleDialogue(fixture.battleDialogue), notify: null, unsubscribe: () => {},
   } : null;
@@ -203,7 +223,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
     player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
     content, fullContent, rosterState, progression, lastReward: null,
     resources: resources.value, party, get inventory() { return controller.inventory(); },
-    reserves: restored?.snapshot.reserves ?? [], factBuffer, partyPrompted: !!restored,
+    reserves: restored?.snapshot.reserves ?? [], factBuffer, pendingFlags: {}, partyPrompted: !!restored,
     sequence: 0, selectedMapStageId: null, dialogue };
 }
 
@@ -773,20 +793,24 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     });
     return true;
   }
-  function finishEvent(active: ActiveRun): string | null {
+  async function finishEvent(active: ActiveRun): Promise<string | null> {
     const view = active.campaign.view();
     if (!view.activeActivity) return 'No active activity';
-    const result = active.campaign.prepareResult({ instanceId: view.instanceId, expectedRevision: view.revision,
-      activityInstanceId: view.activeActivity.id, method: 'completed' });
+    const flags = active.pendingFlags;
+    active.pendingFlags = {};
+    const result = await active.bus.dispatch({ schemaVersion: 1, id: `${active.fixture.id}-cmd-${++active.sequence}`,
+      type: 'activity.resolve', sessionId: `shell-${active.generation}`,
+      target: { owner: 'campaign', instanceId: view.instanceId, expectedRevision: view.revision },
+      payload: { activityInstanceId: view.activeActivity.id, method: 'completed',
+        ...(Object.keys(flags).length > 0 ? { flags } : {}) } });
     if (!result.ok) return result.message;
-    result.commit();
     autosave(active);
     return null;
   }
-  function leaveDialogue(active: ActiveRun): void {
+  async function leaveDialogue(active: ActiveRun): Promise<void> {
     dialogueSession?.dispose();
     dialogueSession = null;
-    const rejection = finishEvent(active);
+    const rejection = await finishEvent(active);
     if (rejection) shell.setMessage(rejection);
     showMap();
   }
@@ -806,32 +830,78 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMessage(saveError);
     const screen = openDialogueScreen(shell.content, opened.value.view(), {
       theme: active.fixture.tactical.theme,
-      advance() {
+      async advance() {
         if (gen !== generation) return { ok: false, message: 'Run replaced' };
         const result = opened.value.advance();
         if (!result.ok) return { ok: false, message: result.message };
-        if (result.value.phase === 'finished') leaveDialogue(active);
+        if (result.value.phase === 'finished') await leaveDialogue(active);
         return { ok: true, view: result.value };
       },
-      choose(optionId) {
+      async choose(optionId) {
         if (gen !== generation) return { ok: false, message: 'Run replaced' };
         const narrative = opened.value.prepareChoice(optionId);
         if (!narrative.ok) return { ok: false, message: narrative.message };
         const view = active.campaign.view();
-        const campaign = active.campaign.prepareChoice({ instanceId: view.instanceId, expectedRevision: view.revision,
-          choiceId: narrative.value.proposal.choiceId, optionId,
-          ...(narrative.value.proposal.flags === undefined ? {} : { flags: narrative.value.proposal.flags }) });
-        if (!campaign.ok) return { ok: false, message: campaign.message };
-        campaign.commit();
+        const dispatched = await active.bus.dispatch({ schemaVersion: 1,
+          id: `${active.fixture.id}-cmd-${++active.sequence}`, type: 'choice.resolve',
+          sessionId: `shell-${gen}`,
+          target: { owner: 'campaign', instanceId: view.instanceId, expectedRevision: view.revision },
+          payload: { choiceId: narrative.value.proposal.choiceId, optionId,
+            ...(narrative.value.proposal.flags === undefined ? {} : { flags: narrative.value.proposal.flags }) } });
+        if (!dispatched.ok) return { ok: false, message: dispatched.message };
         narrative.value.commit();
         const next = opened.value.view();
-        if (next.phase === 'finished') leaveDialogue(active);
+        if (next.phase === 'finished') await leaveDialogue(active);
         return { ok: true, view: next };
       },
     });
     shell.show(screen);
   }
-  async function playStoryScene(active: ActiveRun, gen: number, id: string, continuation: () => void): Promise<void> {
+  /** Play the authored follow-up text of a chosen option, then continue the activity. */
+  async function playOutcomeScene(active: ActiveRun, gen: number, scene: NarrativeScene,
+    continuation: () => void | Promise<void>): Promise<void> {
+    const token = ++storySceneToken;
+    const isCurrent = () => !disposed && run === active && gen === generation && token === storySceneToken;
+    const loading = document.createElement('p');
+    loading.textContent = 'Loading story…';
+    shell.content.replaceChildren(loading);
+    shell.setMenuVisible(true);
+    shell.show({ dispose() { loading.remove(); } });
+    try {
+      const opened = active.player.open(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
+      if (!opened.ok) throw new Error(opened.message);
+      if (!isCurrent()) return;
+      const session = opened.value;
+      dialogueSession = session;
+      let finished = false;
+      shell.setMenuVisible(false);
+      shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
+      const screen = openDialogueScreen(shell.content, session.view(), {
+        theme: active.fixture.tactical.theme,
+        async advance() {
+          if (!isCurrent() || finished) return { ok: false, message: 'Story scene replaced' };
+          const result = session.advance();
+          if (!result.ok) return { ok: false, message: result.message };
+          if (result.value.phase === 'finished') {
+            finished = true;
+            session.dispose();
+            if (dialogueSession === session) dialogueSession = null;
+            await continuation();
+          }
+          return { ok: true, view: result.value };
+        },
+        choose() { return { ok: false, message: 'No choice is bound in this scene' }; },
+      });
+      shell.show(screen);
+    } catch (error) {
+      if (!isCurrent()) return;
+      shell.setMenuVisible(true);
+      shell.setMessage(`Unable to load the story. ${messageOf(error)}`);
+    }
+  }
+
+  async function playStoryScene(active: ActiveRun, gen: number, id: string,
+    continuation: () => void | Promise<void>): Promise<void> {
     const token = ++storySceneToken;
     const isCurrent = () => !disposed && run === active && gen === generation && token === storySceneToken;
     const loading = document.createElement('p');
@@ -844,9 +914,11 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       if (!isCurrent()) return;
       const music = sceneMusic(active, id);
       if (music) audio.setMusic(music);
-      if (scene.id !== id || scene.oneShot || scene.steps.some((step) => step.kind === 'choice')) {
-        throw new Error('Authored stage scene must match its non-choice presentation binding');
+      if (scene.id !== id || scene.oneShot) {
+        throw new Error('Authored stage scene must match its presentation binding');
       }
+      const sceneEffects = (await active.fixture.loadSceneEffects?.(id)) ?? {};
+      const optionEffects = (await active.fixture.loadOptionEffects?.(id)) ?? {};
       dialogueSession?.dispose();
       const opened = active.player.open(scene, { ...active.fixture.context, flags: active.campaign.view().flags });
       if (!opened.ok) throw new Error(opened.message);
@@ -857,25 +929,57 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
       const screen = openDialogueScreen(shell.content, session.view(), {
         theme: active.fixture.tactical.theme,
-        advance() {
+        async advance() {
           if (!isCurrent() || finished) return { ok: false, message: 'Story scene replaced' };
           const result = session.advance();
           if (!result.ok) return { ok: false, message: result.message };
           if (result.value.phase === 'finished') {
             finished = true;
+            active.pendingFlags = sceneEffects;
             session.dispose();
             if (dialogueSession === session) dialogueSession = null;
-            continuation();
+            await continuation();
           }
           return { ok: true, view: result.value };
         },
-        choose() { return { ok: false, message: 'No choice is bound in this scene' }; },
+        async choose(optionId) {
+          if (!isCurrent() || finished) return { ok: false, message: 'Story scene replaced' };
+          const narrative = session.prepareChoice(optionId);
+          if (!narrative.ok) return { ok: false, message: narrative.message };
+          const flags = { ...(narrative.value.proposal.flags ?? {}), ...(optionEffects[optionId] ?? {}) };
+          const view = active.campaign.view();
+          const dispatched = await active.bus.dispatch({ schemaVersion: 1,
+            id: `${active.fixture.id}-cmd-${++active.sequence}`, type: 'choice.resolve',
+            sessionId: `shell-${gen}`,
+            target: { owner: 'campaign', instanceId: view.instanceId, expectedRevision: view.revision },
+            payload: { choiceId: narrative.value.proposal.choiceId, optionId,
+              ...(Object.keys(flags).length > 0 ? { flags } : {}) } });
+          if (!dispatched.ok) return { ok: false, message: dispatched.message };
+          narrative.value.commit();
+          const next = session.view();
+          if (next.phase === 'finished') {
+            finished = true;
+            const token = storySceneToken;
+            const complete = async (outcome?: { readonly scene: NarrativeScene; readonly effects: Readonly<Record<string, StoryScalar>> }) => {
+              if (!isCurrent() || token !== storySceneToken) return;
+              active.pendingFlags = { ...sceneEffects, ...(outcome?.effects ?? {}) };
+              session.dispose();
+              if (dialogueSession === session) dialogueSession = null;
+              if (outcome) await playOutcomeScene(active, gen, outcome.scene, continuation);
+              else await continuation();
+            };
+            const load = active.fixture.loadChoiceOutcome;
+            if (load) void load(id, optionId).then(complete).catch(() => void complete(undefined));
+            else void complete(undefined);
+          }
+          return { ok: true, view: next };
+        },
       });
       shell.show(screen);
     } catch (error) {
       if (!isCurrent()) return;
       // Conditional authored blocks are not rendered yet; an empty scene must not block the run.
-      if (error instanceof EmptyAuthoredScene) { continuation(); return; }
+      if (error instanceof EmptyAuthoredScene) { await continuation(); return; }
       shell.setMenuVisible(true);
       shell.setMessage(`Unable to load the story. Return to the menu to retry from the saved boundary. ${messageOf(error)}`);
     }

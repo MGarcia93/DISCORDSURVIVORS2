@@ -15,8 +15,9 @@ export interface StoryIndexEntry {
   readonly activityType: string | null;
   readonly binding: StoryIndexBinding | null;
   readonly nextId: string | null;
+  readonly choices: Readonly<Record<string, readonly string[]>>;
 }
-export const storyIndexRevision = '27648f5a6317abbb';
+export const storyIndexRevision = 'a9fc680a92d7dd97';
 export const storyIndex: readonly StoryIndexEntry[] = [
   {
     "id": "c1.s1.step1",
@@ -30,7 +31,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c1.s1.step1.issue.travel-binding"
     },
-    "nextId": "c1.s1.step2"
+    "nextId": "c1.s1.step2",
+    "choices": {}
   },
   {
     "id": "c1.s1.step2",
@@ -44,7 +46,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s1-ambush"
     },
-    "nextId": "c1.s1.step3"
+    "nextId": "c1.s1.step3",
+    "choices": {}
   },
   {
     "id": "c1.s1.step3",
@@ -58,7 +61,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s1-patrol"
     },
-    "nextId": "c1.s1.step4"
+    "nextId": "c1.s1.step4",
+    "choices": {}
   },
   {
     "id": "c1.s1.step4",
@@ -72,7 +76,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s1-reinforcements"
     },
-    "nextId": "c1.s1.step5"
+    "nextId": "c1.s1.step5",
+    "choices": {}
   },
   {
     "id": "c1.s1.step5",
@@ -86,7 +91,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c1.s1.step5.issue.exploration-binding"
     },
-    "nextId": "c1.s1.step6"
+    "nextId": "c1.s1.step6",
+    "choices": {}
   },
   {
     "id": "c1.s1.step6",
@@ -100,7 +106,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1.s1.step6.activity.rest"
     },
-    "nextId": "c1.s2.step1"
+    "nextId": "c1.s2.step1",
+    "choices": {}
   },
   {
     "id": "c1.s1.index",
@@ -111,7 +118,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 1, Stage 1",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c1.s2.step1",
@@ -125,7 +133,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c1.s2.step1.issue.exploration-binding"
     },
-    "nextId": "c1.s2.step2"
+    "nextId": "c1.s2.step2",
+    "choices": {}
   },
   {
     "id": "c1.s2.step2",
@@ -139,7 +148,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s2-sentinels"
     },
-    "nextId": "c1.s2.step3"
+    "nextId": "c1.s2.step3",
+    "choices": {}
   },
   {
     "id": "c1.s2.step3",
@@ -153,7 +163,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s2-wolves"
     },
-    "nextId": "c1.s2.step4"
+    "nextId": "c1.s2.step4",
+    "choices": {}
   },
   {
     "id": "c1.s2.step4",
@@ -164,7 +175,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "CAPÍTULO 1 — GOBLIN ARROWS",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c1.s2.step4.choice.traps": [
+        "c1.s2.step4.option.investigate",
+        "c1.s2.step4.option.advance"
+      ]
+    }
   },
   {
     "id": "c1.s2.step5",
@@ -178,7 +195,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s2-patrol"
     },
-    "nextId": "c1.s2.step6"
+    "nextId": "c1.s2.step6",
+    "choices": {
+      "c1.s2.step5.choice.patrol": [
+        "c1.s2.step5.option.attack",
+        "c1.s2.step5.option.hide"
+      ]
+    }
   },
   {
     "id": "c1.s2.step6",
@@ -192,7 +215,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s2-guards"
     },
-    "nextId": "c1.s2.step7"
+    "nextId": "c1.s2.step7",
+    "choices": {
+      "c1.s2.step6.choice.guards": [
+        "c1.s2.step6.option.fight",
+        "c1.s2.step6.option.hide"
+      ]
+    }
   },
   {
     "id": "c1.s2.step7",
@@ -206,7 +235,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c1.s2.step7.issue.rest-binding"
     },
-    "nextId": "c1.s3.step1"
+    "nextId": "c1.s3.step1",
+    "choices": {}
   },
   {
     "id": "c1.s2.index",
@@ -217,7 +247,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 1 / Stage 2",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c1.s3.step1",
@@ -231,7 +262,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c1.s3.step1.issue.exploration-binding"
     },
-    "nextId": "c1.s3.step2"
+    "nextId": "c1.s3.step2",
+    "choices": {}
   },
   {
     "id": "c1.s3.step2",
@@ -245,7 +277,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s3-interior-guards"
     },
-    "nextId": "c1.s3.step3"
+    "nextId": "c1.s3.step3",
+    "choices": {}
   },
   {
     "id": "c1.s3.step3",
@@ -256,7 +289,17 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 1: Goblin Arrows",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c1.s3.step3.choice.hostage": [
+        "c1.s3.step3.option.negotiate",
+        "c1.s3.step3.option.attack"
+      ],
+      "c1.s3.step3.choice.trade": [
+        "c1.s3.step3.option.accept",
+        "c1.s3.step3.option.reject"
+      ]
+    }
   },
   {
     "id": "c1.s3.step4",
@@ -270,7 +313,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s3-sildar-guards"
     },
-    "nextId": "c1.s3.step5"
+    "nextId": "c1.s3.step5",
+    "choices": {}
   },
   {
     "id": "c1.s3.step5",
@@ -284,7 +328,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c1-s3-klarg"
     },
-    "nextId": "c1.s3.step6"
+    "nextId": "c1.s3.step6",
+    "choices": {}
   },
   {
     "id": "c1.s3.step6",
@@ -298,7 +343,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c1.s3.step6.issue.rest-binding"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c1.s3.index",
@@ -309,7 +355,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 1 · Stage 3",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s1.step1",
@@ -320,7 +367,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Capítulo 2 — Phandalin",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s1.step2",
@@ -334,7 +382,17 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c2.s1.step2.i.shop"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s1.step2.lot": [
+        "c2.s1.step2.lotNegotiate",
+        "c2.s1.step2.lotSkip"
+      ],
+      "c2.s1.step2.offer": [
+        "c2.s1.step2.offerBuy",
+        "c2.s1.step2.offerReject"
+      ]
+    }
   },
   {
     "id": "c2.s1.step3",
@@ -348,7 +406,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s1-redbrands"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s1.step3.decision": [
+        "c2.s1.step3.negotiate",
+        "c2.s1.step3.attack"
+      ]
+    }
   },
   {
     "id": "c2.s1.step4",
@@ -362,7 +426,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s1-street"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s1.step5",
@@ -373,7 +438,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Capítulo 2 — Phandalin",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s1.step6",
@@ -387,7 +453,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c2.s1.step6.i.rest"
     },
-    "nextId": "c2.s2.step1"
+    "nextId": "c2.s2.step1",
+    "choices": {}
   },
   {
     "id": "c2.s1.index",
@@ -398,7 +465,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 2 / Stage 1",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s2.step1",
@@ -409,7 +477,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Capítulo 2 — Phandalin",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s2.step2",
@@ -423,7 +492,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s2-entry"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s2.step3",
@@ -437,7 +507,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s2-hall"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s2.step4",
@@ -451,7 +522,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s2-cells"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s2.step5",
@@ -465,7 +537,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c2.s2.step5.i.exploration"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s2.step5.route": [
+        "c2.s2.step5.routeHidden",
+        "c2.s2.step5.routeMain"
+      ]
+    }
   },
   {
     "id": "c2.s2.step6",
@@ -479,7 +557,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s2-passage"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s2.step7",
@@ -493,7 +572,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c2.s2.step7.i.rest"
     },
-    "nextId": "c2.s3.step1"
+    "nextId": "c2.s3.step1",
+    "choices": {}
   },
   {
     "id": "c2.s2.index",
@@ -504,7 +584,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 2, Stage 2",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s3.step1",
@@ -515,7 +596,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "STEP 1 — BAJO LA MANSIÓN",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s3.step2",
@@ -529,7 +611,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s3-upper"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s3.step3",
@@ -543,7 +626,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s3-nothic"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s3.step4",
@@ -557,7 +641,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s3-cellar"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s3.step4.resolve": [
+        "c2.s3.step4.negotiate",
+        "c2.s3.step4.attack"
+      ]
+    }
   },
   {
     "id": "c2.s3.step5",
@@ -571,7 +661,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s3-guards"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s3.step6",
@@ -582,7 +673,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "STEP 6 — LOS PRISIONEROS DE TRESENDAR",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s3.step6.escort": [
+        "c2.s3.step6.escortYes",
+        "c2.s3.step6.escortNo"
+      ]
+    }
   },
   {
     "id": "c2.s3.step7",
@@ -596,7 +693,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c2.s3.step7.i.rest"
     },
-    "nextId": "c2.s4.step1"
+    "nextId": "c2.s4.step1",
+    "choices": {}
   },
   {
     "id": "c2.s3.index",
@@ -607,7 +705,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 2, Stage 3: La mansión Tresendar",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s4.step1",
@@ -621,7 +720,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s4-clerk"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s4.step1.pursue": [
+        "c2.s4.step1.pursueNow",
+        "c2.s4.step1.searchOffice"
+      ]
+    }
   },
   {
     "id": "c2.s4.step2",
@@ -635,7 +740,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s4-tunnel"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s4.step3",
@@ -646,7 +752,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "STEP 3 — LA PERSECUCIÓN DE GLASSTAFF",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s4.step3.pursuit": [
+        "c2.s4.step3.followTrail",
+        "c2.s4.step3.cutPath"
+      ]
+    }
   },
   {
     "id": "c2.s4.step4",
@@ -660,7 +772,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c2-s4-glasstaff"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s4.step4.resolution": [
+        "c2.s4.step4.capture",
+        "c2.s4.step4.kill"
+      ]
+    }
   },
   {
     "id": "c2.s4.step5",
@@ -671,7 +789,17 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "STEP 5 — LAS CONSECUENCIAS DE GLASSTAFF",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c2.s4.step5.interrogation": [
+        "c2.s4.step5.persuade",
+        "c2.s4.step5.intimidate"
+      ],
+      "c2.s4.step5.intimidateTarget": [
+        "c2.s4.step5.leavePapafrita",
+        "c2.s4.step5.leaveSolago"
+      ]
+    }
   },
   {
     "id": "c2.s4.step6",
@@ -685,7 +813,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c2.s4.step6.i.rest"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c2.s4.index",
@@ -696,7 +825,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 2 / Stage 4: Glasstaff",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c3.s1.index",
@@ -707,7 +837,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 3 / Stage 1",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c3.s1.step1",
@@ -721,7 +852,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c3.s1.step1.issue.travel-binding"
     },
-    "nextId": "c3.s1.step2"
+    "nextId": "c3.s1.step2",
+    "choices": {}
   },
   {
     "id": "c3.s1.step2",
@@ -735,7 +867,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s1-road"
     },
-    "nextId": "c3.s1.step3"
+    "nextId": "c3.s1.step3",
+    "choices": {}
   },
   {
     "id": "c3.s1.step3",
@@ -746,7 +879,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "STEP 3 — EL CAMPAMENTO DE LOS CAZADORES",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s1.step3.choice.camp": [
+        "c3.s1.step3.option.help",
+        "c3.s1.step3.option.pursue"
+      ]
+    }
   },
   {
     "id": "c3.s1.step4",
@@ -760,7 +899,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s1-camp"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s1.step4.choice.dario": [
+        "c3.s1.step4.option.escort",
+        "c3.s1.step4.option.send-alone"
+      ]
+    }
   },
   {
     "id": "c3.s1.step5",
@@ -774,7 +919,14 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s1-negotiated"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s1.step5.choice.crossing": [
+        "c3.s1.step5.option.pay",
+        "c3.s1.step5.option.stealth",
+        "c3.s1.step5.option.force"
+      ]
+    }
   },
   {
     "id": "c3.s1.step6",
@@ -788,7 +940,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c3.s1.step6.issue.exploration-binding"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s1.step6.choice.listen": [
+        "c3.s1.step6.option.hide",
+        "c3.s1.step6.option.attack"
+      ]
+    }
   },
   {
     "id": "c3.s1.step7",
@@ -802,7 +960,15 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s1-alert"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s1.step7.choice.overpass": [
+        "c3.s1.step7.option.stealth",
+        "c3.s1.step7.option.deception",
+        "c3.s1.step7.option.solago",
+        "c3.s1.step7.option.attack"
+      ]
+    }
   },
   {
     "id": "c3.s2.step1",
@@ -816,7 +982,15 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c3.s2.step1.issue.exploration-binding"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s2.step1.choice.entry": [
+        "c3.s2.step1.option.messengers",
+        "c3.s2.step1.option.wall",
+        "c3.s2.step1.option.tower",
+        "c3.s2.step1.option.force"
+      ]
+    }
   },
   {
     "id": "c3.s2.step2",
@@ -830,7 +1004,20 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s2-gate"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s2.step2.choice.escort": [
+        "c3.s2.step2.option.follow",
+        "c3.s2.step2.option.distract",
+        "c3.s2.step2.option.attack"
+      ],
+      "c3.s2.step2.choice.depot": [
+        "c3.s2.step2.option.deceive",
+        "c3.s2.step2.option.bribe",
+        "c3.s2.step2.option.hide",
+        "c3.s2.step2.option.attack"
+      ]
+    }
   },
   {
     "id": "c3.s2.step3",
@@ -844,7 +1031,20 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s2-patrol"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s2.step3.choice.dogs": [
+        "c3.s2.step3.option.calm",
+        "c3.s2.step3.option.ignore",
+        "c3.s2.step3.option.force"
+      ],
+      "c3.s2.step3.choice.guards": [
+        "c3.s2.step3.option.deceive",
+        "c3.s2.step3.option.follow",
+        "c3.s2.step3.option.attack",
+        "c3.s2.step3.option.ignore"
+      ]
+    }
   },
   {
     "id": "c3.s2.step4",
@@ -858,7 +1058,15 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s2-hall"
     },
-    "nextId": "c3.s2.step5"
+    "nextId": "c3.s2.step5",
+    "choices": {
+      "c3.s2.step4.choice.captain": [
+        "c3.s2.step4.option.deceive",
+        "c3.s2.step4.option.bribe",
+        "c3.s2.step4.option.stealth",
+        "c3.s2.step4.option.fight"
+      ]
+    }
   },
   {
     "id": "c3.s2.step5",
@@ -872,7 +1080,15 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s2-grol"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s2.step5.choice.grol": [
+        "c3.s2.step5.option.negotiate",
+        "c3.s2.step5.option.retreat",
+        "c3.s2.step5.option.sneak",
+        "c3.s2.step5.option.attack"
+      ]
+    }
   },
   {
     "id": "c3.s2.step6",
@@ -886,7 +1102,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s2-gundren"
     },
-    "nextId": "c3.s2.step7"
+    "nextId": "c3.s2.step7",
+    "choices": {}
   },
   {
     "id": "c3.s2.step7",
@@ -900,7 +1117,17 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s2-no-alarm"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s2.step7.choice.escape": [
+        "c3.s2.step7.option.calm",
+        "c3.s2.step7.option.alert"
+      ],
+      "c3.s2.step7.choice.stage3": [
+        "c3.s2.step7.option.thundertree",
+        "c3.s2.step7.option.wyvern-tor"
+      ]
+    }
   },
   {
     "id": "c3.s2.index",
@@ -911,7 +1138,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "DISCORD SURVIVORS 2 — CAPÍTULO 3, STAGE 2",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c3.s3a.step1",
@@ -925,7 +1153,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s3a-village"
     },
-    "nextId": "c3.s3a.step2"
+    "nextId": "c3.s3a.step2",
+    "choices": {}
   },
   {
     "id": "c3.s3a.step2",
@@ -939,7 +1168,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s3a-ruins"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s3a.step2.choice.mirna": [
+        "c3.s3a.step2.option.search",
+        "c3.s3a.step2.option.skip"
+      ]
+    }
   },
   {
     "id": "c3.s3a.step3",
@@ -953,7 +1188,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s3a-cultists"
     },
-    "nextId": "c3.s3a.step4"
+    "nextId": "c3.s3a.step4",
+    "choices": {}
   },
   {
     "id": "c3.s3a.step4",
@@ -967,7 +1203,14 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s3a-venomfang"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c3.s3a.step4.choice.venomfang": [
+        "c3.s3a.step4.option.retreat",
+        "c3.s3a.step4.option.talk",
+        "c3.s3a.step4.option.fight"
+      ]
+    }
   },
   {
     "id": "c3.s3a.index",
@@ -978,7 +1221,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 3, Stage 3A: Thundertree",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c3.s3b.step1",
@@ -992,7 +1236,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s3b-raiders"
     },
-    "nextId": "c3.s3b.step2"
+    "nextId": "c3.s3b.step2",
+    "choices": {}
   },
   {
     "id": "c3.s3b.step2",
@@ -1006,7 +1251,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s3b-camp"
     },
-    "nextId": "c3.s3b.step3"
+    "nextId": "c3.s3b.step3",
+    "choices": {}
   },
   {
     "id": "c3.s3b.step3",
@@ -1020,7 +1266,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s3b-brughor-gog"
     },
-    "nextId": "c3.s4.step1"
+    "nextId": "c3.s4.step1",
+    "choices": {}
   },
   {
     "id": "c3.s3b.index",
@@ -1031,7 +1278,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 3, Stage 3B: Wyvern Tor",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c3.s4.step1",
@@ -1045,7 +1293,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c3.s4.step1.issue.travel-binding"
     },
-    "nextId": "c3.s4.step2"
+    "nextId": "c3.s4.step2",
+    "choices": {}
   },
   {
     "id": "c3.s4.step2",
@@ -1059,7 +1308,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c3-s4-mercenaries"
     },
-    "nextId": "c3.s4.step3"
+    "nextId": "c3.s4.step3",
+    "choices": {
+      "c3.s4.step2.choice.approach": [
+        "c3.s4.step2.option.talk",
+        "c3.s4.step2.option.walk"
+      ]
+    }
   },
   {
     "id": "c3.s4.step3",
@@ -1073,7 +1328,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c3.s4.step3.issue.rest-binding"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c3.s4.index",
@@ -1084,7 +1340,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 3, Stage 4: El camino a la mina",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s1.step1",
@@ -1098,7 +1355,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c4.s1.step1.exploration-binding"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s1.step2",
@@ -1112,7 +1370,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s1-galleries"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s1.step3",
@@ -1126,7 +1385,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s1-entrance"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s1.step4",
@@ -1140,7 +1400,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s1-guardians"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s1.step5",
@@ -1154,7 +1415,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c4.s1.step5.stage1-rest"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c4.s1.step5.chest-choice": [
+        "c4.s1.step5.try-open",
+        "c4.s1.step5.leave-closed"
+      ]
+    }
   },
   {
     "id": "c4.s1.index",
@@ -1165,7 +1432,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 4, Stage 1: Los túneles olvidados",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s2.step1",
@@ -1179,7 +1447,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s2-south"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s2.step2",
@@ -1193,7 +1462,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s2-north"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s2.step3",
@@ -1207,7 +1477,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s2-forge"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s2.step4",
@@ -1221,7 +1492,17 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s2-mormesk"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c4.s2.step4.mormesk-decision": [
+        "c4.s2.step4.negotiate",
+        "c4.s2.step4.fight"
+      ],
+      "c4.s2.step4.mormesk-quest-choice": [
+        "c4.s2.step4.accept-quest",
+        "c4.s2.step4.reject-quest"
+      ]
+    }
   },
   {
     "id": "c4.s2.step5",
@@ -1235,7 +1516,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s2-spectator"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c4.s2.step5.spectator-decision": [
+        "c4.s2.step5.deceive",
+        "c4.s2.step5.fight"
+      ]
+    }
   },
   {
     "id": "c4.s2.index",
@@ -1246,7 +1533,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 4, Stage 2: Las profundidades de la mina",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s3.step1",
@@ -1260,7 +1548,13 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c4.s3.step1.exploration-binding"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {
+      "c4.s3.step1.rescue-decision": [
+        "c4.s3.step1.rescue-secretly",
+        "c4.s3.step1.fight-first"
+      ]
+    }
   },
   {
     "id": "c4.s3.step2",
@@ -1274,7 +1568,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "specified",
       "key": "c4-s3-nezznar"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s3.step3",
@@ -1288,7 +1583,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
       "status": "pending",
       "issueId": "c4.s3.step3.stage3-rest"
     },
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s3.index",
@@ -1299,7 +1595,8 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Capítulo 4, Stage 3: La Araña Negra",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "global.first-death",
@@ -1310,6 +1607,7 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "title": "Discord Survivors 2 — Evento especial: Primera muerte",
     "activityType": null,
     "binding": null,
-    "nextId": null
+    "nextId": null,
+    "choices": {}
   }
 ];

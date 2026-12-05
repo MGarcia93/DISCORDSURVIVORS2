@@ -1,0 +1,42 @@
+# Narrative branches and choices (T14, first slice)
+Objective: make the authored conditional lines and player choices actually appear instead of being dropped. Choices and effects that change routes remain a later slice.
+
+## Specs
+- S1: "dale" after the user asked whether playing today shows all dialogues. Today many scenes were empty and choice steps were invisible.
+- S2 (plan T14): choice/route consistency with no missing fallback blocking progress; authored branches must render from the live flags; unresolved conditions stay explicit, never invented.
+- S3: save behavior stays standard checkpoint (completed activities and map boundaries); a choice is committed to the campaign but mid-activity progress is not autosaved.
+
+## Tasks
+- T1 [S1,S2] complete: `createStageSceneLoader` renders `branch` cues as line steps carrying their authored `when` predicate (then/else, including nested sequences); pending conditions are skipped rather than guessed.
+- T2 [S1,S2] complete: `choice` cues become the final scene step with their labels and conditions. The generated story index now carries each choice's option ids, the story fixture exposes that catalog, and `saveContext` merges it so a saved choice decodes. `playStoryScene` commits the choice through the campaign owner and continues.
+- T3 [S1–S3] complete: `tests/storyChoices.test.ts` proves the patrol choice and a conditional branch; the all-scenes test now accepts choices. Unit 110 files/905 tests, both typechecks, core/web builds and `git diff --check` pass.
+
+## Second slice (same document)
+- Effects: authored `setFlag` cues are collected for a scene and for each choice option. Scene effects ride the next activity result transition (`prepareResult` now accepts `flags`, validates scalars and merges them before route evaluation); option effects ride the choice transition. `prepareResult` keeps one transition per result, so the checkpoint revision formula is unchanged.
+- Post-choice content: a chosen option's `blocks` plus scene/check sequence builds a follow-up `NarrativeScene`; the app plays it before continuing the activity.
+- Evidence: `tests/campaignEffects.test.ts`, the follow-up case in `tests/storyChoices.test.ts`, 111 files/909 tests, typechecks, builds and `git diff --check` pass.
+
+## Third slice — dispatcher (architecture correction)
+- `CampaignCommands` now declares `choice.resolve` and `activity.resolve`. The app registers campaign handlers on the existing dispatcher, so narrative choices and event results travel through the command queue like combat and rest.
+- The story effect reader supplies flags inside the command payload; the campaign owner validates and commits them in the same transition. The app no longer calls `prepareChoice`/`prepareResult` directly.
+- The dialogue presenter callbacks are async-capable (`advance`/`choose` may return a promise); the click and skip flows await the queue.
+- Evidence: 17 selected browser cases (dev dialogue choices, campaign saves, progression) and 111 files/909 unit tests pass; both typechecks, builds and `git diff --check` pass.
+
+## Battle dialogue facts
+- Combat already uses the dispatcher: `combat.act` → encounter controller commits `combat.transition` facts → dispatcher publishes → the app's subscription feeds `createBattleDialogue` and the overlay. A miss (`action.resolved` with `hit:false`) or an escape (`encounter.completed`/`activity.completed` with `escaped`) is available as a fact today.
+- The missing piece is the story trigger listener: authored `trigger` cues are not loaded/evaluated, and their Stage 2 conditions are `op: pending`. Without a resolved condition there is nothing to fire. Setting a flag from a battle fact would be another listener on the same stream, subject to the same authoring gaps.
+
+## Remaining (not this slice)
+- Battle barks/triggers are not wired: their authored Stage 2 conditions are `op: pending`, so there is no condition to evaluate until those authoring gaps are resolved (D11/D12).
+- Conditional branch effects are skipped: only unconditional scene effects and choice-option sequence effects are executed, to avoid setting both branch sides.
+- Campaign routes and encounter rules do not branch from flags/choices yet.
+- Effects in before/after combat scenes are collected but only applied when the activity result transition accepts them; a combat result does not yet carry them.
+- Unsupported effect commands (grantReward, exchangeInventory, selectRoute, recordChoice, etc.) remain explicit no-ops.
+
+## Log
+- L1 (2026-12-05): User: "dale" to T14 after asking about all dialogues.
+- L2: Implemented branch lines with `when` and menu-style choice steps. Because the narrative contract requires a condition on every non-final option, unconditional menu entries use an always-true predicate; the final option stays the fallback.
+- L3: The choice catalog is generated into `src/story/storyIndex.ts` (revision `a9fc680a92d7dd97`) and used by the fixture and save validation.
+- L4 (second slice): implemented setFlag effects and the post-choice follow-up scene. `prepareResult` accepts scalar flags and merges them before route evaluation; choice options merge their effects into the choice transition. `createChoiceOutcomeLoader` builds the option's follow-up scene.
+- L5: Battle barks remain blocked by authored `op: pending` conditions in the trigger cues; that is an authoring decision, not a renderer bug.
+- Risk: item 3 (shared campaign result and narrative scene/choice contracts). Independent verifier not run for this slice.

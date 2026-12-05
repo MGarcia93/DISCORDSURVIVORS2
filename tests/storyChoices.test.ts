@@ -1,0 +1,59 @@
+import { expect, test } from 'vitest';
+import { storyCampaignFixture } from '../web/app/fixtures.js';
+import { validateNarrativeScene } from '../src/narrative/narrativeScene.js';
+import { createNarrativeSession } from '../src/narrative/narrativeSession.js';
+
+test('renders authored choices as the final scene step and catalogs their options', async () => {
+  const scene = await storyCampaignFixture.loadScene!('c1.s2.step5.before');
+  expect(validateNarrativeScene(scene).ok).toBe(true);
+  const choice = scene.steps.at(-1);
+  expect(choice?.kind).toBe('choice');
+  if (choice?.kind !== 'choice') return;
+  expect(choice.choiceId).toBe('c1.s2.step5.choice.patrol');
+  expect(choice.options.map((option) => option.label)).toEqual([
+    'Atacar', 'Ocultarse y dejar pasar la patrulla',
+  ]);
+  expect(storyCampaignFixture.choices?.[choice.choiceId]).toEqual(choice.options.map((option) => option.id));
+
+  const opened = createNarrativeSession(scene, { flags: {}, actors: {}, members: {}, inventory: {},
+    history: [], results: {}, consumed: [] });
+  expect(opened.ok).toBe(true);
+  if (!opened.ok) return;
+  const session = opened.value;
+  for (let guard = 0; guard < 100 && session.view().phase === 'active'; guard += 1) {
+    const advanced = session.advance();
+    if (!advanced.ok) throw new Error(advanced.message);
+  }
+  expect(session.view().phase).toBe('awaiting-choice');
+  const prepared = session.prepareChoice('c1.s2.step5.option.attack');
+  expect(prepared.ok).toBe(true);
+  if (!prepared.ok) return;
+  expect(prepared.value.proposal.choiceId).toBe('c1.s2.step5.choice.patrol');
+  prepared.value.commit();
+});
+
+test('renders authored conditional branches instead of dropping them', async () => {
+  const scene = await storyCampaignFixture.loadScene!('c1.s3.step4.before');
+  expect(validateNarrativeScene(scene).ok).toBe(true);
+  expect(scene.steps.some((step) => step.kind === 'line' && step.when !== undefined)).toBe(true);
+});
+
+test('collects authored setFlag effects for scenes and choice options', async () => {
+  expect(await storyCampaignFixture.loadSceneEffects!('c1.s2.step1.event'))
+    .toEqual({ cragmaw_sendero_descubierto: true });
+  const options = await storyCampaignFixture.loadOptionEffects!('c1.s2.step4.event');
+  expect(options['c1.s2.step4.option.advance']).toEqual({ cragmaw_trampa_resultado: 'activada' });
+});
+
+test('builds the follow-up scene for a chosen option', async () => {
+  const advance = await storyCampaignFixture.loadChoiceOutcome!('c1.s2.step4.event', 'c1.s2.step4.option.advance');
+  expect(advance).toBeDefined();
+  expect(advance!.scene.steps.length).toBeGreaterThan(0);
+  expect(advance!.effects).toEqual({ cragmaw_trampa_resultado: 'activada' });
+  expect(validateNarrativeScene(advance!.scene).ok).toBe(true);
+  const hide = await storyCampaignFixture.loadChoiceOutcome!('c1.s2.step5.before', 'c1.s2.step5.option.hide');
+  expect(hide).toBeDefined();
+  expect(hide!.scene.steps.length).toBeGreaterThan(0);
+  expect(validateNarrativeScene(hide!.scene).ok).toBe(true);
+  expect(await storyCampaignFixture.loadChoiceOutcome!('c1.s2.step4.event', 'missing')).toBeUndefined();
+});

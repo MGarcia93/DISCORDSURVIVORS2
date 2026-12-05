@@ -4,8 +4,9 @@
  * out here, and missing combat content is reported as unavailable instead of being invented.
  */
 import { buildStoryCampaign, STORY_CAMPAIGN_ID } from '../../src/story/campaignGraph.js';
+import { storyIndex } from '../../src/story/storyIndex.js';
 import { createStoryCatalog } from '../../src/story/storyCatalog.js';
-import { createStageSceneLoader } from '../../src/integration/storyCampaign.js';
+import { createChoiceOutcomeLoader, createStageSceneLoader, createStoryEffectLoader } from '../../src/integration/storyCampaign.js';
 import { loadFirstDeathScene } from '../../src/integration/firstDeathScene.js';
 import { loaders as c1 } from '../../src/story/chapters/c1/catalog.js';
 import { loaders as c2 } from '../../src/story/chapters/c2/catalog.js';
@@ -21,6 +22,8 @@ export const storyCampaignDescriptor = { id: STORY_CAMPAIGN_ID, label: 'Discord 
 const storyCatalog = createStoryCatalog({ ...c1, ...c2, ...c3, ...c4, ...global });
 const graph = buildStoryCampaign();
 const stageSceneIds = [...graph.references.scenes];
+const choices = Object.fromEntries(storyIndex.flatMap((entry) => Object.entries(entry.choices ?? {})));
+const effectLoader = createStoryEffectLoader(storyCatalog);
 
 function firstEncounterId(): string {
   for (const chapter of graph.definition.chapters) for (const stage of chapter.stages) for (const step of stage.steps) {
@@ -51,6 +54,10 @@ export const storyCampaignFixture: AppFixture = {
   scenes: {},
   sceneIds: [...stageSceneIds, 'global.first-death'],
   loadScene: createStageSceneLoader(storyCatalog, stageSceneIds),
+  loadSceneEffects: effectLoader.scene,
+  loadOptionEffects: effectLoader.options,
+  loadChoiceOutcome: createChoiceOutcomeLoader(storyCatalog),
+  choices,
   context: { flags: {}, actors: {}, members: {}, inventory: {}, history: [], results: {}, consumed: [] },
   rests: graph.references.rests,
   unavailableSteps: unavailableSteps(),

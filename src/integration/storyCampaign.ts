@@ -4,8 +4,9 @@
  * The authored `binding` field is authoring metadata and never gates the run.
  */
 import type { CampaignDefinition, CampaignReferences, StepDefinition } from '../campaign/campaignDefinition.js';
-import type { Cue, StoryDocument } from '../story/storyDocument.js';
-import type { NarrativeScene, NarrativeSpeaker, NarrativeStep } from '../narrative/narrativeScene.js';
+import type { Condition, Cue, StoryDocument } from '../story/storyDocument.js';
+import type { StoryScalar } from '../story/storyTypes.js';
+import type { NarrativeChoiceOption, NarrativePredicate, NarrativeScene, NarrativeSpeaker, NarrativeStep } from '../narrative/narrativeScene.js';
 
 export type StoryActivityType = 'combat' | 'boss' | 'rest' | 'shop' | 'exploration';
 
@@ -80,7 +81,14 @@ export function deriveStageSceneIds(documents: readonly StoryDocument[]): readon
 
 export interface StoryCatalogLoader { load(id: string): Promise<StoryDocument> }
 
-function sceneLines(document: StoryDocument, blocks: readonly string[]): Pick<NarrativeScene, 'cast' | 'steps'> {
+function predicateOf(condition: Condition | undefined): NarrativePredicate | undefined {
+  if (typeof condition !== 'function') return undefined;
+  // Narrative scenes carry no combat event; authored narrative conditions use the context only.
+  return (context) => condition(context, { type: 'story.advanced', documentId: '', blockId: '' });
+}
+
+function sceneLines(document: StoryDocument, blocks: readonly string[],
+  whenFor?: (blockId: string) => NarrativePredicate | undefined): Pick<NarrativeScene, 'cast' | 'steps'> {
   const cast = new Map<string, NarrativeSpeaker>();
   const steps: NarrativeStep[] = [];
   for (const blockId of [...new Set(blocks)]) {
@@ -100,8 +108,10 @@ function sceneLines(document: StoryDocument, blocks: readonly string[]): Pick<Na
     } else continue;
     if (!text.trim()) continue;
     cast.set(speaker.id, speaker);
+    const when = whenFor?.(block.id);
     steps.push({ kind: 'line', id: block.id, speakerId: speaker.id, text,
-      ...(block.expression === undefined ? {} : { expression: block.expression }) });
+      ...(block.expression === undefined ? {} : { expression: block.expression }),
+      ...(when === undefined ? {} : { when }) });
   }
   return { cast: [...cast.values()], steps };
 }
@@ -115,43 +125,157 @@ export class EmptyAuthoredScene extends Error {
   constructor(readonly sceneId: string) { super(`Empty authored scene: ${sceneId}`); }
 }
 
+/** Follow-up presentation for a chosen option: its authored blocks and scene/check sequence. */
+function collectSetFlag(cue: Cue | undefined, into: Record<string, StoryScalar>): void {
+  if (!cue || cue.type !== 'effect' || cue.command !== 'setFlag') return;
+  const key = cue.parameters.key;
+  const value = cue.parameters.value;
+  if (typeof key !== 'string' || !key.trim()
+    || !(value === null || typeof value === 'string' || typeof value === 'boolean'
+      || (typeof value === 'number' && Number.isFinite(value)))) return;
+  into[key] = value;
+}
+
+function optionEffectFlags(document: StoryDocument, optionId: string): Record<string, StoryScalar> {
+  const flags: Record<string, StoryScalar> = {};
+  const choice = document.cues.find((cue) => cue.type === 'choice');
+  const option = choice?.options.find((entry) => entry.id === optionId);
+  for (const cueId of option?.sequence ?? []) {
+    collectSetFlag(document.cues.find((entry) => entry.id === cueId), flags);
+  }
+  return flags;
+}
+
+/** Unconditional scene effects plus the option's sequence effects; branch-scoped effects stay explicit. */
+function sceneEffectFlags(document: StoryDocument, suffix: string): Record<string, StoryScalar> {
+  const flags: Record<string, StoryScalar> = {};
+  const activity = document.cues.find((cue) => cue.type === 'activity');
+  if (suffix !== 'after') {
+    for (const cueId of document.entry ?? []) {
+      if (activity && cueId === activity.id) continue;
+      collectSetFlag(document.cues.find((entry) => entry.id === cueId), flags);
+    }
+  }
+  if (suffix !== 'before' && activity) {
+    for (const cueId of activity.outcomes?.[0]?.sequence ?? []) {
+      collectSetFlag(document.cues.find((entry) => entry.id === cueId), flags);
+    }
+  }
+  return flags;
+}
+
+/** Story-owned effect readers; the scene contract stays presentation-only. */
+export function createStoryEffectLoader(catalog: StoryCatalogLoader) {
+  return {
+    async scene(sceneId: string): Promise<Record<string, StoryScalar>> {
+      return sceneEffectFlags(await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.'))),
+        sceneId.slice(sceneId.lastIndexOf('.') + 1));
+    },
+    async options(sceneId: string): Promise<Record<string, Record<string, StoryScalar>>> {
+      const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));
+      const choice = document.cues.find((cue) => cue.type === 'choice');
+      return Object.fromEntries((choice?.options ?? []).map((option) =>
+        [option.id, optionEffectFlags(document, option.id)] as const));
+    },
+  };
+}
+
+/** Follow-up presentation for a chosen option plus its authored effect payload. */
+export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
+  return async function loadOutcome(sceneId: string, optionId: string):
+  Promise<{ readonly scene: NarrativeScene; readonly effects: Record<string, StoryScalar> } | undefined> {
+    const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));
+    const choice = document.cues.find((cue) => cue.type === 'choice');
+    const option = choice?.options.find((entry) => entry.id === optionId);
+    if (!option) return undefined;
+    const blocks: string[] = [...option.blocks];
+    const effects = optionEffectFlags(document, optionId);
+    for (const cueId of option.sequence ?? []) {
+      const cue = document.cues.find((entry) => entry.id === cueId);
+      if (!cue) continue;
+      if (cue.type === 'scene') blocks.push(...cue.blocks);
+      else if (cue.type === 'check') {
+        const outcome = cue.outcomes[0];
+        if (outcome) blocks.push(...outcome.blocks);
+      }
+    }
+    const order = new Map(document.blocks.map((block, index) => [block.id, index]));
+    const ordered = [...new Set(blocks)].sort((left, right) => (order.get(left) ?? 0) - (order.get(right) ?? 0));
+    const lines = sceneLines(document, ordered);
+    if (lines.steps.length === 0) return undefined;
+    return { scene: { schemaVersion: 1, id: `${sceneId}.${optionId}.outcome`, title: document.title, oneShot: false,
+      cast: lines.cast.length > 0 ? lines.cast : [{ id: 'system', label: 'SISTEMA' }], steps: lines.steps }, effects };
+  };
+}
+
 export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: readonly string[]) {
   return async function loadScene(id: string): Promise<NarrativeScene> {
     if (!sceneIds.includes(id)) throw new Error(`Unbound story scene: ${id}`);
     const suffix = id.slice(id.lastIndexOf('.') + 1);
     const document = await catalog.load(id.slice(0, id.lastIndexOf('.')));
-    const blocks: string[] = [];
+    const whenByBlock = new Map<string, NarrativePredicate | undefined>();
+    let choice: Extract<Cue, { type: 'choice' }> | undefined;
+    const pushBlocks = (blocks: readonly string[], when?: NarrativePredicate): void => {
+      for (const block of blocks) if (!whenByBlock.has(block)) whenByBlock.set(block, when);
+    };
+    const collectCue = (cue: Cue, when?: NarrativePredicate): void => {
+      if (cue.type === 'scene') pushBlocks(cue.blocks, when);
+      else if (cue.type === 'check') { const outcome = cue.outcomes[0]; if (outcome) pushBlocks(outcome.blocks, when); }
+      else if (cue.type === 'branch') {
+        const condition = predicateOf(cue.condition);
+        if (condition) {
+          const thenWhen: NarrativePredicate = when ? (context) => when(context) && condition(context) : condition;
+          const elseWhen: NarrativePredicate = when
+            ? (context) => when(context) && !condition(context)
+            : (context) => !condition(context);
+          pushBlocks(cue.thenBlocks, thenWhen);
+          pushBlocks(cue.elseBlocks, elseWhen);
+          for (const cueId of cue.thenSequence ?? []) {
+            const nested = document.cues.find((entry) => entry.id === cueId);
+            if (nested) collectCue(nested, thenWhen);
+          }
+          for (const cueId of cue.elseSequence ?? []) {
+            const nested = document.cues.find((entry) => entry.id === cueId);
+            if (nested) collectCue(nested, elseWhen);
+          }
+        }
+      } else if (cue.type === 'choice') {
+        if (!choice) choice = cue;
+      }
+    };
     const activity = document.cues.find((cue) => cue.type === 'activity');
     if (suffix !== 'after') {
       for (const cueId of document.entry ?? []) {
         if (activity && cueId === activity.id) continue;
         const cue = document.cues.find((entry) => entry.id === cueId);
-        if (!cue) continue;
-        if (cue.type === 'scene') blocks.push(...cue.blocks);
-        else if (cue.type === 'check') {
-          const outcome = cue.outcomes[0];
-          if (outcome) blocks.push(...outcome.blocks);
-        } else if (cue.type === 'effect' || cue.type === 'trigger') continue;
-        else if (cue.type === 'activity') continue;
-        else if (cue.type === 'branch' || cue.type === 'choice') continue;
+        if (cue) collectCue(cue);
       }
     }
     if (suffix !== 'before' && activity) {
       const outcome = activity.outcomes?.[0];
       if (!outcome) throw new EmptyAuthoredScene(id);
-      blocks.push(...outcome.blocks);
+      pushBlocks(outcome.blocks);
       for (const cueId of outcome.sequence ?? []) {
         const cue = document.cues.find((entry) => entry.id === cueId);
-        if (cue?.type === 'effect') continue;
-        if (cue?.type !== 'scene') continue;
-        blocks.push(...cue.blocks);
+        if (cue) collectCue(cue);
       }
     }
-    // Cue composition can interleave entry and outcome blocks; presentation always follows source order.
+    // Presentation follows source order; conditional lines carry their own predicate.
     const order = new Map(document.blocks.map((block, index) => [block.id, index]));
-    const ordered = [...new Set(blocks)].sort((left, right) => (order.get(left) ?? 0) - (order.get(right) ?? 0));
-    const lines = sceneLines(document, ordered);
-    if (lines.steps.length === 0) throw new EmptyAuthoredScene(id);
-    return { schemaVersion: 1, id, title: document.title, oneShot: false, ...lines };
+    const ordered = [...whenByBlock.keys()].sort((left, right) => (order.get(left) ?? 0) - (order.get(right) ?? 0));
+    const lines = sceneLines(document, ordered, (blockId) => whenByBlock.get(blockId));
+    const steps: NarrativeStep[] = [...lines.steps];
+    if (choice) {
+      const currentChoice = choice;
+      const options: NarrativeChoiceOption[] = currentChoice.options.map((option, index) => {
+        const last = index === currentChoice.options.length - 1;
+        return last ? { id: option.id, label: option.label }
+          : { id: option.id, label: option.label, when: predicateOf(option.when) ?? (() => true) };
+      });
+      steps.push({ kind: 'choice', id: currentChoice.id, choiceId: currentChoice.id, options });
+    }
+    if (steps.length === 0) throw new EmptyAuthoredScene(id);
+    const cast = lines.cast.length > 0 ? lines.cast : [{ id: 'system', label: 'SISTEMA' }];
+    return { schemaVersion: 1, id, title: document.title, oneShot: false, cast, steps };
   };
 }

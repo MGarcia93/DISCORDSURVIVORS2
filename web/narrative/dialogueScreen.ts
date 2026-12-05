@@ -25,8 +25,8 @@ export interface DialogueScreenOptions {
   readonly stagePlan?: StagePlan | undefined;
   /** The prologue's interstitial void is not a campaign location. */
   readonly backdrop?: 'world' | 'void' | undefined;
-  readonly advance: () => NarrativeScreenResult;
-  readonly choose: (optionId: string) => NarrativeScreenResult;
+  readonly advance: () => NarrativeScreenResult | Promise<NarrativeScreenResult>;
+  readonly choose: (optionId: string) => NarrativeScreenResult | Promise<NarrativeScreenResult>;
   /** Board palette reused for the scene backdrop; it does not change the stage data. */
   readonly theme?: BoardThemeName | undefined;
   /**
@@ -115,7 +115,7 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
   const resizer = new ResizeObserver(paintBackdrop);
   resizer.observe(section);
 
-  function actionResult(action: string): NarrativeScreenResult | null {
+  function actionResult(action: string): NarrativeScreenResult | Promise<NarrativeScreenResult> | null {
     if (showingAction) return null;
     if (action === 'continue') return options.advance();
     if (action.startsWith('option:')) return options.choose(action.slice('option:'.length));
@@ -302,6 +302,46 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     }
   }
 
+  async function runAction(action: string): Promise<void> {
+    busy = true;
+    let result: NarrativeScreenResult | null;
+    try {
+      result = await actionResult(action);
+    } catch (error) {
+      busy = false;
+      throw error;
+    }
+    if (disposed) return;
+    if (!result) { busy = false; return; }
+    if (!result.ok) {
+      message = result.message;
+      busy = false;
+      render();
+      return;
+    }
+    present(result.view);
+  }
+
+  async function skipAll(): Promise<void> {
+    if (busy || view.choice || view.phase !== 'active') return;
+    busy = true;
+    for (let step = 0; step < 500 && !disposed; step++) {
+      if (view.phase !== 'active' || view.choice) break;
+      let result: NarrativeScreenResult;
+      try {
+        result = await options.advance();
+      } catch (error) {
+        busy = false;
+        throw error;
+      }
+      if (disposed) return;
+      if (!result.ok) { message = result.message; break; }
+      view = result.view;
+    }
+    busy = false;
+    if (!disposed) render();
+  }
+
   section.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -316,36 +356,8 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
       render();
       return;
     }
-    if (action === 'skip') {
-      if (busy || view.choice || view.phase !== 'active') return;
-      busy = true;
-      let result: NarrativeScreenResult | null = null;
-      for (let step = 0; step < 500 && !disposed; step++) {
-        if (view.phase !== 'active' || view.choice) break;
-        result = options.advance();
-        if (!result.ok) { message = result.message; break; }
-        view = result.view;
-      }
-      busy = false;
-      if (!disposed) render();
-      return;
-    }
-    busy = true;
-    let result: NarrativeScreenResult | null;
-    try {
-      result = actionResult(action);
-    } catch (error) {
-      busy = false;
-      throw error;
-    }
-    if (!result) { busy = false; return; }
-    if (!result.ok) {
-      message = result.message;
-      busy = false;
-      render();
-      return;
-    }
-    present(result.view);
+    if (action === 'skip') { void skipAll(); return; }
+    void runAction(action);
   }, { signal: lifetime.signal });
 
   function present(next: NarrativeView): void {

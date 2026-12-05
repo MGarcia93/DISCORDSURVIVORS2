@@ -29,6 +29,10 @@ test('adapts authored lines exactly, in source order, without inventing choices 
     const document = (await loaders[id.replace(/\.(event|before|after)$/, '')]!()).default;
     let last = -1;
     for (const step of scene.steps) {
+      if (step.kind === 'choice') {
+        expect(step.options.length).toBeGreaterThan(1);
+        continue;
+      }
       expect(step.kind).toBe('line');
       if (step.kind !== 'line') continue;
       const index = document.blocks.findIndex((block) => block.id === step.id);

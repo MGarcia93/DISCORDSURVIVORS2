@@ -20,6 +20,8 @@ for (const chapter of chapters) {
     const document = module.default;
     const activity = (document.cues ?? []).find((cue) => cue.type === 'activity');
     const nextId = activity?.outcomes?.find((outcome) => outcome.next?.kind === 'step')?.next?.id ?? null;
+    const choices = {};
+    for (const cue of document.cues ?? []) if (cue.type === 'choice') choices[cue.id] = cue.options.map((option) => option.id);
     rows.push({
       id: entry.id,
       chapterId: chapter,
@@ -30,6 +32,7 @@ for (const chapter of chapters) {
       activityType: activity?.activityType ?? null,
       binding: activity?.binding ?? null,
       nextId,
+      choices,
     });
   }
 }
@@ -52,6 +55,7 @@ export interface StoryIndexEntry {
   readonly activityType: string | null;
   readonly binding: StoryIndexBinding | null;
   readonly nextId: string | null;
+  readonly choices: Readonly<Record<string, readonly string[]>>;
 }
 export const storyIndexRevision = '${revision}';
 export const storyIndex: readonly StoryIndexEntry[] = ${JSON.stringify(rows, null, 2)};

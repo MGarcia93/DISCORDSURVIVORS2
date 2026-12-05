@@ -102,6 +102,15 @@ function scalar(input: unknown, path: string): StoryScalar {
   if (typeof input === 'number' && Number.isFinite(input)) return input;
   return fail(path, 'Expected scalar flag value');
 }
+function scalarRecord(input: unknown, path: string): Record<string, StoryScalar> {
+  if (!input || typeof input !== 'object' || Array.isArray(input)
+    || ![Object.prototype, null].includes(Object.getPrototypeOf(input))) fail(path, 'Expected plain object');
+  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
+    if (!key.trim()) fail(path, 'Expected nonempty flag names');
+    scalar(value, `${path}.${key}`);
+  }
+  return input as Record<string, StoryScalar>;
+}
 function immutableCopy(input: unknown): unknown {
   if (Array.isArray(input)) return Object.freeze(input.map(immutableCopy));
   if (input && typeof input === 'object') {
@@ -190,17 +199,7 @@ export function validateNarrativeScene(input: unknown): NarrativeSceneValidation
         if (last && Object.hasOwn(option, 'when')) fail(optionPath, 'Unconditional option fallback must be last');
         if (!last && !Object.hasOwn(option, 'when')) fail(optionPath, 'Only the last option may omit its condition');
         if (Object.hasOwn(option, 'when')) predicate(option.when, `${optionPath}.when`);
-        if (Object.hasOwn(option, 'flags')) {
-          const rawFlags = option.flags;
-          if (!rawFlags || typeof rawFlags !== 'object' || Array.isArray(rawFlags)
-            || ![Object.prototype, null].includes(Object.getPrototypeOf(rawFlags))) {
-            fail(`${optionPath}.flags`, 'Expected plain object');
-          }
-          for (const [key, value] of Object.entries(rawFlags as Record<string, unknown>)) {
-            if (!key.trim()) fail(`${optionPath}.flags`, 'Expected nonempty flag names');
-            scalar(value, `${optionPath}.flags.${key}`);
-          }
-        }
+        if (Object.hasOwn(option, 'flags')) scalarRecord(option.flags, `${optionPath}.flags`);
       }
     }
     return { ok: true, value: immutableCopy(input) as NarrativeScene, runtimeReady: false };

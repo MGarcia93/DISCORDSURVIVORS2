@@ -15,11 +15,19 @@ export interface CampaignActivity {
 interface RevisionRequest { readonly instanceId: string; readonly expectedRevision: number }
 export interface ActivityResultRequest extends RevisionRequest {
   readonly activityInstanceId: string; readonly method: ActivityMethod; readonly deaths?: readonly CampaignDeath[];
+  /** Authored scene effects resolved with this completion; merged before route evaluation. */
+  readonly flags?: Readonly<Record<string, CampaignScalar>>;
 }
 export interface CampaignChoiceRequest extends RevisionRequest {
   readonly choiceId: string; readonly optionId: string; readonly flags?: Readonly<Record<string, CampaignScalar>>;
 }
-export type CampaignCommands = { 'activity.start': { readonly nodeId: string } };
+export type CampaignCommands = {
+  'activity.start': { readonly nodeId: string };
+  'choice.resolve': { readonly choiceId: string; readonly optionId: string;
+    readonly flags?: Readonly<Record<string, CampaignScalar>> };
+  'activity.resolve': { readonly activityInstanceId: string; readonly method: ActivityMethod;
+    readonly deaths?: readonly CampaignDeath[]; readonly flags?: Readonly<Record<string, CampaignScalar>> };
+};
 export type CampaignEvents = {
   'activity.started': { readonly nodeId: string; readonly activityInstanceId: string;
     readonly kind: StepDefinition['type']; readonly definitionId: string; readonly setup?: EncounterSetupPatch };
@@ -173,7 +181,7 @@ export function createCampaign(input: unknown, references: CampaignReferences, o
       choiceId: request.choiceId, optionId: request.optionId }, nextRevision, state.activeActivity!.id)]);
   }
   function prepareResult(request: ActivityResultRequest): PreparedTransition<CampaignEvents> | Rejection {
-    if (!shape(request, ['instanceId', 'expectedRevision', 'activityInstanceId', 'method'], ['deaths'])) {
+    if (!shape(request, ['instanceId', 'expectedRevision', 'activityInstanceId', 'method'], ['deaths', 'flags'])) {
       return reject('invalid-command', 'Expected activity result');
     }
     const invalid = guard(request);
@@ -199,6 +207,17 @@ export function createCampaign(input: unknown, references: CampaignReferences, o
       }
       if (!existing) { const copied = { ...death }; deaths.push(copied); added.push(copied); }
     }
+    const flags = dictionary(state.flags);
+    if (Object.hasOwn(request, 'flags')) {
+      if (!request.flags || typeof request.flags !== 'object' || Array.isArray(request.flags)) {
+        return reject('invalid-command', 'Expected an object of scalar flags');
+      }
+      for (const [key, value] of Object.entries(request.flags)) {
+        if (!text(key) || !(value === null || typeof value === 'string' || typeof value === 'boolean'
+          || (typeof value === 'number' && Number.isFinite(value)))) return reject('invalid-command', 'Expected finite scalar flags');
+        flags[key] = value;
+      }
+    }
     const nextRevision = state.revision + 1;
     const facts: FactDraft<CampaignEvents>[] = added.map((death) => fact('sheet.died', death, nextRevision, activity.id));
     facts.push(fact('activity.completed', { nodeId: activity.nodeId, activityInstanceId: activity.id, result: request.method }, nextRevision, activity.id));
@@ -210,7 +229,7 @@ export function createCampaign(input: unknown, references: CampaignReferences, o
         pendingDialogue: { reason: 'defeat', activityInstanceId: activity.id } }, facts);
     }
     let targetId: string | null = null;
-    const context: CampaignRouteContext = seal({ flags: state.flags, choices: state.choices,
+    const context: CampaignRouteContext = seal({ flags, choices: state.choices,
       deadSheetIds: deaths.map((death) => death.sheetId), method: request.method });
     try {
       for (const route of entries.get(activity.nodeId)!.step.routes) {
@@ -243,7 +262,7 @@ export function createCampaign(input: unknown, references: CampaignReferences, o
       if (!enteredStageIds.includes(target.stageId)) enteredStageIds.push(target.stageId);
     }
     if (!target) facts.push(fact('campaign.completed', { campaignId: state.campaignId }, nextRevision, activity.id));
-    return transition({ ...state, revision: nextRevision, phase: target ? 'ready' : 'completed', activeActivity: null,
+    return transition({ ...state, flags, revision: nextRevision, phase: target ? 'ready' : 'completed', activeActivity: null,
       availableStepId: targetId, currentStepId: targetId ?? activity.nodeId, chapterId: target?.chapterId ?? state.chapterId,
       stageId: target?.stageId ?? state.stageId, nodes: nextNodes, deaths, enteredStageIds, completedStageIds,
       resolutions: [...state.resolutions, { stepId: activity.nodeId, method: request.method }] }, facts);

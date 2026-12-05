@@ -23,6 +23,8 @@ describe('generated story index', () => {
       for (const entry of chapter.documents) {
         const document = (await chapter.loaders[entry.id]!()).default;
         const activity = document.cues.find((cue) => cue.type === 'activity');
+        const choices: Record<string, readonly string[]> = {};
+        for (const cue of document.cues) if (cue.type === 'choice') choices[cue.id] = cue.options.map((option) => option.id);
         let nextId: string | null = null;
         for (const outcome of activity?.outcomes ?? []) {
           if (outcome.next?.kind === 'step') { nextId = outcome.next.id; break; }
@@ -37,6 +39,7 @@ describe('generated story index', () => {
           activityType: activity?.activityType ?? null,
           binding: activity?.binding ?? null,
           nextId,
+          choices,
         });
       }
     }
