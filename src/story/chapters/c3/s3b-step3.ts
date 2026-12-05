@@ -3248,10 +3248,7 @@ const document = {
           "c3.s3b.step3.b0186"
         ],
         "event": "actor.defeated",
-        "condition": {
-          "op": "pending",
-          "issueId": "c3.s3b.step3.issue.brughor-last"
-        },
+        "condition": (_context, event) => event.type === 'actor.defeated' && event.actorDefinitionId === 'brughor' && event.lastEnemy === true,
         "blocks": [
           "c3.s3b.step3.b0178",
           "c3.s3b.step3.b0179",
@@ -3689,7 +3686,7 @@ const document = {
       {
         "id": "c3.s3b.step3.issue.brughor-last",
         "category": "decision",
-        "description": "Brughor must be the last enemy to fall for the authored death intervention; this is an encounter-order history predicate with no producer recording defeat order, and no enemy count is invented.",
+        "description": "Brughor must be the last enemy to fall. The engine actor.defeated fact now carries actorDefinitionId and lastEnemy, so the story can require Brughor without inventing an order history.",
         "sourceBlocks": [
           "c3.s3b.step3.b0176",
           "c3.s3b.step3.b0177",

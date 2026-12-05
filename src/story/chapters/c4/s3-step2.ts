@@ -3401,7 +3401,7 @@ const document = {
         "id": "c4.s3.step2.darkness",
         "type": "trigger",
         "event": "action.resolved",
-        "condition": (context, event) => event.type === 'action.resolved' && !Object.values(context.members).some((entry) => entry?.combatActorId === event.actorId),
+        "condition": (_context, event) => event.type === 'action.resolved' && event.abilityId === 'nezznar-darkness',
         "blocks": [
           "c4.s3.step2.b0157",
           "c4.s3.step2.b0159",

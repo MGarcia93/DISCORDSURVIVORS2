@@ -27,7 +27,9 @@ function toStoryEvent(fact: BattleFact, encounterId: string): StoryEvent | null 
       targetId: fact.actorId, amount: fact.amount };
   }
   if (fact.type === 'actor.defeated') return { type: 'actor.defeated', encounterId, actorId: fact.actorId,
-    ...(fact.sourceActorId === undefined ? {} : { sourceActorId: fact.sourceActorId }) };
+    ...(fact.sourceActorId === undefined ? {} : { sourceActorId: fact.sourceActorId }),
+    ...(fact.actorDefinitionId === undefined ? {} : { actorDefinitionId: fact.actorDefinitionId }),
+    ...(fact.lastEnemy === undefined ? {} : { lastEnemy: fact.lastEnemy }) };
   if (fact.type === 'actor.bloodied') return { type: 'actor.bloodied', encounterId, actorId: fact.actorId,
     ...(fact.sourceActorId === undefined ? {} : { sourceActorId: fact.sourceActorId }) };
   if (fact.type === 'encounter.completed') return { type: 'encounter.completed', encounterId, outcome: fact.outcome };

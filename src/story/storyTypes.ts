@@ -16,7 +16,8 @@ export type StoryEvent =
       readonly targetId: string; readonly amount: number; readonly damageType?: string }
   | { readonly type: 'status.applied' | 'status.removed'; readonly encounterId: string;
       readonly actorId: string; readonly status: string; readonly sourceActorId?: string }
-  | { readonly type: 'actor.defeated'; readonly encounterId: string; readonly actorId: string; readonly sourceActorId?: string }
+  | { readonly type: 'actor.defeated'; readonly encounterId: string; readonly actorId: string; readonly sourceActorId?: string;
+      readonly actorDefinitionId?: string; readonly lastEnemy?: boolean }
   | { readonly type: 'actor.bloodied'; readonly encounterId: string; readonly actorId: string; readonly sourceActorId?: string }
   | { readonly type: 'sheet.died'; readonly memberId: string; readonly sheetId: string; readonly encounterId?: string }
   | { readonly type: 'encounter.completed'; readonly encounterId: string; readonly outcome: StoryOutcome }

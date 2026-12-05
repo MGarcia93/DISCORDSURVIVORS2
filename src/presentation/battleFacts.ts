@@ -14,7 +14,8 @@ export type BattleFact =
   | { readonly type: 'damage.applied'; readonly actorId: string; readonly amount: number; readonly cause: 'action' | 'turn-start'; readonly sourceActorId?: string }
   | { readonly type: 'healing.applied'; readonly actorId: string; readonly amount: number; readonly sourceActorId: string }
   | { readonly type: 'status.applied' | 'status.removed'; readonly actorId: string; readonly condition: ActiveCondition; readonly cause: 'action' | 'turn-start' | 'turn-end' | 'closure'; readonly sourceActorId?: string }
-  | { readonly type: 'actor.defeated'; readonly actorId: string; readonly status: 'downed' | 'dead'; readonly cause: 'action' | 'turn-start' | 'closure'; readonly sourceActorId?: string }
+  | { readonly type: 'actor.defeated'; readonly actorId: string; readonly status: 'downed' | 'dead'; readonly cause: 'action' | 'turn-start' | 'closure'; readonly sourceActorId?: string;
+      readonly actorDefinitionId?: string; readonly lastEnemy?: boolean }
   | { readonly type: 'actor.bloodied'; readonly actorId: string; readonly cause: 'action' | 'turn-start' | 'turn-end' | 'closure'; readonly sourceActorId?: string }
   | { readonly type: 'encounter.completed'; readonly outcome: 'victory' | 'defeat' | 'escaped' };
 
@@ -56,7 +57,10 @@ export class BattleFacts {
       }
       if (actor.hp > previous.hp && sourceActorId) this.add({ type: 'healing.applied', actorId: actor.id, amount: actor.hp - previous.hp, sourceActorId });
       if (actor.status !== previous.status && actor.status !== 'alive' && cause !== 'turn-end') {
-        this.add({ type: 'actor.defeated', actorId: actor.id, status: actor.status, cause, ...source });
+        this.add({ type: 'actor.defeated', actorId: actor.id, status: actor.status, cause, ...source,
+          actorDefinitionId: actor.actorId,
+          lastEnemy: actor.side === 'enemy'
+            && after.encounter.combatants.every((entry) => entry.side !== 'enemy' || entry.status !== 'alive') });
       }
     }
     for (const condition of after.conditions) {

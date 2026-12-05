@@ -185,7 +185,7 @@ describe('Chapter 3 semantic annotation', () => {
     expect(issue?.description).toMatch(/stage-scoped history/i);
   });
 
-  it('resolves Venomfang from the engine bloodied fact while keeping Brughor unresolved', () => {
+  it('resolves Venomfang and Brughor from engine facts', () => {
     const tower = loaded.get('c3.s3a.step4')!;
     const retreat = tower.issues.find((row) => row.id.endsWith('retreat-threshold'));
     expect(retreat?.description).toMatch(/threshold/i);
@@ -203,10 +203,15 @@ describe('Chapter 3 semantic annotation', () => {
     const cave = loaded.get('c3.s3b.step3')!;
     const order = cave.issues.find((row) => row.id.endsWith('brughor-last'));
     expect(order?.description).toMatch(/last enemy/i);
-    expect(order?.description).toMatch(/no producer|no enemy count/i);
     const last = cue(cave, 'trigger.brughor-last');
     if (last.type !== 'trigger') throw new Error('Expected the Brughor order trigger');
-    expect(last.condition).toEqual({ op: 'pending', issueId: order?.id });
+    if (typeof last.condition !== 'function') throw new Error('Expected an authored Brughor condition');
+    const finalBlow: StoryEvent = { type: 'actor.defeated', encounterId: 'cave', actorId: 'enemy-1',
+      actorDefinitionId: 'brughor', lastEnemy: true };
+    expect(last.condition(context(), finalBlow)).toBe(true);
+    const notLast: StoryEvent = { type: 'actor.defeated', encounterId: 'cave', actorId: 'enemy-1',
+      actorDefinitionId: 'brughor', lastEnemy: false };
+    expect(last.condition(context(), notLast)).toBe(false);
   });
 
   it('keeps the mercenaries 30% demand as scene text without an economy effect', () => {
