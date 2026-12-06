@@ -11,6 +11,10 @@ import { enemySheet } from '../enemySheets.js';
 import type { CharacterSheet } from '../characterSheets.js';
 import { element } from './shared.js';
 import { worldFraming } from './worldFraming.js';
+import { resolveSprite, spriteSheetIds } from '../tactical/spriteRegistry.js';
+import { encounterPreview, encountersForMap, type PreviewEncounter, type PreviewPlacement } from './encounterPreview.js';
+import heroSources from '../../data/combat/heroes.json' with { type: 'json' };
+import enemySources from '../../data/combat/enemies.json' with { type: 'json' };
 
 /**
  * World sandbox: draws an authored battle map with the real tileset atlas and lets one
@@ -26,6 +30,11 @@ interface Actor {
 
 const mapModules = import.meta.glob('../../data/maps/*/*.json', { eager: true, import: 'default' }) as
   Readonly<Record<string, unknown>>;
+const encounterModules = import.meta.glob('../../data/encounters/*.json', { eager: true, import: 'default' }) as
+  Readonly<Record<string, readonly PreviewEncounter[]>>;
+const encounters = Object.values(encounterModules).flat();
+const actorSources = [...heroSources.heroes, ...enemySources.enemies];
+const availableSheets = new Set(spriteSheetIds);
 
 /** Every authored battle map; the list grows with the data folder, never with hand-written entries. */
 const worlds: readonly World[] = Object.entries(mapModules)
@@ -93,13 +102,26 @@ export function mountWorld(host: HTMLElement): void {
   castLabel.htmlFor = 'dev-show-cast';
   const castWrap = element('span', 'filters');
   castWrap.append(castToggle, castLabel);
-  worldSelect.style.cssText = actorSelect.style.cssText =
+  const encounterSelect = element('select');
+  encounterSelect.dataset.testid = 'encounter';
+  const previewToggle = element('input');
+  previewToggle.type = 'checkbox';
+  previewToggle.id = 'dev-encounter-preview';
+  previewToggle.dataset.testid = 'encounter-preview';
+  const previewLabel = element('label', 'note', ' Show encounter preview');
+  previewLabel.htmlFor = previewToggle.id;
+  const manualControls = element('span', 'filters');
+  manualControls.append(element('span', 'note', 'Actor'), actorSelect, castWrap);
+  worldSelect.style.cssText = actorSelect.style.cssText = encounterSelect.style.cssText =
     'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit;';
-  controls.append(element('span', 'note', 'World'), worldSelect, element('span', 'note', 'Actor'), actorSelect, castWrap);
+  controls.append(element('span', 'note', 'World'), worldSelect,
+    element('span', 'note', 'Encounter'), encounterSelect, previewToggle, previewLabel, manualControls);
   const canvas = element('canvas');
   canvas.style.cssText = 'width: 100%; max-width: 1040px; border: 1px solid #3a2c46; border-radius: 6px; background: #0d0b12; image-rendering: pixelated;';
   const status = element('p', 'note', 'Move with WASD or the arrow keys.');
-  host.append(controls, canvas, status);
+  const roster = element('ul', 'note');
+  roster.dataset.testid = 'encounter-roster';
+  host.append(controls, canvas, status, roster);
 
   const context = canvas.getContext('2d');
   if (!context) throw new Error('Canvas 2D unavailable');
@@ -108,7 +130,8 @@ export function mountWorld(host: HTMLElement): void {
   const pick = <T extends { id: string }>(list: readonly T[], key: string): T =>
     list.find((entry) => entry.id === params.get(key)) ?? list[0]!;
   const state = {
-    world: pick(worlds, 'world'),
+    world: worlds.find((world) => world.id === params.get('world')) ??
+      worlds.find((world) => world.id === encounters.find((encounter) => encounter.id === params.get('encounter'))?.mapId) ?? worlds[0]!,
     actor: pick(actors, 'actor'),
     cell: { x: 2, y: 8 },
     from: { x: 2, y: 8 },
@@ -116,9 +139,45 @@ export function mountWorld(host: HTMLElement): void {
     moving: false,
     frame: 0,
     cast: false,
+    preview: params.get('preview') !== '0',
+    encounterId: null as string | null,
+    placements: [] as readonly PreviewPlacement[],
   };
   worldSelect.value = state.world.id;
   actorSelect.value = state.actor.id;
+
+  function refreshPreview(requestedId: string | null = state.encounterId): void {
+    const choices = encountersForMap(encounters, state.world.id);
+    const chosen = choices.find((encounter) => encounter.id === requestedId) ?? choices[0] ?? null;
+    state.encounterId = chosen?.id ?? null;
+    encounterSelect.replaceChildren(...choices.map((encounter) => {
+      const option = element('option', undefined, encounter.id);
+      option.value = encounter.id;
+      return option;
+    }));
+    if (!chosen) encounterSelect.append(element('option', undefined, 'No authored encounters'));
+    encounterSelect.disabled = !chosen;
+    if (chosen) encounterSelect.value = chosen.id;
+    state.placements = encounterPreview(chosen, actorSources, availableSheets, state.world.map.terrain.tiles);
+    previewToggle.checked = state.preview;
+    const showing = state.preview && !!chosen;
+    manualControls.style.display = showing ? 'none' : '';
+    roster.hidden = !showing;
+    roster.replaceChildren(...state.placements.map((unit) => {
+      const item = element('li', undefined,
+        `${unit.side === 'ally' ? 'Ally' : 'Enemy'}: ${unit.name} — (${unit.cell.x}, ${unit.cell.y}), height ${unit.elevation}` +
+        (unit.artStatus === 'ready' ? '' : ` — art pending (${unit.artStatus})`));
+      item.dataset.unit = unit.combatantId;
+      item.dataset.side = unit.side;
+      item.dataset.cell = `${unit.cell.x},${unit.cell.y}`;
+      item.dataset.art = unit.artStatus;
+      return item;
+    }));
+    status.textContent = showing
+      ? 'Authored starting positions. Blue: allies; red: enemies. Labeled markers indicate pending art. Disable the preview to walk the sandbox.'
+      : chosen ? 'Move with WASD or the arrow keys.' : 'No authored encounter for this map. Move with WASD or the arrow keys.';
+  }
+  refreshPreview(params.get('encounter'));
 
   const blocked = (world: World, x: number, y: number): boolean => {
     const tile = world.map.terrain.tiles.find((entry) => entry.cell.x === x && entry.cell.y === y);
@@ -205,6 +264,32 @@ export function mountWorld(host: HTMLElement): void {
       drawAtlas(imageOf(resolved.image), resolved.frame,
         project(prop.cell.x, prop.cell.y, tile?.elevation ?? 0));
     };
+    if (state.preview && state.encounterId) {
+      const items = world.map.props.map((prop) => ({
+        depth: prop.cell.x + prop.cell.y + Math.max(0, ...(prop.footprint ?? []).map((cell) => cell.x + cell.y)),
+        order: prop.layer === 'ground' ? 0 : 1, draw: () => drawProp(prop),
+      }));
+      for (const unit of state.placements) items.push({ depth: unit.cell.x + unit.cell.y, order: 2, draw: () => {
+        const point = project(unit.cell.x, unit.cell.y, unit.elevation);
+        context.save();
+        context.strokeStyle = unit.side === 'ally' ? '#78bfff' : '#ff7777';
+        context.lineWidth = 3;
+        context.beginPath();
+        context.ellipse(point.x, point.y, 25, 12, 0, 0, Math.PI * 2);
+        context.stroke();
+        const sprite = unit.sheetId ? resolveSprite(unit.sheetId) : null;
+        if (sprite) drawFrame(sprite, 'idle', state.frame, point.x, point.y);
+        else {
+          context.fillStyle = '#ffe2a0';
+          context.font = '18px monospace';
+          context.textAlign = 'center';
+          context.fillText(`${unit.name} · art pending`, point.x, point.y - 20);
+        }
+        context.restore();
+      } });
+      items.sort((a, b) => a.depth - b.depth || a.order - b.order).forEach((item) => item.draw());
+      return;
+    }
     if (world.map.props.some((prop) => prop.atlas === 'architecture')) {
       const elevationAt = (x: number, y: number): number =>
         cells.find((tile) => tile.cell.x === x && tile.cell.y === y)?.elevation ?? 0;
@@ -275,6 +360,7 @@ export function mountWorld(host: HTMLElement): void {
     };
     const delta = keys[event.key];
     if (!delta) return;
+    if (state.preview && state.encounterId) return;
     event.preventDefault();
     move(delta[0], delta[1]);
   });
@@ -284,6 +370,10 @@ export function mountWorld(host: HTMLElement): void {
     const next = new URLSearchParams(location.search);
     next.set('world', state.world.id);
     next.set('actor', state.actor.id);
+    if (state.encounterId) next.set('encounter', state.encounterId);
+    else next.delete('encounter');
+    if (state.preview) next.delete('preview');
+    else next.set('preview', '0');
     history.replaceState(null, '', `${location.pathname}?${next.toString()}`);
   };
 
@@ -292,6 +382,7 @@ export function mountWorld(host: HTMLElement): void {
     state.moving = false;
     fit(state.world);
     place(state.world);
+    refreshPreview();
     syncUrl();
   });
   actorSelect.addEventListener('change', () => {
@@ -299,6 +390,16 @@ export function mountWorld(host: HTMLElement): void {
     syncUrl();
   });
   castToggle.addEventListener('change', () => { state.cast = castToggle.checked; });
+  encounterSelect.addEventListener('change', () => {
+    refreshPreview(encounterSelect.value);
+    syncUrl();
+  });
+  previewToggle.addEventListener('change', () => {
+    state.preview = previewToggle.checked;
+    state.moving = false;
+    refreshPreview();
+    syncUrl();
+  });
 
   fit(state.world);
   place(state.world);

@@ -89,7 +89,7 @@ function styledSelect(): HTMLSelectElement {
 function renderMaps(): HTMLElement {
   const block = element('section');
   block.append(element('h2', undefined, 'World sandbox'),
-    element('p', 'note', 'Every authored battle map with its real tileset atlas and real sprite sheets. Move with WASD or the arrow keys.'));
+    element('p', 'note', 'Preview each encounter at its authored starting cells. Select a fight, or disable the encounter preview to walk with WASD or the arrow keys.'));
   const host = element('div');
   block.append(host);
   mountWorld(host);

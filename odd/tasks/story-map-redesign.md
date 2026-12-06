@@ -25,14 +25,19 @@ Use `/home/max/ds2_50_mapas_v3` as visual/layout references, not final maps or r
 ### S5 — Compatibility and proof
 The requested redesign must retain the first fight and unrelated existing fixture behavior. Add optional map/atlas capabilities rather than silently changing legacy inputs. Observe RED → GREEN for deterministic rules; run focused tests and applicable suite. Independently verify shared renderer/content-contract changes (Risk item 3). Functional tests do not replace visual inspection; disclose pending visual approval.
 
+### S6 — Development encounter preview
+User: "che podes poner en el dev los bichos donde apareceb y los personajes".
+Show actual encounter allies and enemies at authored starting cells in the development map viewer. Allow choosing among encounters sharing a map; keep the manual sandbox available. Use exact character sprite references and clearly mark missing/provisional enemy art rather than substitute other creatures. The viewer must not change battle data or saves.
+
 ## Tasks
 
-- T1 [S1,S4,S5] inline; implementation verified, native assessment pending — optional architecture atlas, explicit map props, shared painter/sandbox integration, regression tests and schema docs. Risk: item 3 (shared renderer and map consumers). Commit: pending.
-- T2 [S1,S2,S3,S4,S5] inline; pending — chapter 1 fights 2–10, cave approach and interior variants, deployments and loot invariants. Risk: assess actual diff. Commit: pending.
+- T1 [S1,S4,S5] inline; complete — optional architecture atlas, explicit map props, shared painter/sandbox integration, regression tests and schema docs. Risk: item 3 (shared renderer and map consumers). Commit: `6968bb7`; independent verifier passed; native review declined for this candidate.
+- T2 [S1,S2,S3,S4,S5] inline; partial, needs scope decision on pre-existing dead-party preparation bug — chapter 1 fights 2–10, cave approach and interior variants, deployments and loot invariants. Risk: none for current map/authoring changes; any battle-preparation fix would be item 3. Commit: pending.
 - T3 [S2,S3,S4,S5] inline; pending — chapter 2 fights 11–23, city streets, Tresendar approach/interiors, Nothic cavern and deployments. Risk: assess actual diff. Commit: pending.
 - T4 [S2,S3,S4,S5] inline; pending — chapter 3 fights 24–41, stream/bridge/outpost, castle, ruins/dragon, Wyvern Tor and mine road. Risk: assess actual diff. Commit: pending.
 - T5 [S2,S3,S4,S5] inline; pending — chapter 4 fights 42–50, mine rooms, forge, Mormesk and temple with deployments. Risk: assess actual diff. Commit: pending.
 - T6 [S1–S5] inline checks plus independent verifier; pending — all-fight composition/connectivity, baseline differential checks, representative visual captures and bounded review. Risk: item 3. Commit: pending.
+- T7 [S6] inline; verified, commit pending — actual encounter deployment preview, shared-map selector, honest missing-art markers and manual-mode preservation. Small contained dev-only addition; no writer or independent-verifier trigger. Risk: none. Commit: pending.
 
 ## Log
 
@@ -81,3 +86,27 @@ User selected "Conjunto al final (recomendado)": `feature-branch-chain`. Keep re
 - Retained scratch for active proof/captures: `/tmp/opencode/story-map-verification.JiNSu2`, `/tmp/opencode/t1-verify-t2JwQP`. Parent cleanup due after evidence use.
 - T1 is a cohesive shared-contract unit; supplied atlas descriptor/image copies are imported asset data, not authored code. Keep this high-risk unit separate from chapter edits even if its authored diff exceeds the advisory slice size.
 - Remaining: native commit assessment/review as applicable; T2–T5 implementation; final representative map approval. Risk: item 3 (shared renderer and map consumer compatibility).
+
+### L9 — T1 commit and native review choice
+T1 commit `6968bb7`: 495 authored additions/deletions including tracking/docs, plus 5,394 supplied atlas JSON lines and image copies. Native assessment high (explicit item 3 escalation); review due. User selected "Omitir esta vez"; exact native decline returned `action: declined`, `consent: declined_this_candidate`, target `sha256:45068dca6eed6c29a3fe60b4d6c72a26712646549d9f5c07bf852f6076b10401`. No review record or approval claimed; future review remains enabled. This unit remains separate from chapter content. T2 now in progress; mirror update due at checkpoint.
+
+### L10 — T2 current implementation and open proof
+- Added offline curated chapter-one authoring recipes and deterministic `--check` mode. Nine encounters now have distinct location geometry, explicit architecture, connected step-1 elevations and four deployment directions. Added a separate Sildar chamber. First ambush hash, deployment and chest are unchanged; later two chest positions are unchanged. No combatant identities, kits or counts changed.
+- RED: redesign tests failed on missing elevations/architecture; they also exposed a previously disconnected open pocket in the old Klarg map. GREEN after authoring: 5 focused files / 13 tests, web typecheck and deterministic authoring check passed in an external snapshot.
+- Browser: 2 passed, 1 failed across firstStage/storyMaps; cave approach capture shows the authored cave mouth and enclosing rock art. Full first-stage traversal failed opening step 4 (no dialogue continue; banner `ineligible: Unknown combatant`). No test assertion was weakened to hide it.
+- Separate differential probe: initialize valid story resources; mark ally-1 sheet dead with hp=0; prepare `c1-s1-reinforcements`. Both original baseline `42babd8` and candidate return `invalid-roster / session / Unknown combatant`, with identical serialized inputs before/after. All-alive controls pass. The probe proves a pre-existing dead-party rejection, not by itself the exact state of the failed browser run.
+- Root cause evidence: `prepareTacticalCampaignBattle` excludes dead combatants but passes unfiltered `setup.checks` into the strict session decoder, which rejects checks for excluded combatants. No changes to battle-preparation code have been made. Ask whether to include this existing-bug fix so full traversal can be verified, rather than silently expand map scope.
+- New scratch retained for baseline proof: `/tmp/opencode/chapter1-death-baseline.5srHef`. Cave capture: `/tmp/opencode/story-map-verification.JiNSu2/output/browser-chapter1/storyMaps.e2e.ts-the-Cragm-70ea7-enclosing-rock-architecture/cragmaw-cave-approach.png`.
+- T2 is uncommitted pending that decision and complete proof. T3–T6 remain pending. No push or PR created. User-facing visual approval remains pending.
+
+### L11 — Development viewer request
+User: "che podes poner en el dev los bichos donde apareceb y los personajes".
+T7 is an independent viewer-only work unit, executed inline before resuming the chapter redesign. Preserve all uncommitted T2 work. Read raw encounter/map IDs and actor art references, with no battle-state construction or changes to shared tactical rendering. Three deterministic preview tests observed RED before implementation.
+
+### L12 — T7 observed proof
+- Actual placements, names and actor sprite references are projected from source encounters/actors, with terrain elevation authoritative. Multiple fights on a map have a selector and matching URL state. Default preview shows only encounter actors; disabling it restores the original walker/cast controls.
+- Non-goblin actors borrowing goblin art are marked pending with a labeled position rather than drawn as goblins. No combat assets, encounter data or save contents changed for this viewer unit.
+- RED: three deterministic projection tests failed against empty implementations. GREEN: all three passed after implementation; web typecheck passed. External full suite: 121 files / 947 tests passed (temporary differential probes excluded). Browser: 3 passed, covering actual rendered marker coordinates/sprites, no save mutation, shared-map selection, pending-art handling, manual mode and existing sandbox architecture bounds.
+- Visual inspection: four allies and two goblins appear at the original first-fight start positions, with side rings and an accessible coordinate roster. Screenshot: `/tmp/opencode/dev-encounter-preview.lRGRpk/devEncounterPreview.e2e.ts-653dd-ells-without-altering-saves/encounter-deployment.png`.
+- One initial test command used the scratch wrapper rather than its `snapshot` subdirectory: copy/no-test discovery failed and npx fetched a different cached runner outside the repository. Captured repository status unchanged, then switched to the explicit installed runner in the correct snapshot. No project dependency/config changes; all final checks above use the existing installed runner.
+- Remaining chapter/campaign bug status from L10 is unchanged; this viewer task does not claim to close the full map feature. Risk: none (development viewer only; shared tactical renderer and domain untouched).
