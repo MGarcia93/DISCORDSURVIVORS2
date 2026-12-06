@@ -317,7 +317,7 @@ export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: re
     const suffix = id.slice(id.lastIndexOf('.') + 1);
     const document = await catalog.load(id.slice(0, id.lastIndexOf('.')));
     const whenByBlock = new Map<string, NarrativePredicate | undefined>();
-    let choice: Extract<Cue, { type: 'choice' }> | undefined;
+    const choices: { cue: Extract<Cue, { type: 'choice' }>; when?: NarrativePredicate }[] = [];
     const pushBlocks = (blocks: readonly string[], when?: NarrativePredicate): void => {
       for (const block of blocks) if (!whenByBlock.has(block)) whenByBlock.set(block, when);
     };
@@ -352,7 +352,7 @@ export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: re
           }
         }
       } else if (cue.type === 'choice') {
-        if (!choice) choice = cue;
+        choices.push({ cue, ...(when === undefined ? {} : { when }) });
       }
     };
     const activity = document.cues.find((cue) => cue.type === 'activity');
@@ -377,14 +377,15 @@ export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: re
     const ordered = [...whenByBlock.keys()].sort((left, right) => (order.get(left) ?? 0) - (order.get(right) ?? 0));
     const lines = sceneLines(document, ordered, (blockId) => whenByBlock.get(blockId));
     const steps: NarrativeStep[] = [...lines.steps];
-    if (choice) {
-      const currentChoice = choice;
-      const options: NarrativeChoiceOption[] = currentChoice.options.map((option, index) => {
-        const last = index === currentChoice.options.length - 1;
+    for (const entry of choices) {
+      const current = entry.cue;
+      const options: NarrativeChoiceOption[] = current.options.map((option, index) => {
+        const last = index === current.options.length - 1;
         return last ? { id: option.id, label: option.label }
           : { id: option.id, label: option.label, when: predicateOf(option.when) ?? (() => true) };
       });
-      steps.push({ kind: 'choice', id: currentChoice.id, choiceId: currentChoice.id, options });
+      steps.push({ kind: 'choice', id: current.id, choiceId: current.id, options,
+        ...(entry.when === undefined ? {} : { when: entry.when }) });
     }
     if (steps.length === 0) throw new EmptyAuthoredScene(id);
     const cast = lines.cast.length > 0 ? lines.cast : [{ id: 'system', label: 'SISTEMA' }];

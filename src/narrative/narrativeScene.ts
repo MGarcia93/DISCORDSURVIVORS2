@@ -49,6 +49,8 @@ export interface NarrativeChoiceStep {
   readonly id: string;
   readonly choiceId: string;
   readonly prompt?: string;
+  /** Conditional choice; the session skips it when the predicate is false. */
+  readonly when?: NarrativePredicate;
   /** Ordered options; the last one is the unconditional fallback. */
   readonly options: readonly NarrativeChoiceOption[];
 }
@@ -143,9 +145,12 @@ export function validateNarrativeScene(input: unknown): NarrativeSceneValidation
       if (kind !== 'line' && kind !== 'variant' && kind !== 'choice') fail(`${path}.kind`, 'Unsupported step kind');
       return kind;
     };
+    let sawChoice = false;
     for (const [index, raw] of steps.entries()) {
       const path = `$.steps[${index}]`;
       const kind = stepKind(raw, path);
+      if (sawChoice && kind !== 'choice') fail(path, 'No step may follow a choice');
+      if (kind === 'choice') sawChoice = true;
       if (kind === 'line') {
         const step = object(raw, path, ['id', 'kind', 'speakerId', 'text'], ['when', 'expression']);
         const stepId = identifier(step.id, `${path}.id`);
@@ -178,13 +183,13 @@ export function validateNarrativeScene(input: unknown): NarrativeSceneValidation
         }
         continue;
       }
-      const step = object(raw, path, ['id', 'kind', 'choiceId', 'options'], ['prompt']);
-      if (index !== steps.length - 1) fail(path, 'Choice must be the final step');
+      const step = object(raw, path, ['id', 'kind', 'choiceId', 'options'], ['prompt', 'when']);
       const stepId = identifier(step.id, `${path}.id`);
       if (stepIds.has(stepId)) fail(`${path}.id`, 'Duplicate step ID');
       stepIds.add(stepId);
       identifier(step.choiceId, `${path}.choiceId`);
       if (Object.hasOwn(step, 'prompt')) text(step.prompt, `${path}.prompt`);
+      if (Object.hasOwn(step, 'when')) predicate(step.when, `${path}.when`);
       const options = entries(step.options, `${path}.options`);
       if (options.length < 2) fail(`${path}.options`, 'Expected at least two options');
       const optionIds = new Set<string>();

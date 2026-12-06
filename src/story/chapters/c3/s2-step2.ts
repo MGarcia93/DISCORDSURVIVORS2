@@ -1998,6 +1998,10 @@ const document = {
         "elseBlocks": [],
         "thenSequence": [
           "c3.s2.step2.choice.escort"
+        ],
+        "elseSequence": [
+          "c3.s2.step2.scene.depot",
+          "c3.s2.step2.choice.depot"
         ]
       },
       {
@@ -2491,9 +2495,7 @@ const document = {
     ],
     "entry": [
       "c3.s2.step2.scene.explore",
-      "c3.s2.step2.branch.messengers",
-      "c3.s2.step2.scene.depot",
-      "c3.s2.step2.choice.depot"
+      "c3.s2.step2.branch.messengers"
     ]
   } satisfies StoryDocument;
 

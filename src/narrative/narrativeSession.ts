@@ -87,6 +87,7 @@ export function createNarrativeSession(
   let selection: NarrativeSelection | null = null;
   let pendingToken = 0;
   let cursor = 0;
+  let currentChoice: NarrativeChoiceStep | null = null;
   let view: NarrativeView;
 
   function speakerLabel(speakerId: string): string {
@@ -133,11 +134,13 @@ export function createNarrativeSession(
           return { ok: true, value: { cursor: index + 1,
             view: makeView('active', lineView(step.id, variant.speakerId, variant.text, variant.expression), null) } };
         }
+        if (step.when !== undefined && !evaluate(step.when, context)) { index++; continue; }
         const options = step.options
           .filter((option) => option.when === undefined || evaluate(option.when, context))
           .map((option) => Object.freeze({ id: option.id, label: option.label }));
         if (options.length === 0) return reject('ineligible', 'Choice has no eligible option');
-        return { ok: true, value: { cursor: scene.steps.length, view: makeView('awaiting-choice', null, choiceView(step, options)) } };
+        currentChoice = step;
+        return { ok: true, value: { cursor: index + 1, view: makeView('awaiting-choice', null, choiceView(step, options)) } };
       }
       return { ok: true, value: { cursor: index, view: makeView('finished', null, null) } };
     } catch (error) {
@@ -168,16 +171,14 @@ export function createNarrativeSession(
       if (disposed) return reject('disposed', 'Narrative playback is disposed');
       if (view.phase !== 'awaiting-choice' || !view.choice) return reject('ineligible', 'No choice is offered');
       if (!view.choice.options.some((option) => option.id === optionId)) return reject('ineligible', 'Option is not offered');
-      const step = scene.steps[scene.steps.length - 1];
-      if (!step || step.kind !== 'choice') return reject('handler-failed', 'Missing choice declaration');
+      const step = currentChoice;
+      if (!step) return reject('handler-failed', 'Missing choice declaration');
       const declared = step.options.find((option) => option.id === optionId);
       if (!declared) return reject('handler-failed', 'Missing option declaration');
       const proposal: NarrativeChoiceProposal = Object.freeze({ choiceId: step.choiceId, optionId,
         ...(declared.flags === undefined ? {} : { flags: declared.flags }) });
       const token = ++pendingToken;
       const committed: NarrativeSelection = Object.freeze({ choiceId: step.choiceId, optionId });
-      const finished: NarrativeView = Object.freeze({ sceneId: scene.id, title: scene.title, phase: 'finished',
-        oneShot: scene.oneShot, cast, line: null, choice: null, selection: committed });
       return { ok: true, value: {
         proposal,
         commit() {
@@ -185,8 +186,11 @@ export function createNarrativeSession(
           if (token !== pendingToken) throw new Error('Stale prepared narrative transition');
           pendingToken++;
           selection = committed;
-          view = finished;
-          markConsumed();
+          const resolved = resolve(cursor);
+          if (!resolved.ok) throw new Error(resolved.message);
+          cursor = resolved.value.cursor;
+          view = resolved.value.view;
+          if (view.phase === 'finished') markConsumed();
         },
       } };
     },

@@ -98,3 +98,28 @@ test('c3.s2.step3 surfaces the guards choice after the kennel', async () => {
     expect(guards?.kind === 'choice' && guards.choiceId).toBe('c3.s2.step3.choice.guards');
   }
 });
+
+function contextWith(flags: Record<string, string>) {
+  return { flags, actors: {}, members: {}, inventory: {}, history: [], results: {}, consumed: [] } as const;
+}
+
+function choiceOf(session: ReturnType<typeof createNarrativeSession>) {
+  if (!session.ok) throw new Error(session.message);
+  let view = session.value.view();
+  for (let guard = 0; guard < 200 && view.phase === 'active'; guard += 1) {
+    const advanced = session.value.advance();
+    if (!advanced.ok) throw new Error(advanced.message);
+    view = advanced.value;
+  }
+  return view;
+}
+
+test('c3.s2.step2 skips the route choice that does not match the entry', async () => {
+  const scene = await storyCampaignFixture.loadScene!('c3.s2.step2.before');
+  const messengers = choiceOf(createNarrativeSession(scene, contextWith({ castillo_entrada: 'mensajeros' })));
+  expect(messengers.phase).toBe('awaiting-choice');
+  expect(messengers.choice?.choiceId).toBe('c3.s2.step2.choice.escort');
+  const depot = choiceOf(createNarrativeSession(scene, contextWith({ castillo_entrada: 'deposito' })));
+  expect(depot.phase).toBe('awaiting-choice');
+  expect(depot.choice?.choiceId).toBe('c3.s2.step2.choice.depot');
+});
