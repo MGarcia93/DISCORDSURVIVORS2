@@ -1,6 +1,3 @@
-import ambush from '../../data/maps/c1/road-ambush.json' with { type: 'json' };
-import patrol from '../../data/maps/c1/goblin-patrol.json' with { type: 'json' };
-import reinforcements from '../../data/maps/c1/cragmaw-reinforcements.json' with { type: 'json' };
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import type { BattleMap } from '../../src/content/battleMap.js';
 import { atlasPack } from '../tactical/environments.js';
@@ -26,11 +23,18 @@ interface Actor {
   readonly sheet: CharacterSheet;
 }
 
-const worlds: readonly World[] = [
-  { id: 'c1.road-ambush', map: loadBattleMap(ambush), pack: atlasPack(loadBattleMap(ambush).tileset)! },
-  { id: 'c1.goblin-patrol', map: loadBattleMap(patrol), pack: atlasPack(loadBattleMap(patrol).tileset)! },
-  { id: 'c1.cragmaw-reinforcements', map: loadBattleMap(reinforcements), pack: atlasPack(loadBattleMap(reinforcements).tileset)! },
-];
+const mapModules = import.meta.glob('../../data/maps/*/*.json', { eager: true, import: 'default' }) as
+  Readonly<Record<string, unknown>>;
+
+/** Every authored battle map; the list grows with the data folder, never with hand-written entries. */
+const worlds: readonly World[] = Object.entries(mapModules)
+  .map(([, source]) => {
+    const map = loadBattleMap(source);
+    const pack = atlasPack(map.tileset);
+    if (!pack) throw new Error(`Unknown tileset ${map.tileset} for ${map.id}`);
+    return { id: map.id, map, pack };
+  })
+  .sort((left, right) => left.id.localeCompare(right.id));
 
 const heroIds = ['negro', 'jhony', 'papasito', 'papafrita'] as const;
 const actors: readonly Actor[] = [
@@ -58,12 +62,23 @@ const scale = 0.72;
 export function mountWorld(host: HTMLElement): void {
   const controls = element('div', 'filters');
   const worldSelect = element('select');
+  worldSelect.dataset.testid = 'world';
+  const byChapter = new Map<string, HTMLOptGroupElement>();
   for (const world of worlds) {
+    const chapter = world.id.split('.')[0] ?? world.id;
+    let group = byChapter.get(chapter);
+    if (!group) {
+      group = document.createElement('optgroup');
+      group.label = `Chapter ${chapter.replace(/^\D+/, '') || chapter}`;
+      byChapter.set(chapter, group);
+      worldSelect.append(group);
+    }
     const option = element('option', undefined, world.id);
     option.value = world.id;
-    worldSelect.append(option);
+    group.append(option);
   }
   const actorSelect = element('select');
+  actorSelect.dataset.testid = 'actor';
   for (const actor of actors) {
     const option = element('option', undefined, actor.label);
     option.value = actor.id;

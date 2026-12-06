@@ -35,14 +35,22 @@ export const row = (...children: readonly (Node | string)[]): HTMLElement => {
 };
 
 export const pages = [
-  { id: 'audio', href: '/dev/audio.html', label: 'Audio', note: 'Catalog with role and ID filters.' },
-  { id: 'maps', href: '/dev/maps.html', label: 'Maps', note: 'Authored maps, ambience and their encounter.' },
-  { id: 'cinematics', href: '/dev/cinematics.html', label: 'Cinematics', note: 'Play the real scenes.' },
-  { id: 'characters', href: '/dev/characters.html', label: 'Characters', note: 'Heroes, stats and full kit.' },
+  { id: 'maps', href: '/dev/maps.html', label: 'Maps', note: 'Every authored battle map with its real tileset and actors.' },
+  { id: 'cinematics', href: '/dev/cinematics.html', label: 'Cinematics', note: 'Prologue cinematics and the authored story scenes.' },
+  { id: 'dialogues', href: '/dev/dialogues.html', label: 'Dialogues', note: 'Play any authored story dialogue scene.' },
+  { id: 'characters', href: '/dev/characters.html', label: 'Characters', note: 'Every hero and enemy with stats and full kit.' },
   { id: 'abilities', href: '/dev/abilities.html', label: 'Abilities', note: 'All abilities with their cast sound.' },
+  { id: 'audio', href: '/dev/audio.html', label: 'Audio', note: 'Catalog with role and ID filters.' },
 ] as const;
 
 export type PageId = typeof pages[number]['id'];
+
+/** Existing asset previews built from the shipped game art and audio, gathered in the hub. */
+export const extras = [
+  { href: '/portraits-preview.html', label: 'Cast portraits', note: 'Every expression of every speaker sheet.' },
+  { href: '/sprites-preview.html', label: 'Battle sprites', note: 'Every combat state of the sprite atlas.' },
+  { href: '/audio-preview.html', label: 'Audio audit', note: 'Minimal page with one player per catalog entry.' },
+] as const;
 
 /** Real links, one page each: navigation never replaces content in place. */
 export function mountNav(current: PageId | 'index'): void {

@@ -7,8 +7,9 @@ import { findAudio } from '../audio/catalog.js';
 import type { AudioRole } from '../audio/catalog.js';
 import { cinematic } from '../cinematic/play.js';
 import { mountWorld } from './world.js';
-import { element, mountNav, pages, playButton, player, row } from './shared.js';
+import { element, extras, mountNav, pages, playButton, player, row } from './shared.js';
 import type { PageId } from './shared.js';
+import { groupStoryScenes, playableStoryScenes, storySceneLabel } from './storyScenes.js';
 
 /**
  * One module per page, selected by `body[data-view]`. Every view reads the shipped
@@ -29,7 +30,7 @@ let selected: { kind: 'hero' | 'enemy'; id: string } | null = null;
 function renderIndex(): HTMLElement {
   const block = element('section');
   block.append(element('h2', undefined, 'Development pages'),
-    element('p', 'note', 'Each section is its own page and reads the real game modules.'));
+    element('p', 'note', 'Each section is its own page and reads the real game modules and data.'));
   const grid = element('div', 'grid');
   for (const page of pages) {
     const link = element('a', 'card');
@@ -37,7 +38,16 @@ function renderIndex(): HTMLElement {
     link.append(element('strong', undefined, page.label), element('span', undefined, page.note));
     grid.append(link);
   }
-  block.append(grid);
+  const assetGrid = element('div', 'grid');
+  for (const entry of extras) {
+    const link = element('a', 'card');
+    link.href = entry.href;
+    link.append(element('strong', undefined, entry.label), element('span', undefined, entry.note));
+    assetGrid.append(link);
+  }
+  block.append(grid, element('h2', undefined, 'Shipped asset previews'),
+    element('p', 'note', 'Existing pages over the real art, sprites and audio catalog.'),
+    assetGrid);
   return block;
 }
 
@@ -70,10 +80,16 @@ function renderAudio(): HTMLElement {
   return block;
 }
 
+function styledSelect(): HTMLSelectElement {
+  const select = element('select');
+  select.style.cssText = 'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit;';
+  return select;
+}
+
 function renderMaps(): HTMLElement {
   const block = element('section');
   block.append(element('h2', undefined, 'World sandbox'),
-    element('p', 'note', 'Authored map, real tileset atlas and real sprite sheets. Move with WASD or the arrow keys.'));
+    element('p', 'note', 'Every authored battle map with its real tileset atlas and real sprite sheets. Move with WASD or the arrow keys.'));
   const host = element('div');
   block.append(host);
   mountWorld(host);
@@ -82,11 +98,11 @@ function renderMaps(): HTMLElement {
 
 function renderCinematics(): HTMLElement {
   const block = element('section');
-  block.append(element('h2', undefined, 'Cinematics'),
+  block.append(element('h2', undefined, 'Prologue cinematics'),
     element('p', 'note', 'Pick an authored scene and open it on its own page, addressed by id. No need to replay the campaign.'));
   const controls = element('div', 'filters');
-  const select = element('select');
-  select.style.cssText = 'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit;';
+  const select = styledSelect();
+  select.dataset.testid = 'scene';
   for (const entry of cinematic.scenes) {
     const option = element('option', undefined, entry.label);
     option.value = entry.id;
@@ -99,6 +115,42 @@ function renderCinematics(): HTMLElement {
   const count = element('span', 'note', `${cinematic.scenes.length} scenes available — open the list to pick another`);
   controls.append(element('span', 'note', 'Scene'), select, open);
   block.append(controls, count);
+
+  block.append(element('h2', undefined, 'Story dialogues'),
+    element('p', 'note', 'Every authored story scene the campaign declares, ready to play on its own page.'));
+  const storyControls = element('div', 'filters');
+  const storySelect = styledSelect();
+  storySelect.dataset.testid = 'story-scene';
+  const loading = element('option', undefined, 'Loading authored scenes…');
+  loading.value = '';
+  storySelect.append(loading);
+  const storyOpen = element('a', 'button', '▶ Play dialogue');
+  storyOpen.setAttribute('aria-disabled', 'true');
+  const storyCount = element('span', 'note', 'Indexing the authored scenes…');
+  const syncStory = (): void => {
+    if (!storySelect.value) { storyOpen.setAttribute('aria-disabled', 'true'); return; }
+    storyOpen.href = `/dev/dialogues.html?scene=${encodeURIComponent(storySelect.value)}`;
+    storyOpen.removeAttribute('aria-disabled');
+  };
+  storySelect.addEventListener('change', syncStory);
+  storyControls.append(element('span', 'note', 'Scene'), storySelect, storyOpen);
+  block.append(storyControls, storyCount);
+  void playableStoryScenes().then((entries) => {
+    if (!storySelect.isConnected) return;
+    storySelect.replaceChildren();
+    for (const group of groupStoryScenes(entries)) {
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = group.label;
+      for (const scene of group.scenes) {
+        const option = element('option', undefined, storySceneLabel(scene));
+        option.value = scene.id;
+        optgroup.append(option);
+      }
+      storySelect.append(optgroup);
+    }
+    storyCount.textContent = `${entries.length} authored scenes with presentation — open the list to pick another`;
+    syncStory();
+  });
   return block;
 }
 
