@@ -23,6 +23,8 @@ import villageTerrain from '../assets/tilesets/village/village_terrain.json' wit
 import villagePropsImage from '../assets/tilesets/village/village_props.png';
 import villageProps from '../assets/tilesets/village/village_props.json' with { type: 'json' };
 import type { AtlasData, TilesetPack } from './tileset.js';
+import architectureImage from '../assets/tilesets/architecture/ds2_architecture.png';
+import architecture from '../assets/tilesets/architecture/ds2_architecture.json' with { type: 'json' };
 
 interface PackSource {
   readonly id: string;
@@ -93,4 +95,9 @@ export const ATLAS_PACKS: Readonly<Record<string, TilesetPack>> = Object.freeze(
 /** Unknown ids stay unresolved so the legacy procedural board is never replaced silently. */
 export function atlasPack(id: string | null): TilesetPack | undefined {
   return id ? ATLAS_PACKS[id] : undefined;
+}
+
+/** Opt in per authored map; legacy fixtures keep their exact original pack shape. */
+export function withArchitecture(pack: TilesetPack): TilesetPack {
+  return { ...pack, architectureImage, architecture };
 }

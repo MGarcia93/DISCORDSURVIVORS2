@@ -41,6 +41,26 @@ Define a `TilesetPack` in `environments.ts` with image imports, unchanged JSON a
 
 The forest campaign development fixture (`app-tactical`) uses the same pack. Story campaign layouts, combat logic, sprites and animations are unchanged. The isolated forest scene reuses the existing demo combatants and provisional names; it is not a new canonical encounter.
 
+## Shared architecture
+
+All six environments support the optional `architecture` atlas channel, using the
+unchanged supplied `ds2_architecture.png/json`. It contains castle, cave, village,
+dungeon, ruins and mine structures. This is an additional prop image, not a seventh
+ground-material pack. Ordinary props and existing acceptance boards are unchanged.
+
+Story maps opt in automatically when an explicit prop uses `atlas: "architecture"`;
+other callers can wrap their pack with `withArchitecture`. Original packs remain
+unchanged, including their serialized shape. Use an exact architecture frame name.
+The tactical screen and world sandbox resolve that channel explicitly; missing
+architecture never falls back to an ordinary prop. The screen loads it only when
+used, reports failure independently of terrain loading, and includes its authored
+anchor and full frame in camera bounds. Both views depth-sort architecture with
+actors. Optional visual footprint offsets must match the authored placement.
+
+Architecture collision, line of sight and traversable ramps belong to the map,
+not its image metadata. Preserve the source descriptors; do not convert their
+approximate footprint hints into implicit combat obstacles.
+
 ## Verify
 
 `npx vitest run tests/tileset.test.ts tests/forestDemo.test.ts` checks layout decisions and fixture/domain invariants. `npx playwright test tests/browser/tileset.e2e.ts --reporter=line` exercises loaded and failed textures, movement, elevations, prop ordering, and desktop/narrow screenshots. Screenshots are written to Playwright's external output directory, not into source assets.

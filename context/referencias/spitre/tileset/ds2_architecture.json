@@ -1,0 +1,2697 @@
+{
+  "frames": {
+    "castle_curtain_wall_x": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 72,
+        "y": 124,
+        "w": 368,
+        "h": 340
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 1
+      },
+      "cover": "full",
+      "axisHint": "x",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "castle_curtain_wall_y": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 80,
+        "y": 124,
+        "w": 352,
+        "h": 340
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 1,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": "y",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "castle_square_tower": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 111,
+        "y": 114,
+        "w": 290,
+        "h": 350
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 2,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "castle_round_tower": {
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 119,
+        "y": 120,
+        "w": 274,
+        "h": 344
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 2,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "castle_gatehouse_open": {
+      "frame": {
+        "x": 2048,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 37,
+        "y": 98,
+        "w": 438,
+        "h": 366
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 2
+      },
+      "cover": "none",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "castle_gatehouse_closed": {
+      "frame": {
+        "x": 2560,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 37,
+        "y": 98,
+        "w": 438,
+        "h": 366
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "forest_cave_cliff_x": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 49,
+        "y": 126,
+        "w": 414,
+        "h": 338
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": "x",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "forest_cave_cliff_y": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 62,
+        "y": 116,
+        "w": 388,
+        "h": 348
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 2,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": "y",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "forest_cave_cliff_mass": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 51,
+        "y": 164,
+        "w": 410,
+        "h": 300
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "forest_cave_cave_mouth": {
+      "frame": {
+        "x": 1536,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 142,
+        "w": 480,
+        "h": 322
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 3
+      },
+      "cover": "none",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "forest_cave_natural_arch": {
+      "frame": {
+        "x": 2048,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 186,
+        "w": 480,
+        "h": 278
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 2
+      },
+      "cover": "none",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "forest_cave_mountain_mass": {
+      "frame": {
+        "x": 2560,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 19,
+        "y": 144,
+        "w": 474,
+        "h": 320
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "village_house_front": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 31,
+        "y": 122,
+        "w": 450,
+        "h": 342
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "village_house_side": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 70,
+        "y": 138,
+        "w": 372,
+        "h": 326
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "village_roof_module": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 22,
+        "y": 216,
+        "w": 468,
+        "h": 248
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 3
+      },
+      "cover": "none",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "village_tavern_large": {
+      "frame": {
+        "x": 1536,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 26,
+        "y": 120,
+        "w": 460,
+        "h": 344
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "village_stone_house": {
+      "frame": {
+        "x": 2048,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 37,
+        "y": 130,
+        "w": 438,
+        "h": 334
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "village_barn_large": {
+      "frame": {
+        "x": 2560,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 162,
+        "w": 480,
+        "h": 302
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "dungeon_wall_x": {
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 64,
+        "y": 116,
+        "w": 384,
+        "h": 348
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 1
+      },
+      "cover": "full",
+      "axisHint": "x",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "dungeon_wall_y": {
+      "frame": {
+        "x": 512,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 79,
+        "y": 132,
+        "w": 354,
+        "h": 332
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 1,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": "y",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "dungeon_wall_corner": {
+      "frame": {
+        "x": 1024,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 96,
+        "y": 150,
+        "w": 320,
+        "h": 314
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 2,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "dungeon_arch_wall": {
+      "frame": {
+        "x": 1536,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 34,
+        "y": 136,
+        "w": 444,
+        "h": 328
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 1
+      },
+      "cover": "none",
+      "axisHint": "x",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "dungeon_prison_wall": {
+      "frame": {
+        "x": 2048,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 36,
+        "y": 160,
+        "w": 440,
+        "h": 304
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 1
+      },
+      "cover": "full",
+      "axisHint": "x",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "dungeon_stone_staircase": {
+      "frame": {
+        "x": 2560,
+        "y": 1536,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 37,
+        "y": 124,
+        "w": 438,
+        "h": 340
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 2,
+        "h": 3
+      },
+      "cover": "none",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "ruins_broken_wall_x": {
+      "frame": {
+        "x": 0,
+        "y": 2048,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 47,
+        "y": 152,
+        "w": 418,
+        "h": 312
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 1
+      },
+      "cover": "full",
+      "axisHint": "x",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "ruins_broken_wall_y": {
+      "frame": {
+        "x": 512,
+        "y": 2048,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 33,
+        "y": 156,
+        "w": 446,
+        "h": 308
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 1,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": "y",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "ruins_ruined_tower": {
+      "frame": {
+        "x": 1024,
+        "y": 2048,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 38,
+        "y": 134,
+        "w": 436,
+        "h": 330
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "ruins_ruined_facade": {
+      "frame": {
+        "x": 1536,
+        "y": 2048,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 23,
+        "y": 162,
+        "w": 466,
+        "h": 302
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "ruins_ivy_arch": {
+      "frame": {
+        "x": 2048,
+        "y": 2048,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 25,
+        "y": 164,
+        "w": 462,
+        "h": 300
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 1
+      },
+      "cover": "none",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "ruins_collapsed_columns": {
+      "frame": {
+        "x": 2560,
+        "y": 2048,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 159,
+        "w": 480,
+        "h": 305
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "mine_retaining_wall_x": {
+      "frame": {
+        "x": 0,
+        "y": 2560,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 43,
+        "y": 124,
+        "w": 426,
+        "h": 340
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "footprintSize": {
+        "w": 3,
+        "h": 1
+      },
+      "cover": "full",
+      "axisHint": "x",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "mine_retaining_wall_y": {
+      "frame": {
+        "x": 512,
+        "y": 2560,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 53,
+        "y": 142,
+        "w": 406,
+        "h": 322
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 1,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": "y",
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "mine_mine_portal": {
+      "frame": {
+        "x": 1024,
+        "y": 2560,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 139,
+        "w": 480,
+        "h": 325
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 3
+      },
+      "cover": "none",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "mine_trestle_bridge": {
+      "frame": {
+        "x": 1536,
+        "y": 2560,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 149,
+        "w": 480,
+        "h": 315
+      },
+      "category": "architecture",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 2
+      },
+      "cover": "none",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "mine_rune_pillar": {
+      "frame": {
+        "x": 2048,
+        "y": 2560,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 118,
+        "y": 116,
+        "w": 276,
+        "h": 348
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "footprintSize": {
+        "w": 2,
+        "h": 2
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    },
+    "mine_spell_forge_large": {
+      "frame": {
+        "x": 2560,
+        "y": 2560,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchor": {
+        "x": 256,
+        "y": 464
+      },
+      "contentBounds": {
+        "x": 16,
+        "y": 125,
+        "w": 480,
+        "h": 339
+      },
+      "category": "architecture",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "footprintSize": {
+        "w": 4,
+        "h": 3
+      },
+      "cover": "full",
+      "axisHint": null,
+      "requiresMapCollision": true,
+      "anchorConvention": "frontmost ground contact, approximate",
+      "footprintConvention": "suggested offsets; align origin and verify in map"
+    }
+  },
+  "meta": {
+    "image": "ds2_architecture.png",
+    "size": {
+      "w": 3072,
+      "h": 3072
+    },
+    "scale": "1",
+    "tileWidth": 128,
+    "tileHeight": 64,
+    "heightStep": 32,
+    "cellWidth": 512,
+    "cellHeight": 512
+  }
+}

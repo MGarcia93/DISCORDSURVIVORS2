@@ -38,6 +38,9 @@ export interface TilesetPack {
   readonly terrain: AtlasData;
   readonly propsImage: string;
   readonly props: AtlasData;
+  /** Optional shared architecture channel; ordinary props keep their original atlas. */
+  readonly architectureImage?: string;
+  readonly architecture?: AtlasData;
   readonly tileWidth: number;
   readonly tileHeight: number;
   readonly elevationStep: number;
@@ -49,6 +52,15 @@ export interface TilesetPack {
 export interface BoardAppearance {
   readonly pack: TilesetPack;
   readonly materials?: readonly { readonly cell: Cell; readonly material: string; readonly frame?: string }[];
+}
+
+/** Resolve only the requested channel; unknown architecture never becomes ordinary scenery. */
+export function resolveAtlasProp(pack: TilesetPack, sprite: string, atlas: 'props' | 'architecture' = 'props'):
+  { readonly image: string; readonly frame: AtlasFrame } | undefined {
+  const data = atlas === 'architecture' ? pack.architecture : pack.props;
+  const image = atlas === 'architecture' ? pack.architectureImage : pack.propsImage;
+  const frame = data?.frames[sprite];
+  return frame && image ? { image, frame } : undefined;
 }
 
 /** Descriptors are data, never executable configuration or combat rules. */

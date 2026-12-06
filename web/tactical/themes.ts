@@ -29,6 +29,7 @@ export interface BoardProp {
   readonly cell: { x: number; y: number };
   readonly kind: BoardPropKind;
   readonly sprite?: string;
+  readonly atlas?: 'props' | 'architecture';
   readonly layer?: 'ground' | 'standing';
   /** Presentation footprint only; never used for collisions or pathfinding. */
   readonly footprint?: readonly { readonly x: number; readonly y: number }[];

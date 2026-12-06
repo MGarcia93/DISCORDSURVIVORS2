@@ -1,7 +1,7 @@
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import type { BattleMap } from '../../src/content/battleMap.js';
-import { atlasPack } from '../tactical/environments.js';
-import { planSurface, planWalls } from '../tactical/tileset.js';
+import { atlasPack, withArchitecture } from '../tactical/environments.js';
+import { planSurface, planWalls, resolveAtlasProp } from '../tactical/tileset.js';
 import { projectCell, drawAtlasFrame, paintTerrainCell } from '../tactical/boardPainter.js';
 import type { IsoCamera } from '../tactical/boardPainter.js';
 import type { AtlasFrame, TerrainCell } from '../tactical/tileset.js';
@@ -10,6 +10,7 @@ import { characterSheet } from '../characterSheets.js';
 import { enemySheet } from '../enemySheets.js';
 import type { CharacterSheet } from '../characterSheets.js';
 import { element } from './shared.js';
+import { worldFraming } from './worldFraming.js';
 
 /**
  * World sandbox: draws an authored battle map with the real tileset atlas and lets one
@@ -30,8 +31,9 @@ const mapModules = import.meta.glob('../../data/maps/*/*.json', { eager: true, i
 const worlds: readonly World[] = Object.entries(mapModules)
   .map(([, source]) => {
     const map = loadBattleMap(source);
-    const pack = atlasPack(map.tileset);
-    if (!pack) throw new Error(`Unknown tileset ${map.tileset} for ${map.id}`);
+    const environment = atlasPack(map.tileset);
+    if (!environment) throw new Error(`Unknown tileset ${map.tileset} for ${map.id}`);
+    const pack = map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
     return { id: map.id, map, pack };
   })
   .sort((left, right) => left.id.localeCompare(right.id));
@@ -124,10 +126,13 @@ export function mountWorld(host: HTMLElement): void {
   };
 
   /** Size the canvas to the whole board; the browser scales it down to the card. */
+  let originX = 0, originY = 140;
   const fit = (world: World): void => {
-    const span = world.map.terrain.width + world.map.terrain.height;
-    canvas.width = Math.round(span * (TILE_W / 2) + 200);
-    canvas.height = Math.round(span * (TILE_H / 2) + 280);
+    const framing = worldFraming(world.map, world.pack);
+    canvas.width = framing.width;
+    canvas.height = framing.height;
+    originX = framing.originX;
+    originY = framing.originY;
   };
 
   /** Start near the middle of the board, on the closest walkable cell. */
@@ -169,7 +174,7 @@ export function mountWorld(host: HTMLElement): void {
     const world = state.world;
     context.clearRect(0, 0, canvas.width, canvas.height);
     const camera: IsoCamera = {
-      originX: canvas.width / 2, originY: 140, viewWidth: canvas.width, viewHeight: canvas.height,
+      originX, originY, viewWidth: canvas.width, viewHeight: canvas.height,
       tileWidth: TILE_W, tileHeight: TILE_H, elevationStep: world.pack.elevationStep, zoom: 1,
     };
     const project = (x: number, y: number, elevation: number): { x: number; y: number } =>
@@ -182,7 +187,6 @@ export function mountWorld(host: HTMLElement): void {
         ?? world.pack.defaultMaterial,
     }));
     const terrainImage = imageOf(world.pack.terrainImage);
-    const propsImage = imageOf(world.pack.propsImage);
     const drawAtlas = (image: HTMLImageElement, frame: AtlasFrame | undefined, point: { x: number; y: number }): void => {
       if (frame) drawAtlasFrame(context, image, frame, point, 1);
     };
@@ -194,11 +198,35 @@ export function mountWorld(host: HTMLElement): void {
         plan: { surface: planSurface(world.pack.terrain, tile, cells),
           walls: planWalls(world.pack.terrain, tile, cells, world.pack.elevationStep) } });
     }
-    for (const prop of [...world.map.props].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y))) {
+    const drawProp = (prop: BattleMap['props'][number]): void => {
       const tile = cells.find((entry) => entry.cell.x === prop.cell.x && entry.cell.y === prop.cell.y);
-      drawAtlas(propsImage, world.pack.props.frames[prop.sprite],
+      const resolved = resolveAtlasProp(world.pack, prop.sprite, prop.atlas);
+      if (!resolved) return;
+      drawAtlas(imageOf(resolved.image), resolved.frame,
         project(prop.cell.x, prop.cell.y, tile?.elevation ?? 0));
+    };
+    if (world.map.props.some((prop) => prop.atlas === 'architecture')) {
+      const elevationAt = (x: number, y: number): number =>
+        cells.find((tile) => tile.cell.x === x && tile.cell.y === y)?.elevation ?? 0;
+      const items = world.map.props.map((prop) => ({
+        depth: prop.cell.x + prop.cell.y + Math.max(0, ...(prop.footprint ?? []).map((cell) => cell.x + cell.y)),
+        order: prop.layer === 'ground' ? 0 : 1, draw: () => drawProp(prop),
+      }));
+      const addActor = (sheet: CharacterSheet, x: number, y: number, moving: boolean, offset = 0): void => {
+        items.push({ depth: x + y, order: 2, draw: () => {
+          const point = project(x, y, elevationAt(x, y));
+          drawFrame(sheet, moving ? 'walk' : 'idle', state.frame + offset, point.x, point.y);
+        } });
+      };
+      addActor(state.actor.sheet, state.cell.x, state.cell.y, state.moving);
+      if (state.cast) actors.slice(0, 6).forEach((actor, index) => {
+        const x = 3 + index, y = world.map.terrain.height - 4;
+        if (!blocked(world, x, y)) addActor(actor.sheet, x, y, false, index);
+      });
+      items.sort((a, b) => a.depth - b.depth || a.order - b.order).forEach((item) => item.draw());
+      return;
     }
+    for (const prop of [...world.map.props].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y))) drawProp(prop);
 
     const actorPoint = project(state.cell.x, state.cell.y, 1);
     drawFrame(state.actor.sheet, state.moving ? 'walk' : 'idle', state.frame, actorPoint.x, actorPoint.y);
@@ -230,6 +258,10 @@ export function mountWorld(host: HTMLElement): void {
     if (state.moving) return;
     const target = { x: state.cell.x + dx, y: state.cell.y + dy };
     if (blocked(state.world, target.x, target.y)) return;
+    const tiles = state.world.map.terrain.tiles;
+    const height = (cell: { x: number; y: number }): number =>
+      tiles.find((tile) => tile.cell.x === cell.x && tile.cell.y === cell.y)?.elevation ?? 0;
+    if (Math.abs(height(target) - height(state.cell)) > 1) return;
     state.from = { ...state.cell };
     state.cell = target;
     state.moving = true;

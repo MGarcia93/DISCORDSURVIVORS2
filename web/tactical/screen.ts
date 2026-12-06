@@ -28,7 +28,7 @@ import { facingToward } from './facing.js';
 import { portraitSource } from '../portraits.js';
 import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
 import './screen.css';
-import { planSurface, planWalls, tileHash, validateAtlas } from './tileset.js';
+import { planSurface, planWalls, resolveAtlasProp, tileHash, validateAtlas } from './tileset.js';
 import type { AtlasFrame, BoardAppearance, TerrainCell } from './tileset.js';
 import { projectCell, cellDiamond, drawAtlasFrame, paintTerrainCell } from './boardPainter.js';
 import type { IsoCamera } from './boardPainter.js';
@@ -307,6 +307,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const pack = options.appearance?.pack;
   const terrainImage = pack ? new Image() : null;
   const propsImage = pack ? new Image() : null;
+  const architectureImage = pack?.architecture && pack.architectureImage &&
+    options.props?.some((prop) => prop.atlas === 'architecture') ? new Image() : null;
+  let architectureReady = false;
   let atlasReady = false;
   if (pack && terrainImage && propsImage) {
     root.dataset.environment = pack.id;
@@ -317,6 +320,20 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       image.onerror = () => reject();
       image.src = url;
     });
+    if (architectureImage && pack.architecture && pack.architectureImage) {
+      root.dataset.architecture = 'loading';
+      void (validateAtlas(pack.architecture).length ? Promise.reject() :
+        load(architectureImage, pack.architectureImage, pack.architecture.meta.size.w, pack.architecture.meta.size.h))
+        .then(() => {
+          if (disposed) return;
+          architectureReady = true;
+          root.dataset.architecture = 'ready';
+        }).catch(() => {
+          if (disposed) return;
+          root.dataset.architecture = 'failed';
+          setMessage('Architecture assets could not be loaded. Reload to retry.');
+        });
+    }
     void (errors.length ? Promise.reject() : Promise.all([
       load(terrainImage, pack.terrainImage, pack.terrain.meta.size.w, pack.terrain.meta.size.h),
       load(propsImage, pack.propsImage, pack.props.meta.size.w, pack.props.meta.size.h),
@@ -366,11 +383,17 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const scale = TILE_W / pack.tileWidth;
     for (const prop of options.props ?? []) {
       const point = centre(prop.cell, tileAt(board, prop.cell)?.elevation ?? 0);
-      const sprite = pack.props.frames[prop.sprite ?? pack.propAliases[prop.kind] ?? ''];
+      const sprite = resolveAtlasProp(pack, prop.sprite ?? pack.propAliases[prop.kind] ?? '', prop.atlas)?.frame;
       const width = (sprite?.frame.w ?? pack.tileWidth) * scale;
       const anchorY = (sprite?.anchor?.y ?? pack.tileHeight) * scale;
-      include(point.x - width / 2, point.y - anchorY);
-      include(point.x + width / 2, point.y);
+      if (prop.atlas === 'architecture' && sprite) {
+        const anchorX = (sprite.anchor?.x ?? sprite.frame.w / 2) * scale;
+        include(point.x - anchorX, point.y - anchorY);
+        include(point.x - anchorX + width, point.y - anchorY + sprite.frame.h * scale);
+      } else {
+        include(point.x - width / 2, point.y - anchorY);
+        include(point.x + width / 2, point.y);
+      }
     }
     if (!Number.isFinite(minX)) return { camera: CAMERA_COVER, panX: 0, panY: 0 };
     const margin = 16;
@@ -1536,9 +1559,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const point = project(prop.cell);
     const spriteName = prop.sprite ?? pack?.propAliases[prop.kind];
     if (pack && spriteName) {
-      const sprite = pack.props.frames[spriteName];
-      if (atlasReady && propsImage && sprite) {
-        drawAtlas(propsImage, sprite, point);
+      const resolved = resolveAtlasProp(pack, spriteName, prop.atlas);
+      const image = prop.atlas === 'architecture' ? architectureImage : propsImage;
+      const ready = prop.atlas === 'architecture' ? architectureReady : atlasReady;
+      if (ready && image && resolved) {
+        drawAtlas(image, resolved.frame, point);
       }
       return;
     }

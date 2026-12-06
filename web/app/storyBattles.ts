@@ -32,9 +32,10 @@ import enemies from '../../data/combat/enemies.json' with { type: 'json' };
 import { mergeCombatContent } from '../../src/content/combatFiles.js';
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import { DEFAULT_TACTICAL_AI_PROFILE } from '../../src/combat/planEnemyTurn.js';
-import { atlasPack } from '../tactical/environments.js';
+import { atlasPack, withArchitecture } from '../tactical/environments.js';
 import { catalogIds } from '../audio/catalog.js';
 import { audioCatalog } from '../audio/catalogData.js';
+import { resolveAtlasProp } from '../tactical/tileset.js';
 import type { AppFixture } from './fixtureTypes.js';
 import { CHEST_DIFFICULTY, POTION_HEALING, STARTING_POTIONS, STORY_CHESTS } from './storyLoot.js';
 
@@ -52,14 +53,17 @@ export const storyBattleContent = mergeCombatContent(
 export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>> = Object.fromEntries(encounters.map((encounter) => {
   const map = maps.find((entry) => entry.id === encounter.mapId);
   if (!map) throw new Error(`Unknown story map: ${encounter.mapId}`);
-  const pack = atlasPack(map.tileset);
-  if (!pack) throw new Error(`Unknown story tileset: ${map.tileset}`);
+  const environment = atlasPack(map.tileset);
+  if (!environment) throw new Error(`Unknown story tileset: ${map.tileset}`);
+  const pack = map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
   for (const tile of map.materials) {
     if (!Object.values(pack.terrain.frames).some((frame) => frame.type === 'ground' && frame.terrain === tile.material)) {
       throw new Error(`Unknown material in story map ${map.id}: ${tile.material}`);
     }
   }
-  for (const prop of map.props) if (!pack.props.frames[prop.sprite]) throw new Error(`Unknown story prop: ${prop.sprite}`);
+  for (const prop of map.props) if (!resolveAtlasProp(pack, prop.sprite, prop.atlas)) {
+    throw new Error(`Unknown story prop: ${prop.sprite}`);
+  }
   const chest = STORY_CHESTS[map.id];
   const alarmEvent = encounter.id === 'c1-s2-patrol' ? 'cragmaw-alarm'
     : encounter.id === 'c3-s1-alert' ? 'puesto-cragmaw-alarm' : null;

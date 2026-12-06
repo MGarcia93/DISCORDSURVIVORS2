@@ -35,6 +35,43 @@ test('loads the configured forest atlases without replacing tactical controls', 
   await expect(page.locator('#turn')).toHaveText('Arquera · move 4/5 · action ready');
 });
 
+test('draws opt-in architecture with its own atlas and preserves depth ordering', async ({ page }, info) => {
+  await page.goto('/tactical-battle.html?scene=forest');
+  await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
+  await page.evaluate(async ({ projectRoot }) => {
+    const load = (path: string) => import(/* @vite-ignore */ path);
+    const [screens, environments, forest, presentation, demo] = await Promise.all([
+      load('/tactical/screen.ts'), load('/tactical/environments.ts'),
+      load('/tactical/forestDemo.ts'), load(`/@fs${projectRoot}/src/presentation/tacticalBattleSession.ts`),
+      load(`/@fs${projectRoot}/src/tactical/demo.ts`),
+    ]);
+    const session = forest.createForestDemoSession();
+    if (!session.ok) throw new Error('Missing test session');
+    const initial = presentation.openTacticalBattle(session.value, demo.DEMO_AI_PROFILE).view;
+    const host = document.getElementById('tactical-root')!;
+    host.replaceChildren();
+    screens.createTacticalBattleScreen({ host, initial, theme: 'forest',
+      appearance: { ...forest.FOREST_DEMO_APPEARANCE,
+        pack: environments.withArchitecture(environments.FOREST_PACK) },
+      props: [{ cell: { x: 2, y: 2 }, kind: 'decoration', atlas: 'architecture',
+        sprite: 'castle_gatehouse_open', footprint: [{ x: -1, y: -1 }, { x: 0, y: 0 }] }],
+      submit: () => ({ ok: false, error: { code: 'test-only', message: 'Rendering test' } }),
+    });
+  }, { projectRoot: process.cwd() });
+  await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
+  await expect(page.locator('.tactical-screen')).toHaveAttribute('data-architecture', 'ready');
+  await expect.poll(() => page.evaluate(() => (window as any).__atlasDraws
+    .filter((draw: any) => draw.src.includes('ds2_architecture.png')).length)).toBe(1);
+  const draws = await page.evaluate(() => (window as any).__atlasDraws
+    .filter((draw: any) => draw.src.includes('ds2_architecture.png')));
+  expect(draws[0].rect.slice(0, 4)).toEqual([2048, 0, 512, 512]);
+  expect(draws[0].smooth).toBe(false);
+  const order = await page.evaluate(() => (window as any).__tacticalDrawOrder());
+  expect(order.find((entry: any) => entry.label === 'prop:2,2').depth).toBe(4);
+  expect(order.every((entry: any, index: number) => index === 0 || entry.depth >= order[index - 1].depth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('architecture-desktop.png') });
+});
+
 test('outlines the exposed front faces without replacing the tile grid', async ({ page }) => {
   await page.addInitScript(() => {
     const store = window as any;

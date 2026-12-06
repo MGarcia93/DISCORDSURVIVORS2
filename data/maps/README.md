@@ -10,6 +10,34 @@ Each scenario has its own JSON file. The playable C1/S1 fights use `c1/road-ambu
 4. Register new map files in `web/app/storyBattles.ts`. It validates map symbols and atlas materials/props before composition. The campaign references encounter IDs in `src/integration/firstStage.ts`.
 5. Run `npm test -- tests/storyBattleMaps.test.ts tests/firstStage.test.ts` and `npm run typecheck:web`.
 
+## Architecture and independently placed props
+
+Schema version 1 also accepts an optional `props` array. Existing legend props keep
+their original shape and are placed before explicit props. For example:
+
+```json
+{
+  "cell": { "x": 5, "y": 4 },
+  "sprite": "castle_gatehouse_open",
+  "atlas": "architecture",
+  "footprint": [{ "x": -1, "y": 0 }, { "x": 0, "y": 0 }]
+}
+```
+
+`atlas` defaults to `props`; `architecture` selects the shared supplied architecture
+image. `layer` can be `ground` or `standing` (default). Footprints are optional,
+unique integer offsets relative to the anchor, within the board, for visual depth
+ordering only. Author the offsets for the actual placement: the atlas's suggested
+footprints are approximate, not automatic collision or alignment rules.
+
+Every wall, house, ramp or bridge still needs explicit terrain heights, movement
+blocking and sight blocking in `legend`. A staircase image alone does not permit
+climbing. Use reachable step-by-step heights for the intended units. Multiple props
+may share an anchor cell; maps still own no actors or deployment positions.
+
+Check decoder, asset and legacy compatibility with
+`npx vitest run tests/architectureProps.test.ts tests/storyBattleMaps.test.ts tests/tilesetPacks.test.ts`.
+
 ## Ownership
 
 | Data | Location |
