@@ -1,4 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const authoredMaps = readdirSync('data/maps', { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .flatMap((entry) => readdirSync(join('data/maps', entry.name))
+    .filter((file) => file.endsWith('.json')));
 
 test('every development page is its own route and reads the real data', async ({ page }) => {
   const errors: string[] = [];
@@ -6,7 +13,7 @@ test('every development page is its own route and reads the real data', async ({
 
   await page.goto('/dev/');
   await expect(page.getByRole('heading', { name: 'Dev · Hub' })).toBeVisible();
-  await expect(page.locator('a.card')).toHaveCount(9);
+  await expect(page.locator('a.card')).toHaveCount(10);
   await expect(page.getByRole('link', { name: 'Dialogues', exact: true })).toBeVisible();
   await expect(page.locator('a.card', { hasText: 'Cast portraits' })).toBeVisible();
 
@@ -21,7 +28,7 @@ test('every development page is its own route and reads the real data', async ({
 
   await page.goto('/dev/maps.html');
   await expect(page.locator('canvas')).toBeVisible();
-  await expect(page.locator('select[data-testid="world"] option')).toHaveCount(22);
+  await expect(page.locator('select[data-testid="world"] option')).toHaveCount(authoredMaps.length);
   await expect(page.locator('select[data-testid="actor"] option')).toHaveCount(7);
   await page.locator('select[data-testid="world"]').selectOption('c4.mine-forge');
   await page.keyboard.press('ArrowRight');
@@ -101,5 +108,26 @@ test('an authored story choice opens its follow-up scene', async ({ page }) => {
 
   await expect(page.locator('[data-testid="dialogue-status"]')).toContainText(`· ${optionId!}`);
   await expect(page.locator('[data-testid="dialogue-line"]')).not.toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('the battle bark browser lists and plays authored trigger lines', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+
+  await page.goto('/dev/barks.html');
+  await expect(page.getByRole('heading', { name: 'Dev · Battle barks' })).toBeVisible();
+  await expect(page.locator('.bark-card').first()).toBeVisible({ timeout: 15000 });
+
+  const search = page.locator('input[type="search"]');
+  await search.fill('solago-miss');
+  await expect(page.locator('.bark-card')).toHaveCount(1);
+  await expect(page.locator('.bark-card')).toContainText('¿Por qué no le pegué?');
+
+  await page.locator('.bark-card button').click();
+  await expect(page.locator('[data-testid="dialogue-scene"]')).toBeVisible();
+  await expect(page.locator('[data-testid="dialogue-line"]')).toContainText('¿Por qué no le pegué?');
+  await page.locator('[data-testid="dialogue-continue"]').click();
+  await expect(page.locator('[data-testid="dialogue-line"]')).toContainText('murganeo');
   expect(errors).toEqual([]);
 });

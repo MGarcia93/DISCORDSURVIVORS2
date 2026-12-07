@@ -45,3 +45,9 @@ th { font-weight: 600; opacity: 0.7; text-transform: uppercase; letter-spacing: 
   border-radius: 6px; overflow: auto; }
 .dialogue-dev-host { max-width: 1040px; margin: 6px 0 24px; }
 .dialogue-dev-host .dialogue-scene { font-family: Georgia, 'Times New Roman', serif; }
+.bark-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.bark-card { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #191426; }
+.bark-card h4 { margin: 0; font-size: 0.82rem; color: var(--gold); word-break: break-word; }
+.bark-lines { margin: 0; padding-left: 18px; font-size: 0.78rem; opacity: 0.85; }
+.bark-lines li { margin: 2px 0; }
+.bark-card button { width: fit-content; }

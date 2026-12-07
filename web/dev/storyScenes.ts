@@ -16,6 +16,7 @@ import type { StoryContext } from '../../src/story/storyTypes.js';
  * campaign uses, so a scene listed here is exactly an authored scene the game can play.
  */
 const catalog = createStoryCatalog({ ...c1, ...c2, ...c3, ...c4, ...global });
+export { catalog as storyCatalog };
 const graph = buildStoryCampaign();
 const loadStageScene = createStageSceneLoader(catalog, [...graph.references.scenes]);
 const loadOutcome = createChoiceOutcomeLoader(catalog);

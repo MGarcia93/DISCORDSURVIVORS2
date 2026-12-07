@@ -38,6 +38,7 @@ export const pages = [
   { id: 'maps', href: '/dev/maps.html', label: 'Maps', note: 'Every authored battle map with its real tileset and actors.' },
   { id: 'cinematics', href: '/dev/cinematics.html', label: 'Cinematics', note: 'Prologue cinematics and the authored story scenes.' },
   { id: 'dialogues', href: '/dev/dialogues.html', label: 'Dialogues', note: 'Play any authored story dialogue scene.' },
+  { id: 'barks', href: '/dev/barks.html', label: 'Battle barks', note: 'Every authored combat trigger line, grouped by step.' },
   { id: 'characters', href: '/dev/characters.html', label: 'Characters', note: 'Every hero and enemy with stats and full kit.' },
   { id: 'abilities', href: '/dev/abilities.html', label: 'Abilities', note: 'All abilities with their cast sound.' },
   { id: 'audio', href: '/dev/audio.html', label: 'Audio', note: 'Catalog with role and ID filters.' },

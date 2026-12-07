@@ -12,7 +12,7 @@ Verificación: `npm run test:browser -- tests/browser/productMenu.e2e.ts`.
 
 ## Herramientas de desarrollo
 
-`/dev/` reúne todo el contenido real del juego para inspeccionarlo sin jugar la campaña: todos los mapas autorados en el sandbox de mundo, las cinemáticas del prólogo, cualquier escena de diálogo de la historia, todos los héroes y enemigos con su kit, las 82 habilidades con su sonido y el catálogo de audio. Los enlaces finales abren las vistas existentes de retratos, sprites y audio. Nada de lo que muestra dev inventa contenido: lee los mismos módulos y datos que el juego. `/dev/audio.html` filtra por rol y `/audio-preview.html` sigue siendo la página mínima de audio.
+`/dev/` reúne todo el contenido real del juego para inspeccionarlo sin jugar la campaña: todos los mapas autorados en el sandbox de mundo, las cinemáticas del prólogo, cualquier escena de diálogo de la historia, las barks de combate, todos los héroes y enemigos con su kit, las 82 habilidades con su sonido y el catálogo de audio. Los enlaces finales abren las vistas existentes de retratos, sprites y audio. Nada de lo que muestra dev inventa contenido: lee los mismos módulos y datos que el juego. `/dev/audio.html` filtra por rol y `/audio-preview.html` sigue siendo la página mínima de audio.
 
 ## Pantalla visual de combate
 
