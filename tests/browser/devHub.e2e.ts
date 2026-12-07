@@ -125,9 +125,11 @@ test('the battle bark browser lists and plays authored trigger lines', async ({ 
   await expect(page.locator('.bark-card')).toContainText('¿Por qué no le pegué?');
 
   await page.locator('.bark-card button').click();
-  await expect(page.locator('[data-testid="dialogue-scene"]')).toBeVisible();
-  await expect(page.locator('[data-testid="dialogue-line"]')).toContainText('¿Por qué no le pegué?');
-  await page.locator('[data-testid="dialogue-continue"]').click();
-  await expect(page.locator('[data-testid="dialogue-line"]')).toContainText('murganeo');
+  await expect(page.locator('[data-testid="battle-comments"]')).toBeVisible();
+  await expect(page.locator('[data-testid="battle-comment-speaker"]')).toHaveText('Solago');
+  await expect(page.locator('[data-testid="battle-comment-text"]')).toHaveText('¿Por qué no le pegué?');
+  await page.locator('[data-testid="battle-comments-next"]').click();
+  await expect(page.locator('[data-testid="battle-comment-speaker"]')).toHaveText('Negro');
+  await expect(page.locator('[data-testid="battle-comment-text"]')).toContainText('murganeo');
   expect(errors).toEqual([]);
 });

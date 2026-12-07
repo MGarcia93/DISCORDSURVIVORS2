@@ -1,18 +1,14 @@
 import '../style.css';
-import '../narrative/dialogue.css';
 import './dev.css';
-import { createNarrativeSession } from '../../src/narrative/narrativeSession.js';
-import type { NarrativeSession } from '../../src/narrative/narrativeSession.js';
-import { openDialogueScreen } from '../narrative/dialogueScreen.js';
-import type { DialogueScreen } from '../narrative/dialogueScreen.js';
+import { openBattleDialogueOverlay } from '../narrative/battleDialogueOverlay.js';
+import type { BattleDialogueLine, createBattleDialogue } from '../../src/narrative/battleDialogue.js';
 import { element, mountNav } from './shared.js';
-import { battleBarkScene, groupBattleBarks, loadBattleBarks } from './battleBarks.js';
+import { groupBattleBarks, loadBattleBarks } from './battleBarks.js';
 import type { BattleBarkEntry } from './battleBarks.js';
-import { emptyStoryContext } from './storyScenes.js';
 
 /**
- * Read-only browser for the authored combat barks. It lists the story layer's trigger
- * lines and replays one through the same narrative session and presenter as the game.
+ * Read-only browser for the authored combat barks. Each bark is shown the way the game
+ * shows it: as an in-battle comment docked in the battle HUD, never as a scene.
  */
 const view = document.querySelector<HTMLElement>('#view');
 if (!view) throw new Error('Missing #view');
@@ -26,19 +22,54 @@ const count = element('span', 'note', 'Indexing the authored combat barks…');
 const status = element('p', 'note', 'Indexing the authored combat barks…');
 status.dataset.testid = 'barks-status';
 const list = element('div', 'bark-list');
-const playerHost = element('div', 'dialogue-dev-host');
-view.append(controls, status, list, playerHost);
+
+const preview = element('section', 'bark-battle-preview');
+preview.dataset.active = 'true';
+const previewBar = element('div', 'bark-battle-bar');
+const previewTrigger = element('span', 'note', 'Pick a bark to see its in-battle comment.');
+previewBar.append(element('span', 'note', 'Battle preview'), previewTrigger);
+const board = element('div', 'bark-battle-board');
+board.setAttribute('aria-hidden', 'true');
+const hud = element('div', 'bark-battle-hud');
+hud.dataset.testid = 'battle-hud';
+preview.append(previewBar, board, hud);
+view.append(controls, status, list, preview);
 
 let entries: readonly BattleBarkEntry[] = [];
 let query = '';
-let current: { readonly session: NarrativeSession; readonly screen: DialogueScreen } | null = null;
+let overlay: ReturnType<typeof openBattleDialogueOverlay> | null = null;
 let disposed = false;
 
-function disposeCurrent(): void {
-  if (!current) return;
-  current.screen.dispose();
-  current.session.dispose();
-  current = null;
+type BattleConsumer = ReturnType<typeof createBattleDialogue>;
+
+/** Feeds one authored trigger's lines through the real battle-comment consumer shape. */
+function barkConsumer(entry: BattleBarkEntry): BattleConsumer {
+  const queue: BattleDialogueLine[] = entry.lines.map((line, index) => ({
+    ruleId: entry.id,
+    eventId: `${entry.id}.dev.${index}`,
+    encounterId: 'dev-preview',
+    speaker: { memberId: line.speakerId, label: line.speakerLabel },
+    text: line.text,
+    kind: 'comment',
+  }));
+  let paused = false;
+  return {
+    begin() { /* the preview owns its own scope */ },
+    accept() { return 0; },
+    next() { return paused ? null : queue.shift() ?? null; },
+    canDisplay() { return true; },
+    pendingCount: () => queue.length,
+    pause() { paused = true; },
+    resume() { paused = false; },
+    isPaused: () => paused,
+    end() { queue.length = 0; },
+    dispose() { queue.length = 0; },
+  };
+}
+
+function disposeOverlay(): void {
+  overlay?.dispose();
+  overlay = null;
 }
 
 function matches(entry: BattleBarkEntry, needle: string): boolean {
@@ -67,7 +98,7 @@ function renderList(): void {
         element('p', 'note', `${entry.event}${entry.once ? ' · once' : ''} · ${entry.lines.length} lines`));
       const lines = element('ol', 'bark-lines');
       for (const line of entry.lines) lines.append(element('li', undefined, `${line.speakerLabel}: ${line.text}`));
-      const play = element('button', undefined, '▶ Play');
+      const play = element('button', undefined, '▶ Play in battle');
       play.type = 'button';
       play.addEventListener('click', () => playBark(entry));
       card.append(lines, play);
@@ -78,24 +109,10 @@ function renderList(): void {
 }
 
 function playBark(entry: BattleBarkEntry): void {
-  disposeCurrent();
-  const scene = battleBarkScene(entry);
-  const opened = createNarrativeSession(scene, emptyStoryContext);
-  if (!opened.ok) { status.textContent = opened.message; return; }
-  const session = opened.value;
-  const screen = openDialogueScreen(playerHost, session.view(), {
-    theme: 'stone',
-    advance() {
-      if (!current || current.session !== session) return { ok: false, message: 'Scene replaced' };
-      const result = session.advance();
-      if (!result.ok) return { ok: false, message: result.message };
-      return { ok: true, view: result.value };
-    },
-    choose() { return { ok: false, message: 'Battle barks have no choices' }; },
-  });
-  current = { session, screen };
-  status.textContent = `${entry.stepId} · ${entry.id} · ${entry.lines.length} lines`;
-  playerHost.scrollIntoView({ block: 'nearest' });
+  disposeOverlay();
+  previewTrigger.textContent = `${entry.stepId} · ${entry.event} · ${entry.lines.length} lines`;
+  overlay = openBattleDialogueOverlay(preview, barkConsumer(entry));
+  preview.scrollIntoView({ block: 'nearest' });
 }
 
 async function start(): Promise<void> {
@@ -110,4 +127,4 @@ async function start(): Promise<void> {
 }
 
 void start();
-window.addEventListener('pagehide', () => { disposed = true; disposeCurrent(); }, { once: true });
+window.addEventListener('pagehide', () => { disposed = true; disposeOverlay(); }, { once: true });

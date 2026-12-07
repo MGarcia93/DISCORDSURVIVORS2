@@ -1,6 +1,5 @@
 import { createStoryTriggerLoader } from '../../src/integration/storyCampaign.js';
 import { storyIndex } from '../../src/story/storyIndex.js';
-import type { NarrativeScene, NarrativeSpeaker, NarrativeStep } from '../../src/narrative/narrativeScene.js';
 import { storyCatalog } from './storyScenes.js';
 
 /**
@@ -73,15 +72,4 @@ export function groupBattleBarks(entries: readonly BattleBarkEntry[]): readonly 
     group.barks.push(entry);
   }
   return groups;
-}
-
-/** Presentation-only scene for one authored trigger; it invents no lines. */
-export function battleBarkScene(entry: BattleBarkEntry): NarrativeScene {
-  const cast = new Map<string, NarrativeSpeaker>();
-  const steps: NarrativeStep[] = entry.lines.map((line, index) => {
-    cast.set(line.speakerId, { id: line.speakerId, label: line.speakerLabel });
-    return { kind: 'line', id: `${entry.id}.dev.${index}`, speakerId: line.speakerId, text: line.text };
-  });
-  return { schemaVersion: 1, id: `dev.bark.${entry.id}`, title: `${entry.stepId} · ${entry.id}`,
-    oneShot: false, cast: [...cast.values()], steps };
 }
