@@ -266,6 +266,9 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   let pauseScreen: ReturnType<typeof openPauseMenu> | null = null;
   let audioOverlay: ReturnType<typeof openAudioSettingsScreen> | null = null;
 
+  /** Overlays above the tactical battle belong to the frame, not the app screen behind it. */
+  const overlayLayer = (): HTMLElement => root.closest<HTMLElement>('.game-frame') ?? root;
+
   function autosave(active: ActiveRun): void {
     if (disposed || run !== active || active.generation !== generation) return;
     const checkpoint = active.campaign.checkpoint();
@@ -321,7 +324,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   }
   function openAudioOverlay(): void {
     if (audioOverlay || !run) return;
-    audioOverlay = openAudioSettingsScreen(root, {
+    audioOverlay = openAudioSettingsScreen(overlayLayer(), {
       levels: audio.levels,
       onChange(levels) {
         const saved = audio.setLevels(levels);
@@ -329,13 +332,15 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       },
       onClose() {
         audioOverlay = null;
-        root.querySelector<HTMLButtonElement>('[data-testid="pause-settings"]')?.focus();
+        overlayLayer().querySelector<HTMLButtonElement>('[data-testid="pause-settings"]')?.focus();
       },
     });
   }
   function openPause(): void {
     if (disposed || !run || pauseScreen) return;
-    pauseScreen = openPauseMenu(root, {
+    // The tactical battle host is a fixed layer above #app-screen; appending the pause
+    // menu to the frame keeps it clickable over the battle and inside the game viewport.
+    pauseScreen = openPauseMenu(overlayLayer(), {
       onResume: closePause,
       onSettings: openAudioOverlay,
       onQuit() { closePause(); void showMenu(); },
@@ -393,7 +398,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
 
   function showAudioSettings(): void {
     if (disposed || audioOverlay) return;
-    audioOverlay = openAudioSettingsScreen(root, {
+    audioOverlay = openAudioSettingsScreen(overlayLayer(), {
       levels: audio.levels,
       onChange(levels) {
         const saved = audio.setLevels(levels);

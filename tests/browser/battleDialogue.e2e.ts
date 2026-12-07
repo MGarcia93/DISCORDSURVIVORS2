@@ -33,6 +33,8 @@ test('opening comments buffer before mount; pausing comments never blocks combat
   await expect(page.getByTestId('battle-comment-text')).toHaveText('Strike committed against enemy one.');
   const stale = await page.getByTestId('battle-comments-next').elementHandle();
   await page.evaluate(() => (document.querySelector('[data-testid="app-menu"]') as HTMLElement).click());
+  await expect(page.getByTestId('pause-menu')).toBeVisible();
+  await page.getByTestId('pause-quit').click();
   await expect(page.getByTestId('app-menu-screen')).toBeVisible();
   await stale!.evaluate((element) => (element as HTMLElement).click());
   await expect(page.getByTestId('battle-comments')).toHaveCount(0);
@@ -137,6 +139,8 @@ test('immediate replacement during opening cannot mount comments from the old ru
     (document.querySelector('[data-node-id="app-banter.battle"]') as HTMLElement).click();
     (document.querySelector('[data-testid="app-menu"]') as HTMLElement).click();
   });
+  await expect(page.getByTestId('pause-menu')).toBeVisible();
+  await page.getByTestId('pause-quit').click();
   await expect(page.getByTestId('app-menu-screen')).toBeVisible();
   await expect(page.getByTestId('battle-comments')).toHaveCount(0);
   await page.getByTestId('save-slot').nth(1).click();
