@@ -15,6 +15,7 @@ import { resolveSprite, spriteSheetIds } from '../tactical/spriteRegistry.js';
 import { encounterPreview, encountersForMap, type PreviewEncounter, type PreviewPlacement } from './encounterPreview.js';
 import heroSources from '../../data/combat/heroes.json' with { type: 'json' };
 import enemySources from '../../data/combat/enemies.json' with { type: 'json' };
+import { CLIMBABLE_BUILDING_MAP, CLIMBABLE_BUILDING_APPEARANCE, CLIMBABLE_BUILDING_START } from '../tactical/climbableBuilding.js';
 
 /**
  * World sandbox: draws an authored battle map with the real tileset atlas and lets one
@@ -42,7 +43,8 @@ const worlds: readonly World[] = Object.entries(mapModules)
     const map = loadBattleMap(source);
     const environment = atlasPack(map.tileset);
     if (!environment) throw new Error(`Unknown tileset ${map.tileset} for ${map.id}`);
-    const pack = map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
+    const pack = map.id === CLIMBABLE_BUILDING_MAP.id ? CLIMBABLE_BUILDING_APPEARANCE.pack
+      : map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
     return { id: map.id, map, pack };
   })
   .sort((left, right) => left.id.localeCompare(right.id));
@@ -80,7 +82,7 @@ export function mountWorld(host: HTMLElement): void {
     let group = byChapter.get(chapter);
     if (!group) {
       group = document.createElement('optgroup');
-      group.label = `Chapter ${chapter.replace(/^\D+/, '') || chapter}`;
+      group.label = chapter === 'dev' ? 'Development' : `Chapter ${chapter.replace(/^\D+/, '') || chapter}`;
       byChapter.set(chapter, group);
       worldSelect.append(group);
     }
@@ -112,13 +114,17 @@ export function mountWorld(host: HTMLElement): void {
   previewLabel.htmlFor = previewToggle.id;
   const manualControls = element('span', 'filters');
   manualControls.append(element('span', 'note', 'Actor'), actorSelect, castWrap);
+  const playBuilding = element('a', 'note', 'Play rooftop battle (4 vs 2)');
+  playBuilding.href = '/tactical-battle.html?scene=climbable-building';
+  playBuilding.dataset.testid = 'play-climbable-building';
   worldSelect.style.cssText = actorSelect.style.cssText = encounterSelect.style.cssText =
     'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit;';
   controls.append(element('span', 'note', 'World'), worldSelect,
-    element('span', 'note', 'Encounter'), encounterSelect, previewToggle, previewLabel, manualControls);
+    element('span', 'note', 'Encounter'), encounterSelect, previewToggle, previewLabel, manualControls, playBuilding);
   const canvas = element('canvas');
   canvas.style.cssText = 'width: 100%; max-width: 1040px; border: 1px solid #3a2c46; border-radius: 6px; background: #0d0b12; image-rendering: pixelated;';
   const status = element('p', 'note', 'Move with WASD or the arrow keys.');
+  status.dataset.testid = 'world-status';
   const roster = element('ul', 'note');
   roster.dataset.testid = 'encounter-roster';
   host.append(controls, canvas, status, roster);
@@ -150,6 +156,7 @@ export function mountWorld(host: HTMLElement): void {
     const choices = encountersForMap(encounters, state.world.id);
     const chosen = choices.find((encounter) => encounter.id === requestedId) ?? choices[0] ?? null;
     state.encounterId = chosen?.id ?? null;
+    playBuilding.hidden = state.world.id !== CLIMBABLE_BUILDING_MAP.id;
     encounterSelect.replaceChildren(...choices.map((encounter) => {
       const option = element('option', undefined, encounter.id);
       option.value = encounter.id;
@@ -196,6 +203,11 @@ export function mountWorld(host: HTMLElement): void {
 
   /** Start near the middle of the board, on the closest walkable cell. */
   const place = (world: World): void => {
+    if (world.id === CLIMBABLE_BUILDING_MAP.id) {
+      state.cell = { ...CLIMBABLE_BUILDING_START };
+      state.from = { ...state.cell };
+      return;
+    }
     const cx = world.map.terrain.width / 2;
     const cy = world.map.terrain.height / 2;
     let best: { x: number; y: number } | null = null;
@@ -229,7 +241,7 @@ export function mountWorld(host: HTMLElement): void {
       screenX - anchor.x * scale, screenY - anchor.y * scale, width, height);
   };
 
-  const render = (): void => {
+  const render = (now: number): void => {
     const world = state.world;
     context.clearRect(0, 0, canvas.width, canvas.height);
     const camera: IsoCamera = {
@@ -238,6 +250,14 @@ export function mountWorld(host: HTMLElement): void {
     };
     const project = (x: number, y: number, elevation: number): { x: number; y: number } =>
       projectCell({ x, y }, elevation, camera);
+    const walkRatio = state.moving ? Math.min(1, (now - state.started) / 220) : 1;
+    const walkerPoint = (grounded: boolean) => {
+      const height = (cell: { x: number; y: number }) => grounded
+        ? world.map.terrain.tiles.find((tile) => tile.cell.x === cell.x && tile.cell.y === cell.y)?.elevation ?? 0 : 1;
+      const from = project(state.from.x, state.from.y, height(state.from));
+      const to = project(state.cell.x, state.cell.y, height(state.cell));
+      return { x: from.x + (to.x - from.x) * walkRatio, y: from.y + (to.y - from.y) * walkRatio };
+    };
 
     const cells: TerrainCell[] = world.map.terrain.tiles.map((tile) => ({
       cell: tile.cell,
@@ -290,7 +310,7 @@ export function mountWorld(host: HTMLElement): void {
       items.sort((a, b) => a.depth - b.depth || a.order - b.order).forEach((item) => item.draw());
       return;
     }
-    if (world.map.props.some((prop) => prop.atlas === 'architecture')) {
+    if (world.map.props.some((prop) => prop.atlas === 'architecture') || world.id === CLIMBABLE_BUILDING_MAP.id) {
       const elevationAt = (x: number, y: number): number =>
         cells.find((tile) => tile.cell.x === x && tile.cell.y === y)?.elevation ?? 0;
       const items = world.map.props.map((prop) => ({
@@ -298,8 +318,9 @@ export function mountWorld(host: HTMLElement): void {
         order: prop.layer === 'ground' ? 0 : 1, draw: () => drawProp(prop),
       }));
       const addActor = (sheet: CharacterSheet, x: number, y: number, moving: boolean, offset = 0): void => {
-        items.push({ depth: x + y, order: 2, draw: () => {
-          const point = project(x, y, elevationAt(x, y));
+        const fromDepth = state.from.x + state.from.y;
+        items.push({ depth: moving ? fromDepth + (x + y - fromDepth) * walkRatio : x + y, order: 2, draw: () => {
+          const point = moving ? walkerPoint(true) : project(x, y, elevationAt(x, y));
           drawFrame(sheet, moving ? 'walk' : 'idle', state.frame + offset, point.x, point.y);
         } });
       };
@@ -309,11 +330,16 @@ export function mountWorld(host: HTMLElement): void {
         if (!blocked(world, x, y)) addActor(actor.sheet, x, y, false, index);
       });
       items.sort((a, b) => a.depth - b.depth || a.order - b.order).forEach((item) => item.draw());
+      if (world.id === CLIMBABLE_BUILDING_MAP.id) {
+        const height = elevationAt(state.cell.x, state.cell.y);
+        const text = `Walker: (${state.cell.x}, ${state.cell.y}), height ${height}. Climb the east stairs, cross the roof and descend the west stairs. Use Play rooftop battle for combat.`;
+        if (status.textContent !== text) status.textContent = text;
+      }
       return;
     }
     for (const prop of [...world.map.props].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y))) drawProp(prop);
 
-    const actorPoint = project(state.cell.x, state.cell.y, 1);
+    const actorPoint = walkerPoint(false);
     drawFrame(state.actor.sheet, state.moving ? 'walk' : 'idle', state.frame, actorPoint.x, actorPoint.y);
 
     if (state.cast) {
@@ -328,14 +354,10 @@ export function mountWorld(host: HTMLElement): void {
   const animate = (now: number): void => {
     if (state.moving) {
       const ratio = Math.min(1, (now - state.started) / 220);
-      state.cell = {
-        x: Math.round(state.from.x + (state.cell.x - state.from.x) * ratio),
-        y: Math.round(state.from.y + (state.cell.y - state.from.y) * ratio),
-      };
       if (ratio >= 1) state.moving = false;
     }
     state.frame = Math.floor(now / 120);
-    render();
+    render(now);
     requestAnimationFrame(animate);
   };
 

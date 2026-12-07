@@ -17,6 +17,7 @@ Use the authored scene to choose exterior/interior and landmarks. Show the castl
 User: "y fijate si hgregas elevaciones porque por ejemplo pelea en la ciudad nopuede ser que no halla elevaciones enboscada de los aldrones*sindicalista".
 User: "si  porque estan mas basado a lo que pasa en cada unon como por eejemloo que aparesca el castilolo que eaparezaca la cueva que no sea siepre de dera a izaquierda sino que capaz< de arrivba a a abjo o de abajo a rriba o en diagonales".
 Design terrain, heights and both sides' starting cells together, varying approach direction according to the scene. Verify free, unique spawns and reachable routes using the existing movement rules. Do not add automatic combat bonuses for height.
+User correction: "son todos planos fijates los de fftactic como son". Raised perimeter strips and decorative buildings do not satisfy the intended playable relief; T2's previous functional checks do not constitute approval of its spatial design.
 
 ### S4 — References and environment assets
 User: "\\wsl.localhost\Ubuntu-24.04\home\max\ds2_50_mapas_v3 mira estos como referencias y fijate que ahi mas tileset que agrege".
@@ -29,15 +30,22 @@ The requested redesign must retain the first fight and unrelated existing fixtur
 User: "che podes poner en el dev los bichos donde apareceb y los personajes".
 Show actual encounter allies and enemies at authored starting cells in the development map viewer. Allow choosing among encounters sharing a map; keep the manual sandbox available. Use exact character sprite references and clearly mark missing/provisional enemy art rather than substitute other creatures. The viewer must not change battle data or saves.
 
+### S7 — Walkable-building vertical slice
+User: "si ademas pens algo capaz un edicifio es subible es aprate el  mapra en lo nuestro que hicimos son objeto que meslesta eso campas tandiendesta mal y te flate tile".
+User authorized "dale" to the proposed bounded four-allies-versus-two-enemies scene: climb a building, walk across its roof and descend, accessible from Dev before expanding the campaign redesign.
+Acceptance: real roof cells with traversable access, correctly grounded figures, an actual 4v2 battle using existing character kits, and visible Dev access. Existing first fight, canonical encounter count, combat rules, character art and saved data stay unchanged. Automated checks must exercise ascending, roof traversal and descending through existing movement APIs; browser checks must inspect the scene and actor grounding. Visual approval remains the user's decision.
+Design assumption for this slice: a flat-roof stone guardhouse with two stepped access routes, no interior or simultaneous under/over surfaces. Prefer existing atlas tiles; frame selection may be fixture-local to avoid turning masonry walls into rock cliffs. Do not implement a layered board or bulk-redesign the campaign for this task.
+
 ## Tasks
 
 - T1 [S1,S4,S5] inline; complete — optional architecture atlas, explicit map props, shared painter/sandbox integration, regression tests and schema docs. Risk: item 3 (shared renderer and map consumers). Commit: `6968bb7`; independent verifier passed; native review declined for this candidate.
-- T2 [S1,S2,S3,S4,S5] inline; partial, needs scope decision on pre-existing dead-party preparation bug — chapter 1 fights 2–10, cave approach and interior variants, deployments and loot invariants. Risk: none for current map/authoring changes; any battle-preparation fix would be item 3. Commit: pending.
+- T2 [S1,S2,S3,S4,S5] inline; reopened spatial design after user feedback, plus pre-existing dead-party preparation proof gap — chapter 1 fights 2–10. Preserve its uncommitted data/scripts while T8 establishes the intended geometry. Commit: pending.
 - T3 [S2,S3,S4,S5] inline; pending — chapter 2 fights 11–23, city streets, Tresendar approach/interiors, Nothic cavern and deployments. Risk: assess actual diff. Commit: pending.
 - T4 [S2,S3,S4,S5] inline; pending — chapter 3 fights 24–41, stream/bridge/outpost, castle, ruins/dragon, Wyvern Tor and mine road. Risk: assess actual diff. Commit: pending.
 - T5 [S2,S3,S4,S5] inline; pending — chapter 4 fights 42–50, mine rooms, forge, Mormesk and temple with deployments. Risk: assess actual diff. Commit: pending.
 - T6 [S1–S5] inline checks plus independent verifier; pending — all-fight composition/connectivity, baseline differential checks, representative visual captures and bounded review. Risk: item 3. Commit: pending.
-- T7 [S6] inline; verified, commit pending — actual encounter deployment preview, shared-map selector, honest missing-art markers and manual-mode preservation. Small contained dev-only addition; no writer or independent-verifier trigger. Risk: none. Commit: pending.
+- T7 [S6] inline; complete — actual encounter deployment preview, shared-map selector, honest missing-art markers and manual-mode preservation. Small contained dev-only addition; no writer or independent-verifier trigger. Risk: none. Commit: `4f3c0c0`; native medium / under_budget, no review due.
+- T8 [S1,S3,S4,S5,S7] inline; functional checks and independent verification passed; user visual approval pending — isolated climbable-building 4v2, Dev preview and playable route, roof/stair regression proof. No independent writer units; work inline. Risk: item 3 (shared sandbox walker target/depth interpolation corrected after reproduced RED). Initial baseline `a10c081`; current unit base `771595e` includes unrelated narrative/overlay commits, all preserved. Commit: pending.
 
 ## Log
 
@@ -110,3 +118,32 @@ T7 is an independent viewer-only work unit, executed inline before resuming the 
 - Visual inspection: four allies and two goblins appear at the original first-fight start positions, with side rings and an accessible coordinate roster. Screenshot: `/tmp/opencode/dev-encounter-preview.lRGRpk/devEncounterPreview.e2e.ts-653dd-ells-without-altering-saves/encounter-deployment.png`.
 - One initial test command used the scratch wrapper rather than its `snapshot` subdirectory: copy/no-test discovery failed and npx fetched a different cached runner outside the repository. Captured repository status unchanged, then switched to the explicit installed runner in the correct snapshot. No project dependency/config changes; all final checks above use the existing installed runner.
 - Remaining chapter/campaign bug status from L10 is unchanged; this viewer task does not claim to close the full map feature. Risk: none (development viewer only; shared tactical renderer and domain untouched).
+
+### L13 — T7 commit and assessment
+Committed only the six viewer/test/tracking files as `4f3c0c0`; all pending T2 data/scripts remain unstaged and intact. Native committed-range assessment initially required an explicit untracked declaration. Canonical inventory from selectorless STATUS allowed excluding the five pending T2 untracked files; corrected assessment returned medium, 6 paths / 322 changed lines, `review_due: false`, `review_due_reason: under_budget`. No START, authority or review approval was created. The viewer slice remains pending for any later accumulated review boundary. User can view `/dev/maps.html?world=c1.road-ambush` now; preview defaults on, Encounter chooses shared-map fights, and disabling Show encounter preview restores manual controls.
+
+### L14 — Terrain correction and bounded authorization
+User: "son todos planos fijates los de fftactic como son".
+User: "si ademas pens algo capaz un edicifio es subible es aprate el  mapra en lo nuestro que hicimos son objeto que meslesta eso campas tandiendesta mal y te flate tile".
+User: "dale" to the single climbable-building 4v2 proposal. This is the current implementation boundary, not permission to expand into simultaneous multi-floor traversal or rebuild all campaign maps before approval.
+- Compared actual FFT images and current map data: chapter-one drafts only use heights 0/1, often a perimeter around one large floor. Authoring whole architecture footprints as blocked objects cannot create walkable roofs.
+- Read project README and exploration read required context docs 01–05,09,13. Later tactical plan 13 supersedes old lateral-presentation notes. Preserve approved characters and existing kits; no speculative classes or game-system migration.
+- Existing board can represent one elevated roof per XY. A flat-roof guardhouse with explicit stair cells is enough to prove the intended mechanic without a board-schema rewrite. Shared domain and tactical renderer should remain unchanged.
+- Scope forecast: one cohesive local unit around 400–600 authored lines including data/tests/docs. Keep tests and docs with the behavior rather than split by file type. Delivery remains the previously chosen feature-branch chain; no publishing.
+- T8 runner plan: deterministic RED/GREEN tests for 4v2 composition, routes and rejected wall-climbing; targeted browser controls/grounding and old-scene preservation; full suite/typechecks/build in external scratch only. If a shared manual-walker helper changes, add a regression and one independent verifier over that named item 3.
+
+### L15 — T8 functional proof and bounded shared correction
+- New development map/encounter remain outside the 50 canonical story imports. The flat roof has 16 open cells at height 6; two one-level stair chains connect it to the courtyard. The four authored hero kits and two goblins use real battle preparation and movement, without a new board schema or persistent saves.
+- Reused existing dungeon crops with fixture-local masonry selection and facade anchor; original atlas descriptors and other demo packs are unchanged. No new character art or shared tactical renderer changes.
+- RED: 4 deterministic slice assertions failed before implementation. GREEN: 4 passed, including ascending, roof traversal, descending, rejected facade-climbing without input mutation, and legacy demo/atlas compatibility.
+- Additional RED: manual ArrowRight expected foot x=964 but remained x=900 after 350ms. The old animation overwrote its own destination. Keep the logical target intact, interpolate only drawing/depth, and use actual tile height for the new slice. Existing manual bounds/max-step checks remain authoritative. Named Risk: item 3 (shared sandbox helper), requiring one independent verifier.
+- Parent focused proof: 12 tests, web typecheck and 3 browser tests passed. Inspected Dev screenshot on the rooftop and the real 4v2 battle. Browser path traversed heights 0→6→0 with actual feet projection, not just metadata.
+- Fresh external command worker: 122 files / 951 unit tests; both typechecks; web build; 24 browser tests passed. Johnny's actual battle Move to (9,5), height 4, passed. Existing default/forest 2v2, six atlas boards, canonical 50 fights and original first-map bytes preserved. No original workspace caches written.
+- Verification observed newer unrelated commits `bfe4cb3` (battle-comment portraits) and `771595e` (pause/audio overlays). They do not overlap T8 paths and remain intact. Independent verification/commit comparison base is `771595e484543a46412320fad6465efaf7b13a42`, not the earlier planning HEAD.
+- Active scratch: `/tmp/opencode/climbable-building.m3mve4`, `/tmp/opencode/t8-verification.e16sdcym`; parent cleanup due after evidence use. The first-stage/full-campaign traversal gap from T2 is not fixed or claimed passed by this slice.
+
+### L16 — T8 independent verdict and parent spot check
+- Independent verifier passed S7 and the T8 portions of S1/S3/S4/S5 using baseline `771595e` plus only T8 paths, excluding all pending T2 data/scripts. Canonical content/preparation differential fingerprint matched: `ecf096ffa7681aedca7655d2dde7135c906b56354f83f4631645615fdd9f1b73`. No T8 blockers reproduced; user visual approval and campaign-wide redesign remain pending.
+- Committed-test candidates now retain the verifier's cardinal-edge legality/input-immutability probe and legacy manual-control, bounds, obstacle, save, map-replacement and deterministic interpolation probes. Full canonical fingerprint remains external evidence because future authorized map changes intentionally change it.
+- Parent spot check in `/tmp/opencode/high-riskitem3.9SUEry8J/candidate`: 5 unit tests and 6 browser tests passed, including both new regression files and the original rooftop battle checks. First browser launch mixed the workspace runner with scratch-installed modules and failed discovery; running the scratch's own existing runner passed all six. No dependencies, source or workspace caches changed to resolve it.
+- Rollback boundary: the isolated Dev map/encounter, factory, gated scene/Dev access, shared walker correction, its tests and documentation; unrelated T2 and narrative/overlay work stay intact. Native assessment of this exact local unit remains pending. No push or PR authorized.

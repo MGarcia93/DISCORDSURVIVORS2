@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.climbable-building",
+  "tileset": "dungeon",
+  "rows": [
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000RRRR00000",
+    "0000RRRR65000",
+    "0006RRRR04000",
+    "0005RRRR03000",
+    "0004000002000",
+    "0003000001000",
+    "0002000000000",
+    "0001000000000",
+    "0000000000000"
+  ],
+  "legend": {
+    "0": { "material": "cracked", "elevation": 0, "blocked": false, "blocksSight": false },
+    "1": { "material": "flagstone", "elevation": 1, "blocked": false, "blocksSight": false },
+    "2": { "material": "flagstone", "elevation": 2, "blocked": false, "blocksSight": false },
+    "3": { "material": "flagstone", "elevation": 3, "blocked": false, "blocksSight": false },
+    "4": { "material": "flagstone", "elevation": 4, "blocked": false, "blocksSight": false },
+    "5": { "material": "flagstone", "elevation": 5, "blocked": false, "blocksSight": false },
+    "6": { "material": "flagstone", "elevation": 6, "blocked": false, "blocksSight": false },
+    "R": { "material": "wood", "elevation": 6, "blocked": false, "blocksSight": false }
+  },
+  "props": [
+    { "cell": { "x": 6, "y": 7 }, "sprite": "wooden_door_01" },
+    { "cell": { "x": 5, "y": 7 }, "sprite": "castle_banner_01" }
+  ]
+}

@@ -2,6 +2,28 @@
 
 Run `npm run dev`, then open `/tactical-battle.html?scene=forest` for the forest acceptance board. The ordinary `/tactical-battle.html` remains the original procedural demo. Use `?environment=forest` to render that original board with the atlas, without changing its layout.
 
+## Try the walkable building
+
+Open `/dev/maps.html?world=dev.climbable-building&actor=papafrita&preview=0`.
+Start at `(9,9)`, climb the east steps to `(9,4)`, then move left onto `(7,4)`.
+Cross the wooden roof to `(4,5)` and take the west steps down to `(3,10)`, then
+left to `(2,10)`. The status reports the current cell and height; feet follow
+the actual surface rather than a fixed drawing offset.
+
+Select **Play rooftop battle (4 vs 2)** to use the real tactical controls, or open
+`/tactical-battle.html?scene=climbable-building`. Four existing heroes face two
+goblins using their authored kits. Ordinary demo routes are unchanged.
+
+This is a non-canonical, exterior-only terrain slice, not another campaign fight.
+The roof is 16 walkable cells at height 6 with two step-by-step access routes;
+walls are height differences, not a blocked building image. The fixture reuses
+the dungeon atlas with local masonry-frame selection. It does not change shared
+atlas bytes, movement rules, saves, or add an interior below the roof.
+
+Run `npm test -- tests/climbableBuilding.test.ts` for route/compatibility checks,
+and `npm run test:browser -- tests/browser/climbableBuilding.e2e.ts` for the Dev
+walk, sprite grounding and linked 4v2 battle.
+
 ## Try the forest
 
 1. Select **Move** and climb from `(1,5)` through `(1,4)` to `(1,3)` (heights 0 → 1 → 2).

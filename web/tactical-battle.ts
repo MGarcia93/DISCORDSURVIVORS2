@@ -12,6 +12,7 @@ import { createGameViewport } from './gameViewport.js';
 import { atlasPack } from './tactical/environments.js';
 import { createForestDemoSession, FOREST_DEMO_APPEARANCE, FOREST_DEMO_PROPS } from './tactical/forestDemo.js';
 import { atlasScene, createAtlasDemoSession } from './tactical/atlasDemo.js';
+import { createClimbableBuildingSession, CLIMBABLE_BUILDING_APPEARANCE, CLIMBABLE_BUILDING_PROPS } from './tactical/climbableBuilding.js';
 
 const host = document.getElementById('tactical-root');
 if (!host) throw new Error('Missing tactical root');
@@ -25,19 +26,22 @@ function must<T>(result: ConditionResult<T>): T {
 
 function mount(): TacticalScreen {
   const params = new URLSearchParams(location.search);
+  const climbable = params.get('scene') === 'climbable-building';
   const scene = atlasPack(params.get('scene'));
   const overlay = atlasPack(params.get('environment'));
   const forestScene = scene?.id === 'forest';
   const atlas = forestScene ? null : scene ? atlasScene(scene) : null;
-  const session = forestScene ? createForestDemoSession() : scene ? createAtlasDemoSession(scene) : createDemoSession();
+  const session = climbable ? createClimbableBuildingSession()
+    : forestScene ? createForestDemoSession() : scene ? createAtlasDemoSession(scene) : createDemoSession();
   let traced: TracedTacticalBattle = openTacticalBattle(must(session), DEMO_AI_PROFILE);
-  const appearance = forestScene ? FOREST_DEMO_APPEARANCE : atlas?.appearance ?? (overlay ? { pack: overlay } : undefined);
+  const appearance = climbable ? CLIMBABLE_BUILDING_APPEARANCE
+    : forestScene ? FOREST_DEMO_APPEARANCE : atlas?.appearance ?? (overlay ? { pack: overlay } : undefined);
   return createTacticalBattleScreen({
     host: root,
     initial: traced.view,
     appearance,
     theme: scene?.theme ?? 'stone',
-    props: forestScene ? FOREST_DEMO_PROPS : atlas?.props,
+    props: climbable ? CLIMBABLE_BUILDING_PROPS : forestScene ? FOREST_DEMO_PROPS : atlas?.props,
     submit(command): ConditionResult<TacticalTurnResult> {
       const result = performTacticalCommand(traced.view, command, DEMO_AI_PROFILE);
       if (!result.ok) return result;
