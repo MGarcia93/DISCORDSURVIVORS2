@@ -17,12 +17,24 @@ goblins using their authored kits. Ordinary demo routes are unchanged.
 This is a non-canonical, exterior-only terrain slice, not another campaign fight.
 The roof is 16 walkable cells at height 6 with two step-by-step access routes;
 walls are height differences, not a blocked building image. The fixture reuses
-the dungeon atlas with local masonry-frame selection. It does not change shared
+the dungeon source artwork in private `climbable-building` atlases: smaller door
+and banner baked onto the south facade, continuous masonry courses, a roof lip,
+and four visible treads per logical stair cell. Stair midpoints still coincide
+with the actor's actual height. Only the fixture's material selection changes;
+terrain elevations, collision and both traversal routes are unchanged.
+It does not change shared
 atlas bytes, movement rules, saves, or add an interior below the roof.
+
+Regenerate these private atlases with `node scripts/author-building-art.mjs`
+using the project's existing Playwright/Chromium installation. This optional
+offline authoring tool is not part of the runtime or the normal build.
 
 Run `npm test -- tests/climbableBuilding.test.ts` for route/compatibility checks,
 and `npm run test:browser -- tests/browser/climbableBuilding.e2e.ts` for the Dev
 walk, sprite grounding and linked 4v2 battle.
+The browser check captures both stair runs, the rooftop, the real battle after
+moving, and a narrower viewport. Inspect those captures: passing movement tests
+alone does not establish that the environment reads correctly.
 
 ## Try the forest
 

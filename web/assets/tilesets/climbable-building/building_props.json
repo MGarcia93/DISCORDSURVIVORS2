@@ -1,0 +1,38 @@
+{
+  "frames": {
+    "wooden_door_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 160
+      },
+      "anchor": {
+        "x": 32,
+        "y": 160
+      },
+      "type": "prop"
+    },
+    "castle_banner_01": {
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 128,
+        "h": 160
+      },
+      "anchor": {
+        "x": 32,
+        "y": 224
+      },
+      "type": "prop"
+    }
+  },
+  "meta": {
+    "image": "building_props.png",
+    "size": {
+      "w": 256,
+      "h": 160
+    },
+    "notes": "Existing approved dungeon door/banner, reduced and baked onto the south isometric facade."
+  }
+}

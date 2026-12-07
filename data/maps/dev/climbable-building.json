@@ -18,11 +18,11 @@
   ],
   "legend": {
     "0": { "material": "cracked", "elevation": 0, "blocked": false, "blocksSight": false },
-    "1": { "material": "flagstone", "elevation": 1, "blocked": false, "blocksSight": false },
-    "2": { "material": "flagstone", "elevation": 2, "blocked": false, "blocksSight": false },
-    "3": { "material": "flagstone", "elevation": 3, "blocked": false, "blocksSight": false },
-    "4": { "material": "flagstone", "elevation": 4, "blocked": false, "blocksSight": false },
-    "5": { "material": "flagstone", "elevation": 5, "blocked": false, "blocksSight": false },
+    "1": { "material": "stairs", "elevation": 1, "blocked": false, "blocksSight": false },
+    "2": { "material": "stairs", "elevation": 2, "blocked": false, "blocksSight": false },
+    "3": { "material": "stairs", "elevation": 3, "blocked": false, "blocksSight": false },
+    "4": { "material": "stairs", "elevation": 4, "blocked": false, "blocksSight": false },
+    "5": { "material": "stairs", "elevation": 5, "blocked": false, "blocksSight": false },
     "6": { "material": "flagstone", "elevation": 6, "blocked": false, "blocksSight": false },
     "R": { "material": "wood", "elevation": 6, "blocked": false, "blocksSight": false }
   },

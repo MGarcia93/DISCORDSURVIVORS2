@@ -17,28 +17,29 @@ import encounters from '../../data/encounters/dev-climbable-building.json' with 
 import abilities from '../../data/combat/abilities.json' with { type: 'json' };
 import heroes from '../../data/combat/heroes.json' with { type: 'json' };
 import enemies from '../../data/combat/enemies.json' with { type: 'json' };
+import buildingTerrain from '../assets/tilesets/climbable-building/building_terrain.json' with { type: 'json' };
+import buildingProps from '../assets/tilesets/climbable-building/building_props.json' with { type: 'json' };
+import buildingTerrainImage from '../assets/tilesets/climbable-building/building_terrain.png';
+import buildingPropsImage from '../assets/tilesets/climbable-building/building_props.png';
 
 /** Non-canonical, exterior-only terrain proof; no campaign progress or save storage. */
 export const CLIMBABLE_BUILDING_MAP = loadBattleMap(mapSource);
 export const CLIMBABLE_BUILDING_START = { x: 9, y: 9 } as const;
 
 const dungeon = atlasPack('dungeon')!;
-const left = dungeon.terrain.frames.cliff_flagstone_left!;
-const right = dungeon.terrain.frames.cliff_flagstone_right!;
-const door = dungeon.props.frames.wooden_door_01!;
-const doorAnchor = door.anchor ?? { x: door.frame.w / 2, y: door.frame.h };
+const left = buildingTerrain.frames.cliff_flagstone_left!;
+const right = buildingTerrain.frames.cliff_flagstone_right!;
 
-/** Reuse the supplied masonry crops at every wall level, without changing the shared atlas. */
+/** Private artwork: perspective/scale corrections never alter any shared dungeon asset. */
 export const CLIMBABLE_BUILDING_APPEARANCE: BoardAppearance = {
   pack: { ...dungeon,
-    terrain: { ...dungeon.terrain, frames: { ...dungeon.terrain.frames,
+    terrainImage: buildingTerrainImage,
+    propsImage: buildingPropsImage,
+    terrain: { ...buildingTerrain, frames: { ...buildingTerrain.frames,
       cliff_rock_left: { ...left, terrain: 'rock' },
       cliff_rock_right: { ...right, terrain: 'rock' },
     } },
-    props: { ...dungeon.props, frames: { ...dungeon.props.frames,
-      // Ground contact on the facade face, rather than floating at roof height.
-      wooden_door_01: { ...door, anchor: { x: doorAnchor.x - 32, y: doorAnchor.y + 16 } },
-    } },
+    props: buildingProps,
   },
   materials: CLIMBABLE_BUILDING_MAP.materials,
 };

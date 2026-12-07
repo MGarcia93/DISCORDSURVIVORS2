@@ -36,6 +36,12 @@ User authorized "dale" to the proposed bounded four-allies-versus-two-enemies sc
 Acceptance: real roof cells with traversable access, correctly grounded figures, an actual 4v2 battle using existing character kits, and visible Dev access. Existing first fight, canonical encounter count, combat rules, character art and saved data stay unchanged. Automated checks must exercise ascending, roof traversal and descending through existing movement APIs; browser checks must inspect the scene and actor grounding. Visual approval remains the user's decision.
 Design assumption for this slice: a flat-roof stone guardhouse with two stepped access routes, no interior or simultaneous under/over surfaces. Prefer existing atlas tiles; frame selection may be fixture-local to avoid turning masonry walls into rock cliffs. Do not implement a layered board or bulk-redesign the campaign for this task.
 
+### S8 — Correct the prototype's visual construction
+User: "como que queda raro" with a screenshot of the first building prototype.
+User authorized "dale" to correcting this same prototype with a perspective-aligned facade, coherent proportions and recognizable stairs, preserving traversable cells and characters before other campaign maps.
+User: "usa playwirght par ver leo antes de darmelo caundo este bien".
+Acceptance: inspect actual Playwright captures of the battle and Dev stairs before delivery; correct the frontal oversized door/banner and block-like stair appearance. Keep terrain elevations, routes, combatants, rules and canonical campaign unchanged. Visual feedback remains the user's approval, not a test verdict.
+
 ## Tasks
 
 - T1 [S1,S4,S5] inline; complete — optional architecture atlas, explicit map props, shared painter/sandbox integration, regression tests and schema docs. Risk: item 3 (shared renderer and map consumers). Commit: `6968bb7`; independent verifier passed; native review declined for this candidate.
@@ -46,6 +52,7 @@ Design assumption for this slice: a flat-roof stone guardhouse with two stepped 
 - T6 [S1–S5] inline checks plus independent verifier; pending — all-fight composition/connectivity, baseline differential checks, representative visual captures and bounded review. Risk: item 3. Commit: pending.
 - T7 [S6] inline; complete — actual encounter deployment preview, shared-map selector, honest missing-art markers and manual-mode preservation. Small contained dev-only addition; no writer or independent-verifier trigger. Risk: none. Commit: `4f3c0c0`; native medium / under_budget, no review due.
 - T8 [S1,S3,S4,S5,S7] inline; functional checks and independent verification passed; user visual approval pending — isolated climbable-building 4v2, Dev preview and playable route, roof/stair regression proof. No independent writer units; work inline. Risk: item 3 (shared sandbox walker target/depth interpolation corrected after reproduced RED). Initial baseline `a10c081`; current unit base `771595e` includes unrelated narrative/overlay commits, all preserved. Commit: `b5ea59e`; native high / candidate review declined.
+- T9 [S4,S5,S7,S8] inline; implemented and checked, user visual approval pending — fixture-local facade/stair artwork correction and Playwright visual inspection. Mapping worker needed because asset/render parity exceeded inline evidence budget; no writer trigger. T8 geometry and shared renderers preserved. Risk: none (fixture-local artwork/material selection). Base: `f4f1dcc`; commit: pending.
 
 ## Log
 
@@ -152,3 +159,19 @@ User: "dale" to the single climbable-building 4v2 proposal. This is the current 
 - Local unit `b5ea59e`: 11 paths, 507 additions / 18 deletions. Native committed-only assessment against `771595e` returned high, with explicit item 3 escalation. The five unrelated untracked T2 files were explicitly excluded using the canonical inventory; no campaign drafts entered this candidate.
 - User selected "Omitir esta vez". Executed the exact provider-owned decline once; response confirmed `action: declined`, `consent: declined_this_candidate`, target `sha256:a74b45aa505c59e219e3e5c36342b64cb61f842bb4e01f415f166548863a448a`. No review record/approval created; future review stays enabled.
 - Dev URL returned HTTP 200. User can try `/dev/maps.html?world=dev.climbable-building&actor=papafrita&preview=0` and `/tactical-battle.html?scene=climbable-building`. Await visual feedback before extending this design across the campaign. Existing full-campaign dead-party proof gap remains unchanged.
+
+### L18 — Visual correction authorization
+User: "como que queda raro" (screenshot).
+User: "dale" to the same-prototype visual correction proposal.
+User: "usa playwirght par ver leo antes de darmelo caundo este bien".
+- First facade reused frontal 256px props against 128px cells; adjusting their anchor did not fix perspective or proportions. Stair cells still displayed flat paving and tall cliffs, without smaller visible treads. Functional proof did not establish visual acceptance.
+- Implement fixture-local baked environment images/frames with a perspective-aligned smaller door/banner and multi-tread stair surfaces. Preserve cell heights, walkability, routes, characters and all shared renderer code. Material names may change only in this Dev fixture to select its new stair art identically in Dev and battle.
+- Checks: deterministic RED for fixture asset isolation and terrain preservation, then existing movement tests; Playwright before/after battle and both stair runs, at desktop and narrower viewport; inspect resulting images before reporting. All caches and captures stay in external scratch. Same feature-branch-chain delivery, no publication.
+
+### L19 — Corrected artwork and observed Playwright proof
+- Private atlas derivatives retain the original dungeon PNG/JSON and six registered packs unchanged. Baked the existing door/banner into the south-wall perspective, reduced their sizes, trimmed transparent margins to ground the doorway, and removed height-blind wood ground transitions that painted roof wood onto the courtyard. Added continuous stone courses, roof cornice and four pixel-textured treads per logical stair cell.
+- The fixture's ten stair cells now select material `stairs`; the complete height/collision layout, both routes, actor cells, existing kits and gameplay are unchanged. No shared painter, camera, walker, HUD, character or campaign code changed. Optional `scripts/author-building-art.mjs` uses the already-installed Playwright browser to reproduce the private assets; no dependency/install changes.
+- RED: new visual-isolation assertion failed against the original shared images; the independent full-board geometry assertion already passed. GREEN: 7 focused tests passed, including all movement/edge and new visual checks; web typecheck passed.
+- Playwright before captures reproduced the oversized frontal props/flat stair appearance. First revised capture exposed transparent source margins leaving the smaller doorway floating; trimming `contentBounds` corrected it before final checks. Parent opened actual final east-stair, west-stair, full battle and narrow overview captures; inspected feet contact, facade perspective, proportions and the continuous ascent. This is observed visual inspection, not user approval.
+- External command worker: 123 files / 951 unit tests passed; both typechecks and web build passed; 23 browser tests passed, including real battle Move, manual routes, save preservation, encounter preview and old atlas boards. Existing firstStage/storyMaps campaign traversal remains excluded for the previously documented dead-party bug; no campaign-wide completion claimed.
+- Scratch/captures: `/tmp/opencode/building-visual.QzPSbF/{before,final-browser,verified-browser}`. Narrow battle HUD still covers part of the board as before; the Map overview exposes the scene without that HUD. No shared layout change is in this correction. Keep capture evidence for user feedback; parent cleanup after use. Native candidate assessment and local commit pending; no publication authorized.
