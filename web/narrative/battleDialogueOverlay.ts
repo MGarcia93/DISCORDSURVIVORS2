@@ -1,4 +1,5 @@
 import type { BattleDialogueLine, createBattleDialogue } from '../../src/narrative/battleDialogue.js';
+import { cinematicPortrait } from '../cinematicPortraits.js';
 import './battleDialogue.css';
 
 /** Visual queue only. Pausing comments never submits or blocks a combat command. */
@@ -13,9 +14,18 @@ export function openBattleDialogueOverlay(host: HTMLElement, consumer: ReturnTyp
   speaker.dataset.testid = 'battle-comment-speaker';
   const text = document.createElement('p');
   text.dataset.testid = 'battle-comment-text';
+  const portrait = document.createElement('div');
+  portrait.className = 'battle-comment-portrait';
+  portrait.dataset.testid = 'battle-comment-portrait';
+  portrait.setAttribute('aria-hidden', 'true');
+  portrait.hidden = true;
+  const copy = document.createElement('div');
+  copy.className = 'battle-comment-copy';
+  copy.append(speaker, text);
   const message = document.createElement('div');
+  message.className = 'battle-comment-message';
   message.setAttribute('aria-live', 'polite');
-  message.append(speaker, text);
+  message.append(portrait, copy);
   const state = document.createElement('small');
   state.dataset.testid = 'battle-comments-state';
   const next = document.createElement('button');
@@ -41,6 +51,16 @@ export function openBattleDialogueOverlay(host: HTMLElement, consumer: ReturnTyp
     panel.dataset.kind = current?.kind ?? 'comment';
     speaker.textContent = current ? `${current.kind === 'warning' ? 'Warning · ' : ''}${current.speaker.label}` : '';
     text.textContent = current?.text ?? '';
+    const face = current ? cinematicPortrait(current.speaker.label) : null;
+    portrait.hidden = face === null;
+    if (face) {
+      portrait.style.backgroundImage = `url("${face.sheet}")`;
+      portrait.style.backgroundRepeat = 'no-repeat';
+      portrait.style.backgroundSize = '400% 300%';
+      portrait.style.backgroundPosition = `${(face.frame.column / 3) * 100}% ${(face.frame.row / 2) * 100}%`;
+    } else {
+      portrait.style.backgroundImage = '';
+    }
     state.textContent = consumer.isPaused() ? 'Comments paused; combat continues.' : 'Comments only — combat continues.';
     pause.textContent = consumer.isPaused() ? 'Resume comments' : 'Pause comments';
     pause.setAttribute('aria-pressed', String(consumer.isPaused()));

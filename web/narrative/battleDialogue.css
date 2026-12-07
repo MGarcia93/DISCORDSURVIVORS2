@@ -9,6 +9,10 @@
 }
 .battle-comments[hidden] { display: none; }
 .battle-comments[data-kind="warning"] { border-color: #f1bb67; }
+.battle-comment-message { display: flex; gap: 10px; align-items: flex-start; }
+.battle-comment-portrait { width: 56px; height: 56px; flex: 0 0 auto; border: 1px solid #835767; background-color: #0d0b12; background-repeat: no-repeat; image-rendering: pixelated; }
+.battle-comment-portrait[hidden] { display: none; }
+.battle-comment-copy { min-width: 0; }
 .battle-comments p { margin: 6px 0; }
 .battle-comments small { display: block; color: #c4acc0; margin-bottom: 8px; }
 .battle-comments button {

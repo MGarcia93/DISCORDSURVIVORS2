@@ -126,6 +126,8 @@ test('the battle bark browser lists and plays authored trigger lines', async ({ 
 
   await page.locator('.bark-card button').click();
   await expect(page.locator('[data-testid="battle-comments"]')).toBeVisible();
+  await expect(page.locator('[data-testid="battle-comment-portrait"]')).toBeVisible();
+  await expect(page.locator('[data-testid="battle-comment-portrait"]')).toHaveCSS('background-image', /url\(/);
   await expect(page.locator('[data-testid="battle-comment-speaker"]')).toHaveText('Solago');
   await expect(page.locator('[data-testid="battle-comment-text"]')).toHaveText('¿Por qué no le pegué?');
   await page.locator('[data-testid="battle-comments-next"]').click();
