@@ -1,0 +1,7259 @@
+{
+  "id": "11",
+  "name": "Phandalin — Sindicalistas",
+  "tileWidth": 128,
+  "tileHeight": 64,
+  "heightStep": 32,
+  "width": 12,
+  "height": 17,
+  "cells": [
+    {
+      "x": 2,
+      "y": 0,
+      "z": 5,
+      "ground": 5,
+      "walkable": false,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "2,0",
+      "neighbors": []
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 9.625,
+      "ground": 5,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa alta",
+      "house": "Casa alta",
+      "id": "3,0",
+      "neighbors": []
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 10.875,
+      "ground": 5,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa alta",
+      "house": "Casa alta",
+      "id": "4,0",
+      "neighbors": []
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 10.875,
+      "ground": 5,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa alta",
+      "house": "Casa alta",
+      "id": "5,0",
+      "neighbors": []
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 9.625,
+      "ground": 5,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa alta",
+      "house": "Casa alta",
+      "id": "6,0",
+      "neighbors": []
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Calle alta",
+      "id": "7,0",
+      "neighbors": [
+        "8,0",
+        "7,1"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Calle alta",
+      "id": "8,0",
+      "neighbors": [
+        "7,0",
+        "8,1"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 5,
+      "ground": 5,
+      "walkable": false,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "2,1",
+      "neighbors": []
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 9.625,
+      "ground": 5,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa alta",
+      "house": "Casa alta",
+      "id": "3,1",
+      "neighbors": []
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 10.875,
+      "ground": 5,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa alta",
+      "house": "Casa alta",
+      "id": "4,1",
+      "neighbors": []
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 10.875,
+      "ground": 5,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa alta",
+      "house": "Casa alta",
+      "id": "5,1",
+      "neighbors": []
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 9.625,
+      "ground": 5,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa alta",
+      "house": "Casa alta",
+      "id": "6,1",
+      "neighbors": []
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "7,1",
+      "neighbors": [
+        "8,1",
+        "7,0"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "8,1",
+      "neighbors": [
+        "7,1",
+        "8,2",
+        "8,0"
+      ]
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Calle alta",
+      "id": "0,2",
+      "neighbors": [
+        "1,2",
+        "0,3"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Calle alta",
+      "id": "1,2",
+      "neighbors": [
+        "0,2",
+        "1,3"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": false,
+      "tile": "floor_cobbles_large",
+      "zone": "Calle alta",
+      "id": "2,2",
+      "neighbors": []
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "3,2",
+      "neighbors": [
+        "4,2",
+        "3,3"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Calle alta",
+      "id": "4,2",
+      "neighbors": [
+        "5,2",
+        "3,2",
+        "4,3"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "5,2",
+      "neighbors": [
+        "6,2",
+        "4,2",
+        "5,3"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "6,2",
+      "neighbors": [
+        "5,2",
+        "6,3"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": false,
+      "tile": "floor_cobbles2",
+      "zone": "Calle alta",
+      "id": "7,2",
+      "neighbors": []
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "8,2",
+      "neighbors": [
+        "9,2",
+        "8,3",
+        "8,1"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "9,2",
+      "neighbors": [
+        "10,2",
+        "8,2",
+        "9,3"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Calle alta",
+      "id": "10,2",
+      "neighbors": [
+        "9,2",
+        "10,3"
+      ]
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Calle alta",
+      "id": "0,3",
+      "neighbors": [
+        "1,3",
+        "0,4",
+        "0,2"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "1,3",
+      "neighbors": [
+        "2,3",
+        "0,3",
+        "1,4",
+        "1,2"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "2,3",
+      "neighbors": [
+        "3,3",
+        "1,3",
+        "2,4"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "3,3",
+      "neighbors": [
+        "4,3",
+        "2,3",
+        "3,2"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "4,3",
+      "neighbors": [
+        "5,3",
+        "3,3",
+        "4,2"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "5,3",
+      "neighbors": [
+        "6,3",
+        "4,3",
+        "5,2"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Calle alta",
+      "id": "6,3",
+      "neighbors": [
+        "7,3",
+        "5,3",
+        "6,2"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Calle alta",
+      "id": "7,3",
+      "neighbors": [
+        "8,3",
+        "6,3"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Calle alta",
+      "id": "8,3",
+      "neighbors": [
+        "9,3",
+        "7,3",
+        "8,4",
+        "8,2"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Calle alta",
+      "id": "9,3",
+      "neighbors": [
+        "10,3",
+        "8,3",
+        "9,4",
+        "9,2"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Calle alta",
+      "id": "10,3",
+      "neighbors": [
+        "9,3",
+        "10,2"
+      ]
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Calle alta",
+      "id": "0,4",
+      "neighbors": [
+        "1,4",
+        "0,3"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Calle alta",
+      "id": "1,4",
+      "neighbors": [
+        "2,4",
+        "0,4",
+        "1,5",
+        "1,3"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "2,4",
+      "neighbors": [
+        "1,4",
+        "2,5",
+        "2,3"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 8.625,
+      "ground": 4,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa central",
+      "house": "Casa central",
+      "id": "3,4",
+      "neighbors": []
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 9.875,
+      "ground": 4,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa central",
+      "house": "Casa central",
+      "id": "4,4",
+      "neighbors": []
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 9.875,
+      "ground": 4,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa central",
+      "house": "Casa central",
+      "id": "5,4",
+      "neighbors": []
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 8.625,
+      "ground": 4,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa central",
+      "house": "Casa central",
+      "id": "6,4",
+      "neighbors": []
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 4,
+      "ground": 4,
+      "walkable": false,
+      "tile": "floor_cobbles_large",
+      "zone": "Calle alta",
+      "id": "7,4",
+      "neighbors": []
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "8,4",
+      "neighbors": [
+        "9,4",
+        "8,5",
+        "8,3"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "9,4",
+      "neighbors": [
+        "8,4",
+        "9,3"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 4,
+      "ground": 4,
+      "walkable": false,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "10,4",
+      "neighbors": []
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "1,5",
+      "neighbors": [
+        "2,5",
+        "1,4"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "2,5",
+      "neighbors": [
+        "1,5",
+        "2,4"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 8.625,
+      "ground": 4,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa central",
+      "house": "Casa central",
+      "id": "3,5",
+      "neighbors": []
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 9.875,
+      "ground": 4,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa central",
+      "house": "Casa central",
+      "id": "4,5",
+      "neighbors": []
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 9.875,
+      "ground": 4,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa central",
+      "house": "Casa central",
+      "id": "5,5",
+      "neighbors": []
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 8.625,
+      "ground": 4,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa central",
+      "house": "Casa central",
+      "id": "6,5",
+      "neighbors": []
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Calle alta",
+      "id": "7,5",
+      "neighbors": [
+        "8,5",
+        "7,6"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "8,5",
+      "neighbors": [
+        "7,5",
+        "8,6",
+        "8,4"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 7.625,
+      "ground": 3,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa oriental",
+      "house": "Casa oriental",
+      "id": "9,5",
+      "neighbors": []
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 7.625,
+      "ground": 3,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa oriental",
+      "house": "Casa oriental",
+      "id": "10,5",
+      "neighbors": []
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 3,
+      "ground": 3,
+      "walkable": false,
+      "tile": "floor_grass",
+      "zone": "Calle alta",
+      "id": "11,5",
+      "neighbors": []
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 6,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza occidental",
+      "house": "Terraza occidental",
+      "id": "1,6",
+      "neighbors": [
+        "2,6"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 6,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza occidental",
+      "house": "Terraza occidental",
+      "id": "2,6",
+      "neighbors": [
+        "3,6",
+        "1,6",
+        "2,7"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Acceso terraza",
+      "id": "3,6",
+      "neighbors": [
+        "2,6",
+        "3,7"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Calle alta",
+      "id": "4,6",
+      "neighbors": [
+        "5,6"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Calle alta",
+      "id": "5,6",
+      "neighbors": [
+        "6,6",
+        "4,6",
+        "5,7"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Calle alta",
+      "id": "6,6",
+      "neighbors": [
+        "7,6",
+        "5,6",
+        "6,7"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Calle alta",
+      "id": "7,6",
+      "neighbors": [
+        "8,6",
+        "6,6",
+        "7,7",
+        "7,5"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Calle alta",
+      "id": "8,6",
+      "neighbors": [
+        "7,6",
+        "8,7",
+        "8,5"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 7.625,
+      "ground": 3,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa oriental",
+      "house": "Casa oriental",
+      "id": "9,6",
+      "neighbors": []
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 7.625,
+      "ground": 3,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Casa oriental",
+      "house": "Casa oriental",
+      "id": "10,6",
+      "neighbors": []
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 3,
+      "ground": 3,
+      "walkable": false,
+      "tile": "floor_grass",
+      "zone": "Calle alta",
+      "id": "11,6",
+      "neighbors": []
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 6,
+      "ground": 4,
+      "walkable": false,
+      "tile": "floor_plaza",
+      "zone": "Terraza occidental",
+      "house": "Terraza occidental",
+      "id": "0,7",
+      "neighbors": []
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 6,
+      "ground": 4,
+      "walkable": false,
+      "tile": "floor_plaza",
+      "zone": "Terraza occidental",
+      "house": "Terraza occidental",
+      "id": "1,7",
+      "neighbors": []
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 6,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza occidental",
+      "house": "Terraza occidental",
+      "id": "2,7",
+      "neighbors": [
+        "2,6"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Acceso terraza",
+      "id": "3,7",
+      "neighbors": [
+        "3,8",
+        "3,6"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 2,
+      "ground": 2,
+      "walkable": false,
+      "tile": "floor_cobbles",
+      "zone": "Plaza",
+      "id": "4,7",
+      "neighbors": []
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Plaza",
+      "id": "5,7",
+      "neighbors": [
+        "6,7",
+        "5,8",
+        "5,6"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Plaza",
+      "id": "6,7",
+      "neighbors": [
+        "7,7",
+        "5,7",
+        "6,8",
+        "6,6"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "7,7",
+      "neighbors": [
+        "8,7",
+        "6,7",
+        "7,8",
+        "7,6"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Plaza",
+      "id": "8,7",
+      "neighbors": [
+        "7,7",
+        "8,6"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 5,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza oriental",
+      "house": "Terraza oriental",
+      "id": "9,7",
+      "neighbors": [
+        "10,7",
+        "9,8"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 5,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza oriental",
+      "house": "Terraza oriental",
+      "id": "10,7",
+      "neighbors": [
+        "9,7",
+        "10,8"
+      ]
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 3,
+      "ground": 3,
+      "walkable": false,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "11,7",
+      "neighbors": []
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Plaza",
+      "id": "0,8",
+      "neighbors": [
+        "1,8"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Plaza",
+      "id": "1,8",
+      "neighbors": [
+        "2,8",
+        "0,8"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Plaza",
+      "id": "2,8",
+      "neighbors": [
+        "3,8",
+        "1,8"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Acceso terraza",
+      "id": "3,8",
+      "neighbors": [
+        "4,8",
+        "2,8",
+        "3,7"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "4,8",
+      "neighbors": [
+        "5,8",
+        "3,8"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Plaza",
+      "id": "5,8",
+      "neighbors": [
+        "6,8",
+        "4,8",
+        "5,9",
+        "5,7"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "6,8",
+      "neighbors": [
+        "7,8",
+        "5,8",
+        "6,7"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Plaza",
+      "id": "7,8",
+      "neighbors": [
+        "6,8",
+        "7,9",
+        "7,7"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "z": 5,
+      "ground": 5,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Acceso terraza",
+      "id": "8,8",
+      "neighbors": [
+        "9,8",
+        "8,9"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 8,
+      "z": 5,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza oriental",
+      "house": "Terraza oriental",
+      "id": "9,8",
+      "neighbors": [
+        "10,8",
+        "8,8",
+        "9,9",
+        "9,7"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "z": 5,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza oriental",
+      "house": "Terraza oriental",
+      "id": "10,8",
+      "neighbors": [
+        "9,8",
+        "10,9",
+        "10,7"
+      ]
+    },
+    {
+      "x": 11,
+      "y": 8,
+      "z": 3,
+      "ground": 3,
+      "walkable": false,
+      "tile": "floor_grass",
+      "zone": "Plaza",
+      "id": "11,8",
+      "neighbors": []
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Plaza",
+      "id": "0,9",
+      "neighbors": [
+        "1,9",
+        "0,10"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Plaza",
+      "id": "1,9",
+      "neighbors": [
+        "2,9",
+        "0,9",
+        "1,10"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Plaza",
+      "id": "2,9",
+      "neighbors": [
+        "1,9",
+        "2,10"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "z": 2,
+      "ground": 2,
+      "walkable": false,
+      "tile": "floor_cobbles",
+      "zone": "Plaza",
+      "id": "3,9",
+      "neighbors": []
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "z": 2,
+      "ground": 2,
+      "walkable": false,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "4,9",
+      "neighbors": []
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Plaza",
+      "id": "5,9",
+      "neighbors": [
+        "5,10",
+        "5,8"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "z": 2,
+      "ground": 2,
+      "walkable": false,
+      "tile": "floor_cobbles",
+      "zone": "Plaza",
+      "id": "6,9",
+      "neighbors": []
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "7,9",
+      "neighbors": [
+        "7,10",
+        "7,8"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "z": 4,
+      "ground": 4,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Acceso terraza",
+      "id": "8,9",
+      "neighbors": [
+        "9,9",
+        "8,10",
+        "8,8"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 9,
+      "z": 5,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza oriental",
+      "house": "Terraza oriental",
+      "id": "9,9",
+      "neighbors": [
+        "10,9",
+        "8,9",
+        "9,10",
+        "9,8"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 9,
+      "z": 5,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza oriental",
+      "house": "Terraza oriental",
+      "id": "10,9",
+      "neighbors": [
+        "9,9",
+        "10,8"
+      ]
+    },
+    {
+      "x": 11,
+      "y": 9,
+      "z": 3,
+      "ground": 3,
+      "walkable": false,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "11,9",
+      "neighbors": []
+    },
+    {
+      "x": 0,
+      "y": 10,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Plaza",
+      "id": "0,10",
+      "neighbors": [
+        "1,10",
+        "0,11",
+        "0,9"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 10,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Plaza",
+      "id": "1,10",
+      "neighbors": [
+        "2,10",
+        "0,10",
+        "1,11",
+        "1,9"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Plaza",
+      "id": "2,10",
+      "neighbors": [
+        "3,10",
+        "1,10",
+        "2,9"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "3,10",
+      "neighbors": [
+        "4,10",
+        "2,10"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 10,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Plaza",
+      "id": "4,10",
+      "neighbors": [
+        "5,10",
+        "3,10"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Plaza",
+      "id": "5,10",
+      "neighbors": [
+        "6,10",
+        "4,10",
+        "5,9"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Plaza",
+      "id": "6,10",
+      "neighbors": [
+        "7,10",
+        "5,10"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "z": 2,
+      "ground": 2,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Plaza",
+      "id": "7,10",
+      "neighbors": [
+        "8,10",
+        "6,10",
+        "7,11",
+        "7,9"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "z": 3,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Acceso terraza",
+      "id": "8,10",
+      "neighbors": [
+        "7,10",
+        "8,9"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 10,
+      "z": 5,
+      "ground": 3,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Terraza oriental",
+      "house": "Terraza oriental",
+      "id": "9,10",
+      "neighbors": [
+        "9,9"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "z": 5,
+      "ground": 3,
+      "walkable": false,
+      "tile": "floor_plaza",
+      "zone": "Terraza oriental",
+      "house": "Terraza oriental",
+      "id": "10,10",
+      "neighbors": []
+    },
+    {
+      "x": 11,
+      "y": 10,
+      "z": 3,
+      "ground": 3,
+      "walkable": false,
+      "tile": "floor_grass",
+      "zone": "Plaza",
+      "id": "11,10",
+      "neighbors": []
+    },
+    {
+      "x": 0,
+      "y": 11,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "0,11",
+      "neighbors": [
+        "1,11",
+        "0,12",
+        "0,10"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 11,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "1,11",
+      "neighbors": [
+        "0,11",
+        "1,12",
+        "1,10"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 11,
+      "z": 5.625,
+      "ground": 1,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Taberna",
+      "house": "Taberna",
+      "id": "2,11",
+      "neighbors": []
+    },
+    {
+      "x": 3,
+      "y": 11,
+      "z": 6.875,
+      "ground": 1,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Taberna",
+      "house": "Taberna",
+      "id": "3,11",
+      "neighbors": []
+    },
+    {
+      "x": 4,
+      "y": 11,
+      "z": 6.875,
+      "ground": 1,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Taberna",
+      "house": "Taberna",
+      "id": "4,11",
+      "neighbors": []
+    },
+    {
+      "x": 5,
+      "y": 11,
+      "z": 5.625,
+      "ground": 1,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Taberna",
+      "house": "Taberna",
+      "id": "5,11",
+      "neighbors": []
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "z": 1,
+      "ground": 1,
+      "walkable": false,
+      "tile": "floor_cobbles",
+      "zone": "Entrada",
+      "id": "6,11",
+      "neighbors": []
+    },
+    {
+      "x": 7,
+      "y": 11,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Entrada",
+      "id": "7,11",
+      "neighbors": [
+        "8,11",
+        "7,12",
+        "7,10"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "8,11",
+      "neighbors": [
+        "9,11",
+        "7,11"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 11,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "9,11",
+      "neighbors": [
+        "10,11",
+        "8,11",
+        "9,12"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 11,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "10,11",
+      "neighbors": [
+        "11,11",
+        "9,11",
+        "10,12"
+      ]
+    },
+    {
+      "x": 11,
+      "y": 11,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "11,11",
+      "neighbors": [
+        "10,11"
+      ]
+    },
+    {
+      "x": 0,
+      "y": 12,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "0,12",
+      "neighbors": [
+        "1,12",
+        "0,13",
+        "0,11"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 12,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Entrada",
+      "id": "1,12",
+      "neighbors": [
+        "0,12",
+        "1,11"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 12,
+      "z": 5.625,
+      "ground": 1,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Taberna",
+      "house": "Taberna",
+      "id": "2,12",
+      "neighbors": []
+    },
+    {
+      "x": 3,
+      "y": 12,
+      "z": 6.875,
+      "ground": 1,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Taberna",
+      "house": "Taberna",
+      "id": "3,12",
+      "neighbors": []
+    },
+    {
+      "x": 4,
+      "y": 12,
+      "z": 6.875,
+      "ground": 1,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Taberna",
+      "house": "Taberna",
+      "id": "4,12",
+      "neighbors": []
+    },
+    {
+      "x": 5,
+      "y": 12,
+      "z": 5.625,
+      "ground": 1,
+      "walkable": false,
+      "tile": "roof_roof_flat",
+      "zone": "Taberna",
+      "house": "Taberna",
+      "id": "5,12",
+      "neighbors": []
+    },
+    {
+      "x": 6,
+      "y": 12,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "6,12",
+      "neighbors": [
+        "7,12",
+        "6,13"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 12,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "7,12",
+      "neighbors": [
+        "6,12",
+        "7,13",
+        "7,11"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 12,
+      "z": 1,
+      "ground": 1,
+      "walkable": false,
+      "tile": "floor_cobbles",
+      "zone": "Entrada",
+      "id": "8,12",
+      "neighbors": []
+    },
+    {
+      "x": 9,
+      "y": 12,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "9,12",
+      "neighbors": [
+        "10,12",
+        "9,13",
+        "9,11"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 12,
+      "z": 1,
+      "ground": 1,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "10,12",
+      "neighbors": [
+        "9,12",
+        "10,13",
+        "10,11"
+      ]
+    },
+    {
+      "x": 0,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "0,13",
+      "neighbors": [
+        "0,14",
+        "0,12"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": false,
+      "tile": "floor_cobbles2",
+      "zone": "Entrada",
+      "id": "1,13",
+      "neighbors": []
+    },
+    {
+      "x": 2,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "2,13",
+      "neighbors": [
+        "3,13",
+        "2,14"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "3,13",
+      "neighbors": [
+        "4,13",
+        "2,13",
+        "3,14"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Entrada",
+      "id": "4,13",
+      "neighbors": [
+        "5,13",
+        "3,13",
+        "4,14"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Entrada",
+      "id": "5,13",
+      "neighbors": [
+        "6,13",
+        "4,13",
+        "5,14"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Entrada",
+      "id": "6,13",
+      "neighbors": [
+        "7,13",
+        "5,13",
+        "6,14",
+        "6,12"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "7,13",
+      "neighbors": [
+        "8,13",
+        "6,13",
+        "7,12"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "8,13",
+      "neighbors": [
+        "9,13",
+        "7,13",
+        "8,14"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Entrada",
+      "id": "9,13",
+      "neighbors": [
+        "10,13",
+        "8,13",
+        "9,14",
+        "9,12"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 13,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "10,13",
+      "neighbors": [
+        "9,13",
+        "10,14",
+        "10,12"
+      ]
+    },
+    {
+      "x": 0,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "0,14",
+      "neighbors": [
+        "1,14",
+        "0,13"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "1,14",
+      "neighbors": [
+        "2,14",
+        "0,14",
+        "1,15"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "2,14",
+      "neighbors": [
+        "3,14",
+        "1,14",
+        "2,15",
+        "2,13"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "3,14",
+      "neighbors": [
+        "4,14",
+        "2,14",
+        "3,15",
+        "3,13"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "4,14",
+      "neighbors": [
+        "5,14",
+        "3,14",
+        "4,15",
+        "4,13"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "5,14",
+      "neighbors": [
+        "6,14",
+        "4,14",
+        "5,15",
+        "5,13"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "6,14",
+      "neighbors": [
+        "5,14",
+        "6,15",
+        "6,13"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": false,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "7,14",
+      "neighbors": []
+    },
+    {
+      "x": 8,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Entrada",
+      "id": "8,14",
+      "neighbors": [
+        "9,14",
+        "8,15",
+        "8,13"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "9,14",
+      "neighbors": [
+        "10,14",
+        "8,14",
+        "9,15",
+        "9,13"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 14,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Entrada",
+      "id": "10,14",
+      "neighbors": [
+        "9,14",
+        "10,13"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "1,15",
+      "neighbors": [
+        "2,15",
+        "1,14"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "2,15",
+      "neighbors": [
+        "3,15",
+        "1,15",
+        "2,16",
+        "2,14"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "3,15",
+      "neighbors": [
+        "4,15",
+        "2,15",
+        "3,16",
+        "3,14"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "4,15",
+      "neighbors": [
+        "5,15",
+        "3,15",
+        "4,16",
+        "4,14"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles",
+      "zone": "Entrada",
+      "id": "5,15",
+      "neighbors": [
+        "6,15",
+        "4,15",
+        "5,16",
+        "5,14"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles_large",
+      "zone": "Entrada",
+      "id": "6,15",
+      "neighbors": [
+        "7,15",
+        "5,15",
+        "6,16",
+        "6,14"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Entrada",
+      "id": "7,15",
+      "neighbors": [
+        "8,15",
+        "6,15",
+        "7,16"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_plaza",
+      "zone": "Entrada",
+      "id": "8,15",
+      "neighbors": [
+        "9,15",
+        "7,15",
+        "8,14"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 15,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_cobbles2",
+      "zone": "Entrada",
+      "id": "9,15",
+      "neighbors": [
+        "8,15",
+        "9,14"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 16,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "2,16",
+      "neighbors": [
+        "3,16",
+        "2,15"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 16,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "3,16",
+      "neighbors": [
+        "4,16",
+        "2,16",
+        "3,15"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 16,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "4,16",
+      "neighbors": [
+        "5,16",
+        "3,16",
+        "4,15"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 16,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "5,16",
+      "neighbors": [
+        "6,16",
+        "4,16",
+        "5,15"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 16,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "6,16",
+      "neighbors": [
+        "7,16",
+        "5,16",
+        "6,15"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 16,
+      "z": 0,
+      "ground": 0,
+      "walkable": true,
+      "tile": "floor_grass",
+      "zone": "Entrada",
+      "id": "7,16",
+      "neighbors": [
+        "6,16",
+        "7,15"
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 0,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 0,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 1,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 1,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 1,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 0,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 3,
+      "y": 0,
+      "z": 9.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "berry_bush_01",
+      "x": 0,
+      "y": 3,
+      "z": 4,
+      "layer": 6,
+      "scale": 0.4673994909066772,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 0,
+      "y": 4,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 0,
+      "y": 4,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 0,
+      "y": 4,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 2,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 1,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 2,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 1,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 0,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 3,
+      "y": 1,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_x_2",
+      "x": 3,
+      "y": 1,
+      "z": 7,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xp",
+      "x": 3,
+      "y": 1,
+      "z": 9.0,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 3,
+      "y": 1,
+      "z": 9.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 4,
+      "y": 0,
+      "z": 10.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "rubble_01",
+      "x": 0,
+      "y": 4,
+      "z": 4,
+      "layer": 6,
+      "scale": 0.43518776726767194,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "tree_01",
+      "x": 2,
+      "y": 2,
+      "z": 5,
+      "layer": 7,
+      "scale": 0.85,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 1,
+      "y": 4,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 3,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 1,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 3,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 1,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 0,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_x_2",
+      "x": 4,
+      "y": 1,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_x_2",
+      "x": 4,
+      "y": 1,
+      "z": 7,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_fill_x",
+      "x": 4,
+      "y": 1,
+      "z": 9,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xp",
+      "x": 4,
+      "y": 1,
+      "z": 10.25,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 4,
+      "y": 1,
+      "z": 10.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 5,
+      "y": 0,
+      "z": 10.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 2,
+      "y": 4,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 4,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 1,
+      "y": 5,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 4,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 1,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 6,
+      "y": 0,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 5,
+      "y": 1,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_y_2",
+      "x": 6,
+      "y": 0,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_x_2",
+      "x": 5,
+      "y": 1,
+      "z": 7,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_y_2",
+      "x": 6,
+      "y": 0,
+      "z": 7,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_fill_x",
+      "x": 5,
+      "y": 1,
+      "z": 9,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xn",
+      "x": 5,
+      "y": 1,
+      "z": 10.25,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 6,
+      "y": 0,
+      "z": 9.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 5,
+      "y": 1,
+      "z": 10.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 5,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 2,
+      "y": 5,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 0,
+      "y": 7,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 1,
+      "y": 6,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 6,
+      "y": 1,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 7,
+      "y": 0,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 0,
+      "y": 7,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 6,
+      "y": 1,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_y_2",
+      "x": 6,
+      "y": 1,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_x_2",
+      "x": 6,
+      "y": 1,
+      "z": 7,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_y_2",
+      "x": 6,
+      "y": 1,
+      "z": 7,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 0,
+      "y": 7,
+      "z": 6,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 1,
+      "y": 6,
+      "z": 6,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xn",
+      "x": 6,
+      "y": 1,
+      "z": 9.0,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 0,
+      "y": 7,
+      "z": 6,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 3,
+      "y": 4,
+      "z": 8.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 6,
+      "y": 1,
+      "z": 9.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 8,
+      "y": 0,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 8,
+      "y": 0,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_2",
+      "x": 0,
+      "y": 8,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 8,
+      "y": 0,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 6,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 8,
+      "y": 0,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 8,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 1,
+      "y": 7,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 6,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 5,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 5,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 6,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 7,
+      "y": 1,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 8,
+      "y": 0,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_x_2",
+      "x": 1,
+      "y": 7,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_y_2",
+      "x": 2,
+      "y": 6,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 3,
+      "y": 5,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_x_2",
+      "x": 3,
+      "y": 5,
+      "z": 6,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 1,
+      "y": 7,
+      "z": 6,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 6,
+      "z": 6,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xp",
+      "x": 3,
+      "y": 5,
+      "z": 8.0,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 1,
+      "y": 7,
+      "z": 6,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_y",
+      "x": 2,
+      "y": 6,
+      "z": 6,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 3,
+      "y": 5,
+      "z": 8.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 4,
+      "y": 4,
+      "z": 9.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "flower_bush_01",
+      "x": 8,
+      "y": 0,
+      "z": 5,
+      "layer": 6,
+      "scale": 0.407044490239477,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "bench_01",
+      "x": 1,
+      "y": 7,
+      "z": 6,
+      "layer": 7,
+      "scale": 0.5,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 8,
+      "y": 1,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 8,
+      "y": 1,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_2",
+      "x": 1,
+      "y": 8,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 8,
+      "y": 1,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_y_2",
+      "x": 3,
+      "y": 6,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 4,
+      "y": 5,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 3,
+      "y": 6,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 7,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 8,
+      "y": 1,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 9,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 1,
+      "y": 8,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 7,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 5,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 6,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 6,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 7,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 8,
+      "y": 1,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 6,
+      "y": 3,
+      "z": 4,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 2,
+      "y": 7,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_y_2",
+      "x": 2,
+      "y": 7,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_x_2",
+      "x": 4,
+      "y": 5,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_x_2",
+      "x": 4,
+      "y": 5,
+      "z": 6,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_fill_x",
+      "x": 4,
+      "y": 5,
+      "z": 8,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 7,
+      "z": 6,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xp",
+      "x": 4,
+      "y": 5,
+      "z": 9.25,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 2,
+      "y": 7,
+      "z": 6,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_y",
+      "x": 2,
+      "y": 7,
+      "z": 6,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 4,
+      "y": 5,
+      "z": 9.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 5,
+      "y": 4,
+      "z": 9.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "crate_01",
+      "x": 7,
+      "y": 2,
+      "z": 5,
+      "layer": 7,
+      "scale": 0.45,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 0,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_2",
+      "x": 2,
+      "y": 8,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_y_2",
+      "x": 3,
+      "y": 7,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 4,
+      "y": 6,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_y_1",
+      "x": 2,
+      "y": 8,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 3,
+      "y": 7,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 5,
+      "y": 5,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 8,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 10,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 1,
+      "y": 9,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 6,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 2,
+      "y": 8,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 7,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 5,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 6,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 7,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 8,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 7,
+      "y": 3,
+      "z": 4,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 5,
+      "y": 5,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_y_2",
+      "x": 6,
+      "y": 4,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_x_2",
+      "x": 5,
+      "y": 5,
+      "z": 6,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_y_2",
+      "x": 6,
+      "y": 4,
+      "z": 6,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_fill_x",
+      "x": 5,
+      "y": 5,
+      "z": 8,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xn",
+      "x": 5,
+      "y": 5,
+      "z": 9.25,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 6,
+      "y": 4,
+      "z": 8.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 5,
+      "y": 5,
+      "z": 9.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "berry_bush_01",
+      "x": 0,
+      "y": 10,
+      "z": 2,
+      "layer": 6,
+      "scale": 0.37757292658393315,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "rubble_01",
+      "x": 1,
+      "y": 9,
+      "z": 2,
+      "layer": 6,
+      "scale": 0.37945801580029154,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 1,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 3,
+      "y": 8,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_y_1",
+      "x": 3,
+      "y": 8,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 5,
+      "y": 6,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 6,
+      "y": 5,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_y_1",
+      "x": 6,
+      "y": 5,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 7,
+      "y": 4,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 9,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 1,
+      "y": 10,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 9,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 4,
+      "y": 7,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 8,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 5,
+      "y": 6,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 6,
+      "y": 5,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 7,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 8,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 6,
+      "y": 5,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_y_2",
+      "x": 6,
+      "y": 5,
+      "z": 4,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_x_2",
+      "x": 6,
+      "y": 5,
+      "z": 6,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_y_2",
+      "x": 6,
+      "y": 5,
+      "z": 6,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xn",
+      "x": 6,
+      "y": 5,
+      "z": 8.0,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 6,
+      "y": 5,
+      "z": 8.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 1,
+      "y": 10,
+      "z": 2,
+      "layer": 6,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "market_stall_01",
+      "x": 4,
+      "y": 7,
+      "z": 2,
+      "layer": 7,
+      "scale": 0.7,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "barrel_01",
+      "x": 7,
+      "y": 4,
+      "z": 4,
+      "layer": 7,
+      "scale": 0.48,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 2,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 0,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 2,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 2,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 6,
+      "y": 6,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 2,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 8,
+      "y": 4,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 10,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 10,
+      "y": 2,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 1,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 10,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 3,
+      "y": 9,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 4,
+      "y": 8,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 5,
+      "y": 7,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 6,
+      "y": 6,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 7,
+      "y": 5,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 8,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 9,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 10,
+      "y": 2,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 7,
+      "y": 5,
+      "z": 3,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 2,
+      "y": 10,
+      "z": 2,
+      "layer": 6,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "sack_01",
+      "x": 3,
+      "y": 9,
+      "z": 2,
+      "layer": 7,
+      "scale": 0.45,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 3,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 1,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 3,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 3,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 7,
+      "y": 6,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 3,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 9,
+      "y": 4,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 1,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 3,
+      "y": 10,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 4,
+      "y": 9,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 5,
+      "y": 8,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 6,
+      "y": 7,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 7,
+      "y": 6,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 8,
+      "y": 5,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 10,
+      "y": 3,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 6,
+      "y": 7,
+      "z": 2,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 8,
+      "y": 5,
+      "z": 3,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 2,
+      "y": 11,
+      "z": 5.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "rubble_01",
+      "x": 0,
+      "y": 13,
+      "z": 0,
+      "layer": 6,
+      "scale": 0.546472391050861,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 3,
+      "y": 10,
+      "z": 2,
+      "layer": 6,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "market_stall_01",
+      "x": 4,
+      "y": 9,
+      "z": 2,
+      "layer": 7,
+      "scale": 0.75,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 0,
+      "y": 14,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 4,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 2,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 4,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 4,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 8,
+      "y": 6,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 4,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 10,
+      "y": 4,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 0,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 1,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 4,
+      "y": 10,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 5,
+      "y": 9,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 6,
+      "y": 8,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 7,
+      "y": 7,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 8,
+      "y": 6,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 5,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 4,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 7,
+      "y": 7,
+      "z": 2,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 2,
+      "y": 12,
+      "z": 1,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_x_2",
+      "x": 2,
+      "y": 12,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xp",
+      "x": 2,
+      "y": 12,
+      "z": 5.0,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 2,
+      "y": 12,
+      "z": 5.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 3,
+      "y": 11,
+      "z": 6.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 9,
+      "y": 5,
+      "z": 7.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "berry_bush_01",
+      "x": 0,
+      "y": 14,
+      "z": 0,
+      "layer": 6,
+      "scale": 0.42655083304337876,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 4,
+      "y": 10,
+      "z": 2,
+      "layer": 6,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "rubble_01",
+      "x": 10,
+      "y": 4,
+      "z": 4,
+      "layer": 6,
+      "scale": 0.48440282870048357,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "tree_01",
+      "x": 1,
+      "y": 13,
+      "z": 0,
+      "layer": 7,
+      "scale": 0.8,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "tree_01",
+      "x": 10,
+      "y": 4,
+      "z": 4,
+      "layer": 7,
+      "scale": 0.75,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 3,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 5,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 1,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 10,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 6,
+      "y": 9,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 7,
+      "y": 8,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 8,
+      "y": 7,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 6,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 5,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_x_2",
+      "x": 3,
+      "y": 12,
+      "z": 1,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_x_2",
+      "x": 3,
+      "y": 12,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 9,
+      "y": 6,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_y_2",
+      "x": 10,
+      "y": 5,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_fill_x",
+      "x": 3,
+      "y": 12,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_x_2",
+      "x": 9,
+      "y": 6,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_y_2",
+      "x": 10,
+      "y": 5,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xp",
+      "x": 3,
+      "y": 12,
+      "z": 6.25,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xp",
+      "x": 9,
+      "y": 6,
+      "z": 7.0,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 3,
+      "y": 12,
+      "z": 6.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 4,
+      "y": 11,
+      "z": 6.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xp",
+      "x": 9,
+      "y": 6,
+      "z": 7.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 10,
+      "y": 5,
+      "z": 7.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 5,
+      "y": 10,
+      "z": 2,
+      "layer": 6,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "well_01",
+      "x": 6,
+      "y": 9,
+      "z": 2,
+      "layer": 7,
+      "scale": 0.65,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 1,
+      "y": 15,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 5,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 4,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 5,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 6,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 11,
+      "y": 5,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_y_2",
+      "x": 8,
+      "y": 8,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 8,
+      "y": 8,
+      "z": 4,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 1,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 2,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 6,
+      "y": 10,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 7,
+      "y": 9,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 7,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 6,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 11,
+      "y": 5,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 8,
+      "y": 8,
+      "z": 5,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 4,
+      "y": 12,
+      "z": 1,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_y_2",
+      "x": 5,
+      "y": 11,
+      "z": 1,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_x_2",
+      "x": 4,
+      "y": 12,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_y_2",
+      "x": 5,
+      "y": 11,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_x_2",
+      "x": 10,
+      "y": 6,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_y_2",
+      "x": 10,
+      "y": 6,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_fill_x",
+      "x": 4,
+      "y": 12,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_x_2",
+      "x": 10,
+      "y": 6,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_y_2",
+      "x": 10,
+      "y": 6,
+      "z": 5,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 7,
+      "z": 5,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xn",
+      "x": 4,
+      "y": 12,
+      "z": 6.25,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xn",
+      "x": 10,
+      "y": 6,
+      "z": 7.0,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 5,
+      "y": 11,
+      "z": 5.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 4,
+      "y": 12,
+      "z": 6.25,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 10,
+      "y": 6,
+      "z": 7.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "flower_bush_01",
+      "x": 1,
+      "y": 15,
+      "z": 0,
+      "layer": 6,
+      "scale": 0.471973580918448,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 6,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 5,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 6,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 7,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 11,
+      "y": 6,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 8,
+      "y": 9,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_y_1",
+      "x": 8,
+      "y": 9,
+      "z": 3,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 2,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 3,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 4,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 6,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 7,
+      "y": 10,
+      "z": 2,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 8,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 7,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 11,
+      "y": 6,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 8,
+      "y": 9,
+      "z": 4,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_xp",
+      "x": 7,
+      "y": 10,
+      "z": 2,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 8,
+      "y": 9,
+      "z": 4,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 5,
+      "y": 12,
+      "z": 1,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_y_2",
+      "x": 5,
+      "y": 12,
+      "z": 1,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_timber_x_2",
+      "x": 5,
+      "y": 12,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_window_y_2",
+      "x": 5,
+      "y": 12,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_y_2",
+      "x": 10,
+      "y": 7,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "gable_steep_xn",
+      "x": 5,
+      "y": 12,
+      "z": 5.0,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 8,
+      "z": 5,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 7,
+      "z": 5,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "steep_xn",
+      "x": 5,
+      "y": 12,
+      "z": 5.0,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_y",
+      "x": 10,
+      "y": 7,
+      "z": 5,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "flower_bush_01",
+      "x": 11,
+      "y": 6,
+      "z": 3,
+      "layer": 6,
+      "scale": 0.38585623224146365,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "barrel_01",
+      "x": 6,
+      "y": 11,
+      "z": 1,
+      "layer": 7,
+      "scale": 0.48,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 2,
+      "y": 16,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 7,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 6,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 7,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_2",
+      "x": 8,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 11,
+      "y": 7,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 2,
+      "y": 16,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 3,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 5,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 6,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 7,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 8,
+      "y": 10,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 9,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 8,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 11,
+      "y": 7,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 7,
+      "y": 11,
+      "z": 1,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 8,
+      "y": 10,
+      "z": 3,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_y_2",
+      "x": 10,
+      "y": 8,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 9,
+      "z": 5,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 8,
+      "z": 5,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_y",
+      "x": 10,
+      "y": 8,
+      "z": 5,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "flower_bush_01",
+      "x": 2,
+      "y": 16,
+      "z": 0,
+      "layer": 6,
+      "scale": 0.5414747704558294,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "tavern_sign_01",
+      "x": 6,
+      "y": 12,
+      "z": 1,
+      "layer": 7,
+      "scale": 0.52,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 3,
+      "y": 16,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 8,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 7,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 8,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_2",
+      "x": 9,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 11,
+      "y": 8,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 3,
+      "y": 16,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 4,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 5,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 6,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 7,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 8,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 10,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 9,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 11,
+      "y": 8,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 6,
+      "y": 13,
+      "z": 0,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 8,
+      "y": 11,
+      "z": 1,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_x_2",
+      "x": 9,
+      "y": 10,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_y_2",
+      "x": 10,
+      "y": 9,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 9,
+      "y": 10,
+      "z": 5,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 9,
+      "z": 5,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 9,
+      "y": 10,
+      "z": 5,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_y",
+      "x": 10,
+      "y": 9,
+      "z": 5,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "berry_bush_01",
+      "x": 3,
+      "y": 16,
+      "z": 0,
+      "layer": 6,
+      "scale": 0.4446371277832359,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "rubble_01",
+      "x": 11,
+      "y": 8,
+      "z": 3,
+      "layer": 6,
+      "scale": 0.41605768507913027,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 4,
+      "y": 16,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 9,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 8,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 9,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_2",
+      "x": 10,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 11,
+      "y": 9,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 4,
+      "y": 16,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 5,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 6,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 7,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 8,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 9,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 10,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 11,
+      "y": 9,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stair_plaza_yn",
+      "x": 7,
+      "y": 13,
+      "z": 0,
+      "layer": 2.1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneDoor_x_2",
+      "x": 10,
+      "y": 10,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stoneWindow_y_2",
+      "x": 10,
+      "y": 10,
+      "z": 3,
+      "layer": 3,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 10,
+      "z": 5,
+      "layer": 4,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_x",
+      "x": 10,
+      "y": 10,
+      "z": 5,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "parapet_stone_y",
+      "x": 10,
+      "y": 10,
+      "z": 5,
+      "layer": 5,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "berry_bush_01",
+      "x": 4,
+      "y": 16,
+      "z": 0,
+      "layer": 6,
+      "scale": 0.4693668967087984,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "stone_arch_01",
+      "x": 5,
+      "y": 15,
+      "z": 0,
+      "layer": 7,
+      "scale": 1.05,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "crate_stack_01",
+      "x": 8,
+      "y": 12,
+      "z": 1,
+      "layer": 7,
+      "scale": 0.58,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "barrel_01",
+      "x": 10,
+      "y": 10,
+      "z": 5,
+      "layer": 7,
+      "scale": 0.45,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 5,
+      "y": 16,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 10,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 9,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 10,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_2",
+      "x": 11,
+      "y": 10,
+      "z": 1,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 11,
+      "y": 10,
+      "z": 2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 5,
+      "y": 16,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 6,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 7,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 8,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 9,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 11,
+      "y": 10,
+      "z": 3,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "berry_bush_01",
+      "x": 11,
+      "y": 10,
+      "z": 3,
+      "layer": 6,
+      "scale": 0.5484914638115655,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "lantern_post_01",
+      "x": 7,
+      "y": 14,
+      "z": 0,
+      "layer": 7,
+      "scale": 0.6,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 6,
+      "y": 16,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 12,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 11,
+      "y": 11,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 11,
+      "y": 11,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_stone2_x_1",
+      "x": 10,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 10,
+      "y": 12,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_1",
+      "x": 11,
+      "y": 11,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_1",
+      "x": 11,
+      "y": 11,
+      "z": 0,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 6,
+      "y": 16,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 7,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 8,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 9,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 10,
+      "y": 12,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 11,
+      "y": 11,
+      "z": 1,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 7,
+      "y": 16,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 7,
+      "y": 16,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 8,
+      "y": 15,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 13,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_grass",
+      "x": 7,
+      "y": 16,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_plaza",
+      "x": 8,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 9,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles_large",
+      "x": 10,
+      "y": 13,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "berry_bush_01",
+      "x": 10,
+      "y": 13,
+      "z": 0,
+      "layer": 6,
+      "scale": 0.5178948115945241,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 9,
+      "y": 15,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 9,
+      "y": 15,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_x_2",
+      "x": 10,
+      "y": 14,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "wall_rough_y_2",
+      "x": 10,
+      "y": 14,
+      "z": -2,
+      "layer": 1,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles2",
+      "x": 9,
+      "y": 15,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "floor_cobbles",
+      "x": 10,
+      "y": 14,
+      "z": 0,
+      "layer": 2,
+      "scale": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "tile": "berry_bush_01",
+      "x": 10,
+      "y": 14,
+      "z": 0,
+      "layer": 6,
+      "scale": 0.37112355588173984,
+      "dx": 0,
+      "dy": 0
+    }
+  ],
+  "canvas": {
+    "width": 2100,
+    "height": 1250,
+    "originX": 1100,
+    "originY": 280
+  }
+}

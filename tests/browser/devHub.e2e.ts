@@ -13,7 +13,7 @@ test('every development page is its own route and reads the real data', async ({
 
   await page.goto('/dev/');
   await expect(page.getByRole('heading', { name: 'Dev · Hub' })).toBeVisible();
-  await expect(page.locator('a.card')).toHaveCount(10);
+  await expect(page.locator('a.card')).toHaveCount(11);
   await expect(page.getByRole('link', { name: 'Dialogues', exact: true })).toBeVisible();
   await expect(page.locator('a.card', { hasText: 'Cast portraits' })).toBeVisible();
 

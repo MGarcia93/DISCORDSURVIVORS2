@@ -1,0 +1,492 @@
+{
+  "image": "tiles.png",
+  "tileWidth": 128,
+  "tileHeight": 64,
+  "heightStep": 32,
+  "tiles": {
+    "barrel_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "bench_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "berry_bush_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "crate_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "crate_stack_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "floor_cobbles": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "floor",
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "floor_cobbles2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "floor",
+      "x": 1536,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "floor_cobbles_large": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "floor",
+      "x": 1792,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "floor_grass": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "floor",
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "floor_plaza": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "floor",
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "flower_bush_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "gable_fill_x": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "building",
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "gable_steep_xn": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "building",
+      "x": 1024,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "gable_steep_xp": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "building",
+      "x": 1280,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "lantern_post_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 1536,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "market_stall_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 1792,
+      "y": 256,
+      "w": 256,
+      "h": 256
+    },
+    "parapet_stone_x": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "edge",
+      "x": 512,
+      "y": 512,
+      "w": 256,
+      "h": 256
+    },
+    "parapet_stone_y": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "edge",
+      "x": 768,
+      "y": 512,
+      "w": 256,
+      "h": 256
+    },
+    "rubble_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 1024,
+      "y": 512,
+      "w": 256,
+      "h": 256
+    },
+    "sack_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 1280,
+      "y": 512,
+      "w": 256,
+      "h": 256
+    },
+    "stair_plaza_xp": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "stair",
+      "x": 1536,
+      "y": 512,
+      "w": 256,
+      "h": 256
+    },
+    "stair_plaza_yn": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "stair",
+      "x": 1792,
+      "y": 512,
+      "w": 256,
+      "h": 256
+    },
+    "steep_xn": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "building",
+      "x": 0,
+      "y": 768,
+      "w": 256,
+      "h": 256
+    },
+    "steep_xp": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "building",
+      "x": 256,
+      "y": 768,
+      "w": 256,
+      "h": 256
+    },
+    "stone_arch_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 512,
+      "y": 768,
+      "w": 256,
+      "h": 256
+    },
+    "tavern_sign_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 768,
+      "y": 768,
+      "w": 256,
+      "h": 256
+    },
+    "tree_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 1024,
+      "y": 768,
+      "w": 256,
+      "h": 256
+    },
+    "wall_rough_x_1": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 1280,
+      "y": 768,
+      "w": 256,
+      "h": 256
+    },
+    "wall_rough_x_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 1536,
+      "y": 768,
+      "w": 256,
+      "h": 256
+    },
+    "wall_rough_y_1": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 1792,
+      "y": 768,
+      "w": 256,
+      "h": 256
+    },
+    "wall_rough_y_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 0,
+      "y": 1024,
+      "w": 256,
+      "h": 256
+    },
+    "wall_stone2_x_1": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 256,
+      "y": 1024,
+      "w": 256,
+      "h": 256
+    },
+    "wall_stone2_x_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 512,
+      "y": 1024,
+      "w": 256,
+      "h": 256
+    },
+    "wall_stone2_y_1": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 768,
+      "y": 1024,
+      "w": 256,
+      "h": 256
+    },
+    "wall_stone2_y_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 1024,
+      "y": 1024,
+      "w": 256,
+      "h": 256
+    },
+    "wall_stoneDoor_x_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 1280,
+      "y": 1024,
+      "w": 256,
+      "h": 256
+    },
+    "wall_stoneDoor_y_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 1536,
+      "y": 1024,
+      "w": 256,
+      "h": 256
+    },
+    "wall_stoneWindow_x_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 1792,
+      "y": 1024,
+      "w": 256,
+      "h": 256
+    },
+    "wall_stoneWindow_y_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 0,
+      "y": 1280,
+      "w": 256,
+      "h": 256
+    },
+    "wall_timber_x_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 256,
+      "y": 1280,
+      "w": 256,
+      "h": 256
+    },
+    "wall_timber_y_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 512,
+      "y": 1280,
+      "w": 256,
+      "h": 256
+    },
+    "wall_window_x_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 768,
+      "y": 1280,
+      "w": 256,
+      "h": 256
+    },
+    "wall_window_y_2": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "wall",
+      "x": 1024,
+      "y": 1280,
+      "w": 256,
+      "h": 256
+    },
+    "well_01": {
+      "anchor": {
+        "x": 128,
+        "y": 224
+      },
+      "type": "prop",
+      "x": 1280,
+      "y": 1280,
+      "w": 256,
+      "h": 256
+    }
+  }
+}

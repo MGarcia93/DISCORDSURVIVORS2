@@ -36,6 +36,7 @@ export const row = (...children: readonly (Node | string)[]): HTMLElement => {
 
 export const pages = [
   { id: 'maps', href: '/dev/maps.html', label: 'Maps', note: 'Every authored battle map with its real tileset and actors.' },
+  { id: 'phandalin', href: '/dev/phandalin.html', label: 'Phandalin V7', note: 'The supplied town scene with the existing cast and authored walking routes.' },
   { id: 'cinematics', href: '/dev/cinematics.html', label: 'Cinematics', note: 'Prologue cinematics and the authored story scenes.' },
   { id: 'dialogues', href: '/dev/dialogues.html', label: 'Dialogues', note: 'Play any authored story dialogue scene.' },
   { id: 'barks', href: '/dev/barks.html', label: 'Battle barks', note: 'Every authored combat trigger line, shown as an in-battle comment.' },
