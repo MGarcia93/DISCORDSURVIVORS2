@@ -78,6 +78,6 @@ test('masonry is fixture-local and does not mutate original terrain or demo beha
   const pack = slice.CLIMBABLE_BUILDING_APPEARANCE.pack;
   expect(pack).not.toBe(atlasPack('dungeon'));
   expect(atlasPack('dungeon')!.terrain).toEqual(dungeon);
-  expect(pack.terrain.frames.cliff_rock_left!.frame).toEqual(dungeon.frames.cliff_flagstone_left.frame);
-  expect(pack.terrain.frames.cliff_rock_right!.frame).toEqual(dungeon.frames.cliff_flagstone_right.frame);
+  expect(pack.terrain.frames.cliff_rock_left!.frame).toEqual(pack.terrain.frames.cliff_flagstone_left!.frame);
+  expect(pack.terrain.frames.cliff_rock_right!.frame).toEqual(pack.terrain.frames.cliff_flagstone_right!.frame);
 });

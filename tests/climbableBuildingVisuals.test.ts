@@ -11,18 +11,18 @@ test('the corrected facade and stair artwork are private to the building fixture
   expect(validateAtlas(pack.terrain)).toEqual([]);
   expect(validateAtlas(pack.props)).toEqual([]);
   for (const kind of ['terrain', 'props'] as const) {
-    const bytes = readFileSync(new URL(`../web/assets/tilesets/climbable-building/building_${kind}.png`, import.meta.url));
+    const bytes = readFileSync(new URL('../web/assets/tilesets/building-kit-v4/building_tiles_v4.png', import.meta.url));
     expect({ w: bytes.readUInt32BE(16), h: bytes.readUInt32BE(20) }).toEqual(pack[kind].meta.size);
   }
-  const door = pack.props.frames.wooden_door_01!;
-  expect(door.frame.w).toBeLessThan(160);
-  expect(door.frame.h).toBeLessThan(180);
+  const door = pack.props.frames.wall_door_x_2!;
+  expect(door.frame.w).toBe(256);
+  expect(door.anchor).toEqual({ x: 64, y: 176 });
   const stair = CLIMBABLE_BUILDING_MAP.materials.filter((entry) => entry.material === 'stairs');
   expect(stair).toHaveLength(10);
   expect(stair.every((entry) => planSurface(pack.terrain, {
     ...entry, elevation: 1,
   }, []) === 'stairs_north')).toBe(true);
-  expect(pack.terrain.frames.stairs_north!.anchor).toEqual({ x: 64, y: 48 });
+  expect(pack.terrain.frames.stairs_north!.anchor!.y).toBeCloseTo(144 - 32 * 2 / 3);
 });
 
 test('visual corrections preserve the complete board height and collision layout', () => {

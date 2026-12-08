@@ -9,7 +9,7 @@ import { prepareTacticalCampaignBattle } from '../../src/integration/tacticalCam
 import { squadBindings, DEFAULT_SQUAD } from '../app/squad.js';
 import { catalogIds } from '../audio/catalog.js';
 import { audioCatalog } from '../audio/catalogData.js';
-import { atlasPack } from './environments.js';
+import { BUILDING_KIT_V4_PACK } from './buildingKitV4.js';
 import type { BoardAppearance } from './tileset.js';
 import type { BoardProp } from './themes.js';
 import mapSource from '../../data/maps/dev/climbable-building.json' with { type: 'json' };
@@ -17,30 +17,14 @@ import encounters from '../../data/encounters/dev-climbable-building.json' with 
 import abilities from '../../data/combat/abilities.json' with { type: 'json' };
 import heroes from '../../data/combat/heroes.json' with { type: 'json' };
 import enemies from '../../data/combat/enemies.json' with { type: 'json' };
-import buildingTerrain from '../assets/tilesets/climbable-building/building_terrain.json' with { type: 'json' };
-import buildingProps from '../assets/tilesets/climbable-building/building_props.json' with { type: 'json' };
-import buildingTerrainImage from '../assets/tilesets/climbable-building/building_terrain.png';
-import buildingPropsImage from '../assets/tilesets/climbable-building/building_props.png';
 
 /** Non-canonical, exterior-only terrain proof; no campaign progress or save storage. */
 export const CLIMBABLE_BUILDING_MAP = loadBattleMap(mapSource);
 export const CLIMBABLE_BUILDING_START = { x: 9, y: 9 } as const;
 
-const dungeon = atlasPack('dungeon')!;
-const left = buildingTerrain.frames.cliff_flagstone_left!;
-const right = buildingTerrain.frames.cliff_flagstone_right!;
-
-/** Private artwork: perspective/scale corrections never alter any shared dungeon asset. */
+/** The V4 kit replaces only this fixture's presentation, never its movement geometry. */
 export const CLIMBABLE_BUILDING_APPEARANCE: BoardAppearance = {
-  pack: { ...dungeon,
-    terrainImage: buildingTerrainImage,
-    propsImage: buildingPropsImage,
-    terrain: { ...buildingTerrain, frames: { ...buildingTerrain.frames,
-      cliff_rock_left: { ...left, terrain: 'rock' },
-      cliff_rock_right: { ...right, terrain: 'rock' },
-    } },
-    props: buildingProps,
-  },
+  pack: BUILDING_KIT_V4_PACK,
   materials: CLIMBABLE_BUILDING_MAP.materials,
 };
 export const CLIMBABLE_BUILDING_PROPS: readonly BoardProp[] = CLIMBABLE_BUILDING_MAP.props

@@ -17,17 +17,23 @@ goblins using their authored kits. Ordinary demo routes are unchanged.
 This is a non-canonical, exterior-only terrain slice, not another campaign fight.
 The roof is 16 walkable cells at height 6 with two step-by-step access routes;
 walls are height differences, not a blocked building image. The fixture reuses
-the dungeon source artwork in private `climbable-building` atlases: smaller door
-and banner baked onto the south facade, continuous masonry courses, a roof lip,
-and four visible treads per logical stair cell. Stair midpoints still coincide
-with the actor's actual height. Only the fixture's material selection changes;
-terrain elevations, collision and both traversal routes are unchanged.
+the supplied **building kit V4** through its private bitmap adapter. Cobbles,
+flat roof tiles, northward plaza stairs, stone walls and the facade's door/window
+come from the unchanged supplied PNG. Stair midpoints still coincide with the
+actor's actual height. Terrain elevations, collision and both traversal routes
+are unchanged; the source kit's `walkable` flags do not create board cells.
 It does not change shared
 atlas bytes, movement rules, saves, or add an interior below the roof.
 
-Regenerate these private atlases with `node scripts/author-building-art.mjs`
-using the project's existing Playwright/Chromium installation. This optional
-offline authoring tool is not part of the runtime or the normal build.
+The originals and provenance are in `web/assets/tilesets/building-kit-v4/`.
+`web/tactical/buildingKitV4.ts` adapts the 256px source crops to our 128×64 board:
+flat bitmap center `(128,144)`, wall-top `(128,112)`, and explicit tread/facade
+anchors. The kit is not registered as a replacement for the six shared packs.
+Sloped roofs, ridges, ramps and underpasses are not enabled by this fixture.
+
+The previous generated `climbable-building` atlases and optional
+`scripts/author-building-art.mjs` remain as the earlier prototype's source;
+they are no longer imported by the active scene.
 
 Run `npm test -- tests/climbableBuilding.test.ts` for route/compatibility checks,
 and `npm run test:browser -- tests/browser/climbableBuilding.e2e.ts` for the Dev
@@ -35,6 +41,9 @@ walk, sprite grounding and linked 4v2 battle.
 The browser check captures both stair runs, the rooftop, the real battle after
 moving, and a narrower viewport. Inspect those captures: passing movement tests
 alone does not establish that the environment reads correctly.
+`npm test -- tests/buildingKitV4.test.ts tests/climbableBuildingVisuals.test.ts`
+checks source checksums, piece mapping, image bounds, anchors and unchanged
+height/collision layout.
 
 ## Try the forest
 

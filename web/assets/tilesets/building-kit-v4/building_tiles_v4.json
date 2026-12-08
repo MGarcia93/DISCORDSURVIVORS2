@@ -1,0 +1,7172 @@
+{
+  "tileWidth": 128,
+  "tileHeight": 64,
+  "heightStep": 32,
+  "cellSize": 256,
+  "image": "building_tiles_v4.png",
+  "materialImage": "materials.png",
+  "materials": {
+    "cobbles": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "cobbles2": {
+      "x": 128,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "plaza": {
+      "x": 256,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "grass": {
+      "x": 384,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "dirt": {
+      "x": 512,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "stone": {
+      "x": 640,
+      "y": 0,
+      "w": 96,
+      "h": 128
+    },
+    "stone2": {
+      "x": 0,
+      "y": 128,
+      "w": 96,
+      "h": 128
+    },
+    "rough": {
+      "x": 128,
+      "y": 128,
+      "w": 96,
+      "h": 128
+    },
+    "timber": {
+      "x": 256,
+      "y": 128,
+      "w": 96,
+      "h": 128
+    },
+    "door": {
+      "x": 384,
+      "y": 128,
+      "w": 96,
+      "h": 128
+    },
+    "window": {
+      "x": 512,
+      "y": 128,
+      "w": 96,
+      "h": 128
+    },
+    "stoneDoor": {
+      "x": 640,
+      "y": 128,
+      "w": 96,
+      "h": 128
+    },
+    "stoneWindow": {
+      "x": 0,
+      "y": 256,
+      "w": 96,
+      "h": 128
+    },
+    "roof": {
+      "x": 128,
+      "y": 256,
+      "w": 96,
+      "h": 96
+    },
+    "roofDark": {
+      "x": 256,
+      "y": 256,
+      "w": 96,
+      "h": 96
+    },
+    "cobbles_large": {
+      "x": 384,
+      "y": 256,
+      "w": 96,
+      "h": 96
+    },
+    "cobbles2_large": {
+      "x": 512,
+      "y": 256,
+      "w": 96,
+      "h": 96
+    },
+    "plaza_large": {
+      "x": 640,
+      "y": 256,
+      "w": 96,
+      "h": 96
+    },
+    "stone2_large": {
+      "x": 0,
+      "y": 384,
+      "w": 96,
+      "h": 128
+    },
+    "stone_large": {
+      "x": 128,
+      "y": 384,
+      "w": 96,
+      "h": 128
+    },
+    "roof_large": {
+      "x": 256,
+      "y": 384,
+      "w": 96,
+      "h": 96
+    },
+    "roofDark_large": {
+      "x": 384,
+      "y": 384,
+      "w": 96,
+      "h": 96
+    }
+  },
+  "tiles": [
+    {
+      "id": "floor_cobbles",
+      "type": "floor",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "cobbles",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "floor_cobbles2",
+      "type": "floor",
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "cobbles2",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "floor_plaza",
+      "type": "floor",
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "floor_grass",
+      "type": "floor",
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "grass",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "floor_dirt",
+      "type": "floor",
+      "x": 1024,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "floor_cobbles_large",
+      "type": "floor",
+      "x": 1280,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "cobbles_large",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "floor_cobbles2_large",
+      "type": "floor",
+      "x": 1536,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "cobbles2_large",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "floor_plaza_large",
+      "type": "floor",
+      "x": 1792,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "plaza_large",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "wall_stone_x_1",
+      "type": "wall",
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 1,
+      "walkable": false
+    },
+    {
+      "id": "wall_stone_x_2",
+      "type": "wall",
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_stone_y_1",
+      "type": "wall",
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 1,
+      "walkable": false
+    },
+    {
+      "id": "wall_stone_y_2",
+      "type": "wall",
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_stone2_x_1",
+      "type": "wall",
+      "x": 1024,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 1,
+      "walkable": false
+    },
+    {
+      "id": "wall_stone2_x_2",
+      "type": "wall",
+      "x": 1280,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_stone2_y_1",
+      "type": "wall",
+      "x": 1536,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 1,
+      "walkable": false
+    },
+    {
+      "id": "wall_stone2_y_2",
+      "type": "wall",
+      "x": 1792,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_rough_x_1",
+      "type": "wall",
+      "x": 0,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 1,
+      "walkable": false
+    },
+    {
+      "id": "wall_rough_x_2",
+      "type": "wall",
+      "x": 256,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_rough_y_1",
+      "type": "wall",
+      "x": 512,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 1,
+      "walkable": false
+    },
+    {
+      "id": "wall_rough_y_2",
+      "type": "wall",
+      "x": 768,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_timber_x_1",
+      "type": "wall",
+      "x": 1024,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 1,
+      "walkable": false
+    },
+    {
+      "id": "wall_timber_x_2",
+      "type": "wall",
+      "x": 1280,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_timber_y_1",
+      "type": "wall",
+      "x": 1536,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 1,
+      "walkable": false
+    },
+    {
+      "id": "wall_timber_y_2",
+      "type": "wall",
+      "x": 1792,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_door_x_2",
+      "type": "wall",
+      "x": 0,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "door",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_door_y_2",
+      "type": "wall",
+      "x": 256,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "door",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_window_x_2",
+      "type": "wall",
+      "x": 512,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "window",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_window_y_2",
+      "type": "wall",
+      "x": 768,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "window",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_stoneDoor_x_2",
+      "type": "wall",
+      "x": 1024,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stoneDoor",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_stoneDoor_y_2",
+      "type": "wall",
+      "x": 1280,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stoneDoor",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_stoneWindow_x_2",
+      "type": "wall",
+      "x": 1536,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stoneWindow",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "axis": "x",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "wall_stoneWindow_y_2",
+      "type": "wall",
+      "x": 1792,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stoneWindow",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "axis": "y",
+      "height": 2,
+      "walkable": false
+    },
+    {
+      "id": "roof_roof_flat",
+      "type": "roof",
+      "x": 0,
+      "y": 1024,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "roof_roof_xp",
+      "type": "roof",
+      "x": 256,
+      "y": 1024,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0.5,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "roof_roof_xn",
+      "type": "roof",
+      "x": 512,
+      "y": 1024,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0,
+              0.5
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0.5,
+        0,
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "roof_roof_yp",
+      "type": "roof",
+      "x": 768,
+      "y": 1024,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              0,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "roof_roof_yn",
+      "type": "roof",
+      "x": 1024,
+      "y": 1024,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0,
+              0.5
+            ],
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0.5,
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "roof_roofDark_flat",
+      "type": "roof",
+      "x": 1280,
+      "y": 1024,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "roof_roofDark_xp",
+      "type": "roof",
+      "x": 1536,
+      "y": 1024,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0.5,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "roof_roofDark_xn",
+      "type": "roof",
+      "x": 1792,
+      "y": 1024,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0,
+              0,
+              0.5
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0.5,
+        0,
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "roof_roofDark_yp",
+      "type": "roof",
+      "x": 0,
+      "y": 1280,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              0,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "roof_roofDark_yn",
+      "type": "roof",
+      "x": 256,
+      "y": 1280,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0,
+              0,
+              0.5
+            ],
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0.5,
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "roof_plaza_flat",
+      "type": "roof",
+      "x": 512,
+      "y": 1280,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "roof_plaza_xp",
+      "type": "roof",
+      "x": 768,
+      "y": 1280,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0.5,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "roof_plaza_xn",
+      "type": "roof",
+      "x": 1024,
+      "y": 1280,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0.5
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0.5,
+        0,
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "roof_plaza_yp",
+      "type": "roof",
+      "x": 1280,
+      "y": 1280,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              0,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "roof_plaza_yn",
+      "type": "roof",
+      "x": 1536,
+      "y": 1280,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0.5
+            ],
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0.5,
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "stair_plaza_xp",
+      "type": "stair",
+      "x": 1792,
+      "y": 1280,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.0
+            ],
+            [
+              0.0,
+              0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.3333333333333333,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0.3333333333333333,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.6666666666666666,
+              0,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              0,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0.6666666666666666,
+              0,
+              1.0
+            ],
+            [
+              1.0,
+              0,
+              1.0
+            ],
+            [
+              1.0,
+              1,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "xp"
+    },
+    {
+      "id": "stair_plaza_xn",
+      "type": "stair",
+      "x": 0,
+      "y": 1536,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.0
+            ],
+            [
+              1.0,
+              1,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              1.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.6666666666666667,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              1,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0.6666666666666667,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.33333333333333337,
+              1,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              1,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0.33333333333333337,
+              1,
+              1.0
+            ],
+            [
+              0.0,
+              1,
+              1.0
+            ],
+            [
+              0.0,
+              0,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "xn"
+    },
+    {
+      "id": "stair_plaza_yp",
+      "type": "stair",
+      "x": 256,
+      "y": 1536,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.0
+            ],
+            [
+              1,
+              0.0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              1,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.3333333333333333,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              1,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666666,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              1,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              1,
+              1.0,
+              1.0
+            ],
+            [
+              0,
+              1.0,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "yp"
+    },
+    {
+      "id": "stair_plaza_yn",
+      "type": "stair",
+      "x": 512,
+      "y": 1536,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.0
+            ],
+            [
+              0,
+              1.0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.6666666666666667,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.33333333333333337,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              0,
+              0.0,
+              1.0
+            ],
+            [
+              1,
+              0.0,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "yn"
+    },
+    {
+      "id": "stair_dirt_xp",
+      "type": "stair",
+      "x": 768,
+      "y": 1536,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.0
+            ],
+            [
+              0.0,
+              0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.3333333333333333,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0.3333333333333333,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.6666666666666666,
+              0,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              0,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0.6666666666666666,
+              0,
+              1.0
+            ],
+            [
+              1.0,
+              0,
+              1.0
+            ],
+            [
+              1.0,
+              1,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "xp"
+    },
+    {
+      "id": "stair_dirt_xn",
+      "type": "stair",
+      "x": 1024,
+      "y": 1536,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.0
+            ],
+            [
+              1.0,
+              1,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              1.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.6666666666666667,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              1,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0.6666666666666667,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.33333333333333337,
+              1,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              1,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0.33333333333333337,
+              1,
+              1.0
+            ],
+            [
+              0.0,
+              1,
+              1.0
+            ],
+            [
+              0.0,
+              0,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "xn"
+    },
+    {
+      "id": "stair_dirt_yp",
+      "type": "stair",
+      "x": 1280,
+      "y": 1536,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.0
+            ],
+            [
+              1,
+              0.0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              1,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.3333333333333333,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              1,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666666,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              1,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              1,
+              1.0,
+              1.0
+            ],
+            [
+              0,
+              1.0,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "yp"
+    },
+    {
+      "id": "stair_dirt_yn",
+      "type": "stair",
+      "x": 1536,
+      "y": 1536,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.0
+            ],
+            [
+              0,
+              1.0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.6666666666666667,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.33333333333333337,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "dirt",
+          "vertices": [
+            [
+              0,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              0,
+              0.0,
+              1.0
+            ],
+            [
+              1,
+              0.0,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "yn"
+    },
+    {
+      "id": "stair_timber_xp",
+      "type": "stair",
+      "x": 1792,
+      "y": 1536,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.0
+            ],
+            [
+              0.0,
+              0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.0,
+              1,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.3333333333333333,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.3333333333333333,
+              0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0.3333333333333333,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.3333333333333333,
+              1,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.6666666666666666,
+              0,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666666,
+              0,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0.6666666666666666,
+              0,
+              1.0
+            ],
+            [
+              1.0,
+              0,
+              1.0
+            ],
+            [
+              1.0,
+              1,
+              1.0
+            ],
+            [
+              0.6666666666666666,
+              1,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "xp"
+    },
+    {
+      "id": "stair_timber_xn",
+      "type": "stair",
+      "x": 0,
+      "y": 1792,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.0
+            ],
+            [
+              1.0,
+              1,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1.0,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              1,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.3333333333333333
+            ],
+            [
+              1.0,
+              0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.6666666666666667,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.3333333333333333
+            ],
+            [
+              0.6666666666666667,
+              1,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0.6666666666666667,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              1,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0.33333333333333337,
+              1,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              0.6666666666666666
+            ],
+            [
+              0.33333333333333337,
+              1,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0.33333333333333337,
+              1,
+              1.0
+            ],
+            [
+              0.0,
+              1,
+              1.0
+            ],
+            [
+              0.0,
+              0,
+              1.0
+            ],
+            [
+              0.33333333333333337,
+              0,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "xn"
+    },
+    {
+      "id": "stair_timber_yp",
+      "type": "stair",
+      "x": 256,
+      "y": 1792,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.0
+            ],
+            [
+              1,
+              0.0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.3333333333333333,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.3333333333333333,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666666,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0.6666666666666666,
+              1.0
+            ],
+            [
+              1,
+              1.0,
+              1.0
+            ],
+            [
+              0,
+              1.0,
+              1.0
+            ],
+            [
+              0,
+              0.6666666666666666,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "yp"
+    },
+    {
+      "id": "stair_timber_yn",
+      "type": "stair",
+      "x": 512,
+      "y": 1792,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.0
+            ],
+            [
+              0,
+              1.0,
+              0.0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1.0,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              1,
+              1.0,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.3333333333333333
+            ],
+            [
+              0,
+              0.6666666666666667,
+              0.3333333333333333
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              0.6666666666666667,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              1,
+              0.6666666666666667,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              0.6666666666666666
+            ],
+            [
+              0,
+              0.33333333333333337,
+              0.6666666666666666
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              0.33333333333333337,
+              1.0
+            ],
+            [
+              0,
+              0.0,
+              1.0
+            ],
+            [
+              1,
+              0.0,
+              1.0
+            ],
+            [
+              1,
+              0.33333333333333337,
+              1.0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "rise": 1,
+      "direction": "yn"
+    },
+    {
+      "id": "parapet_stone_x",
+      "type": "edge",
+      "x": 768,
+      "y": 1792,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone",
+          "vertices": [
+            [
+              0,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "height": 0.45,
+      "axis": "x",
+      "walkable": false
+    },
+    {
+      "id": "parapet_stone2_x",
+      "type": "edge",
+      "x": 1024,
+      "y": 1792,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "height": 0.45,
+      "axis": "x",
+      "walkable": false
+    },
+    {
+      "id": "parapet_timber_x",
+      "type": "edge",
+      "x": 1280,
+      "y": 1792,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "height": 0.45,
+      "axis": "x",
+      "walkable": false
+    },
+    {
+      "id": "parapet_stone_y",
+      "type": "edge",
+      "x": 1536,
+      "y": 1792,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone",
+          "vertices": [
+            [
+              1,
+              0,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "height": 0.45,
+      "axis": "y",
+      "walkable": false
+    },
+    {
+      "id": "parapet_stone2_y",
+      "type": "edge",
+      "x": 1792,
+      "y": 1792,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "height": 0.45,
+      "axis": "y",
+      "walkable": false
+    },
+    {
+      "id": "parapet_timber_y",
+      "type": "edge",
+      "x": 0,
+      "y": 2048,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0.45
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "height": 0.45,
+      "axis": "y",
+      "walkable": false
+    },
+    {
+      "id": "retaining_x_1",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2_large",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 1,
+      "axis": "x",
+      "x": 256,
+      "y": 2048,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "retaining_x_2",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2_large",
+          "vertices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 2,
+      "axis": "x",
+      "x": 512,
+      "y": 2048,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "retaining_x_3",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2_large",
+          "vertices": [
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 3,
+      "axis": "x",
+      "x": 768,
+      "y": 2048,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "foundation_stone_x",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone",
+          "vertices": [
+            [
+              0,
+              1,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.5,
+      "axis": "x",
+      "x": 1024,
+      "y": 2048,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "foundation_rough_x",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              0,
+              1,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.5,
+      "axis": "x",
+      "x": 1280,
+      "y": 2048,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "floor_separator_stone2_x",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              0.2
+            ],
+            [
+              1,
+              1,
+              0.2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.2,
+      "axis": "x",
+      "x": 1536,
+      "y": 2048,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "roof_eave_stone2_x",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              0.18
+            ],
+            [
+              1,
+              1,
+              0.18
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.18,
+      "axis": "x",
+      "x": 1792,
+      "y": 2048,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "floor_separator_timber_x",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1,
+              0.2
+            ],
+            [
+              1,
+              1,
+              0.2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.2,
+      "axis": "x",
+      "x": 0,
+      "y": 2304,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "roof_eave_timber_x",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1,
+              0.18
+            ],
+            [
+              1,
+              1,
+              0.18
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.18,
+      "axis": "x",
+      "x": 256,
+      "y": 2304,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "parapet_cap_x",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              0.35
+            ],
+            [
+              1,
+              1,
+              0.35
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0.83,
+              0.35
+            ],
+            [
+              1,
+              0.83,
+              0.35
+            ],
+            [
+              1,
+              1,
+              0.35
+            ],
+            [
+              0,
+              1,
+              0.35
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.35,
+      "axis": "x",
+      "x": 512,
+      "y": 2304,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "gable_x_0",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.5,
+      "axis": "x",
+      "x": 768,
+      "y": 2304,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "gable_x_1",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.5,
+      "axis": "x",
+      "x": 1024,
+      "y": 2304,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "retaining_y_1",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2_large",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 1,
+      "axis": "y",
+      "x": 1280,
+      "y": 2304,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "retaining_y_2",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2_large",
+          "vertices": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 2,
+      "axis": "y",
+      "x": 1536,
+      "y": 2304,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "retaining_y_3",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2_large",
+          "vertices": [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 3,
+      "axis": "y",
+      "x": 1792,
+      "y": 2304,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "foundation_stone_y",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone",
+          "vertices": [
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 0.5,
+      "axis": "y",
+      "x": 0,
+      "y": 2560,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "foundation_rough_y",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              1,
+              0,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 0.5,
+      "axis": "y",
+      "x": 256,
+      "y": 2560,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "floor_separator_stone2_y",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              0.2
+            ],
+            [
+              1,
+              1,
+              0.2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 0.2,
+      "axis": "y",
+      "x": 512,
+      "y": 2560,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "roof_eave_stone2_y",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              0.18
+            ],
+            [
+              1,
+              1,
+              0.18
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 0.18,
+      "axis": "y",
+      "x": 768,
+      "y": 2560,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "floor_separator_timber_y",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0,
+              0.2
+            ],
+            [
+              1,
+              1,
+              0.2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 0.2,
+      "axis": "y",
+      "x": 1024,
+      "y": 2560,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "roof_eave_timber_y",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0,
+              0.18
+            ],
+            [
+              1,
+              1,
+              0.18
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 0.18,
+      "axis": "y",
+      "x": 1280,
+      "y": 2560,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "parapet_cap_y",
+      "type": "edge",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              0.35
+            ],
+            [
+              1,
+              1,
+              0.35
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        },
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0.83,
+              0,
+              0.35
+            ],
+            [
+              1,
+              0,
+              0.35
+            ],
+            [
+              1,
+              1,
+              0.35
+            ],
+            [
+              0.83,
+              1,
+              0.35
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": false,
+      "height": 0.35,
+      "axis": "y",
+      "x": 1536,
+      "y": 2560,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "gable_y_0",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0.5
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 0.5,
+      "axis": "y",
+      "x": 1792,
+      "y": 2560,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "gable_y_1",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 0.5,
+      "axis": "y",
+      "x": 0,
+      "y": 2816,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "corner_stone2_out",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 1,
+      "x": 256,
+      "y": 2816,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "corner_stone2_in",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 1,
+      "x": 512,
+      "y": 2816,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "corner_rough_out",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 1,
+      "x": 768,
+      "y": 2816,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "corner_rough_in",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "rough",
+          "vertices": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 1,
+      "x": 1024,
+      "y": 2816,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "corner_timber_out",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 1,
+      "x": 1280,
+      "y": 2816,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "corner_timber_in",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "timber",
+          "vertices": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": false,
+      "height": 1,
+      "x": 1536,
+      "y": 2816,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "ridge_roof_x",
+      "type": "roof",
+      "faces": [
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              0.5,
+              1,
+              0.5
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0.5,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 0.87
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centerHeight": 0.5,
+      "profile": "ridge",
+      "axis": "x",
+      "x": 1792,
+      "y": 2816,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "ridge_roof_y",
+      "type": "roof",
+      "faces": [
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0.5,
+              0.5
+            ],
+            [
+              0,
+              0.5,
+              0.5
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0.5,
+              0.5
+            ],
+            [
+              1,
+              0.5,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 0.87
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centerHeight": 0.5,
+      "profile": "ridge",
+      "axis": "y",
+      "x": 0,
+      "y": 3072,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "ridge_roofDark_x",
+      "type": "roof",
+      "faces": [
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              0.5,
+              1,
+              0.5
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0.5,
+              1,
+              0.5
+            ]
+          ],
+          "shade": 0.87
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centerHeight": 0.5,
+      "profile": "ridge",
+      "axis": "x",
+      "x": 256,
+      "y": 3072,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "ridge_roofDark_y",
+      "type": "roof",
+      "faces": [
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0.5,
+              0.5
+            ],
+            [
+              0,
+              0.5,
+              0.5
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "roofDark",
+          "vertices": [
+            [
+              0,
+              0.5,
+              0.5
+            ],
+            [
+              1,
+              0.5,
+              0.5
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 0.87
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centerHeight": 0.5,
+      "profile": "ridge",
+      "axis": "y",
+      "x": 512,
+      "y": 3072,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "street_ramp_xp",
+      "type": "ramp",
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "direction": "xp",
+      "rise": 1,
+      "x": 768,
+      "y": 3072,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "stair_side_xp_x",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 0.85
+        }
+      ],
+      "walkable": false,
+      "axis": "x",
+      "direction": "xp",
+      "height": 1,
+      "x": 1024,
+      "y": 3072,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "stair_side_xp_y",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.85
+        }
+      ],
+      "walkable": false,
+      "axis": "y",
+      "direction": "xp",
+      "height": 1,
+      "x": 1280,
+      "y": 3072,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "street_ramp_xn",
+      "type": "ramp",
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "direction": "xn",
+      "rise": 1,
+      "x": 1536,
+      "y": 3072,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "stair_side_xn_x",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 0.85
+        }
+      ],
+      "walkable": false,
+      "axis": "x",
+      "direction": "xn",
+      "height": 1,
+      "x": 1792,
+      "y": 3072,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "street_ramp_yp",
+      "type": "ramp",
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "direction": "yp",
+      "rise": 1,
+      "x": 0,
+      "y": 3328,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "stair_side_yp_x",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 0.85
+        }
+      ],
+      "walkable": false,
+      "axis": "x",
+      "direction": "yp",
+      "height": 1,
+      "x": 256,
+      "y": 3328,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "stair_side_yp_y",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.85
+        }
+      ],
+      "walkable": false,
+      "axis": "y",
+      "direction": "yp",
+      "height": 1,
+      "x": 512,
+      "y": 3328,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "street_ramp_yn",
+      "type": "ramp",
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "direction": "yn",
+      "rise": 1,
+      "x": 768,
+      "y": 3328,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "stair_side_yn_y",
+      "type": "wall",
+      "faces": [
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "shade": 0.85
+        }
+      ],
+      "walkable": false,
+      "axis": "y",
+      "direction": "yn",
+      "height": 1,
+      "x": 1024,
+      "y": 3328,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "landing_plaza",
+      "type": "floor",
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "x": 1280,
+      "y": 3328,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "landing_cobbles",
+      "type": "floor",
+      "faces": [
+        {
+          "material": "cobbles",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "x": 1536,
+      "y": 3328,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "landing_grass",
+      "type": "floor",
+      "faces": [
+        {
+          "material": "grass",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "x": 1792,
+      "y": 3328,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "walkway_plaza",
+      "type": "floor",
+      "faces": [
+        {
+          "material": "plaza",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              0.0
+            ],
+            [
+              1,
+              1,
+              0.0
+            ],
+            [
+              1,
+              1,
+              -0.25
+            ],
+            [
+              0,
+              1,
+              -0.25
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              0.0
+            ],
+            [
+              1,
+              1,
+              0.0
+            ],
+            [
+              1,
+              1,
+              -0.25
+            ],
+            [
+              1,
+              0,
+              -0.25
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "x": 0,
+      "y": 3584,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    },
+    {
+      "id": "walkway_roof",
+      "type": "floor",
+      "faces": [
+        {
+          "material": "roof",
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              0,
+              1,
+              0.0
+            ],
+            [
+              1,
+              1,
+              0.0
+            ],
+            [
+              1,
+              1,
+              -0.25
+            ],
+            [
+              0,
+              1,
+              -0.25
+            ]
+          ],
+          "shade": 1
+        },
+        {
+          "material": "stone2",
+          "vertices": [
+            [
+              1,
+              0,
+              0.0
+            ],
+            [
+              1,
+              1,
+              0.0
+            ],
+            [
+              1,
+              1,
+              -0.25
+            ],
+            [
+              1,
+              0,
+              -0.25
+            ]
+          ],
+          "shade": 0.83
+        }
+      ],
+      "walkable": true,
+      "cornerHeights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "x": 256,
+      "y": 3584,
+      "w": 256,
+      "h": 256,
+      "anchor": {
+        "x": 128,
+        "y": 144
+      }
+    }
+  ],
+  "version": 4,
+  "projection": {
+    "tileWidth": 128,
+    "tileHeight": 64,
+    "heightStep": 32
+  }
+}

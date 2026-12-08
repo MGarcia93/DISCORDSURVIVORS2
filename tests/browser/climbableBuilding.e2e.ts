@@ -6,9 +6,16 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(({ anchor }) => {
     const original = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function (...args: any[]) {
-      if (args[0] instanceof HTMLImageElement && args[0].src.includes('/climbable-building/building_')) {
+      if (args[0] instanceof HTMLImageElement && args[0].src.includes('/building-kit-v4/')) {
         const draws = ((window as any).__buildingDraws ??= {});
-        draws[args[0].src.includes('props') ? 'props' : 'terrain'] = true;
+        const facade = args[2] === 768 && (args[1] === 0 || args[1] === 1536);
+        draws[facade ? 'props' : 'terrain'] = true;
+        if (args[1] === 0 && args[2] === 0) {
+          // V4's bitmap ground center is (128,144), not its geometric vertex origin.
+          (window as any).__v4GroundCenter = {
+            x: args[5] + 128 * args[7] / 256, y: args[6] + 144 * args[8] / 256,
+          };
+        }
       }
       if (args[0] instanceof HTMLImageElement && args[0].src.includes('/sprites/papafrita/sheet.png')) {
         (window as any).__walkerFeet = { x: args[5] + anchor.x * 0.72, y: args[6] + anchor.y * 0.72 };
@@ -33,6 +40,11 @@ test('Dev walking climbs, crosses and descends with feet on each actual surface'
   await page.goto('/dev/maps.html?world=dev.climbable-building&actor=papafrita&preview=0');
   await expect(page.getByTestId('play-climbable-building')).toHaveAttribute('href', '/tactical-battle.html?scene=climbable-building');
   await expect(page.getByTestId('world-status')).toContainText('(9, 9), height 0');
+  await expect.poll(() => page.evaluate(() => (window as any).__v4GroundCenter ?? null)).not.toBeNull();
+  const ground = await page.evaluate(() => ({ point: (window as any).__v4GroundCenter,
+    width: document.querySelector('canvas')!.width }));
+  // The last painted ground cell is (12,11): its artwork must meet the board projection.
+  expect(ground.point).toEqual({ x: ground.width / 2 + 64, y: 140 + 23 * 32 });
   const route = [
     ['ArrowUp', 9, 8, 1], ['ArrowUp', 9, 7, 2], ['ArrowUp', 9, 6, 3],
     ['ArrowUp', 9, 5, 4], ['ArrowUp', 9, 4, 5], ['ArrowLeft', 8, 4, 6],

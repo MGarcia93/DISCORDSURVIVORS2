@@ -27,7 +27,7 @@
     "R": { "material": "wood", "elevation": 6, "blocked": false, "blocksSight": false }
   },
   "props": [
-    { "cell": { "x": 6, "y": 7 }, "sprite": "wooden_door_01" },
-    { "cell": { "x": 5, "y": 7 }, "sprite": "castle_banner_01" }
+    { "cell": { "x": 6, "y": 7 }, "sprite": "wall_door_x_2" },
+    { "cell": { "x": 5, "y": 7 }, "sprite": "wall_stoneWindow_x_2" }
   ]
 }
