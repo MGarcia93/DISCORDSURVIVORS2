@@ -7,60 +7,151 @@
     "amb-leaves-a",
     "amb-bird-c"
   ],
+  "rows": [
+    "0000000000000000",
+    "0000010000002000",
+    "0002131000441400",
+    "0041333102115140",
+    "0416373311555512",
+    "2166877995555551",
+    "1556686655555514",
+    "4155666555555140",
+    "0415565555511200",
+    "0021555555144000",
+    "0004155551400000",
+    "0000411114000000",
+    "0000044440000000",
+    "0000000000000000"
+  ],
   "legend": {
-    ".": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
       "material": "grass",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
-    "=": {
-      "material": "dirt",
+    "2": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "3": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "road",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
-    "T": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true,
-      "prop": "tree_small_01"
-    },
-    "R": {
-      "material": "dirt",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false,
-      "prop": "rock_cluster_01"
-    },
-    "L": {
-      "material": "dirt",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false,
-      "prop": "log_01"
-    },
-    "b": {
-      "material": "grass",
-      "elevation": 0,
+    "6": {
+      "material": "road",
+      "elevation": 1,
       "blocked": false,
-      "blocksSight": false,
-      "prop": "fern_01"
+      "blocksSight": false
+    },
+    "7": {
+      "material": "grass",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "8": {
+      "material": "road",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "9": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": false
     }
   },
-  "rows": [
-    "T....T......T...T.",
-    "...T.........R....",
-    ".T....L....T......",
-    "......L...........",
-    "....T.....L....T..",
-    "==================",
-    "==================",
-    "....R.....L.......",
-    "..T.....L.....T...",
-    ".......T....R.....",
-    "...R.........L....",
-    "T....T...T.......T"
+  "props": [
+    {
+      "cell": {
+        "x": 12,
+        "y": 1
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 2
+      },
+      "sprite": "tree_big_02"
+    },
+    {
+      "cell": {
+        "x": 9,
+        "y": 3
+      },
+      "sprite": "rock_medium_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 4
+      },
+      "sprite": "tree_small_01"
+    },
+    {
+      "cell": {
+        "x": 0,
+        "y": 5
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 8
+      },
+      "sprite": "tree_big_02"
+    },
+    {
+      "cell": {
+        "x": 2,
+        "y": 9
+      },
+      "sprite": "rock_medium_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 8
+      },
+      "sprite": "root_patch_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 5
+      },
+      "sprite": "log_01",
+      "layer": "ground"
+    }
   ]
 }

@@ -8,46 +8,131 @@
     "amb-leaves-a",
     "amb-bird-a"
   ],
+  "rows": [
+    "00000000000123240",
+    "00000000204233321",
+    "00000002522333332",
+    "00000025552333324",
+    "00000255657333240",
+    "00002556687733210",
+    "00000257877332400",
+    "00001237773324000",
+    "00042333732210000",
+    "00423333324400000",
+    "01233333210000000",
+    "42333332400000000",
+    "23333324000000000",
+    "42333240000000000",
+    "04232400000000000",
+    "00424000000000000"
+  ],
   "legend": {
-    ".": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
       "material": "grass",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
-    "=": {
+    "3": {
       "material": "road",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
-    "T": {
+    "4": {
       "material": "grass",
       "elevation": 0,
       "blocked": true,
-      "blocksSight": true,
-      "prop": "tree_big_01"
+      "blocksSight": false
     },
-    "R": {
-      "material": "dirt",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false,
-      "prop": "rock_medium_02"
+    "5": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "6": {
+      "material": "grass",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "7": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "8": {
+      "material": "road",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
     }
   },
-  "rows": [
-    "T....T......T...T.",
-    "...T....R.........",
-    ".......T.....T....",
-    ".T........R.......",
-    ".....T......T.....",
-    "==================",
-    "==================",
-    "==================",
-    ".....R...T........",
-    "..T.........R..T..",
-    ".......T..........",
-    "T....T...T.......T"
+  "props": [
+    {
+      "cell": {
+        "x": 11,
+        "y": 0
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 16,
+        "y": 1
+      },
+      "sprite": "tree_big_02"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 5
+      },
+      "sprite": "rock_medium_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 7
+      },
+      "sprite": "tree_small_01"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 8
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 1,
+        "y": 10
+      },
+      "sprite": "tree_big_02"
+    },
+    {
+      "cell": {
+        "x": 9,
+        "y": 10
+      },
+      "sprite": "rock_medium_01",
+      "layer": "ground"
+    }
   ]
 }

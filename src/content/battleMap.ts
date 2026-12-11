@@ -55,6 +55,11 @@ export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): B
     if (!text(tile.material) || !Number.isSafeInteger(tile.elevation) || (tile.elevation as number) < 0 ||
       typeof tile.blocked !== 'boolean' || typeof tile.blocksSight !== 'boolean' ||
       (tile.prop !== undefined && !text(tile.prop))) return invalid(`legend.${symbol}`);
+    // Keep rectangular combat storage, but reserve explicit absent ground for clipped scenery.
+    // Absence is never a raised platform, sight wall or a hidden prop placement.
+    if (tile.material === 'void' && (!tile.blocked || tile.blocksSight || tile.elevation !== 0 || tile.prop !== undefined)) {
+      return invalid(`legend.${symbol}`);
+    }
     legend.set(symbol, { material: tile.material, elevation: tile.elevation as number,
       blocked: tile.blocked, blocksSight: tile.blocksSight, ...(tile.prop === undefined ? {} : { prop: tile.prop as string }) });
   }
@@ -87,6 +92,7 @@ export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): B
         return cell;
       };
       const cell = position(prop.cell);
+      if (materials.find((entry) => entry.cell.x === cell.x && entry.cell.y === cell.y)?.material === 'void') return invalid(path);
       if (!text(prop.sprite) || (prop.atlas !== undefined && prop.atlas !== 'props' && prop.atlas !== 'architecture') ||
         (prop.layer !== undefined && prop.layer !== 'ground' && prop.layer !== 'standing')) return invalid(path);
       let footprint: Cell[] | undefined;

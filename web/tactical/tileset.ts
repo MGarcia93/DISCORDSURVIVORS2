@@ -80,7 +80,7 @@ export function spritePlacement(sprite: AtlasFrame, point: { x: number; y: numbe
 }
 
 const at = (cells: readonly TerrainCell[], x: number, y: number): TerrainCell | undefined =>
-  cells.find((entry) => entry.cell.x === x && entry.cell.y === y);
+  cells.find((entry) => entry.material !== 'void' && entry.cell.x === x && entry.cell.y === y);
 
 /** Stable visual noise, independent of the combat random generator. */
 export function tileHash(x: number, y: number): number {
@@ -90,6 +90,7 @@ export function tileHash(x: number, y: number): number {
 }
 
 export function planSurface(atlas: AtlasData, tile: TerrainCell, cells: readonly TerrainCell[]): string | undefined {
+  if (tile.material === 'void') return undefined;
   if (tile.frame && atlas.frames[tile.frame]?.type !== 'cliff' && atlas.frames[tile.frame]) return tile.frame;
   const frames = Object.entries(atlas.frames);
   const base = frames.filter(([, frame]) => frame.type === 'ground' && frame.terrain === tile.material);
@@ -118,6 +119,7 @@ export function planSurface(atlas: AtlasData, tile: TerrainCell, cells: readonly
 
 export function planWalls(atlas: AtlasData, tile: TerrainCell, cells: readonly TerrainCell[], step = atlas.meta.elevationStep ?? 32) {
   const segments: { frame: string; drop: number }[] = [];
+  if (tile.material === 'void') return segments;
   for (const [side, dx, dy] of [['left', 0, 1], ['right', 1, 0]] as const) {
     const front = at(cells, tile.cell.x + dx, tile.cell.y + dy);
     // The open board edge is the island rim: a material lip over rock even on flat ground,

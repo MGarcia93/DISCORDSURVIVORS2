@@ -353,6 +353,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       ...(authored?.frame ? { frame: authored.frame } : {}) };
   });
   const terrainPlans = new Map(terrainCells.map((tile) => [`${tile.cell.x},${tile.cell.y}`, {
+    absent: tile.material === 'void',
     surface: pack ? planSurface(pack.terrain, tile, terrainCells) : undefined,
     walls: pack ? planWalls(pack.terrain, tile, terrainCells, pack.elevationStep) : [],
   }]));
@@ -1139,6 +1140,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function drawTile(cell: Cell): void {
     const tile = tileAt(session.snapshot.board, cell);
     if (!tile) return;
+    if (terrainPlans.get(`${cell.x},${cell.y}`)?.absent) return;
     if (pack) {
       if (!atlasReady || !terrainImage) return;
       const plan = terrainPlans.get(`${cell.x},${cell.y}`)!;

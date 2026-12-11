@@ -64,7 +64,8 @@ export interface TerrainPaint {
   readonly image: HTMLImageElement;
   readonly cell: Point;
   readonly elevation: number;
-  readonly plan: { readonly surface?: string | undefined; readonly walls: readonly { readonly frame: string; readonly drop: number }[] };
+  readonly plan: { readonly surface?: string | undefined; readonly walls: readonly { readonly frame: string; readonly drop: number }[];
+    readonly absent?: boolean };
   /** Optional edge stroke, matched to the screen's theme. */
   readonly outline?: { readonly color: string; readonly width: number } | undefined;
   readonly blocked?: { readonly fill: string; readonly stroke: string | null } | undefined;
@@ -72,6 +73,7 @@ export interface TerrainPaint {
 
 /** Walls, surface and edge outline for one cell, identical on the board and in dev. */
 export function paintTerrainCell(paint: TerrainPaint): void {
+  if (paint.plan.absent) return;
   const { ctx, camera, pack, image, cell, elevation, plan } = paint;
   const scale = camera.zoom * camera.tileWidth / pack.tileWidth;
   const point = projectCell(cell, elevation, camera);

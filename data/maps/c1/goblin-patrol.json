@@ -2,26 +2,115 @@
   "schemaVersion": 1,
   "id": "c1.goblin-patrol",
   "tileset": "forest",
-  "ambience": ["amb-bird-b", "amb-cricket-a", "amb-cricket-b", "amb-leaves-a", "amb-bird-a"],
-  "legend": {
-    ".": { "material": "grass", "elevation": 0, "blocked": false, "blocksSight": false },
-    "=": { "material": "road", "elevation": 0, "blocked": false, "blocksSight": false },
-    "T": { "material": "grass", "elevation": 0, "blocked": true, "blocksSight": true, "prop": "tree_small_01" },
-    "R": { "material": "dirt", "elevation": 0, "blocked": true, "blocksSight": false, "prop": "rock_medium_02" },
-    "C": { "material": "dirt", "elevation": 0, "blocked": true, "blocksSight": false, "prop": "crate_stack_01" }
-  },
+  "ambience": [
+    "amb-bird-b",
+    "amb-cricket-a",
+    "amb-cricket-b",
+    "amb-leaves-a",
+    "amb-bird-a"
+  ],
   "rows": [
-    "T....T......T...T.",
-    "...T....R.........",
-    ".......T.....T....",
-    ".T........R.......",
-    ".....T......T.....",
-    "====C=============",
-    "==================",
-    ".....R...T........",
-    "..T.........R..T..",
-    ".......T..........",
-    "...R.........T....",
-    "T....T...T.......T"
+    "000000000012100",
+    "000002000123210",
+    "000024201233321",
+    "000244425233210",
+    "002446442332100",
+    "024476648321000",
+    "002446883325000",
+    "000248833210000",
+    "001238322100000",
+    "012333251000000",
+    "123332100000000",
+    "012321000000000",
+    "001210000000000",
+    "000100000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "2": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "6": {
+      "material": "grass",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "7": {
+      "material": "grass",
+      "elevation": 2,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "8": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 8,
+        "y": 3
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 6
+      },
+      "sprite": "tree_big_02"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 9
+      },
+      "sprite": "rock_medium_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 5
+      },
+      "sprite": "crate_stack_01",
+      "layer": "ground"
+    }
   ]
 }

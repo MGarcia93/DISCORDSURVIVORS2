@@ -274,7 +274,7 @@ export function mountWorld(host: HTMLElement): void {
     for (const tile of ordered) {
       paintTerrainCell({ ctx: context, camera, pack: world.pack, image: terrainImage, cell: tile.cell,
         elevation: tile.elevation,
-        plan: { surface: planSurface(world.pack.terrain, tile, cells),
+        plan: { absent: tile.material === 'void', surface: planSurface(world.pack.terrain, tile, cells),
           walls: planWalls(world.pack.terrain, tile, cells, world.pack.elevationStep) } });
     }
     const drawProp = (prop: BattleMap['props'][number]): void => {

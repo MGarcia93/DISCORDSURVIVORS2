@@ -43,7 +43,7 @@ test('each playable story fight resolves its own JSON map, valid spawns and mean
     const tactical = resolveFixtureTactical(storyStageFixture, step.encounterId);
     expect(tactical).toBeDefined();
     if (!tactical) throw new Error('Missing story map');
-    expect([tactical.setup.terrain.width, tactical.setup.terrain.height]).toEqual([[12, 10], [18, 12], [20, 14]][index]);
+    expect([tactical.setup.terrain.width, tactical.setup.terrain.height]).toEqual([[12, 10], [15, 14], [15, 15]][index]);
     expect(tactical.appearance?.pack.id).toBe('forest');
     const prepared = prepareTacticalCampaignBattle(content.value, step.encounterId, 2, bindings, resources.value, [], tactical.setup);
     if (!prepared.ok) throw new Error(prepared.error.message);

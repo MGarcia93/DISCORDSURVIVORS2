@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "c1.sildar-chamber",
+  "tileset": "cave",
+  "ambience": [
+    "amb-drip-a",
+    "amb-drip-b",
+    "amb-cricket-a"
+  ],
+  "rows": [
+    "00000000121130",
+    "00000001222113",
+    "00000012242211",
+    "00000122444221",
+    "00003112242210",
+    "00031111222150",
+    "00311111121600",
+    "03111111116000",
+    "31111111150000",
+    "11111116600000",
+    "61111160000000",
+    "06111600000000",
+    "00616000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "2": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "4": {
+      "material": "stone",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "6": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 12,
+        "y": 0
+      },
+      "sprite": "stalagmite_01"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 4
+      },
+      "sprite": "rock_pillar_01"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 5
+      },
+      "sprite": "boulder_medium_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 1,
+        "y": 7
+      },
+      "sprite": "stalagmite_02"
+    },
+    {
+      "cell": {
+        "x": 9,
+        "y": 8
+      },
+      "sprite": "stalagmite_01"
+    }
+  ]
+}

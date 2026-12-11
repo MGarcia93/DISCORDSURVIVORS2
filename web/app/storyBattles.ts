@@ -8,6 +8,7 @@ import caveMouth from '../../data/maps/c1/cave-mouth.json' with { type: 'json' }
 import stage1Encounters from '../../data/encounters/c1-stage1.json' with { type: 'json' };
 import stage2Encounters from '../../data/encounters/c1-stage2.json' with { type: 'json' };
 import caveInterior from '../../data/maps/c1/cave-interior.json' with { type: 'json' };
+import sildarChamber from '../../data/maps/c1/sildar-chamber.json' with { type: 'json' };
 import klargChamber from '../../data/maps/c1/klarg-chamber.json' with { type: 'json' };
 import villageStreet from '../../data/maps/c2/village-street.json' with { type: 'json' };
 import tresendarHall from '../../data/maps/c2/tresendar-hall.json' with { type: 'json' };
@@ -41,7 +42,7 @@ import { CHEST_DIFFICULTY, POTION_HEALING, STARTING_POTIONS, STORY_CHESTS } from
 
 const encounters = [...stage1Encounters, ...stage2Encounters, ...c1Stage3, ...c2Campaign, ...c3Campaign, ...c4Campaign];
 const maps = [ambush, patrol, reinforcements, trailBend, rootClearing, widePath, caveMouth,
-  caveInterior, klargChamber, villageStreet, tresendarHall, tresendarVault, tresendarStudy,
+  caveInterior, sildarChamber, klargChamber, villageStreet, tresendarHall, tresendarVault, tresendarStudy,
   forestCamp, castleYard, castleHall, castleBoss, thundertree, dragonTower, mineGallery, mineForge, spiderLair]
   .map((map) => loadBattleMap(map, catalogIds(audioCatalog)));
 export const storyBattleContent = mergeCombatContent(
@@ -57,6 +58,7 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
   if (!environment) throw new Error(`Unknown story tileset: ${map.tileset}`);
   const pack = map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
   for (const tile of map.materials) {
+    if (tile.material === 'void') continue;
     if (!Object.values(pack.terrain.frames).some((frame) => frame.type === 'ground' && frame.terrain === tile.material)) {
       throw new Error(`Unknown material in story map ${map.id}: ${tile.material}`);
     }

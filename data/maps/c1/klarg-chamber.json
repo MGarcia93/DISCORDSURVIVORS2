@@ -7,75 +7,141 @@
     "amb-drip-b",
     "amb-drip-c"
   ],
+  "rows": [
+    "0000000000121000",
+    "0000000001222100",
+    "0000000012342210",
+    "0000000122444221",
+    "0000000512242310",
+    "0000006111222150",
+    "0000061111125170",
+    "0000611111111700",
+    "0007111111115000",
+    "0007111111170000",
+    "0051111117700000",
+    "0611111117000000",
+    "6111111170000000",
+    "1111111700000000",
+    "7111117000000000",
+    "0711170000000000",
+    "0071700000000000"
+  ],
   "legend": {
-    ".": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
       "material": "stone",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
-    "=": {
-      "material": "mud",
-      "elevation": 0,
+    "2": {
+      "material": "stone",
+      "elevation": 1,
       "blocked": false,
       "blocksSight": false
     },
-    "~": {
-      "material": "water",
-      "elevation": 0,
+    "3": {
+      "material": "stone",
+      "elevation": 1,
       "blocked": true,
       "blocksSight": false
     },
-    "S": {
+    "4": {
       "material": "stone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true,
-      "prop": "stalagmite_01"
-    },
-    "R": {
-      "material": "stone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false,
-      "prop": "boulder_medium_01"
-    },
-    "r": {
-      "material": "stone",
-      "elevation": 0,
+      "elevation": 2,
       "blocked": false,
-      "blocksSight": false,
-      "prop": "rubble_01"
+      "blocksSight": false
     },
-    "b": {
-      "material": "stone",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false,
-      "prop": "bones_01"
-    },
-    "B": {
+    "5": {
       "material": "stone",
       "elevation": 0,
       "blocked": true,
-      "blocksSight": false,
-      "prop": "brazier_lit_01"
+      "blocksSight": true
+    },
+    "6": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "7": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
     }
   },
-  "rows": [
-    "SSSSS...~~~~~~~~..SS",
-    "S...R..~~~~~~~~~..SS",
-    "S.......~~~~~~~...S.",
-    "..S......~~~~.....S.",
-    "....R..............S",
-    "....................",
-    "....................",
-    "........B...........",
-    "....................",
-    "..S........S........",
-    "....R..........R....",
-    "S.....S............S",
-    "SS..S....S........SS",
-    "SSS..S......S...SSSS"
+  "props": [
+    {
+      "cell": {
+        "x": 7,
+        "y": 4
+      },
+      "sprite": "stalagmite_01"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 5
+      },
+      "sprite": "rock_pillar_01"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 7
+      },
+      "sprite": "boulder_medium_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 8
+      },
+      "sprite": "stalagmite_02"
+    },
+    {
+      "cell": {
+        "x": 2,
+        "y": 10
+      },
+      "sprite": "stalagmite_01"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 6
+      },
+      "sprite": "crate_stack_01"
+    },
+    {
+      "cell": {
+        "x": 10,
+        "y": 2
+      },
+      "sprite": "barrel_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 4
+      },
+      "sprite": "goblin_banner_01"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 9
+      },
+      "sprite": "campfire_01",
+      "layer": "ground"
+    }
   ]
 }
