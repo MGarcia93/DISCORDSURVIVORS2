@@ -1,0 +1,341 @@
+{
+  "frames": {
+    "waterwheel_x": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "prop",
+      "category": "waterwheel",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "contentBounds": {
+        "x": 114,
+        "y": 14,
+        "w": 282,
+        "h": 374
+      },
+      "walkSurface": []
+    },
+    "waterwheel_y": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "prop",
+      "category": "waterwheel",
+      "blocksMovement": true,
+      "blocksSight": true,
+      "footprint": [
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "contentBounds": {
+        "x": 116,
+        "y": 14,
+        "w": 282,
+        "h": 374
+      },
+      "walkSurface": []
+    },
+    "bunk_x": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "prop",
+      "category": "bunk",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "contentBounds": {
+        "x": 126,
+        "y": 120,
+        "w": 196,
+        "h": 234
+      },
+      "walkSurface": []
+    },
+    "bunk_y": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "prop",
+      "category": "bunk",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "contentBounds": {
+        "x": 190,
+        "y": 120,
+        "w": 196,
+        "h": 234
+      },
+      "walkSurface": []
+    },
+    "bridge_deck": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "ground",
+      "category": "bridge",
+      "blocksMovement": false,
+      "blocksSight": false,
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "contentBounds": {
+        "x": 190,
+        "y": 286,
+        "w": 132,
+        "h": 86
+      },
+      "walkSurface": [
+        {
+          "x": 0,
+          "y": 0,
+          "elevation": 0
+        }
+      ],
+      "terrain": "stone",
+      "topCorners": [
+        {
+          "x": 0,
+          "y": -32
+        },
+        {
+          "x": 64,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 32
+        },
+        {
+          "x": -64,
+          "y": 0
+        }
+      ]
+    },
+    "bridge_arch_x": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "prop",
+      "category": "bridge",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "contentBounds": {
+        "x": 188,
+        "y": 328,
+        "w": 146,
+        "h": 170
+      },
+      "walkSurface": []
+    },
+    "bridge_arch_y": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "prop",
+      "category": "bridge",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "contentBounds": {
+        "x": 178,
+        "y": 328,
+        "w": 146,
+        "h": 170
+      },
+      "walkSurface": []
+    },
+    "bridge_parapet_x": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "prop",
+      "category": "bridge",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "contentBounds": {
+        "x": 176,
+        "y": 282,
+        "w": 86,
+        "h": 76
+      },
+      "walkSurface": []
+    },
+    "bridge_parapet_y": {
+      "frame": {
+        "x": 1024,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "anchor": {
+        "x": 256,
+        "y": 320
+      },
+      "type": "prop",
+      "category": "bridge",
+      "blocksMovement": true,
+      "blocksSight": false,
+      "footprint": [
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "contentBounds": {
+        "x": 250,
+        "y": 282,
+        "w": 86,
+        "h": 76
+      },
+      "walkSurface": []
+    }
+  },
+  "meta": {
+    "size": {
+      "w": 1536,
+      "h": 1536
+    },
+    "tileWidth": 128,
+    "tileHeight": 64,
+    "elevationStep": 32,
+    "provenance": "Programmatically authored expansion art; review visually before campaign integration.",
+    "geometryStatus": "Footprints and walk surfaces are authoring hints, not automatic runtime collision."
+  }
+}

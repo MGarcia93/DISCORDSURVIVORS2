@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dev · Environment expansion art</title>
+  <link rel="stylesheet" href="./dev.css">
+  <style>
+    .art-controls { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+    .art-scroll { overflow:auto; border:1px solid #765b63; background:#171420; }
+    .art-scroll canvas { display:block; max-width:none; image-rendering:pixelated; }
+    section { margin:24px 0; } .art-note { max-width:85ch; }
+  </style>
+</head>
+<body>
+  <header><h1>Dev · Environment expansion art</h1><a href="/dev/">Back to Dev hub</a></header>
+  <main>
+    <p class="art-note">New waterwheel, bunks and modular stone bridge. Programmatic art for visual review, not campaign integration. Original character sheets are unchanged.</p>
+    <div class="art-controls">
+      <label for="axis">Orientation</label><select id="axis"><option value="x">X axis</option><option value="y">Y axis</option></select>
+      <label for="zoom">Camera zoom</label><select id="zoom"><option value="1.1">Battle minimum · 1.10</option><option value="1.32">Battle maximum · 1.32</option><option value="1">Native pixels · 1.00</option></select>
+      <label><input id="guides" type="checkbox"> Show anchors and authoring footprints</label>
+    </div>
+    <p class="note">Actor scale = 0.52 × camera zoom, matching the battle sheet renderer. Canvases scroll on narrow screens; CSS does not shrink the characters.</p>
+    <div id="scenes"></div>
+    <p id="status" role="status">Loading artwork…</p>
+  </main>
+  <script type="module" src="./environmentArt.ts"></script>
+</body>
+</html>
