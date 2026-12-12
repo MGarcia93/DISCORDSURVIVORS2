@@ -1,6 +1,20 @@
 # M07 — Cragmaw approach visual worksheet
 
-Status: T14 tactical routes implemented and independently verified. Root typecheck retains three reproduced baseline errors. The earlier T13 visual-finish gaps remain separate; no final user visual approval claimed.
+Status: compact T14 revision implemented and checked with focused tests and one browser pass. The previous generator verification remains historical; no shared API changed in this revision. Root typecheck was not repeated and retains its previously reproduced baseline errors. Final user visual feedback is pending.
+
+## Current revision — A short clearing, not a stair corridor
+
+- User authorized a shorter, wider, asymmetric M07 after seeing that real zoom did not fix the previous linear silhouette. Revision baseline: `05afdb0`. Global camera/zoom, actor scale, shared painter and authoring API remain unchanged.
+- Asset gate: reuse the same painted cave/mountain/cliffs, grass/dirt, trees and two existing one-cell rocks. No new tiles or character art are needed to rearrange the space. Stream and natural support-face polish remain separate unresolved T13 art gaps.
+- Container reduced from 17×17 to 14×14. Current terrain: 70 absent cells, 86 blocked physical-ground cells, 40 connected walkable cells (h0=24, h1=6, h2=10). The main clearing stays low and broad; only the cave threshold and left shelf rise to h2. Repeated full-width h0–h4 bands are removed.
+- The unchanged four allies now start at `(10,10)`, `(10,9)`, `(9,10)`, `(11,10)` at h0. The existing guard is `(7,6)` h2, goblin `(9,7)` h1 and archer `(5,8)` h2. All non-position roster fields, kits, alarm/story branches and other encounters are preserved.
+- The central rocks occupy `(7,8)` and `(7,9)`. The southern approach goes around their left through `(6,10)` → `(5,10)` h1 → `(5,9)` h2. The northern connection uses `(7,7)` h1 → `(6,7)` h2 → `(5,7)` h2. Both reach attack cells on opposite sides of the same archer. The right side of the lower clearing provides a wider approach to the threshold rather than another narrow central stair.
+- RED: the new compact-engagement assertion failed on the previous 17-wide container. Final focused check: `node node_modules/vitest/vitest.mjs run tests/cragmawApproach.test.ts tests/storyMapRedesign.test.ts` — 17 passed. Existing real-kit attacks from both entrances, blocked-shot/movement immutability, all-open-cell connectivity, first-map protection and neighboring chapter layouts pass. No duplicate independent tests were added.
+- One browser pass: `node node_modules/@playwright/test/cli.js test tests/browser/cragmawApproach.e2e.ts --reporter=line --output=/tmp/opencode/m07-clearing.ZIHVqD/browser` — 1 passed. It checked all four actual battle feet inside the initial board viewport, actual battle movement, a complete manual round trip through both approaches, projected feet at every step, a rejected rock step and unchanged local storage. Desktop battle, Dev deployment and narrow captures were opened and inspected.
+- Current captures: `/tmp/opencode/m07-clearing.ZIHVqD/browser/cragmawApproach.e2e.ts-Cra-7ffc6-nt-connect-to-the-forecourt/{battle.png,deployment.png,narrow.png}`. Camera scale was not changed; the complete party is visible in the initial real battle capture. Background mountain cropping is allowed as enclosing scenery, not proof of playable summit cells.
+- `node scripts/author-story-maps.mjs c1 --check` and diff check pass. Regeneration ran in the external copy and proved all eight non-M07 map outputs and every other encounter unchanged before copying only the two M07 data files back. Staged skill patch is unchanged. No full unit/browser suite, root typecheck, build or independent verifier was repeated: this revision changes only M07-local recipes/data and their focused checks.
+
+The following T14/T13 sections are historical evidence for the previous, longer layout, not current geometry or coordinates.
 
 ## T14 — Tactical routes rather than a single stair
 
