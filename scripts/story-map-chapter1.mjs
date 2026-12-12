@@ -1,3 +1,5 @@
+import { paintCragmawApproach } from './story-map-cragmaw-approach.mjs';
+
 /** Screen-space compositions from M02–M10; paths are authored world coordinates. */
 export const chapter1 = [
   { encounter: 'c1-s1-patrol', id: 'c1.goblin-patrol', biome: 'forest', size: [15, 14],
@@ -18,7 +20,7 @@ export const chapter1 = [
     deploy: [[10, 5], [5, 10]], shelf: [8, 5], radius: 3 },
   { encounter: 'c1-s2-guards', id: 'c1.cave-mouth', biome: 'forest', size: [17, 17],
     approach: 'up', route: [[12, 12], [9, 10], [9, 7], [6, 6], [4, 4]],
-    deploy: [[12, 12], [5, 5]], shelf: [5, 5], radius: 3, mouth: true },
+    deploy: [[12, 12], [7, 7]], shelf: [5, 5], radius: 3, mouth: true },
   { encounter: 'c1-s3-interior-guards', id: 'c1.cave-interior', biome: 'cave', size: [16, 17],
     approach: 'right', route: [[3, 13], [5, 10], [8, 9], [10, 6], [11, 2]],
     deploy: [[3, 13], [11, 2]], shelf: [8, 6], radius: 2, stream: true },
@@ -34,6 +36,7 @@ const distance = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 
 /** Carve a chain of broad ground cells instead of painting a rectangular walkable rim. */
 export function paintChapter1(board, recipe) {
+  if (recipe.id === 'c1.cave-mouth') return paintCragmawApproach(board);
   const forest = recipe.biome === 'forest', main = forest ? 'road' : 'stone';
   const points = [];
   for (let i = 1; i < recipe.route.length; i++) {

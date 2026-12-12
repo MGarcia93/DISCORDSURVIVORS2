@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadBattleMap } from '../src/content/battleMap.ts';
 import { canTraverseStep } from '../src/combat/board.ts';
 import { chapter1, paintChapter1 } from './story-map-chapter1.mjs';
+import { deployCragmawGuards } from './story-map-cragmaw-approach.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const read = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
@@ -164,7 +165,7 @@ export function authorChapter(chapter, check = false) {
     board.connectScenery();
     const map = board.serialize(ambience);
     loadBattleMap(map);
-    entries[index] = board.deploy(old);
+    entries[index] = recipe.id === 'c1.cave-mouth' ? deployCragmawGuards(board, old) : board.deploy(old);
     const path = `data/maps/${chapter}/${recipe.id.split('.').slice(1).join('.')}.json`;
     outputs.set(path, `${JSON.stringify(map, null, 2)}\n`);
   }

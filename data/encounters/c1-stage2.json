@@ -313,10 +313,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 5,
-          "y": 5
+          "x": 7,
+          "y": 7
         },
-        "elevation": 2
+        "elevation": 3
       },
       {
         "id": "enemy-2",
@@ -324,10 +324,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 4,
-          "y": 5
+          "x": 9,
+          "y": 7
         },
-        "elevation": 2
+        "elevation": 3
       },
       {
         "id": "enemy-3",
@@ -335,10 +335,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 6,
-          "y": 5
+          "x": 5,
+          "y": 10
         },
-        "elevation": 2
+        "elevation": 4
       }
     ]
   }
