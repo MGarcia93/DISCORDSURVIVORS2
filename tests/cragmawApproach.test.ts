@@ -126,6 +126,7 @@ test('Cragmaw has a connected rear mountain and a useful ascending forecourt', (
     }
   }
   expect(visited.size).toBe(terrain.tiles.filter(t => !t.blocked).length);
-  expect(scene.props?.filter(p => p.sprite?.startsWith('forest_cave_')).length).toBeGreaterThanOrEqual(5);
+  expect(scene.props?.some(p => p.sprite === 'forest_cave_cave_mouth')).toBe(true);
+  expect(scene.props?.some(p => /forest_cave_(mountain_mass|cliff_)/.test(p.sprite ?? ''))).toBe(false);
   expect(scene.appearance?.pack.id).toBe('forest');
 });

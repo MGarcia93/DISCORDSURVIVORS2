@@ -9,7 +9,11 @@ export function paintCragmawApproach(board) {
   for (const tile of board.tiles) {
     const { x, y } = tile.cell, depth = x + y, side = x - y;
     if (depth <= 11 && Math.abs(side) <= 8) {
-      Object.assign(tile, { material: 'grass', elevation: 2, blocked: true, blocksSight: true });
+      // The mountain is actual modular rock terrain rising beyond the rear
+      // boundary, not a large painted scenery image over a flat support slab.
+      const elevation = Math.max(3, 5 - Math.floor((x + Math.floor(y / 3)) / 3));
+      Object.assign(tile, { material: depth >= 10 && x <= 5 ? 'grass' : 'rock', elevation,
+        blocked: true, blocksSight: true });
     }
   }
   for (const [y, left, right] of [
@@ -21,13 +25,13 @@ export function paintCragmawApproach(board) {
   board.rect(6, 7, 6, 7, { material: 'grass', elevation: 2, blocked: false, blocksSight: false });
   board.rect(3, 9, 3, 9, { elevation: 1 });
   board.rect(5, 10, 5, 10, { material: 'dirt', elevation: 1, blocked: false, blocksSight: false });
-  // Full-size painted modules overlap behind the threshold. All rock footprints
-  // occupy blocked ground; the opening is not a new playable interior layer.
-  board.architecture('forest_cave_mountain_mass', 3, 3);
-  board.architecture('forest_cave_cliff_x', 3, 6);
-  board.architecture('forest_cave_cliff_y', 6, 3);
-  board.architecture('forest_cave_cliff_x', 3, 8);
-  board.architecture('forest_cave_cliff_y', 8, 3);
+  // Physical low rock closes the notch below the cave, without opening a route
+  // or adding a sight wall. Existing elevated cliff drops remain unchanged.
+  for (const [x, y] of [[7, 5], [8, 5], [8, 4], [9, 4], [9, 5]]) {
+    board.rect(x, y, x, y, { material: 'rock', elevation: 0, blocked: true, blocksSight: false });
+  }
+  // Only the doorway silhouette remains artwork; its backing mountain and
+  // exposed supports are rendered from the same small terrain modules.
   board.architecture('forest_cave_cave_mouth', 6, 6, false);
   // Vegetation belongs to attached banks; never stamp trees into absent ground.
   for (const [sprite, x, y] of [

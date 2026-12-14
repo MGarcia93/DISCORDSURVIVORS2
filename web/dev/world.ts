@@ -1,6 +1,7 @@
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import type { BattleMap } from '../../src/content/battleMap.js';
 import { atlasPack, withArchitecture } from '../tactical/environments.js';
+import { withCragmawRock } from '../tactical/cragmawArt.js';
 import { planSurface, planWalls, resolveAtlasProp } from '../tactical/tileset.js';
 import { projectCell, drawAtlasFrame, paintTerrainCell } from '../tactical/boardPainter.js';
 import type { IsoCamera } from '../tactical/boardPainter.js';
@@ -43,8 +44,9 @@ const worlds: readonly World[] = Object.entries(mapModules)
     const map = loadBattleMap(source);
     const environment = atlasPack(map.tileset);
     if (!environment) throw new Error(`Unknown tileset ${map.tileset} for ${map.id}`);
-    const pack = map.id === CLIMBABLE_BUILDING_MAP.id ? CLIMBABLE_BUILDING_APPEARANCE.pack
+    const basePack = map.id === CLIMBABLE_BUILDING_MAP.id ? CLIMBABLE_BUILDING_APPEARANCE.pack
       : map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
+    const pack = withCragmawRock(map.id, basePack);
     return { id: map.id, map, pack };
   })
   .sort((left, right) => left.id.localeCompare(right.id));

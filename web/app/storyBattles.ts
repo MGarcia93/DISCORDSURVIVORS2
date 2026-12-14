@@ -34,6 +34,7 @@ import { mergeCombatContent } from '../../src/content/combatFiles.js';
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import { DEFAULT_TACTICAL_AI_PROFILE } from '../../src/combat/planEnemyTurn.js';
 import { atlasPack, withArchitecture } from '../tactical/environments.js';
+import { withCragmawRock } from '../tactical/cragmawArt.js';
 import { catalogIds } from '../audio/catalog.js';
 import { audioCatalog } from '../audio/catalogData.js';
 import { resolveAtlasProp } from '../tactical/tileset.js';
@@ -56,7 +57,8 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
   if (!map) throw new Error(`Unknown story map: ${encounter.mapId}`);
   const environment = atlasPack(map.tileset);
   if (!environment) throw new Error(`Unknown story tileset: ${map.tileset}`);
-  const pack = map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
+  const basePack = map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
+  const pack = withCragmawRock(map.id, basePack);
   for (const tile of map.materials) {
     if (tile.material === 'void') continue;
     if (!Object.values(pack.terrain.frames).some((frame) => frame.type === 'ground' && frame.terrain === tile.material)) {

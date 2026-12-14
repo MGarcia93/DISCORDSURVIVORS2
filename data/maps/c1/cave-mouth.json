@@ -9,77 +9,107 @@
     "amb-cricket-a"
   ],
   "rows": [
-    "00000000011111",
-    "00000000001111",
-    "00000000001111",
-    "00000000011111",
-    "00000000111111",
-    "00000001112111",
-    "00000033322411",
-    "00005556666621",
-    "00005578777774",
-    "10095578777772",
-    "11112677777721",
-    "11111122777721",
-    "11111111277211",
-    "11111111111111"
+    "00011122233333",
+    "00011122223333",
+    "00011122223333",
+    "00111222233333",
+    "00111222443333",
+    "00111524446333",
+    "01115577766833",
+    "0119AAABBBBB63",
+    "0199AACDCCCCC8",
+    "399EAACDCCCCC6",
+    "33336BCCCCCC63",
+    "33333366CCCC63",
+    "333333336CC633",
+    "33333333333333"
   ],
   "legend": {
     "0": {
-      "material": "grass",
-      "elevation": 2,
+      "material": "rock",
+      "elevation": 5,
       "blocked": true,
       "blocksSight": true
     },
     "1": {
+      "material": "rock",
+      "elevation": 4,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "rock",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "3": {
       "material": "void",
       "elevation": 0,
       "blocked": true,
       "blocksSight": false
     },
-    "2": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "3": {
-      "material": "dirt",
-      "elevation": 2,
-      "blocked": false,
-      "blocksSight": false
-    },
     "4": {
-      "material": "grass",
+      "material": "rock",
       "elevation": 0,
       "blocked": true,
-      "blocksSight": true
+      "blocksSight": false
     },
     "5": {
       "material": "grass",
-      "elevation": 2,
-      "blocked": false,
-      "blocksSight": false
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
     },
     "6": {
-      "material": "dirt",
-      "elevation": 1,
-      "blocked": false,
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
       "blocksSight": false
     },
     "7": {
       "material": "dirt",
-      "elevation": 0,
+      "elevation": 2,
       "blocked": false,
       "blocksSight": false
     },
     "8": {
-      "material": "dirt",
+      "material": "grass",
       "elevation": 0,
       "blocked": true,
       "blocksSight": true
     },
     "9": {
+      "material": "grass",
+      "elevation": 4,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "A": {
+      "material": "grass",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "B": {
+      "material": "dirt",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "C": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "D": {
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "E": {
       "material": "grass",
       "elevation": 1,
       "blocked": true,
@@ -87,200 +117,6 @@
     }
   },
   "props": [
-    {
-      "cell": {
-        "x": 3,
-        "y": 3
-      },
-      "sprite": "forest_cave_mountain_mass",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -3,
-          "y": -2
-        },
-        {
-          "x": -2,
-          "y": -2
-        },
-        {
-          "x": -1,
-          "y": -2
-        },
-        {
-          "x": 0,
-          "y": -2
-        },
-        {
-          "x": -3,
-          "y": -1
-        },
-        {
-          "x": -2,
-          "y": -1
-        },
-        {
-          "x": -1,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": -3,
-          "y": 0
-        },
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 3,
-        "y": 6
-      },
-      "sprite": "forest_cave_cliff_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -2,
-          "y": -1
-        },
-        {
-          "x": -1,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 6,
-        "y": 3
-      },
-      "sprite": "forest_cave_cliff_y",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -1,
-          "y": -2
-        },
-        {
-          "x": 0,
-          "y": -2
-        },
-        {
-          "x": -1,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 3,
-        "y": 8
-      },
-      "sprite": "forest_cave_cliff_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -2,
-          "y": -1
-        },
-        {
-          "x": -1,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 3
-      },
-      "sprite": "forest_cave_cliff_y",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -1,
-          "y": -2
-        },
-        {
-          "x": 0,
-          "y": -2
-        },
-        {
-          "x": -1,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
     {
       "cell": {
         "x": 6,
