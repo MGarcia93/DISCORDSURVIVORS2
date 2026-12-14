@@ -1,0 +1,394 @@
+{
+  "image": "tiles.png",
+  "tileWidth": 128,
+  "tileHeight": 64,
+  "heightStep": 32,
+  "tiles": {
+    "grass_01": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 0,
+      "y": 0,
+      "w": 128,
+      "h": 96
+    },
+    "grass_02": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 320,
+      "y": 0,
+      "w": 128,
+      "h": 96
+    },
+    "grass_03": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 640,
+      "y": 0,
+      "w": 128,
+      "h": 96
+    },
+    "dirt_01": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 960,
+      "y": 0,
+      "w": 128,
+      "h": 96
+    },
+    "dirt_02": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 0,
+      "y": 256,
+      "w": 128,
+      "h": 96
+    },
+    "grass_dirt_edge_n": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 320,
+      "y": 256,
+      "w": 128,
+      "h": 96
+    },
+    "grass_dirt_edge_e": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 640,
+      "y": 256,
+      "w": 128,
+      "h": 96
+    },
+    "grass_dirt_edge_s": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 960,
+      "y": 256,
+      "w": 128,
+      "h": 96
+    },
+    "grass_dirt_edge_w": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 0,
+      "y": 512,
+      "w": 128,
+      "h": 96
+    },
+    "cliff_rock_left": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "wall",
+      "walkable": false,
+      "x": 320,
+      "y": 512,
+      "w": 128,
+      "h": 96
+    },
+    "cliff_rock_right": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "wall",
+      "walkable": false,
+      "x": 640,
+      "y": 512,
+      "w": 128,
+      "h": 96
+    },
+    "cliff_grass_left": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "wall",
+      "walkable": false,
+      "x": 960,
+      "y": 512,
+      "w": 128,
+      "h": 96
+    },
+    "cliff_grass_right": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "wall",
+      "walkable": false,
+      "x": 0,
+      "y": 768,
+      "w": 128,
+      "h": 96
+    },
+    "stone_01": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 320,
+      "y": 768,
+      "w": 128,
+      "h": 96
+    },
+    "stone_02": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 640,
+      "y": 768,
+      "w": 128,
+      "h": 96
+    },
+    "stone_03": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 960,
+      "y": 768,
+      "w": 128,
+      "h": 96
+    },
+    "stone_04": {
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "type": "ground",
+      "walkable": true,
+      "x": 0,
+      "y": 1024,
+      "w": 128,
+      "h": 96
+    },
+    "rock_grass_cliff_01": {
+      "anchor": {
+        "x": 62,
+        "y": 71
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 320,
+      "y": 1024,
+      "w": 125,
+      "h": 76
+    },
+    "rock_grass_cliff_04": {
+      "anchor": {
+        "x": 62,
+        "y": 78
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 640,
+      "y": 1024,
+      "w": 125,
+      "h": 83
+    },
+    "rock_grass_cliff_07": {
+      "anchor": {
+        "x": 62,
+        "y": 75
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 960,
+      "y": 1024,
+      "w": 125,
+      "h": 80
+    },
+    "rock_grass_cliff_08": {
+      "anchor": {
+        "x": 62,
+        "y": 91
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 0,
+      "y": 1280,
+      "w": 125,
+      "h": 96
+    },
+    "rock_top_03": {
+      "anchor": {
+        "x": 62,
+        "y": 87
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 320,
+      "y": 1280,
+      "w": 125,
+      "h": 92
+    },
+    "rock_top_07": {
+      "anchor": {
+        "x": 62,
+        "y": 93
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 640,
+      "y": 1280,
+      "w": 125,
+      "h": 98
+    },
+    "rock_cluster": {
+      "anchor": {
+        "x": 36,
+        "y": 38
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 960,
+      "y": 1280,
+      "w": 72,
+      "h": 43
+    },
+    "rock_single": {
+      "anchor": {
+        "x": 21,
+        "y": 33
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 0,
+      "y": 1536,
+      "w": 43,
+      "h": 38
+    },
+    "bush_small": {
+      "anchor": {
+        "x": 21,
+        "y": 30
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 320,
+      "y": 1536,
+      "w": 43,
+      "h": 35
+    },
+    "bush_large": {
+      "anchor": {
+        "x": 21,
+        "y": 29
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 640,
+      "y": 1536,
+      "w": 43,
+      "h": 34
+    },
+    "tree": {
+      "anchor": {
+        "x": 56,
+        "y": 118
+      },
+      "type": "overlay",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 960,
+      "y": 1536,
+      "w": 112,
+      "h": 123
+    },
+    "cave_entrance": {
+      "anchor": {
+        "x": 160,
+        "y": 203
+      },
+      "type": "portal",
+      "walkable": false,
+      "visualOverhang": true,
+      "x": 0,
+      "y": 1792,
+      "w": 320,
+      "h": 208
+    },
+    "stair_plaza_xp": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "stair",
+      "walkable": true,
+      "heightDelta": 1,
+      "x": 320,
+      "y": 1792,
+      "w": 256,
+      "h": 256
+    },
+    "stair_plaza_yn": {
+      "anchor": {
+        "x": 128,
+        "y": 144
+      },
+      "type": "stair",
+      "walkable": true,
+      "heightDelta": 1,
+      "x": 640,
+      "y": 1792,
+      "w": 256,
+      "h": 256
+    }
+  }
+}

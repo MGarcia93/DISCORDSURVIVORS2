@@ -18,9 +18,9 @@ export const chapter1 = [
     approach: 'left', route: [[13, 2], [11, 5], [7, 8], [3, 12]],
     // Preserve the baseline opening engagement opportunity under the three-turn alarm.
     deploy: [[10, 5], [5, 10]], shelf: [8, 5], radius: 3 },
-  { encounter: 'c1-s2-guards', id: 'c1.cave-mouth', biome: 'forest', size: [14, 14],
-    approach: 'up', route: [[10, 10], [9, 8], [8, 7], [6, 6]],
-    deploy: [[10, 10], [7, 6]], shelf: [5, 7], radius: 3, mouth: true },
+  { encounter: 'c1-s2-guards', id: 'c1.cave-mouth', biome: 'forest', size: [14, 17],
+    approach: 'up', route: [[10, 14], [10, 12], [9, 8], [8, 7], [6, 6]],
+    deploy: [[10, 14], [7, 6]], shelf: [5, 7], radius: 3, mouth: true },
   { encounter: 'c1-s3-interior-guards', id: 'c1.cave-interior', biome: 'cave', size: [16, 17],
     approach: 'right', route: [[3, 13], [5, 10], [8, 9], [10, 6], [11, 2]],
     deploy: [[3, 13], [11, 2]], shelf: [8, 6], radius: 2, stream: true },

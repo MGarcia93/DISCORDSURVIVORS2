@@ -187,17 +187,17 @@ El paquete externo está en `/home/max/ds2_50_mapas_v3/`. No modificar sus origi
 - **Prueba específica:** además de conectividad, ejecutar la conducta de alarma existente y comparar su viabilidad; no cambiar turnos para compensar un mapa excesivo.
 
 ### M07 — Guardias de la boca de Cragmaw
-- **Silueta jugable:** embudo abierto abajo que se estrecha hacia el umbral, con un pequeño hombro lateral; la montaña ocupa el resto del contenedor.
-- **Volumen y altura ambiental:** gran masa de montaña con boca excavada, explanada y acceso ascendente. El volumen de roca continúa fuera de cuadro; no es un prop de cueva pequeño colocado sobre un escalón.
+- **Silueta jugable aprobada:** contenedor de 14×17 con entrada prolongada tres filas, explanada y dos aproximaciones inferiores que conectan con una cornisa lateral. No recuperar el fondo montañoso sobrante.
+- **Volumen y altura ambiental:** cresta compacta h3–h5 detrás de la boca, construida con terreno físico y módulos del mismo material. Conservar altura sin extender innecesariamente el fondo ni modificar el zoom global.
 - **Escala frente a personajes:** el hueco de la cueva y la explanada deben admitir a los actores sin que sus cabezas atraviesen el arco. Ampliar o componer la pared con módulos antes de reducir personajes.
 - **Encuentro:** `c1-s2-guards` · **Guion:** `c1.s2.step6`.
-- **Lectura:** aproximación exterior abajo → arriba; debe reconocerse una cueva antes de leer su nombre.
+- **Lectura:** aproximación exterior diagonal ascendente hacia la derecha; debe reconocerse la cueva antes de leer su nombre. La entrada más larga sitúa al grupo más atrás que en el primer prototipo.
 - **Bordes y zonas:** montaña ocupa el borde superior y conecta con roca lateral; C es la boca incrustada en esa masa. A abajo; B explanada frente al umbral; D es oscuridad interior más allá, no otro pasillo jugable obligatorio.
-- **Suelo y rutas:** acceso principal central y margen lateral de aproximación compatible con las opciones del guion. No abrir un túnel secreto nuevo.
-- **Altura:** A h0; B puede subir a h1 por un acceso amplio. La boca y el suelo del umbral deben coincidir, sin puerta flotante.
-- **Despliegue:** guardias delante de C, grupo en A; preservar variantes de alarma/aproximación. Dejar el acceso visual despejado detrás de los guardias.
-- **Arte/reuso:** cueva y boca de arquitectura; ajustar el encuentro entre paredes y abertura antes de plantear una pieza nueva.
-- **Prueba específica:** captura con guardias visibles y montaña tocando el borde; caminar desde A al umbral sin atravesar la fachada.
+- **Suelo y rutas:** acceso central y rodeo lateral alrededor de la roca, ambos conectados a la subida de la cornisa. No abrir un túnel secreto nuevo ni colocar al arquero en un decorado inalcanzable.
+- **Altura:** entrada h0, aproximación h1 y explanada h2; subida lateral h2→h3→h4→h5. El umbral y los pies de los actores deben coincidir con el terreno.
+- **Despliegue aprobado:** grupo en (10,14), (10,13), (9,14), (11,14); guardia (7,6) h2; goblin (9,7) h1; arquero (3,5) h5. Misma composición y kits, sin añadir enemigos.
+- **Arte/reuso:** lámina modular de cueva suministrada, normalizada a 128×64/32 de altura, sin tinte de piedra. Mantener el material de paredes, superficies y entrada coherente; originales y personajes protegidos.
+- **Prueba específica:** movimiento real y ataque cuerpo a cuerpo al arquero desde la subida, conectividad de ambos recorridos inferiores, rechazo de la roca bloqueada y apoyo de los pies durante subida/retorno. La aprobación visual del usuario es explícita en S20 del registro de tareas.
 
 ### M08 — Galería y arroyo interior
 - **Silueta jugable:** franja quebrada paralela al arroyo, con bolsa central y ramal corto; roca y cauce recortan una huella no rectangular.

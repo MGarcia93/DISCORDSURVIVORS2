@@ -1,0 +1,649 @@
+{
+  "image": "tiles.png",
+  "width": 1448,
+  "height": 1086,
+  "targetTileWidth": 128,
+  "targetTileHeight": 64,
+  "targetHeightStep": 32,
+  "anchorStatus": "estimated; native sprites not normalized to grid",
+  "tiles": {
+    "rock_top_01": {
+      "x": 22,
+      "y": 32,
+      "w": 161,
+      "h": 106,
+      "type": "terrain",
+      "anchor": {
+        "x": 80,
+        "y": 53
+      }
+    },
+    "rock_top_02": {
+      "x": 203,
+      "y": 25,
+      "w": 161,
+      "h": 112,
+      "type": "terrain",
+      "anchor": {
+        "x": 80,
+        "y": 56
+      }
+    },
+    "rock_top_03": {
+      "x": 384,
+      "y": 21,
+      "w": 162,
+      "h": 119,
+      "type": "terrain",
+      "anchor": {
+        "x": 81,
+        "y": 60
+      }
+    },
+    "rock_top_04": {
+      "x": 569,
+      "y": 27,
+      "w": 165,
+      "h": 112,
+      "type": "terrain",
+      "anchor": {
+        "x": 82,
+        "y": 56
+      }
+    },
+    "rock_top_05": {
+      "x": 745,
+      "y": 27,
+      "w": 168,
+      "h": 100,
+      "type": "terrain",
+      "anchor": {
+        "x": 84,
+        "y": 50
+      }
+    },
+    "rock_top_06": {
+      "x": 929,
+      "y": 27,
+      "w": 161,
+      "h": 110,
+      "type": "terrain",
+      "anchor": {
+        "x": 80,
+        "y": 55
+      }
+    },
+    "rock_top_07": {
+      "x": 1109,
+      "y": 26,
+      "w": 144,
+      "h": 113,
+      "type": "terrain",
+      "anchor": {
+        "x": 72,
+        "y": 56
+      }
+    },
+    "rock_top_08": {
+      "x": 1271,
+      "y": 28,
+      "w": 157,
+      "h": 111,
+      "type": "terrain",
+      "anchor": {
+        "x": 78,
+        "y": 56
+      }
+    },
+    "grass_cliff_01": {
+      "x": 21,
+      "y": 169,
+      "w": 149,
+      "h": 115,
+      "type": "terrain",
+      "anchor": {
+        "x": 74,
+        "y": 34
+      }
+    },
+    "grass_cliff_02": {
+      "x": 191,
+      "y": 162,
+      "w": 162,
+      "h": 108,
+      "type": "terrain",
+      "anchor": {
+        "x": 81,
+        "y": 32
+      }
+    },
+    "grass_cliff_03": {
+      "x": 378,
+      "y": 162,
+      "w": 166,
+      "h": 108,
+      "type": "terrain",
+      "anchor": {
+        "x": 83,
+        "y": 32
+      }
+    },
+    "grass_cliff_04": {
+      "x": 569,
+      "y": 161,
+      "w": 144,
+      "h": 104,
+      "type": "terrain",
+      "anchor": {
+        "x": 72,
+        "y": 31
+      }
+    },
+    "grass_cliff_05": {
+      "x": 744,
+      "y": 156,
+      "w": 160,
+      "h": 115,
+      "type": "terrain",
+      "anchor": {
+        "x": 80,
+        "y": 34
+      }
+    },
+    "grass_cliff_06": {
+      "x": 926,
+      "y": 163,
+      "w": 162,
+      "h": 103,
+      "type": "terrain",
+      "anchor": {
+        "x": 81,
+        "y": 31
+      }
+    },
+    "grass_cliff_07": {
+      "x": 1107,
+      "y": 162,
+      "w": 162,
+      "h": 102,
+      "type": "terrain",
+      "anchor": {
+        "x": 81,
+        "y": 31
+      }
+    },
+    "grass_cliff_08": {
+      "x": 1288,
+      "y": 162,
+      "w": 141,
+      "h": 114,
+      "type": "terrain",
+      "anchor": {
+        "x": 70,
+        "y": 34
+      }
+    },
+    "rock_grass_cliff_01": {
+      "x": 20,
+      "y": 318,
+      "w": 150,
+      "h": 91,
+      "type": "terrain",
+      "anchor": {
+        "x": 75,
+        "y": 27
+      }
+    },
+    "rock_grass_cliff_02": {
+      "x": 201,
+      "y": 304,
+      "w": 158,
+      "h": 98,
+      "type": "terrain",
+      "anchor": {
+        "x": 79,
+        "y": 29
+      }
+    },
+    "rock_grass_cliff_03": {
+      "x": 384,
+      "y": 304,
+      "w": 157,
+      "h": 97,
+      "type": "terrain",
+      "anchor": {
+        "x": 78,
+        "y": 29
+      }
+    },
+    "rock_grass_cliff_04": {
+      "x": 568,
+      "y": 299,
+      "w": 150,
+      "h": 100,
+      "type": "terrain",
+      "anchor": {
+        "x": 75,
+        "y": 30
+      }
+    },
+    "rock_grass_cliff_05": {
+      "x": 744,
+      "y": 298,
+      "w": 158,
+      "h": 103,
+      "type": "terrain",
+      "anchor": {
+        "x": 79,
+        "y": 31
+      }
+    },
+    "rock_grass_cliff_06": {
+      "x": 930,
+      "y": 304,
+      "w": 155,
+      "h": 96,
+      "type": "terrain",
+      "anchor": {
+        "x": 78,
+        "y": 29
+      }
+    },
+    "rock_grass_cliff_07": {
+      "x": 1112,
+      "y": 293,
+      "w": 160,
+      "h": 103,
+      "type": "terrain",
+      "anchor": {
+        "x": 80,
+        "y": 31
+      }
+    },
+    "rock_grass_cliff_08": {
+      "x": 1294,
+      "y": 304,
+      "w": 136,
+      "h": 104,
+      "type": "terrain",
+      "anchor": {
+        "x": 68,
+        "y": 31
+      }
+    },
+    "cliff_wall_01": {
+      "x": 39,
+      "y": 455,
+      "w": 93,
+      "h": 103,
+      "type": "wall",
+      "anchor": {
+        "x": 46,
+        "y": 93
+      }
+    },
+    "cliff_wall_02": {
+      "x": 173,
+      "y": 463,
+      "w": 85,
+      "h": 96,
+      "type": "wall",
+      "anchor": {
+        "x": 42,
+        "y": 86
+      }
+    },
+    "cliff_wall_03": {
+      "x": 283,
+      "y": 464,
+      "w": 78,
+      "h": 97,
+      "type": "wall",
+      "anchor": {
+        "x": 39,
+        "y": 87
+      }
+    },
+    "cliff_wall_04": {
+      "x": 368,
+      "y": 458,
+      "w": 78,
+      "h": 95,
+      "type": "wall",
+      "anchor": {
+        "x": 39,
+        "y": 86
+      }
+    },
+    "cliff_wall_05": {
+      "x": 468,
+      "y": 454,
+      "w": 65,
+      "h": 104,
+      "type": "wall",
+      "anchor": {
+        "x": 32,
+        "y": 94
+      }
+    },
+    "cliff_wall_06": {
+      "x": 592,
+      "y": 429,
+      "w": 81,
+      "h": 147,
+      "type": "wall",
+      "anchor": {
+        "x": 40,
+        "y": 132
+      }
+    },
+    "cliff_wall_07": {
+      "x": 701,
+      "y": 439,
+      "w": 91,
+      "h": 137,
+      "type": "wall",
+      "anchor": {
+        "x": 46,
+        "y": 123
+      }
+    },
+    "cliff_wall_08": {
+      "x": 813,
+      "y": 428,
+      "w": 107,
+      "h": 141,
+      "type": "wall",
+      "anchor": {
+        "x": 54,
+        "y": 127
+      }
+    },
+    "cliff_wall_09": {
+      "x": 939,
+      "y": 434,
+      "w": 88,
+      "h": 140,
+      "type": "wall",
+      "anchor": {
+        "x": 44,
+        "y": 126
+      }
+    },
+    "cliff_wall_10": {
+      "x": 1045,
+      "y": 438,
+      "w": 65,
+      "h": 141,
+      "type": "wall",
+      "anchor": {
+        "x": 32,
+        "y": 127
+      }
+    },
+    "cliff_wall_11": {
+      "x": 1157,
+      "y": 429,
+      "w": 79,
+      "h": 156,
+      "type": "wall",
+      "anchor": {
+        "x": 40,
+        "y": 140
+      }
+    },
+    "cliff_wall_12": {
+      "x": 1262,
+      "y": 423,
+      "w": 122,
+      "h": 160,
+      "type": "wall",
+      "anchor": {
+        "x": 61,
+        "y": 144
+      }
+    },
+    "transition_rock_01": {
+      "x": 30,
+      "y": 597,
+      "w": 147,
+      "h": 92,
+      "type": "terrain",
+      "anchor": {
+        "x": 74,
+        "y": 46
+      }
+    },
+    "transition_rock_02": {
+      "x": 220,
+      "y": 597,
+      "w": 145,
+      "h": 90,
+      "type": "terrain",
+      "anchor": {
+        "x": 72,
+        "y": 45
+      }
+    },
+    "transition_rock_03": {
+      "x": 406,
+      "y": 597,
+      "w": 145,
+      "h": 90,
+      "type": "terrain",
+      "anchor": {
+        "x": 72,
+        "y": 45
+      }
+    },
+    "transition_rock_04": {
+      "x": 595,
+      "y": 597,
+      "w": 144,
+      "h": 90,
+      "type": "terrain",
+      "anchor": {
+        "x": 72,
+        "y": 45
+      }
+    },
+    "transition_rock_05": {
+      "x": 789,
+      "y": 596,
+      "w": 146,
+      "h": 91,
+      "type": "terrain",
+      "anchor": {
+        "x": 73,
+        "y": 46
+      }
+    },
+    "transition_rock_06": {
+      "x": 1007,
+      "y": 594,
+      "w": 144,
+      "h": 90,
+      "type": "terrain",
+      "anchor": {
+        "x": 72,
+        "y": 45
+      }
+    },
+    "transition_rock_07": {
+      "x": 1215,
+      "y": 596,
+      "w": 145,
+      "h": 90,
+      "type": "terrain",
+      "anchor": {
+        "x": 72,
+        "y": 45
+      }
+    },
+    "transition_dirt_01": {
+      "x": 22,
+      "y": 714,
+      "w": 132,
+      "h": 81,
+      "type": "terrain",
+      "anchor": {
+        "x": 66,
+        "y": 40
+      }
+    },
+    "transition_dirt_02": {
+      "x": 187,
+      "y": 710,
+      "w": 134,
+      "h": 84,
+      "type": "terrain",
+      "anchor": {
+        "x": 67,
+        "y": 42
+      }
+    },
+    "transition_dirt_03": {
+      "x": 343,
+      "y": 710,
+      "w": 133,
+      "h": 91,
+      "type": "terrain",
+      "anchor": {
+        "x": 66,
+        "y": 46
+      }
+    },
+    "transition_dirt_04": {
+      "x": 496,
+      "y": 710,
+      "w": 136,
+      "h": 80,
+      "type": "terrain",
+      "anchor": {
+        "x": 68,
+        "y": 40
+      }
+    },
+    "transition_dirt_05": {
+      "x": 648,
+      "y": 709,
+      "w": 132,
+      "h": 92,
+      "type": "terrain",
+      "anchor": {
+        "x": 66,
+        "y": 46
+      }
+    },
+    "transition_dirt_06": {
+      "x": 804,
+      "y": 707,
+      "w": 136,
+      "h": 91,
+      "type": "terrain",
+      "anchor": {
+        "x": 68,
+        "y": 46
+      }
+    },
+    "transition_dirt_07": {
+      "x": 961,
+      "y": 707,
+      "w": 136,
+      "h": 93,
+      "type": "terrain",
+      "anchor": {
+        "x": 68,
+        "y": 46
+      }
+    },
+    "transition_dirt_08": {
+      "x": 1117,
+      "y": 707,
+      "w": 133,
+      "h": 85,
+      "type": "terrain",
+      "anchor": {
+        "x": 66,
+        "y": 42
+      }
+    },
+    "transition_dirt_09": {
+      "x": 1282,
+      "y": 714,
+      "w": 138,
+      "h": 88,
+      "type": "terrain",
+      "anchor": {
+        "x": 69,
+        "y": 44
+      }
+    },
+    "rock_cluster": {
+      "x": 42,
+      "y": 901,
+      "w": 169,
+      "h": 102,
+      "type": "prop",
+      "anchor": {
+        "x": 84,
+        "y": 93
+      }
+    },
+    "rock_single": {
+      "x": 252,
+      "y": 928,
+      "w": 87,
+      "h": 76,
+      "type": "prop",
+      "anchor": {
+        "x": 44,
+        "y": 69
+      }
+    },
+    "bush_small": {
+      "x": 384,
+      "y": 917,
+      "w": 98,
+      "h": 79,
+      "type": "prop",
+      "anchor": {
+        "x": 49,
+        "y": 72
+      }
+    },
+    "bush_large": {
+      "x": 527,
+      "y": 909,
+      "w": 116,
+      "h": 92,
+      "type": "prop",
+      "anchor": {
+        "x": 58,
+        "y": 84
+      }
+    },
+    "tree": {
+      "x": 681,
+      "y": 832,
+      "w": 179,
+      "h": 197,
+      "type": "prop",
+      "anchor": {
+        "x": 90,
+        "y": 179
+      }
+    },
+    "cave_entrance": {
+      "x": 922,
+      "y": 808,
+      "w": 397,
+      "h": 258,
+      "type": "prop",
+      "anchor": {
+        "x": 198,
+        "y": 235
+      }
+    }
+  }
+}

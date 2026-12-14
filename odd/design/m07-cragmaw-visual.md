@@ -1,6 +1,53 @@
 # M07 — Cragmaw approach visual worksheet
 
-Status: T15 modular-rock kit integrated for visual feedback; focused checks pass and shared-composition compatibility verification is pending. The compact 40-cell layout and all starting positions are preserved. Root typecheck retains its previously reproduced baseline errors; user visual acceptance is not claimed.
+Status: T20/T21 art and layout visually approved by "OK PERFECTO ESTO ES LO QUE AHI QUE HACER EN TODOS". Current focused/related checks, web types, generator, browser and independent compatibility proof pass. Parent closed isolated asset regeneration with the existing browser cache after the verifier's isolated HOME hid it. Commit/native assessment pending; older snapshots are historical.
+
+## T21 — Approved deployment and longer opening
+
+- Map is 14×17. Three opening rows move the four allies to (10,14), (10,13), (9,14), (11,14), keeping the same actors/kits. Archer is (3,5) h5, with a two-cell summit and a real side climb through (3,6) h4 / (3,7) h3 from the h2 left approach. Both lower approaches join that climb without passing through the occupied archer cell. Guard remains (7,6) h2 and goblin (9,7) h1.
+- User approved the actual overview `/tmp/opencode/m07-high-archer-preview.dQ4irN/overview.png` as the standard for the other maps. The longer approach projects diagonally upward-right; the M07-specific old vertical-centroid expectation was updated accordingly.
+- After approval: 8 focused tests pass; related suite had 29 passes and one obsolete-direction expectation, whose scoped correction passed. Web types and chapter generator check pass. One browser scenario passes after updating its old manual-start assumption from (7,7) h1 to actual (6,8) h0, with public-control joining/return paths, full high-climb grounding, real battle movement and save preservation. No gameplay behavior changed for that test.
+- Browser proof `/tmp/opencode/m07-approved-recheck/`. No full app suite or root typecheck repeated; three known historical root-test typing errors remain outside scope. No claim that the old unchanged-40-cells/sight fingerprints still hold. Independent appearance isolation and commit/review remain pending.
+- Independent verifier `ses_d894e9639ffeQWP1anH7oGHZkn`: 8 focused tests, generator check and production build pass. All 49 non-M07 public setups match baseline exactly, all 185 original non-Cragmaw assets are unchanged, M01 hash/chest/deployment is intact and only M07 deployment differs in encounter data. Its first art-regeneration command could not launch a browser because scratch HOME hid the installed cache; this was not a source defect. Parent supplied the existing cache through PLAYWRIGHT_BROWSERS_PATH in the same isolated copy, reran the exact importer once and observed all six generated PNG/JSON hashes identical. Parent spot-check of generator check passed. No installs or browser-suite repetition.
+
+## T20 — Actual loose modular cave sheet
+
+- Matching source: `/home/max/ds2_50_mapas_v3/Teselas isométricas de cueva pixel art.png`, 1448×1086, copied into `source/modular_cave_sheet/` with a locally authored crop/anchor manifest. Original is untouched.
+- Terrain tops, stone wall faces, cave opening, bush and rocks use the same sheet. The importer bypasses prior stone recoloring. It removes saturated/white export-matte debris, reprojects cap tops onto solid 128×64 contact diamonds and normalizes wall faces to 32px rise. Remaining trees/props retain prior artwork.
+- Corners and h3–h5 rear relief remain actual cell assemblies. No new stair prop or geometry is silently inserted, and no camera/actor/route/spawn change was made during this iteration.
+- Initial capture showed black seams caused by baked cap sides/matte margins. Corrected with top-only reprojection and nearest interior texture at transparent edges. Final overview opened at `/tmp/opencode/m07-modular-sheet-preview.oFeDFR/overview-final.png`; actual battle capture beside it. Asset generation and visual authoring only; no tests/assertions/types/builds/verifier/native review/commit. User visual acceptance pending.
+
+## T19 — Restore the height and replace the incorrect beige tint
+
+- User rejected the height reduction and stone-color mismatch. Opened native cave artwork and previous overview before correction. Removing decorative depth did not authorize flattening its height.
+- Retained the close footprint, restored h5 rear cells at depth <=8, h4 at depth9 and h3 nearer the entrance. Existing playable route symbols/elevations, actors and spawns are not edited. The removed distant mountain is not restored.
+- The prior warm-only palette selection was incorrect: it discarded gray/violet stone colors and flattened contrast. Replaced it with 96 actual sampled colors from four exposed cave-block regions, excluding moss/soil. Cool terrain stone maps to those source colors rather than interpolating a beige tint. Cave image, props, actors and original atlases remain unchanged.
+- Asset generation and actual scene capture only. Overview opened at `/tmp/opencode/m07-ridge-stone-preview.8YT9TA/overview.png`; battle capture retained beside it. No tests, assertions, types, builds, verifier, review or commit. Subjective color/shape acceptance remains with the user.
+
+## T18 — Reference adaptation, compact silhouette and matching stone
+
+- The user rejected literal use of V2 as the finish, excess non-playable background and the dark stone compared with the cave. This supersedes the previous direct-atlas preview, not the preservation of playable routes/actors.
+- Removed distant mountain slabs instead of changing zoom. Kept a close h3 physical rim behind the entrance, with existing cave backing footprint and route supports. Playable row symbols/elevations, actors and spawn data are not edited. Removed decorative cells become blocked void; their rear sight walls are intentionally gone. Previous unchanged-sight test results are historical only.
+- The importer samples non-moss stone colors from the cave entrance and adapts cool-gray terrain/cliff pixels locally toward that palette. Green moss, warm soil, the entrance, props and actor sheets are not globally filtered. Supplied originals remain intact. This is an adapted derivative, not unchanged V2 art.
+- Asset generation only; actual battle and Map overview captures at `/tmp/opencode/m07-adapted-preview.nECbGP/`. Overview opened. No tests, assertions, build, types, independent verification, review or commit. Visual approval remains pending.
+
+## T17 — Supplied cave_mountain_v2
+
+- User authorized replacing the previous pack with V2 while preserving routes and characters, without tests. Source atlas/descriptor/README are copied into `web/assets/tilesets/cragmaw-rock/source/cave_mountain_v2/`; originals are untouched.
+- V2 already supplies native 128×96 ground/wall frames with (64,32) anchors. The private importer reuses its four stone surfaces, grass/dirt surfaces, edge joins and natural rock/grass wall faces. Missing corner/material joins are composed from the same V2 ground pixels. No palette/contrast filter, camera change or actor scaling.
+- Supplied cave opening is 320×208 at anchor (160,203), placed without resizing in the existing architecture slot. Trees, bushes and rocks replace existing aliases at their unchanged world positions, using V2 native size and anchors. Remaining prop aliases retain prior artwork. Sample-map stairs/overlays are not silently placed on campaign routes.
+- The supplied 12×12 sample map is a reference, not the current campaign geometry. No campaign map JSON, spawns, routes, combat or character sheets were edited. The existing M07-only adapter remains the opt-in boundary.
+- Ran only asset generation, then captured the actual battle and Map overview for visual authoring at `/tmp/opencode/m07-v2-preview.UeXMVr/{battle.png,overview.png}`. Opened overview. No test runner, assertions, types, build, verifier or native review. User visual approval is pending; preview remains uncommitted.
+
+## T16 — Supplied cave_mountain_tiles visual preview
+
+- User supplied the exact pack and requested immediate integration without tests/checking until visual OK. Original source is `/home/max/ds2_50_mapas_v3/cave_mountain_tiles`; required originals are copied under the M07 kit's `source/cave_mountain_tiles/` for a portable rebuild.
+- The sheet/JSON explicitly describe estimated, non-grid-normalized anchors. `scripts/import-cave-mountain-tiles.mjs` adapts the supplied pixels to 128×64/32-rise terrain and preserves colors. Rock caps, cliff/wall textures, dirt/grass joins, the new cave opening and matching environmental props replace the previous generated substitutes. No palette/contrast filter or character scaling is applied.
+- The 397×258 supplied cave opening is drawn without resizing in the existing 512px architecture channel using its (198,235) source anchor. Matching props are uniformly fitted to the old environment bounds. Tactical geometry, sight/spawn data, camera and character sheets are not edited in this preview.
+- Opened the actual battle and Map overview with Playwright solely for visual authoring; no test runner, assertions, movement checks, typecheck, build, reviewer or native review was invoked. Screenshots: `/tmp/opencode/m07-supplied-preview.bHSK76/{battle.png,overview.png,dev.png}`; battle/overview opened. Art acceptance and all deferred functional checks remain pending.
+- Baseline: `cef36e4`; preview changes intentionally remain uncommitted until visual feedback. The old private authoring command dispatches to the supplied-pack importer so it cannot silently regenerate the previous substitute art over this preview.
+
+All T15/T14/T13 sections below are historical context for earlier versions.
 
 ## T15 — Modular natural rock, not another mountain backdrop
 
@@ -13,6 +60,7 @@ Status: T15 modular-rock kit integrated for visual feedback; focused checks pass
 - RED: the new art integration test expected `cragmaw_terrain.png` and observed the original forest atlas. GREEN: 20 focused tests across `cragmawArt`, `cragmawApproach` and `storyMapRedesign`; web typecheck, nine-map generator check and diff check passed. The final texture-only recheck ran the three art tests, all passed. No full application suite or root typecheck was repeated.
 - Browser proof: M07 actual battle movement, complete outer/cave-side round trip, feet projection, blocked-step rejection and save preservation passed. Opened actual battle/Dev/narrow captures. Final texture-only visual recheck is retained at `/tmp/opencode/m07-rock-kit.xvaGmV/{final-battle.png,final-overview.png,final-narrow.png}`; initial/rejected captures are not approval evidence. The black notch is covered by rock rather than decoration.
 - Material repetition and finish are judged visually, not by the passing tests. The supplied cave-opening silhouette remains a different source from the actors; user feedback on that remaining artistic match is pending. Stream artwork remains outside this kit and is not claimed complete.
+- Independent verifier `ses_d8b0b4db9ffeFPN0F6fA1p1wSQ`: 8 focused tests passed; all 49 non-M07 public story setups matched baseline exactly without normalization; all 185 original assets/encounters and the M07 walkable/sight data were unchanged. One isolated generator run reproduced all five generated files byte-for-byte, and the chapter generator check passed. No candidate-caused blocker or artistic approval was reported. Its scratch is `/tmp/opencode/m07-verify.hdyWms`; source baseline `85a8f44`, candidate `cef36e4`.
 
 The T14/T13 sections below are historical evidence and do not describe the current background artwork.
 

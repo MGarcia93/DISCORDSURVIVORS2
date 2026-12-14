@@ -1,0 +1,16 @@
+{
+  "image": "cave_entrance.png",
+  "tiles": {
+    "cave_entrance": {
+      "x": 0,
+      "y": 0,
+      "w": 397,
+      "h": 258,
+      "type": "prop",
+      "anchor": {
+        "x": 198,
+        "y": 235
+      }
+    }
+  }
+}

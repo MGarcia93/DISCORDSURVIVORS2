@@ -25,7 +25,11 @@
       },
       "type": "ground",
       "terrain": "grass",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_02": {
       "frame": {
@@ -52,7 +56,11 @@
       },
       "type": "ground",
       "terrain": "grass",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_03": {
       "frame": {
@@ -79,7 +87,11 @@
       },
       "type": "ground",
       "terrain": "grass",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_04": {
       "frame": {
@@ -106,7 +118,11 @@
       },
       "type": "ground",
       "terrain": "grass",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_01": {
       "frame": {
@@ -133,7 +149,11 @@
       },
       "type": "ground",
       "terrain": "dirt",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_02": {
       "frame": {
@@ -160,7 +180,11 @@
       },
       "type": "ground",
       "terrain": "dirt",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_03": {
       "frame": {
@@ -187,7 +211,11 @@
       },
       "type": "ground",
       "terrain": "dirt",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "road_01": {
       "frame": {
@@ -214,7 +242,11 @@
       },
       "type": "ground",
       "terrain": "road",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "road_02": {
       "frame": {
@@ -241,7 +273,11 @@
       },
       "type": "ground",
       "terrain": "road",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "road_03": {
       "frame": {
@@ -268,7 +304,11 @@
       },
       "type": "ground",
       "terrain": "road",
-      "walkable": true
+      "walkable": true,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_edge_n": {
       "frame": {
@@ -298,7 +338,11 @@
       "secondaryTerrain": "dirt",
       "transition": "edge",
       "walkable": true,
-      "secondaryRegion": "n"
+      "secondaryRegion": "n",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_edge_e": {
       "frame": {
@@ -328,7 +372,11 @@
       "secondaryTerrain": "dirt",
       "transition": "edge",
       "walkable": true,
-      "secondaryRegion": "e"
+      "secondaryRegion": "e",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_edge_s": {
       "frame": {
@@ -358,7 +406,11 @@
       "secondaryTerrain": "dirt",
       "transition": "edge",
       "walkable": true,
-      "secondaryRegion": "s"
+      "secondaryRegion": "s",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_edge_w": {
       "frame": {
@@ -388,7 +440,11 @@
       "secondaryTerrain": "dirt",
       "transition": "edge",
       "walkable": true,
-      "secondaryRegion": "w"
+      "secondaryRegion": "w",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_corner_out_ne": {
       "frame": {
@@ -418,7 +474,11 @@
       "secondaryTerrain": "dirt",
       "transition": "outer_corner",
       "walkable": true,
-      "secondaryRegion": "ne"
+      "secondaryRegion": "ne",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_corner_in_ne": {
       "frame": {
@@ -448,7 +508,11 @@
       "secondaryTerrain": "dirt",
       "transition": "inner_corner",
       "walkable": true,
-      "secondaryRegion": "ne"
+      "secondaryRegion": "ne",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_corner_out_se": {
       "frame": {
@@ -478,7 +542,11 @@
       "secondaryTerrain": "dirt",
       "transition": "outer_corner",
       "walkable": true,
-      "secondaryRegion": "se"
+      "secondaryRegion": "se",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_corner_in_se": {
       "frame": {
@@ -508,7 +576,11 @@
       "secondaryTerrain": "dirt",
       "transition": "inner_corner",
       "walkable": true,
-      "secondaryRegion": "se"
+      "secondaryRegion": "se",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_corner_out_sw": {
       "frame": {
@@ -538,7 +610,11 @@
       "secondaryTerrain": "dirt",
       "transition": "outer_corner",
       "walkable": true,
-      "secondaryRegion": "sw"
+      "secondaryRegion": "sw",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_corner_in_sw": {
       "frame": {
@@ -568,7 +644,11 @@
       "secondaryTerrain": "dirt",
       "transition": "inner_corner",
       "walkable": true,
-      "secondaryRegion": "sw"
+      "secondaryRegion": "sw",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_corner_out_nw": {
       "frame": {
@@ -598,7 +678,11 @@
       "secondaryTerrain": "dirt",
       "transition": "outer_corner",
       "walkable": true,
-      "secondaryRegion": "nw"
+      "secondaryRegion": "nw",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "grass_dirt_corner_in_nw": {
       "frame": {
@@ -628,7 +712,11 @@
       "secondaryTerrain": "dirt",
       "transition": "inner_corner",
       "walkable": true,
-      "secondaryRegion": "nw"
+      "secondaryRegion": "nw",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_edge_n": {
       "frame": {
@@ -658,7 +746,11 @@
       "secondaryTerrain": "road",
       "transition": "edge",
       "walkable": true,
-      "secondaryRegion": "n"
+      "secondaryRegion": "n",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_edge_e": {
       "frame": {
@@ -688,7 +780,11 @@
       "secondaryTerrain": "road",
       "transition": "edge",
       "walkable": true,
-      "secondaryRegion": "e"
+      "secondaryRegion": "e",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_edge_s": {
       "frame": {
@@ -718,7 +814,11 @@
       "secondaryTerrain": "road",
       "transition": "edge",
       "walkable": true,
-      "secondaryRegion": "s"
+      "secondaryRegion": "s",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_edge_w": {
       "frame": {
@@ -748,7 +848,11 @@
       "secondaryTerrain": "road",
       "transition": "edge",
       "walkable": true,
-      "secondaryRegion": "w"
+      "secondaryRegion": "w",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_corner_out_ne": {
       "frame": {
@@ -778,7 +882,11 @@
       "secondaryTerrain": "road",
       "transition": "outer_corner",
       "walkable": true,
-      "secondaryRegion": "ne"
+      "secondaryRegion": "ne",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_corner_in_ne": {
       "frame": {
@@ -808,7 +916,11 @@
       "secondaryTerrain": "road",
       "transition": "inner_corner",
       "walkable": true,
-      "secondaryRegion": "ne"
+      "secondaryRegion": "ne",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_corner_out_se": {
       "frame": {
@@ -838,7 +950,11 @@
       "secondaryTerrain": "road",
       "transition": "outer_corner",
       "walkable": true,
-      "secondaryRegion": "se"
+      "secondaryRegion": "se",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_corner_in_se": {
       "frame": {
@@ -868,7 +984,11 @@
       "secondaryTerrain": "road",
       "transition": "inner_corner",
       "walkable": true,
-      "secondaryRegion": "se"
+      "secondaryRegion": "se",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_corner_out_sw": {
       "frame": {
@@ -898,7 +1018,11 @@
       "secondaryTerrain": "road",
       "transition": "outer_corner",
       "walkable": true,
-      "secondaryRegion": "sw"
+      "secondaryRegion": "sw",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_corner_in_sw": {
       "frame": {
@@ -928,7 +1052,11 @@
       "secondaryTerrain": "road",
       "transition": "inner_corner",
       "walkable": true,
-      "secondaryRegion": "sw"
+      "secondaryRegion": "sw",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_corner_out_nw": {
       "frame": {
@@ -958,7 +1086,11 @@
       "secondaryTerrain": "road",
       "transition": "outer_corner",
       "walkable": true,
-      "secondaryRegion": "nw"
+      "secondaryRegion": "nw",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "dirt_road_corner_in_nw": {
       "frame": {
@@ -988,7 +1120,11 @@
       "secondaryTerrain": "road",
       "transition": "inner_corner",
       "walkable": true,
-      "secondaryRegion": "nw"
+      "secondaryRegion": "nw",
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "cliff_grass_left": {
       "frame": {
@@ -1016,7 +1152,11 @@
       "type": "cliff",
       "terrain": "grass",
       "side": "left",
-      "heightPixels": 32
+      "heightPixels": 32,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "cliff_grass_right": {
       "frame": {
@@ -1044,7 +1184,11 @@
       "type": "cliff",
       "terrain": "grass",
       "side": "right",
-      "heightPixels": 32
+      "heightPixels": 32,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "cliff_dirt_left": {
       "frame": {
@@ -1072,7 +1216,11 @@
       "type": "cliff",
       "terrain": "dirt",
       "side": "left",
-      "heightPixels": 32
+      "heightPixels": 32,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "cliff_dirt_right": {
       "frame": {
@@ -1100,7 +1248,11 @@
       "type": "cliff",
       "terrain": "dirt",
       "side": "right",
-      "heightPixels": 32
+      "heightPixels": 32,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "cliff_rock_left": {
       "frame": {
@@ -1128,7 +1280,11 @@
       "type": "cliff",
       "terrain": "rock",
       "side": "left",
-      "heightPixels": 32
+      "heightPixels": 32,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "cliff_rock_right": {
       "frame": {
@@ -1156,9 +1312,16 @@
       "type": "cliff",
       "terrain": "rock",
       "side": "right",
-      "heightPixels": 32
+      "heightPixels": 32,
+      "anchor": {
+        "x": 64,
+        "y": 32
+      }
     },
     "ground_rock_01": {
+      "type": "ground",
+      "terrain": "rock",
+      "variant": 0,
       "frame": {
         "x": 0,
         "y": 480,
@@ -1169,10 +1332,25 @@
         "x": 64,
         "y": 32
       },
-      "type": "ground",
-      "terrain": "rock"
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
     },
     "ground_rock_02": {
+      "type": "ground",
+      "terrain": "rock",
+      "variant": 1,
       "frame": {
         "x": 128,
         "y": 480,
@@ -1183,10 +1361,25 @@
         "x": 64,
         "y": 32
       },
-      "type": "ground",
-      "terrain": "rock"
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
     },
     "ground_rock_03": {
+      "type": "ground",
+      "terrain": "rock",
+      "variant": 2,
       "frame": {
         "x": 256,
         "y": 480,
@@ -1197,10 +1390,25 @@
         "x": 64,
         "y": 32
       },
-      "type": "ground",
-      "terrain": "rock"
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
     },
     "ground_rock_04": {
+      "type": "ground",
+      "terrain": "rock",
+      "variant": 3,
       "frame": {
         "x": 384,
         "y": 480,
@@ -1211,55 +1419,120 @@
         "x": 64,
         "y": 32
       },
-      "type": "ground",
-      "terrain": "rock"
-    },
-    "ground_rock_05": {
-      "frame": {
-        "x": 512,
-        "y": 480,
+      "sourceSize": {
         "w": 128,
         "h": 96
       },
-      "anchor": {
-        "x": 64,
-        "y": 32
-      },
-      "type": "ground",
-      "terrain": "rock"
-    },
-    "ground_rock_06": {
-      "frame": {
-        "x": 640,
-        "y": 480,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
         "w": 128,
         "h": 96
       },
-      "anchor": {
-        "x": 64,
-        "y": 32
-      },
-      "type": "ground",
-      "terrain": "rock"
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
     },
     "grass_rock_edge_n": {
-      "frame": {
-        "x": 768,
-        "y": 480,
-        "w": 128,
-        "h": 96
-      },
-      "anchor": {
-        "x": 64,
-        "y": 32
-      },
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
       "secondaryRegion": "n",
-      "transition": "edge"
+      "transition": "edge",
+      "frame": {
+        "x": 512,
+        "y": 480,
+        "w": 128,
+        "h": 96
+      },
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
     },
     "grass_rock_edge_e": {
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "rock",
+      "secondaryRegion": "e",
+      "transition": "edge",
+      "frame": {
+        "x": 640,
+        "y": 480,
+        "w": 128,
+        "h": 96
+      },
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_edge_s": {
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "rock",
+      "secondaryRegion": "s",
+      "transition": "edge",
+      "frame": {
+        "x": 768,
+        "y": 480,
+        "w": 128,
+        "h": 96
+      },
+      "anchor": {
+        "x": 64,
+        "y": 32
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_edge_w": {
+      "type": "transition",
+      "terrain": "grass",
+      "secondaryTerrain": "rock",
+      "secondaryRegion": "w",
+      "transition": "edge",
       "frame": {
         "x": 896,
         "y": 480,
@@ -1270,13 +1543,27 @@
         "x": 64,
         "y": 32
       },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_outer_corner_ne": {
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
-      "secondaryRegion": "e",
-      "transition": "edge"
-    },
-    "grass_rock_edge_s": {
+      "secondaryRegion": "ne",
+      "transition": "outer_corner",
       "frame": {
         "x": 0,
         "y": 576,
@@ -1287,13 +1574,27 @@
         "x": 64,
         "y": 32
       },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_outer_corner_se": {
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
-      "secondaryRegion": "s",
-      "transition": "edge"
-    },
-    "grass_rock_edge_w": {
+      "secondaryRegion": "se",
+      "transition": "outer_corner",
       "frame": {
         "x": 128,
         "y": 576,
@@ -1304,13 +1605,27 @@
         "x": 64,
         "y": 32
       },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_outer_corner_sw": {
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
-      "secondaryRegion": "w",
-      "transition": "edge"
-    },
-    "grass_rock_outer_corner_ne": {
+      "secondaryRegion": "sw",
+      "transition": "outer_corner",
       "frame": {
         "x": 256,
         "y": 576,
@@ -1321,13 +1636,27 @@
         "x": 64,
         "y": 32
       },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_outer_corner_nw": {
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
-      "secondaryRegion": "ne",
-      "transition": "outer_corner"
-    },
-    "grass_rock_outer_corner_se": {
+      "secondaryRegion": "nw",
+      "transition": "outer_corner",
       "frame": {
         "x": 384,
         "y": 576,
@@ -1338,13 +1667,27 @@
         "x": 64,
         "y": 32
       },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_inner_corner_ne": {
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
-      "secondaryRegion": "se",
-      "transition": "outer_corner"
-    },
-    "grass_rock_outer_corner_sw": {
+      "secondaryRegion": "ne",
+      "transition": "inner_corner",
       "frame": {
         "x": 512,
         "y": 576,
@@ -1355,13 +1698,27 @@
         "x": 64,
         "y": 32
       },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_inner_corner_se": {
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
-      "secondaryRegion": "sw",
-      "transition": "outer_corner"
-    },
-    "grass_rock_outer_corner_nw": {
+      "secondaryRegion": "se",
+      "transition": "inner_corner",
       "frame": {
         "x": 640,
         "y": 576,
@@ -1372,13 +1729,27 @@
         "x": 64,
         "y": 32
       },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_inner_corner_sw": {
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
-      "secondaryRegion": "nw",
-      "transition": "outer_corner"
-    },
-    "grass_rock_inner_corner_ne": {
+      "secondaryRegion": "sw",
+      "transition": "inner_corner",
       "frame": {
         "x": 768,
         "y": 576,
@@ -1389,13 +1760,27 @@
         "x": 64,
         "y": 32
       },
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
+    },
+    "grass_rock_inner_corner_nw": {
       "type": "transition",
       "terrain": "grass",
       "secondaryTerrain": "rock",
-      "secondaryRegion": "ne",
-      "transition": "inner_corner"
-    },
-    "grass_rock_inner_corner_se": {
+      "secondaryRegion": "nw",
+      "transition": "inner_corner",
       "frame": {
         "x": 896,
         "y": 576,
@@ -1406,45 +1791,20 @@
         "x": 64,
         "y": 32
       },
-      "type": "transition",
-      "terrain": "grass",
-      "secondaryTerrain": "rock",
-      "secondaryRegion": "se",
-      "transition": "inner_corner"
-    },
-    "grass_rock_inner_corner_sw": {
-      "frame": {
+      "sourceSize": {
+        "w": 128,
+        "h": 96
+      },
+      "spriteSourceSize": {
         "x": 0,
-        "y": 672,
+        "y": 0,
         "w": 128,
         "h": 96
       },
-      "anchor": {
-        "x": 64,
-        "y": 32
-      },
-      "type": "transition",
-      "terrain": "grass",
-      "secondaryTerrain": "rock",
-      "secondaryRegion": "sw",
-      "transition": "inner_corner"
-    },
-    "grass_rock_inner_corner_nw": {
-      "frame": {
-        "x": 128,
-        "y": 672,
-        "w": 128,
-        "h": 96
-      },
-      "anchor": {
-        "x": 64,
-        "y": 32
-      },
-      "type": "transition",
-      "terrain": "grass",
-      "secondaryTerrain": "rock",
-      "secondaryRegion": "nw",
-      "transition": "inner_corner"
+      "pivot": {
+        "x": 0.5,
+        "y": 0.3333333333333333
+      }
     }
   },
   "meta": {
@@ -1452,7 +1812,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 1024,
-      "h": 768
+      "h": 672
     },
     "scale": "1",
     "tileWidth": 128,
@@ -1471,7 +1831,8 @@
       "w": "grid x-1"
     },
     "notes": "Top surface diamond 128x64; side walls anchored at same center; repeat lower rock segments with +32 y per level. Transition suffix denotes secondary terrain region.",
-    "provenance": "M07 derivative: forest ground, native cave-stone surfaces and small natural forest-cliff texture patches; original atlases unchanged.",
-    "assembly": "Corners combine left/right faces. Ascending access uses actual adjacent cells at successive elevations."
+    "sourcePack": "modular_cave_sheet",
+    "heightStep": 32,
+    "adaptation": "Supplied modular caps/wall faces/cave, normalized to local grid; original material colors, export-matte debris removed."
   }
 }

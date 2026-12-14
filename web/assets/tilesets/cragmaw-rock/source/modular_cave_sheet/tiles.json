@@ -1,0 +1,22 @@
+{
+  "image": "tiles.png",
+  "sourceName": "Teselas isométricas de cueva pixel art.png",
+  "tileWidth": 128,
+  "tileHeight": 64,
+  "heightStep": 32,
+  "caps": {
+    "stone_01": { "x": 34, "y": 35, "w": 183, "h": 120 },
+    "stone_02": { "x": 237, "y": 35, "w": 182, "h": 120 },
+    "stone_03": { "x": 438, "y": 35, "w": 182, "h": 120 },
+    "stone_04": { "x": 638, "y": 35, "w": 182, "h": 120 },
+    "grass_01": { "x": 839, "y": 35, "w": 182, "h": 120 },
+    "dirt_01": { "x": 1039, "y": 35, "w": 182, "h": 120 }
+  },
+  "wallBlock": { "x": 850, "y": 232, "w": 108, "top": 28, "rise": 56 },
+  "props": {
+    "cave_entrance": { "x": 30, "y": 772, "w": 443, "h": 275, "anchor": { "x": 222, "y": 261 } },
+    "rock_cluster": { "x": 499, "y": 899, "w": 157, "h": 97, "anchor": { "x": 78, "y": 88 } },
+    "rock_single": { "x": 809, "y": 942, "w": 56, "h": 47, "anchor": { "x": 28, "y": 41 } },
+    "bush_small": { "x": 1033, "y": 941, "w": 65, "h": 49, "anchor": { "x": 32, "y": 43 } }
+  }
+}

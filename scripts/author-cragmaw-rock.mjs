@@ -2,9 +2,14 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { existsSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('web/assets/tilesets/cragmaw-rock/', root);
+if (existsSync(new URL('source/cave_mountain_tiles/tiles.json', output))) {
+  await import('./import-cave-mountain-tiles.mjs');
+  process.exit(0);
+}
 const json = async path => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const png = async path => `data:image/png;base64,${(await readFile(new URL(path, root))).toString('base64')}`;
 const inputs = {

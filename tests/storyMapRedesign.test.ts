@@ -80,7 +80,7 @@ test('chapter one varies deployment direction without trapping any walkable cell
 
 const approaches = [
   ['c1-s1-patrol', 'right'], ['c1-s1-reinforcements', 'up'], ['c1-s2-sentinels', 'up-right'],
-  ['c1-s2-wolves', 'up-left'], ['c1-s2-patrol', 'left'], ['c1-s2-guards', 'up'],
+  ['c1-s2-wolves', 'up-left'], ['c1-s2-patrol', 'left'], ['c1-s2-guards', 'up-right'],
   ['c1-s3-interior-guards', 'up-right'], ['c1-s3-sildar-guards', 'right'], ['c1-s3-klarg', 'up-right'],
 ] as const;
 for (const [id, direction] of approaches) test(`${id} follows its brief with clipped ground and a reachable substantial shelf`, () => {

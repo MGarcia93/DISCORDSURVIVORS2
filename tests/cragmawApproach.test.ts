@@ -32,34 +32,36 @@ function route(from: Cell, to: Cell, excluded: (cell: Cell) => boolean): readonl
   return [];
 }
 
-test('the compact clearing brings the actual deployment close to the first engagement without changing zoom', () => {
-  expect(scene.setup.terrain.width).toBeLessThanOrEqual(14);
-  expect(scene.setup.terrain.height).toBeLessThanOrEqual(14);
+test('the longer opening moves the party back without expanding the cave clearing', () => {
+  expect(scene.setup.terrain.width).toBe(14);
+  expect(scene.setup.terrain.height).toBe(17);
   const content = value(loadContent(JSON.stringify(storyBattleContent), catalogIds(audioCatalog)));
   const start = content.encounters.find(e => e.id === 'c1-s2-guards')!.combatants
     .find(unit => unit.id === 'ally-4')!.cell!;
   const approach = route(start, { x: 9, y: 8 }, () => false);
-  expect(approach.length).toBeGreaterThan(0);
-  expect(approach.length).toBeLessThanOrEqual(6);
+  expect(start).toEqual({ x: 11, y: 14 });
+  expect(approach.length).toBeGreaterThan(6);
+  expect(approach.length).toBeLessThanOrEqual(10);
+  expect(approach.some(cell => cell.y === 13)).toBe(true);
 });
 
-test('the same archer can be approached from the outer ascent or the cave-side connection', () => {
+test('both forecourt approaches connect to the high archer without walking through its occupied cell', () => {
   const content = value(loadContent(JSON.stringify(storyBattleContent), catalogIds(audioCatalog)));
   const encounter = content.encounters.find(e => e.id === 'c1-s2-guards')!;
   const archer = encounter.combatants.find(unit => unit.id === 'enemy-3')!;
-  expect(archer.cell).toEqual({ x: 5, y: 8 });
-  expect(scene.setup.terrain.tiles.find(tile => key(tile.cell) === key(archer.cell!))?.elevation).toBe(2);
+  expect(archer.cell).toEqual({ x: 3, y: 5 });
+  expect(scene.setup.terrain.tiles.find(tile => key(tile.cell) === key(archer.cell!))?.elevation).toBe(5);
   expect(encounter.combatants.filter(unit => unit.side === 'enemy')).toHaveLength(3);
   expect(encounter.combatants.filter(unit => unit.side === 'ally')).toHaveLength(4);
   const start = encounter.combatants.find(unit => unit.id === 'ally-4')!.cell!;
-  // Remove the central approach: the outer ascent must still reach the south attack cell.
-  const outer = route(start, { x: 5, y: 9 }, cell => cell.x >= 6 && cell.y <= 9);
-  // Remove the outer ascent: the cave forecourt must still reach the north attack cell.
-  const inner = route(start, { x: 5, y: 7 }, cell => cell.x <= 6 && cell.y >= 9);
+  // Both routes join the visible lateral h2 -> h3 -> h4 -> h5 climb.
+  const outer = route(start, { x: 3, y: 6 }, cell => key(cell) === '3,5' || cell.x >= 6 && cell.y <= 9);
+  const inner = route(start, { x: 3, y: 6 }, cell => key(cell) === '3,5' || cell.x <= 6 && cell.y >= 9);
   expect(outer.length).toBeGreaterThan(0);
   expect(inner.length).toBeGreaterThan(0);
   expect(outer.some(cell => cell.x === 5 && cell.y === 10)).toBe(true);
   expect(inner.some(cell => cell.x === 7 && cell.y === 7)).toBe(true);
+  for (const path of [outer, inner]) expect(path).toContainEqual({ x: 3, y: 7 });
   expect(scene.setup.terrain.tiles.find(tile => key(tile.cell) === '7,8')?.blocked).toBe(true);
   expect(scene.setup.sightBlockers).toContainEqual({ x: 7, y: 8 });
 });
@@ -69,7 +71,7 @@ function probe(allyId: string, cell: Cell) {
   const bindings = squadBindings(DEFAULT_SQUAD);
   const resources = value(initializeRunResources(content, 'c1-s2-guards', bindings));
   // Probe-only deployment: exercise the final ascent/attack with real kits and terrain.
-  // Full approaches from the unchanged actual spawn are checked above.
+  // Full approaches from the approved extended deployment are checked above.
   const preparedContent = { ...content, encounters: content.encounters.map(encounter =>
     encounter.id !== 'c1-s2-guards' ? encounter : { ...encounter, combatants: encounter.combatants.map(unit =>
       unit.id !== allyId ? unit : { ...unit, cell,
@@ -84,24 +86,24 @@ function probe(allyId: string, cell: Cell) {
   return session;
 }
 
-test('real melee movement and attacks reach the archer from both ledge entrances', () => {
+test('real melee movement climbs to and attacks the high archer from either approach', () => {
   for (const approach of [
-    [{ x: 5, y: 10 }, { x: 5, y: 9 }],
-    [{ x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 }],
+    [{ x: 4, y: 8 }, { x: 4, y: 7 }, { x: 3, y: 7 }, { x: 3, y: 6 }],
+    [{ x: 5, y: 7 }, { x: 4, y: 7 }, { x: 3, y: 7 }, { x: 3, y: 6 }],
   ] as const) {
     let session = probe('ally-4', approach[0]);
     for (const destination of approach.slice(1)) session = value(moveTacticalUnit(session, destination));
-    const attack = value(confirmTacticalAbility(session, 'johnny-fists', { x: 5, y: 8 }));
+    const attack = value(confirmTacticalAbility(session, 'johnny-fists', { x: 3, y: 5 }));
     expect(attack.executions.some(execution => execution.kind === 'attack')).toBe(true);
     expect(attack.state.snapshot.combat.turn?.acted).toBe(true);
   }
 });
 
 test('the dividing rock blocks movement and a straight shot without changing the session', () => {
-  const session = probe('ally-2', { x: 8, y: 8 });
+  const session = probe('ally-2', { x: 6, y: 8 });
   const before = JSON.stringify(session);
   expect(moveTacticalUnit(session, { x: 7, y: 8 }).ok).toBe(false);
-  expect(confirmTacticalAbility(session, 'bow-shot', { x: 5, y: 8 }).ok).toBe(false);
+  expect(confirmTacticalAbility(session, 'bow-shot', { x: 9, y: 7 }).ok).toBe(false);
   expect(JSON.stringify(session)).toBe(before);
 });
 
@@ -109,8 +111,10 @@ test('Cragmaw has a connected rear mountain and a useful ascending forecourt', (
   const scene = storyBattleSetups['c1-s2-guards']!;
   const terrain = scene.setup.terrain;
   const rear = terrain.tiles.filter(t => t.blocked && t.elevation >= 2);
-  expect(rear.some(t => t.cell.x === 0 || t.cell.y === 0)).toBe(true);
-  expect(rear.length).toBeGreaterThan(20);
+  expect(rear.every(t => t.cell.x >= 3 && t.cell.y >= 3)).toBe(true);
+  expect(rear.length).toBeGreaterThan(8);
+  expect(rear.length).toBeLessThanOrEqual(20);
+  expect(Math.max(...rear.map(t => t.elevation))).toBe(5);
   const forecourt = terrain.tiles.filter(t => !t.blocked && t.elevation >= 2);
   expect(forecourt.length).toBeGreaterThanOrEqual(9);
   const entry = terrain.tiles.find(t => !t.blocked && t.elevation === 0)!;

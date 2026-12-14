@@ -1,0 +1,1 @@
+Atlas compartido; 128 × 64, altura 32. Caras naturales derivadas de sprites de roca, superficies reproyectadas y escaleras recoloreadas. Mapa lógico original conservado. HTML autónomo.
