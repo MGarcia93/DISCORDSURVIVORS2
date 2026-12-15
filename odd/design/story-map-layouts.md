@@ -133,6 +133,7 @@ El paquete externo está en `/home/max/ds2_50_mapas_v3/`. No modificar sus origi
 - **Despliegue:** grupo antes de la curva y patrulla después. No usar la misma fila de spawns de M01 ni cambiar el roster para llenar el mapa.
 - **Arte/reuso:** bosque y camino existentes; evitar otra carreta como foco. Pendiente únicamente comprobar juntas de pendiente si se emplea h1.
 - **Prueba específica:** se entiende por dónde sigue el camino y ninguna copa oculta a un combatiente o el paso corto lateral.
+- **Estado T23:** implementado y verificado funcionalmente: 15×14, 38 casillas transitables, margen h1 de 4 casillas con el arquero original, rodeo corto de roca y cofre conservado en (4,5). Corrección acotada: patrulla desplazada una casilla hacia el interior; ambos enemigos quedan visibles sin intervención de cámara en el combate inicial de 1440×1000. Capturas reales de combate y vista general inspeccionadas; aprobación visual de M02 pendiente. La cámara existente recorta los extremos en 900×800, sin cambios globales. Evidencia y límites: [ficha M02](m02-patrol-road-visual.md).
 
 ### M03 — Refuerzos de Cragmaw
 - **Silueta jugable:** corredor vertical en S que une dos bolsas de suelo; los laterales restantes son roca/bosque, no un rectángulo completo caminable.

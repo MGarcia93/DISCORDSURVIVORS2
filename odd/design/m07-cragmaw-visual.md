@@ -1,6 +1,6 @@
 # M07 — Cragmaw approach visual worksheet
 
-Status: T20/T21 art and layout visually approved by "OK PERFECTO ESTO ES LO QUE AHI QUE HACER EN TODOS". Current focused/related checks, web types, generator, browser and independent compatibility proof pass. Parent closed isolated asset regeneration with the existing browser cache after the verifier's isolated HOME hid it. Commit/native assessment pending; older snapshots are historical.
+Status: T20/T21 art/layout visually approved and committed as `65fcba4`. Current focused/related checks, web types, generator, browser and independent compatibility proof pass. Parent closed isolated asset regeneration with the existing browser cache. Native assessment high (item 3); user chose "Omitir esta vez" and exact candidate-scoped decline was validated. No review record/approval; future reviews remain enabled. Older snapshots are historical.
 
 ## T21 — Approved deployment and longer opening
 
