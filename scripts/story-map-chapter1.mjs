@@ -2,6 +2,7 @@ import { paintCragmawApproach } from './story-map-cragmaw-approach.mjs';
 import { paintPatrolRoad } from './story-map-patrol-road.mjs';
 import { paintReinforcementTrail } from './story-map-reinforcement-trail.mjs';
 import { paintTrailSentinels } from './story-map-trail-sentinels.mjs';
+import { paintRootClearing } from './story-map-root-clearing.mjs';
 
 /** Screen-space compositions from M02–M10; paths are authored world coordinates. */
 export const chapter1 = [
@@ -15,8 +16,7 @@ export const chapter1 = [
     approach: 'right', route: [[5, 10], [7, 8], [8, 6], [8, 5]],
     deploy: [[5, 10], [8, 5]], shelf: [8, 4], radius: 2 },
   { encounter: 'c1-s2-wolves', id: 'c1.root-clearing', biome: 'forest', size: [16, 14],
-    approach: 'up', route: [[12, 5], [10, 6], [8, 8], [5, 8], [3, 6]],
-    deploy: [[12, 5], [3, 6]], shelf: [5, 5], radius: 3, roots: true },
+    approach: 'up', deploy: [[11, 7], [5, 5]] },
   { encounter: 'c1-s2-patrol', id: 'c1.wide-path', biome: 'forest', size: [17, 16],
     approach: 'left', route: [[13, 2], [11, 5], [7, 8], [3, 12]],
     // Preserve the baseline opening engagement opportunity under the three-turn alarm.
@@ -42,6 +42,7 @@ export function paintChapter1(board, recipe) {
   if (recipe.id === 'c1.goblin-patrol') return paintPatrolRoad(board);
   if (recipe.id === 'c1.cragmaw-reinforcements') return paintReinforcementTrail(board);
   if (recipe.id === 'c1.trail-bend') return paintTrailSentinels(board);
+  if (recipe.id === 'c1.root-clearing') return paintRootClearing(board);
   if (recipe.id === 'c1.cave-mouth') return paintCragmawApproach(board);
   const forest = recipe.biome === 'forest', main = forest ? 'road' : 'stone';
   const points = [];

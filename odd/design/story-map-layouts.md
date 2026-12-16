@@ -164,6 +164,7 @@ El paquete externo está en `/home/max/ds2_50_mapas_v3/`. No modificar sus origi
 - **Prueba específica:** capturar la diagonal completa, mover una unidad hasta la posición elevada y comprobar que no atraviesa roca sólida.
 
 ### M05 — Claro de raíces y lobos
+- **Estado T26:** implementado y observado en escritorio; aprobación visual del usuario pendiente. Claro lobulado de 42 casillas transitables, banco lateral de cinco casillas h1 y dos pasos alrededor de madera enraizada. Roster original 4 contra 4 y ausencia de búsquedas conservados. Dos pruebas enfocadas pasaron inicialmente; la tercera detectó que los lobos ocupados cerraban el acceso al banco, corregido moviendo un tronco y comprobado solo ese caso. Evidencia y limitación gráfica previa de los lobos en [la ficha M05](m05-root-clearing-visual.md).
 - **Silueta jugable:** claro lobulado, con entrantes de raíces y dos bocas de acceso desalineadas. Los espacios entre raíces deben formar recorridos, no pequeños huecos decorativos.
 - **Volumen y altura ambiental:** raíces grandes unidas a troncos y un banco natural lateral; centro bajo y abierto, sin perímetro elevado uniforme.
 - **Escala frente a personajes:** distinguir raíces que pueden ser detalle de suelo de raíces que obstruyen el paso; usar pies y cuerpo de lobos/personajes para comprobar huecos, no solo casillas abstractas.

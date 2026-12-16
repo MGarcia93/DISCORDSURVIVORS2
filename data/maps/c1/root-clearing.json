@@ -9,18 +9,18 @@
   ],
   "rows": [
     "0000000000000000",
-    "0000010000002000",
-    "0002131000441400",
-    "0041333102115140",
-    "0416373311555512",
-    "2166877995555551",
-    "1556686655555514",
-    "4155666555555140",
-    "0415565555511200",
-    "0021555555144000",
-    "0004155551400000",
-    "0000411114000000",
-    "0000044440000000",
+    "0000000000000000",
+    "0001222343000000",
+    "0004555633000000",
+    "0033556633300000",
+    "0043677766633000",
+    "0033677788776300",
+    "0000366699776300",
+    "0000036666776300",
+    "0000003666663000",
+    "0000000333663000",
+    "0000000000330000",
+    "0000000000000000",
     "0000000000000000"
   ],
   "legend": {
@@ -32,55 +32,55 @@
     },
     "1": {
       "material": "grass",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "2": {
-      "material": "grass",
-      "elevation": 0,
+      "elevation": 1,
       "blocked": true,
       "blocksSight": true
     },
-    "3": {
+    "2": {
       "material": "grass",
       "elevation": 1,
-      "blocked": false,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
       "blocksSight": false
     },
     "4": {
       "material": "grass",
       "elevation": 0,
       "blocked": true,
-      "blocksSight": false
+      "blocksSight": true
     },
     "5": {
-      "material": "road",
-      "elevation": 0,
+      "material": "grass",
+      "elevation": 1,
       "blocked": false,
       "blocksSight": false
     },
     "6": {
-      "material": "road",
-      "elevation": 1,
+      "material": "grass",
+      "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
     "7": {
-      "material": "grass",
-      "elevation": 2,
+      "material": "dirt",
+      "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
     "8": {
-      "material": "road",
-      "elevation": 2,
-      "blocked": false,
-      "blocksSight": false
+      "material": "dirt",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
     },
     "9": {
-      "material": "grass",
-      "elevation": 1,
+      "material": "dirt",
+      "elevation": 0,
       "blocked": true,
       "blocksSight": false
     }
@@ -88,21 +88,67 @@
   "props": [
     {
       "cell": {
-        "x": 12,
-        "y": 1
+        "x": 3,
+        "y": 2
       },
       "sprite": "tree_big_01"
     },
     {
       "cell": {
-        "x": 3,
-        "y": 2
+        "x": 2,
+        "y": 5
       },
       "sprite": "tree_big_02"
     },
     {
       "cell": {
+        "x": 8,
+        "y": 2
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 3
+      },
+      "sprite": "stump_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 4
+      },
+      "sprite": "log_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 6
+      },
+      "sprite": "dead_tree_01"
+    },
+    {
+      "cell": {
         "x": 9,
+        "y": 6
+      },
+      "sprite": "rock_cluster_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 7
+      },
+      "sprite": "log_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
         "y": 3
       },
       "sprite": "rock_medium_01",
@@ -110,37 +156,16 @@
     },
     {
       "cell": {
-        "x": 15,
-        "y": 4
-      },
-      "sprite": "tree_small_01"
-    },
-    {
-      "cell": {
-        "x": 0,
-        "y": 5
-      },
-      "sprite": "tree_big_01"
-    },
-    {
-      "cell": {
-        "x": 13,
+        "x": 5,
         "y": 8
       },
-      "sprite": "tree_big_02"
-    },
-    {
-      "cell": {
-        "x": 2,
-        "y": 9
-      },
-      "sprite": "rock_medium_01",
+      "sprite": "stump_01",
       "layer": "ground"
     },
     {
       "cell": {
         "x": 8,
-        "y": 8
+        "y": 7
       },
       "sprite": "root_patch_01",
       "layer": "ground"
@@ -148,9 +173,17 @@
     {
       "cell": {
         "x": 7,
-        "y": 5
+        "y": 4
       },
-      "sprite": "log_01",
+      "sprite": "root_patch_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 7
+      },
+      "sprite": "root_patch_01",
       "layer": "ground"
     }
   ]
