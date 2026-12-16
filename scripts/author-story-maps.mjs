@@ -16,6 +16,8 @@ const key = (cell) => `${cell.x},${cell.y}`;
 export class AuthoredBoard {
   constructor(recipe) {
     this.recipe = recipe;
+    this.architectureFrames = recipe.architectureFrames ?? architecture.frames;
+    this.groundMaterial = { forest: 'grass', village: 'road', ruins: 'road', dungeon: 'flagstone' }[recipe.biome] ?? 'stone';
     [this.width, this.height] = recipe.size;
     const dir = join(root, 'web/assets/tilesets', recipe.biome);
     const props = readdirSync(dir).find((name) => name.includes('props') && name.endsWith('.json'));
@@ -47,7 +49,7 @@ export class AuthoredBoard {
     if (!frame) throw new Error(`Unknown ${this.recipe.biome} prop ${sprite}`);
     const tile = this.at(x, y);
     if (!tile) throw new Error(`Prop outside ${this.recipe.id}: ${sprite}`);
-    if (tile.material === 'void') Object.assign(tile, { material: this.recipe.biome === 'forest' ? 'grass' : 'stone',
+    if (tile.material === 'void') Object.assign(tile, { material: this.groundMaterial,
       elevation: 0, blocked: solid, blocksSight: solid && (frame.blocksSight ?? true) });
     this.props.push({ cell: { x, y }, sprite,
       ...(frame.contentBounds?.h <= 96 ? { layer: 'ground' } : {}) });
@@ -57,7 +59,7 @@ export class AuthoredBoard {
   }
 
   architecture(sprite, x, y, solid = true) {
-    const frame = architecture.frames[sprite];
+    const frame = this.architectureFrames[sprite];
     if (!frame) throw new Error(`Unknown architecture ${sprite}`);
     const { w, h } = frame.footprintSize;
     const footprint = [];
@@ -68,7 +70,7 @@ export class AuthoredBoard {
       }
       footprint.push({ x: dx, y: dy });
       const tile = this.at(x + dx, y + dy);
-      if (tile.material === 'void') Object.assign(tile, { material: this.recipe.biome === 'forest' ? 'grass' : 'stone' });
+      if (tile.material === 'void') Object.assign(tile, { material: this.groundMaterial });
       if (solid) Object.assign(tile, { blocked: true, blocksSight: frame.blocksSight ?? true });
     }
     this.props.push({ cell: { x, y }, sprite, atlas: 'architecture', footprint });
@@ -92,14 +94,14 @@ export class AuthoredBoard {
       ...(ambience ? { ambience } : {}), rows, legend, props: this.props };
   }
 
-  connectScenery() {
+  connectScenery(maxStep = 1) {
     const open = this.tiles.filter((tile) => !tile.blocked);
     const centre = { x: Math.floor(this.width / 2), y: Math.floor(this.height / 2) };
     const distance = (cell) => Math.abs(cell.x - centre.x) + Math.abs(cell.y - centre.y);
     const first = [...open].sort((a, b) => distance(a.cell) - distance(b.cell))[0]?.cell;
     if (!first) throw new Error(`No walkable terrain in ${this.recipe.id}`);
     const board = { width: this.width, height: this.height, tiles: this.tiles,
-      units: [{ id: 'author-probe', cell: first, maxStep: 1 }] };
+      units: [{ id: 'author-probe', cell: first, maxStep }] };
     const visited = new Set([key(first)]), queue = [first];
     for (let index = 0; index < queue.length; index++) {
       const cell = queue[index];
@@ -122,7 +124,7 @@ export class AuthoredBoard {
     };
     const anchors = this.recipe.deploy ?? directions[this.recipe.approach];
     if (!anchors) throw new Error(`Unknown approach ${this.recipe.approach}`);
-    const reserved = new Set(this.props.flatMap((prop) => (prop.footprint ?? [{ x: 0, y: 0 }])
+    const reserved = new Set((this.recipe.deploymentIgnoresProps ? [] : this.props).flatMap((prop) => (prop.footprint ?? [{ x: 0, y: 0 }])
       .map((offset) => key({ x: prop.cell.x + offset.x, y: prop.cell.y + offset.y }))));
     const occupied = new Set(), allies = [];
     const combatants = encounter.combatants.map((unit) => {
@@ -162,10 +164,12 @@ export function authorChapter(chapter, check = false) {
     const board = new AuthoredBoard(recipe);
     configuration.paint(board, recipe);
     if (recipe.chest) board.prop('crate_stack_01', ...recipe.chest, true);
-    board.connectScenery();
+    const openForest = recipe.biome === 'forest' && recipe.id !== 'c1.cave-mouth';
+    if (!openForest) board.connectScenery();
     const map = board.serialize(ambience);
     loadBattleMap(map);
-    entries[index] = recipe.id === 'c1.cave-mouth' ? deployCragmawGuards(board, old) : board.deploy(old);
+    entries[index] = recipe.id === 'c1.cave-mouth' ? deployCragmawGuards(board, old)
+      : openForest ? { ...old, mapId: recipe.id } : board.deploy(old);
     const path = `data/maps/${chapter}/${recipe.id.split('.').slice(1).join('.')}.json`;
     outputs.set(path, `${JSON.stringify(map, null, 2)}\n`);
   }

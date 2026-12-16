@@ -12,15 +12,15 @@
     "000000000000000",
     "000000000000000",
     "000000122234000",
-    "000000455564000",
-    "004344755564000",
-    "004447777743000",
-    "004448997744000",
-    "003448997740000",
-    "000047777740000",
-    "000477777400000",
-    "000477774000000",
-    "000477440000000",
+    "000000422254000",
+    "004344622274000",
+    "004446666643000",
+    "004444886644000",
+    "0034948A6640000",
+    "000046666640000",
+    "000466666400000",
+    "000466664000000",
+    "000466440000000",
     "000044000000000",
     "000000000000000",
     "000000000000000",
@@ -42,7 +42,7 @@
     "2": {
       "material": "grass",
       "elevation": 1,
-      "blocked": true,
+      "blocked": false,
       "blocksSight": false
     },
     "3": {
@@ -54,38 +54,44 @@
     "4": {
       "material": "grass",
       "elevation": 0,
-      "blocked": true,
+      "blocked": false,
       "blocksSight": false
     },
     "5": {
-      "material": "grass",
+      "material": "dirt",
       "elevation": 1,
       "blocked": false,
       "blocksSight": false
     },
     "6": {
-      "material": "dirt",
-      "elevation": 1,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "7": {
       "material": "road",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
-    "8": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
+    "7": {
+      "material": "dirt",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": true
     },
-    "9": {
+    "8": {
       "material": "dirt",
       "elevation": 2,
       "blocked": true,
       "blocksSight": true
+    },
+    "9": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "A": {
+      "material": "dirt",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
     }
   },
   "props": [

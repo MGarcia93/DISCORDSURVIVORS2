@@ -8,19 +8,19 @@
     "amb-cricket-a"
   ],
   "rows": [
-    "00000000121130",
-    "00000001222113",
-    "00000012242211",
-    "00000122444221",
-    "00003112242210",
-    "00031111222150",
-    "00311111121600",
-    "03111111116000",
-    "31111111150000",
-    "11111116600000",
-    "61111160000000",
-    "06111600000000",
-    "00616000000000"
+    "000000000000000",
+    "000000000000000",
+    "000000011111100",
+    "000011222233300",
+    "000011222233310",
+    "000022222233410",
+    "000022252222210",
+    "000022222222010",
+    "022222222222010",
+    "022222222222000",
+    "022222666660000",
+    "000000000000000",
+    "000000000000000"
   ],
   "legend": {
     "0": {
@@ -31,26 +31,26 @@
     },
     "1": {
       "material": "stone",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
     },
     "2": {
       "material": "stone",
-      "elevation": 1,
+      "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
     "3": {
       "material": "stone",
-      "elevation": 3,
-      "blocked": true,
-      "blocksSight": true
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
     },
     "4": {
       "material": "stone",
-      "elevation": 2,
-      "blocked": false,
+      "elevation": 1,
+      "blocked": true,
       "blocksSight": false
     },
     "5": {
@@ -61,47 +61,56 @@
     },
     "6": {
       "material": "stone",
-      "elevation": 0,
+      "elevation": 2,
       "blocked": true,
-      "blocksSight": false
+      "blocksSight": true
     }
   },
   "props": [
     {
       "cell": {
-        "x": 12,
-        "y": 0
-      },
-      "sprite": "stalagmite_01"
-    },
-    {
-      "cell": {
-        "x": 4,
-        "y": 4
-      },
-      "sprite": "rock_pillar_01"
-    },
-    {
-      "cell": {
-        "x": 12,
-        "y": 5
+        "x": 7,
+        "y": 6
       },
       "sprite": "boulder_medium_01",
       "layer": "ground"
     },
     {
       "cell": {
-        "x": 1,
-        "y": 7
+        "x": 5,
+        "y": 3
       },
-      "sprite": "stalagmite_02"
+      "sprite": "stalagmite_01"
     },
     {
       "cell": {
-        "x": 9,
-        "y": 8
+        "x": 12,
+        "y": 2
       },
-      "sprite": "stalagmite_01"
+      "sprite": "rock_pillar_01"
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 4
+      },
+      "sprite": "bedroll_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 5
+      },
+      "sprite": "sack_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 10,
+        "y": 3
+      },
+      "sprite": "brazier_lit_01"
     }
   ]
 }

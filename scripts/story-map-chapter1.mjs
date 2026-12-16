@@ -4,6 +4,9 @@ import { paintReinforcementTrail } from './story-map-reinforcement-trail.mjs';
 import { paintTrailSentinels } from './story-map-trail-sentinels.mjs';
 import { paintRootClearing } from './story-map-root-clearing.mjs';
 import { paintWidePatrol } from './story-map-wide-patrol.mjs';
+import { openBareGround } from './story-map-location-tools.mjs';
+import { caveLocations } from './story-map-cave-locations.mjs';
+import { paintLocation } from './story-map-location-tools.mjs';
 
 /** Screen-space compositions from M02–M10; paths are authored world coordinates. */
 export const chapter1 = [
@@ -24,27 +27,19 @@ export const chapter1 = [
   { encounter: 'c1-s2-guards', id: 'c1.cave-mouth', biome: 'forest', size: [14, 17],
     approach: 'up', route: [[10, 14], [10, 12], [9, 8], [8, 7], [6, 6]],
     deploy: [[10, 14], [7, 6]], shelf: [5, 7], radius: 3, mouth: true },
-  { encounter: 'c1-s3-interior-guards', id: 'c1.cave-interior', biome: 'cave', size: [16, 17],
-    approach: 'right', route: [[3, 13], [5, 10], [8, 9], [10, 6], [11, 2]],
-    deploy: [[3, 13], [11, 2]], shelf: [8, 6], radius: 2, stream: true },
-  { encounter: 'c1-s3-sildar-guards', id: 'c1.sildar-chamber', biome: 'cave', size: [14, 13],
-    approach: 'right', route: [[3, 9], [5, 7], [8, 5], [10, 2]],
-    deploy: [[3, 9], [10, 2]], shelf: [9, 3], radius: 3, ambienceFrom: 'c1.cave-interior' },
-  { encounter: 'c1-s3-klarg', id: 'c1.klarg-chamber', biome: 'cave', size: [16, 17],
-    approach: 'right', route: [[3, 13], [5, 11], [7, 8], [10, 6], [11, 3]],
-    deploy: [[3, 13], [11, 3]], shelf: [11, 3], radius: 3, boss: true },
+  ...caveLocations,
 ];
 
 const distance = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 
 /** Carve a chain of broad ground cells instead of painting a rectangular walkable rim. */
 export function paintChapter1(board, recipe) {
-  if (recipe.id === 'c1.goblin-patrol') return paintPatrolRoad(board);
-  if (recipe.id === 'c1.cragmaw-reinforcements') return paintReinforcementTrail(board);
-  if (recipe.id === 'c1.trail-bend') return paintTrailSentinels(board);
-  if (recipe.id === 'c1.root-clearing') return paintRootClearing(board);
-  if (recipe.id === 'c1.wide-path') return paintWidePatrol(board);
+  const openPainters = { 'c1.goblin-patrol': paintPatrolRoad, 'c1.cragmaw-reinforcements': paintReinforcementTrail,
+    'c1.trail-bend': paintTrailSentinels, 'c1.root-clearing': paintRootClearing, 'c1.wide-path': paintWidePatrol };
+  if (openPainters[recipe.id]) { openPainters[recipe.id](board); openBareGround(board); return; }
   if (recipe.id === 'c1.cave-mouth') return paintCragmawApproach(board);
+  const interior = caveLocations.find(location => location.id === recipe.id);
+  if (interior) return paintLocation(board, interior);
   const forest = recipe.biome === 'forest', main = forest ? 'road' : 'stone';
   const points = [];
   for (let i = 1; i < recipe.route.length; i++) {

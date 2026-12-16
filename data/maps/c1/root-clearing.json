@@ -11,14 +11,14 @@
     "0000000000000000",
     "0000000000000000",
     "0001222343000000",
-    "0004555633000000",
-    "0033556633300000",
-    "0043677766633000",
-    "0033677788776300",
-    "0000366699776300",
-    "0000036666776300",
-    "0000003666663000",
-    "0000000333663000",
+    "0004222353000000",
+    "0033223355300000",
+    "0043366633333000",
+    "0033366677663300",
+    "0000333388663300",
+    "0000053333663300",
+    "0000003333333000",
+    "0000000333333000",
     "0000000000330000",
     "0000000000000000",
     "0000000000000000"
@@ -39,13 +39,13 @@
     "2": {
       "material": "grass",
       "elevation": 1,
-      "blocked": true,
+      "blocked": false,
       "blocksSight": false
     },
     "3": {
       "material": "grass",
       "elevation": 0,
-      "blocked": true,
+      "blocked": false,
       "blocksSight": false
     },
     "4": {
@@ -56,12 +56,12 @@
     },
     "5": {
       "material": "grass",
-      "elevation": 1,
-      "blocked": false,
+      "elevation": 0,
+      "blocked": true,
       "blocksSight": false
     },
     "6": {
-      "material": "grass",
+      "material": "dirt",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
@@ -69,16 +69,10 @@
     "7": {
       "material": "dirt",
       "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "8": {
-      "material": "dirt",
-      "elevation": 0,
       "blocked": true,
       "blocksSight": true
     },
-    "9": {
+    "8": {
       "material": "dirt",
       "elevation": 0,
       "blocked": true,

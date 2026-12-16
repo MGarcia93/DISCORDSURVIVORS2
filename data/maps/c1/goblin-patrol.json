@@ -13,15 +13,15 @@
     "000000000000000",
     "000000000000100",
     "000000012334400",
-    "000010045556640",
-    "000040445666610",
-    "000414777666400",
-    "001476686664000",
-    "000466666410000",
-    "014666644000000",
-    "046666410000000",
-    "046664000000000",
-    "004410000000000",
+    "000010043335540",
+    "000040443555510",
+    "000414444555400",
+    "001445565554000",
+    "000455555410000",
+    "014555544000000",
+    "045555410000000",
+    "045554000000000",
+    "007710000000000",
     "000000000000000",
     "000000000000000"
   ],
@@ -47,38 +47,32 @@
     "3": {
       "material": "grass",
       "elevation": 1,
-      "blocked": true,
+      "blocked": false,
       "blocksSight": false
     },
     "4": {
       "material": "grass",
       "elevation": 0,
-      "blocked": true,
+      "blocked": false,
       "blocksSight": false
     },
     "5": {
-      "material": "grass",
-      "elevation": 1,
+      "material": "road",
+      "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
     "6": {
       "material": "road",
       "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
+      "blocked": true,
+      "blocksSight": true
     },
     "7": {
       "material": "grass",
       "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "8": {
-      "material": "road",
-      "elevation": 0,
       "blocked": true,
-      "blocksSight": true
+      "blocksSight": false
     }
   },
   "props": [
