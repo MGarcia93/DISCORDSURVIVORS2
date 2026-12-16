@@ -150,6 +150,7 @@ El paquete externo está en `/home/max/ds2_50_mapas_v3/`. No modificar sus origi
 - **Prueba específica:** el avance se lee vertical y todos los spawns conectan por el recodo sin exigir salto de altura.
 
 ### M04 — Centinelas de la curva
+- **Estado T25:** implementado y observado en escritorio; aprobación del usuario pendiente. Tres casos enfocados pasaron y el restante pasó en reintento dirigido tras retirar una exigencia no solicitada de recorridos casi iguales: el margen corto funciona como atajo y la carretera exterior puede ser más larga. Evidencia en [la ficha M04](m04-trail-bend-visual.md).
 - **Silueta jugable:** codo diagonal alrededor de un macizo con un pequeño apartadero, no cuadrado recortado simétricamente.
 - **Volumen y altura ambiental:** repisa de vigilancia sobre el macizo, conectada por pendiente; ramas y árboles la enmarcan sin sustituir su suelo de apoyo.
 - **Escala frente a personajes:** la repisa debe admitir al vigía y al menos movimiento real dentro de ella; no dibujar un personaje gigante encima de una roca menor que sus pies.
