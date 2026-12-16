@@ -1,5 +1,6 @@
 import { paintCragmawApproach } from './story-map-cragmaw-approach.mjs';
 import { paintPatrolRoad } from './story-map-patrol-road.mjs';
+import { paintReinforcementTrail } from './story-map-reinforcement-trail.mjs';
 
 /** Screen-space compositions from M02–M10; paths are authored world coordinates. */
 export const chapter1 = [
@@ -7,8 +8,8 @@ export const chapter1 = [
     approach: 'right', chest: [4, 5], route: [[3, 9], [5, 7], [8, 6], [9, 4]],
     deploy: [[3, 9], [9, 4]], shelf: [8, 3], radius: 2 },
   { encounter: 'c1-s1-reinforcements', id: 'c1.cragmaw-reinforcements', biome: 'forest', size: [15, 15],
-    approach: 'up', chest: [5, 6], route: [[11, 11], [8, 10], [9, 7], [5, 6], [3, 3]],
-    deploy: [[11, 11], [3, 3]], shelf: [3, 3], radius: 2 },
+    approach: 'up', chest: [5, 6], route: [[9, 10], [8, 8], [7, 6], [5, 5]],
+    deploy: [[9, 10], [5, 5]], shelf: [5, 5], radius: 2 },
   { encounter: 'c1-s2-sentinels', id: 'c1.trail-bend', biome: 'forest', size: [15, 16],
     approach: 'right', route: [[3, 12], [4, 9], [7, 8], [9, 5], [9, 2]],
     deploy: [[3, 12], [9, 2]], shelf: [8, 4], radius: 2 },
@@ -38,6 +39,7 @@ const distance = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 /** Carve a chain of broad ground cells instead of painting a rectangular walkable rim. */
 export function paintChapter1(board, recipe) {
   if (recipe.id === 'c1.goblin-patrol') return paintPatrolRoad(board);
+  if (recipe.id === 'c1.cragmaw-reinforcements') return paintReinforcementTrail(board);
   if (recipe.id === 'c1.cave-mouth') return paintCragmawApproach(board);
   const forest = recipe.biome === 'forest', main = forest ? 'road' : 'stone';
   const points = [];

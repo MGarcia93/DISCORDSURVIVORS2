@@ -89,7 +89,8 @@ for (const [id, direction] of approaches) test(`${id} follows its brief with cli
   const absent = materials.filter((m) => m.material === 'void');
   expect(absent.length).toBeGreaterThan(terrain.tiles.length * 0.15);
   expect(materials.filter((m) => m.cell.x === 0 || m.cell.y === 0).some((m) => m.material === 'void')).toBe(true);
-  expect(terrain.tiles.filter((t) => !t.blocked && t.elevation >= (id === 'c1-s1-patrol' ? 1 : 2)).length).toBeGreaterThanOrEqual(3);
+  expect(terrain.tiles.filter((t) => !t.blocked && t.elevation >=
+    (id === 'c1-s1-patrol' || id === 'c1-s1-reinforcements' ? 1 : 2)).length).toBeGreaterThanOrEqual(3);
   const encounter = encounters.find((e) => e.id === id)!;
   const center = (side: string) => {
     const units = encounter.combatants.filter((u) => u.side === side);

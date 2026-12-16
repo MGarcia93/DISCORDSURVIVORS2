@@ -136,6 +136,7 @@ El paquete externo está en `/home/max/ds2_50_mapas_v3/`. No modificar sus origi
 - **Estado T23:** implementado y verificado funcionalmente: 15×14, 38 casillas transitables, margen h1 de 4 casillas con el arquero original, rodeo corto de roca y cofre conservado en (4,5). Corrección acotada: patrulla desplazada una casilla hacia el interior; ambos enemigos quedan visibles sin intervención de cámara en el combate inicial de 1440×1000. Capturas reales de combate y vista general inspeccionadas; aprobación visual de M02 pendiente. La cámara existente recorta los extremos en 900×800, sin cambios globales. Evidencia y límites: [ficha M02](m02-patrol-road-visual.md).
 
 ### M03 — Refuerzos de Cragmaw
+- **Estado:** implementado con dos bolsas conectadas por recodo en S, margen h1 ocupado por los refuerzos y rodeo corto de la roca. Cinco pruebas enfocadas y lectura visual de escritorio completadas; suites, compilación y revisión automática del navegador omitidas por S21. Aceptación visual del usuario pendiente.
 - **Silueta jugable:** corredor vertical en S que une dos bolsas de suelo; los laterales restantes son roca/bosque, no un rectángulo completo caminable.
 - **Volumen y altura ambiental:** sendero que asciende por la ladera hacia la bolsa superior, con pared de roca lateral suficientemente alta para explicar el giro.
 - **Escala frente a personajes:** la pared debe parecer relieve de una ladera y no una fila de piedras a la rodilla; las bolsas se dimensionan con todos los sprites desplegados, manteniendo acotada la separación entre grupos.
