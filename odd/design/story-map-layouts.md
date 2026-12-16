@@ -189,6 +189,7 @@ El paquete externo está en `/home/max/ds2_50_mapas_v3/`. No modificar sus origi
 - **Despliegue:** ubicar al portador del cuerno dentro del sector enemigo, visible y accesible. Conservar la alarma y su temporización existentes; el mapa no debe volverla imposible por distancia.
 - **Arte/reuso:** camino, troncos y cajas disponibles. Una barricada es propuesta de composición, no un requisito narrativo confirmado.
 - **Prueba específica:** además de conectividad, ejecutar la conducta de alarma existente y comparar su viabilidad; no cambiar turnos para compensar un mapa excesivo.
+- **Estado T27:** implementado: contenedor 17×16, 44 casillas transitables y margen lateral h1 de seis casillas, con el arquero original. Tronco/caja bajos separan el paso directo del rodeo local; rutas probadas sin atravesar enemigos. Grupo en las mismas casillas; patrulla acercada al ancla (6,9), con el jefe visible y atacable por Negro antes de la alarma real de tres turnos individuales. Cuatro casos con evidencia de pase entre la ejecución focal y el recheck del único caso corregido; sin otra barrida. Combate inicial y Map de escritorio abiertos e inspeccionados; aprobación visual pendiente. Evidencia y límites: [ficha M06](m06-wide-patrol-visual.md).
 
 ### M07 — Guardias de la boca de Cragmaw
 - **Silueta jugable aprobada:** contenedor de 14×17 con entrada prolongada tres filas, explanada y dos aproximaciones inferiores que conectan con una cornisa lateral. No recuperar el fondo montañoso sobrante.

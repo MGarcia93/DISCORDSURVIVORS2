@@ -3,6 +3,7 @@ import { paintPatrolRoad } from './story-map-patrol-road.mjs';
 import { paintReinforcementTrail } from './story-map-reinforcement-trail.mjs';
 import { paintTrailSentinels } from './story-map-trail-sentinels.mjs';
 import { paintRootClearing } from './story-map-root-clearing.mjs';
+import { paintWidePatrol } from './story-map-wide-patrol.mjs';
 
 /** Screen-space compositions from M02–M10; paths are authored world coordinates. */
 export const chapter1 = [
@@ -18,9 +19,8 @@ export const chapter1 = [
   { encounter: 'c1-s2-wolves', id: 'c1.root-clearing', biome: 'forest', size: [16, 14],
     approach: 'up', deploy: [[11, 7], [5, 5]] },
   { encounter: 'c1-s2-patrol', id: 'c1.wide-path', biome: 'forest', size: [17, 16],
-    approach: 'left', route: [[13, 2], [11, 5], [7, 8], [3, 12]],
-    // Preserve the baseline opening engagement opportunity under the three-turn alarm.
-    deploy: [[10, 5], [5, 10]], shelf: [8, 5], radius: 3 },
+    // Keep the corrected party approach; bring the horn within its opening bow shot.
+    approach: 'left', deploy: [[10, 5], [6, 9]] },
   { encounter: 'c1-s2-guards', id: 'c1.cave-mouth', biome: 'forest', size: [14, 17],
     approach: 'up', route: [[10, 14], [10, 12], [9, 8], [8, 7], [6, 6]],
     deploy: [[10, 14], [7, 6]], shelf: [5, 7], radius: 3, mouth: true },
@@ -43,6 +43,7 @@ export function paintChapter1(board, recipe) {
   if (recipe.id === 'c1.cragmaw-reinforcements') return paintReinforcementTrail(board);
   if (recipe.id === 'c1.trail-bend') return paintTrailSentinels(board);
   if (recipe.id === 'c1.root-clearing') return paintRootClearing(board);
+  if (recipe.id === 'c1.wide-path') return paintWidePatrol(board);
   if (recipe.id === 'c1.cave-mouth') return paintCragmawApproach(board);
   const forest = recipe.biome === 'forest', main = forest ? 'road' : 'stone';
   const points = [];
