@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "c4.forgotten-guardroom",
+  "tileset": "dungeon",
+  "ambience": [
+    "amb-drip-a",
+    "amb-drip-b"
+  ],
+  "rows": [
+    "0000000000000000",
+    "0000000000000000",
+    "0001111111100000",
+    "0012344344444440",
+    "0012444444444440",
+    "0012444444444440",
+    "0044444444444440",
+    "0044444434444000",
+    "0044444444444000",
+    "0044444444444000",
+    "0004444444444000",
+    "0000111111100000",
+    "0000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "flagstone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "3": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 4,
+        "y": 3
+      },
+      "sprite": "weapon_rack_01"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 3
+      },
+      "sprite": "shield_rack_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 7
+      },
+      "sprite": "table_01"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 9
+      },
+      "sprite": "bones_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 2
+      },
+      "sprite": "dungeon_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 5
+      },
+      "sprite": "dungeon_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 4
+      },
+      "sprite": "dungeon_arch_wall",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -3,
+          "y": 0
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

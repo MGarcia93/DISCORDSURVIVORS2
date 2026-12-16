@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "id": "c4.star-cavern",
+  "tileset": "mine",
+  "ambience": [
+    "amb-drip-b",
+    "amb-drip-c",
+    "amb-cricket-a"
+  ],
+  "rows": [
+    "00000000000000000000",
+    "00000000000000000000",
+    "00001111100001111100",
+    "00022333200022333200",
+    "00122222304022222310",
+    "00122232300022222310",
+    "00122222344422222310",
+    "00122222244422222210",
+    "00122222244455332210",
+    "00022224444455554010",
+    "00000444444444444010",
+    "00000444464444444000",
+    "00000444444444444000",
+    "00000444444444444000",
+    "00000000004444444000",
+    "00000000004444444000",
+    "00000000004444444000",
+    "00000000004444444000",
+    "00000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "stone",
+      "elevation": 4,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "4": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "6": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 6,
+        "y": 5
+      },
+      "sprite": "map_table_01"
+    },
+    {
+      "cell": {
+        "x": 10,
+        "y": 4
+      },
+      "sprite": "crystal_small_01"
+    },
+    {
+      "cell": {
+        "x": 9,
+        "y": 11
+      },
+      "sprite": "rubble_01"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 3
+      },
+      "sprite": "ruins_broken_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 6
+      },
+      "sprite": "ruins_broken_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 16,
+        "y": 3
+      },
+      "sprite": "ruins_broken_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 17,
+        "y": 6
+      },
+      "sprite": "ruins_broken_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 9
+      },
+      "sprite": "ruins_ruined_facade",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -3,
+          "y": -1
+        },
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -3,
+          "y": 0
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

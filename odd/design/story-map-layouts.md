@@ -243,6 +243,8 @@ El paquete externo está en `/home/max/ds2_50_mapas_v3/`. No modificar sus origi
 - **Arte/reuso:** cueva, roca y objetos disponibles; sin trono construido salvo evidencia del guion.
 - **Prueba específica:** recorrer ascenso y descenso; comprobar que el jefe sigue siendo alcanzable y que el borde de plataforma no corta sus pies.
 
+> **Actualización de generación S22:** los pendientes M08–M50 ya tienen una versión local, y M02–M06 tienen corregido el bloqueo excesivo de suelo. Véase [el manifiesto de archivos y despliegues](story-map-rollout.md). No se ejecutaron tests, builds ni typechecks; las comprobaciones históricas de abajo no validan esta versión nueva. Aprobación visual pendiente. M01 y M07 se conservan.
+
 ## Fichas — Capítulo 2
 
 ### M11 — Phandalin, Sindicalistas

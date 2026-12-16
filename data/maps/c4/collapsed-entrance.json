@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "c4.collapsed-entrance",
+  "tileset": "mine",
+  "ambience": [
+    "amb-drip-a",
+    "amb-drip-b"
+  ],
+  "rows": [
+    "0000000000000000000",
+    "0000000000000000000",
+    "0000000000000011000",
+    "0000222033333011000",
+    "0000222333344443000",
+    "0000222333344443220",
+    "0000033313344443220",
+    "0000033333333333220",
+    "0000033333333333220",
+    "0000033333333333220",
+    "0033333333331333220",
+    "0033333333333333000",
+    "0033333333333353000",
+    "0033333333333333000",
+    "0033336262262200000",
+    "0000002222222200000",
+    "0000000000000000000",
+    "0000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "3": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "6": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 8,
+        "y": 6
+      },
+      "sprite": "rune_column_01"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 10
+      },
+      "sprite": "rune_column_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 14
+      },
+      "sprite": "rubble_01"
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 14
+      },
+      "sprite": "rubble_01"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 12
+      },
+      "sprite": "broken_cart_01"
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 14
+      },
+      "sprite": "rubble_01"
+    },
+    {
+      "cell": {
+        "x": 10,
+        "y": 15
+      },
+      "sprite": "mine_retaining_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 3
+      },
+      "sprite": "mine_rune_pillar",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

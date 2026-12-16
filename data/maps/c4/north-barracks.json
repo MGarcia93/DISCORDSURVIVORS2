@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "c4.north-barracks",
+  "tileset": "mine",
+  "ambience": [
+    "amb-drip-a",
+    "amb-drip-b"
+  ],
+  "rows": [
+    "00000000000000000",
+    "00000000000000000",
+    "00001111111110000",
+    "00002222222232000",
+    "00002422222222100",
+    "00022422222242100",
+    "00022222222242100",
+    "00022222222222100",
+    "00022422222222100",
+    "00014422222242100",
+    "00012222222242100",
+    "00012222222222000",
+    "00012222222222000",
+    "00000000022222000",
+    "00000000022222000",
+    "00000000022222000",
+    "00000000022222000",
+    "00000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "4": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 12,
+        "y": 3
+      },
+      "sprite": "crate_stack_01"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 9
+      },
+      "sprite": "barrel_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 5
+      },
+      "sprite": "bunk_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 9
+      },
+      "sprite": "bunk_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 6
+      },
+      "sprite": "bunk_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 10
+      },
+      "sprite": "bunk_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 15
+      },
+      "sprite": "dungeon_arch_wall",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -3,
+          "y": 0
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 9,
+        "y": 2
+      },
+      "sprite": "mine_retaining_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

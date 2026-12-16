@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "c4.spell-forge-workshop",
+  "tileset": "mine",
+  "ambience": [
+    "amb-drip-b",
+    "amb-drip-c",
+    "amb-cricket-a"
+  ],
+  "rows": [
+    "00000000000000000",
+    "00000000000000000",
+    "00111100000222220",
+    "00133333330222220",
+    "00344422222222220",
+    "00355422221222220",
+    "00322222222222220",
+    "00222222122222000",
+    "00222222222222000",
+    "00222222222222000",
+    "00222122222222000",
+    "00022222222222000",
+    "00003333333330000",
+    "00000000000000000",
+    "00000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "4": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "5": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 8,
+        "y": 7
+      },
+      "sprite": "map_table_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 10
+      },
+      "sprite": "anvil_01"
+    },
+    {
+      "cell": {
+        "x": 10,
+        "y": 5
+      },
+      "sprite": "tool_rack_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 5
+      },
+      "sprite": "rune_stone_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 4
+      },
+      "sprite": "mine_spell_forge_large",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -3,
+          "y": -2
+        },
+        {
+          "x": -2,
+          "y": -2
+        },
+        {
+          "x": -1,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": -3,
+          "y": -1
+        },
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -3,
+          "y": 0
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 9,
+        "y": 3
+      },
+      "sprite": "mine_retaining_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

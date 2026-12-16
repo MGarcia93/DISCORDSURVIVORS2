@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "c4.extraction-galleries",
+  "tileset": "mine",
+  "ambience": [
+    "amb-drip-a",
+    "amb-drip-b"
+  ],
+  "rows": [
+    "000000000000000000",
+    "000000000000000000",
+    "000111222220000000",
+    "000111222220000000",
+    "000111110000000000",
+    "000113343300000000",
+    "000003333300000500",
+    "000003333300022200",
+    "000003333333322200",
+    "002333333333322200",
+    "006335533333300000",
+    "002333333333433300",
+    "002333333333333300",
+    "000000000033333300",
+    "000000000033333300",
+    "000000000033333300",
+    "000000000033333300",
+    "000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "2": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "3": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "6": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 7,
+        "y": 5
+      },
+      "sprite": "mine_support_01"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 11
+      },
+      "sprite": "mine_support_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 10
+      },
+      "sprite": "empty_cart_01"
+    },
+    {
+      "cell": {
+        "x": 9,
+        "y": 10
+      },
+      "sprite": "rail_ne_01"
+    },
+    {
+      "cell": {
+        "x": 10,
+        "y": 11
+      },
+      "sprite": "rail_ne_01"
+    },
+    {
+      "cell": {
+        "x": 2,
+        "y": 10
+      },
+      "sprite": "gold_ore_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 2
+      },
+      "sprite": "mine_retaining_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 8
+      },
+      "sprite": "mine_retaining_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "id": "c4.ancient-smelter",
+  "tileset": "mine",
+  "ambience": [
+    "amb-drip-b",
+    "amb-drip-c",
+    "amb-cricket-a"
+  ],
+  "rows": [
+    "0000000000000000000",
+    "0000000000000000000",
+    "0000000000111111100",
+    "0000000022233333200",
+    "0000001122433353200",
+    "0000001122253333200",
+    "0000001142266622210",
+    "0000021142222222410",
+    "0000022442772222210",
+    "0000022277772222210",
+    "0000022277220022210",
+    "0022242277220000000",
+    "0022222222220000000",
+    "0022222222220000000",
+    "0022222200000000000",
+    "0022222200000000000",
+    "0022222200000000000",
+    "0000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "wood",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "5": {
+      "material": "wood",
+      "elevation": 2,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "6": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "7": {
+      "material": "water",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 14,
+        "y": 4
+      },
+      "sprite": "forge_01"
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 5
+      },
+      "sprite": "anvil_01"
+    },
+    {
+      "cell": {
+        "x": 16,
+        "y": 7
+      },
+      "sprite": "forge_01"
+    },
+    {
+      "cell": {
+        "x": 10,
+        "y": 4
+      },
+      "sprite": "tool_rack_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 11
+      },
+      "sprite": "timber_bundle_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 8
+      },
+      "sprite": "waterwheel_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -1,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 2
+      },
+      "sprite": "mine_retaining_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 3
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 3
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 3
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 3
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 3
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 3
+      },
+      "sprite": "kit_wall_stone2_y_1_drop0",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 3
+      },
+      "sprite": "kit_wall_stone2_y_1_drop1",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 4
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 4
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 4
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 4
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 4
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 4
+      },
+      "sprite": "kit_wall_stone2_y_1_drop0",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 4
+      },
+      "sprite": "kit_wall_stone2_y_1_drop1",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 5
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_x_1_drop0",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 5
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_x_1_drop0",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 5
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_x_1_drop0",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 5
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_x_1_drop0",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_x_1_drop1",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 5
+      },
+      "sprite": "kit_roof_roof_flat",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_x_1_drop0",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_x_1_drop1",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_y_1_drop0",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 5
+      },
+      "sprite": "kit_wall_stone2_y_1_drop1",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}
