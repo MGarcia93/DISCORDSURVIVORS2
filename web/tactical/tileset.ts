@@ -4,6 +4,10 @@ export interface AtlasFrame {
   readonly frame: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
   readonly pivot?: { readonly x: number; readonly y: number };
   readonly anchor?: { readonly x: number; readonly y: number };
+  /** Optional source-scene placement metadata; ordinary atlas frames keep their defaults. */
+  readonly scale?: number;
+  readonly drawOrder?: number;
+  readonly drawElevation?: number;
   readonly type?: string;
   readonly terrain?: string;
   readonly secondaryTerrain?: string;
@@ -48,6 +52,8 @@ export interface TilesetPack {
   readonly propAliases: Readonly<Record<string, string>>;
   /** Backdrop palette for this environment; atlas packs never change it implicitly. */
   readonly theme?: 'stone' | 'forest';
+  /** Source artwork already contains its floors and walls; do not paint a second board over it. */
+  readonly authoredScene?: boolean;
 }
 export interface BoardAppearance {
   readonly pack: TilesetPack;
@@ -73,6 +79,7 @@ export function validateAtlas(atlas: AtlasData): string[] {
 }
 
 export function spritePlacement(sprite: AtlasFrame, point: { x: number; y: number }, scale: number) {
+  scale *= sprite.scale ?? 1;
   const anchor = sprite.anchor ?? { x: (sprite.pivot?.x ?? 0.5) * sprite.frame.w,
     y: (sprite.pivot?.y ?? 1) * sprite.frame.h };
   return { x: point.x - anchor.x * scale, y: point.y - anchor.y * scale,

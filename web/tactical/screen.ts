@@ -28,7 +28,8 @@ import { facingToward } from './facing.js';
 import { portraitSource } from '../portraits.js';
 import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
 import './screen.css';
-import { planSurface, planWalls, resolveAtlasProp, tileHash, validateAtlas } from './tileset.js';
+import { planSurface, planWalls, resolveAtlasProp, spritePlacement, tileHash, validateAtlas } from './tileset.js';
+import { sceneryOpacity } from './sceneryOcclusion.js';
 import type { AtlasFrame, BoardAppearance, TerrainCell } from './tileset.js';
 import { projectCell, cellDiamond, drawAtlasFrame, paintTerrainCell } from './boardPainter.js';
 import type { IsoCamera } from './boardPainter.js';
@@ -1138,6 +1139,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function drawTile(cell: Cell): void {
+    if (pack?.authoredScene) return;
     const tile = tileAt(session.snapshot.board, cell);
     if (!tile) return;
     if (terrainPlans.get(`${cell.x},${cell.y}`)?.absent) return;
@@ -1832,23 +1834,51 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       ...cells.map((cell) => ({ depth: cell.x + cell.y, order: 0, cell })),
       ...(options.props ?? []).map((prop) => ({ depth: prop.cell.x + prop.cell.y +
         Math.max(0, ...(prop.footprint ?? []).map((offset) => offset.x + offset.y)),
-        order: prop.layer === 'ground' ? 0.25 : 1, prop })),
+        order: (pack && prop.sprite ? resolveAtlasProp(pack, prop.sprite, prop.atlas)?.frame.drawOrder : undefined)
+          ?? (prop.layer === 'ground' ? 0.25 : 1), prop })),
       ...(pack ? cells.map((cell) => ({ depth: cell.x + cell.y, order: 0.5, cell, highlight: true })) : []),
       ...session.snapshot.board.units.map((unit) =>
-        ({ depth: walkProgress(unit.id, unit.cell, now).depth, order: 2, unit })),
+        ({ depth: walkProgress(unit.id, unit.cell, now).depth, order: pack?.authoredScene ? 4.5 : 2, unit })),
     ];
-    items.sort((a, b) => a.depth - b.depth || a.order - b.order);
+    items.sort((a, b) => a.depth - b.depth || a.order - b.order || (pack?.authoredScene && a.prop && b.prop
+      ? (resolveAtlasProp(pack, a.prop.sprite!, a.prop.atlas)?.frame.drawElevation ?? 0) -
+        (resolveAtlasProp(pack, b.prop.sprite!, b.prop.atlas)?.frame.drawElevation ?? 0) || a.prop.cell.x - b.prop.cell.x : 0));
+    // Follow the animated body, not the destination cell, while walking behind scenery.
+    const figures = items.flatMap((item, drawIndex) => {
+      if (!item.unit) return [];
+      const walk = walkProgress(item.unit.id, item.unit.cell, now);
+      return [{ depth: drawIndex, bounds: {
+        x: walk.x - 20 * camera, y: walk.y - 128 * camera, w: 40 * camera, h: 124 * camera,
+      } }];
+    });
     lastDrawOrder = items.filter((item) => !('highlight' in item)).map((item) => item.unit
       ? { label: `unit:${item.unit.id}`, depth: item.depth }
       : item.prop
         ? { label: `prop:${item.prop.cell.x},${item.prop.cell.y}`, depth: item.depth }
         : { label: `tile:${item.cell!.x},${item.cell!.y}`, depth: item.depth });
-    for (const item of items) {
+    for (const [drawIndex, item] of items.entries()) {
       if (item.cell) {
         if ('highlight' in item) { if (atlasReady) drawHighlights(item.cell); }
         else drawTile(item.cell);
       }
-      else if (item.prop) drawProp(item.prop);
+      else if (item.prop) {
+        const prop = item.prop;
+        const point = project(prop.cell);
+        const name = prop.sprite ?? pack?.propAliases[prop.kind];
+        const frame = pack && name ? resolveAtlasProp(pack, name, prop.atlas)?.frame : undefined;
+        const scale = camera * TILE_W / (pack?.tileWidth ?? TILE_W);
+        const placement = frame ? spritePlacement(frame, point, scale) :
+          { x: point.x - 40 * camera, y: point.y - 92 * camera, w: 80 * camera, h: 104 * camera };
+        // Authored content bounds exclude transparent atlas padding when available.
+        const content = frame?.contentBounds;
+        const contentScale = scale * (frame?.scale ?? 1);
+        const bounds = content ? { x: placement.x + content.x * contentScale, y: placement.y + content.y * contentScale,
+          w: content.w * contentScale, h: content.h * contentScale } : placement;
+        ctx.save();
+        ctx.globalAlpha *= sceneryOpacity(bounds, drawIndex, prop.layer === 'ground', figures);
+        drawProp(prop);
+        ctx.restore();
+      }
       else if (item.unit) drawUnit(item.unit, now);
     }
     if (!pack) drawHighlights();

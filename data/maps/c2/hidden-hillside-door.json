@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "id": "c2.hidden-hillside-door",
+  "tileset": "forest",
+  "ambience": [
+    "amb-drip-b",
+    "amb-drip-c"
+  ],
+  "rows": [
+    "00000000000000000",
+    "00000000000000000",
+    "00000011222222000",
+    "00000011222222000",
+    "00000000003333220",
+    "00000014443333220",
+    "00000004443333220",
+    "00000004444441220",
+    "00005554444440220",
+    "00005554444440000",
+    "00015555550000000",
+    "00555555550000000",
+    "00555555550000000",
+    "00555550000000000",
+    "00555550000000000",
+    "00555550000000000",
+    "00000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "grass",
+      "elevation": 4,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "3": {
+      "material": "grass",
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 3,
+        "y": 10
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 5
+      },
+      "sprite": "tree_big_02"
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 7
+      },
+      "sprite": "rock_cluster_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 12,
+        "y": 3
+      },
+      "sprite": "dungeon_arch_wall",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -3,
+          "y": 0
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 3
+      },
+      "sprite": "forest_cave_cliff_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 6
+      },
+      "sprite": "forest_cave_cliff_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -1,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

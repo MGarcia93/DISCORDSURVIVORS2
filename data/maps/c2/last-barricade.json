@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "c2.last-barricade",
+  "tileset": "dungeon",
+  "ambience": [
+    "amb-drip-b",
+    "amb-drip-c"
+  ],
+  "rows": [
+    "00000000000000000",
+    "00000000000000000",
+    "00000000012222200",
+    "00000000012222200",
+    "00000111112222200",
+    "00000022322222200",
+    "00011022222222400",
+    "00222222222211400",
+    "00222222322211400",
+    "00222222000000000",
+    "00222222000000000",
+    "00222222000000000",
+    "00000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "flagstone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 8,
+        "y": 5
+      },
+      "sprite": "crate_stack_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 8
+      },
+      "sprite": "crate_01"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 5
+      },
+      "sprite": "plank_pile_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 4
+      },
+      "sprite": "dungeon_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 8
+      },
+      "sprite": "dungeon_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

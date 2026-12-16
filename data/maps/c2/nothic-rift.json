@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "c2.nothic-rift",
+  "tileset": "cave",
+  "ambience": [
+    "amb-drip-a",
+    "amb-cricket-a"
+  ],
+  "rows": [
+    "00000000000000000",
+    "00001111110000000",
+    "00022222220000000",
+    "00032244440000000",
+    "00122244440000000",
+    "00122244440000000",
+    "00122222220000000",
+    "00122220000000000",
+    "00122200000000000",
+    "00122200000000000",
+    "00122222222222200",
+    "00122222222222210",
+    "00022222222222210",
+    "00000000222222210",
+    "00000000222222310",
+    "00000000222222200",
+    "00000000222222200",
+    "00000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "stone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "stone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "4": {
+      "material": "stone",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 9,
+        "y": 11
+      },
+      "sprite": "bones_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 6
+      },
+      "sprite": "bones_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 3
+      },
+      "sprite": "rock_pillar_01"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 14
+      },
+      "sprite": "stalagmite_02"
+    }
+  ]
+}

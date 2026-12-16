@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "c2.glasstaff-gallery",
+  "tileset": "dungeon",
+  "ambience": [
+    "amb-drip-a",
+    "amb-cricket-b"
+  ],
+  "rows": [
+    "000000000000000000",
+    "000000000000000000",
+    "000011111100000000",
+    "000223245440000000",
+    "001232244440000000",
+    "001222244440000000",
+    "001444444440000000",
+    "001444644444446000",
+    "000444444444441100",
+    "000000044444441100",
+    "000000044446441100",
+    "000000044444444400",
+    "000000044444444400",
+    "000000000044444400",
+    "000000000044444400",
+    "000000000044444400",
+    "000000000044444400",
+    "000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "flagstone",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "flagstone",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "flagstone",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "6": {
+      "material": "flagstone",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": "pillar_01"
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 10
+      },
+      "sprite": "pillar_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 3
+      },
+      "sprite": "bookshelf_01"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 4
+      },
+      "sprite": "table_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 3
+      },
+      "sprite": "lectern_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 8
+      },
+      "sprite": "torn_rug_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 2
+      },
+      "sprite": "dungeon_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 9
+      },
+      "sprite": "dungeon_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

@@ -10,19 +10,6 @@ import stage2Encounters from '../../data/encounters/c1-stage2.json' with { type:
 import caveInterior from '../../data/maps/c1/cave-interior.json' with { type: 'json' };
 import sildarChamber from '../../data/maps/c1/sildar-chamber.json' with { type: 'json' };
 import klargChamber from '../../data/maps/c1/klarg-chamber.json' with { type: 'json' };
-import villageStreet from '../../data/maps/c2/village-street.json' with { type: 'json' };
-import tresendarHall from '../../data/maps/c2/tresendar-hall.json' with { type: 'json' };
-import tresendarVault from '../../data/maps/c2/tresendar-vault.json' with { type: 'json' };
-import tresendarStudy from '../../data/maps/c2/tresendar-study.json' with { type: 'json' };
-import forestCamp from '../../data/maps/c3/forest-camp.json' with { type: 'json' };
-import castleYard from '../../data/maps/c3/castle-yard.json' with { type: 'json' };
-import castleHall from '../../data/maps/c3/castle-hall.json' with { type: 'json' };
-import castleBoss from '../../data/maps/c3/castle-boss.json' with { type: 'json' };
-import thundertree from '../../data/maps/c3/thundertree.json' with { type: 'json' };
-import dragonTower from '../../data/maps/c3/dragon-tower.json' with { type: 'json' };
-import mineGallery from '../../data/maps/c4/mine-gallery.json' with { type: 'json' };
-import mineForge from '../../data/maps/c4/mine-forge.json' with { type: 'json' };
-import spiderLair from '../../data/maps/c4/spider-lair.json' with { type: 'json' };
 import c1Stage3 from '../../data/encounters/c1-stage3.json' with { type: 'json' };
 import c2Campaign from '../../data/encounters/c2-campaign.json' with { type: 'json' };
 import c3Campaign from '../../data/encounters/c3-campaign.json' with { type: 'json' };
@@ -35,6 +22,7 @@ import { loadBattleMap } from '../../src/content/battleMap.js';
 import { DEFAULT_TACTICAL_AI_PROFILE } from '../../src/combat/planEnemyTurn.js';
 import { atlasPack, withArchitecture } from '../tactical/environments.js';
 import { withCragmawRock } from '../tactical/cragmawArt.js';
+import { withCampaignArt } from '../tactical/campaignArt.js';
 import { catalogIds } from '../audio/catalog.js';
 import { audioCatalog } from '../audio/catalogData.js';
 import { resolveAtlasProp } from '../tactical/tileset.js';
@@ -42,9 +30,10 @@ import type { AppFixture } from './fixtureTypes.js';
 import { CHEST_DIFFICULTY, POTION_HEALING, STARTING_POTIONS, STORY_CHESTS } from './storyLoot.js';
 
 const encounters = [...stage1Encounters, ...stage2Encounters, ...c1Stage3, ...c2Campaign, ...c3Campaign, ...c4Campaign];
+const additionalMaps = import.meta.glob('../../data/maps/c[234]/*.json', { eager: true, import: 'default' });
 const maps = [ambush, patrol, reinforcements, trailBend, rootClearing, widePath, caveMouth,
-  caveInterior, sildarChamber, klargChamber, villageStreet, tresendarHall, tresendarVault, tresendarStudy,
-  forestCamp, castleYard, castleHall, castleBoss, thundertree, dragonTower, mineGallery, mineForge, spiderLair]
+  caveInterior, sildarChamber, klargChamber,
+  ...Object.values(additionalMaps)]
   .map((map) => loadBattleMap(map, catalogIds(audioCatalog)));
 export const storyBattleContent = mergeCombatContent(
   { abilities, heroes, enemies } as never,
@@ -58,7 +47,7 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
   const environment = atlasPack(map.tileset);
   if (!environment) throw new Error(`Unknown story tileset: ${map.tileset}`);
   const basePack = map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
-  const pack = withCragmawRock(map.id, basePack);
+  const pack = withCampaignArt(map.id, withCragmawRock(map.id, basePack));
   for (const tile of map.materials) {
     if (tile.material === 'void') continue;
     if (!Object.values(pack.terrain.frames).some((frame) => frame.type === 'ground' && frame.terrain === tile.material)) {

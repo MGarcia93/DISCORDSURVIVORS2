@@ -2,6 +2,7 @@ import { loadBattleMap } from '../../src/content/battleMap.js';
 import type { BattleMap } from '../../src/content/battleMap.js';
 import { atlasPack, withArchitecture } from '../tactical/environments.js';
 import { withCragmawRock } from '../tactical/cragmawArt.js';
+import { withCampaignArt } from '../tactical/campaignArt.js';
 import { planSurface, planWalls, resolveAtlasProp } from '../tactical/tileset.js';
 import { projectCell, drawAtlasFrame, paintTerrainCell } from '../tactical/boardPainter.js';
 import type { IsoCamera } from '../tactical/boardPainter.js';
@@ -46,7 +47,7 @@ const worlds: readonly World[] = Object.entries(mapModules)
     if (!environment) throw new Error(`Unknown tileset ${map.tileset} for ${map.id}`);
     const basePack = map.id === CLIMBABLE_BUILDING_MAP.id ? CLIMBABLE_BUILDING_APPEARANCE.pack
       : map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
-    const pack = withCragmawRock(map.id, basePack);
+    const pack = withCampaignArt(map.id, withCragmawRock(map.id, basePack));
     return { id: map.id, map, pack };
   })
   .sort((left, right) => left.id.localeCompare(right.id));
@@ -273,7 +274,7 @@ export function mountWorld(host: HTMLElement): void {
     };
 
     const ordered = [...cells].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
-    for (const tile of ordered) {
+    for (const tile of world.pack.authoredScene ? [] : ordered) {
       paintTerrainCell({ ctx: context, camera, pack: world.pack, image: terrainImage, cell: tile.cell,
         elevation: tile.elevation,
         plan: { absent: tile.material === 'void', surface: planSurface(world.pack.terrain, tile, cells),
@@ -289,9 +290,11 @@ export function mountWorld(host: HTMLElement): void {
     if (state.preview && state.encounterId) {
       const items = world.map.props.map((prop) => ({
         depth: prop.cell.x + prop.cell.y + Math.max(0, ...(prop.footprint ?? []).map((cell) => cell.x + cell.y)),
-        order: prop.layer === 'ground' ? 0 : 1, draw: () => drawProp(prop),
+        order: resolveAtlasProp(world.pack, prop.sprite, prop.atlas)?.frame.drawOrder
+          ?? (prop.layer === 'ground' ? 0 : 1), draw: () => drawProp(prop),
       }));
-      for (const unit of state.placements) items.push({ depth: unit.cell.x + unit.cell.y, order: 2, draw: () => {
+      for (const unit of state.placements) items.push({ depth: unit.cell.x + unit.cell.y,
+        order: world.pack.authoredScene ? 4.5 : 2, draw: () => {
         const point = project(unit.cell.x, unit.cell.y, unit.elevation);
         context.save();
         context.strokeStyle = unit.side === 'ally' ? '#78bfff' : '#ff7777';
@@ -312,16 +315,18 @@ export function mountWorld(host: HTMLElement): void {
       items.sort((a, b) => a.depth - b.depth || a.order - b.order).forEach((item) => item.draw());
       return;
     }
-    if (world.map.props.some((prop) => prop.atlas === 'architecture') || world.id === CLIMBABLE_BUILDING_MAP.id) {
+    if (world.pack.authoredScene || world.map.props.some((prop) => prop.atlas === 'architecture') || world.id === CLIMBABLE_BUILDING_MAP.id) {
       const elevationAt = (x: number, y: number): number =>
         cells.find((tile) => tile.cell.x === x && tile.cell.y === y)?.elevation ?? 0;
       const items = world.map.props.map((prop) => ({
         depth: prop.cell.x + prop.cell.y + Math.max(0, ...(prop.footprint ?? []).map((cell) => cell.x + cell.y)),
-        order: prop.layer === 'ground' ? 0 : 1, draw: () => drawProp(prop),
+        order: resolveAtlasProp(world.pack, prop.sprite, prop.atlas)?.frame.drawOrder
+          ?? (prop.layer === 'ground' ? 0 : 1), draw: () => drawProp(prop),
       }));
       const addActor = (sheet: CharacterSheet, x: number, y: number, moving: boolean, offset = 0): void => {
         const fromDepth = state.from.x + state.from.y;
-        items.push({ depth: moving ? fromDepth + (x + y - fromDepth) * walkRatio : x + y, order: 2, draw: () => {
+        items.push({ depth: moving ? fromDepth + (x + y - fromDepth) * walkRatio : x + y,
+          order: world.pack.authoredScene ? 4.5 : 2, draw: () => {
           const point = moving ? walkerPoint(true) : project(x, y, elevationAt(x, y));
           drawFrame(sheet, moving ? 'walk' : 'idle', state.frame + offset, point.x, point.y);
         } });
