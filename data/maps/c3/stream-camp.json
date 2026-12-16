@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.stream-camp",
+  "tileset": "forest",
+  "ambience": [
+    "amb-cricket-b",
+    "amb-leaves-a",
+    "amb-bird-c"
+  ],
+  "rows": [
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000122334400000000",
+    "000422334400000000",
+    "000422224400000000",
+    "005511444444440000",
+    "005511144444440000",
+    "005544444444441000",
+    "005500444444440000",
+    "005555444444444400",
+    "000055444444444400",
+    "000055555444444400",
+    "000000555044444400",
+    "000000000044444400",
+    "000000000044444400",
+    "000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "4": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 9,
+        "y": 9
+      },
+      "sprite": "campfire_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 7
+      },
+      "sprite": "crate_stack_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 3
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 8
+      },
+      "sprite": "tree_big_02"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 4
+      },
+      "sprite": "camp_tent",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 7
+      },
+      "sprite": "camp_tent",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 2,
+        "y": 6
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 6
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 2,
+        "y": 7
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 7
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 2,
+        "y": 8
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 8
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 2,
+        "y": 9
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 9
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 2,
+        "y": 10
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 10
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 10
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 10
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 11
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 11
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 12
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 12
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 12
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 12
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 12
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 13
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 13
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 13
+      },
+      "sprite": "stream_water",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "layer": "ground"
+    }
+  ]
+}

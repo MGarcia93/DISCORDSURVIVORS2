@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.hidden-rock-camp",
+  "tileset": "forest",
+  "ambience": [
+    "amb-cricket-b",
+    "amb-leaves-a",
+    "amb-bird-c"
+  ],
+  "rows": [
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000012211111333000",
+    "000012211141333000",
+    "005661111111333000",
+    "005661111111333000",
+    "000661111111333000",
+    "000661117771333000",
+    "000661117771700000",
+    "000660007777700000",
+    "000000007777777000",
+    "000000007777777000",
+    "000000000077777000",
+    "000000000077777000",
+    "000000000077777000",
+    "000000000077777000",
+    "000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "2": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "3": {
+      "material": "grass",
+      "elevation": 4,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "4": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "6": {
+      "material": "grass",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "7": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 8,
+        "y": 6
+      },
+      "sprite": "campfire_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 10,
+        "y": 4
+      },
+      "sprite": "crate_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 9
+      },
+      "sprite": "rock_cluster_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 6
+      },
+      "sprite": "forest_cave_cliff_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 6
+      },
+      "sprite": "forest_cave_cliff_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -1,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 4
+      },
+      "sprite": "camp_tent",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 [
   {
     "id": "c3-s1-road",
-    "mapId": "c3.forest-camp",
+    "mapId": "c3.north-road",
     "combatants": [
       {
         "id": "ally-1",
@@ -9,8 +9,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 4,
+          "y": 10
         },
         "elevation": 0
       },
@@ -20,8 +20,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 4,
+          "y": 9
         },
         "elevation": 0
       },
@@ -31,8 +31,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 3,
+          "y": 10
         },
         "elevation": 0
       },
@@ -42,8 +42,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 5,
+          "y": 10
         },
         "elevation": 0
       },
@@ -53,8 +53,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 13,
+          "y": 4
         },
         "elevation": 0
       },
@@ -64,8 +64,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 13,
+          "y": 3
         },
         "elevation": 0
       },
@@ -75,8 +75,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 12,
+          "y": 4
         },
         "elevation": 0
       }
@@ -84,7 +84,7 @@
   },
   {
     "id": "c3-s1-camp",
-    "mapId": "c3.forest-camp",
+    "mapId": "c3.stream-camp",
     "combatants": [
       {
         "id": "ally-1",
@@ -92,8 +92,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 13,
+          "y": 13
         },
         "elevation": 0
       },
@@ -103,8 +103,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 13,
+          "y": 12
         },
         "elevation": 0
       },
@@ -114,8 +114,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 12,
+          "y": 13
         },
         "elevation": 0
       },
@@ -125,8 +125,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 14,
+          "y": 13
         },
         "elevation": 0
       },
@@ -136,10 +136,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 5,
+          "y": 5
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -147,10 +147,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
+          "x": 5,
           "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-3",
@@ -158,16 +158,16 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 4,
+          "y": 5
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s1-negotiated",
-    "mapId": "c3.forest-camp",
+    "mapId": "c3.stone-bridge",
     "combatants": [
       {
         "id": "ally-1",
@@ -175,8 +175,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 11,
+          "y": 14
         },
         "elevation": 0
       },
@@ -186,8 +186,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 11,
+          "y": 13
         },
         "elevation": 0
       },
@@ -197,8 +197,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 10,
+          "y": 14
         },
         "elevation": 0
       },
@@ -208,8 +208,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 12,
+          "y": 14
         },
         "elevation": 0
       },
@@ -219,8 +219,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 5,
+          "y": 4
         },
         "elevation": 0
       },
@@ -230,8 +230,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 5,
+          "y": 3
         },
         "elevation": 0
       },
@@ -241,8 +241,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 4,
+          "y": 4
         },
         "elevation": 0
       }
@@ -250,7 +250,7 @@
   },
   {
     "id": "c3-s1-alert",
-    "mapId": "c3.forest-camp",
+    "mapId": "c3.hill-watch",
     "combatants": [
       {
         "id": "ally-1",
@@ -258,8 +258,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 10,
+          "y": 10
         },
         "elevation": 0
       },
@@ -269,8 +269,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 10,
+          "y": 9
         },
         "elevation": 0
       },
@@ -280,8 +280,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 9,
+          "y": 10
         },
         "elevation": 0
       },
@@ -291,8 +291,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 11,
+          "y": 10
         },
         "elevation": 0
       },
@@ -302,10 +302,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 6,
+          "y": 6
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -313,10 +313,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 5,
+          "y": 6
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-3",
@@ -324,16 +324,16 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 7,
+          "y": 6
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s2-gate",
-    "mapId": "c3.castle-yard",
+    "mapId": "c3.castle-entry",
     "combatants": [
       {
         "id": "ally-1",
@@ -341,8 +341,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 12,
+          "y": 13
         },
         "elevation": 0
       },
@@ -352,8 +352,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 12,
+          "y": 12
         },
         "elevation": 0
       },
@@ -363,8 +363,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 11,
+          "y": 13
         },
         "elevation": 0
       },
@@ -374,8 +374,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 13,
+          "y": 13
         },
         "elevation": 0
       },
@@ -385,10 +385,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 6,
+          "y": 6
         },
-        "elevation": 0
+        "elevation": 2
       },
       {
         "id": "enemy-2",
@@ -396,8 +396,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 5,
+          "y": 6
         },
         "elevation": 0
       },
@@ -407,16 +407,16 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 7,
+          "y": 6
         },
-        "elevation": 0
+        "elevation": 2
       }
     ]
   },
   {
     "id": "c3-s2-patrol",
-    "mapId": "c3.castle-yard",
+    "mapId": "c3.castle-services",
     "combatants": [
       {
         "id": "ally-1",
@@ -424,8 +424,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 12,
+          "y": 14
         },
         "elevation": 0
       },
@@ -435,8 +435,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 12,
+          "y": 13
         },
         "elevation": 0
       },
@@ -446,8 +446,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 11,
+          "y": 14
         },
         "elevation": 0
       },
@@ -457,8 +457,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 13,
+          "y": 14
         },
         "elevation": 0
       },
@@ -468,8 +468,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 5,
+          "y": 4
         },
         "elevation": 0
       },
@@ -479,8 +479,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 5,
+          "y": 3
         },
         "elevation": 0
       },
@@ -490,8 +490,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 4,
+          "y": 4
         },
         "elevation": 0
       }
@@ -499,7 +499,7 @@
   },
   {
     "id": "c3-s2-hall",
-    "mapId": "c3.castle-hall",
+    "mapId": "c3.north-wing",
     "combatants": [
       {
         "id": "ally-1",
@@ -507,8 +507,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 4,
+          "y": 9
         },
         "elevation": 0
       },
@@ -518,8 +518,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 4,
+          "y": 8
         },
         "elevation": 0
       },
@@ -529,8 +529,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 3,
+          "y": 9
         },
         "elevation": 0
       },
@@ -540,8 +540,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 5,
+          "y": 9
         },
         "elevation": 0
       },
@@ -551,8 +551,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 13,
+          "y": 4
         },
         "elevation": 0
       },
@@ -562,7 +562,7 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
+          "x": 12,
           "y": 4
         },
         "elevation": 0
@@ -573,8 +573,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 14,
+          "y": 4
         },
         "elevation": 0
       }
@@ -582,7 +582,7 @@
   },
   {
     "id": "c3-s2-grol",
-    "mapId": "c3.castle-boss",
+    "mapId": "c3.grol-room",
     "combatants": [
       {
         "id": "ally-1",
@@ -590,8 +590,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 11,
+          "y": 14
         },
         "elevation": 0
       },
@@ -601,8 +601,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 7
+          "x": 11,
+          "y": 13
         },
         "elevation": 0
       },
@@ -612,8 +612,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 10,
+          "y": 14
         },
         "elevation": 0
       },
@@ -623,8 +623,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 7
+          "x": 12,
+          "y": 14
         },
         "elevation": 0
       },
@@ -634,10 +634,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 16,
+          "x": 6,
           "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -645,10 +645,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 17,
-          "y": 5
+          "x": 6,
+          "y": 3
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-3",
@@ -656,16 +656,16 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 16,
-          "y": 8
+          "x": 5,
+          "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s2-gundren",
-    "mapId": "c3.castle-hall",
+    "mapId": "c3.grol-room",
     "combatants": [
       {
         "id": "ally-1",
@@ -673,8 +673,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 10,
+          "y": 11
         },
         "elevation": 0
       },
@@ -684,8 +684,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 10,
+          "y": 10
         },
         "elevation": 0
       },
@@ -695,8 +695,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 9,
+          "y": 11
         },
         "elevation": 0
       },
@@ -706,8 +706,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 11,
+          "y": 11
         },
         "elevation": 0
       },
@@ -717,10 +717,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 6,
+          "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -728,10 +728,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 6,
+          "y": 3
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-3",
@@ -739,16 +739,16 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 5,
+          "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s2-no-alarm",
-    "mapId": "c3.castle-boss",
+    "mapId": "c3.castle-entry",
     "combatants": [
       {
         "id": "ally-1",
@@ -756,8 +756,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 7,
+          "y": 5
         },
         "elevation": 0
       },
@@ -767,10 +767,10 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 7
+          "x": 6,
+          "y": 6
         },
-        "elevation": 0
+        "elevation": 2
       },
       {
         "id": "ally-3",
@@ -778,8 +778,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 7,
+          "y": 4
         },
         "elevation": 0
       },
@@ -789,8 +789,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 7
+          "x": 8,
+          "y": 5
         },
         "elevation": 0
       },
@@ -800,8 +800,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 16,
-          "y": 4
+          "x": 12,
+          "y": 13
         },
         "elevation": 0
       },
@@ -811,8 +811,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 17,
-          "y": 5
+          "x": 12,
+          "y": 12
         },
         "elevation": 0
       },
@@ -822,8 +822,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 16,
-          "y": 8
+          "x": 11,
+          "y": 13
         },
         "elevation": 0
       }
@@ -831,7 +831,7 @@
   },
   {
     "id": "c3-s3a-village",
-    "mapId": "c3.thundertree",
+    "mapId": "c3.thundertree-edge",
     "combatants": [
       {
         "id": "ally-1",
@@ -839,8 +839,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 12,
+          "y": 14
         },
         "elevation": 0
       },
@@ -850,8 +850,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 12,
+          "y": 13
         },
         "elevation": 0
       },
@@ -861,8 +861,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 11,
+          "y": 14
         },
         "elevation": 0
       },
@@ -872,8 +872,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 13,
+          "y": 14
         },
         "elevation": 0
       },
@@ -883,10 +883,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 5,
+          "y": 5
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -894,7 +894,7 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
+          "x": 5,
           "y": 4
         },
         "elevation": 0
@@ -905,16 +905,16 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 4,
+          "y": 5
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s3a-ruins",
-    "mapId": "c3.thundertree",
+    "mapId": "c3.thundertree-crossing",
     "combatants": [
       {
         "id": "ally-1",
@@ -922,8 +922,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 4,
+          "y": 13
         },
         "elevation": 0
       },
@@ -933,8 +933,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 4,
+          "y": 12
         },
         "elevation": 0
       },
@@ -944,8 +944,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 3,
+          "y": 13
         },
         "elevation": 0
       },
@@ -955,8 +955,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 5,
+          "y": 13
         },
         "elevation": 0
       },
@@ -966,8 +966,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 12,
+          "y": 4
         },
         "elevation": 0
       },
@@ -977,8 +977,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 12,
+          "y": 3
         },
         "elevation": 0
       },
@@ -988,8 +988,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 11,
+          "y": 4
         },
         "elevation": 0
       }
@@ -997,7 +997,7 @@
   },
   {
     "id": "c3-s3a-cultists",
-    "mapId": "c3.thundertree",
+    "mapId": "c3.reidoth-house",
     "combatants": [
       {
         "id": "ally-1",
@@ -1005,8 +1005,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 11,
+          "y": 13
         },
         "elevation": 0
       },
@@ -1016,8 +1016,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 11,
+          "y": 12
         },
         "elevation": 0
       },
@@ -1027,8 +1027,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 10,
+          "y": 13
         },
         "elevation": 0
       },
@@ -1038,8 +1038,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 12,
+          "y": 13
         },
         "elevation": 0
       },
@@ -1049,10 +1049,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 6,
+          "y": 7
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -1060,10 +1060,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 5,
+          "y": 7
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-3",
@@ -1071,16 +1071,16 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
+          "x": 7,
           "y": 7
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s3a-venomfang",
-    "mapId": "c3.dragon-tower",
+    "mapId": "c3.venomfang-tower",
     "combatants": [
       {
         "id": "ally-1",
@@ -1088,8 +1088,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 14,
+          "y": 15
         },
         "elevation": 0
       },
@@ -1099,8 +1099,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 7
+          "x": 14,
+          "y": 14
         },
         "elevation": 0
       },
@@ -1110,8 +1110,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 13,
+          "y": 15
         },
         "elevation": 0
       },
@@ -1121,8 +1121,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 7
+          "x": 15,
+          "y": 15
         },
         "elevation": 0
       },
@@ -1132,10 +1132,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 16,
-          "y": 4
+          "x": 6,
+          "y": 5
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -1143,16 +1143,16 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 17,
-          "y": 5
+          "x": 6,
+          "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s3b-raiders",
-    "mapId": "c3.forest-camp",
+    "mapId": "c3.wyvern-road",
     "combatants": [
       {
         "id": "ally-1",
@@ -1160,8 +1160,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 14,
+          "y": 4
         },
         "elevation": 0
       },
@@ -1171,8 +1171,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 14,
+          "y": 3
         },
         "elevation": 0
       },
@@ -1182,8 +1182,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 13,
+          "y": 4
         },
         "elevation": 0
       },
@@ -1193,8 +1193,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 15,
+          "y": 4
         },
         "elevation": 0
       },
@@ -1204,8 +1204,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 4,
+          "y": 10
         },
         "elevation": 0
       },
@@ -1215,8 +1215,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 4,
+          "y": 9
         },
         "elevation": 0
       },
@@ -1226,8 +1226,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 3,
+          "y": 10
         },
         "elevation": 0
       }
@@ -1235,7 +1235,7 @@
   },
   {
     "id": "c3-s3b-camp",
-    "mapId": "c3.forest-camp",
+    "mapId": "c3.hidden-rock-camp",
     "combatants": [
       {
         "id": "ally-1",
@@ -1243,8 +1243,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 12,
+          "y": 14
         },
         "elevation": 0
       },
@@ -1254,8 +1254,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 12,
+          "y": 13
         },
         "elevation": 0
       },
@@ -1265,8 +1265,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 11,
+          "y": 14
         },
         "elevation": 0
       },
@@ -1276,8 +1276,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 13,
+          "y": 14
         },
         "elevation": 0
       },
@@ -1287,10 +1287,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 5,
+          "y": 5
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -1298,10 +1298,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 6,
+          "y": 5
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-3",
@@ -1309,10 +1309,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 5,
+          "y": 6
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-4",
@@ -1320,16 +1320,16 @@
         "side": "enemy",
         "position": 3,
         "cell": {
-          "x": 14,
-          "y": 8
+          "x": 4,
+          "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s3b-brughor-gog",
-    "mapId": "c3.forest-camp",
+    "mapId": "c3.brughor-chamber",
     "combatants": [
       {
         "id": "ally-1",
@@ -1337,8 +1337,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 4,
+          "y": 14
         },
         "elevation": 0
       },
@@ -1348,8 +1348,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 4,
+          "y": 13
         },
         "elevation": 0
       },
@@ -1359,8 +1359,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 3,
+          "y": 14
         },
         "elevation": 0
       },
@@ -1370,8 +1370,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 5,
+          "y": 14
         },
         "elevation": 0
       },
@@ -1381,10 +1381,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 12,
+          "y": 5
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-2",
@@ -1392,16 +1392,16 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
+          "x": 12,
           "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   },
   {
     "id": "c3-s4-mercenaries",
-    "mapId": "c3.castle-yard",
+    "mapId": "c3.mercenary-road",
     "combatants": [
       {
         "id": "ally-1",
@@ -1409,8 +1409,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 1,
-          "y": 5
+          "x": 4,
+          "y": 10
         },
         "elevation": 0
       },
@@ -1420,8 +1420,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 6
+          "x": 4,
+          "y": 9
         },
         "elevation": 0
       },
@@ -1431,8 +1431,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 2,
-          "y": 5
+          "x": 3,
+          "y": 10
         },
         "elevation": 0
       },
@@ -1442,8 +1442,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 2,
-          "y": 6
+          "x": 5,
+          "y": 10
         },
         "elevation": 0
       },
@@ -1453,8 +1453,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 15,
-          "y": 3
+          "x": 12,
+          "y": 4
         },
         "elevation": 0
       },
@@ -1464,8 +1464,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 12,
+          "y": 3
         },
         "elevation": 0
       },
@@ -1475,10 +1475,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 15,
-          "y": 7
+          "x": 11,
+          "y": 4
         },
-        "elevation": 0
+        "elevation": 1
       }
     ]
   }

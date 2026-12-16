@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.mercenary-road",
+  "tileset": "forest",
+  "ambience": [
+    "amb-bird-c",
+    "amb-leaves-a",
+    "amb-cricket-a"
+  ],
+  "rows": [
+    "00000000000000000",
+    "00000000000000000",
+    "00000000001111100",
+    "00000000022211100",
+    "00000000023211100",
+    "00000011111111100",
+    "00045556611111100",
+    "00005551111110400",
+    "00115551111110000",
+    "00111111111110000",
+    "00111111111110000",
+    "00111111000000000",
+    "00111111000000000",
+    "00000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "2": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "4": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "5": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "6": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 10,
+        "y": 4
+      },
+      "sprite": "rock_medium_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 6
+      },
+      "sprite": "tree_big_01"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 7
+      },
+      "sprite": "tree_big_02"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 6
+      },
+      "sprite": "log_01",
+      "layer": "ground"
+    }
+  ]
+}

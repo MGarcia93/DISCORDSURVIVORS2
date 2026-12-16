@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.wyvern-road",
+  "tileset": "forest",
+  "ambience": [
+    "amb-cricket-b",
+    "amb-leaves-a",
+    "amb-bird-c"
+  ],
+  "rows": [
+    "000000000000000000",
+    "000000000000000100",
+    "000111000002222220",
+    "000111000002222220",
+    "000000100002222220",
+    "000003333222222220",
+    "000003333222222220",
+    "000003333222220000",
+    "002222224522220000",
+    "002222666674220000",
+    "002222666671000000",
+    "002222666671000000",
+    "002222222000000000",
+    "000000000000000000",
+    "000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "5": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "6": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "7": {
+      "material": "grass",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": true
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 8,
+        "y": 8
+      },
+      "sprite": "wagon_01"
+    },
+    {
+      "cell": {
+        "x": 9,
+        "y": 8
+      },
+      "sprite": "sack_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 4
+      },
+      "sprite": "rock_cluster_01",
+      "layer": "ground"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 1
+      },
+      "sprite": "tree_small_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 3
+      },
+      "sprite": "forest_cave_cliff_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 11
+      },
+      "sprite": "forest_cave_cliff_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -1,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.reidoth-house",
+  "tileset": "ruins",
+  "ambience": [
+    "amb-bird-c",
+    "amb-leaves-a",
+    "amb-cricket-b"
+  ],
+  "rows": [
+    "00000000000000000",
+    "00000011100000000",
+    "00000011100000000",
+    "00000011100000000",
+    "00000000000000000",
+    "00000222220000000",
+    "00003222223301000",
+    "00003222223300000",
+    "00033333333301000",
+    "00033333333401000",
+    "00033333333331000",
+    "00033333333333000",
+    "00003333333333000",
+    "00000000333333000",
+    "00000000333333000",
+    "00000000333333000",
+    "00000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 6,
+        "y": 6
+      },
+      "sprite": "fern_01"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 7
+      },
+      "sprite": "bush_01"
+    },
+    {
+      "cell": {
+        "x": 11,
+        "y": 9
+      },
+      "sprite": "rubble_01"
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 6
+      },
+      "sprite": "tree_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 3
+      },
+      "sprite": "village_stone_house",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": -2
+        },
+        {
+          "x": -1,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 10
+      },
+      "sprite": "ruins_broken_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.thundertree-edge",
+  "tileset": "ruins",
+  "ambience": [
+    "amb-bird-c",
+    "amb-leaves-a",
+    "amb-cricket-b"
+  ],
+  "rows": [
+    "000000000000000000",
+    "000000000000000000",
+    "000011110000000000",
+    "000211112200000000",
+    "000222222200010000",
+    "000333222200010000",
+    "000333222200010000",
+    "000333222222200000",
+    "000222224222222000",
+    "000222222222222000",
+    "000111222222221000",
+    "000000222222222000",
+    "000000222222222000",
+    "000000222222222000",
+    "000000000222222000",
+    "000000000222222000",
+    "000000000222222000",
+    "000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "3": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 10,
+        "y": 13
+      },
+      "sprite": "signpost_01"
+    },
+    {
+      "cell": {
+        "x": 8,
+        "y": 8
+      },
+      "sprite": "rubble_01"
+    },
+    {
+      "cell": {
+        "x": 14,
+        "y": 10
+      },
+      "sprite": "dead_tree_01"
+    },
+    {
+      "cell": {
+        "x": 4,
+        "y": 8
+      },
+      "sprite": "bush_01"
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 3
+      },
+      "sprite": "ruins_ruined_facade",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -3,
+          "y": -1
+        },
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -3,
+          "y": 0
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 13,
+        "y": 6
+      },
+      "sprite": "ruins_broken_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 10
+      },
+      "sprite": "ruins_broken_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

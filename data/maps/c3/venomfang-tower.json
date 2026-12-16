@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "c3.venomfang-tower",
+  "tileset": "ruins",
+  "ambience": [
+    "amb-bird-c",
+    "amb-cricket-a"
+  ],
+  "rows": [
+    "0001110000000000000",
+    "0001110000000000000",
+    "0022211100000000000",
+    "0022233333300000000",
+    "0022244433300000000",
+    "0022244433300000000",
+    "0001444433300000000",
+    "0003333333333330000",
+    "0003331333333330000",
+    "0003333333353330000",
+    "0000000333333331000",
+    "0000000333333330000",
+    "0000000333333333300",
+    "0000000333333333300",
+    "0000000333333333300",
+    "0000000000033333300",
+    "0000000000033333300",
+    "0000000000033333300",
+    "0000000000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "2": {
+      "material": "road",
+      "elevation": 4,
+      "blocked": true,
+      "blocksSight": true
+    },
+    "3": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "4": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 11,
+        "y": 9
+      },
+      "sprite": "rubble_01"
+    },
+    {
+      "cell": {
+        "x": 6,
+        "y": 8
+      },
+      "sprite": "broken_column_01"
+    },
+    {
+      "cell": {
+        "x": 15,
+        "y": 10
+      },
+      "sprite": "dead_tree_01"
+    },
+    {
+      "cell": {
+        "x": 5,
+        "y": 2
+      },
+      "sprite": "ruins_ruined_tower",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": -2
+        },
+        {
+          "x": -1,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 7,
+        "y": 2
+      },
+      "sprite": "ruins_broken_wall_x",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "cell": {
+        "x": 3,
+        "y": 6
+      },
+      "sprite": "ruins_broken_wall_y",
+      "atlas": "architecture",
+      "footprint": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}
