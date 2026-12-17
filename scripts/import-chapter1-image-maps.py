@@ -57,6 +57,19 @@ chest_cells = {
     'c1.cragmaw-reinforcements': (10, 9, 'crate_stack_01'),
 }
 
+# Painted wagon and crate stack in the ambush map are climbable elevated
+# surfaces. The supplied export left three crate panels absent and the rest
+# flat; add/raise the object footprint to one level so actors can stand on it.
+level_overrides = {
+    'c1-s1-ambush': {
+        (10, 12): 1, (10, 13): 1, (10, 14): 1,
+        (11, 13): 1, (11, 14): 1,
+        (11, 15): 1, (11, 16): 1,
+        (12, 15): 1, (12, 16): 1,
+        (13, 15): 1, (13, 16): 1,
+    },
+}
+
 # The supplied unit markers are scale examples. For the patrol encounter their
 # full separation leaves Negro no opening move-and-attack; start both groups one
 # short step inward along the painted path, preserving the documented tactic.
@@ -101,6 +114,7 @@ for index, ((encounter_id, map_id, map_file, tileset, material), definition) in 
     if not source_cells:
         raise ValueError(f'No cells for {encounter_id}')
     seen_source = set()
+    cells_by_xy = {}
     for cell in source_cells:
         key = (cell['x'], cell['y'])
         if key in seen_source:
@@ -110,11 +124,18 @@ for index, ((encounter_id, map_id, map_file, tileset, material), definition) in 
         expected_py = -224 + 32 * (cell['x'] + cell['y'] - cell['z'])
         if (cell['px'], cell['py']) != (expected_px, expected_py):
             raise ValueError(f'Projection mismatch in {encounter_id}: {cell}')
+        cells_by_xy[key] = {'x': cell['x'], 'y': cell['y'], 'z': cell['z']}
+    for (raw_x, raw_y), elevation in level_overrides.get(encounter_id, {}).items():
+        cells_by_xy[(raw_x, raw_y)] = {'x': raw_x, 'y': raw_y, 'z': elevation}
+    cells = list(cells_by_xy.values())
+    for cell in cells:
+        cell['px'] = 1120 + 64 * (cell['x'] - cell['y'])
+        cell['py'] = -224 + 32 * (cell['x'] + cell['y'] - cell['z'])
 
-    min_x = min(cell['x'] for cell in source_cells)
-    min_y = min(cell['y'] for cell in source_cells)
+    min_x = min(cell['x'] for cell in cells)
+    min_y = min(cell['y'] for cell in cells)
     panels = []
-    for cell in source_cells:
+    for cell in cells:
         board_x = cell['x'] - min_x + 1
         board_y = cell['y'] - min_y + 1
         panels.append({
@@ -132,7 +153,7 @@ for index, ((encounter_id, map_id, map_file, tileset, material), definition) in 
         'y': -224 // SCALE + HEIGHT_STEP_REFERENCE * (min_x + min_y - 2),
     }
     # Provenance check: the stored projection must reproduce every source panel.
-    by_source = {(cell['x'], cell['y']): cell for cell in source_cells}
+    by_source = cells_by_xy
     for panel in panels:
         bx, by = panel['cell']['x'], panel['cell']['y']
         x, y = bx + min_x - 1, by + min_y - 1

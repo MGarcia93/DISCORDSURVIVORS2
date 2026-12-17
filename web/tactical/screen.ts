@@ -1194,6 +1194,43 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
   }
 
+  /** Painted maps get subtle mosaic-tile bevels instead of bright panel frames. */
+  function drawImagePanels(): void {
+    if (!imageMap) return;
+    const cells = [...imagePanelCells]
+      .sort((a, b) => (a.x + a.y) - (b.x + b.y) || tileElevation(a) - tileElevation(b));
+    for (const cell of cells) {
+      const [top, right, bottom, left] = diamond(cell) as [{ x: number; y: number }, { x: number; y: number },
+        { x: number; y: number }, { x: number; y: number }];
+      const hash = tileHash(cell.x, cell.y);
+      ctx.beginPath();
+      ctx.moveTo(top.x, top.y); ctx.lineTo(right.x, right.y);
+      ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(left.x, left.y);
+      ctx.closePath();
+      ctx.fillStyle = hash % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.055)';
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = 'rgba(8,10,7,0.42)';
+      ctx.beginPath();
+      ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,246,222,0.20)';
+      ctx.beginPath();
+      ctx.moveTo(left.x, left.y); ctx.lineTo(top.x, top.y); ctx.lineTo(right.x, right.y);
+      ctx.stroke();
+      const cx = (top.x + bottom.x) / 2;
+      const cy = (top.y + bottom.y) / 2;
+      const halfW = (right.x - left.x) / 2;
+      const halfH = (bottom.y - top.y) / 2;
+      const ax = (((hash >>> 2) & 31) / 31 - 0.5) * 0.8;
+      const ay = (((hash >>> 8) & 31) / 31 - 0.5) * 0.8;
+      ctx.fillStyle = 'rgba(12,16,10,0.20)';
+      ctx.fillRect(Math.round(cx + ax * halfW), Math.round(cy + ay * halfH), 3, 1);
+      ctx.fillStyle = 'rgba(252,246,220,0.14)';
+      ctx.fillRect(Math.round(cx - ax * halfW * 0.5), Math.round(cy - ay * halfH * 0.5), 2, 1);
+    }
+  }
+
   function drawAtlas(image: HTMLImageElement, sprite: AtlasFrame, point: { x: number; y: number }): void {
     drawAtlasFrame(ctx, image, sprite, point, camera * TILE_W / pack!.tileWidth);
   }
@@ -1906,14 +1943,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
     ctx.clearRect(0, 0, VIEW_W, VIEW_H);
     drawBackdrop();
-    if (imageMap) {
-      const colors = ['#91f4bb', '#ffcf62', '#80d6ff'];
-      for (const cell of imagePanelCells) {
-        const elevation = tileAt(session.snapshot.board, cell)?.elevation ?? 0;
-        const color = colors[Math.min(elevation, colors.length - 1)]!;
-        drawDiamond(cell, `${color}18`, `${color}65`);
-      }
-    }
+    if (imageMap) drawImagePanels();
     const cells = sortedCells();
     const items: { depth: number; order: number; cell?: Cell; unit?: { id: string; cell: Cell; maxStep: number }; prop?: BoardProp }[] = [
       ...cells.map((cell) => ({ depth: cell.x + cell.y, order: 0, cell })),
