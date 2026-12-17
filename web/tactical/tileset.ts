@@ -61,6 +61,7 @@ export interface ImageMapView {
   readonly reference: { readonly width: number; readonly height: number };
   readonly diamond: { readonly width: number; readonly height: number };
   readonly origin: { readonly x: number; readonly y: number };
+  readonly heightStep?: number;
 }
 export interface BoardAppearance {
   readonly pack: TilesetPack;

@@ -14,6 +14,8 @@ export interface ImageMapDefinition {
   readonly reference: { readonly width: number; readonly height: number };
   readonly diamond: { readonly width: number; readonly height: number };
   readonly origin: { readonly x: number; readonly y: number };
+  /** Optional elevation projection step in reference units. */
+  readonly heightStep?: number;
 }
 export interface BattleMap {
   readonly id: string;
@@ -45,7 +47,7 @@ export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): B
   if (Object.hasOwn(input, 'imageMap')) {
     const value = input.imageMap;
     if (!object(value)) return invalid('imageMap');
-    keys(value, ['image', 'reference', 'diamond', 'origin'], 'imageMap');
+    keys(value, ['image', 'reference', 'diamond', 'origin', 'heightStep'], 'imageMap');
     const pair = (candidate: unknown, path: string, positive: boolean): { width: number; height: number } => {
       if (!object(candidate)) return invalid(`${path}`);
       keys(candidate, ['width', 'height'], path);
@@ -60,7 +62,10 @@ export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): B
     if (!text(value.image) || !finite(origin.x) || !finite(origin.y)) return invalid('imageMap');
     const reference = pair(value.reference, 'imageMap.reference', true);
     const diamond = pair(value.diamond, 'imageMap.diamond', true);
-    imageMap = { image: value.image, reference, diamond, origin: { x: origin.x, y: origin.y } };
+    const heightStep = value.heightStep;
+    if (heightStep !== undefined && (!finite(heightStep) || heightStep < 0)) return invalid('imageMap');
+    imageMap = { image: value.image, reference, diamond, origin: { x: origin.x, y: origin.y },
+      ...(heightStep === undefined ? {} : { heightStep }) };
   }
   if (Object.hasOwn(input, 'ambience')) {
     const palette = input.ambience;
@@ -145,5 +150,6 @@ export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): B
     ...(imageMap === undefined ? {} : { imageMap: Object.freeze({
       image: imageMap.image, reference: Object.freeze({ ...imageMap.reference }),
       diamond: Object.freeze({ ...imageMap.diamond }), origin: Object.freeze({ ...imageMap.origin }),
+      ...(imageMap.heightStep === undefined ? {} : { heightStep: imageMap.heightStep }),
     }) }) };
 }

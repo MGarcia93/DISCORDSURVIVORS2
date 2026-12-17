@@ -381,11 +381,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function imageProjectionCamera(): number {
     return imageMap ? imageViewport().scale * imageMap.diamond.width / TILE_W : CAMERA_COVER;
   }
-  function imageCellPoint(cell: Cell): { x: number; y: number } {
+  function imageCellPoint(cell: Cell, elevation: number): { x: number; y: number } {
     if (!imageMap) return { x: 0, y: 0 };
     return {
       x: imageMap.origin.x + (cell.x - cell.y) * (imageMap.diamond.width / 2),
-      y: imageMap.origin.y + (cell.x + cell.y) * (imageMap.diamond.height / 2),
+      y: imageMap.origin.y + (cell.x + cell.y) * (imageMap.diamond.height / 2)
+        - elevation * (imageMap.heightStep ?? 0),
     };
   }
   function unitCamera(): number {
@@ -544,7 +545,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function project(cell: Cell): { x: number; y: number } {
     if (imageMap) {
       const view = imageViewport();
-      const point = imageCellPoint(cell);
+      const point = imageCellPoint(cell, tileAt(session.snapshot.board, cell)?.elevation ?? 0);
       return { x: view.offsetX + point.x * view.scale + panX, y: view.offsetY + point.y * view.scale + panY };
     }
     return projectCell(cell, tileAt(session.snapshot.board, cell)?.elevation ?? 0, isoCamera());
