@@ -71,7 +71,7 @@ level_overrides = {
     },
     'c1-s1-patrol': {
         (14, 21): 1, (21, 9): 1,
-        (10, 21): 1, (14, 16): 1,
+        (10, 21): 1,
     },
     'c1-s1-reinforcements': {
         (10, 20): 1, (20, 10): 1, (20, 15): 1,
@@ -93,7 +93,7 @@ level_overrides = {
         (14, 21): 1, (22, 14): 1,
     },
     'c1-s2-guards': {
-        (9, 21): 2, (20, 12): 1, (12, 21): 2,
+        (9, 21): 2, (20, 12): 1,
     },
     'c1-s3-interior-guards': {
         (11, 24): 1,
@@ -112,13 +112,32 @@ level_overrides = {
     },
 }
 
-# The painted central tree on the reinforcements map overlaps these panels;
-# tree obstacles stay blocked instead of becoming walkable tree-top tiles.
+# Painted natural obstacles (tree canopies/trunks, roots/logs, rock cliffs,
+# flower bushes) overlap these open panels; block them instead of letting
+# characters stand on top of scenery. Man-made climbable props stay in
+# level_overrides.
 removed_cells = {
+    'c1-s1-ambush': {(10, 21), (18, 12)},
+    'c1-s1-patrol': {(8, 21), (14, 17), (15, 17), (16, 14), (17, 14)},
     'c1-s1-reinforcements': {
         (12, 13), (13, 13), (14, 13), (15, 13),
         (13, 12), (14, 12), (15, 12),
         (12, 14), (12, 15), (13, 15),
+        (16, 13), (17, 10),
+    },
+    'c1-s2-sentinels': {(18, 14), (21, 9)},
+    'c1-s2-wolves': {
+        (10, 12), (10, 13), (11, 12), (12, 12), (12, 13),
+        (13, 12), (13, 13), (13, 14), (14, 14), (14, 15), (14, 16),
+        (15, 14), (18, 16),
+    },
+    'c1-s2-guards': {
+        (11, 19), (11, 20),
+        (13, 11), (13, 12), (14, 12), (14, 13), (14, 14),
+        (15, 12), (15, 13), (15, 14), (15, 15),
+        (16, 12), (16, 13),
+        (18, 8), (18, 9), (18, 12), (19, 8), (19, 9), (19, 10),
+        (12, 21), (20, 13), (9, 13), (10, 13),
     },
 }
 
