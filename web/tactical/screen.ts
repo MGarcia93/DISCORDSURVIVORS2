@@ -1194,40 +1194,45 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
   }
 
-  /** Painted maps get subtle mosaic-tile bevels instead of bright panel frames. */
+  /** Painted maps blend subtle terrain tile texture and pillowed shading without hard frames. */
   function drawImagePanels(): void {
     if (!imageMap) return;
     const cells = [...imagePanelCells]
       .sort((a, b) => (a.x + a.y) - (b.x + b.y) || tileElevation(a) - tileElevation(b));
+    if (pack && terrainImage?.complete) {
+      const scale = imageViewport().scale * imageMap.diamond.width / pack.tileWidth;
+      ctx.save();
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.globalAlpha = 0.6;
+      for (const cell of cells) {
+        const surface = terrainPlans.get(`${cell.x},${cell.y}`)?.surface;
+        const frame = surface === undefined ? undefined : pack.terrain.frames[surface];
+        if (frame) drawAtlasFrame(ctx, terrainImage, frame, project(cell), scale);
+      }
+      ctx.restore();
+    }
     for (const cell of cells) {
       const [top, right, bottom, left] = diamond(cell) as [{ x: number; y: number }, { x: number; y: number },
         { x: number; y: number }, { x: number; y: number }];
       const hash = tileHash(cell.x, cell.y);
+      const even = hash % 2 === 0;
       ctx.beginPath();
       ctx.moveTo(top.x, top.y); ctx.lineTo(right.x, right.y);
       ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(left.x, left.y);
       ctx.closePath();
-      ctx.fillStyle = hash % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.055)';
+      const shade = ctx.createLinearGradient(top.x, top.y, bottom.x, bottom.y);
+      shade.addColorStop(0, even ? 'rgba(255,250,232,0.11)' : 'rgba(255,250,232,0.07)');
+      shade.addColorStop(0.45, 'rgba(255,255,255,0.015)');
+      shade.addColorStop(1, even ? 'rgba(0,0,0,0.10)' : 'rgba(0,0,0,0.14)');
+      ctx.fillStyle = shade;
       ctx.fill();
-      ctx.lineWidth = 1.4;
-      ctx.strokeStyle = 'rgba(8,10,7,0.42)';
-      ctx.beginPath();
-      ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y);
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = 'rgba(8,12,8,0.34)';
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,246,222,0.20)';
+      ctx.strokeStyle = 'rgba(255,246,222,0.12)';
       ctx.beginPath();
       ctx.moveTo(left.x, left.y); ctx.lineTo(top.x, top.y); ctx.lineTo(right.x, right.y);
       ctx.stroke();
-      const cx = (top.x + bottom.x) / 2;
-      const cy = (top.y + bottom.y) / 2;
-      const halfW = (right.x - left.x) / 2;
-      const halfH = (bottom.y - top.y) / 2;
-      const ax = (((hash >>> 2) & 31) / 31 - 0.5) * 0.8;
-      const ay = (((hash >>> 8) & 31) / 31 - 0.5) * 0.8;
-      ctx.fillStyle = 'rgba(12,16,10,0.20)';
-      ctx.fillRect(Math.round(cx + ax * halfW), Math.round(cy + ay * halfH), 3, 1);
-      ctx.fillStyle = 'rgba(252,246,220,0.14)';
-      ctx.fillRect(Math.round(cx - ax * halfW * 0.5), Math.round(cy - ay * halfH * 0.5), 2, 1);
     }
   }
 
