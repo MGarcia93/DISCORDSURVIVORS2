@@ -57,9 +57,9 @@ chest_cells = {
     'c1.cragmaw-reinforcements': (10, 9, 'crate_stack_01'),
 }
 
-# Painted wagon and crate stack in the ambush map are climbable elevated
-# surfaces. The supplied export left three crate panels absent and the rest
-# flat; add/raise the object footprint to one level so actors can stand on it.
+# Painted props (wagons, crates, barrels, log piles/barricades) are climbable
+# elevated surfaces. The supplied export left some prop panels absent and the
+# rest flat; add/raise their footprints one level above the painted ground.
 level_overrides = {
     'c1-s1-ambush': {
         (10, 13): 2, (10, 14): 2,
@@ -68,6 +68,47 @@ level_overrides = {
         (11, 15): 1,
         (12, 15): 1, (12, 16): 1,
         (13, 16): 1,
+    },
+    'c1-s1-patrol': {
+        (14, 21): 1, (21, 9): 1,
+        (10, 21): 1, (14, 16): 1,
+    },
+    'c1-s1-reinforcements': {
+        (10, 20): 1, (20, 10): 1, (20, 15): 1,
+        (12, 21): 1,
+        (10, 9): 3, (10, 10): 3, (11, 9): 3,
+    },
+    'c1-s2-sentinels': {
+        (20, 13): 1,
+    },
+    'c1-s2-wolves': {
+        (11, 21): 1, (12, 21): 1,
+    },
+    'c1-s2-patrol': {
+        (11, 13): 2, (11, 14): 2, (12, 13): 2,
+        (15, 14): 1, (15, 15): 1, (16, 14): 1,
+        (18, 16): 1, (18, 17): 1, (19, 16): 1,
+        (14, 15): 2, (16, 13): 1,
+        (8, 21): 1, (22, 10): 1,
+        (14, 21): 1, (22, 14): 1,
+    },
+    'c1-s2-guards': {
+        (9, 21): 2, (20, 12): 1, (12, 21): 2,
+    },
+    'c1-s3-interior-guards': {
+        (11, 24): 1,
+    },
+    'c1-s3-sildar-guards': {
+        (9, 21): 1, (12, 21): 1,
+        (21, 9): 2,
+        (16, 18): 1, (16, 19): 1, (17, 18): 1, (17, 19): 1,
+        (19, 11): 2, (19, 12): 2, (20, 11): 2,
+    },
+    'c1-s3-klarg': {
+        (10, 22): 1, (11, 22): 1, (13, 22): 1,
+        (13, 13): 2, (13, 14): 2, (14, 13): 2,
+        (19, 8): 3, (19, 9): 3, (20, 8): 3,
+        (21, 11): 2,
     },
 }
 
