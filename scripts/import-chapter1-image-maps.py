@@ -112,10 +112,14 @@ level_overrides = {
     },
 }
 
-# The painted apple tree on the patrol map overlaps this panel; tree obstacles
-# stay blocked instead of becoming a walkable tree-top tile.
+# The painted central tree on the reinforcements map overlaps these panels;
+# tree obstacles stay blocked instead of becoming walkable tree-top tiles.
 removed_cells = {
-    'c1-s1-patrol': {(10, 11)},
+    'c1-s1-reinforcements': {
+        (12, 13), (13, 13), (14, 13), (15, 13),
+        (13, 12), (14, 12), (15, 12),
+        (12, 14), (12, 15), (13, 15),
+    },
 }
 
 # The supplied unit markers are scale examples. For the patrol encounter their
