@@ -368,6 +368,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     surface: pack ? planSurface(pack.terrain, tile, terrainCells) : undefined,
     walls: pack ? planWalls(pack.terrain, tile, terrainCells, pack.elevationStep) : [],
   }]));
+  const imagePanelCells = imageMap
+    ? terrainCells.filter((tile) => tile.material !== 'void').map((tile) => tile.cell)
+    : [];
   function imageViewport(): { scale: number; offsetX: number; offsetY: number; width: number; height: number } {
     if (!imageMap) return { scale: 1, offsetX: 0, offsetY: 0, width: VIEW_W, height: VIEW_H };
     const scale = Math.min(VIEW_W / imageMap.reference.width, VIEW_H / imageMap.reference.height);
@@ -1902,6 +1905,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
     ctx.clearRect(0, 0, VIEW_W, VIEW_H);
     drawBackdrop();
+    if (imageMap) {
+      const colors = ['#91f4bb', '#ffcf62', '#80d6ff'];
+      for (const cell of imagePanelCells) {
+        const elevation = tileAt(session.snapshot.board, cell)?.elevation ?? 0;
+        const color = colors[Math.min(elevation, colors.length - 1)]!;
+        drawDiamond(cell, `${color}18`, `${color}65`);
+      }
+    }
     const cells = sortedCells();
     const items: { depth: number; order: number; cell?: Cell; unit?: { id: string; cell: Cell; maxStep: number }; prop?: BoardProp }[] = [
       ...cells.map((cell) => ({ depth: cell.x + cell.y, order: 0, cell })),
