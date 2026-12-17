@@ -8,19 +8,26 @@
     "amb-cricket-a"
   ],
   "rows": [
-    "000000000000000",
-    "000000000000000",
-    "000000011111100",
-    "000011222233300",
-    "000011222233310",
-    "000022222233410",
-    "000022252222210",
-    "000022222222010",
-    "022222222222010",
-    "022222222222000",
-    "022222666660000",
-    "000000000000000",
-    "000000000000000"
+    "0000000000000000000000",
+    "0000000000000000100000",
+    "0000000000001111110000",
+    "0000000000001110000000",
+    "0000011000022200000000",
+    "0000110000222000000000",
+    "0000110002222000000000",
+    "0000110002220000002200",
+    "0001100002200000022220",
+    "0001100002200002222220",
+    "0001100002200222222220",
+    "0001100022202222002220",
+    "0001000022222220022220",
+    "0000002222222002222200",
+    "0222222222220022222000",
+    "0222222200002222200000",
+    "0000000000022220000000",
+    "0000000002222000000000",
+    "0000000002220000000000",
+    "0000000000000000000000"
   ],
   "legend": {
     "0": {
@@ -31,86 +38,31 @@
     },
     "1": {
       "material": "stone",
-      "elevation": 3,
-      "blocked": true,
-      "blocksSight": true
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
     },
     "2": {
       "material": "stone",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
-    },
-    "3": {
-      "material": "stone",
-      "elevation": 1,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "4": {
-      "material": "stone",
-      "elevation": 1,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "5": {
-      "material": "stone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "6": {
-      "material": "stone",
-      "elevation": 2,
-      "blocked": true,
-      "blocksSight": true
     }
   },
-  "props": [
-    {
-      "cell": {
-        "x": 7,
-        "y": 6
-      },
-      "sprite": "boulder_medium_01",
-      "layer": "ground"
+  "props": [],
+  "imageMap": {
+    "image": "M09-sildar-chamber.png",
+    "reference": {
+      "width": 280,
+      "height": 140
     },
-    {
-      "cell": {
-        "x": 5,
-        "y": 3
-      },
-      "sprite": "stalagmite_01"
+    "diamond": {
+      "width": 16,
+      "height": 8
     },
-    {
-      "cell": {
-        "x": 12,
-        "y": 2
-      },
-      "sprite": "rock_pillar_01"
-    },
-    {
-      "cell": {
-        "x": 11,
-        "y": 4
-      },
-      "sprite": "bedroll_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 12,
-        "y": 5
-      },
-      "sprite": "sack_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 10,
-        "y": 3
-      },
-      "sprite": "brazier_lit_01"
+    "origin": {
+      "x": 124,
+      "y": -12
     }
-  ]
+  }
 }

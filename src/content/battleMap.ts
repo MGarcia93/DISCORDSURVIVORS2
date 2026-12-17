@@ -9,6 +9,12 @@ export interface MapProp {
   readonly footprint?: readonly Cell[];
 }
 
+export interface ImageMapDefinition {
+  readonly image: string;
+  readonly reference: { readonly width: number; readonly height: number };
+  readonly diamond: { readonly width: number; readonly height: number };
+  readonly origin: { readonly x: number; readonly y: number };
+}
 export interface BattleMap {
   readonly id: string;
   readonly tileset: string;
@@ -18,10 +24,13 @@ export interface BattleMap {
   readonly sightBlockers: readonly Cell[];
   readonly materials: readonly { readonly cell: Cell; readonly material: string }[];
   readonly props: readonly MapProp[];
+  /** Optional painted background and source-space panel projection. */
+  readonly imageMap?: ImageMapDefinition;
 }
 
 const object = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const text = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
+const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 function invalid(path: string): never { throw new Error(`Invalid battle map: ${path}`); }
 function keys(value: Record<string, unknown>, allowed: readonly string[], path: string): void {
   if (Object.keys(value).some((key) => !allowed.includes(key))) invalid(`${path}: unknown field`);
@@ -30,8 +39,29 @@ function keys(value: Record<string, unknown>, allowed: readonly string[], path: 
 /** Decode authored JSON only; maps never own actors, encounter balance or campaign progression. */
 export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): BattleMap {
   if (!object(input)) return invalid('$');
-  keys(input, ['schemaVersion', 'id', 'tileset', 'rows', 'legend', 'ambience', 'props'], '$');
+  keys(input, ['schemaVersion', 'id', 'tileset', 'rows', 'legend', 'ambience', 'props', 'imageMap'], '$');
   if (input.schemaVersion !== 1 || !text(input.id) || !text(input.tileset)) return invalid('header');
+  let imageMap: ImageMapDefinition | undefined;
+  if (Object.hasOwn(input, 'imageMap')) {
+    const value = input.imageMap;
+    if (!object(value)) return invalid('imageMap');
+    keys(value, ['image', 'reference', 'diamond', 'origin'], 'imageMap');
+    const pair = (candidate: unknown, path: string, positive: boolean): { width: number; height: number } => {
+      if (!object(candidate)) return invalid(`${path}`);
+      keys(candidate, ['width', 'height'], path);
+      if (!finite(candidate.width) || !finite(candidate.height) || (positive && (candidate.width <= 0 || candidate.height <= 0))) {
+        return invalid(path);
+      }
+      return { width: candidate.width, height: candidate.height };
+    };
+    const origin = value.origin;
+    if (!object(origin)) return invalid('imageMap.origin');
+    keys(origin, ['x', 'y'], 'imageMap.origin');
+    if (!text(value.image) || !finite(origin.x) || !finite(origin.y)) return invalid('imageMap');
+    const reference = pair(value.reference, 'imageMap.reference', true);
+    const diamond = pair(value.diamond, 'imageMap.diamond', true);
+    imageMap = { image: value.image, reference, diamond, origin: { x: origin.x, y: origin.y } };
+  }
   if (Object.hasOwn(input, 'ambience')) {
     const palette = input.ambience;
     if (!Array.isArray(palette) || palette.length === 0) return invalid('ambience: Expected a non-empty array');
@@ -111,5 +141,9 @@ export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): B
     ...(Object.hasOwn(input, 'ambience')
       ? { ambience: Object.freeze([...(input.ambience as string[])]) } : {}),
     terrain: { width, height: rows.length, tiles },
-    sightBlockers, materials, props };
+    sightBlockers, materials, props,
+    ...(imageMap === undefined ? {} : { imageMap: Object.freeze({
+      image: imageMap.image, reference: Object.freeze({ ...imageMap.reference }),
+      diamond: Object.freeze({ ...imageMap.diamond }), origin: Object.freeze({ ...imageMap.origin }),
+    }) }) };
 }

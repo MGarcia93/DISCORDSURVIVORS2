@@ -14,7 +14,7 @@ export interface StoryChest {
  * Randomising per run would need the chosen spot persisted with the save.
  */
 export const STORY_CHESTS: Readonly<Record<string, StoryChest>> = {
-  'c1.road-ambush': { cell: { x: 5, y: 4 }, range: 4, label: 'wagon' },
-  'c1.goblin-patrol': { cell: { x: 4, y: 5 }, range: 2, label: 'crates' },
-  'c1.cragmaw-reinforcements': { cell: { x: 5, y: 6 }, range: 2, label: 'crates' },
+  'c1.road-ambush': { cell: { x: 6, y: 11 }, range: 4, label: 'wagon' },
+  'c1.goblin-patrol': { cell: { x: 5, y: 14 }, range: 2, label: 'crates' },
+  'c1.cragmaw-reinforcements': { cell: { x: 3, y: 13 }, range: 2, label: 'crates' },
 };

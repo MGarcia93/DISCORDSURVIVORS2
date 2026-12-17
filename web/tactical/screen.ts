@@ -241,6 +241,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     panY = viewport.panY;
   }
   function fitCamera(): number {
+    if (imageMap) return imageProjectionCamera();
     if (pack) return atlasViewport().camera;
     const board = session.snapshot.board;
     const span = (board.width + board.height - 2) / 2;
@@ -306,11 +307,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const theme = BOARD_THEMES[options.theme ?? 'stone'];
   const roadSet = new Set((options.road ?? []).map((cell) => `${cell.x},${cell.y}`));
   const pack = options.appearance?.pack;
+  const imageMap = options.appearance?.imageMap;
+  const imageMapImage = imageMap ? new Image() : null;
   const terrainImage = pack ? new Image() : null;
   const propsImage = pack ? new Image() : null;
   const architectureImage = pack?.architecture && pack.architectureImage &&
     options.props?.some((prop) => prop.atlas === 'architecture') ? new Image() : null;
   let architectureReady = false;
+  let imageMapReady = false;
   let atlasReady = false;
   if (pack && terrainImage && propsImage) {
     root.dataset.environment = pack.id;
@@ -338,8 +342,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     void (errors.length ? Promise.reject() : Promise.all([
       load(terrainImage, pack.terrainImage, pack.terrain.meta.size.w, pack.terrain.meta.size.h),
       load(propsImage, pack.propsImage, pack.props.meta.size.w, pack.props.meta.size.h),
+      ...(imageMap && imageMapImage ? [new Promise<void>((resolve, reject) => {
+        imageMapImage.onload = () => resolve();
+        imageMapImage.onerror = () => reject();
+        imageMapImage.src = imageMap.image;
+      })] : []),
     ])).then(() => {
       if (disposed) return;
+      if (imageMap) imageMapReady = true;
       atlasReady = true;
       root.dataset.atlas = 'ready';
     }).catch(() => {
@@ -358,12 +368,36 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     surface: pack ? planSurface(pack.terrain, tile, terrainCells) : undefined,
     walls: pack ? planWalls(pack.terrain, tile, terrainCells, pack.elevationStep) : [],
   }]));
+  function imageViewport(): { scale: number; offsetX: number; offsetY: number; width: number; height: number } {
+    if (!imageMap) return { scale: 1, offsetX: 0, offsetY: 0, width: VIEW_W, height: VIEW_H };
+    const scale = Math.min(VIEW_W / imageMap.reference.width, VIEW_H / imageMap.reference.height);
+    const width = imageMap.reference.width * scale;
+    const height = imageMap.reference.height * scale;
+    return { scale, offsetX: (VIEW_W - width) / 2, offsetY: (VIEW_H - height) / 2, width, height };
+  }
+  function imageProjectionCamera(): number {
+    return imageMap ? imageViewport().scale * imageMap.diamond.width / TILE_W : CAMERA_COVER;
+  }
+  function imageCellPoint(cell: Cell): { x: number; y: number } {
+    if (!imageMap) return { x: 0, y: 0 };
+    return {
+      x: imageMap.origin.x + (cell.x - cell.y) * (imageMap.diamond.width / 2),
+      y: imageMap.origin.y + (cell.x + cell.y) * (imageMap.diamond.height / 2),
+    };
+  }
+  function unitCamera(): number {
+    return imageMap ? imageViewport().scale / 8 : camera;
+  }
+  function imageDetailScale(): number {
+    return imageMap ? Math.max(0.45, unitCamera() / CAMERA_COVER) : 1;
+  }
   /**
    * Atlas framing never downscales pixel art: at 1:1 the props keep the base detail that makes
    * them read as resting on the floor. An oversized board is panned into place instead of shrunk,
    * so elevated walls and tall sprites stay visible.
    */
   function atlasViewport(): { camera: number; panX: number; panY: number } {
+    if (imageMap) return { camera: imageProjectionCamera(), panX: 0, panY: 0 };
     if (!pack) return { camera: CAMERA_COVER, panX: 0, panY: 0 };
     const board = options.initial.session.snapshot.board;
     const half = TILE_W / 2;
@@ -505,13 +539,34 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function project(cell: Cell): { x: number; y: number } {
+    if (imageMap) {
+      const view = imageViewport();
+      const point = imageCellPoint(cell);
+      return { x: view.offsetX + point.x * view.scale + panX, y: view.offsetY + point.y * view.scale + panY };
+    }
     return projectCell(cell, tileAt(session.snapshot.board, cell)?.elevation ?? 0, isoCamera());
   }
   function diamond(cell: Cell): { x: number; y: number }[] {
+    if (imageMap) {
+      const view = imageViewport();
+      const center = project(cell);
+      const halfW = (imageMap.diamond.width / 2) * view.scale;
+      const halfH = (imageMap.diamond.height / 2) * view.scale;
+      return [
+        { x: center.x, y: center.y - halfH }, { x: center.x + halfW, y: center.y },
+        { x: center.x, y: center.y + halfH }, { x: center.x - halfW, y: center.y },
+      ];
+    }
     return [...cellDiamond(cell, tileAt(session.snapshot.board, cell)?.elevation ?? 0, isoCamera())];
   }
   function pointInDiamond(point: { x: number; y: number }, cell: Cell): boolean {
     const center = project(cell);
+    if (imageMap) {
+      const view = imageViewport();
+      const halfW = (imageMap.diamond.width / 2) * view.scale;
+      const halfH = (imageMap.diamond.height / 2) * view.scale;
+      return Math.abs(point.x - center.x) / halfW + Math.abs(point.y - center.y) / halfH <= 1;
+    }
     return Math.abs(point.x - center.x) / ((TILE_W / 2) * camera)
       + Math.abs(point.y - center.y) / ((TILE_H / 2) * camera) <= 1;
   }
@@ -525,6 +580,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const cells = sortedCells();
     for (let index = cells.length - 1; index >= 0; index--) {
       const cell = cells[index]!;
+      if (imageMap && terrainPlans.get(`${cell.x},${cell.y}`)?.absent) continue;
       if (pointInDiamond(point, cell)) return cell;
     }
     return null;
@@ -1139,7 +1195,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function drawTile(cell: Cell): void {
-    if (pack?.authoredScene) return;
+    if (imageMap || pack?.authoredScene) return;
     const tile = tileAt(session.snapshot.board, cell);
     if (!tile) return;
     if (terrainPlans.get(`${cell.x},${cell.y}`)?.absent) return;
@@ -1243,6 +1299,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   /** Tint the visible side faces of an elevated cell so a highlight never floats over a wall. */
   function tintSides(cell: Cell, fill: string): void {
+    if (imageMap) return;
     const elevation = tileElevation(cell);
     if (elevation <= 0) return;
     const drop = elevation * LEVEL_H * camera;
@@ -1385,9 +1442,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function drawShadow(center: { x: number; y: number }, gait: number): void {
+    const detail = imageDetailScale();
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath();
-    ctx.ellipse(center.x, center.y + 3, 22 + Math.abs(gait) * 2, 9, 0, 0, Math.PI * 2);
+    ctx.ellipse(center.x, center.y + 3 * detail, (22 + Math.abs(gait) * 2) * detail, 9 * detail, 0, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -1449,7 +1507,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
           const rect = frameRect(map, index!);
-          const scale = 0.52 * camera;
+          const scale = 0.52 * unitCamera();
           if (!facing.has(unit.id)) facing.set(unit.id, -1);
           const flip = facing.get(unit.id) ?? -1;
           const anchorX = map.anchorPixels.x * scale;
@@ -1521,7 +1579,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           }
           const index = anim.indices[frameIndex] ?? anim.indices[0] ?? 0;
           const rect = frameRect(map, index!);
-          const scale = 0.52 * camera;
+          const scale = 0.52 * unitCamera();
           if (!facing.has(unit.id)) facing.set(unit.id, 1);
           const flip = facing.get(unit.id) ?? 1;
           const anchorX = map.anchorPixels.x * scale;
@@ -1547,19 +1605,24 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         }
         if (hit) drawHitFlash(center);
         if (active) {
-          ctx.strokeStyle = '#f0c07a'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.ellipse(center.x, center.y + 3, 26, 12, 0, 0, Math.PI * 2); ctx.stroke();
+          const detail = imageDetailScale();
+          ctx.strokeStyle = '#f0c07a'; ctx.lineWidth = Math.max(1.5, 2.5 * detail);
+          ctx.beginPath(); ctx.ellipse(center.x, center.y + 3 * detail, 26 * detail, 12 * detail, 0, 0, Math.PI * 2); ctx.stroke();
         }
       }
       if (actor.status === 'alive') {
-        drawHpBar(center, actor.hp, actor.maxHp, actor.side === 'enemy' ? ENEMY_FIGURE_H + 6 : FIGURE_H + 6);
+        const barOffset = imageMap
+          ? Math.max(26, Math.round(98 * unitCamera()))
+          : actor.side === 'enemy' ? ENEMY_FIGURE_H + 6 : FIGURE_H + 6;
+        drawHpBar(center, actor.hp, actor.maxHp, barOffset);
       } else if (actor.status === 'downed') {
         ctx.fillStyle = '#c9a2a2'; ctx.font = 'bold 11px ui-monospace, monospace'; ctx.textAlign = 'center';
-        ctx.fillText('DOWN', center.x, center.y - 44);
+        ctx.fillText('DOWN', center.x, center.y - (imageMap ? 44 * imageDetailScale() : 44));
       }
   }
 
   function drawProp(prop: BoardProp): void {
+    if (imageMap) return;
     const point = project(prop.cell);
     const spriteName = prop.sprite ?? pack?.propAliases[prop.kind];
     if (pack && spriteName) {
@@ -1612,13 +1675,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function drawHpBar(center: { x: number; y: number }, hp: number, maxHp: number, offset: number): void {
-    const width = 36;
+    const detail = imageDetailScale();
+    const width = 36 * detail;
     const x = center.x - width / 2;
     const y = center.y - offset;
     ctx.fillStyle = 'rgba(10,6,16,0.85)';
-    ctx.fillRect(x - 1, y - 1, width + 2, 6);
+    ctx.fillRect(x - detail, y - detail, width + 2 * detail, 6 * detail);
     ctx.fillStyle = hp * 3 <= maxHp ? '#e06060' : hp * 3 <= maxHp * 2 ? '#e0b060' : '#6fd08a';
-    ctx.fillRect(x, y, width * Math.max(0, hp) / maxHp, 4);
+    ctx.fillRect(x, y, width * Math.max(0, hp) / maxHp, 4 * detail);
   }
 
   function drawVfx(now: number): void {
@@ -1646,7 +1710,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const fromPoint = { x: effect.from.x, y: effect.from.y - 22 };
         const toPoint = { x: effect.to.x, y: effect.to.y - 22 };
         const angle = Math.atan2(toPoint.y - fromPoint.y, toPoint.x - fromPoint.x);
-        const scale = 0.55 * camera;
+        const scale = 0.55 * unitCamera();
         const frameAt = (state: string, t: number) => {
           const anim = map.animations[state];
           if (!anim) return null;
@@ -1787,6 +1851,15 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function drawBackdrop(): void {
+    if (imageMap) {
+      ctx.fillStyle = '#0b0712';
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      if (imageMapReady && imageMapImage?.complete) {
+        const view = imageViewport();
+        ctx.drawImage(imageMapImage, view.offsetX + panX, view.offsetY + panY, view.width, view.height);
+      }
+      return;
+    }
     const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
     sky.addColorStop(0, theme.skyTop);
     sky.addColorStop(1, theme.skyBottom);

@@ -2,24 +2,79 @@
   "schemaVersion": 1,
   "id": "c1.road-ambush",
   "tileset": "forest",
-  "ambience": ["amb-bird-a", "amb-bird-b", "amb-bird-c", "amb-cricket-a", "amb-leaves-a"],
-  "legend": {
-    ".": { "material": "grass", "elevation": 0, "blocked": false, "blocksSight": false },
-    "=": { "material": "road", "elevation": 0, "blocked": false, "blocksSight": false },
-    "T": { "material": "grass", "elevation": 0, "blocked": true, "blocksSight": true, "prop": "tree_big_01" },
-    "R": { "material": "grass", "elevation": 0, "blocked": true, "blocksSight": false, "prop": "rock_medium_01" },
-    "W": { "material": "road", "elevation": 0, "blocked": true, "blocksSight": true, "prop": "wagon_01" }
-  },
+  "ambience": [
+    "amb-bird-a",
+    "amb-bird-b",
+    "amb-bird-c",
+    "amb-cricket-a",
+    "amb-leaves-a"
+  ],
   "rows": [
-    "T...===...T.",
-    "..T.===.....",
-    "....===..T..",
-    ".R..===.....",
-    "....=W=..R..",
-    "..T.===.....",
-    "....===...T.",
-    ".T..===.....",
-    "....===..T..",
-    "T...===....."
-  ]
+    "000000000000",
+    "000000000100",
+    "000000001110",
+    "000000001100",
+    "000000001100",
+    "000000011110",
+    "000000011110",
+    "000000011110",
+    "000000011100",
+    "000000111100",
+    "000000111100",
+    "000000111100",
+    "000000111100",
+    "000001111100",
+    "000001111100",
+    "000001111000",
+    "000011111000",
+    "000011111000",
+    "000111110000",
+    "000111110000",
+    "001111100000",
+    "001111100000",
+    "001111000000",
+    "011111000000",
+    "011100000000",
+    "011000000000",
+    "000000000000"
+  ],
+  "legend": {
+    "0": {
+      "material": "void",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "1": {
+      "material": "grass",
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
+    }
+  },
+  "props": [
+    {
+      "cell": {
+        "x": 6,
+        "y": 11
+      },
+      "sprite": "wagon_01",
+      "layer": "standing"
+    }
+  ],
+  "imageMap": {
+    "image": "M01-road-ambush.png",
+    "reference": {
+      "width": 280,
+      "height": 140
+    },
+    "diamond": {
+      "width": 16,
+      "height": 8
+    },
+    "origin": {
+      "x": 204,
+      "y": -4
+    }
+  }
 }

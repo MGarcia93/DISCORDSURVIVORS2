@@ -8,20 +8,25 @@
     "amb-bird-c"
   ],
   "rows": [
-    "0000000000000000",
-    "0000000000000000",
-    "0001222343000000",
-    "0004222353000000",
-    "0033223355300000",
-    "0043366633333000",
-    "0033366677663300",
-    "0000333388663300",
-    "0000053333663300",
-    "0000003333333000",
-    "0000000333333000",
-    "0000000000330000",
-    "0000000000000000",
-    "0000000000000000"
+    "0000000000000000000000000000000",
+    "0000000000001102200000000000000",
+    "0000000000111102200000000000000",
+    "0000000000111102200000000000000",
+    "0000000000110002001111100000000",
+    "0000000001110000011111110000000",
+    "0000000001110000111111111000000",
+    "0200000001110000111000111000000",
+    "0220000001110001110000011111110",
+    "0220000011100111100000011111110",
+    "0220000011101111000000011100000",
+    "0000011111111110000000111100000",
+    "0000011111111000111111111000000",
+    "0000000100000111111111110000000",
+    "0000000000001111111110000000000",
+    "0000000000111100000000000000000",
+    "0000000001111000000000000000000",
+    "0000000001110000000000000000000",
+    "0000000000000000000000000000000"
   ],
   "legend": {
     "0": {
@@ -32,153 +37,31 @@
     },
     "1": {
       "material": "grass",
-      "elevation": 1,
-      "blocked": true,
-      "blocksSight": true
+      "elevation": 0,
+      "blocked": false,
+      "blocksSight": false
     },
     "2": {
       "material": "grass",
       "elevation": 1,
       "blocked": false,
       "blocksSight": false
-    },
-    "3": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "4": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "5": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "6": {
-      "material": "dirt",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "7": {
-      "material": "dirt",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "8": {
-      "material": "dirt",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false
     }
   },
-  "props": [
-    {
-      "cell": {
-        "x": 3,
-        "y": 2
-      },
-      "sprite": "tree_big_01"
+  "props": [],
+  "imageMap": {
+    "image": "M05-root-clearing.png",
+    "reference": {
+      "width": 280,
+      "height": 140
     },
-    {
-      "cell": {
-        "x": 2,
-        "y": 5
-      },
-      "sprite": "tree_big_02"
+    "diamond": {
+      "width": 16,
+      "height": 8
     },
-    {
-      "cell": {
-        "x": 8,
-        "y": 2
-      },
-      "sprite": "tree_big_01"
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 3
-      },
-      "sprite": "stump_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 4
-      },
-      "sprite": "log_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 6
-      },
-      "sprite": "dead_tree_01"
-    },
-    {
-      "cell": {
-        "x": 9,
-        "y": 6
-      },
-      "sprite": "rock_cluster_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 7
-      },
-      "sprite": "log_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 3,
-        "y": 3
-      },
-      "sprite": "rock_medium_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 5,
-        "y": 8
-      },
-      "sprite": "stump_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 7
-      },
-      "sprite": "root_patch_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 7,
-        "y": 4
-      },
-      "sprite": "root_patch_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 5,
-        "y": 7
-      },
-      "sprite": "root_patch_01",
-      "layer": "ground"
+    "origin": {
+      "x": 92,
+      "y": -20
     }
-  ]
+  }
 }

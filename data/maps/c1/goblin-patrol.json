@@ -10,20 +10,28 @@
     "amb-bird-a"
   ],
   "rows": [
-    "000000000000000",
-    "000000000000100",
-    "000000012334400",
-    "000010043335540",
-    "000040443555510",
-    "000414444555400",
-    "001445565554000",
-    "000455555410000",
-    "014555544000000",
-    "045555410000000",
-    "045554000000000",
-    "007710000000000",
-    "000000000000000",
-    "000000000000000"
+    "000000000000000000",
+    "000000011000000200",
+    "000000010000002220",
+    "000000110000222200",
+    "000000110002222200",
+    "000001100022222200",
+    "000001100022022200",
+    "000011000222022200",
+    "000011000022022200",
+    "000002000022022200",
+    "000022200022222000",
+    "000022200022222000",
+    "000002200002220000",
+    "000002200022220000",
+    "000002220222200000",
+    "000002222222000000",
+    "000002222200000000",
+    "000022222000000000",
+    "002222222000000000",
+    "022220222000000000",
+    "002000022000000000",
+    "000000000000000000"
   ],
   "legend": {
     "0": {
@@ -34,142 +42,40 @@
     },
     "1": {
       "material": "grass",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
     },
     "2": {
       "material": "grass",
-      "elevation": 1,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "3": {
-      "material": "grass",
-      "elevation": 1,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "4": {
-      "material": "grass",
       "elevation": 0,
       "blocked": false,
-      "blocksSight": false
-    },
-    "5": {
-      "material": "road",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "6": {
-      "material": "road",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "7": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": true,
       "blocksSight": false
     }
   },
   "props": [
     {
       "cell": {
-        "x": 7,
-        "y": 6
-      },
-      "sprite": "rock_medium_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 1,
-        "y": 8
-      },
-      "sprite": "tree_big_01"
-    },
-    {
-      "cell": {
-        "x": 2,
-        "y": 6
-      },
-      "sprite": "tree_big_02"
-    },
-    {
-      "cell": {
-        "x": 4,
-        "y": 3
-      },
-      "sprite": "tree_big_01"
-    },
-    {
-      "cell": {
-        "x": 7,
-        "y": 2
-      },
-      "sprite": "tree_small_02"
-    },
-    {
-      "cell": {
-        "x": 12,
-        "y": 1
-      },
-      "sprite": "tree_big_02"
-    },
-    {
-      "cell": {
-        "x": 13,
-        "y": 4
-      },
-      "sprite": "tree_small_01"
-    },
-    {
-      "cell": {
-        "x": 10,
-        "y": 7
-      },
-      "sprite": "tree_big_01"
-    },
-    {
-      "cell": {
-        "x": 7,
-        "y": 9
-      },
-      "sprite": "tree_big_02"
-    },
-    {
-      "cell": {
-        "x": 4,
-        "y": 11
-      },
-      "sprite": "tree_small_01"
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 2
-      },
-      "sprite": "rock_medium_02",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 2,
-        "y": 11
-      },
-      "sprite": "log_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 4,
-        "y": 5
+        "x": 5,
+        "y": 14
       },
       "sprite": "crate_stack_01",
-      "layer": "ground"
+      "layer": "standing"
     }
-  ]
+  ],
+  "imageMap": {
+    "image": "M02-goblin-patrol.png",
+    "reference": {
+      "width": 280,
+      "height": 140
+    },
+    "diamond": {
+      "width": 16,
+      "height": 8
+    },
+    "origin": {
+      "x": 156,
+      "y": -12
+    }
+  }
 }

@@ -55,9 +55,18 @@ export interface TilesetPack {
   /** Source artwork already contains its floors and walls; do not paint a second board over it. */
   readonly authoredScene?: boolean;
 }
+export interface ImageMapView {
+  /** Resolved bitmap URL for the scene background. */
+  readonly image: string;
+  readonly reference: { readonly width: number; readonly height: number };
+  readonly diamond: { readonly width: number; readonly height: number };
+  readonly origin: { readonly x: number; readonly y: number };
+}
 export interface BoardAppearance {
   readonly pack: TilesetPack;
   readonly materials?: readonly { readonly cell: Cell; readonly material: string; readonly frame?: string }[];
+  /** Optional painted-location background with source-space panel coordinates. */
+  readonly imageMap?: ImageMapView;
 }
 
 /** Resolve only the requested channel; unknown architecture never becomes ordinary scenery. */

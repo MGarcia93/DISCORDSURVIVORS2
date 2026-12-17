@@ -23,6 +23,7 @@ import { DEFAULT_TACTICAL_AI_PROFILE } from '../../src/combat/planEnemyTurn.js';
 import { atlasPack, withArchitecture } from '../tactical/environments.js';
 import { withCragmawRock } from '../tactical/cragmawArt.js';
 import { withCampaignArt } from '../tactical/campaignArt.js';
+import { chapter1ImageUrl } from '../tactical/chapter1ImageMaps.js';
 import { catalogIds } from '../audio/catalog.js';
 import { audioCatalog } from '../audio/catalogData.js';
 import { resolveAtlasProp } from '../tactical/tileset.js';
@@ -75,5 +76,7 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
     profile: { ...DEFAULT_TACTICAL_AI_PROFILE, slack: 2 }, ...(pack.theme === undefined ? {} : { theme: pack.theme }),
     props: map.props.map((prop) => ({ ...prop, kind: 'decoration' as const })),
     ...(map.ambience === undefined ? {} : { ambience: map.ambience }),
-    appearance: { pack, materials: map.materials } }];
+    appearance: { pack, materials: map.materials,
+      ...(map.imageMap === undefined ? {} : { imageMap: { ...map.imageMap,
+        image: chapter1ImageUrl(map.imageMap.image) } }) } }];
 }));

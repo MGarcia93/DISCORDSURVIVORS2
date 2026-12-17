@@ -8,21 +8,33 @@
     "amb-drip-c"
   ],
   "rows": [
-    "000000000000000",
-    "000000000000000",
-    "000011120000000",
-    "000344110002100",
-    "000544410001100",
-    "000344461781100",
-    "002119A66871100",
-    "001111186771200",
-    "001211166610000",
-    "000000166661000",
-    "000000116666100",
-    "000000211661000",
-    "000000000110000",
-    "000000000000000",
-    "000000000000000"
+    "00000000000000000000",
+    "00001110000000000000",
+    "00111111000000000000",
+    "00111110000000000000",
+    "01111110000000000000",
+    "01111100001000000000",
+    "01011002222020000000",
+    "00011022222222000000",
+    "00002212002222000000",
+    "00022211102222000000",
+    "00022211100222000000",
+    "00022211000022200000",
+    "00022200000022220000",
+    "00022000000022222000",
+    "00022200000022222220",
+    "00002222222222222200",
+    "00002222222222222200",
+    "00000222000222222200",
+    "00000000002222222000",
+    "00000000002222220000",
+    "00000000002222200000",
+    "00000000222222000000",
+    "00000000222200000000",
+    "00000000222000000000",
+    "00000002222000000000",
+    "00000000200000000000",
+    "00000000000000000000"
   ],
   "legend": {
     "0": {
@@ -33,61 +45,13 @@
     },
     "1": {
       "material": "grass",
-      "elevation": 0,
+      "elevation": 1,
       "blocked": false,
       "blocksSight": false
     },
     "2": {
       "material": "grass",
       "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "3": {
-      "material": "dirt",
-      "elevation": 1,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "4": {
-      "material": "road",
-      "elevation": 1,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "5": {
-      "material": "dirt",
-      "elevation": 1,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "6": {
-      "material": "road",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "7": {
-      "material": "dirt",
-      "elevation": 2,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "8": {
-      "material": "dirt",
-      "elevation": 2,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "9": {
-      "material": "grass",
-      "elevation": 1,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "A": {
-      "material": "grass",
-      "elevation": 1,
       "blocked": false,
       "blocksSight": false
     }
@@ -95,85 +59,26 @@
   "props": [
     {
       "cell": {
-        "x": 7,
-        "y": 7
-      },
-      "sprite": "rock_medium_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 9,
-        "y": 6
-      },
-      "sprite": "rock_cluster_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 10,
-        "y": 5
-      },
-      "sprite": "rock_medium_02",
-      "layer": "ground"
-    },
-    {
-      "cell": {
         "x": 3,
-        "y": 4
-      },
-      "sprite": "rock_medium_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 2,
-        "y": 6
-      },
-      "sprite": "tree_big_01"
-    },
-    {
-      "cell": {
-        "x": 3,
-        "y": 8
-      },
-      "sprite": "tree_big_02"
-    },
-    {
-      "cell": {
-        "x": 6,
-        "y": 11
-      },
-      "sprite": "tree_small_01"
-    },
-    {
-      "cell": {
-        "x": 12,
-        "y": 7
-      },
-      "sprite": "tree_big_01"
-    },
-    {
-      "cell": {
-        "x": 11,
-        "y": 3
-      },
-      "sprite": "tree_big_02"
-    },
-    {
-      "cell": {
-        "x": 7,
-        "y": 2
-      },
-      "sprite": "tree_small_02"
-    },
-    {
-      "cell": {
-        "x": 5,
-        "y": 6
+        "y": 13
       },
       "sprite": "crate_stack_01",
-      "layer": "ground"
+      "layer": "standing"
     }
-  ]
+  ],
+  "imageMap": {
+    "image": "M03-cragmaw-reinforcements.png",
+    "reference": {
+      "width": 280,
+      "height": 140
+    },
+    "diamond": {
+      "width": 16,
+      "height": 8
+    },
+    "origin": {
+      "x": 180,
+      "y": -8
+    }
+  }
 }

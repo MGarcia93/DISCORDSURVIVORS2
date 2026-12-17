@@ -8,23 +8,33 @@
     "amb-drip-c"
   ],
   "rows": [
-    "00000000000000000",
-    "00000000000000000",
-    "00000000111111100",
-    "00000000022222300",
-    "00000044422222210",
-    "00000544422222210",
-    "00000544666666610",
-    "00000544666666610",
-    "00004547444448610",
-    "00004444444444000",
-    "00004444444555000",
-    "00444444444555000",
-    "00444444444000000",
-    "00444440000000000",
-    "00444440000000000",
-    "00000000000000000",
-    "00000000000000000"
+    "000000000000000",
+    "000000001100000",
+    "000001111100000",
+    "000111100000000",
+    "000110100000000",
+    "000000200000000",
+    "000000222220000",
+    "000022222200000",
+    "002220020000330",
+    "022200033333330",
+    "000000333333330",
+    "000033333303330",
+    "000333303333330",
+    "000333033333000",
+    "003330333300000",
+    "003330333000000",
+    "003303330000000",
+    "033303330000000",
+    "003303300000000",
+    "000003300000000",
+    "000033300000000",
+    "000033300000000",
+    "000033300000000",
+    "000033300000000",
+    "000033300000000",
+    "000033000000000",
+    "000000000000000"
   ],
   "legend": {
     "0": {
@@ -35,97 +45,37 @@
     },
     "1": {
       "material": "stone",
-      "elevation": 4,
-      "blocked": true,
-      "blocksSight": true
+      "elevation": 2,
+      "blocked": false,
+      "blocksSight": false
     },
     "2": {
       "material": "stone",
-      "elevation": 2,
+      "elevation": 1,
       "blocked": false,
       "blocksSight": false
     },
     "3": {
       "material": "stone",
-      "elevation": 2,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "4": {
-      "material": "stone",
       "elevation": 0,
       "blocked": false,
-      "blocksSight": false
-    },
-    "5": {
-      "material": "stone",
-      "elevation": 3,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "6": {
-      "material": "stone",
-      "elevation": 1,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "7": {
-      "material": "stone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "8": {
-      "material": "stone",
-      "elevation": 1,
-      "blocked": true,
       "blocksSight": false
     }
   },
-  "props": [
-    {
-      "cell": {
-        "x": 7,
-        "y": 8
-      },
-      "sprite": "crate_stack_01"
+  "props": [],
+  "imageMap": {
+    "image": "M10-klarg-chamber.png",
+    "reference": {
+      "width": 280,
+      "height": 140
     },
-    {
-      "cell": {
-        "x": 13,
-        "y": 8
-      },
-      "sprite": "barrel_01",
-      "layer": "ground"
+    "diamond": {
+      "width": 16,
+      "height": 8
     },
-    {
-      "cell": {
-        "x": 14,
-        "y": 3
-      },
-      "sprite": "goblin_banner_01"
-    },
-    {
-      "cell": {
-        "x": 5,
-        "y": 6
-      },
-      "sprite": "stalagmite_01"
-    },
-    {
-      "cell": {
-        "x": 14,
-        "y": 2
-      },
-      "sprite": "boulder_large_01"
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 5
-      },
-      "sprite": "campfire_01",
-      "layer": "ground"
+    "origin": {
+      "x": 188,
+      "y": 4
     }
-  ]
+  }
 }
