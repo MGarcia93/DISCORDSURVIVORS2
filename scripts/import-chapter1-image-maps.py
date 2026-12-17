@@ -112,6 +112,12 @@ level_overrides = {
     },
 }
 
+# The painted apple tree on the patrol map overlaps this panel; tree obstacles
+# stay blocked instead of becoming a walkable tree-top tile.
+removed_cells = {
+    'c1-s1-patrol': {(10, 11)},
+}
+
 # The supplied unit markers are scale examples. For the patrol encounter their
 # full separation leaves Negro no opening move-and-attack; start both groups one
 # short step inward along the painted path, preserving the documented tactic.
@@ -169,6 +175,8 @@ for index, ((encounter_id, map_id, map_file, tileset, material), definition) in 
         cells_by_xy[key] = {'x': cell['x'], 'y': cell['y'], 'z': cell['z']}
     for (raw_x, raw_y), elevation in level_overrides.get(encounter_id, {}).items():
         cells_by_xy[(raw_x, raw_y)] = {'x': raw_x, 'y': raw_y, 'z': elevation}
+    for raw_x, raw_y in removed_cells.get(encounter_id, set()):
+        cells_by_xy.pop((raw_x, raw_y), None)
     cells = list(cells_by_xy.values())
     for cell in cells:
         cell['px'] = 1120 + 64 * (cell['x'] - cell['y'])
