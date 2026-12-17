@@ -26,6 +26,8 @@ export interface BattleMap {
   readonly sightBlockers: readonly Cell[];
   readonly materials: readonly { readonly cell: Cell; readonly material: string }[];
   readonly props: readonly MapProp[];
+  /** Optional map-wide movement step cap; legacy maps omit it. */
+  readonly maxStep?: number;
   /** Optional painted background and source-space panel projection. */
   readonly imageMap?: ImageMapDefinition;
 }
@@ -41,8 +43,10 @@ function keys(value: Record<string, unknown>, allowed: readonly string[], path: 
 /** Decode authored JSON only; maps never own actors, encounter balance or campaign progression. */
 export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): BattleMap {
   if (!object(input)) return invalid('$');
-  keys(input, ['schemaVersion', 'id', 'tileset', 'rows', 'legend', 'ambience', 'props', 'imageMap'], '$');
+  keys(input, ['schemaVersion', 'id', 'tileset', 'rows', 'legend', 'ambience', 'props', 'imageMap', 'maxStep'], '$');
   if (input.schemaVersion !== 1 || !text(input.id) || !text(input.tileset)) return invalid('header');
+  const maxStep = input.maxStep;
+  if (maxStep !== undefined && (!Number.isSafeInteger(maxStep) || (maxStep as number) < 0)) return invalid('maxStep');
   let imageMap: ImageMapDefinition | undefined;
   if (Object.hasOwn(input, 'imageMap')) {
     const value = input.imageMap;
@@ -147,6 +151,7 @@ export function loadBattleMap(input: unknown, audioIds?: ReadonlySet<string>): B
       ? { ambience: Object.freeze([...(input.ambience as string[])]) } : {}),
     terrain: { width, height: rows.length, tiles },
     sightBlockers, materials, props,
+    ...(maxStep === undefined ? {} : { maxStep: maxStep as number }),
     ...(imageMap === undefined ? {} : { imageMap: Object.freeze({
       image: imageMap.image, reference: Object.freeze({ ...imageMap.reference }),
       diamond: Object.freeze({ ...imageMap.diamond }), origin: Object.freeze({ ...imageMap.origin }),

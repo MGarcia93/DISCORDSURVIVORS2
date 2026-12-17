@@ -7,23 +7,20 @@
     "amb-cricket-a"
   ],
   "rows": [
-    "000000000000000",
-    "000000000000000",
-    "000111111110000",
-    "001222344541000",
-    "001232244441600",
-    "001444444441600",
-    "001444444441600",
-    "001444444440000",
-    "000444444440000",
-    "000000444440000",
-    "000000444444400",
-    "000000444444400",
-    "000000004444400",
-    "000000004444400",
-    "000000004444400",
-    "000000004444400",
-    "000000000000000"
+    "00000000000000",
+    "00000001100000",
+    "00000011111000",
+    "00000111111000",
+    "00001111110000",
+    "00011111110000",
+    "00111111110000",
+    "01111111110000",
+    "01111111110000",
+    "01111111111000",
+    "01111100011100",
+    "00000000001110",
+    "00000000000110",
+    "00000000000000"
   ],
   "legend": {
     "0": {
@@ -34,140 +31,27 @@
     },
     "1": {
       "material": "flagstone",
-      "elevation": 3,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "2": {
-      "material": "wood",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
-    },
-    "3": {
-      "material": "wood",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "4": {
-      "material": "flagstone",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "5": {
-      "material": "flagstone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "6": {
-      "material": "flagstone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
     }
   },
-  "props": [
-    {
-      "cell": {
-        "x": 4,
-        "y": 4
-      },
-      "sprite": "table_01"
+  "props": [],
+  "maxStep": 1,
+  "imageMap": {
+    "image": "M21-office-antechamber.png",
+    "reference": {
+      "width": 280,
+      "height": 160
     },
-    {
-      "cell": {
-        "x": 9,
-        "y": 3
-      },
-      "sprite": "bookshelf_01"
+    "diamond": {
+      "width": 16,
+      "height": 8
     },
-    {
-      "cell": {
-        "x": 7,
-        "y": 7
-      },
-      "sprite": "torn_rug_01",
-      "layer": "ground"
+    "origin": {
+      "x": 140,
+      "y": 44
     },
-    {
-      "cell": {
-        "x": 6,
-        "y": 3
-      },
-      "sprite": "lectern_01"
-    },
-    {
-      "cell": {
-        "x": 8,
-        "y": 6
-      },
-      "sprite": "dungeon_arch_wall",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -3,
-          "y": 0
-        },
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 6,
-        "y": 2
-      },
-      "sprite": "dungeon_wall_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 12,
-        "y": 6
-      },
-      "sprite": "dungeon_wall_y",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": 0,
-          "y": -2
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    }
-  ]
+    "heightStep": 4
+  }
 }

@@ -7,23 +7,30 @@
     "amb-cricket-a"
   ],
   "rows": [
-    "00000000000000",
-    "00000000000000",
-    "00111222000000",
-    "00344444443000",
-    "00344444143000",
-    "00344444443000",
-    "00344444443200",
-    "00344444444200",
-    "00344444444200",
-    "00000044444000",
-    "00000043444440",
-    "00000043444440",
-    "00000043444440",
-    "00000003444440",
-    "00000003444440",
-    "00000000444440",
-    "00000000000000"
+    "00000000",
+    "00001110",
+    "01111110",
+    "01111110",
+    "01111110",
+    "01111110",
+    "00111000",
+    "00111000",
+    "00111000",
+    "00111000",
+    "00111000",
+    "00111000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00011000",
+    "00000000"
   ],
   "legend": {
     "0": {
@@ -35,112 +42,26 @@
     "1": {
       "material": "flagstone",
       "elevation": 0,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "2": {
-      "material": "flagstone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "3": {
-      "material": "flagstone",
-      "elevation": 3,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "4": {
-      "material": "flagstone",
-      "elevation": 0,
       "blocked": false,
       "blocksSight": false
     }
   },
-  "props": [
-    {
-      "cell": {
-        "x": 8,
-        "y": 4
-      },
-      "sprite": "weapon_rack_01"
+  "props": [],
+  "maxStep": 1,
+  "imageMap": {
+    "image": "M17-hideout-passage.png",
+    "reference": {
+      "width": 280,
+      "height": 160
     },
-    {
-      "cell": {
-        "x": 4,
-        "y": 3
-      },
-      "sprite": "wall_torch_01"
+    "diamond": {
+      "width": 16,
+      "height": 8
     },
-    {
-      "cell": {
-        "x": 7,
-        "y": 2
-      },
-      "sprite": "dungeon_wall_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
+    "origin": {
+      "x": 196,
+      "y": 32
     },
-    {
-      "cell": {
-        "x": 11,
-        "y": 8
-      },
-      "sprite": "dungeon_wall_y",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": 0,
-          "y": -2
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 5,
-        "y": 2
-      },
-      "sprite": "dungeon_arch_wall",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -3,
-          "y": 0
-        },
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    }
-  ]
+    "heightStep": 4
+  }
 }

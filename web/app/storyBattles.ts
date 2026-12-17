@@ -23,7 +23,7 @@ import { DEFAULT_TACTICAL_AI_PROFILE } from '../../src/combat/planEnemyTurn.js';
 import { atlasPack, withArchitecture } from '../tactical/environments.js';
 import { withCragmawRock } from '../tactical/cragmawArt.js';
 import { withCampaignArt } from '../tactical/campaignArt.js';
-import { chapter1ImageUrl } from '../tactical/chapter1ImageMaps.js';
+import { storyImageUrl } from '../tactical/chapter1ImageMaps.js';
 import { catalogIds } from '../audio/catalog.js';
 import { audioCatalog } from '../audio/catalogData.js';
 import { resolveAtlasProp } from '../tactical/tileset.js';
@@ -63,6 +63,7 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
     : encounter.id === 'c3-s1-alert' ? 'puesto-cragmaw-alarm' : null;
   return [encounter.id, { setup: {
     terrain: map.terrain,
+    ...(map.maxStep === undefined ? {} : { maxStep: map.maxStep }),
     sightBlockers: map.sightBlockers,
     ...(alarmEvent === null ? {} : { deadline: { afterTurns: 3, onExpire: { event: alarmEvent } } }),
     potions: [{ id: 'potion', healing: POTION_HEALING, target: 'self', range: 0, maxElevationDelta: 0 }],
@@ -78,5 +79,5 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
     ...(map.ambience === undefined ? {} : { ambience: map.ambience }),
     appearance: { pack, materials: map.materials,
       ...(map.imageMap === undefined ? {} : { imageMap: { ...map.imageMap,
-        image: chapter1ImageUrl(map.imageMap.image) } }) } }];
+        image: storyImageUrl(map.imageMap.image) } }) } }];
 }));

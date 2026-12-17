@@ -24,6 +24,8 @@ export interface TacticalDeadlineSetup {
 }
 export interface TacticalBattleSetup {
   readonly terrain: Omit<TacticalBoard, 'units'>;
+  /** Optional map-level movement step cap, applied on top of each actor's maxStep. */
+  readonly maxStep?: number;
   readonly sightBlockers?: readonly Cell[];
   readonly potions?: readonly PotionDefinition[];
   readonly inventory?: readonly { readonly potionId: string; readonly quantity: number }[];
@@ -127,7 +129,9 @@ export function prepareTacticalCampaignBattle(
   const board = createBoard({ ...setup.terrain, units: combatants.map((entry) => {
     const definition = encounter.combatants.find((candidate) => candidate.id === entry.id)!;
     const actor = content.actors.find((candidate) => candidate.id === entry.actorId)!;
-    return { id: entry.id, cell: definition.cell ?? { x: 0, y: 0 }, maxStep: actor.movement?.maxStep ?? 0 };
+    const actorStep = actor.movement?.maxStep ?? 0;
+    const maxStep = setup.maxStep === undefined ? actorStep : Math.min(actorStep, setup.maxStep);
+    return { id: entry.id, cell: definition.cell ?? { x: 0, y: 0 }, maxStep };
   }) });
   if (!board.ok) return { ok: false, error: { code: 'invalid-roster', path: `board.${board.error.path}`, message: board.error.message } };
   const allowances = Object.fromEntries(combatants.map((entry) => {
