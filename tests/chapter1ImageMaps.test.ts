@@ -60,18 +60,30 @@ test('every real chapter-one battle starts on legal unique panels and every enem
   }
 });
 
-test('M03 blocks painted foliage, stone walls and the barrel while keeping the crate chest panel', () => {
+test('M03 blocks painted foliage and the barrel while keeping climb steps and the crate chest', () => {
   const source = JSON.parse(readFileSync('data/maps/c1/cragmaw-reinforcements.json', 'utf8'));
   const map = loadBattleMap(source);
   const tileAt = (x: number, y: number) => map.terrain.tiles.find((tile) => tile.cell.x === x && tile.cell.y === y)!;
   const paintedObstacles = [
     [5, 4], [6, 4], [5, 5], [6, 5], [3, 5], [4, 5], [3, 6], [3, 7], [4, 7], [4, 8],
-    [6, 2], [9, 4], [9, 5], [2, 6], [11, 7],
+    [11, 7],
   ] as const;
   for (const [x, y] of paintedObstacles) expect(tileAt(x, y).blocked, `${x},${y}`).toBe(true);
   for (const [x, y] of [[2, 2], [3, 2], [2, 3], [3, 3]] as const) {
     expect(tileAt(x, y).blocked, `${x},${y}`).toBe(false);
     expect(tileAt(x, y).elevation, `${x},${y}`).toBe(2);
+  }
+  // Stone step panels bridge height changes; blocking them would cut the climb route.
+  for (const [x, y, elevation] of [[6, 2, 1], [9, 4, 0], [9, 5, 0], [2, 6, 0]] as const) {
+    expect(tileAt(x, y).blocked, `${x},${y}`).toBe(false);
+    expect(tileAt(x, y).elevation, `${x},${y}`).toBe(elevation);
+  }
+  const climb = [[8, 5], [8, 4], [8, 3], [8, 2], [7, 2], [6, 2], [5, 2]] as const;
+  for (let index = 1; index < climb.length; index++) {
+    const from = tileAt(...climb[index - 1]!);
+    const to = tileAt(...climb[index]!);
+    expect(to.blocked, `${climb[index]!.join(',')}`).toBe(false);
+    expect(Math.abs(to.elevation - from.elevation), `${climb[index]!.join(',')}`).toBeLessThanOrEqual(map.maxStep ?? 1);
   }
   expect(tileAt(1, 1).blocked).toBe(false);
   expect(map.props[0]).toMatchObject({ cell: { x: 1, y: 1 }, sprite: 'crate_stack_01' });

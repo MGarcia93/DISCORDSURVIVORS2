@@ -33,7 +33,6 @@ import { sceneryOpacity } from './sceneryOcclusion.js';
 import type { AtlasFrame, BoardAppearance, TerrainCell } from './tileset.js';
 import { projectCell, cellDiamond, drawAtlasFrame, paintTerrainCell } from './boardPainter.js';
 import type { IsoCamera } from './boardPainter.js';
-import { imagePanelLattice, type ImagePanelCell } from './imagePanelGrid.js';
 
 type Snapshot = TacticalSession['snapshot'];
 type Mode = 'idle' | 'move' | 'target' | 'over' | 'busy';
@@ -372,11 +371,6 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const imagePanelCells = imageMap
     ? terrainCells.filter((tile) => tile.material !== 'void').map((tile) => tile.cell)
     : [];
-  let imageLattice: readonly ImagePanelCell[] | undefined;
-  function fullImagePanels(): readonly ImagePanelCell[] {
-    if (!imageMap || !imageMapReady || !imageMapImage?.complete || !imageMapImage.naturalWidth) return [];
-    return imageLattice ??= imagePanelLattice(imageMap, terrainCells, imageMapImage);
-  }
   function imageViewport(): { scale: number; offsetX: number; offsetY: number; width: number; height: number } {
     if (!imageMap) return { scale: 1, offsetX: 0, offsetY: 0, width: VIEW_W, height: VIEW_H };
     // On desktop keep the painted board clear of the fixed Party/Log panel so every
@@ -1204,62 +1198,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
   }
 
-  /** Subtle tile shading and seams shared by the whole painted lattice. */
-  function drawPanelShade(target: CanvasRenderingContext2D, center: { x: number; y: number },
-    halfW: number, halfH: number, hash: number): void {
-    const top = { x: center.x, y: center.y - halfH };
-    const right = { x: center.x + halfW, y: center.y };
-    const bottom = { x: center.x, y: center.y + halfH };
-    const left = { x: center.x - halfW, y: center.y };
-    const even = hash % 2 === 0;
-    target.beginPath();
-    target.moveTo(top.x, top.y); target.lineTo(right.x, right.y);
-    target.lineTo(bottom.x, bottom.y); target.lineTo(left.x, left.y);
-    target.closePath();
-    const shade = target.createLinearGradient(top.x, top.y, bottom.x, bottom.y);
-    shade.addColorStop(0, even ? 'rgba(255,250,232,0.11)' : 'rgba(255,250,232,0.07)');
-    shade.addColorStop(0.45, 'rgba(255,255,255,0.015)');
-    shade.addColorStop(1, even ? 'rgba(0,0,0,0.10)' : 'rgba(0,0,0,0.14)');
-    target.fillStyle = shade;
-    target.fill();
-    target.lineWidth = 1.25;
-    target.strokeStyle = 'rgba(8,12,8,0.34)';
-    target.stroke();
-    target.strokeStyle = 'rgba(255,246,222,0.12)';
-    target.beginPath();
-    target.moveTo(left.x, left.y); target.lineTo(top.x, top.y); target.lineTo(right.x, right.y);
-    target.stroke();
-  }
-
-  let imageGridLayer: { key: string; canvas: HTMLCanvasElement } | undefined;
-  /** Every image lattice panel reads as tiled; walkable panels add terrain texture and elevation. */
+  /** Painted maps blend subtle terrain tile texture and pillowed shading without hard frames. */
   function drawImagePanels(): void {
     if (!imageMap) return;
-    const panels = fullImagePanels();
-    if (!panels.length) return;
-    const view = imageViewport();
-    const key = `${imageMap.image}:${VIEW_W}x${VIEW_H}@${dpr}:${view.scale}:${view.offsetX}:${view.offsetY}:${panX}:${panY}`;
-    if (imageGridLayer?.key !== key) {
-      const layer = document.createElement('canvas');
-      layer.width = VIEW_W * dpr;
-      layer.height = VIEW_H * dpr;
-      const layerCtx = layer.getContext('2d');
-      if (!layerCtx) return;
-      layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      layerCtx.beginPath();
-      layerCtx.rect(view.offsetX + panX, view.offsetY + panY, view.width, view.height);
-      layerCtx.clip();
-      const halfW = (imageMap.diamond.width / 2) * view.scale;
-      const halfH = (imageMap.diamond.height / 2) * view.scale;
-      for (const panel of panels) {
-        const point = imageCellPoint(panel.cell, panel.elevation);
-        drawPanelShade(layerCtx, { x: view.offsetX + point.x * view.scale + panX,
-          y: view.offsetY + point.y * view.scale + panY }, halfW, halfH,
-          tileHash(panel.cell.x, panel.cell.y));
-      }
-      imageGridLayer = { key, canvas: layer };
-    }
-    ctx.drawImage(imageGridLayer.canvas, 0, 0, VIEW_W, VIEW_H);
     const cells = [...imagePanelCells]
       .sort((a, b) => (a.x + a.y) - (b.x + b.y) || tileElevation(a) - tileElevation(b));
     if (pack && terrainImage?.complete) {
@@ -1273,6 +1214,29 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         if (frame) drawAtlasFrame(ctx, terrainImage, frame, project(cell), scale);
       }
       ctx.restore();
+    }
+    for (const cell of cells) {
+      const [top, right, bottom, left] = diamond(cell) as [{ x: number; y: number }, { x: number; y: number },
+        { x: number; y: number }, { x: number; y: number }];
+      const hash = tileHash(cell.x, cell.y);
+      const even = hash % 2 === 0;
+      ctx.beginPath();
+      ctx.moveTo(top.x, top.y); ctx.lineTo(right.x, right.y);
+      ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(left.x, left.y);
+      ctx.closePath();
+      const shade = ctx.createLinearGradient(top.x, top.y, bottom.x, bottom.y);
+      shade.addColorStop(0, even ? 'rgba(255,250,232,0.11)' : 'rgba(255,250,232,0.07)');
+      shade.addColorStop(0.45, 'rgba(255,255,255,0.015)');
+      shade.addColorStop(1, even ? 'rgba(0,0,0,0.10)' : 'rgba(0,0,0,0.14)');
+      ctx.fillStyle = shade;
+      ctx.fill();
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = 'rgba(8,12,8,0.34)';
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,246,222,0.12)';
+      ctx.beginPath();
+      ctx.moveTo(left.x, left.y); ctx.lineTo(top.x, top.y); ctx.lineTo(right.x, right.y);
+      ctx.stroke();
     }
   }
 

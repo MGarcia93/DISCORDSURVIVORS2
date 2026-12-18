@@ -3,7 +3,7 @@ import type { BattleMap } from '../../src/content/battleMap.js';
 import { atlasPack, withArchitecture } from '../tactical/environments.js';
 import { withCragmawRock } from '../tactical/cragmawArt.js';
 import { withCampaignArt } from '../tactical/campaignArt.js';
-import { planSurface, planWalls, resolveAtlasProp, tileHash } from '../tactical/tileset.js';
+import { planSurface, planWalls, resolveAtlasProp } from '../tactical/tileset.js';
 import { projectCell, drawAtlasFrame, paintTerrainCell } from '../tactical/boardPainter.js';
 import type { IsoCamera } from '../tactical/boardPainter.js';
 import type { AtlasFrame, TerrainCell } from '../tactical/tileset.js';
@@ -20,7 +20,6 @@ import heroSources from '../../data/combat/heroes.json' with { type: 'json' };
 import enemySources from '../../data/combat/enemies.json' with { type: 'json' };
 import { CLIMBABLE_BUILDING_MAP, CLIMBABLE_BUILDING_APPEARANCE, CLIMBABLE_BUILDING_START } from '../tactical/climbableBuilding.js';
 import { storyImageUrl } from '../tactical/chapter1ImageMaps.js';
-import { imagePanelLattice } from '../tactical/imagePanelGrid.js';
 
 /**
  * World sandbox: draws an authored battle map with the real tileset atlas and lets one
@@ -302,60 +301,6 @@ export function mountWorld(host: HTMLElement): void {
     return projectCell({ x, y }, elevation, camera);
   };
 
-  let imageGridLayer: { key: string; canvas: HTMLCanvasElement } | undefined;
-  /** Whole-image lattice: every painted cell reads as a panel; only map tiles are walkable. */
-  const drawImagePanelGrid = (world: World, imageMap: NonNullable<BattleMap['imageMap']>): void => {
-    const image = imageOf(storyImageUrl(imageMap.image));
-    if (!image.complete || !image.naturalWidth) return;
-    const key = `${world.id}:${canvas.width}x${canvas.height}:${image.src}`;
-    if (imageGridLayer?.key !== key) {
-      const layer = document.createElement('canvas');
-      layer.width = canvas.width;
-      layer.height = canvas.height;
-      const layerCtx = layer.getContext('2d');
-      if (!layerCtx) return;
-      const known = world.map.terrain.tiles.map((tile) => ({
-        cell: tile.cell, elevation: tile.elevation,
-        material: world.map.materials.find((entry) => entry.cell.x === tile.cell.x
-          && entry.cell.y === tile.cell.y)?.material ?? world.pack.defaultMaterial,
-      }));
-      const panels = imagePanelLattice(imageMap, known, image);
-      const imageScale = canvas.width / imageMap.reference.width;
-      const halfW = (imageMap.diamond.width / 2) * imageScale;
-      const halfH = (imageMap.diamond.height / 2) * imageScale;
-      for (const panel of panels) {
-        const cx = (imageMap.origin.x + (panel.cell.x - panel.cell.y) * (imageMap.diamond.width / 2)) * imageScale;
-        const cy = (imageMap.origin.y + (panel.cell.x + panel.cell.y) * (imageMap.diamond.height / 2)
-          - panel.elevation * (imageMap.heightStep ?? 0)) * imageScale;
-        const top = { x: cx, y: cy - halfH };
-        const right = { x: cx + halfW, y: cy };
-        const bottom = { x: cx, y: cy + halfH };
-        const left = { x: cx - halfW, y: cy };
-        const hash = tileHash(panel.cell.x, panel.cell.y);
-        const even = hash % 2 === 0;
-        layerCtx.beginPath();
-        layerCtx.moveTo(top.x, top.y); layerCtx.lineTo(right.x, right.y);
-        layerCtx.lineTo(bottom.x, bottom.y); layerCtx.lineTo(left.x, left.y);
-        layerCtx.closePath();
-        const shade = layerCtx.createLinearGradient(top.x, top.y, bottom.x, bottom.y);
-        shade.addColorStop(0, even ? 'rgba(255,250,232,0.11)' : 'rgba(255,250,232,0.07)');
-        shade.addColorStop(0.45, 'rgba(255,255,255,0.015)');
-        shade.addColorStop(1, even ? 'rgba(0,0,0,0.10)' : 'rgba(0,0,0,0.14)');
-        layerCtx.fillStyle = shade;
-        layerCtx.fill();
-        layerCtx.lineWidth = 2.7;
-        layerCtx.strokeStyle = 'rgba(8,12,8,0.34)';
-        layerCtx.stroke();
-        layerCtx.strokeStyle = 'rgba(255,246,222,0.12)';
-        layerCtx.beginPath();
-        layerCtx.moveTo(left.x, left.y); layerCtx.lineTo(top.x, top.y); layerCtx.lineTo(right.x, right.y);
-        layerCtx.stroke();
-      }
-      imageGridLayer = { key, canvas: layer };
-    }
-    context.drawImage(imageGridLayer.canvas, 0, 0);
-  };
-
   const drawFrame = (sheet: CharacterSheet, animation: 'idle' | 'walk', frame: number,
     screenX: number, screenY: number, spriteScale = scale): void => {
     const map = sheet.map;
@@ -420,7 +365,6 @@ export function mountWorld(host: HTMLElement): void {
             walls: planWalls(world.pack.terrain, tile, cells, world.pack.elevationStep) } });
       }
     }
-    if (state.showPanels && imageMap) drawImagePanelGrid(world, imageMap);
     if (state.showPanels) {
       const halfW = imageMap ? (imageMap.diamond.width / 2) * imageScale : TILE_W / 2;
       const halfH = imageMap ? (imageMap.diamond.height / 2) * imageScale : TILE_H / 2;

@@ -157,12 +157,13 @@ placement_anchor_source_cells = {
 # cliff face (and therefore make a token sprite appear to float in mid-air) are
 # blocked while keeping the original board origin/bounds.
 blocked_source_cells = {
-    # M03: painted tree/bush canopies, low stone walls and the barrel at the right
-    # edge are drawn over cells the approximate source mask marked open.
+    # M03: painted tree/bush canopies and the barrel at the right edge are drawn
+    # over cells the approximate source mask marked open. The stone-block cells
+    # bridging height changes stay walkable because they are the painted steps.
     'c1-s1-reinforcements': {
         (12, 13), (13, 13), (14, 12), (15, 12), (14, 13),
         (15, 13), (12, 14), (12, 15), (13, 15), (13, 16),
-        (15, 10), (18, 12), (18, 13), (11, 14), (20, 15),
+        (20, 15),
     },
     # M38: the nine H1 panels sit on the painted rock wall behind the broken wagon.
     'c3-s3b-raiders': {
