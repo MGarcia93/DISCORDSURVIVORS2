@@ -17,7 +17,7 @@ export interface StoryIndexEntry {
   readonly nextId: string | null;
   readonly choices: Readonly<Record<string, readonly string[]>>;
 }
-export const storyIndexRevision = 'a9fc680a92d7dd97';
+export const storyIndexRevision = 'a3e7fea0e6282f3a';
 export const storyIndex: readonly StoryIndexEntry[] = [
   {
     "id": "c1.s1.step1",
@@ -971,6 +971,18 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     }
   },
   {
+    "id": "c3.s1.rest",
+    "chapterId": "c3",
+    "stageId": "c3.s1",
+    "kind": "step",
+    "source": "context/histories/chapter-03-the-spiders-web/stage_01/Step_07_Puesto_de_vigilancia_Cragmaw.md",
+    "title": "STEP 7 — EL PUESTO DE VIGILANCIA CRAGMAW",
+    "activityType": "rest",
+    "binding": null,
+    "nextId": null,
+    "choices": {}
+  },
+  {
     "id": "c3.s2.step1",
     "chapterId": "c3",
     "stageId": "c3.s2",
@@ -1130,6 +1142,21 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     }
   },
   {
+    "id": "c3.s2.step7.rest",
+    "chapterId": "c3",
+    "stageId": "c3.s2",
+    "kind": "step",
+    "source": "context/histories/chapter-03-the-spiders-web/stage_02/Discord_Survivors_2_C3_Stage_2_El_Castillo_Cragmaw_ACTUALIZADO/07_Salir_de_Cragmaw.md",
+    "title": "DISCORD SURVIVORS 2 — LA CAMPAÑA PERDIDA",
+    "activityType": "rest",
+    "binding": {
+      "status": "pending",
+      "issueId": "c3.s2.step7.issue.rest-binding"
+    },
+    "nextId": null,
+    "choices": {}
+  },
+  {
     "id": "c3.s2.index",
     "chapterId": "c3",
     "stageId": "c3.s2",
@@ -1213,6 +1240,21 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     }
   },
   {
+    "id": "c3.s3a.step4.rest",
+    "chapterId": "c3",
+    "stageId": "c3.s3a",
+    "kind": "step",
+    "source": "context/histories/chapter-03-the-spiders-web/stage_03A/04_step_4_la_torre_del_dragon.md",
+    "title": "CAPÍTULO 3 — LA TELARAÑA DE LA ARAÑA NEGRA",
+    "activityType": "rest",
+    "binding": {
+      "status": "pending",
+      "issueId": "c3.s3a.step4.issue.rest-binding"
+    },
+    "nextId": null,
+    "choices": {}
+  },
+  {
     "id": "c3.s3a.index",
     "chapterId": "c3",
     "stageId": "c3.s3a",
@@ -1265,6 +1307,21 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "binding": {
       "status": "specified",
       "key": "c3-s3b-brughor-gog"
+    },
+    "nextId": "c3.s4.step1",
+    "choices": {}
+  },
+  {
+    "id": "c3.s3b.step3.rest",
+    "chapterId": "c3",
+    "stageId": "c3.s3b",
+    "kind": "step",
+    "source": "context/histories/chapter-03-the-spiders-web/stage_03B/03_step_3_brughor_y_gog.md",
+    "title": "CAPÍTULO 3 — LA TELARAÑA DE LA ARAÑA NEGRA",
+    "activityType": "rest",
+    "binding": {
+      "status": "pending",
+      "issueId": "c3.s3b.step3.issue.rest-binding"
     },
     "nextId": "c3.s4.step1",
     "choices": {}
@@ -1523,6 +1580,21 @@ export const storyIndex: readonly StoryIndexEntry[] = [
         "c4.s2.step5.fight"
       ]
     }
+  },
+  {
+    "id": "c4.s2.step5.rest",
+    "chapterId": "c4",
+    "stageId": "c4.s2",
+    "kind": "step",
+    "source": "context/histories/chapter-04-wave-echo-cave/stage-02/Discord_Survivors_2_C4_Stage_2_Las_Profundidades_de_la_Mina/05_step_5_la_forja_de_los_hechizos.md",
+    "title": "CAPÍTULO 4 — LA CUEVA DEL ECO DE LAS OLAS",
+    "activityType": "rest",
+    "binding": {
+      "status": "pending",
+      "issueId": "c4.s2.step5.stage2-rest"
+    },
+    "nextId": null,
+    "choices": {}
   },
   {
     "id": "c4.s2.index",

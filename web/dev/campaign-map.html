@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Dev · Campaign map preview</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../campaign/map.css" />
+    <style>
+      .map-shell { max-width: 1440px; height: auto; min-height: 100svh; }
+      #map-root { height: auto; }
+      #map-root .campaign-map { height: auto; }
+      #map-root .map-scroll { height: auto; overflow-y: hidden; }
+    </style>
+  </head>
+  <body>
+    <main class="map-shell">
+      <header class="map-page-head dev-campaign-head">
+        <p class="map-eyebrow">Development preview · no saves, no progress</p>
+        <h1>Campaign node map</h1>
+        <div class="dev-campaign-controls">
+          <label>Chapter <select id="preview-chapter" data-testid="preview-chapter"></select></label>
+          <label>Stage <select id="preview-stage" data-testid="preview-stage"></select></label>
+          <label>Step <select id="preview-step" data-testid="preview-step"></select></label>
+          <label>View
+            <select id="preview-level" data-testid="preview-level">
+              <option value="world">World map</option>
+              <option value="stage">Stage route</option>
+              <option value="overview">Chapter map</option>
+            </select>
+          </label>
+          <a href="/dev/">Dev hub</a>
+        </div>
+        <p class="map-fixture" id="preview-background" data-testid="preview-background">Background: …</p>
+        <style>
+          .dev-campaign-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-block: 6px; }
+          .dev-campaign-controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--ds2-muted); font: 11px/1.4 system-ui, sans-serif; }
+          .dev-campaign-controls select { background: #241630; color: #f4e7d2; border: 1px solid #835767; border-radius: 4px; padding: 6px 8px; font: inherit; }
+          .dev-campaign-controls a { color: var(--gold); font: 11px/1.4 system-ui, sans-serif; }
+        </style>
+      </header>
+      <div id="map-root"></div>
+      <p id="preview-status" class="map-request" data-testid="preview-status" role="status">Preview only — no activity can start here</p>
+      <footer>Reads the real authored campaign definition and map screen · does not write campaign saves</footer>
+    </main>
+    <script type="module" src="./campaignMapPreview.ts"></script>
+  </body>
+</html>

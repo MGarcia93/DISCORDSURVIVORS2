@@ -5,8 +5,26 @@ function svg<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<st
   return element;
 }
 
+const textures = import.meta.glob('../assets/campaign-map/*.png', { eager: true, import: 'default' }) as Record<string, string>;
+/** Authored backgrounds keyed by chapter id (overview) or stage id (route); missing keys fall back to the SVG terrain. */
+const LANDSCAPE_IMAGES: ReadonlyMap<string, string> = new Map(
+  Object.entries(textures).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.png'.length), url]),
+);
+
 /** Generic cartography, not canonical geography. Sites share the route's actual coordinates. */
-export function mapLandscape(positions: ReadonlyMap<string, { readonly x: number; readonly y: number }>, overview: boolean): SVGSVGElement {
+export function mapLandscape(
+  positions: ReadonlyMap<string, { readonly x: number; readonly y: number }>, overview: boolean, backgroundKey?: string,
+): SVGElement | HTMLImageElement {
+  const texture = backgroundKey === undefined ? undefined : LANDSCAPE_IMAGES.get(backgroundKey);
+  if (texture !== undefined) {
+    const image = document.createElement('img');
+    image.className = 'map-landscape';
+    image.dataset.testid = 'map-landscape';
+    image.dataset.background = backgroundKey!;
+    image.alt = '';
+    image.src = texture;
+    return image;
+  }
   const landscape = svg('svg', { class: 'map-landscape', viewBox: '0 0 1000 1000', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
   landscape.dataset.testid = 'map-landscape';
   landscape.append(svg('path', { class: 'land-mass', d: 'M-40 70 L90 34 180 72 290 44 410 82 510 41 610 73 730 35 810 88 970 46 1040 110 1050 910 920 940 810 906 660 960 520 917 380 954 230 910 90 950-40 890Z' }));

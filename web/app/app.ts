@@ -750,9 +750,11 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setTitle(active.fixture.label);
     shell.setMenuVisible(true);
     shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
+    const selectedStage = active.selectedMapStageId;
     if (active.selectedMapStageId !== active.campaign.view().stageId) active.selectedMapStageId = null;
     const screen = openCampaignMap(shell.content, {
-      initialLevel: active.selectedMapStageId ? 'stage' : 'overview',
+      // Fresh/loaded runs open on the world map; a same-stage return keeps the route; a stage change shows the chapter map.
+      initialLevel: active.selectedMapStageId ? 'stage' : selectedStage !== null ? 'overview' : 'world',
       onLevelChange(_level, stageId) {
         if (!disposed && run === active && active.generation === generation) active.selectedMapStageId = stageId;
       },

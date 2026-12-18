@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { projectCampaignMap } from '../web/campaign/mapModel.js';
+import { fixedPositions, stagePositions } from '../web/campaign/mapPoints.js';
 import { mapFixtures, scriptedCampaign } from '../web/campaign/fixtures.js';
 import { createCampaign } from '../src/campaign/campaignState.js';
 
@@ -15,8 +16,8 @@ describe('campaign map projection', () => {
   test('presents chapter, stage, step position and the single startable node from the owner view', () => {
     const view = scriptedCampaign(alpha, 'ready');
     const map = projectCampaignMap(alpha.definition, view);
-    expect(map.chapter).toMatchObject({ title: 'Cinder Road', position: 1, count: 1 });
-    expect(map.stage).toMatchObject({ title: 'Trailhead', position: 1, count: 6, cleared: false });
+    expect(map.chapter).toMatchObject({ id: 'alpha.chapter', title: 'Cinder Road', position: 1, count: 1 });
+    expect(map.stage).toMatchObject({ id: 'alpha.stage.trail', title: 'Trailhead', position: 1, count: 6, cleared: false });
     expect(map.stepPosition).toBe(1);
     expect(map.stepTotal).toBe(1);
     expect(map.phase).toBe('ready');
@@ -107,5 +108,22 @@ describe('campaign map projection', () => {
       const created = createCampaign(entry.definition, entry.references, { instanceId: `${entry.id}-run` });
       expect(created.ok).toBe(true);
     }
+  });
+
+  test('projects world chapters with states and authored camp map points', () => {
+    const map = projectCampaignMap(alpha.definition, scriptedCampaign(alpha, 'ready'));
+    expect(map.world.chapters).toEqual([{ id: 'alpha.chapter', title: 'Cinder Road', position: 1, state: 'current' }]);
+    expect(map.world.edges).toEqual([]);
+    const world = fixedPositions('global');
+    expect([...(world?.keys() ?? [])].sort()).toEqual(['c1', 'c2', 'c3', 'c4']);
+    expect(world?.get('c3')?.x).toBeCloseTo(62);
+    const chapter = fixedPositions('c3');
+    expect(chapter?.get('c3.s3a')?.y).toBeCloseTo(44);
+    expect(chapter?.get('c3.s3b')?.y).toBeCloseTo(73);
+    const route = stagePositions('c3.s2', 7);
+    expect(route).toHaveLength(7);
+    expect(route?.[0]?.x).toBeCloseTo(8);
+    expect(route?.[6]?.y).toBeCloseTo(44);
+    expect(stagePositions('missing.stage', 4)).toBeNull();
   });
 });

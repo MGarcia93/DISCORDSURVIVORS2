@@ -1,9 +1,10 @@
 import { METHOD_LABELS } from './mapModel.js';
-import type { CampaignMapView, MapConnection, MapGraphNode, MapNode, MapStage } from './mapModel.js';
+import type { CampaignMapView, MapChapter, MapConnection, MapGraphNode, MapNode, MapStage } from './mapModel.js';
 import { nodeIcon } from './mapIcons.js';
 import { currentStageId, projectStageOverview, projectStageRoute } from './mapNavigation.js';
 import type { MapLevel, StageLandmark } from './mapNavigation.js';
 import { mapLandscape } from './mapLandscape.js';
+import { MAP_ASPECT_RATIO, fixedPositions, stagePositions } from './mapPoints.js';
 
 /**
  * Functional campaign node map. It renders the campaign owner's read model and
@@ -25,6 +26,9 @@ export interface CampaignMapScreen {
 
 const STAGE_STATE_LABELS: Readonly<Record<MapStage['state'], string>> = {
   cleared: 'Cleared', current: 'Current', bypassed: 'Bypassed', upcoming: 'Upcoming',
+};
+const CHAPTER_STATE_LABELS: Readonly<Record<MapChapter['state'], string>> = {
+  cleared: 'Cleared', current: 'Current', upcoming: 'Upcoming',
 };
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
@@ -82,6 +86,47 @@ function chartLayout(nodes: readonly { readonly id: string }[], edges: readonly 
   return { positions, width: Math.max(680, columns * 180 + 100), height: Math.max(360, lanes * 170 + 160) };
 }
 
+interface LocatedPositions {
+  readonly positions: ReadonlyMap<string, { readonly x: number; readonly y: number }>;
+  readonly points: boolean;
+  readonly width: number;
+  readonly height: number;
+}
+
+/** Authored image points when available; the computed chart layout stays as fallback. */
+function locatePositions(map: CampaignMapView, level: MapLevel, nodes: readonly { readonly id: string }[],
+  edges: readonly MapConnection[]): LocatedPositions {
+  if (level === 'world') {
+    const fixed = fixedPositions('global');
+    if (fixed && nodes.every((node) => fixed.has(node.id))) return { positions: fixed, points: true, width: 0, height: 0 };
+  } else if (level === 'overview') {
+    const fixed = fixedPositions(map.chapter.id);
+    if (fixed && nodes.every((node) => fixed.has(node.id))) return { positions: fixed, points: true, width: 0, height: 0 };
+  } else {
+    const base = stagePositions(map.stage.id, nodes.length);
+    if (base && base.length === nodes.length) {
+      const positions = new Map<string, { x: number; y: number }>();
+      nodes.forEach((node, index) => positions.set(node.id, { x: base[index]!.x, y: base[index]!.y }));
+      return { positions, points: true, width: 0, height: 0 };
+    }
+  }
+  const chart = chartLayout(nodes, edges);
+  return { positions: chart.positions, points: false, width: chart.width, height: chart.height };
+}
+
+function fitPointsSurface(sectionEl: HTMLElement): void {
+  const scroll = sectionEl.querySelector<HTMLElement>('.map-scroll');
+  const surface = sectionEl.querySelector<HTMLElement>('.map-chart[data-points="true"]');
+  if (!scroll || !surface) return;
+  // Full width at the authored 3:1 ratio; narrow/short viewports keep a readable height and scroll.
+  let width = scroll.clientWidth;
+  let height = width / MAP_ASPECT_RATIO;
+  if (height < 340) { height = 340; width = height * MAP_ASPECT_RATIO; }
+  surface.style.width = `${width}px`;
+  surface.style.height = `${height}px`;
+  surface.style.marginTop = `${Math.max(0, Math.round((scroll.clientHeight - height) / 2))}px`;
+}
+
 function svgElement<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string>): SVGElementTagNameMap[K] {
   const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -100,14 +145,37 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
   let pendingNodeId: string | null = null;
   let level: MapLevel = options.initialLevel ?? 'overview';
 
+  const resizeObserver = typeof ResizeObserver === 'undefined' ? null
+    : new ResizeObserver(() => { if (!disposed) fitPointsSurface(section); });
+  resizeObserver?.observe(section);
+  window.addEventListener('resize', () => {
+    if (!disposed) fitPointsSurface(section);
+  }, { signal: lifetime.signal });
+
   function nodeButtons(): HTMLButtonElement[] {
-    return [...section.querySelectorAll<HTMLButtonElement>('button[data-node-id], button[data-stage-id]')];
+    return [...section.querySelectorAll<HTMLButtonElement>('button[data-node-id], button[data-stage-id], button[data-chapter-id]')];
   }
   function focusedNodeId(): string | null {
     const active = document.activeElement;
-    return active instanceof HTMLElement && section.contains(active) ? active.dataset.nodeId ?? active.dataset.stageId ?? null : null;
+    return active instanceof HTMLElement && section.contains(active)
+      ? active.dataset.nodeId ?? active.dataset.stageId ?? active.dataset.chapterId ?? null : null;
   }
 
+  function chapterItem(chapter: MapChapter, enterable: boolean): HTMLLIElement {
+    const item = el('li', 'map-node-item map-stage-item');
+    const button = el('button', 'map-node map-stage-landmark');
+    button.type = 'button';
+    button.dataset.chapterId = chapter.id;
+    button.dataset.enterable = String(enterable);
+    button.dataset.state = chapter.state;
+    button.dataset.current = String(enterable);
+    button.setAttribute('aria-disabled', String(!enterable));
+    if (enterable) { button.dataset.testid = 'map-enter-chapter'; button.setAttribute('aria-current', 'step'); }
+    button.append(el('span', 'stage-site', String(chapter.position)), el('span', 'node-title', chapter.title),
+      el('span', 'node-state', enterable ? 'Enter chapter' : CHAPTER_STATE_LABELS[chapter.state]));
+    item.append(button);
+    return item;
+  }
   function stageItem(stage: StageLandmark): HTMLLIElement {
     const item = el('li', 'map-node-item map-stage-item');
     const button = el('button', 'map-node map-stage-landmark');
@@ -158,9 +226,11 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
   function atlas(map: CampaignMapView): HTMLElement {
     const overview = projectStageOverview(map);
     const route = projectStageRoute(map);
-    const nodes = level === 'overview' ? overview.landmarks : route.nodes;
-    const edges = level === 'overview' ? overview.edges : route.edges;
-    const chart = chartLayout(nodes, edges);
+    const nodes: readonly { readonly id: string }[] = level === 'world' ? map.world.chapters
+      : level === 'overview' ? overview.landmarks : route.nodes;
+    const edges = level === 'world' ? map.world.edges : level === 'overview' ? overview.edges : route.edges;
+    const located = locatePositions(map, level, nodes, edges);
+    const positions = located.positions;
     const viewport = el('div', 'map-atlas');
     const compass = el('div', 'atlas-compass');
     compass.setAttribute('aria-hidden', 'true');
@@ -169,14 +239,18 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
     scroll.tabIndex = -1;
     scroll.dataset.testid = 'map-scroll';
     const surface = el('div', 'map-chart');
-    surface.style.minHeight = `${chart.height}px`;
-    surface.style.minWidth = `${chart.width}px`;
-    const terrain = mapLandscape(chart.positions, level === 'overview');
+    if (located.points) surface.dataset.points = 'true';
+    else {
+      surface.style.minHeight = `${located.height}px`;
+      surface.style.minWidth = `${located.width}px`;
+    }
+    const backgroundKey = level === 'world' ? 'global' : level === 'overview' ? map.chapter.id : map.stage.id;
+    const terrain = mapLandscape(positions, level !== 'stage', backgroundKey);
     const paths = svgElement('svg', { class: 'map-paths', viewBox: '0 0 1000 1000', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
     paths.dataset.testid = 'map-paths';
     for (const edge of edges) {
-      const from = chart.positions.get(edge.from);
-      const to = chart.positions.get(edge.to);
+      const from = positions.get(edge.from);
+      const to = positions.get(edge.to);
       if (!from || !to) continue;
       const middle = (from.x + to.x) * 5;
       const d = `M ${from.x * 10} ${from.y * 10} C ${middle} ${from.y * 10}, ${middle} ${to.y * 10}, ${to.x * 10} ${to.y * 10}`;
@@ -193,10 +267,11 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
     }
     const list = el('ol', 'map-nodes');
     list.dataset.testid = 'map-nodes';
-    list.setAttribute('aria-label', level === 'overview' ? 'Chapter stages' : 'Stage steps');
+    list.setAttribute('aria-label', level === 'world' ? 'Campaign chapters' : level === 'overview' ? 'Chapter stages' : 'Stage steps');
     for (const node of nodes) {
-      const position = chart.positions.get(node.id)!;
-      const item = 'enterable' in node ? stageItem(node) : nodeItem(node);
+      const position = positions.get(node.id)!;
+      const item = level === 'world' ? chapterItem(node as MapChapter, node.id === map.chapter.id)
+        : level === 'overview' ? stageItem(node as StageLandmark) : nodeItem(node as MapNode);
       item.style.left = `${position.x}%`;
       item.style.top = `${position.y}%`;
       list.append(item);
@@ -220,7 +295,8 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
     phase.dataset.phase = map.phase;
     const counts = el('p', 'map-counts', countText(map));
     counts.dataset.testid = 'map-counts';
-    header.append(el('p', 'map-eyebrow', level === 'overview' ? 'Chapter map' : 'Stage route'), title, chapterMeta, stage, step, phase, counts);
+    const eyebrow = level === 'world' ? 'World map' : level === 'overview' ? 'Chapter map' : 'Stage route';
+    header.append(el('p', 'map-eyebrow', eyebrow), title, chapterMeta, stage, step, phase, counts);
 
     const navigation = el('nav', 'map-navigation');
     navigation.setAttribute('aria-label', 'Map navigation');
@@ -229,7 +305,13 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
       back.type = 'button';
       back.dataset.testid = 'map-back-overview';
       navigation.append(back);
-    } else navigation.append(el('span', 'map-navigation-hint', 'Select your current stage to explore its route'));
+    } else if (level === 'overview') {
+      const back = el('button', 'map-back', '← World map');
+      back.type = 'button';
+      back.dataset.testid = 'map-back-world';
+      navigation.append(back);
+      navigation.append(el('span', 'map-navigation-hint', 'Select your current stage to explore its route'));
+    } else navigation.append(el('span', 'map-navigation-hint', 'Select your current chapter to explore its stages'));
     if (options.onParty) {
       const party = el('button', 'map-party', 'Party');
       party.type = 'button';
@@ -240,8 +322,17 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
     const strip = el('ol', 'map-stages');
     strip.tabIndex = -1;
     strip.dataset.testid = 'map-stages';
-    strip.setAttribute('aria-label', 'Chapter stages');
-    for (const entry of map.stages) {
+    strip.setAttribute('aria-label', level === 'world' ? 'Campaign chapters' : 'Chapter stages');
+    if (level === 'world') {
+      for (const entry of map.world.chapters) {
+        const item = el('li', 'map-stage-chip');
+        item.dataset.state = entry.state;
+        if (entry.state === 'current') item.setAttribute('aria-current', 'step');
+        item.append(el('span', 'stage-index', String(entry.position)),
+          el('span', 'stage-title', entry.title), el('span', 'stage-state', CHAPTER_STATE_LABELS[entry.state]));
+        strip.append(item);
+      }
+    } else for (const entry of map.stages) {
       const item = el('li', 'map-stage-chip');
       item.dataset.state = entry.state;
       if (entry.state === 'current') item.setAttribute('aria-current', 'step');
@@ -251,8 +342,10 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
     }
 
     const legend = el('footer', 'map-legend');
-    legend.append(el('span', 'legend-current', level === 'overview' ? 'Current stage' : 'Available encounter'), el('span', 'legend-cleared', 'Resolved'),
-      el('span', 'legend-future', 'Unexplored'), el('span', 'map-scroll-hint', 'Scroll sideways to explore the route'));
+    legend.append(el('span', 'legend-current',
+      level === 'world' ? 'Current chapter' : level === 'overview' ? 'Current stage' : 'Available encounter'),
+    el('span', 'legend-cleared', level === 'world' ? 'Cleared' : 'Resolved'),
+    el('span', 'legend-future', 'Unexplored'), el('span', 'map-scroll-hint', 'Scroll sideways to explore the route'));
     navigation.append(strip);
     return [header, navigation, atlas(map), legend];
   }
@@ -260,10 +353,12 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
   section.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
-    const navigation = target.closest('button[data-stage-id], button[data-testid="map-back-overview"]');
+    const navigation = target.closest('button[data-stage-id], button[data-chapter-id], button[data-testid="map-back-overview"], button[data-testid="map-back-world"]');
     if (navigation instanceof HTMLButtonElement && section.contains(navigation) && current && !pendingNodeId) {
-      if (level === 'overview' && navigation.dataset.stageId === currentStageId(current)) level = 'stage';
+      if (level === 'world' && navigation.dataset.chapterId === current.chapter.id) level = 'overview';
+      else if (level === 'overview' && navigation.dataset.stageId === currentStageId(current)) level = 'stage';
       else if (level === 'stage' && navigation.dataset.testid === 'map-back-overview') level = 'overview';
+      else if (level === 'overview' && navigation.dataset.testid === 'map-back-world') level = 'world';
       else return;
       options.onLevelChange?.(level, level === 'stage' ? currentStageId(current) : null);
       render(current, true);
@@ -285,7 +380,7 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
 
   section.addEventListener('keydown', (event) => {
     const target = event.target;
-    if (!(target instanceof HTMLButtonElement) || !(target.dataset.nodeId || target.dataset.stageId)) return;
+    if (!(target instanceof HTMLButtonElement) || !(target.dataset.nodeId || target.dataset.stageId || target.dataset.chapterId)) return;
     const buttons = nodeButtons();
     const index = buttons.indexOf(target);
     if (index < 0 || buttons.length === 0) return;
@@ -305,21 +400,23 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
   function render(map: CampaignMapView, focus = false) {
       if (disposed) return;
       const activeId = focusedNodeId();
-      if (current && currentStageId(current) !== currentStageId(map)) level = 'overview';
+      if (current && level !== 'world' && currentStageId(current) !== currentStageId(map)) level = 'overview';
       current = map;
       pendingNodeId = null;
       section.dataset.level = level;
       section.replaceChildren(...layout(map));
+      fitPointsSurface(section);
       const scroll = section.querySelector<HTMLElement>('.map-scroll');
-      const landmark = section.querySelector<HTMLElement>(level === 'overview' ? '[data-stage-id][data-enterable="true"]' :
-        `[data-map-node-id]${map.nodes.some((node) => node.available) ? '[data-available="true"]' : '[data-current="true"]'}`);
+      const landmark = section.querySelector<HTMLElement>(level === 'world' ? '[data-chapter-id][data-enterable="true"]'
+        : level === 'overview' ? '[data-stage-id][data-enterable="true"]'
+        : `[data-map-node-id]${map.nodes.some((node) => node.available) ? '[data-available="true"]' : '[data-current="true"]'}`);
       const item = landmark?.parentElement;
       if (scroll && item) {
         scroll.scrollLeft = Math.max(0, item.offsetLeft - scroll.clientWidth / 2);
         scroll.scrollTop = Math.max(0, item.offsetTop - scroll.clientHeight / 2);
       }
       const buttons = nodeButtons();
-       const preferred = buttons.find((button) => (button.dataset.nodeId ?? button.dataset.stageId) === activeId)
+       const preferred = buttons.find((button) => (button.dataset.nodeId ?? button.dataset.stageId ?? button.dataset.chapterId) === activeId)
         ?? buttons.find((button) => button.dataset.available === 'true')
         ?? buttons.find((button) => button.dataset.current === 'true')
         ?? buttons[0];
@@ -331,6 +428,7 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
     dispose() {
       if (disposed) return;
       disposed = true;
+      resizeObserver?.disconnect();
       lifetime.abort();
       current = null;
       pendingNodeId = null;

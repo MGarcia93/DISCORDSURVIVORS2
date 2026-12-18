@@ -11,7 +11,12 @@ export async function leaveRunToTitle(page: Page): Promise<void> {
 
 /** Explicit overview boundary; never hides navigation inside an activity helper. */
 export async function enterCurrentStage(page: Page): Promise<void> {
-  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
+  const map = page.getByTestId('campaign-map');
+  if (await map.getAttribute('data-level') === 'world') {
+    await page.getByTestId('map-enter-chapter').click();
+    await expect(map).toHaveAttribute('data-level', 'overview');
+  }
+  await expect(map).toHaveAttribute('data-level', 'overview');
   await page.getByTestId('map-enter-stage').click();
-  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
+  await expect(map).toHaveAttribute('data-level', 'stage');
 }

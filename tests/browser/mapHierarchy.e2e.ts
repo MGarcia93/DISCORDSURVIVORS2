@@ -5,11 +5,14 @@ test('chapter terrain leads into only the current stage; entry/back never advanc
   await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-rest').click();
   const map = page.getByTestId('campaign-map');
+  await expect(map).toHaveAttribute('data-level', 'world');
+  await expect(page.locator('button[data-chapter-id]')).toHaveCount(1);
+  await expect(page.getByTestId('map-landscape')).toBeVisible();
+  const saved = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
+  await page.getByTestId('map-enter-chapter').click();
   await expect(map).toHaveAttribute('data-level', 'overview');
   await expect(page.locator('button[data-stage-id]')).toHaveCount(2);
   await expect(page.locator('button[data-node-id]')).toHaveCount(0);
-  await expect(page.getByTestId('map-landscape')).toBeVisible();
-  const saved = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
   await page.locator('button[data-stage-id][data-enterable="false"]').dispatchEvent('click');
   await expect(map).toHaveAttribute('data-level', 'overview');
   const staleStage = await page.getByTestId('map-enter-stage').elementHandle();
@@ -51,6 +54,7 @@ test('overview shows real stage forks and terminal detail remains read-only', as
 test('loaded and replaced runs reject detached map controls', async ({ page }) => {
   await page.goto('/shell.html?fixtures=dev');
   await page.getByTestId('menu-start-app-rest').click();
+  await page.getByTestId('map-enter-chapter').click();
   await page.getByTestId('map-enter-stage').click();
   const step = await page.locator('[data-node-id="app-rest.skirmish"]').elementHandle();
   const back = await page.getByTestId('map-back-overview').elementHandle();
@@ -58,15 +62,16 @@ test('loaded and replaced runs reject detached map controls', async ({ page }) =
   const before = await read();
   await leaveRunToTitle(page);
   await page.getByTestId('menu-load').click();
-  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'world');
   await step!.evaluate((element) => (element as HTMLButtonElement).click());
   await back!.evaluate((element) => (element as HTMLButtonElement).click());
   expect(await read()).toEqual(before);
   await expect(page.locator('canvas')).toHaveCount(0);
   await expect(page.locator('button[data-node-id]')).toHaveCount(0);
+  await page.getByTestId('map-enter-chapter').click();
   await page.getByTestId('map-enter-stage').click();
   await leaveRunToTitle(page);
   await page.getByTestId('menu-start-app-rest').click();
   await page.getByTestId('save-overwrite-confirm').click();
-  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'world');
 });

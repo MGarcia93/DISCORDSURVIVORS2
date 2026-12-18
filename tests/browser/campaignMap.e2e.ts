@@ -64,6 +64,18 @@ test('stays readable without horizontal overflow on a narrow viewport', async ({
   await expect(nodes.nth(1)).toBeFocused();
 });
 
+test('stage route lists only the current stage steps, never another stage node', async ({ page }) => {
+  await page.goto('/map.html?fixture=alpha&state=ready');
+  await enterCurrentStage(page);
+  const nodes = page.getByTestId('map-nodes').getByRole('button');
+  await expect(nodes).toHaveCount(1);
+  await expect(nodes.nth(0)).toHaveAttribute('data-node-id', 'alpha.briefing');
+  await expect(nodes.nth(0)).toHaveAttribute('data-available', 'true');
+  await expect(page.locator('button[data-node-id="alpha.ridge"], button[data-node-id="alpha.skirmish"]')).toHaveCount(0);
+  await expect(page.getByTestId('map-step')).toHaveText('Step 1 of 1');
+  await expect(page.getByTestId('map-paths').locator('path[data-from]')).toHaveCount(0);
+});
+
 test('the same presentation source serves the second fixture with only content changes', async ({ page }) => {
   const shape = async () => page.getByTestId('map-nodes').getByRole('button').evaluateAll((list) => list.map((node) => ({
     type: node.getAttribute('data-type'), status: node.getAttribute('data-status'), available: node.getAttribute('data-available'),

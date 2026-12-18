@@ -37,6 +37,13 @@ export interface MapStage {
   readonly position: number;
   readonly state: MapStageState;
 }
+export type MapChapterState = 'cleared' | 'current' | 'upcoming';
+export interface MapChapter {
+  readonly id: string;
+  readonly title: string;
+  readonly position: number;
+  readonly state: MapChapterState;
+}
 
 export interface MapCounts {
   readonly resolved: number;
@@ -59,8 +66,8 @@ export interface MapConnection {
 }
 
 export interface CampaignMapView {
-  readonly chapter: { readonly title: string; readonly position: number; readonly count: number };
-  readonly stage: { readonly title: string; readonly position: number; readonly count: number; readonly cleared: boolean };
+  readonly chapter: { readonly id: string; readonly title: string; readonly position: number; readonly count: number };
+  readonly stage: { readonly id: string; readonly title: string; readonly position: number; readonly count: number; readonly cleared: boolean };
   readonly stepPosition: number;
   readonly stepTotal: number;
   readonly phase: CampaignView['phase'];
@@ -68,6 +75,8 @@ export interface CampaignMapView {
   readonly stages: readonly MapStage[];
   readonly nodes: readonly MapNode[];
   readonly counts: MapCounts;
+  /** World overview of the campaign chapters in authored order. */
+  readonly world: { readonly chapters: readonly MapChapter[]; readonly edges: readonly MapConnection[] };
   /** Chapter topology only; conditions are not evaluated and availability stays owner-provided. */
   readonly graph?: { readonly nodes: readonly MapGraphNode[]; readonly edges: readonly MapConnection[] };
 }
@@ -89,10 +98,12 @@ export function projectCampaignMap(definition: CampaignDefinition, view: Campaig
   const stage = stageIndex >= 0 ? chapter.stages[stageIndex] : undefined;
   if (!stage) throw new Error(`Unknown campaign location: ${view.chapterId}/${view.stageId}`);
 
+  const isSentinel = (step: StepDefinition): boolean => step.id.startsWith('story.gap.');
   const stages: readonly MapStage[] = chapter.stages.map((entry, index) => {
     // A stage whose nodes were all skipped by an earlier route choice is bypassed,
     // including stages ahead of the current one; it is never "upcoming".
-    const skippedOnly = entry.steps.every((step) => (view.nodes[step.id] ?? 'pending') === 'skipped');
+    const skippedOnly = entry.steps.filter((step) => !isSentinel(step))
+      .every((step) => (view.nodes[step.id] ?? 'pending') === 'skipped');
     const state: MapStageState = view.completedStageIds.includes(entry.id) ? 'cleared'
       : entry.id === stage.id ? 'current'
       : skippedOnly || index < stageIndex ? 'bypassed' : 'upcoming';
@@ -109,7 +120,10 @@ export function projectCampaignMap(definition: CampaignDefinition, view: Campaig
       current: view.currentStepId === step.id,
     };
   };
-  const nodes = stage.steps.map(projectNode);
+  // Internal route sentinels stay out of the map unless they are the current/offered step.
+  const displayedSteps = stage.steps.filter((step) => !isSentinel(step)
+    || step.id === view.currentStepId || step.id === view.availableStepId);
+  const nodes: MapNode[] = displayedSteps.map((step, index) => projectNode(step, index));
   const graphNodes = chapter.stages.flatMap((entry, stageIndex) => entry.steps.map((step, index) => ({
     ...projectNode(step, index), stageId: entry.id, stageTitle: entry.title, stagePosition: stageIndex + 1,
   })));
@@ -129,18 +143,29 @@ export function projectCampaignMap(definition: CampaignDefinition, view: Campaig
     return total;
   }, { pending: 0, available: 0, active: 0, resolved: 0, skipped: 0, failed: 0 });
 
-  const currentIndex = stage.steps.findIndex((step) => step.id === view.currentStepId);
+  const authoredSteps = stage.steps.filter((step) => !isSentinel(step));
+  const currentIndex = authoredSteps.findIndex((step) => step.id === view.currentStepId);
+  const chapters: readonly MapChapter[] = definition.chapters.map((entry, index) => {
+    const cleared = entry.stages.length > 0
+      && entry.stages.every((entryStage) => view.completedStageIds.includes(entryStage.id));
+    const state: MapChapterState = cleared ? 'cleared' : index === chapterIndex ? 'current' : 'upcoming';
+    return { id: entry.id, title: entry.title, position: index + 1, state };
+  });
+  const worldEdges: readonly MapConnection[] = chapters.slice(1).map((entry, index) => ({
+    from: chapters[index]!.id, to: entry.id, conditional: false,
+  }));
   return {
-    chapter: { title: chapter.title, position: chapterIndex + 1, count: definition.chapters.length },
-    stage: { title: stage.title, position: stageIndex + 1, count: chapter.stages.length,
+    chapter: { id: chapter.id, title: chapter.title, position: chapterIndex + 1, count: definition.chapters.length },
+    stage: { id: stage.id, title: stage.title, position: stageIndex + 1, count: chapter.stages.length,
       cleared: view.completedStageIds.includes(stage.id) },
     stepPosition: currentIndex >= 0 ? currentIndex + 1 : 1,
-    stepTotal: stage.steps.length,
+    stepTotal: authoredSteps.length,
     phase: view.phase,
     message: phaseMessage(view),
     stages,
     nodes,
     counts,
+    world: { chapters, edges: worldEdges },
     graph: { nodes: graphNodes, edges },
   };
 }

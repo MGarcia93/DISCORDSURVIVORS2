@@ -1,6 +1,6 @@
 import type { CampaignMapView, MapConnection, MapStage } from './mapModel.js';
 
-export type MapLevel = 'overview' | 'stage';
+export type MapLevel = 'world' | 'overview' | 'stage';
 export interface StageLandmark extends MapStage { readonly enterable: boolean }
 
 /** Identity remains positional even when completion marks the current stage cleared. */

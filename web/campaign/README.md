@@ -5,20 +5,26 @@ read model and requests `activity.start` only for the node the owner already mar
 available. It does not compute eligibility, completion, routing or rewards, and it
 owns no progress or save state.
 
-## Two map levels
+## Three map levels
 
-The chapter overview shows stages on an illustrated terrain map. Select the current
-stage to enter its horizontal step route; **Chapter map** returns to the overview.
-Only that stage is enterable, including after defeat or completion for inspection.
+The world map (`global.png`) shows the campaign chapters. Select the current chapter
+to open its illustrated chapter overview, then the current stage to enter its step
+route. **World map** and **Chapter map** return one level at a time. Only the current
+chapter and stage are enterable, including after defeat or completion for inspection.
 Resolved steps cannot be replayed. Entering and going back never start an activity.
 
 The shell remembers the selected stage only in memory: same-stage activity returns
-keep the step route, reaching a different stage shows the overview, and loads always
-start at the overview. No navigation fields are added to saved snapshots.
+keep the step route, reaching a different stage shows the chapter overview, and fresh
+runs or loads start at the world map. No navigation fields are added to saved
+snapshots.
 
-Terrain is generic cartography, not finalized story geography. Forests, ridges, river
-and buildings share the route surface and site coordinates; no character artwork is
-replaced and no new gameplay branches are implied by decorative terrain.
+Node centers come from `campaign-map-points.json` (`mapPoints.ts`): fixed chapter and
+stage coordinates for the world/chapter maps, and `pointsByCount` in authored step
+order (interpolating `routeAnchors` when a count is missing) for stage routes. The
+3:1 image and node layer share one proportional surface; definitions without points
+keep the computed chart layout. Backgrounds are keyed by `global`, chapter id and
+stage id (`global.png`, `c1.png`, `c1.s1.png`, …); without an image they fall back to
+generic cartography, not finalized story geography.
 
 ## Modules
 
@@ -26,21 +32,27 @@ replaced and no new gameplay branches are implied by decorative terrain.
   stage titles/positions, route-aware stage strip (`cleared`/`current`/`bypassed`/
   `upcoming`), current step position and stage step total, per-node type/status/
   resolution and visible labels. The optional chapter graph adds actual route edges
-  and stage metadata without evaluating conditions. Existing stage-local nodes and
-  counts remain unchanged. Unknown locations throw.
+  and stage metadata without evaluating conditions. The stage route lists only the
+  current stage's authored steps and hides internal `story.gap.*` route sentinels
+  unless one is the current/offered step. Unknown locations throw.
 - `mapScreen.ts` — `openCampaignMap(root, { onStart })` returns `present(map)` and
   idempotent `dispose()`. Rendering is DOM-only and reuses the project HUD language.
   Optional `initialLevel` and `onLevelChange(level, stageId)` support transient shell
-  navigation; the default is `overview`. Stage buttons and step buttons have separate
+  navigation; the default is `overview`. Chapter, stage and step buttons have separate
   handlers and level-aware keyboard focus. Only nodes with `available: true` reach
   `onStart`. Presentation clears the in-flight guard,
   so the caller must present the resulting view. `dispose()` aborts listeners and
   removes the map; later `present` calls are inert.
 - `mapIcons.ts` — decorative glyphs that always accompany a visible type label.
+- `mapPoints.ts` — typed access to `campaign-map-points.json`: world/chapter fixed
+  node positions and stage step positions (percent) plus `MAP_ASPECT_RATIO`.
 - `mapNavigation.ts` — pure stage overview and stage-local route projections. Only
   actual cross-stage edges are collapsed; cyclic stage links retain a deterministic
   definition-order layout, not fabricated adjacency.
-- `mapLandscape.ts` — non-interactive SVG cartography anchored to the map layout.
+- `mapLandscape.ts` — non-interactive terrain anchored to the map layout. Uses the
+  authored PNG background keyed by chapter id (overview) or stage id (route) from
+  `web/assets/campaign-map/`, and falls back to generic SVG cartography for any
+  key without an image.
 - `fixtures.ts` — two development campaigns (`alpha`, `beta`) with the same shape and
   different IDs/titles, plus `prepareScenario`/`createFixtureRun` scripts that reach
   `ready`, `started`, `negotiated`, `boss`, `completed` and `defeated` through the real owner.

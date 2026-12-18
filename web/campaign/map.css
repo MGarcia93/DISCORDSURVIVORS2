@@ -67,6 +67,7 @@
 .atlas-terrain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .atlas-terrain path { fill: none; stroke: #8f705821; stroke-width: 1.5; }
 .map-landscape { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+img.map-landscape { object-fit: cover; object-position: center; user-select: none; }
 .map-landscape .land-mass { fill: #343035; stroke: #9c7b5e; stroke-width: 2; }
 .land-ridge { fill: #484035; stroke: #78634d; stroke-width: 2; }
 .land-contour { fill: none; stroke: #79664c; opacity: .35; stroke-width: 2; }

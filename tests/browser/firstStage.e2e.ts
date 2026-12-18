@@ -96,7 +96,7 @@ test('real first stage preserves boundary saves, plays authored scenes and unloc
   expect(await saved(page)).not.toBe(afterRest);
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'overview');
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'world');
   expect(await saved(page)).toBe(afterRest);
 });
 

@@ -41,15 +41,52 @@ describe('generated story index', () => {
           nextId,
           choices,
         });
+        if (document.kind === 'step') for (const cue of document.cues) {
+          if (cue.type !== 'activity' || cue === activity || cue.activityType !== 'rest') continue;
+          rows.push({
+            id: `${entry.id}.rest`,
+            chapterId: chapter.name,
+            stageId: chapter.name === 'global' ? 'global' : entry.id.split('.').slice(0, 2).join('.'),
+            kind: 'step',
+            source: document.source.path,
+            title: document.title,
+            activityType: 'rest',
+            binding: cue.binding ?? null,
+            nextId: cue.outcomes?.find((outcome) => outcome.next?.kind === 'step')?.next?.id ?? null,
+            choices: {},
+          });
+        }
       }
     }
+    const stageSteps = new Map<string, number[]>();
+    rows.forEach((row, index) => {
+      if (row.kind !== 'step' || !row.stageId.includes('.')) return;
+      const list = stageSteps.get(row.stageId) ?? [];
+      list.push(index);
+      stageSteps.set(row.stageId, list);
+    });
+    const inserts: { after: number; row: StoryIndexEntry }[] = [];
+    for (const [stageId, list] of stageSteps) {
+      const index = list.at(-1)!;
+      const last = rows[index]!;
+      if (last.activityType === 'rest') continue;
+      inserts.push({ after: index, row: {
+        id: `${stageId}.rest`, chapterId: last.chapterId, stageId, kind: 'step', source: last.source,
+        title: last.title, activityType: 'rest', binding: null, nextId: null, choices: {},
+      } });
+    }
+    for (const { after, row } of inserts.sort((left, right) => right.after - left.after)) rows.splice(after + 1, 0, row);
     expect(storyIndex).toEqual(rows);
     expect(storyIndexRevision).toBe(createHash('sha256').update(JSON.stringify(rows)).digest('hex').slice(0, 16));
   });
 
   it('covers every authored step and exposes its activity type', () => {
-    expect(storyIndex.filter((entry) => entry.kind === 'step')).toHaveLength(82);
+    expect(storyIndex.filter((entry) => entry.kind === 'step')).toHaveLength(87);
     expect(storyIndex.filter((entry) => entry.kind === 'stage-index')).toHaveLength(15);
+    expect(storyIndex.filter((entry) => entry.id.endsWith('.rest')).map((entry) => entry.id)).toEqual([
+      'c3.s1.rest', 'c3.s2.step7.rest', 'c3.s3a.step4.rest', 'c3.s3b.step3.rest', 'c4.s2.step5.rest',
+    ]);
+    expect(storyIndex.filter((entry) => entry.id.endsWith('.rest')).every((entry) => entry.activityType === 'rest')).toBe(true);
     expect(storyIndex.find((entry) => entry.id === 'c1.s1.step3')?.activityType).toBe('combat');
     expect(storyIndex.find((entry) => entry.id === 'c1.s1.step3')?.binding).toEqual({ status: 'specified', key: 'c1-s1-patrol' });
     expect(storyIndex.find((entry) => entry.id === 'c1.s2.step2')?.binding).toEqual({ status: 'specified', key: 'c1-s2-sentinels' });
