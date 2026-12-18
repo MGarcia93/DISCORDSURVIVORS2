@@ -7,16 +7,17 @@ import { clickTacticalCell, readTacticalUnits } from './tacticalPlay.js';
 test('Cragmaw extended deployment, real battle and grounded lateral climb reach the high cornice', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(String(e)));
-  await page.addInitScript(({ anchor }) => {
+  await page.addInitScript(({ anchor, frameWidth }) => {
     localStorage.setItem('cragmaw-sentinel', 'unchanged');
     const draw = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function (...args: any[]) {
       if (args[0] instanceof HTMLImageElement && args[0].src.includes('/sprites/papafrita/sheet.png')) {
-        (window as any).__cragmawFeet = { x: args[5] + anchor.x * 0.72, y: args[6] + anchor.y * 0.72 };
+        const spriteScale = args[7] / frameWidth;
+        (window as any).__cragmawFeet = { x: args[5] + anchor.x * spriteScale, y: args[6] + anchor.y * spriteScale };
       }
       return (draw as any).apply(this, args);
     };
-  }, { anchor: papafrita.anchorPixels });
+  }, { anchor: papafrita.anchorPixels, frameWidth: papafrita.frameWidth });
   await page.goto('/dev/maps.html?world=c1.cave-mouth&encounter=c1-s2-guards&preview=1');
   await expect(page.getByTestId('encounter-roster').locator('li')).toHaveCount(7);
   await page.waitForTimeout(600);

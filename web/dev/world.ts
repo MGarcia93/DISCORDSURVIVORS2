@@ -18,6 +18,7 @@ import { encounterPreview, encountersForMap, type PreviewEncounter, type Preview
 import heroSources from '../../data/combat/heroes.json' with { type: 'json' };
 import enemySources from '../../data/combat/enemies.json' with { type: 'json' };
 import { CLIMBABLE_BUILDING_MAP, CLIMBABLE_BUILDING_APPEARANCE, CLIMBABLE_BUILDING_START } from '../tactical/climbableBuilding.js';
+import { storyImageUrl } from '../tactical/chapter1ImageMaps.js';
 
 /**
  * World sandbox: draws an authored battle map with the real tileset atlas and lets one
@@ -197,6 +198,12 @@ export function mountWorld(host: HTMLElement): void {
   /** Size the canvas to the whole board; the browser scales it down to the card. */
   let originX = 0, originY = 140;
   const fit = (world: World): void => {
+    if (world.map.imageMap) {
+      // Painted maps are authored at 8x the 280x160 reference canvas.
+      canvas.width = world.map.imageMap.reference.width * 8;
+      canvas.height = world.map.imageMap.reference.height * 8;
+      return;
+    }
     const framing = worldFraming(world.map, world.pack);
     canvas.width = framing.width;
     canvas.height = framing.height;
@@ -228,7 +235,7 @@ export function mountWorld(host: HTMLElement): void {
   };
 
   const drawFrame = (sheet: CharacterSheet, animation: 'idle' | 'walk', frame: number,
-    screenX: number, screenY: number): void => {
+    screenX: number, screenY: number, spriteScale = scale): void => {
     const map = sheet.map;
     const indices = map.animations[animation]?.indices ?? map.animations.idle?.indices ?? [0];
     const index = indices[frame % indices.length]!;
@@ -237,22 +244,39 @@ export function mountWorld(host: HTMLElement): void {
     const image = imageOf(sheet.image);
     if (!image.complete) return;
     const anchor = map.anchorPixels;
-    const width = map.frameWidth * scale;
-    const height = map.frameHeight * scale;
+    const width = map.frameWidth * spriteScale;
+    const height = map.frameHeight * spriteScale;
     context.drawImage(image,
       column * map.frameWidth, row * map.frameHeight, map.frameWidth, map.frameHeight,
-      screenX - anchor.x * scale, screenY - anchor.y * scale, width, height);
+      screenX - anchor.x * spriteScale, screenY - anchor.y * spriteScale, width, height);
   };
 
   const render = (now: number): void => {
     const world = state.world;
     context.clearRect(0, 0, canvas.width, canvas.height);
+    const imageMap = world.map.imageMap;
+    const spriteScale = imageMap ? 0.52 : scale;
+    if (imageMap) {
+      const background = imageOf(storyImageUrl(imageMap.image));
+      context.fillStyle = '#0b0712';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      if (background.complete) context.drawImage(background, 0, 0, canvas.width, canvas.height);
+    }
     const camera: IsoCamera = {
       originX, originY, viewWidth: canvas.width, viewHeight: canvas.height,
       tileWidth: TILE_W, tileHeight: TILE_H, elevationStep: world.pack.elevationStep, zoom: 1,
     };
-    const project = (x: number, y: number, elevation: number): { x: number; y: number } =>
-      projectCell({ x, y }, elevation, camera);
+    const imageScale = imageMap ? canvas.width / imageMap.reference.width : 0;
+    const project = (x: number, y: number, elevation: number): { x: number; y: number } => {
+      if (imageMap) {
+        return {
+          x: (imageMap.origin.x + (x - y) * (imageMap.diamond.width / 2)) * imageScale,
+          y: (imageMap.origin.y + (x + y) * (imageMap.diamond.height / 2)
+            - elevation * (imageMap.heightStep ?? 0)) * imageScale,
+        };
+      }
+      return projectCell({ x, y }, elevation, camera);
+    };
     const walkRatio = state.moving ? Math.min(1, (now - state.started) / 220) : 1;
     const walkerPoint = (grounded: boolean) => {
       const height = (cell: { x: number; y: number }) => grounded
@@ -274,13 +298,16 @@ export function mountWorld(host: HTMLElement): void {
     };
 
     const ordered = [...cells].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y));
-    for (const tile of world.pack.authoredScene ? [] : ordered) {
-      paintTerrainCell({ ctx: context, camera, pack: world.pack, image: terrainImage, cell: tile.cell,
-        elevation: tile.elevation,
-        plan: { absent: tile.material === 'void', surface: planSurface(world.pack.terrain, tile, cells),
-          walls: planWalls(world.pack.terrain, tile, cells, world.pack.elevationStep) } });
+    if (!imageMap) {
+      for (const tile of world.pack.authoredScene ? [] : ordered) {
+        paintTerrainCell({ ctx: context, camera, pack: world.pack, image: terrainImage, cell: tile.cell,
+          elevation: tile.elevation,
+          plan: { absent: tile.material === 'void', surface: planSurface(world.pack.terrain, tile, cells),
+            walls: planWalls(world.pack.terrain, tile, cells, world.pack.elevationStep) } });
+      }
     }
     const drawProp = (prop: BattleMap['props'][number]): void => {
+      if (imageMap) return;
       const tile = cells.find((entry) => entry.cell.x === prop.cell.x && entry.cell.y === prop.cell.y);
       const resolved = resolveAtlasProp(world.pack, prop.sprite, prop.atlas);
       if (!resolved) return;
@@ -288,7 +315,7 @@ export function mountWorld(host: HTMLElement): void {
         project(prop.cell.x, prop.cell.y, tile?.elevation ?? 0));
     };
     if (state.preview && state.encounterId) {
-      const items = world.map.props.map((prop) => ({
+      const items = imageMap ? [] : world.map.props.map((prop) => ({
         depth: prop.cell.x + prop.cell.y + Math.max(0, ...(prop.footprint ?? []).map((cell) => cell.x + cell.y)),
         order: resolveAtlasProp(world.pack, prop.sprite, prop.atlas)?.frame.drawOrder
           ?? (prop.layer === 'ground' ? 0 : 1), draw: () => drawProp(prop),
@@ -303,7 +330,7 @@ export function mountWorld(host: HTMLElement): void {
         context.ellipse(point.x, point.y, 25, 12, 0, 0, Math.PI * 2);
         context.stroke();
         const sprite = unit.sheetId ? resolveSprite(unit.sheetId) : null;
-        if (sprite) drawFrame(sprite, 'idle', state.frame, point.x, point.y);
+        if (sprite) drawFrame(sprite, 'idle', state.frame, point.x, point.y, spriteScale);
         else {
           context.fillStyle = '#ffe2a0';
           context.font = '18px monospace';
@@ -328,7 +355,7 @@ export function mountWorld(host: HTMLElement): void {
         items.push({ depth: moving ? fromDepth + (x + y - fromDepth) * walkRatio : x + y,
           order: world.pack.authoredScene ? 4.5 : 2, draw: () => {
           const point = moving ? walkerPoint(true) : project(x, y, elevationAt(x, y));
-          drawFrame(sheet, moving ? 'walk' : 'idle', state.frame + offset, point.x, point.y);
+          drawFrame(sheet, moving ? 'walk' : 'idle', state.frame + offset, point.x, point.y, spriteScale);
         } });
       };
       addActor(state.actor.sheet, state.cell.x, state.cell.y, state.moving);
@@ -347,13 +374,13 @@ export function mountWorld(host: HTMLElement): void {
     for (const prop of [...world.map.props].sort((a, b) => (a.cell.x + a.cell.y) - (b.cell.x + b.cell.y))) drawProp(prop);
 
     const actorPoint = walkerPoint(false);
-    drawFrame(state.actor.sheet, state.moving ? 'walk' : 'idle', state.frame, actorPoint.x, actorPoint.y);
+    drawFrame(state.actor.sheet, state.moving ? 'walk' : 'idle', state.frame, actorPoint.x, actorPoint.y, spriteScale);
 
     if (state.cast) {
       const cast = [actors[0]!, actors[1]!, actors[2]!, actors[3]!, actors[4]!, actors[5]!];
       cast.forEach((actor, index) => {
         const point = project(3 + index, world.map.terrain.height - 4, 1);
-        drawFrame(actor.sheet, 'idle', state.frame + index, point.x, point.y);
+        drawFrame(actor.sheet, 'idle', state.frame + index, point.x, point.y, spriteScale);
       });
     }
   };

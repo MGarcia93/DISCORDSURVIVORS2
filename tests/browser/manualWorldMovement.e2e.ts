@@ -2,16 +2,17 @@ import { expect, test, type Page } from '@playwright/test';
 import papafrita from '../../web/assets/sprites/papafrita/map.json' with { type: 'json' };
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(({ anchor }) => {
+  await page.addInitScript(({ anchor, frameWidth }) => {
     const draw = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function (...args: any[]) {
       if (args[0] instanceof HTMLImageElement && args[0].src.includes('/sprites/papafrita/sheet.png')) {
-        (window as any).__manualFeet = { x: args[5] + anchor.x * 0.72, y: args[6] + anchor.y * 0.72 };
+        const spriteScale = args[7] / frameWidth;
+        (window as any).__manualFeet = { x: args[5] + anchor.x * spriteScale, y: args[6] + anchor.y * spriteScale };
       }
       return (draw as any).apply(this, args);
     };
     localStorage.setItem('manual-walk-sentinel', 'unchanged');
-  }, { anchor: papafrita.anchorPixels });
+  }, { anchor: papafrita.anchorPixels, frameWidth: papafrita.frameWidth });
 });
 
 const feet = (page: Page) => page.evaluate(() => (window as any).__manualFeet);
@@ -41,8 +42,8 @@ test('existing road preview, WASD, arrows, obstacles and bounds preserve saves',
   const initial = await feet(page);
   let x = 6, y = 5;
   for (const [key, dx, dy] of [
-    ['d', 1, 0], ['w', 0, -1], ['d', 1, 0], ['ArrowRight', 0, 0], ['w', 0, -1],
-    ['ArrowRight', 1, 0], ['d', 1, 0], ['d', 1, 0], ['d', 0, 0], ['s', 0, 1], ['a', -1, 0],
+    ['d', 1, 0], ['w', 0, -1], ['d', 1, 0], ['ArrowRight', 1, 0], ['w', 0, -1],
+    ['ArrowRight', 1, 0], ['d', 0, 0], ['d', 0, 0], ['d', 0, 0], ['s', 0, 1], ['a', -1, 0],
   ] as const) {
     await step(page, key); x += dx; y += dy;
     expect(await feet(page), key).toEqual({ x: initial.x + ((x - 6) - (y - 5)) * 64,

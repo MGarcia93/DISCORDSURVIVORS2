@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import firstStage from '../../data/encounters/c1-stage1.json' with { type: 'json' };
 import secondStage from '../../data/encounters/c1-stage2.json' with { type: 'json' };
 import chapterTwo from '../../data/encounters/c2-campaign.json' with { type: 'json' };
+import roadAmbush from '../../data/maps/c1/road-ambush.json' with { type: 'json' };
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -39,9 +40,13 @@ test('the viewer draws the party and enemies at real starting cells without alte
   const markers = await page.evaluate(() => ({
     width: document.querySelector('canvas')!.width, points: (window as any).__previewMarkers,
   }));
+  const imageMap = roadAmbush.imageMap;
+  const imageScale = markers.width / imageMap.reference.width;
   for (const unit of firstStage[0]!.combatants) {
     expect(markers.points).toContainEqual([
-      markers.width / 2 + (unit.cell.x - unit.cell.y) * 64, 140 + (unit.cell.x + unit.cell.y) * 32,
+      (imageMap.origin.x + (unit.cell.x - unit.cell.y) * (imageMap.diamond.width / 2)) * imageScale,
+      (imageMap.origin.y + (unit.cell.x + unit.cell.y) * (imageMap.diamond.height / 2)
+        - unit.elevation * (imageMap.heightStep ?? 0)) * imageScale,
     ]);
   }
   await page.keyboard.press('ArrowUp');

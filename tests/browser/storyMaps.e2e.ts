@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import architecture from '../../web/assets/tilesets/architecture/ds2_architecture.json' with { type: 'json' };
 import patrol from '../../data/maps/c1/goblin-patrol.json' with { type: 'json' };
 import { loadBattleMap } from '../../src/content/battleMap.js';
 import { clickTacticalCell, readTacticalUnits } from './tacticalPlay.js';
@@ -51,25 +50,24 @@ test('the same authored encounter opens in the real battle renderer without camp
   expect(errors).toEqual([]);
 });
 
-test('the Cragmaw approach shows the cave entrance and enclosing rock architecture', async ({ page }, info) => {
+test('the Cragmaw approach displays its painted cave map', async ({ page }, info) => {
   await page.addInitScript(() => {
     const original = CanvasRenderingContext2D.prototype.drawImage;
     const clear = CanvasRenderingContext2D.prototype.clearRect;
     const store = window as any;
     CanvasRenderingContext2D.prototype.clearRect = function (...args) {
-      store.__storyArchitecture = [];
+      store.__paintedMaps = [];
       return clear.apply(this, args);
     };
     CanvasRenderingContext2D.prototype.drawImage = function (...args: any[]) {
-      if (args[0] instanceof HTMLImageElement && args[0].src.includes('ds2_architecture.png')) {
-        (store.__storyArchitecture ??= []).push(args.slice(1, 5));
+      if (args[0] instanceof HTMLImageElement && args[0].src.includes('M07-cave-mouth')) {
+        (store.__paintedMaps ??= []).push(args.slice(1, 5));
       }
       return (original as any).apply(this, args);
     };
   });
   await page.goto('/dev/maps.html?world=c1.cave-mouth');
-  const mouth = architecture.frames.forest_cave_cave_mouth.frame;
-  await expect.poll(() => page.evaluate(() => (window as any).__storyArchitecture ?? []))
-    .toContainEqual([mouth.x, mouth.y, mouth.w, mouth.h]);
+  await expect.poll(() => page.evaluate(() => (window as any).__paintedMaps ?? []))
+    .toContainEqual([0, 0, 2240, 1280]);
   await page.screenshot({ path: info.outputPath('cragmaw-cave-approach.png'), fullPage: true });
 });
