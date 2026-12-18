@@ -1,4 +1,4 @@
-"""Import the supplied Canteros painted maps into chapter-one and chapter-two campaign data.
+"""Import the supplied Canteros painted maps into chapter-one through chapter-four campaign data.
 
 The supplied ``maps.json`` and PNG files are read-only inputs. Each PNG is
 2240x1280 (280x160 reference at 8x) with a 16x8 diamond, 32px engine height
@@ -16,9 +16,11 @@ root = Path(__file__).resolve().parents[1]
 SOURCE_ROOTS = {
     'c1': Path('/home/max/ds2_50_mapas_v3/DS2_Canteros_C1'),
     'c2': Path('/home/max/ds2_50_mapas_v3/DS2_Canteros_C2'),
+    'c3': Path('/home/max/ds2_50_mapas_v3/DS2_Canteros_C3'),
+    'c4': Path('/home/max/ds2_50_mapas_v3/DS2_Canteros_C4'),
 }
-if len(sys.argv) == 3:
-    SOURCE_ROOTS = {'c1': Path(sys.argv[1]), 'c2': Path(sys.argv[2])}
+if len(sys.argv) == 5:
+    SOURCE_ROOTS = {key: Path(value) for key, value in zip(('c1', 'c2', 'c3', 'c4'), sys.argv[1:5])}
 
 REFERENCE_W, REFERENCE_H = 280, 160
 IMAGE_W, IMAGE_H = 2240, 1280
@@ -77,6 +79,64 @@ c2_defs = [
      ['amb-drip-b', 'amb-drip-c']),
     ('c2-s4-glasstaff', 'c2.glasstaff-gallery', 'glasstaff-gallery.json', 'dungeon', 'flagstone',
      ['amb-drip-a', 'amb-cricket-b']),
+]
+c3_defs = [
+    ('c3-s1-road', 'c3.north-road', 'north-road.json', 'forest', 'road',
+     ['amb-cricket-b', 'amb-leaves-a', 'amb-bird-c']),
+    ('c3-s1-camp', 'c3.stream-camp', 'stream-camp.json', 'forest', 'grass',
+     ['amb-cricket-b', 'amb-leaves-a', 'amb-bird-c']),
+    ('c3-s1-negotiated', 'c3.stone-bridge', 'stone-bridge.json', 'dungeon', 'flagstone',
+     ['amb-cricket-b', 'amb-leaves-a', 'amb-bird-c']),
+    ('c3-s1-alert', 'c3.hill-watch', 'hill-watch.json', 'forest', 'grass',
+     ['amb-cricket-b', 'amb-leaves-a', 'amb-bird-c']),
+    ('c3-s2-gate', 'c3.castle-entry', 'castle-entry.json', 'dungeon', 'flagstone',
+     ['amb-drip-a', 'amb-drip-b']),
+    ('c3-s2-patrol', 'c3.castle-services', 'castle-services.json', 'dungeon', 'flagstone',
+     ['amb-bird-c', 'amb-leaves-a', 'amb-cricket-a']),
+    ('c3-s2-hall', 'c3.north-wing', 'north-wing.json', 'dungeon', 'flagstone',
+     ['amb-drip-b', 'amb-cricket-a']),
+    ('c3-s2-grol', 'c3.grol-room', 'grol-room.json', 'dungeon', 'flagstone',
+     ['amb-drip-b', 'amb-cricket-a']),
+    ('c3-s2-gundren', 'c3.grol-room', 'grol-room.json', 'dungeon', 'flagstone',
+     ['amb-drip-b', 'amb-cricket-a']),
+    ('c3-s2-no-alarm', 'c3.castle-entry', 'castle-entry.json', 'dungeon', 'flagstone',
+     ['amb-drip-a', 'amb-drip-b']),
+    ('c3-s3a-village', 'c3.thundertree-edge', 'thundertree-edge.json', 'ruins', 'road',
+     ['amb-bird-c', 'amb-leaves-a', 'amb-cricket-b']),
+    ('c3-s3a-ruins', 'c3.thundertree-crossing', 'thundertree-crossing.json', 'ruins', 'road',
+     ['amb-bird-c', 'amb-leaves-a', 'amb-cricket-b']),
+    ('c3-s3a-cultists', 'c3.reidoth-house', 'reidoth-house.json', 'ruins', 'road',
+     ['amb-bird-c', 'amb-leaves-a', 'amb-cricket-b']),
+    ('c3-s3a-venomfang', 'c3.venomfang-tower', 'venomfang-tower.json', 'ruins', 'road',
+     ['amb-bird-c', 'amb-cricket-a']),
+    ('c3-s3b-raiders', 'c3.wyvern-road', 'wyvern-road.json', 'forest', 'road',
+     ['amb-cricket-b', 'amb-leaves-a', 'amb-bird-c']),
+    ('c3-s3b-camp', 'c3.hidden-rock-camp', 'hidden-rock-camp.json', 'forest', 'grass',
+     ['amb-cricket-b', 'amb-leaves-a', 'amb-bird-c']),
+    ('c3-s3b-brughor-gog', 'c3.brughor-chamber', 'brughor-chamber.json', 'cave', 'stone',
+     ['amb-cricket-b', 'amb-leaves-a', 'amb-bird-c']),
+    ('c3-s4-mercenaries', 'c3.mercenary-road', 'mercenary-road.json', 'forest', 'road',
+     ['amb-bird-c', 'amb-leaves-a', 'amb-cricket-a']),
+]
+c4_defs = [
+    ('c4-s1-galleries', 'c4.extraction-galleries', 'extraction-galleries.json', 'mine', 'stone',
+     ['amb-drip-a', 'amb-drip-b']),
+    ('c4-s1-entrance', 'c4.collapsed-entrance', 'collapsed-entrance.json', 'mine', 'stone',
+     ['amb-drip-a', 'amb-drip-b']),
+    ('c4-s1-guardians', 'c4.forgotten-guardroom', 'forgotten-guardroom.json', 'dungeon', 'flagstone',
+     ['amb-drip-a', 'amb-drip-b']),
+    ('c4-s2-south', 'c4.south-barracks', 'south-barracks.json', 'mine', 'stone',
+     ['amb-drip-a', 'amb-drip-b']),
+    ('c4-s2-north', 'c4.north-barracks', 'north-barracks.json', 'mine', 'stone',
+     ['amb-drip-a', 'amb-drip-b']),
+    ('c4-s2-forge', 'c4.ancient-smelter', 'ancient-smelter.json', 'mine', 'stone',
+     ['amb-drip-b', 'amb-drip-c', 'amb-cricket-a']),
+    ('c4-s2-mormesk', 'c4.star-cavern', 'star-cavern.json', 'mine', 'stone',
+     ['amb-drip-b', 'amb-drip-c', 'amb-cricket-a']),
+    ('c4-s2-spectator', 'c4.spell-forge-workshop', 'spell-forge-workshop.json', 'mine', 'stone',
+     ['amb-drip-b', 'amb-drip-c', 'amb-cricket-a']),
+    ('c4-s3-nezznar', 'c4.nezznar-room', 'nezznar-room.json', 'mine', 'stone',
+     ['amb-drip-a', 'amb-drip-c', 'amb-cricket-b']),
 ]
 
 # Chest anchors are source lattice coordinates; the importer shifts them with
@@ -154,7 +214,7 @@ def validate_source(definition):
 
 def make_map(definition, map_id, map_file, tileset, material, ambience, image_name):
     cells = validate_source(definition)
-    source_images = Path(SOURCE_ROOTS['c1' if map_id.startswith('c1.') else 'c2'])
+    source_images = Path(SOURCE_ROOTS[map_id.split('.', 1)[0]])
     image_path = source_images / definition['image']
     image = image_path.read_bytes()
     if not image.startswith(b'\x89PNG\r\n\x1a\n'):
@@ -177,9 +237,14 @@ def make_map(definition, map_id, map_file, tileset, material, ambience, image_na
     board_w = max(panel['cell']['x'] for panel in panels) + 2
     board_h = max(panel['cell']['y'] for panel in panels) + 2
     origin_x, origin_y = definition['origin']
+    # Reference-space origin may be fractional when the source pixel origin is
+    # not a multiple of the 8x reference scale (chapter three/four use -347).
+    def reference_origin(pixel_origin):
+        return pixel_origin // SCALE if pixel_origin % SCALE == 0 else pixel_origin / SCALE
+
     origin = {
-        'x': origin_x // SCALE + (DIAMOND_W // 2) * (min_x - min_y),
-        'y': origin_y // SCALE + (HEIGHT_STEP_REFERENCE) * (min_x + min_y - 2),
+        'x': reference_origin(origin_x) + (DIAMOND_W // 2) * (min_x - min_y),
+        'y': reference_origin(origin_y) + (HEIGHT_STEP_REFERENCE) * (min_x + min_y - 2),
     }
     # Provenance check: stored reference projection reproduces every source panel.
     by_raw = {(cell['x'], cell['y']): cell for cell in cells}
@@ -246,19 +311,23 @@ def make_map(definition, map_id, map_file, tileset, material, ambience, image_na
     return panels
 
 
-for source_key, defs in (('c1', c1_defs), ('c2', c2_defs)):
+for source_key, defs in (('c1', c1_defs), ('c2', c2_defs), ('c3', c3_defs), ('c4', c4_defs)):
     source_maps = {entry['id']: entry for entry in json.loads((SOURCE_ROOTS[source_key] / 'maps.json').read_text())}
     for encounter_id, map_id, map_file, tileset, material, ambience in defs:
         definition = source_maps.get(encounter_id)
         if definition is None:
             raise ValueError(f'Missing source map for {encounter_id}')
         if map_id in written_maps:
-            # Shared map (M11/M12 share the same neighborhood and cells).
+            # Shared map (M11/M12, M28/M33 and M31/M32 share geometry and art).
             existing = written_maps[map_id]
-            if {(c['x'], c['y']) for c in definition['cells']} != set(existing['by_raw']):
+            source_cells = {(c['x'], c['y']): c for c in definition['cells']}
+            if set(source_cells) != set(existing['by_raw']):
                 raise ValueError(f'Shared map {map_id} has different cells for {encounter_id}')
+            for key, cell in source_cells.items():
+                if cell['z'] != existing['by_raw'][key]['z']:
+                    raise ValueError(f'Shared map {map_id} has different elevation for {encounter_id}')
             panels = existing['panels']
-            # Reuse source points for placement; the cells are identical.
+            # Reuse source points for placement; the cells and projections are identical.
             panels = [dict(panel, point={'x': cell['px'], 'y': cell['py']})
                       for panel, cell in zip(existing['panels'],
                                              [existing['by_raw'][(p['raw_x'], p['raw_y'])] for p in existing['panels']])]
@@ -286,7 +355,7 @@ for source_key, defs in (('c1', c1_defs), ('c2', c2_defs)):
 # Place every existing combatant on a unique closest panel to its source anchor.
 encounter_files = [
     'data/encounters/c1-stage1.json', 'data/encounters/c1-stage2.json', 'data/encounters/c1-stage3.json',
-    'data/encounters/c2-campaign.json',
+    'data/encounters/c2-campaign.json', 'data/encounters/c3-campaign.json', 'data/encounters/c4-campaign.json',
 ]
 for encounter_file in encounter_files:
     path = root / encounter_file
@@ -319,4 +388,4 @@ for encounter_file in encounter_files:
     path.write_text(json.dumps(entries, indent=2) + '\n')
     print('Updated encounters:', encounter_file)
 
-print('Imported Canteros chapter-one and chapter-two image maps; source files unchanged.')
+print('Imported Canteros chapter-one through chapter-four image maps; source files unchanged.')

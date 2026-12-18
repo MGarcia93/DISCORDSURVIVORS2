@@ -8,24 +8,29 @@
     "amb-bird-c"
   ],
   "rows": [
-    "000000000000000000",
-    "000000000000000000",
-    "000000000000000000",
-    "000012211111333000",
-    "000012211141333000",
-    "005661111111333000",
-    "005661111111333000",
-    "000661111111333000",
-    "000661117771333000",
-    "000661117771700000",
-    "000660007777700000",
-    "000000007777777000",
-    "000000007777777000",
-    "000000000077777000",
-    "000000000077777000",
-    "000000000077777000",
-    "000000000077777000",
-    "000000000000000000"
+    "00000000000000",
+    "00000000100000",
+    "00000111111000",
+    "00011111110000",
+    "00111111111100",
+    "00111111111110",
+    "00111111111110",
+    "00111111111010",
+    "00111111111000",
+    "00011111111100",
+    "00011111111110",
+    "01112111111110",
+    "01112111111110",
+    "01122111111110",
+    "00112111111100",
+    "00112111111100",
+    "00011101111100",
+    "00001000110000",
+    "00001100110000",
+    "00001111110000",
+    "00000111000000",
+    "00000111000000",
+    "00000000000000"
   ],
   "legend": {
     "0": {
@@ -36,165 +41,33 @@
     },
     "1": {
       "material": "grass",
-      "elevation": 1,
+      "elevation": 0,
       "blocked": false,
       "blocksSight": false
     },
     "2": {
       "material": "grass",
       "elevation": 1,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "3": {
-      "material": "grass",
-      "elevation": 4,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "4": {
-      "material": "grass",
-      "elevation": 1,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "5": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "6": {
-      "material": "grass",
-      "elevation": 3,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "7": {
-      "material": "grass",
-      "elevation": 0,
       "blocked": false,
       "blocksSight": false
     }
   },
-  "props": [
-    {
-      "cell": {
-        "x": 8,
-        "y": 6
-      },
-      "sprite": "campfire_01",
-      "layer": "ground"
+  "props": [],
+  "maxStep": 1,
+  "imageMap": {
+    "image": "M39-hidden-rock-camp.png",
+    "reference": {
+      "width": 280,
+      "height": 160
     },
-    {
-      "cell": {
-        "x": 10,
-        "y": 4
-      },
-      "sprite": "crate_01",
-      "layer": "ground"
+    "diamond": {
+      "width": 16,
+      "height": 8
     },
-    {
-      "cell": {
-        "x": 4,
-        "y": 9
-      },
-      "sprite": "rock_cluster_01",
-      "layer": "ground"
+    "origin": {
+      "x": 164,
+      "y": 24.625
     },
-    {
-      "cell": {
-        "x": 4,
-        "y": 6
-      },
-      "sprite": "forest_cave_cliff_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -2,
-          "y": -1
-        },
-        {
-          "x": -1,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 14,
-        "y": 6
-      },
-      "sprite": "forest_cave_cliff_y",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -1,
-          "y": -2
-        },
-        {
-          "x": 0,
-          "y": -2
-        },
-        {
-          "x": -1,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 6,
-        "y": 4
-      },
-      "sprite": "camp_tent",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -1,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    }
-  ]
+    "heightStep": 4
+  }
 }

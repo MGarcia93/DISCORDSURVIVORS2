@@ -8,20 +8,31 @@
     "amb-bird-c"
   ],
   "rows": [
-    "000000000000000000",
-    "000000000000100000",
-    "000000000002222200",
-    "000003333002222200",
-    "000003343002222200",
-    "000003333222222200",
-    "000155522222222200",
-    "000555522222200000",
-    "002555522262200000",
-    "002222221752200000",
-    "002222225550000000",
-    "002222220000000000",
-    "000000000000000000",
-    "000000000000000000"
+    "0000000000000000",
+    "0000000001111100",
+    "0000002221111100",
+    "0000002221111100",
+    "0000222211111110",
+    "0002222111111100",
+    "0002222211111100",
+    "0002222211111100",
+    "0002222211111100",
+    "0022222111111100",
+    "0022221111111100",
+    "0022221111111110",
+    "0222221111110000",
+    "0222221111000000",
+    "0222211111000000",
+    "0222111111000000",
+    "0222111111000000",
+    "0222111111000000",
+    "0222111111111000",
+    "0221111111111000",
+    "0010011111111000",
+    "0010001111110000",
+    "0000000100000000",
+    "0000001100000000",
+    "0000000000000000"
   ],
   "legend": {
     "0": {
@@ -31,93 +42,34 @@
       "blocksSight": false
     },
     "1": {
-      "material": "grass",
+      "material": "road",
       "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
+      "blocked": false,
+      "blocksSight": false
     },
     "2": {
       "material": "road",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "3": {
-      "material": "grass",
       "elevation": 1,
       "blocked": false,
-      "blocksSight": false
-    },
-    "4": {
-      "material": "grass",
-      "elevation": 1,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "5": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "6": {
-      "material": "road",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false
-    },
-    "7": {
-      "material": "grass",
-      "elevation": 0,
-      "blocked": true,
       "blocksSight": false
     }
   },
-  "props": [
-    {
-      "cell": {
-        "x": 8,
-        "y": 9
-      },
-      "sprite": "wagon_01"
+  "props": [],
+  "maxStep": 1,
+  "imageMap": {
+    "image": "M24-north-road.png",
+    "reference": {
+      "width": 280,
+      "height": 160
     },
-    {
-      "cell": {
-        "x": 9,
-        "y": 9
-      },
-      "sprite": "crate_01",
-      "layer": "ground"
+    "diamond": {
+      "width": 16,
+      "height": 8
     },
-    {
-      "cell": {
-        "x": 3,
-        "y": 6
-      },
-      "sprite": "tree_big_01"
+    "origin": {
+      "x": 172,
+      "y": 4.625
     },
-    {
-      "cell": {
-        "x": 12,
-        "y": 1
-      },
-      "sprite": "tree_big_02"
-    },
-    {
-      "cell": {
-        "x": 7,
-        "y": 4
-      },
-      "sprite": "rock_medium_01",
-      "layer": "ground"
-    },
-    {
-      "cell": {
-        "x": 10,
-        "y": 8
-      },
-      "sprite": "sack_01",
-      "layer": "ground"
-    }
-  ]
+    "heightStep": 4
+  }
 }

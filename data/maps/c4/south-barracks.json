@@ -7,20 +7,32 @@
     "amb-drip-b"
   ],
   "rows": [
-    "000000000000000000",
-    "000000000000000000",
-    "000011111111111100",
-    "000022222222222300",
-    "000024422442222210",
-    "000022222222222210",
-    "000022222222222210",
-    "000022222222222210",
-    "002222222222222210",
-    "002222222222222210",
-    "002222442224424210",
-    "002222222222222200",
-    "000001111111111000",
-    "000000000000000000"
+    "000000000",
+    "000011000",
+    "010011000",
+    "011111000",
+    "001111000",
+    "000111100",
+    "000111110",
+    "011111110",
+    "011111000",
+    "001111000",
+    "000111100",
+    "000111110",
+    "011111110",
+    "011110000",
+    "011111000",
+    "011111000",
+    "001111110",
+    "000111110",
+    "011111110",
+    "011111110",
+    "011111110",
+    "011111110",
+    "011111110",
+    "011111100",
+    "011111100",
+    "000000000"
   ],
   "legend": {
     "0": {
@@ -31,159 +43,27 @@
     },
     "1": {
       "material": "stone",
-      "elevation": 3,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "2": {
-      "material": "stone",
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
-    },
-    "3": {
-      "material": "stone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": true
-    },
-    "4": {
-      "material": "stone",
-      "elevation": 0,
-      "blocked": true,
-      "blocksSight": false
     }
   },
-  "props": [
-    {
-      "cell": {
-        "x": 14,
-        "y": 10
-      },
-      "sprite": "crate_01"
+  "props": [],
+  "maxStep": 1,
+  "imageMap": {
+    "image": "M45-south-barracks.png",
+    "reference": {
+      "width": 280,
+      "height": 160
     },
-    {
-      "cell": {
-        "x": 15,
-        "y": 3
-      },
-      "sprite": "tool_rack_01"
+    "diamond": {
+      "width": 16,
+      "height": 8
     },
-    {
-      "cell": {
-        "x": 6,
-        "y": 4
-      },
-      "sprite": "bunk_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
+    "origin": {
+      "x": 212,
+      "y": 24.625
     },
-    {
-      "cell": {
-        "x": 10,
-        "y": 4
-      },
-      "sprite": "bunk_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 7,
-        "y": 10
-      },
-      "sprite": "bunk_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 12,
-        "y": 10
-      },
-      "sprite": "bunk_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 9,
-        "y": 2
-      },
-      "sprite": "mine_retaining_wall_x",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": -2,
-          "y": 0
-        },
-        {
-          "x": -1,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "cell": {
-        "x": 16,
-        "y": 7
-      },
-      "sprite": "mine_retaining_wall_y",
-      "atlas": "architecture",
-      "footprint": [
-        {
-          "x": 0,
-          "y": -2
-        },
-        {
-          "x": 0,
-          "y": -1
-        },
-        {
-          "x": 0,
-          "y": 0
-        }
-      ]
-    }
-  ]
+    "heightStep": 4
+  }
 }

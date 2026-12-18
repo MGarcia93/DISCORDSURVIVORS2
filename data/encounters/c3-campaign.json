@@ -9,8 +9,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 4,
-          "y": 10
+          "x": 2,
+          "y": 21
         },
         "elevation": 0
       },
@@ -20,8 +20,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 4,
-          "y": 9
+          "x": 2,
+          "y": 20
         },
         "elevation": 0
       },
@@ -31,10 +31,10 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 3,
-          "y": 10
+          "x": 1,
+          "y": 19
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "ally-4",
@@ -42,10 +42,10 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 5,
-          "y": 10
+          "x": 2,
+          "y": 19
         },
-        "elevation": 0
+        "elevation": 1
       },
       {
         "id": "enemy-1",
@@ -53,8 +53,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 13,
-          "y": 4
+          "x": 12,
+          "y": 2
         },
         "elevation": 0
       },
@@ -64,8 +64,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 13,
-          "y": 3
+          "x": 11,
+          "y": 1
         },
         "elevation": 0
       },
@@ -75,8 +75,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 12,
-          "y": 4
+          "x": 13,
+          "y": 3
         },
         "elevation": 0
       }
@@ -92,8 +92,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 13,
-          "y": 13
+          "x": 19,
+          "y": 9
         },
         "elevation": 0
       },
@@ -103,8 +103,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 13,
-          "y": 12
+          "x": 18,
+          "y": 8
         },
         "elevation": 0
       },
@@ -114,8 +114,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 12,
-          "y": 13
+          "x": 18,
+          "y": 9
         },
         "elevation": 0
       },
@@ -125,8 +125,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 14,
-          "y": 13
+          "x": 19,
+          "y": 8
         },
         "elevation": 0
       },
@@ -136,10 +136,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 5,
-          "y": 5
+          "x": 4,
+          "y": 10
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-2",
@@ -148,9 +148,9 @@
         "position": 1,
         "cell": {
           "x": 5,
-          "y": 4
+          "y": 11
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-3",
@@ -158,10 +158,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 4,
-          "y": 5
+          "x": 3,
+          "y": 10
         },
-        "elevation": 1
+        "elevation": 0
       }
     ]
   },
@@ -175,8 +175,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 11,
-          "y": 14
+          "x": 5,
+          "y": 21
         },
         "elevation": 0
       },
@@ -186,8 +186,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 11,
-          "y": 13
+          "x": 4,
+          "y": 20
         },
         "elevation": 0
       },
@@ -197,8 +197,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 10,
-          "y": 14
+          "x": 6,
+          "y": 22
         },
         "elevation": 0
       },
@@ -208,8 +208,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 12,
-          "y": 14
+          "x": 5,
+          "y": 20
         },
         "elevation": 0
       },
@@ -219,8 +219,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 5,
-          "y": 4
+          "x": 8,
+          "y": 1
         },
         "elevation": 0
       },
@@ -230,8 +230,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 5,
-          "y": 3
+          "x": 9,
+          "y": 2
         },
         "elevation": 0
       },
@@ -241,8 +241,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 4,
-          "y": 4
+          "x": 8,
+          "y": 2
         },
         "elevation": 0
       }
@@ -258,8 +258,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 10,
-          "y": 10
+          "x": 2,
+          "y": 18
         },
         "elevation": 0
       },
@@ -269,8 +269,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 10,
-          "y": 9
+          "x": 1,
+          "y": 17
         },
         "elevation": 0
       },
@@ -280,8 +280,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 9,
-          "y": 10
+          "x": 1,
+          "y": 18
         },
         "elevation": 0
       },
@@ -291,8 +291,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 11,
-          "y": 10
+          "x": 2,
+          "y": 17
         },
         "elevation": 0
       },
@@ -302,10 +302,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 6,
-          "y": 6
+          "x": 7,
+          "y": 2
         },
-        "elevation": 1
+        "elevation": 2
       },
       {
         "id": "enemy-2",
@@ -313,10 +313,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 5,
-          "y": 6
+          "x": 6,
+          "y": 1
         },
-        "elevation": 1
+        "elevation": 2
       },
       {
         "id": "enemy-3",
@@ -324,10 +324,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 7,
-          "y": 6
+          "x": 8,
+          "y": 3
         },
-        "elevation": 1
+        "elevation": 2
       }
     ]
   },
@@ -341,8 +341,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 12,
-          "y": 13
+          "x": 15,
+          "y": 6
         },
         "elevation": 0
       },
@@ -352,8 +352,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 12
+          "x": 14,
+          "y": 5
         },
         "elevation": 0
       },
@@ -363,8 +363,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 11,
-          "y": 13
+          "x": 14,
+          "y": 6
         },
         "elevation": 0
       },
@@ -374,8 +374,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 13,
-          "y": 13
+          "x": 15,
+          "y": 7
         },
         "elevation": 0
       },
@@ -385,10 +385,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 6,
-          "y": 6
+          "x": 4,
+          "y": 5
         },
-        "elevation": 2
+        "elevation": 0
       },
       {
         "id": "enemy-2",
@@ -396,8 +396,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 5,
-          "y": 6
+          "x": 3,
+          "y": 4
         },
         "elevation": 0
       },
@@ -407,10 +407,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 7,
+          "x": 5,
           "y": 6
         },
-        "elevation": 2
+        "elevation": 0
       }
     ]
   },
@@ -424,8 +424,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 12,
-          "y": 14
+          "x": 16,
+          "y": 15
         },
         "elevation": 0
       },
@@ -435,8 +435,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 13
+          "x": 15,
+          "y": 14
         },
         "elevation": 0
       },
@@ -446,8 +446,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 11,
-          "y": 14
+          "x": 17,
+          "y": 16
         },
         "elevation": 0
       },
@@ -457,8 +457,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 13,
-          "y": 14
+          "x": 15,
+          "y": 15
         },
         "elevation": 0
       },
@@ -468,8 +468,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 5,
-          "y": 4
+          "x": 7,
+          "y": 6
         },
         "elevation": 0
       },
@@ -479,8 +479,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 5,
-          "y": 3
+          "x": 8,
+          "y": 7
         },
         "elevation": 0
       },
@@ -490,8 +490,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 4,
-          "y": 4
+          "x": 6,
+          "y": 6
         },
         "elevation": 0
       }
@@ -507,8 +507,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 4,
-          "y": 9
+          "x": 3,
+          "y": 21
         },
         "elevation": 0
       },
@@ -519,7 +519,7 @@
         "position": 1,
         "cell": {
           "x": 4,
-          "y": 8
+          "y": 22
         },
         "elevation": 0
       },
@@ -529,8 +529,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 3,
-          "y": 9
+          "x": 2,
+          "y": 21
         },
         "elevation": 0
       },
@@ -540,8 +540,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 5,
-          "y": 9
+          "x": 3,
+          "y": 20
         },
         "elevation": 0
       },
@@ -551,8 +551,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 13,
-          "y": 4
+          "x": 5,
+          "y": 2
         },
         "elevation": 0
       },
@@ -562,8 +562,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 4
+          "x": 4,
+          "y": 1
         },
         "elevation": 0
       },
@@ -573,8 +573,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 6,
+          "y": 3
         },
         "elevation": 0
       }
@@ -590,8 +590,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 11,
-          "y": 14
+          "x": 15,
+          "y": 15
         },
         "elevation": 0
       },
@@ -601,8 +601,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 11,
-          "y": 13
+          "x": 14,
+          "y": 14
         },
         "elevation": 0
       },
@@ -612,8 +612,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 10,
-          "y": 14
+          "x": 14,
+          "y": 15
         },
         "elevation": 0
       },
@@ -623,7 +623,7 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 12,
+          "x": 15,
           "y": 14
         },
         "elevation": 0
@@ -634,10 +634,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 6,
-          "y": 4
+          "x": 8,
+          "y": 7
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-2",
@@ -645,10 +645,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 6,
-          "y": 3
+          "x": 7,
+          "y": 6
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-3",
@@ -656,10 +656,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 5,
-          "y": 4
+          "x": 9,
+          "y": 8
         },
-        "elevation": 1
+        "elevation": 0
       }
     ]
   },
@@ -673,8 +673,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 10,
-          "y": 11
+          "x": 15,
+          "y": 15
         },
         "elevation": 0
       },
@@ -684,8 +684,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 10,
-          "y": 10
+          "x": 14,
+          "y": 14
         },
         "elevation": 0
       },
@@ -695,8 +695,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 9,
-          "y": 11
+          "x": 14,
+          "y": 15
         },
         "elevation": 0
       },
@@ -706,8 +706,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 11,
-          "y": 11
+          "x": 15,
+          "y": 14
         },
         "elevation": 0
       },
@@ -717,10 +717,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 6,
-          "y": 4
+          "x": 7,
+          "y": 7
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-2",
@@ -728,10 +728,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 6,
-          "y": 3
+          "x": 8,
+          "y": 8
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-3",
@@ -739,10 +739,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 5,
-          "y": 4
+          "x": 6,
+          "y": 7
         },
-        "elevation": 1
+        "elevation": 0
       }
     ]
   },
@@ -756,7 +756,7 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 7,
+          "x": 4,
           "y": 5
         },
         "elevation": 0
@@ -767,10 +767,10 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 6,
-          "y": 6
+          "x": 3,
+          "y": 4
         },
-        "elevation": 2
+        "elevation": 0
       },
       {
         "id": "ally-3",
@@ -778,8 +778,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 7,
-          "y": 4
+          "x": 5,
+          "y": 6
         },
         "elevation": 0
       },
@@ -789,7 +789,7 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 8,
+          "x": 3,
           "y": 5
         },
         "elevation": 0
@@ -800,8 +800,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 12,
-          "y": 13
+          "x": 15,
+          "y": 6
         },
         "elevation": 0
       },
@@ -811,8 +811,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 12
+          "x": 14,
+          "y": 5
         },
         "elevation": 0
       },
@@ -822,8 +822,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 11,
-          "y": 13
+          "x": 14,
+          "y": 6
         },
         "elevation": 0
       }
@@ -839,8 +839,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 12,
-          "y": 14
+          "x": 15,
+          "y": 17
         },
         "elevation": 0
       },
@@ -850,8 +850,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 13
+          "x": 14,
+          "y": 16
         },
         "elevation": 0
       },
@@ -861,8 +861,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 11,
-          "y": 14
+          "x": 14,
+          "y": 17
         },
         "elevation": 0
       },
@@ -872,8 +872,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 13,
-          "y": 14
+          "x": 15,
+          "y": 16
         },
         "elevation": 0
       },
@@ -883,10 +883,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 5,
-          "y": 5
+          "x": 2,
+          "y": 2
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-2",
@@ -894,8 +894,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 5,
-          "y": 4
+          "x": 1,
+          "y": 1
         },
         "elevation": 0
       },
@@ -905,10 +905,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 4,
-          "y": 5
+          "x": 3,
+          "y": 3
         },
-        "elevation": 1
+        "elevation": 0
       }
     ]
   },
@@ -922,8 +922,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 4,
-          "y": 13
+          "x": 11,
+          "y": 21
         },
         "elevation": 0
       },
@@ -933,8 +933,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 4,
-          "y": 12
+          "x": 10,
+          "y": 20
         },
         "elevation": 0
       },
@@ -944,8 +944,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 3,
-          "y": 13
+          "x": 10,
+          "y": 21
         },
         "elevation": 0
       },
@@ -955,8 +955,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 5,
-          "y": 13
+          "x": 11,
+          "y": 20
         },
         "elevation": 0
       },
@@ -966,8 +966,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 12,
-          "y": 4
+          "x": 3,
+          "y": 2
         },
         "elevation": 0
       },
@@ -977,8 +977,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 3
+          "x": 2,
+          "y": 1
         },
         "elevation": 0
       },
@@ -988,8 +988,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 11,
-          "y": 4
+          "x": 4,
+          "y": 3
         },
         "elevation": 0
       }
@@ -1005,8 +1005,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 11,
-          "y": 13
+          "x": 13,
+          "y": 16
         },
         "elevation": 0
       },
@@ -1016,8 +1016,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 11,
-          "y": 12
+          "x": 12,
+          "y": 15
         },
         "elevation": 0
       },
@@ -1027,8 +1027,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 10,
-          "y": 13
+          "x": 12,
+          "y": 16
         },
         "elevation": 0
       },
@@ -1038,8 +1038,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 12,
-          "y": 13
+          "x": 13,
+          "y": 15
         },
         "elevation": 0
       },
@@ -1049,8 +1049,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 6,
-          "y": 7
+          "x": 7,
+          "y": 6
         },
         "elevation": 1
       },
@@ -1060,8 +1060,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 5,
-          "y": 7
+          "x": 6,
+          "y": 5
         },
         "elevation": 1
       },
@@ -1071,8 +1071,8 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 7,
-          "y": 7
+          "x": 6,
+          "y": 6
         },
         "elevation": 1
       }
@@ -1088,8 +1088,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 14,
-          "y": 15
+          "x": 15,
+          "y": 12
         },
         "elevation": 0
       },
@@ -1100,7 +1100,7 @@
         "position": 1,
         "cell": {
           "x": 14,
-          "y": 14
+          "y": 11
         },
         "elevation": 0
       },
@@ -1110,8 +1110,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 13,
-          "y": 15
+          "x": 14,
+          "y": 12
         },
         "elevation": 0
       },
@@ -1121,8 +1121,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 15,
-          "y": 15
+          "x": 13,
+          "y": 11
         },
         "elevation": 0
       },
@@ -1132,10 +1132,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 6,
-          "y": 5
+          "x": 2,
+          "y": 11
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-2",
@@ -1143,10 +1143,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 6,
-          "y": 4
+          "x": 3,
+          "y": 12
         },
-        "elevation": 1
+        "elevation": 0
       }
     ]
   },
@@ -1160,8 +1160,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 14,
-          "y": 4
+          "x": 9,
+          "y": 2
         },
         "elevation": 0
       },
@@ -1171,8 +1171,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 14,
-          "y": 3
+          "x": 8,
+          "y": 1
         },
         "elevation": 0
       },
@@ -1182,8 +1182,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 13,
-          "y": 4
+          "x": 10,
+          "y": 3
         },
         "elevation": 0
       },
@@ -1193,8 +1193,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 15,
-          "y": 4
+          "x": 8,
+          "y": 2
         },
         "elevation": 0
       },
@@ -1204,8 +1204,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 4,
-          "y": 10
+          "x": 2,
+          "y": 23
         },
         "elevation": 0
       },
@@ -1215,8 +1215,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 4,
-          "y": 9
+          "x": 1,
+          "y": 22
         },
         "elevation": 0
       },
@@ -1227,7 +1227,7 @@
         "position": 2,
         "cell": {
           "x": 3,
-          "y": 10
+          "y": 24
         },
         "elevation": 0
       }
@@ -1243,8 +1243,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 12,
-          "y": 14
+          "x": 6,
+          "y": 21
         },
         "elevation": 0
       },
@@ -1254,8 +1254,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 13
+          "x": 5,
+          "y": 20
         },
         "elevation": 0
       },
@@ -1265,8 +1265,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 11,
-          "y": 14
+          "x": 5,
+          "y": 21
         },
         "elevation": 0
       },
@@ -1276,8 +1276,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 13,
-          "y": 14
+          "x": 6,
+          "y": 20
         },
         "elevation": 0
       },
@@ -1288,9 +1288,9 @@
         "position": 0,
         "cell": {
           "x": 5,
-          "y": 5
+          "y": 4
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-2",
@@ -1298,10 +1298,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 6,
-          "y": 5
+          "x": 4,
+          "y": 3
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-3",
@@ -1309,10 +1309,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 5,
-          "y": 6
+          "x": 6,
+          "y": 5
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-4",
@@ -1323,7 +1323,7 @@
           "x": 4,
           "y": 4
         },
-        "elevation": 1
+        "elevation": 0
       }
     ]
   },
@@ -1337,8 +1337,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 4,
-          "y": 14
+          "x": 7,
+          "y": 17
         },
         "elevation": 0
       },
@@ -1348,8 +1348,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 4,
-          "y": 13
+          "x": 6,
+          "y": 16
         },
         "elevation": 0
       },
@@ -1359,8 +1359,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 3,
-          "y": 14
+          "x": 6,
+          "y": 17
         },
         "elevation": 0
       },
@@ -1370,8 +1370,8 @@
         "side": "ally",
         "position": 3,
         "cell": {
-          "x": 5,
-          "y": 14
+          "x": 7,
+          "y": 16
         },
         "elevation": 0
       },
@@ -1381,10 +1381,10 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 12,
-          "y": 5
+          "x": 8,
+          "y": 3
         },
-        "elevation": 1
+        "elevation": 0
       },
       {
         "id": "enemy-2",
@@ -1392,10 +1392,10 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 4
+          "x": 7,
+          "y": 2
         },
-        "elevation": 1
+        "elevation": 0
       }
     ]
   },
@@ -1409,8 +1409,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 4,
-          "y": 10
+          "x": 5,
+          "y": 20
         },
         "elevation": 0
       },
@@ -1420,8 +1420,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 4,
-          "y": 9
+          "x": 6,
+          "y": 21
         },
         "elevation": 0
       },
@@ -1431,8 +1431,8 @@
         "side": "ally",
         "position": 2,
         "cell": {
-          "x": 3,
-          "y": 10
+          "x": 5,
+          "y": 19
         },
         "elevation": 0
       },
@@ -1443,7 +1443,7 @@
         "position": 3,
         "cell": {
           "x": 5,
-          "y": 10
+          "y": 21
         },
         "elevation": 0
       },
@@ -1453,8 +1453,8 @@
         "side": "enemy",
         "position": 0,
         "cell": {
-          "x": 12,
-          "y": 4
+          "x": 9,
+          "y": 3
         },
         "elevation": 0
       },
@@ -1464,8 +1464,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 12,
-          "y": 3
+          "x": 8,
+          "y": 2
         },
         "elevation": 0
       },
@@ -1475,10 +1475,10 @@
         "side": "enemy",
         "position": 2,
         "cell": {
-          "x": 11,
+          "x": 10,
           "y": 4
         },
-        "elevation": 1
+        "elevation": 0
       }
     ]
   }
