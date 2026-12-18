@@ -153,6 +153,17 @@ placement_anchor_source_cells = {
     'c1-s2-patrol': {'party': (19, 12), 'enemy': (9, 17)},
 }
 
+# Source masks are approximate; cells whose painted surface is actually a vertical
+# cliff face (and therefore make a token sprite appear to float in mid-air) are
+# blocked while keeping the original board origin/bounds.
+blocked_source_cells = {
+    # M38: the nine H1 panels sit on the painted rock wall behind the broken wagon.
+    'c3-s3b-raiders': {
+        (11, 16), (12, 16), (11, 15), (12, 15), (13, 15),
+        (11, 14), (12, 14), (13, 14), (12, 13),
+    },
+}
+
 out_images = root / 'web/assets/image-maps'
 alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+,-/:;<=>?@[]^_{|}~'
 
@@ -212,8 +223,9 @@ def validate_source(definition):
     return cells
 
 
-def make_map(definition, map_id, map_file, tileset, material, ambience, image_name):
-    cells = validate_source(definition)
+def make_map(definition, map_id, map_file, tileset, material, ambience, image_name, blocked=frozenset()):
+    all_cells = validate_source(definition)
+    cells = [cell for cell in all_cells if (cell['x'], cell['y']) not in blocked]
     source_images = Path(SOURCE_ROOTS[map_id.split('.', 1)[0]])
     image_path = source_images / definition['image']
     image = image_path.read_bytes()
@@ -225,8 +237,10 @@ def make_map(definition, map_id, map_file, tileset, material, ambience, image_na
     out_images.mkdir(parents=True, exist_ok=True)
     (out_images / image_name).write_bytes(image)
 
-    min_x = min(cell['x'] for cell in cells)
-    min_y = min(cell['y'] for cell in cells)
+    min_x = min(cell['x'] for cell in all_cells)
+    min_y = min(cell['y'] for cell in all_cells)
+    max_x = max(cell['x'] for cell in all_cells)
+    max_y = max(cell['y'] for cell in all_cells)
     panels = []
     for cell in cells:
         bx = cell['x'] - min_x + 1
@@ -234,8 +248,8 @@ def make_map(definition, map_id, map_file, tileset, material, ambience, image_na
         panels.append({'raw_x': cell['x'], 'raw_y': cell['y'],
                        'cell': {'x': bx, 'y': by}, 'elevation': cell['z'],
                        'point': {'x': cell['px'], 'y': cell['py']}})
-    board_w = max(panel['cell']['x'] for panel in panels) + 2
-    board_h = max(panel['cell']['y'] for panel in panels) + 2
+    board_w = (max_x - min_x + 1) + 2
+    board_h = (max_y - min_y + 1) + 2
     origin_x, origin_y = definition['origin']
     # Reference-space origin may be fractional when the source pixel origin is
     # not a multiple of the 8x reference scale (chapter three/four use -347).
@@ -247,7 +261,7 @@ def make_map(definition, map_id, map_file, tileset, material, ambience, image_na
         'y': reference_origin(origin_y) + (HEIGHT_STEP_REFERENCE) * (min_x + min_y - 2),
     }
     # Provenance check: stored reference projection reproduces every source panel.
-    by_raw = {(cell['x'], cell['y']): cell for cell in cells}
+    by_raw = {(cell['x'], cell['y']): cell for cell in all_cells}
     for panel in panels:
         bx, by = panel['cell']['x'], panel['cell']['y']
         rx, ry = bx + min_x - 1, by + min_y - 1
@@ -334,7 +348,8 @@ for source_key, defs in (('c1', c1_defs), ('c2', c2_defs), ('c3', c3_defs), ('c4
         else:
             source_image_num = definition['image'].replace('M', '').replace('.png', '')
             image_name = f'M{source_image_num}-{camel_name(map_file)}.png'
-            panels = make_map(definition, map_id, map_file, tileset, material, ambience, image_name)
+            panels = make_map(definition, map_id, map_file, tileset, material, ambience, image_name,
+                              blocked_source_cells.get(encounter_id, frozenset()))
         override = placement_anchor_source_cells.get(encounter_id)
         if override is None:
             party_anchor = {'x': definition['units'][0]['px'], 'y': definition['units'][0]['py']}
