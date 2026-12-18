@@ -60,6 +60,40 @@ test('every real chapter-one battle starts on legal unique panels and every enem
   }
 });
 
+test('M03 blocks painted foliage, stone walls and the barrel while keeping the crate chest panel', () => {
+  const source = JSON.parse(readFileSync('data/maps/c1/cragmaw-reinforcements.json', 'utf8'));
+  const map = loadBattleMap(source);
+  const tileAt = (x: number, y: number) => map.terrain.tiles.find((tile) => tile.cell.x === x && tile.cell.y === y)!;
+  const paintedObstacles = [
+    [5, 4], [6, 4], [5, 5], [6, 5], [3, 5], [4, 5], [3, 6], [3, 7], [4, 7], [4, 8],
+    [6, 2], [9, 4], [9, 5], [2, 6], [11, 7],
+  ] as const;
+  for (const [x, y] of paintedObstacles) expect(tileAt(x, y).blocked, `${x},${y}`).toBe(true);
+  expect(tileAt(1, 1).blocked).toBe(false);
+  expect(map.props[0]).toMatchObject({ cell: { x: 1, y: 1 }, sprite: 'crate_stack_01' });
+  expect(source.rows).toHaveLength(15);
+  expect(source.rows.every((row: string) => row.length === 13)).toBe(true);
+  expect(source.imageMap.origin).toEqual({ x: 148, y: 40 });
+
+  const open = map.terrain.tiles.filter((tile) => !tile.blocked);
+  const tiles = new Map(open.map((tile) => [`${tile.cell.x},${tile.cell.y}`, tile]));
+  const first = open[0]!.cell;
+  const seen = new Set([`${first.x},${first.y}`]);
+  const queue = [first];
+  for (let index = 0; index < queue.length; index++) {
+    const cell = queue[index]!;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const next = { x: cell.x + dx, y: cell.y + dy };
+      const key = `${next.x},${next.y}`;
+      const tile = tiles.get(key);
+      if (seen.has(key) || !tile || Math.abs(tile.elevation - tiles.get(`${cell.x},${cell.y}`)!.elevation) > (map.maxStep ?? 1)) continue;
+      seen.add(key);
+      queue.push(next);
+    }
+  }
+  expect(seen.size).toBe(open.length);
+});
+
 function files(): readonly string[] {
   return Object.keys(storyBattleSetups);
 }
