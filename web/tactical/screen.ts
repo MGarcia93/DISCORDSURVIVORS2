@@ -33,6 +33,7 @@ import { sceneryOpacity } from './sceneryOcclusion.js';
 import type { AtlasFrame, BoardAppearance, TerrainCell } from './tileset.js';
 import { projectCell, cellDiamond, drawAtlasFrame, paintTerrainCell } from './boardPainter.js';
 import type { IsoCamera } from './boardPainter.js';
+import { imagePanelLattice, type ImagePanelCell } from './imagePanelGrid.js';
 
 type Snapshot = TacticalSession['snapshot'];
 type Mode = 'idle' | 'move' | 'target' | 'over' | 'busy';
@@ -371,22 +372,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const imagePanelCells = imageMap
     ? terrainCells.filter((tile) => tile.material !== 'void').map((tile) => tile.cell)
     : [];
-  /** Whole-image lattice so painted scenery outside walkable panels still reads as tiled ground. */
-  const imageGridCells: readonly Cell[] = (() => {
-    if (!imageMap) return [];
-    const halfW = imageMap.diamond.width / 2;
-    const halfH = imageMap.diamond.height / 2;
-    const minU = Math.ceil((-halfW - imageMap.origin.x) / halfW);
-    const maxU = Math.floor((imageMap.reference.width + halfW - imageMap.origin.x) / halfW);
-    const minV = Math.ceil((-halfH - imageMap.origin.y) / halfH);
-    const maxV = Math.floor((imageMap.reference.height + halfH - imageMap.origin.y) / halfH);
-    const cells: Cell[] = [];
-    for (let u = minU; u <= maxU; u++) for (let v = minV; v <= maxV; v++) {
-      if ((u + v) % 2 !== 0) continue;
-      cells.push({ x: (u + v) / 2, y: (v - u) / 2 });
-    }
-    return cells;
-  })();
+  let imageLattice: readonly ImagePanelCell[] | undefined;
+  function fullImagePanels(): readonly ImagePanelCell[] {
+    if (!imageMap || !imageMapReady || !imageMapImage?.complete || !imageMapImage.naturalWidth) return [];
+    return imageLattice ??= imagePanelLattice(imageMap, terrainCells, imageMapImage);
+  }
   function imageViewport(): { scale: number; offsetX: number; offsetY: number; width: number; height: number } {
     if (!imageMap) return { scale: 1, offsetX: 0, offsetY: 0, width: VIEW_W, height: VIEW_H };
     // On desktop keep the painted board clear of the fixed Party/Log panel so every
@@ -1245,8 +1235,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   /** Every image lattice panel reads as tiled; walkable panels add terrain texture and elevation. */
   function drawImagePanels(): void {
     if (!imageMap) return;
+    const panels = fullImagePanels();
+    if (!panels.length) return;
     const view = imageViewport();
-    const key = `${VIEW_W}x${VIEW_H}@${dpr}:${view.scale}:${view.offsetX}:${view.offsetY}:${panX}:${panY}`;
+    const key = `${imageMap.image}:${VIEW_W}x${VIEW_H}@${dpr}:${view.scale}:${view.offsetX}:${view.offsetY}:${panX}:${panY}`;
     if (imageGridLayer?.key !== key) {
       const layer = document.createElement('canvas');
       layer.width = VIEW_W * dpr;
@@ -1259,10 +1251,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       layerCtx.clip();
       const halfW = (imageMap.diamond.width / 2) * view.scale;
       const halfH = (imageMap.diamond.height / 2) * view.scale;
-      for (const cell of imageGridCells) {
-        const point = imageCellPoint(cell, 0);
+      for (const panel of panels) {
+        const point = imageCellPoint(panel.cell, panel.elevation);
         drawPanelShade(layerCtx, { x: view.offsetX + point.x * view.scale + panX,
-          y: view.offsetY + point.y * view.scale + panY }, halfW, halfH, tileHash(cell.x, cell.y));
+          y: view.offsetY + point.y * view.scale + panY }, halfW, halfH,
+          tileHash(panel.cell.x, panel.cell.y));
       }
       imageGridLayer = { key, canvas: layer };
     }

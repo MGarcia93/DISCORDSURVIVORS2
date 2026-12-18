@@ -20,6 +20,7 @@ import heroSources from '../../data/combat/heroes.json' with { type: 'json' };
 import enemySources from '../../data/combat/enemies.json' with { type: 'json' };
 import { CLIMBABLE_BUILDING_MAP, CLIMBABLE_BUILDING_APPEARANCE, CLIMBABLE_BUILDING_START } from '../tactical/climbableBuilding.js';
 import { storyImageUrl } from '../tactical/chapter1ImageMaps.js';
+import { imagePanelLattice } from '../tactical/imagePanelGrid.js';
 
 /**
  * World sandbox: draws an authored battle map with the real tileset atlas and lets one
@@ -304,32 +305,33 @@ export function mountWorld(host: HTMLElement): void {
   let imageGridLayer: { key: string; canvas: HTMLCanvasElement } | undefined;
   /** Whole-image lattice: every painted cell reads as a panel; only map tiles are walkable. */
   const drawImagePanelGrid = (world: World, imageMap: NonNullable<BattleMap['imageMap']>): void => {
-    const key = `${world.id}:${canvas.width}x${canvas.height}`;
+    const image = imageOf(storyImageUrl(imageMap.image));
+    if (!image.complete || !image.naturalWidth) return;
+    const key = `${world.id}:${canvas.width}x${canvas.height}:${image.src}`;
     if (imageGridLayer?.key !== key) {
       const layer = document.createElement('canvas');
       layer.width = canvas.width;
       layer.height = canvas.height;
       const layerCtx = layer.getContext('2d');
       if (!layerCtx) return;
+      const known = world.map.terrain.tiles.map((tile) => ({
+        cell: tile.cell, elevation: tile.elevation,
+        material: world.map.materials.find((entry) => entry.cell.x === tile.cell.x
+          && entry.cell.y === tile.cell.y)?.material ?? world.pack.defaultMaterial,
+      }));
+      const panels = imagePanelLattice(imageMap, known, image);
       const imageScale = canvas.width / imageMap.reference.width;
       const halfW = (imageMap.diamond.width / 2) * imageScale;
       const halfH = (imageMap.diamond.height / 2) * imageScale;
-      const minU = Math.ceil((-imageMap.diamond.width / 2 - imageMap.origin.x) / (imageMap.diamond.width / 2));
-      const maxU = Math.floor((imageMap.reference.width + imageMap.diamond.width / 2 - imageMap.origin.x)
-        / (imageMap.diamond.width / 2));
-      const minV = Math.ceil((-imageMap.diamond.height / 2 - imageMap.origin.y) / (imageMap.diamond.height / 2));
-      const maxV = Math.floor((imageMap.reference.height + imageMap.diamond.height / 2 - imageMap.origin.y)
-        / (imageMap.diamond.height / 2));
-      for (let u = minU; u <= maxU; u++) for (let v = minV; v <= maxV; v++) {
-        if ((u + v) % 2 !== 0) continue;
-        const x = (u + v) / 2, y = (v - u) / 2;
-        const cx = (imageMap.origin.x + u * (imageMap.diamond.width / 2)) * imageScale;
-        const cy = (imageMap.origin.y + v * (imageMap.diamond.height / 2)) * imageScale;
+      for (const panel of panels) {
+        const cx = (imageMap.origin.x + (panel.cell.x - panel.cell.y) * (imageMap.diamond.width / 2)) * imageScale;
+        const cy = (imageMap.origin.y + (panel.cell.x + panel.cell.y) * (imageMap.diamond.height / 2)
+          - panel.elevation * (imageMap.heightStep ?? 0)) * imageScale;
         const top = { x: cx, y: cy - halfH };
         const right = { x: cx + halfW, y: cy };
         const bottom = { x: cx, y: cy + halfH };
         const left = { x: cx - halfW, y: cy };
-        const hash = tileHash(x, y);
+        const hash = tileHash(panel.cell.x, panel.cell.y);
         const even = hash % 2 === 0;
         layerCtx.beginPath();
         layerCtx.moveTo(top.x, top.y); layerCtx.lineTo(right.x, right.y);
