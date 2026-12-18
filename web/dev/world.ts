@@ -184,7 +184,7 @@ export function mountWorld(host: HTMLElement): void {
       return item;
     }));
     status.textContent = showing
-      ? 'Authored starting positions. Blue: allies; red: enemies. Labeled markers indicate pending art. Disable the preview to walk the sandbox.'
+      ? 'Authored starting positions. Blue: allies; red: enemies. Disable the preview to walk the sandbox.'
       : chosen ? 'Move with WASD or the arrow keys.' : 'No authored encounter for this map. Move with WASD or the arrow keys.';
   }
   refreshPreview(params.get('encounter'));

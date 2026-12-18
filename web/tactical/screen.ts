@@ -373,10 +373,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     : [];
   function imageViewport(): { scale: number; offsetX: number; offsetY: number; width: number; height: number } {
     if (!imageMap) return { scale: 1, offsetX: 0, offsetY: 0, width: VIEW_W, height: VIEW_H };
-    const scale = Math.min(VIEW_W / imageMap.reference.width, VIEW_H / imageMap.reference.height);
+    // On desktop keep the painted board clear of the fixed Party/Log panel so every
+    // starting combatant is visible; the Map overview reclaims the full width.
+    const rail = !hudHidden && window.innerWidth >= 1024 ? 274 : 0;
+    const availableWidth = Math.max(1, VIEW_W - rail);
+    const scale = Math.min(availableWidth / imageMap.reference.width, VIEW_H / imageMap.reference.height);
     const width = imageMap.reference.width * scale;
     const height = imageMap.reference.height * scale;
-    return { scale, offsetX: (VIEW_W - width) / 2, offsetY: (VIEW_H - height) / 2, width, height };
+    return { scale, offsetX: (availableWidth - width) / 2, offsetY: (VIEW_H - height) / 2, width, height };
   }
   function imageProjectionCamera(): number {
     return imageMap ? imageViewport().scale * imageMap.diamond.width / TILE_W : CAMERA_COVER;

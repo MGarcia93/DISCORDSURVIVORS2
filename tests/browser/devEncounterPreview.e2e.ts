@@ -45,7 +45,7 @@ test('the viewer draws the party and enemies at real starting cells without alte
     ]);
   }
   await page.keyboard.press('ArrowUp');
-  await expect(roster.locator('[data-unit="ally-1"]')).toHaveAttribute('data-cell', '4,8');
+  await expect(roster.locator('[data-unit="ally-1"]')).toHaveAttribute('data-cell', `${firstStage[0]!.combatants[0]!.cell.x},${firstStage[0]!.combatants[0]!.cell.y}`);
   expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBe('viewer-save-sentinel');
   await page.screenshot({ path: info.outputPath('encounter-deployment.png'), fullPage: true });
   await page.getByTestId('encounter-preview').click();
@@ -54,7 +54,7 @@ test('the viewer draws the party and enemies at real starting cells without alte
   await expect.poll(() => page.evaluate(() => (window as any).__previewSheets?.length ?? 0)).toBe(1);
 });
 
-test('shared-map selection follows the encounter query and marks provisional enemies honestly', async ({ page }) => {
+test('shared-map selection follows the encounter query and draws every unit with its sprite sheet', async ({ page }) => {
   await page.goto('/dev/maps.html?world=c2.village-street&encounter=c2-s1-street');
   await expect(page.getByTestId('encounter')).toHaveValue('c2-s1-street');
   await expect(page.getByTestId('encounter').locator('option')).toHaveCount(2);
@@ -63,8 +63,8 @@ test('shared-map selection follows the encounter query and marks provisional ene
   for (const unit of fight.combatants) {
     await expect(roster.locator(`[data-unit="${unit.id}"]`)).toHaveAttribute('data-cell', `${unit.cell.x},${unit.cell.y}`);
   }
-  await expect(roster.locator('[data-side="enemy"][data-art="placeholder"]')).toHaveCount(3);
-  await expect.poll(() => page.evaluate(() => (window as any).__previewSheets?.length ?? 0)).toBe(4);
+  await expect(roster.locator('[data-side="enemy"][data-art="ready"]')).toHaveCount(3);
+  await expect.poll(() => page.evaluate(() => (window as any).__previewSheets?.length ?? 0)).toBe(7);
   await page.evaluate(() => {
     const select = document.querySelector<HTMLSelectElement>('[data-testid="world"]')!;
     select.value = 'c1.root-clearing'; select.dispatchEvent(new Event('change'));
