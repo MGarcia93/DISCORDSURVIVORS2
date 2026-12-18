@@ -171,6 +171,16 @@ blocked_source_cells = {
     },
 }
 
+# Source masks also omitted a few painted ground panels; restore them so both
+# the player-facing panel seams and the dev overlay stay continuous over walkable art.
+# Keys are (source x, source y) and values are their panel elevation.
+added_source_cells = {
+    # M03: 2x2 z2 grass/dirt panels between the crate clearing and the stone wall.
+    'c1-s1-reinforcements': {
+        (11, 10): 2, (12, 10): 2, (11, 11): 2, (12, 11): 2,
+    },
+}
+
 out_images = root / 'web/assets/image-maps'
 alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+,-/:;<=>?@[]^_{|}~'
 
@@ -231,7 +241,20 @@ def validate_source(definition):
 
 
 def make_map(definition, map_id, map_file, tileset, material, ambience, image_name, blocked=frozenset()):
-    all_cells = validate_source(definition)
+    all_cells = list(validate_source(definition))
+    extras = added_source_cells.get(definition['id'], {})
+    if extras:
+        existing = {(cell['x'], cell['y']) for cell in all_cells}
+        origin_x, origin_y = definition['origin']
+        for (x, y), z in extras.items():
+            if (x, y) in existing:
+                raise ValueError(f'Added cell already exists in {definition["id"]}: {x},{y}')
+            all_cells.append({
+                'x': x, 'y': y, 'z': z,
+                'px': origin_x + 64 * (x - y),
+                'py': origin_y + 32 * (x + y - z),
+                'id': f'{x},{y}',
+            })
     cells = [cell for cell in all_cells if (cell['x'], cell['y']) not in blocked]
     source_images = Path(SOURCE_ROOTS[map_id.split('.', 1)[0]])
     image_path = source_images / definition['image']

@@ -208,8 +208,8 @@
         "side": "enemy",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 1
+          "x": 3,
+          "y": 2
         },
         "elevation": 2
       }

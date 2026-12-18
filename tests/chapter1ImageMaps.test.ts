@@ -69,6 +69,10 @@ test('M03 blocks painted foliage, stone walls and the barrel while keeping the c
     [6, 2], [9, 4], [9, 5], [2, 6], [11, 7],
   ] as const;
   for (const [x, y] of paintedObstacles) expect(tileAt(x, y).blocked, `${x},${y}`).toBe(true);
+  for (const [x, y] of [[2, 2], [3, 2], [2, 3], [3, 3]] as const) {
+    expect(tileAt(x, y).blocked, `${x},${y}`).toBe(false);
+    expect(tileAt(x, y).elevation, `${x},${y}`).toBe(2);
+  }
   expect(tileAt(1, 1).blocked).toBe(false);
   expect(map.props[0]).toMatchObject({ cell: { x: 1, y: 1 }, sprite: 'crate_stack_01' });
   expect(source.rows).toHaveLength(15);
