@@ -4,6 +4,34 @@ import secondStage from '../../data/encounters/c1-stage2.json' with { type: 'jso
 import chapterTwo from '../../data/encounters/c2-campaign.json' with { type: 'json' };
 import roadAmbush from '../../data/maps/c1/road-ambush.json' with { type: 'json' };
 
+test('map numbers follow the story briefs while map IDs and encounter links stay unchanged', async ({ page }, info) => {
+  await page.goto('/dev/maps.html?world=c1.cave-mouth&encounter=c1-s2-guards&preview=1');
+  const worlds = page.getByTestId('world');
+  await expect(worlds).toHaveValue('c1.cave-mouth');
+  await expect(worlds.locator('option:checked')).toHaveText('07 — Entrada de Cragmaw');
+  await expect(page.getByTestId('encounter').locator('option:checked'))
+    .toHaveText('07 — Entrada de Cragmaw');
+  expect(await worlds.locator('optgroup').first().locator('option').evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value))).toEqual([
+    'c1.road-ambush', 'c1.goblin-patrol', 'c1.cragmaw-reinforcements', 'c1.trail-bend',
+    'c1.root-clearing', 'c1.wide-path', 'c1.cave-mouth', 'c1.cave-interior',
+    'c1.sildar-chamber', 'c1.klarg-chamber',
+  ]);
+  await page.screenshot({ path: info.outputPath('numbered-map-desktop.png'), fullPage: true });
+  await worlds.selectOption('c2.village-street');
+  await expect(worlds.locator('option:checked')).toHaveText('11 / 12 — Phandalin (compartido)');
+  await page.getByTestId('encounter').selectOption('c2-s1-street');
+  await expect(page.getByTestId('encounter').locator('option:checked'))
+    .toHaveText('12 — Refuerzos en el mismo Phandalin');
+  expect(new URL(page.url()).searchParams.get('world')).toBe('c2.village-street');
+  expect(new URL(page.url()).searchParams.get('encounter')).toBe('c2-s1-street');
+  await page.reload();
+  await expect(page.getByTestId('encounter')).toHaveValue('c2-s1-street');
+  await page.setViewportSize({ width: 900, height: 800 });
+  await page.screenshot({ path: info.outputPath('numbered-map-narrow.png'), fullPage: true });
+  expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBe('viewer-save-sentinel');
+});
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const store = window as any;

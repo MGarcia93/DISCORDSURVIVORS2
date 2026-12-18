@@ -13,6 +13,7 @@ import { enemySheet } from '../enemySheets.js';
 import type { CharacterSheet } from '../characterSheets.js';
 import { element } from './shared.js';
 import { worldFraming } from './worldFraming.js';
+import { encounterLabel, encounterOrder, mapPresentation } from './mapLabels.js';
 import { resolveSprite, spriteSheetIds } from '../tactical/spriteRegistry.js';
 import { encounterPreview, encountersForMap, type PreviewEncounter, type PreviewPlacement } from './encounterPreview.js';
 import heroSources from '../../data/combat/heroes.json' with { type: 'json' };
@@ -24,7 +25,10 @@ import { storyImageUrl } from '../tactical/chapter1ImageMaps.js';
  * World sandbox: draws an authored battle map with the real tileset atlas and lets one
  * actor walk it with WASD. Read-only; combat rules live in the engine, not here.
  */
-interface World { readonly id: string; readonly map: BattleMap; readonly pack: TilesetPack }
+interface World {
+  readonly id: string; readonly map: BattleMap; readonly pack: TilesetPack;
+  readonly label: string; readonly order: number;
+}
 
 interface Actor {
   readonly id: string;
@@ -49,9 +53,9 @@ const worlds: readonly World[] = Object.entries(mapModules)
     const basePack = map.id === CLIMBABLE_BUILDING_MAP.id ? CLIMBABLE_BUILDING_APPEARANCE.pack
       : map.props.some((prop) => prop.atlas === 'architecture') ? withArchitecture(environment) : environment;
     const pack = withCampaignArt(map.id, withCragmawRock(map.id, basePack));
-    return { id: map.id, map, pack };
+    return { id: map.id, map, pack, ...mapPresentation(map.id, encountersForMap(encounters, map.id)) };
   })
-  .sort((left, right) => left.id.localeCompare(right.id));
+  .sort((left, right) => (left.order - right.order) || left.id.localeCompare(right.id));
 
 const heroIds = ['negro', 'jhony', 'papasito', 'papafrita'] as const;
 const actors: readonly Actor[] = [
@@ -90,7 +94,8 @@ export function mountWorld(host: HTMLElement): void {
       byChapter.set(chapter, group);
       worldSelect.append(group);
     }
-    const option = element('option', undefined, world.id);
+    const option = element('option', undefined, world.label);
+    option.title = world.id;
     option.value = world.id;
     group.append(option);
   }
@@ -157,12 +162,14 @@ export function mountWorld(host: HTMLElement): void {
   actorSelect.value = state.actor.id;
 
   function refreshPreview(requestedId: string | null = state.encounterId): void {
-    const choices = encountersForMap(encounters, state.world.id);
+    const choices = [...encountersForMap(encounters, state.world.id)]
+      .sort((a, b) => encounterOrder(a.id) - encounterOrder(b.id) || a.id.localeCompare(b.id));
     const chosen = choices.find((encounter) => encounter.id === requestedId) ?? choices[0] ?? null;
     state.encounterId = chosen?.id ?? null;
     playBuilding.hidden = state.world.id !== CLIMBABLE_BUILDING_MAP.id;
     encounterSelect.replaceChildren(...choices.map((encounter) => {
-      const option = element('option', undefined, encounter.id);
+      const option = element('option', undefined, encounterLabel(encounter.id));
+      option.title = encounter.id;
       option.value = encounter.id;
       return option;
     }));
