@@ -157,22 +157,144 @@ placement_anchor_source_cells = {
 # cliff face (and therefore make a token sprite appear to float in mid-air) are
 # blocked while keeping the original board origin/bounds.
 blocked_source_cells = {
-    # M03: painted tree/bush canopies and the barrel at the right edge are drawn
-    # over cells the approximate source mask marked open. The stone-block cells
-    # bridging height changes stay walkable because they are the painted steps.
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s1-ambush': {
+        (9, 13), (10, 12), (10, 13), (16, 7), (16, 11), (17, 7),
+        (17, 8), (17, 9), (19, 14),
+    },
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s1-patrol': {
+        (11, 21), (14, 18), (14, 21), (17, 14),
+    },
+    # M03: painted tree/bush canopies and the right-edge barrel; stone steps stay walkable.
     'c1-s1-reinforcements': {
-        (12, 13), (13, 13), (14, 12), (15, 12), (14, 13),
-        (15, 13), (12, 14), (12, 15), (13, 15), (13, 16),
-        (20, 15),
+        (12, 13), (12, 14), (12, 15), (13, 13), (13, 15), (13, 16),
+        (14, 12), (14, 13), (15, 12), (15, 13), (20, 15),
     },
-    # M38: the nine H1 panels sit on the painted rock wall behind the broken wagon.
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s2-guards': {
+        (12, 11), (13, 11), (13, 12), (13, 13), (14, 10), (14, 11),
+        (14, 12), (14, 13), (15, 10), (15, 11), (15, 12), (16, 11),
+        (16, 12),
+    },
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s2-patrol': {
+        (12, 15), (13, 14), (13, 15), (14, 14), (22, 10),
+    },
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s2-sentinels': {
+        (15, 19), (20, 13),
+    },
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s2-wolves': {
+        (9, 11), (10, 11), (10, 12), (11, 12), (13, 13), (13, 14),
+        (14, 14), (14, 16), (18, 11), (18, 16), (19, 11), (22, 13),
+    },
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s3-interior-guards': {
+        (9, 21), (11, 18), (13, 16), (13, 17), (14, 10), (15, 8),
+        (15, 9),
+    },
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s3-klarg': {
+        (10, 18), (10, 22), (12, 22), (13, 12), (13, 13), (21, 10),
+        (21, 11),
+    },
+    # M01-M10 painted scenery, props, trees and rocks audited cell by cell.
+    'c1-s3-sildar-guards': {
+        (16, 18), (19, 10), (21, 9), (21, 11),
+    },
+    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    'c2-s1-redbrands': {
+        (14, 14), (15, 9), (15, 13), (15, 14),
+    },
+    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    'c2-s2-entry': {
+        (12, 11), (12, 12),
+    },
+    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    'c2-s2-hall': {
+        (12, 11),
+    },
+    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    'c2-s2-passage': {
+        (22, 12),
+    },
+    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    'c2-s3-nothic': {
+        (20, 9),
+    },
+    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    'c2-s3-upper': {
+        (13, 11),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s1-camp': {
+        (9, 21), (9, 22), (10, 23), (21, 12), (22, 12),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s1-negotiated': {
+        (10, 24), (10, 25),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s1-road': {
+        (14, 27), (15, 27), (19, 15), (19, 16), (22, 8),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s2-hall': {
+        (15, 24),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s2-patrol': {
+        (17, 12),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s3a-cultists': {
+        (10, 15), (20, 15),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s3a-venomfang': {
+        (23, 10), (23, 11),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s3b-brughor-gog': {
+        (9, 16), (9, 17),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s3b-camp': {
+        (13, 19), (13, 20),
+    },
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
     'c3-s3b-raiders': {
-        (11, 16), (12, 16), (11, 15), (12, 15), (13, 15),
-        (11, 14), (12, 14), (13, 14), (12, 13),
+        (11, 14), (11, 15), (11, 16), (12, 13), (12, 14), (12, 15),
+        (12, 16), (13, 14), (13, 15), (15, 14),
     },
-}
-
-# Source masks also omitted a few painted ground panels; restore them so both
+    # M24-M41 painted scenery, props, trees and rocks audited cell by cell.
+    'c3-s4-mercenaries': {
+        (15, 16), (16, 15), (18, 6), (19, 6), (20, 6),
+    },
+    # M42-M50 painted scenery, props, trees and rocks audited cell by cell.
+    'c4-s1-entrance': {
+        (15, 5),
+    },
+    # M42-M50 painted scenery, props, trees and rocks audited cell by cell.
+    'c4-s1-galleries': {
+        (9, 17), (16, 8), (25, 16), (26, 17),
+    },
+    # M42-M50 painted scenery, props, trees and rocks audited cell by cell.
+    'c4-s2-forge': {
+        (13, 25), (13, 26), (13, 27), (14, 12),
+    },
+    # M42-M50 painted scenery, props, trees and rocks audited cell by cell.
+    'c4-s2-mormesk': {
+        (11, 14), (12, 7), (13, 8),
+    },
+    # M42-M50 painted scenery, props, trees and rocks audited cell by cell.
+    'c4-s2-south': {
+        (14, 17), (14, 22), (18, 18), (19, 10), (19, 16), (20, 10),
+        (20, 11), (20, 20), (20, 21),
+    },
+}# Source masks also omitted a few painted ground panels; restore them so both
 # the player-facing panel seams and the dev overlay stay continuous over walkable art.
 # Keys are (source x, source y) and values are their panel elevation.
 added_source_cells = {
