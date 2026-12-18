@@ -151,6 +151,13 @@ chest_source_cells = {
 # the two groups slightly closer than the illustrative scale markers.
 placement_anchor_source_cells = {
     'c1-s2-patrol': {'party': (19, 12), 'enemy': (9, 17)},
+    # Phandalin street encounters: keep both sides on painted street ground
+    # instead of the building rooftops the approximate source markers touched.
+    'c2-s1-redbrands': {'enemy': (11, 17)},
+    'c2-s1-street': {'enemy': (11, 17)},
+    'c2-s2-entry': {'enemy': (16, 16)},
+    'c2-s2-hall': {'enemy': (15, 12)},
+    'c2-s2-cells': {'enemy': (13, 20)},
 }
 
 # Source masks are approximate; cells whose painted surface is actually a vertical
@@ -503,17 +510,20 @@ for source_key, defs in (('c1', c1_defs), ('c2', c2_defs), ('c3', c3_defs), ('c4
             image_name = f'M{source_image_num}-{camel_name(map_file)}.png'
             panels = make_map(definition, map_id, map_file, tileset, material, ambience, image_name,
                               blocked_source_cells.get(encounter_id, frozenset()))
-        override = placement_anchor_source_cells.get(encounter_id)
-        if override is None:
-            party_anchor = {'x': definition['units'][0]['px'], 'y': definition['units'][0]['py']}
-            enemy_anchor = {'x': definition['units'][1]['px'], 'y': definition['units'][1]['py']}
-        else:
+        override = placement_anchor_source_cells.get(encounter_id, {})
+        party_anchor = {'x': definition['units'][0]['px'], 'y': definition['units'][0]['py']}
+        enemy_anchor = {'x': definition['units'][1]['px'], 'y': definition['units'][1]['py']}
+        if override:
             anchor_points = {(panel['raw_x'], panel['raw_y']): panel['point'] for panel in panels}
             for key in ('party', 'enemy'):
+                if key not in override:
+                    continue
                 if override[key] not in anchor_points:
                     raise ValueError(f'Placement anchor is not a panel in {encounter_id}: {override[key]}')
-            party_anchor = dict(anchor_points[override['party']])
-            enemy_anchor = dict(anchor_points[override['enemy']])
+                if key == 'party':
+                    party_anchor = dict(anchor_points[override['party']])
+                else:
+                    enemy_anchor = dict(anchor_points[override['enemy']])
         encounter_positions[encounter_id] = {
             'panels': panels,
             'party': party_anchor,
@@ -534,7 +544,7 @@ for encounter_file in encounter_files:
             continue
         used = set()
 
-        def pick(anchor):
+        def pick(anchor, prefer_ground=False):
             available = []
             for panel in info['panels']:
                 key = (panel['cell']['x'], panel['cell']['y'])
@@ -542,15 +552,18 @@ for encounter_file in encounter_files:
                     continue
                 px, py = panel['point']['x'], panel['point']['y']
                 distance = (px - anchor['x']) ** 2 + (py - anchor['y']) ** 2
-                available.append((distance, py, px, panel))
-            available.sort(key=lambda item: (item[0], item[1], item[2]))
-            chosen = available[0][3]
+                order = (distance, panel['elevation'], py, px) if prefer_ground else (distance, py, px)
+                available.append((order, panel))
+            available.sort(key=lambda item: item[0])
+            chosen = available[0][1]
             used.add((chosen['cell']['x'], chosen['cell']['y']))
             return chosen
 
+        override = placement_anchor_source_cells.get(encounter['id'], {})
         for combatant in encounter['combatants']:
-            anchor = info['party'] if combatant['side'] == 'ally' else info['enemy']
-            panel = pick(anchor)
+            side = 'party' if combatant['side'] == 'ally' else 'enemy'
+            anchor = info[side]
+            panel = pick(anchor, prefer_ground=side in override)
             combatant['cell'] = dict(panel['cell'])
             combatant['elevation'] = panel['elevation']
     path.write_text(json.dumps(entries, indent=2) + '\n')
