@@ -8,7 +8,7 @@ import { reachableMoves } from './movement.js';
 import { activeTacticalActor, confirmTacticalAbility, endTacticalTurn, moveTacticalUnit, tacticalFailure } from './tacticalTurn.js';
 import { createTacticalSession, type TacticalSession } from './tacticalSession.js';
 import { drawTicket } from './chooseEnemyAbility.js';
-import type { Cell } from './board.js';
+import { canTraverseStep, orthogonalNeighbors, tileAt, type Cell, type TacticalBoard } from './board.js';
 import type { RandomState } from './random.js';
 import type { ContentAbilityExecution } from './useContentAbility.js';
 
@@ -74,6 +74,31 @@ function scoreOf(plan: EnemyPlan, weights: TacticalAiWeights): number {
 function distance(a: Cell, b: Cell): number {
   return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 }
+function cellKey(cell: Cell): string {
+  return `${cell.x},${cell.y}`;
+}
+/** Shortest legal walking distance from every reachable cell to the nearest living ally. */
+function pathDistances(board: TacticalBoard, unitId: string, targets: readonly Cell[]): ReadonlyMap<string, number> {
+  const distances = new Map<string, number>();
+  const queue: Cell[] = [];
+  for (const target of targets) {
+    const tile = tileAt(board, target);
+    if (!tile || tile.blocked || distances.has(cellKey(target))) continue;
+    distances.set(cellKey(target), 0);
+    queue.push(target);
+  }
+  for (let index = 0; index < queue.length; index++) {
+    const current = queue[index]!;
+    const nextDistance = distances.get(cellKey(current))! + 1;
+    for (const neighbor of orthogonalNeighbors(board, current)) {
+      const key = cellKey(neighbor);
+      if (distances.has(key) || !canTraverseStep(board, unitId, current, neighbor)) continue;
+      distances.set(key, nextDistance);
+      queue.push(neighbor);
+    }
+  }
+  return distances;
+}
 function withUnitAt(session: TacticalSession, unitId: string, cell: Cell): TacticalSession {
   return { ...session, snapshot: { ...session.snapshot, board: { ...session.snapshot.board,
     units: session.snapshot.board.units.map((unit) => unit.id === unitId ? { ...unit, cell } : unit) } } };
@@ -110,12 +135,17 @@ function actionPlan(
   return Object.freeze({ ...plan, score: scoreOf(plan, weights) });
 }
 
-function approachPlan(session: TacticalSession, origin: Cell, destination: Cell, weights: TacticalAiWeights): EnemyPlan | null {
+function approachPlan(session: TacticalSession, origin: Cell, destination: Cell, weights: TacticalAiWeights,
+  pathDistance: ReadonlyMap<string, number>): EnemyPlan | null {
   const enemies = session.snapshot.combat.encounter.combatants.filter((actor) => actor.side === 'ally' && actor.status === 'alive');
   if (!enemies.length) return null;
   const positions = enemies.map((actor) => session.snapshot.board.units.find((unit) => unit.id === actor.id)!.cell);
-  const before = Math.min(...positions.map((cell) => distance(origin, cell)));
-  const after = Math.min(...positions.map((cell) => distance(destination, cell)));
+  // Prefer real walking distance so enemies follow stairs and detours around obstacles;
+  // fall back to Chebyshev only when either cell has no legal route to an ally.
+  const originPath = pathDistance.get(cellKey(origin));
+  const destinationPath = pathDistance.get(cellKey(destination));
+  const before = originPath ?? Math.min(...positions.map((cell) => distance(origin, cell)));
+  const after = destinationPath ?? Math.min(...positions.map((cell) => distance(destination, cell)));
   const features = { damage: 0, lethal: false, focusFire: false, healing: 0, rescue: false,
     friendlyFireLoss: 0, closing: before - after, rating: 0 };
   const plan = { moveTo: destination, abilityId: null, aim: null, score: 0, features };
@@ -133,6 +163,10 @@ export function enumerateEnemyPlans(input: TacticalSession, profile: TacticalAiP
   if (actor.value.side !== 'enemy') return tacticalFailure('actorId', 'Expected an active enemy turn', 'invalid-target');
   const actorId = actor.value.id;
   const origin = session.snapshot.board.units.find((unit) => unit.id === actorId)!.cell;
+  const livingAllies = session.snapshot.combat.encounter.combatants
+    .filter((combatant) => combatant.side === 'ally' && combatant.status === 'alive')
+    .map((combatant) => session.snapshot.board.units.find((unit) => unit.id === combatant.id)!.cell);
+  const pathDistance = pathDistances(session.snapshot.board, actorId, livingAllies);
   const movement = session.snapshot.movement!;
   const destinations: Cell[] = [origin];
   if (movement.remaining > 0) {
@@ -173,7 +207,7 @@ export function enumerateEnemyPlans(input: TacticalSession, profile: TacticalAiP
       }
     }
     if (destination !== origin) {
-      const approach = approachPlan(session, origin, destination, profile.weights);
+      const approach = approachPlan(session, origin, destination, profile.weights, pathDistance);
       if (approach) push(approach);
     }
   }

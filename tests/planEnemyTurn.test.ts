@@ -130,6 +130,40 @@ describe('tactical enemy planning', () => {
     expect(result.state.snapshot.board.units.find((unit) => unit.id === 'enemy-1')?.cell).not.toEqual({ x: 0, y: 2 });
   });
 
+  it('follows stairs toward a nearby lower ally instead of using straight-line distance', () => {
+    const base = sessionFixture();
+    const elevations = [
+      [0, 0, 0, 1, 2, 2, 2],
+      [0, 0, 0, 1, 2, 2, 2],
+      [0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0],
+    ];
+    const cells: Record<string, { x: number; y: number }> = {
+      'ally-1': { x: 5, y: 2 }, 'ally-2': { x: 0, y: 3 }, 'ally-3': { x: 1, y: 3 }, 'ally-4': { x: 0, y: 2 },
+      'enemy-1': { x: 5, y: 1 }, 'enemy-2': { x: 6, y: 1 },
+    };
+    const state = value(createTacticalSession({
+      ...base,
+      snapshot: { ...base.snapshot,
+        board: {
+          width: 7, height: 4,
+          tiles: elevations.flatMap((row, y) => row.map((elevation, x) => ({
+            cell: { x, y }, elevation, blocked: false,
+          }))),
+          units: base.snapshot.board.units.map((unit) => ({ ...unit, cell: cells[unit.id]!, maxStep: 1 })),
+        },
+        combat: { ...base.snapshot.combat, turn: { actorId: 'enemy-1', acted: false } },
+        movement: { unitId: 'enemy-1', allowance: 3, remaining: 3 },
+        uses: base.snapshot.uses.map((entry) => entry.actorId === 'enemy-1' ? { ...entry, remaining: 0 } : entry),
+      },
+    }));
+    const best = value(chooseEnemyPlan(state, profile({ slack: 0 }), seed(13)));
+    // The roof cell sits one square from the ally, but the only legal route goes
+    // left and down the stairs. Path distance must make that detour positive.
+    expect(best.plan.features.closing).toBe(3);
+    expect(best.plan.moveTo).toEqual({ x: 3, y: 2 });
+  });
+
   it('penalizes friendly fire in a shared area', () => {
     const base = enemySession();
     const raw = JSON.parse(JSON.stringify(base));
