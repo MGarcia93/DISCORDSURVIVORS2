@@ -151,13 +151,21 @@ chest_source_cells = {
 # the two groups slightly closer than the illustrative scale markers.
 placement_anchor_source_cells = {
     'c1-s2-patrol': {'party': (19, 12), 'enemy': (9, 17)},
-    # Phandalin street encounters: keep both sides on painted street ground
-    # instead of the building rooftops the approximate source markers touched.
-    'c2-s1-redbrands': {'enemy': (11, 17)},
-    'c2-s1-street': {'enemy': (11, 17)},
-    'c2-s2-entry': {'enemy': (16, 16)},
-    'c2-s2-hall': {'enemy': (15, 12)},
-    'c2-s2-cells': {'enemy': (13, 20)},
+    # On the shared M11 village map the source party marker sits on the
+    # hillside terrace that is only linked to the main street across the
+    # blocked banner-house roof; the party joins the fight on the main street.
+    'c2-s1-street': {'party': (12, 25)},
+}
+
+# Explicit raw source-lattice cells for enemy formations that must sit on the
+# open cobblestone plaza, spread across the street and away from building
+# facades and roofs.
+fixed_combatant_source_cells = {
+    'c2-s1-redbrands': {'enemy': [(12, 18), (13, 20), (12, 20)]},
+    'c2-s1-street': {'enemy': [(12, 18), (13, 20), (12, 20)]},
+    'c2-s2-entry': {'enemy': [(16, 15), (17, 17), (16, 19)]},
+    'c2-s2-hall': {'enemy': [(15, 12), (15, 14), (14, 15)]},
+    'c2-s2-cells': {'enemy': [(14, 20), (15, 20), (16, 20)]},
 }
 
 # Source masks are approximate; cells whose painted surface is actually a vertical
@@ -211,17 +219,36 @@ blocked_source_cells = {
     'c1-s3-sildar-guards': {
         (16, 18), (19, 10), (21, 9), (21, 11),
     },
-    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    # Phandalin painted buildings: roofs, walls, windows, awnings, roof crates and wall props; street/grass/steps stay walkable.
     'c2-s1-redbrands': {
-        (14, 14), (15, 9), (15, 13), (15, 14),
+        (5, 15), (6, 15), (6, 16), (6, 17), (7, 15), (7, 16),
+        (7, 17), (8, 5), (8, 15), (8, 16), (8, 17), (9, 4),
+        (9, 5), (9, 6), (10, 4), (10, 5), (10, 6), (11, 4),
+        (11, 5), (11, 6), (14, 14), (15, 9), (15, 13), (15, 14),
+        (19, 8), (20, 8), (20, 9), (21, 7), (21, 8), (21, 9),
     },
-    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    # Phandalin painted buildings: roofs, walls, windows, awnings, roof crates and wall props; street/grass/steps stay walkable.
+    'c2-s2-cells': {
+        (8, 19), (8, 20), (9, 19), (9, 20), (10, 17), (10, 18),
+        (10, 19), (10, 20), (10, 21), (11, 19), (11, 20), (11, 21),
+        (12, 20),
+    },
+    # Phandalin painted buildings: roofs, walls, windows, awnings, roof crates and wall props; street/grass/steps stay walkable.
     'c2-s2-entry': {
-        (12, 11), (12, 12),
+        (7, 14), (7, 15), (7, 18), (7, 19), (8, 16), (8, 18),
+        (8, 19), (9, 14), (9, 15), (9, 16), (9, 17), (9, 18),
+        (9, 20), (10, 14), (10, 15), (10, 16), (10, 17), (10, 18),
+        (11, 14), (11, 15), (11, 16), (11, 17), (11, 18), (12, 11),
+        (12, 12),
     },
-    # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
+    # Phandalin painted buildings: roofs, walls, windows, awnings, roof crates and wall props; street/grass/steps stay walkable.
     'c2-s2-hall': {
-        (12, 11),
+        (6, 14), (6, 15), (6, 16), (6, 17), (7, 13), (7, 14),
+        (7, 15), (7, 16), (7, 17), (7, 18), (8, 13), (8, 14),
+        (8, 15), (8, 16), (8, 18), (8, 19), (9, 13), (9, 14),
+        (9, 18), (9, 19), (11, 6), (11, 7), (12, 4), (12, 5),
+        (12, 6), (12, 7), (12, 8), (12, 9), (12, 10), (12, 11),
+        (13, 4), (13, 5), (13, 6), (13, 7), (13, 10), (14, 10),
     },
     # M11-M23 painted scenery, props, trees and rocks audited cell by cell.
     'c2-s2-passage': {
@@ -301,7 +328,8 @@ blocked_source_cells = {
         (14, 17), (14, 22), (18, 18), (19, 10), (19, 16), (20, 10),
         (20, 11), (20, 20), (20, 21),
     },
-}# Source masks also omitted a few painted ground panels; restore them so both
+}
+# Source masks also omitted a few painted ground panels; restore them so both
 # the player-facing panel seams and the dev overlay stay continuous over walkable art.
 # Keys are (source x, source y) and values are their panel elevation.
 added_source_cells = {
@@ -560,12 +588,33 @@ for encounter_file in encounter_files:
             return chosen
 
         override = placement_anchor_source_cells.get(encounter['id'], {})
+        fixed = fixed_combatant_source_cells.get(encounter['id'], {})
+        fixed_index = {}
         for combatant in encounter['combatants']:
             side = 'party' if combatant['side'] == 'ally' else 'enemy'
-            anchor = info[side]
-            panel = pick(anchor, prefer_ground=side in override)
+            if side in fixed:
+                index = fixed_index.get(side, 0)
+                if index >= len(fixed[side]):
+                    raise ValueError(f'Too few fixed cells for {encounter["id"]}:{side}')
+                raw = fixed[side][index]
+                fixed_index[side] = index + 1
+                panel = next((entry for entry in info['panels']
+                              if (entry['raw_x'], entry['raw_y']) == raw), None)
+                if panel is None:
+                    raise ValueError(f'Fixed cell is not a panel in {encounter["id"]}: {raw}')
+                key = (panel['cell']['x'], panel['cell']['y'])
+                if key in used:
+                    raise ValueError(f'Duplicate fixed cell in {encounter["id"]}: {raw}')
+                used.add(key)
+            else:
+                anchor = info[side]
+                panel = pick(anchor, prefer_ground=side in override)
             combatant['cell'] = dict(panel['cell'])
             combatant['elevation'] = panel['elevation']
+        extra = {side: len(cells) - fixed_index.get(side, 0)
+                 for side, cells in fixed.items() if fixed_index.get(side, 0) != len(cells)}
+        if extra:
+            raise ValueError(f'Unused fixed cells for {encounter["id"]}: {extra}')
     path.write_text(json.dumps(entries, indent=2) + '\n')
     print('Updated encounters:', encounter_file)
 
