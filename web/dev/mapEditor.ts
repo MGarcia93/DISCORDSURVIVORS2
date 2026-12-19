@@ -221,7 +221,7 @@ export function mountMapEditor(host: HTMLElement): void {
   const addUnitButton = element('button', undefined, 'Add character');
   addUnitButton.dataset.testid = 'editor-add-unit';
   addUnitRow.append(actorSelect, sideSelect, addUnitButton);
-  const unitHint = element('p', 'note', 'Pick a character and click Add, then click an open free panel. Drag units on the map or use Move.');
+  const unitHint = element('p', 'note', 'Pick a character and click Add, then click an open free panel. Use Move or Delete on each character row.');
   unitsPanel.append(unitsNote, unitsList, addUnitRow, unitHint);
 
   const errorsPanel = element('div', 'editor-panel');
