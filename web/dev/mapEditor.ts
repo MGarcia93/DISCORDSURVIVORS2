@@ -50,6 +50,7 @@ interface Point {
 
 type EditorMode =
   | { kind: 'select' }
+  | { kind: 'move-grid' }
   | { kind: 'add-panel' }
   | { kind: 'move-panels'; anchor: CellPosition }
   | { kind: 'add-unit'; actorId: string; side: 'ally' | 'enemy' }
@@ -160,7 +161,9 @@ export function mountMapEditor(host: HTMLElement): void {
   addPanelButton.dataset.testid = 'editor-mode-add';
   const movePanelsButton = element('button', undefined, 'Move selected');
   movePanelsButton.dataset.testid = 'editor-mode-move';
-  modeRow.append(selectModeButton, addPanelButton, movePanelsButton);
+  const moveGridButton = element('button', undefined, 'Move all panels');
+  moveGridButton.dataset.testid = 'editor-mode-move-grid';
+  modeRow.append(selectModeButton, addPanelButton, movePanelsButton, moveGridButton);
   const selectionLine = element('div', 'editor-inline');
   const selectionText = element('span', 'note', 'No panels selected');
   selectionText.dataset.testid = 'editor-selection';
@@ -187,9 +190,24 @@ export function mountMapEditor(host: HTMLElement): void {
     materialSelect.append(option);
   }
   materialRow.append(element('span', 'note', 'New panel material'), materialSelect);
+  const gridRow = element('div', 'editor-inline');
+  const gridXInput = element('input');
+  gridXInput.type = 'number';
+  gridXInput.step = '0.125';
+  gridXInput.dataset.testid = 'editor-grid-x';
+  gridXInput.style.width = '82px';
+  const gridYInput = element('input');
+  gridYInput.type = 'number';
+  gridYInput.step = '0.125';
+  gridYInput.dataset.testid = 'editor-grid-y';
+  gridYInput.style.width = '82px';
+  const applyGridButton = element('button', undefined, 'Set grid origin');
+  applyGridButton.dataset.testid = 'editor-apply-grid';
+  gridRow.append(element('span', 'note', 'Whole grid origin (all panels + characters)'),
+    gridXInput, gridYInput, applyGridButton);
   const removePanelsButton = element('button', undefined, 'Remove selected panels');
   removePanelsButton.dataset.testid = 'editor-remove-panels';
-  panelsPanel.append(modeRow, selectionLine, elevationRow, materialRow, removePanelsButton);
+  panelsPanel.append(modeRow, selectionLine, elevationRow, materialRow, gridRow, removePanelsButton);
 
   // Character editing controls.
   const unitsPanel = element('div', 'editor-panel');
@@ -257,6 +275,7 @@ export function mountMapEditor(host: HTMLElement): void {
   let showHeights = false;
   let undoStack: UndoSnapshot[] = [];
   let unitDrag: { index: number; start: Point; last: Point; moved: boolean; pointerId: number } | null = null;
+  let gridDrag: { start: Point; initialX: number; initialY: number; snapshot: UndoSnapshot; pointerId: number; moved: boolean } | null = null;
   let marquee: { start: Point; current: Point; additive: boolean } | null = null;
 
   const images = new Map<string, HTMLImageElement>();
@@ -276,7 +295,7 @@ export function mountMapEditor(host: HTMLElement): void {
     open: boolean;
   }
 
-  const currentImageMap = () => mapSource.imageMap;
+  const currentImageMap = () => draft.imageMap;
   const canvasScale = (): number => canvas.width / currentImageMap().reference.width;
   const projectPoint = (x: number, y: number, elevation: number): Point => {
     const im = currentImageMap();
@@ -412,6 +431,9 @@ export function mountMapEditor(host: HTMLElement): void {
     selectedUnitIndex = null;
     hoverCell = null;
     hoverUnitIndex = null;
+    gridDrag = null;
+    unitDrag = null;
+    marquee = null;
     mode = { kind: 'select' };
     statusText = '';
     undoStack = [];
@@ -851,10 +873,46 @@ export function mountMapEditor(host: HTMLElement): void {
     refresh();
   }
 
+  function applyGridOrigin(): void {
+    const x = Number(gridXInput.value.trim());
+    const y = Number(gridYInput.value.trim());
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+      statusMessage('Grid origin X and Y must be finite numbers');
+      return;
+    }
+    const snap = snapshot();
+    const error = draft.setImageOrigin(x, y);
+    if (error) {
+      statusMessage(error);
+      return;
+    }
+    pushUndo(snap);
+    hoverCell = null;
+    hoverUnitIndex = null;
+    statusMessage(`Set whole grid origin to (${x}, ${y})`);
+    refresh();
+  }
+
   canvas.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
     const point = canvasPoint(event);
     const cell = cellAt(point);
+    if (mode.kind === 'move-grid') {
+      event.preventDefault();
+      gridDrag = {
+        start: point,
+        initialX: draft.imageMap.origin.x,
+        initialY: draft.imageMap.origin.y,
+        snapshot: snapshot(),
+        pointerId: event.pointerId,
+        moved: false,
+      };
+      hoverCell = null;
+      hoverUnitIndex = null;
+      canvas.setPointerCapture?.(event.pointerId);
+      updateStatus();
+      return;
+    }
     if (mode.kind === 'add-panel') {
       event.preventDefault();
       if (cell) handleAddPanelClick(cell);
@@ -902,6 +960,16 @@ export function mountMapEditor(host: HTMLElement): void {
 
   canvas.addEventListener('pointermove', (event) => {
     const point = canvasPoint(event);
+    if (gridDrag) {
+      const dx = Math.round(point.x - gridDrag.start.x);
+      const dy = Math.round(point.y - gridDrag.start.y);
+      if (dx !== 0 || dy !== 0) gridDrag.moved = true;
+      draft.setImageOrigin(gridDrag.initialX + dx / 8, gridDrag.initialY + dy / 8);
+      hoverCell = null;
+      hoverUnitIndex = null;
+      updateStatus();
+      return;
+    }
     if (unitDrag) {
       unitDrag.last = point;
       if (Math.hypot(point.x - unitDrag.start.x, point.y - unitDrag.start.y) >= 6) unitDrag.moved = true;
@@ -919,6 +987,17 @@ export function mountMapEditor(host: HTMLElement): void {
 
   const finishPointer = (event: PointerEvent): void => {
     const point = canvasPoint(event);
+    if (gridDrag) {
+      const drag = gridDrag;
+      gridDrag = null;
+      if (canvas.hasPointerCapture?.(drag.pointerId)) canvas.releasePointerCapture(drag.pointerId);
+      if (drag.moved) {
+        pushUndo(drag.snapshot);
+        statusMessage(`Moved all panels for grid origin (${draft.imageMap.origin.x}, ${draft.imageMap.origin.y})`);
+      }
+      refresh();
+      return;
+    }
     if (unitDrag) {
       const drag = unitDrag;
       unitDrag = null;
@@ -968,7 +1047,12 @@ export function mountMapEditor(host: HTMLElement): void {
   // ---------------------------------------------------------------------------
   function updateStatus(): void {
     const pieces: string[] = [];
-    if (mode.kind === 'add-panel') {
+    if (mode.kind === 'move-grid') {
+      const offset = gridDrag
+        ? ` · offset ${Math.round((draft.imageMap.origin.x - gridDrag.initialX) * 8)}px, ${Math.round((draft.imageMap.origin.y - gridDrag.initialY) * 8)}px`
+        : '';
+      pieces.push(`Move all panels: drag anywhere on the map to shift the whole panel grid and every character by whole pixels${offset}. Esc cancels.`);
+    } else if (mode.kind === 'add-panel') {
       pieces.push(`Add panel: click an empty cell (material ${materialSelect.value}, elevation ${currentElevationInput()}). Esc cancels.`);
     } else if (mode.kind === 'move-panels') {
       pieces.push(`Move ${selectedCells.size} panel(s): click destination for anchor (${mode.anchor.x},${mode.anchor.y}). Esc cancels.`);
@@ -1007,6 +1091,16 @@ export function mountMapEditor(host: HTMLElement): void {
     const anchor = selectedCells.values().next().value as CellPosition | undefined;
     if (anchor) setMode({ kind: 'move-panels', anchor });
   });
+  moveGridButton.addEventListener('click', () => setMode({ kind: 'move-grid' }));
+  applyGridButton.addEventListener('click', applyGridOrigin);
+  for (const input of [gridXInput, gridYInput]) {
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        applyGridOrigin();
+      }
+    });
+  }
   clearSelectionButton.addEventListener('click', () => {
     selectedCells.clear();
     statusMessage('Selection cleared');
@@ -1045,6 +1139,10 @@ export function mountMapEditor(host: HTMLElement): void {
   });
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      if (gridDrag) {
+        draft.setImageOrigin(gridDrag.initialX, gridDrag.initialY);
+        gridDrag = null;
+      }
       unitDrag = null;
       marquee = null;
       if (mode.kind !== 'select') setMode({ kind: 'select' });
@@ -1159,6 +1257,10 @@ export function mountMapEditor(host: HTMLElement): void {
     movePanelsButton.classList.toggle('active', mode.kind === 'move-panels');
     movePanelsButton.setAttribute('aria-pressed', String(mode.kind === 'move-panels'));
     movePanelsButton.disabled = selectedCells.size === 0;
+    moveGridButton.classList.toggle('active', mode.kind === 'move-grid');
+    moveGridButton.setAttribute('aria-pressed', String(mode.kind === 'move-grid'));
+    if (document.activeElement !== gridXInput) gridXInput.value = String(draft.imageMap.origin.x);
+    if (document.activeElement !== gridYInput) gridYInput.value = String(draft.imageMap.origin.y);
     selectionText.textContent = selectedCells.size === 0
       ? 'No panels selected'
       : `Selected ${selectedCells.size} panel(s): ${[...selectedCells.values()].slice(0, 6).map((cell) => `(${cell.x},${cell.y})`).join(' ')}${selectedCells.size > 6 ? '…' : ''}`;

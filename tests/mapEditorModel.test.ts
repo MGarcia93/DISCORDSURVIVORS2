@@ -97,3 +97,14 @@ test('validateMapDraft reports a map whose prop panel was removed', () => {
   draft.removePanels([prop.cell]);
   expect(validateMapDraft(draft).join('\n')).toMatch(/props/);
 });
+
+test('MapDraft moves the whole panel grid by changing imageMap.origin while keeping cells and projection valid', () => {
+  const raw = load<RawMap>('data/maps/c2/captains-alley.json');
+  const draft = new MapDraft(raw);
+  const before = { ...draft.imageMap.origin };
+  expect(draft.setImageOrigin(before.x + 1.5, before.y - 0.625)).toBeNull();
+  expect(draft.serialize().imageMap?.origin).toEqual({ x: before.x + 1.5, y: before.y - 0.625 });
+  expect(draft.tileAt(10, 14)?.elevation).toBe(0);
+  expect(validateMapDraft(draft)).toEqual([]);
+  expect(draft.setImageOrigin(Number.NaN, 0)).toMatch(/finite/);
+});

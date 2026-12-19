@@ -109,6 +109,20 @@ export class MapDraft {
     }));
   }
 
+  get imageMap(): RawImageMap {
+    const imageMap = this.source.imageMap;
+    if (!imageMap) throw new Error('Map has no imageMap projection');
+    return imageMap;
+  }
+
+  setImageOrigin(x: number, y: number): string | null {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return 'Grid origin must be finite numbers';
+    const imageMap = this.imageMap;
+    imageMap.origin.x = x;
+    imageMap.origin.y = y;
+    return null;
+  }
+
   tileAt(x: number, y: number): RawTile | undefined {
     return this.cells[y]?.[x];
   }

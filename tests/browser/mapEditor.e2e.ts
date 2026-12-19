@@ -90,6 +90,18 @@ test('map editor edits panels and characters and saves the JSON files', async ({
   await expect(page.getByTestId('editor-units').locator('li')).toHaveCount(7);
   await expect(page.getByTestId('editor-units').locator('[data-unit-id="enemy-3"]')).toHaveCount(0);
   await expect(page.getByTestId('editor-errors')).toContainText('No validation errors');
+
+  // Move the whole panel grid (all panels + characters) to align it over the painting.
+  const gridX = page.getByTestId('editor-grid-x');
+  const gridY = page.getByTestId('editor-grid-y');
+  const initialOriginX = Number(await gridX.inputValue());
+  const initialOriginY = Number(await gridY.inputValue());
+  const movedOriginX = initialOriginX + 1.25;
+  const movedOriginY = initialOriginY - 0.5;
+  await gridX.fill(String(movedOriginX));
+  await gridY.fill(String(movedOriginY));
+  await page.getByTestId('editor-apply-grid').click();
+  await expect(page.getByTestId('editor-status')).toContainText(`Set whole grid origin to (${movedOriginX}, ${movedOriginY})`);
   await expect(page.getByTestId('editor-dirty')).toContainText(mapPath);
   await expect(page.getByTestId('editor-dirty')).toContainText(encounterPath);
   await expect(page.getByTestId('editor-save')).toBeEnabled();
@@ -101,11 +113,15 @@ test('map editor edits panels and characters and saves the JSON files', async ({
   expect(response.ok()).toBe(true);
   await expect(page.getByTestId('editor-flash')).toContainText(`Saved ${mapPath}, ${encounterPath}`);
   await expect(page.getByTestId('editor-units').locator('[data-unit-id="enemy-4"]')).toContainText('(13,15)');
+  await expect(page.getByTestId('editor-grid-x')).toHaveValue(String(movedOriginX));
+  await expect(page.getByTestId('editor-grid-y')).toHaveValue(String(movedOriginY));
 
   const savedMap = JSON.parse(readFileSync(mapPath, 'utf8')) as {
     rows: string[];
     legend: Record<string, { material: string; elevation: number; blocked: boolean }>;
+    imageMap: { origin: { x: number; y: number } };
   };
+  expect(savedMap.imageMap.origin).toEqual({ x: movedOriginX, y: movedOriginY });
   const cell = (x: number, y: number) => savedMap.legend[savedMap.rows[y]![x]!]!;
   expect(cell(10, 14).elevation).toBe(1);
   expect(cell(11, 14).elevation).toBe(1);
@@ -124,5 +140,37 @@ test('map editor edits panels and characters and saves the JSON files', async ({
   expect(encounter.combatants.find((unit) => unit.id === 'enemy-4')).toMatchObject({
     side: 'enemy', position: 3, cell: { x: 13, y: 15 }, elevation: 0,
   });
+  expect(errors).toEqual([]);
+});
+
+test('map editor drags the whole panel grid at once and undo restores the origin', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  await page.goto('/dev/map-editor.html?world=c2.captains-alley&encounter=c2-s2-cells');
+  await expect(page.getByTestId('editor-canvas')).toBeVisible();
+  const gridX = page.getByTestId('editor-grid-x');
+  const gridY = page.getByTestId('editor-grid-y');
+  const initialX = Number(await gridX.inputValue());
+  const initialY = Number(await gridY.inputValue());
+  await page.getByTestId('editor-mode-move-grid').click();
+  await expect(page.getByTestId('editor-status')).toContainText('Move all panels');
+  const canvas = page.getByTestId('editor-canvas');
+  await canvas.scrollIntoViewIfNeeded();
+  const box = (await canvas.boundingBox())!;
+  const startX = box.x + box.width / 2;
+  const startY = box.y + box.height / 2;
+  await page.mouse.move(startX, startY);
+  await page.mouse.down();
+  await page.mouse.move(startX + 32 * box.width / 2240, startY - 16 * box.height / 1280, { steps: 6 });
+  await page.mouse.up();
+  await expect(gridX).toHaveValue(String(initialX + 4));
+  await expect(gridY).toHaveValue(String(initialY - 2));
+  await expect(page.getByTestId('editor-status')).toContainText(`Moved all panels for grid origin (${initialX + 4}, ${initialY - 2})`);
+  await expect(page.getByTestId('editor-dirty')).toContainText(mapPath);
+  await expect(page.getByTestId('editor-undo')).toBeEnabled();
+  await page.getByTestId('editor-undo').click();
+  await expect(gridX).toHaveValue(String(initialX));
+  await expect(gridY).toHaveValue(String(initialY));
+  await expect(page.getByTestId('editor-dirty')).toContainText('No unsaved changes');
   expect(errors).toEqual([]);
 });
