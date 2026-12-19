@@ -12,11 +12,12 @@ const townMaps = [
       [8, 1], [8, 2], [8, 3], [9, 1], [9, 2], [9, 3], [10, 1], [10, 2], [10, 3],
       [13, 11], [14, 6], [14, 10], [14, 11],
       [18, 5], [19, 5], [19, 6], [20, 4], [20, 5], [20, 6],
+      // right hillside street/terraces: only linked to the main street by the removed roofs
+      [11, 1], [12, 1], [12, 2], [13, 2], [13, 3], [13, 4], [14, 3], [14, 4], [14, 5],
+      [15, 5], [15, 6], [16, 5], [16, 6], [16, 7], [16, 8], [17, 5], [17, 8],
+      [18, 8], [18, 9], [19, 8], [19, 9], [20, 9],
     ],
-    open: [
-      [10, 22, 0], [11, 18, 0], [12, 15, 0], // main street
-      [15, 6, 2], [15, 5, 3], [14, 4, 4], // painted terrace stairs
-    ],
+    open: [[10, 22, 0], [11, 18, 0], [12, 15, 0]], // main street
   },
   {
     file: 'c2/street-crossing',
@@ -49,11 +50,12 @@ const townMaps = [
       [5, 13], [5, 14], [6, 13], [6, 14],
       [7, 11], [7, 12], [7, 13], [7, 14], [7, 15],
       [8, 13], [8, 14], [8, 15], [9, 14],
+      // upper-left terrace: only linked to the plaza by the removed roof
+      [1, 12], [1, 13], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14],
+      [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14],
+      [4, 12], [4, 13], [4, 14], [4, 15], [5, 15], [6, 15], [6, 16],
     ],
-    open: [
-      [16, 15, 0], [11, 14, 0], [9, 15, 1], // plaza
-      [2, 12, 2], [4, 14, 1], [6, 15, 1], // painted upper-left terrace
-    ],
+    open: [[16, 15, 0], [11, 14, 0], [9, 15, 1]], // plaza
   },
 ] as const;
 
@@ -61,7 +63,7 @@ const townEncounters = [
   'c2-s1-redbrands', 'c2-s1-street', 'c2-s2-entry', 'c2-s2-hall', 'c2-s2-cells',
 ] as const;
 
-test('Phandalin town roofs and walls are blocked while painted street and stairs stay walkable', () => {
+test('Phandalin town roofs, walls and roof-separated terraces are blocked while street panels stay walkable and connected', () => {
   for (const info of townMaps) {
     const source = JSON.parse(readFileSync(`data/maps/${info.file}.json`, 'utf8'));
     const map = loadBattleMap(source);
@@ -75,6 +77,24 @@ test('Phandalin town roofs and walls are blocked while painted street and stairs
       expect(tileAt(x, y).blocked, `${map.id}:${x},${y}`).toBe(false);
       expect(tileAt(x, y).elevation, `${map.id}:${x},${y}`).toBe(elevation);
     }
+    const openTiles = map.terrain.tiles.filter((tile) => !tile.blocked);
+    const tiles = new Map(openTiles.map((tile) => [`${tile.cell.x},${tile.cell.y}`, tile]));
+    const first = openTiles[0]!.cell;
+    const seen = new Set([`${first.x},${first.y}`]);
+    const queue = [first];
+    for (let index = 0; index < queue.length; index++) {
+      const cell = queue[index]!;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const next = { x: cell.x + dx, y: cell.y + dy };
+        const key = `${next.x},${next.y}`;
+        const tile = tiles.get(key);
+        const here = tiles.get(`${cell.x},${cell.y}`)!;
+        if (seen.has(key) || !tile || Math.abs(tile.elevation - here.elevation) > (map.maxStep ?? 1)) continue;
+        seen.add(key);
+        queue.push(next);
+      }
+    }
+    expect(seen.size, `${map.id}: connected`).toBe(openTiles.length);
   }
 });
 

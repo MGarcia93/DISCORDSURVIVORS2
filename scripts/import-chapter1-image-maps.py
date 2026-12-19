@@ -219,21 +219,28 @@ blocked_source_cells = {
     'c1-s3-sildar-guards': {
         (16, 18), (19, 10), (21, 9), (21, 11),
     },
-    # Phandalin painted buildings: roofs, walls, windows, awnings, roof crates and wall props; street/grass/steps stay walkable.
+    # Phandalin painted buildings (roofs, walls, windows, awnings, roof crates, wall barrels) plus the roof-separated terraces that have no painted ground link; streets stay walkable.
     'c2-s1-redbrands': {
         (5, 15), (6, 15), (6, 16), (6, 17), (7, 15), (7, 16),
         (7, 17), (8, 5), (8, 15), (8, 16), (8, 17), (9, 4),
         (9, 5), (9, 6), (10, 4), (10, 5), (10, 6), (11, 4),
-        (11, 5), (11, 6), (14, 14), (15, 9), (15, 13), (15, 14),
-        (19, 8), (20, 8), (20, 9), (21, 7), (21, 8), (21, 9),
+        (11, 5), (11, 6), (12, 4), (13, 4), (13, 5), (14, 5),
+        (14, 6), (14, 7), (14, 14), (15, 6), (15, 7), (15, 8),
+        (15, 9), (15, 13), (15, 14), (16, 8), (16, 9), (17, 8),
+        (17, 9), (17, 10), (17, 11), (18, 8), (18, 11), (19, 8),
+        (19, 11), (19, 12), (20, 8), (20, 9), (20, 11), (20, 12),
+        (21, 7), (21, 8), (21, 9), (21, 12),
     },
-    # Phandalin painted buildings: roofs, walls, windows, awnings, roof crates and wall props; street/grass/steps stay walkable.
+    # Phandalin painted buildings (roofs, walls, windows, awnings, roof crates, wall barrels) plus the roof-separated terraces that have no painted ground link; streets stay walkable.
     'c2-s2-cells': {
-        (8, 19), (8, 20), (9, 19), (9, 20), (10, 17), (10, 18),
-        (10, 19), (10, 20), (10, 21), (11, 19), (11, 20), (11, 21),
-        (12, 20),
+        (4, 18), (4, 19), (5, 15), (5, 16), (5, 17), (5, 18),
+        (5, 19), (5, 20), (6, 15), (6, 16), (6, 17), (6, 18),
+        (6, 19), (6, 20), (7, 18), (7, 19), (7, 20), (7, 21),
+        (8, 19), (8, 20), (8, 21), (9, 19), (9, 20), (9, 21),
+        (9, 22), (10, 17), (10, 18), (10, 19), (10, 20), (10, 21),
+        (11, 19), (11, 20), (11, 21), (12, 20),
     },
-    # Phandalin painted buildings: roofs, walls, windows, awnings, roof crates and wall props; street/grass/steps stay walkable.
+    # Phandalin painted buildings (roofs, walls, windows, awnings, roof crates, wall barrels) plus the roof-separated terraces that have no painted ground link; streets stay walkable.
     'c2-s2-entry': {
         (7, 14), (7, 15), (7, 18), (7, 19), (8, 16), (8, 18),
         (8, 19), (9, 14), (9, 15), (9, 16), (9, 17), (9, 18),
@@ -241,7 +248,7 @@ blocked_source_cells = {
         (11, 14), (11, 15), (11, 16), (11, 17), (11, 18), (12, 11),
         (12, 12),
     },
-    # Phandalin painted buildings: roofs, walls, windows, awnings, roof crates and wall props; street/grass/steps stay walkable.
+    # Phandalin painted buildings (roofs, walls, windows, awnings, roof crates, wall barrels) plus the roof-separated terraces that have no painted ground link; streets stay walkable.
     'c2-s2-hall': {
         (6, 14), (6, 15), (6, 16), (6, 17), (7, 13), (7, 14),
         (7, 15), (7, 16), (7, 17), (7, 18), (8, 13), (8, 14),
@@ -329,6 +336,7 @@ blocked_source_cells = {
         (20, 11), (20, 20), (20, 21),
     },
 }
+
 # Source masks also omitted a few painted ground panels; restore them so both
 # the player-facing panel seams and the dev overlay stay continuous over walkable art.
 # Keys are (source x, source y) and values are their panel elevation.
