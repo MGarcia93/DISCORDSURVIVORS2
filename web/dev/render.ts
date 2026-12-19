@@ -7,6 +7,7 @@ import { findAudio } from '../audio/catalog.js';
 import type { AudioRole } from '../audio/catalog.js';
 import { cinematic } from '../cinematic/play.js';
 import { mountWorld } from './world.js';
+import { mountMapEditor } from './mapEditor.js';
 import { element, extras, mountNav, pages, playButton, player, row } from './shared.js';
 import type { PageId } from './shared.js';
 import { groupStoryScenes, playableStoryScenes, storySceneLabel } from './storyScenes.js';
@@ -93,6 +94,16 @@ function renderMaps(): HTMLElement {
   const host = element('div');
   block.append(host);
   mountWorld(host);
+  return block;
+}
+
+function renderMapEditor(): HTMLElement {
+  const block = element('section');
+  block.append(element('h2', undefined, 'Map editor'),
+    element('p', 'note', 'Edits the authored image maps and encounter combatants; saving writes the real JSON files under data/.'));
+  const host = element('div');
+  block.append(host);
+  mountMapEditor(host);
   return block;
 }
 
@@ -276,6 +287,7 @@ function render(): void {
     view === 'index' ? renderIndex()
     : view === 'audio' ? renderAudio()
     : view === 'maps' ? renderMaps()
+    : view === 'editor' ? renderMapEditor()
     : view === 'cinematics' ? renderCinematics()
     : view === 'characters' ? renderCharacters()
     : renderAbilities());

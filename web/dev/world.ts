@@ -132,11 +132,14 @@ export function mountWorld(host: HTMLElement): void {
   const playBuilding = element('a', 'note', 'Play rooftop battle (4 vs 2)');
   playBuilding.href = '/tactical-battle.html?scene=climbable-building';
   playBuilding.dataset.testid = 'play-climbable-building';
+  const openEditor = element('a', 'note', 'Open map editor');
+  openEditor.dataset.testid = 'open-map-editor';
+  openEditor.href = '/dev/map-editor.html';
   worldSelect.style.cssText = actorSelect.style.cssText = encounterSelect.style.cssText =
     'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit;';
   controls.append(element('span', 'note', 'World'), worldSelect,
     element('span', 'note', 'Encounter'), encounterSelect, previewToggle, previewLabel,
-    panelsToggle, panelsLabel, manualControls, playBuilding);
+    panelsToggle, panelsLabel, manualControls, openEditor, playBuilding);
   const canvas = element('canvas');
   canvas.style.cssText = 'width: 100%; max-width: 1040px; border: 1px solid #3a2c46; border-radius: 6px; background: #0d0b12; image-rendering: pixelated; touch-action: none; cursor: pointer;';
   const status = element('p', 'note', 'Move with WASD or the arrow keys.');
@@ -228,6 +231,8 @@ export function mountWorld(host: HTMLElement): void {
     if (chosen) encounterSelect.value = chosen.id;
     state.placements = encounterPreview(chosen, actorSources, availableSheets, state.world.map.terrain.tiles)
       .map((unit) => ({ ...unit, cell: { ...unit.cell } }));
+    openEditor.href = `/dev/map-editor.html?world=${encodeURIComponent(state.world.id)}` +
+      (chosen ? `&encounter=${encodeURIComponent(chosen.id)}` : '');
     state.selectedUnitId = null;
     state.hoverCell = null;
     drag = null;

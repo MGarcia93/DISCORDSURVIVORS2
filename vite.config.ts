@@ -1,9 +1,10 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { gameInstallation } from './pwa.config.js';
+import { mapEditorSavePlugin } from './scripts/devMapEditorSave.js';
 
 export default defineConfig({
-  plugins: [gameInstallation()],
+  plugins: [gameInstallation(), mapEditorSavePlugin()],
   root: 'web',
   publicDir: false,
   server: { host: '127.0.0.1' },
