@@ -37,10 +37,30 @@
           .dev-campaign-controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--ds2-muted); font: 11px/1.4 system-ui, sans-serif; }
           .dev-campaign-controls select { background: #241630; color: #f4e7d2; border: 1px solid #835767; border-radius: 4px; padding: 6px 8px; font: inherit; }
           .dev-campaign-controls a { color: var(--gold); font: 11px/1.4 system-ui, sans-serif; }
+      #map-root .map-node-item { cursor: grab; touch-action: none; user-select: none; }
+      #map-root .map-node-item.is-dragging { cursor: grabbing; z-index: 6; filter: drop-shadow(0 0 8px #f1bb67aa); }
+      #map-root .map-node-item.is-dragging .map-node { pointer-events: none; }
+      .dev-campaign-export { display: grid; gap: 6px; border-left: 2px solid var(--bronze); padding: 8px 12px; background: #140d1f; }
+      .dev-campaign-export textarea { width: 100%; min-height: 110px; resize: vertical; background: #0f0918; color: #f4e7d2; border: 1px solid #5b4054; border-radius: 4px; padding: 8px; font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .dev-campaign-export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .dev-campaign-export button { background: #281a30; color: #f7e6c6; border: 1px solid #835767; border-radius: 4px; padding: 5px 10px; font: 11px/1.4 system-ui, sans-serif; }
+      #map-root .map-node-item.is-selected::after { content: ''; position: absolute; inset: -8px -6px; border: 1px dashed #f5cd82; border-radius: 10px; pointer-events: none; }
+      #map-root .map-node-item.is-selected .node-glyph { border-color: #f5cd82; box-shadow: 0 0 0 5px #17121c, 0 0 0 7px #b48b54, inset 0 0 0 4px #19121f, 0 0 22px #d5a15033; }
+      #map-root .map-node-item.is-selected .node-title { color: #ffe4ad; }
+      #map-root .map-marquee { position: absolute; border: 1px dashed #f5cd82; background: #f5cd8214; pointer-events: none; z-index: 7; }
         </style>
       </header>
       <div id="map-root"></div>
       <p id="preview-status" class="map-request" data-testid="preview-status" role="status">Preview only — no activity can start here</p>
+      <section class="dev-campaign-export">
+        <p class="map-fixture" id="preview-json-hint" data-testid="preview-json-hint">Arrastrá un panel para ajustar su posición.</p>
+        <textarea id="preview-json" data-testid="preview-json" readonly spellcheck="false" rows="6" aria-label="Updated campaign map points JSON"></textarea>
+        <div class="dev-campaign-export-actions">
+          <button id="preview-copy" type="button" data-testid="preview-copy">Copiar JSON</button>
+          <button id="preview-download" type="button" data-testid="preview-download">Descargar JSON completo</button>
+          <button id="preview-reset" type="button" data-testid="preview-reset">Restablecer</button>
+        </div>
+      </section>
       <footer>Reads the real authored campaign definition and map screen · does not write campaign saves</footer>
     </main>
     <script type="module" src="./campaignMapPreview.ts"></script>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dev · M03 image-backed board</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141613; color: #e9e3ce; font: 14px system-ui; }
+    main { max-width: 1580px; margin: auto; padding: 16px; }
+    header, .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 12px; }
+    h1 { font-size: 19px; margin: 0 auto 0 0; color: #e8b061; }
+    a { color: #e8b061; }
+    button, select { color: #e9e3ce; background: #28271e; border: 1px solid #835767; border-radius: 4px; padding: 8px; }
+    button:disabled, select:disabled { opacity: .5; }
+    canvas { display: block; width: 100%; height: auto; background: #151710; touch-action: manipulation; cursor: pointer; }
+    #status { min-height: 22px; color: #ffcf62; }
+    #roster { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; list-style: none; }
+    #roster [data-active="true"] { color: #ffcf62; }
+    .note { color: #c4bda5; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>M03 · Image-backed tactical board</h1><a href="./maps.html">Existing maps</a></header>
+    <p class="note">Isolated prototype: original illustration, H0/H1 panels and the existing combat engine. No campaign progress or saved data is changed.</p>
+    <div class="controls">
+      <label>Action <select id="action" aria-label="Action"><option value="move">Move</option></select></label>
+      <button id="end-turn" type="button">End turn</button>
+      <button id="reset" type="button">Reset prototype</button>
+      <label><input id="panels" type="checkbox" checked> Show panels</label>
+      <span>H0 · green / H1 · gold / reachable · cyan · movement by the game engine</span>
+    </div>
+    <p id="status" role="status" aria-live="polite">Loading the illustration…</p>
+    <canvas id="image-board" aria-label="M03 tactical image map. Choose Move or an ability, then click a panel."></canvas>
+    <ul id="roster" aria-label="Combatants"></ul>
+    <p class="note">The four campaign heroes and the original M03 enemies retain their kits. Warrior in the reference HTML was only a placement marker. Added panels complete the lower clearing, upper plateau, central rock top and stair connection; movement uses the existing engine and actor stats. No transparency, rebuilt scenery or campaign replacement.</p>
+  </main>
+  <script type="module" src="./image-map/screen.ts"></script>
+</body>
+</html>

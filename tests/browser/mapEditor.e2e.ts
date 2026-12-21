@@ -143,6 +143,26 @@ test('map editor edits panels and characters and saves the JSON files', async ({
   expect(errors).toEqual([]);
 });
 
+test('map editor toggles a panel between walkable and blocked', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  await page.goto('/dev/map-editor.html?world=c2.captains-alley&encounter=c2-s2-cells');
+  await expect(page.getByTestId('editor-canvas')).toBeVisible();
+  await clickCell(page, 11, 14, 0);
+  await expect(page.getByTestId('editor-selection')).toContainText('Selected 1 panel(s)');
+  await page.getByTestId('editor-walkable').uncheck();
+  await page.getByTestId('editor-apply-walkable').click();
+  await expect(page.getByTestId('editor-status')).toContainText('Set 1 panel(s) as blocked');
+  await expect(page.getByTestId('editor-dirty')).toContainText('Unsaved');
+  await expect(page.getByTestId('editor-errors')).toContainText('No validation errors');
+  await clickCell(page, 11, 14, 0);
+  await expect(page.getByTestId('editor-status')).toContainText('blocked');
+  await page.getByTestId('editor-walkable').check();
+  await page.getByTestId('editor-apply-walkable').click();
+  await expect(page.getByTestId('editor-status')).toContainText('Set 1 panel(s) as walkable');
+  expect(errors).toEqual([]);
+});
+
 test('map editor drags the whole panel grid at once and undo restores the origin', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));

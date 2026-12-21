@@ -5,7 +5,7 @@ import { resolveSprite } from '../tactical/spriteRegistry.js';
 import { element } from './shared.js';
 import { encounterLabel, encounterOrder, mapPresentation } from './mapLabels.js';
 import {
-  MapDraft, addCombatant, cellKey, cloneJson, freePosition, isOpenPanel,
+  MapDraft, addCombatant, cellKey, cloneJson, freePosition, isOpenPanel, isPanelTile,
   moveCombatant, removeCombatant, syncCombatantElevations,
   validateEncounterForMap, validateMapDraft,
 } from './mapEditorModel.js';
@@ -181,6 +181,17 @@ export function mountMapEditor(host: HTMLElement): void {
   const applyElevationButton = element('button', undefined, 'Set elevation');
   applyElevationButton.dataset.testid = 'editor-apply-elevation';
   elevationRow.append(element('span', 'note', 'Elevation'), elevationInput, applyElevationButton);
+  const walkableRow = element('div', 'editor-inline');
+  const walkableInput = element('input');
+  walkableInput.type = 'checkbox';
+  walkableInput.checked = true;
+  walkableInput.id = 'editor-walkable';
+  walkableInput.dataset.testid = 'editor-walkable';
+  const walkableLabel = element('label', 'note', ' Walkable');
+  walkableLabel.htmlFor = 'editor-walkable';
+  const applyWalkableButton = element('button', undefined, 'Set walkability');
+  applyWalkableButton.dataset.testid = 'editor-apply-walkable';
+  walkableRow.append(walkableInput, walkableLabel, applyWalkableButton);
   const materialRow = element('div', 'editor-inline');
   const materialSelect = element('select');
   materialSelect.dataset.testid = 'editor-panel-material';
@@ -207,7 +218,7 @@ export function mountMapEditor(host: HTMLElement): void {
     gridXInput, gridYInput, applyGridButton);
   const removePanelsButton = element('button', undefined, 'Remove selected panels');
   removePanelsButton.dataset.testid = 'editor-remove-panels';
-  panelsPanel.append(modeRow, selectionLine, elevationRow, materialRow, gridRow, removePanelsButton);
+  panelsPanel.append(modeRow, selectionLine, elevationRow, walkableRow, materialRow, gridRow, removePanelsButton);
 
   // Character editing controls.
   const unitsPanel = element('div', 'editor-panel');
@@ -293,6 +304,7 @@ export function mountMapEditor(host: HTMLElement): void {
     y: number;
     tile: RawTile;
     open: boolean;
+    panel: boolean;
   }
 
   const currentImageMap = () => draft.imageMap;
@@ -502,18 +514,66 @@ export function mountMapEditor(host: HTMLElement): void {
     for (let y = 0; y < draft.height; y++) {
       for (let x = 0; x < draft.width; x++) {
         const tile = draft.tileAt(x, y);
-        if (tile && isOpenPanel(tile)) openPanels.push({ x, y, tile });
+        if (tile && isPanelTile(tile)) openPanels.push({ x, y, tile });
       }
     }
     openPanels.sort((left, right) => (left.x + left.y) - (right.x + right.y) || left.tile.elevation - right.tile.elevation);
     if (showPanels) {
       for (const panel of openPanels) {
-        traceDiamond(panel.x, panel.y, panel.tile.elevation);
-        context!.fillStyle = 'rgba(130,220,255,0.09)';
+        const diamond = traceDiamond(panel.x, panel.y, panel.tile.elevation);
+        const blocked = panel.tile.blocked;
+        context!.fillStyle = blocked ? 'rgba(255,70,70,0.34)' : 'rgba(130,220,255,0.09)';
         context!.fill();
         context!.lineWidth = 3;
-        context!.strokeStyle = 'rgba(180,238,255,0.55)';
+        context!.strokeStyle = blocked ? '#ff4d4d' : 'rgba(180,238,255,0.55)';
         context!.stroke();
+        if (blocked) {
+          context!.beginPath();
+          context!.moveTo(diamond.cx - diamond.halfW, diamond.cy);
+          context!.lineTo(diamond.cx + diamond.halfW, diamond.cy);
+          context!.moveTo(diamond.cx, diamond.cy - diamond.halfH);
+          context!.lineTo(diamond.cx, diamond.cy + diamond.halfH);
+          context!.lineWidth = 2;
+          context!.strokeStyle = 'rgba(255,130,130,0.85)';
+          context!.stroke();
+        }
+        // Raised panels show height lines like an isometric box on every exposed lower face.
+        const stepPx = (im.heightStep ?? 0) * canvasScale();
+        if (stepPx > 0) {
+          const left = { x: diamond.cx - diamond.halfW, y: diamond.cy };
+          const bottom = { x: diamond.cx, y: diamond.cy + diamond.halfH };
+          const right = { x: diamond.cx + diamond.halfW, y: diamond.cy };
+          const neighborElevation = (nx: number, ny: number): number => {
+            const tile = draft.tileAt(nx, ny);
+            return tile && isPanelTile(tile) ? tile.elevation : 0;
+          };
+          const drawFace = (a: Point, b: Point, drop: number): void => {
+            const aBottom = { x: a.x, y: a.y + drop };
+            const bBottom = { x: b.x, y: b.y + drop };
+            context!.beginPath();
+            context!.moveTo(a.x, a.y);
+            context!.lineTo(b.x, b.y);
+            context!.lineTo(bBottom.x, bBottom.y);
+            context!.lineTo(aBottom.x, aBottom.y);
+            context!.closePath();
+            context!.fillStyle = 'rgba(130,220,255,0.12)';
+            context!.fill();
+            context!.beginPath();
+            context!.moveTo(a.x, a.y);
+            context!.lineTo(aBottom.x, aBottom.y);
+            context!.moveTo(b.x, b.y);
+            context!.lineTo(bBottom.x, bBottom.y);
+            context!.moveTo(aBottom.x, aBottom.y);
+            context!.lineTo(bBottom.x, bBottom.y);
+            context!.lineWidth = 3;
+            context!.strokeStyle = 'rgba(180,238,255,0.9)';
+            context!.stroke();
+          };
+          const dropX = panel.tile.elevation - neighborElevation(panel.x + 1, panel.y);
+          const dropY = panel.tile.elevation - neighborElevation(panel.x, panel.y + 1);
+          if (dropX > 0) drawFace(right, bottom, dropX * stepPx);
+          if (dropY > 0) drawFace(bottom, left, dropY * stepPx);
+        }
       }
     }
     if (showHeights) {
@@ -532,17 +592,17 @@ export function mountMapEditor(host: HTMLElement): void {
     }
     for (const cell of selectedCells.values()) {
       const tile = draft.tileAt(cell.x, cell.y);
-      if (!isOpenPanel(tile)) continue;
+      if (!isPanelTile(tile)) continue;
       traceDiamond(cell.x, cell.y, tile.elevation);
-      context!.fillStyle = 'rgba(255,196,80,0.28)';
+      context!.fillStyle = tile.blocked ? 'rgba(255,80,80,0.42)' : 'rgba(255,196,80,0.28)';
       context!.fill();
       context!.lineWidth = 5;
-      context!.strokeStyle = '#ffd166';
+      context!.strokeStyle = tile.blocked ? '#ff8a8a' : '#ffd166';
       context!.stroke();
       context!.font = 'bold 18px ui-monospace, monospace';
       context!.textAlign = 'center';
       context!.textBaseline = 'middle';
-      const label = `${cell.x},${cell.y} z${tile.elevation}`;
+      const label = `${cell.x},${cell.y} z${tile.elevation}${tile.blocked ? ' blocked' : ''}`;
       const center = projectPoint(cell.x, cell.y, tile.elevation);
       context!.lineWidth = 5;
       context!.strokeStyle = '#000';
@@ -577,7 +637,7 @@ export function mountMapEditor(host: HTMLElement): void {
         if (tile) {
           traceDiamond(hoverCell.x, hoverCell.y, tile.elevation);
           context!.lineWidth = 4;
-          context!.strokeStyle = hoverCell.open ? '#ffffff' : 'rgba(255,255,255,0.45)';
+          context!.strokeStyle = hoverCell.open ? '#ffffff' : hoverCell.panel ? 'rgba(255,150,150,0.9)' : 'rgba(255,255,255,0.45)';
           context!.stroke();
         }
       }
@@ -663,7 +723,7 @@ export function mountMapEditor(host: HTMLElement): void {
       for (let x = 0; x < draft.width; x++) {
         const tile = draft.tileAt(x, y);
         if (!tile) continue;
-        cells.push({ x, y, tile, open: isOpenPanel(tile) });
+        cells.push({ x, y, tile, open: isOpenPanel(tile), panel: isPanelTile(tile) });
       }
     }
     const byDepth = (left: CellHit, right: CellHit): number => {
@@ -762,12 +822,12 @@ export function mountMapEditor(host: HTMLElement): void {
       selectedCells.clear();
       selectedCells.set(cellKey(cell.x, cell.y), { x: cell.x, y: cell.y });
     }
-    statusMessage(`Selected panel (${cell.x},${cell.y}) z${cell.tile.elevation} ${cell.tile.material}`);
+    statusMessage(`Selected panel (${cell.x},${cell.y}) z${cell.tile.elevation} ${cell.tile.material}${cell.tile.blocked ? ' (blocked)' : ''}`);
     refresh();
   }
 
   function handleAddPanelClick(cell: CellHit): void {
-    if (cell.open) {
+    if (cell.panel) {
       statusMessage(`Cell (${cell.x},${cell.y}) already has a panel`);
       return;
     }
@@ -873,6 +933,17 @@ export function mountMapEditor(host: HTMLElement): void {
     refresh();
   }
 
+  function applyWalkable(): void {
+    if (selectedCells.size === 0) return;
+    const walkable = walkableInput.checked;
+    const cells = [...selectedCells.values()];
+    const snap = snapshot();
+    draft.setWalkable(cells, walkable);
+    pushUndo(snap);
+    statusMessage(`Set ${cells.length} panel(s) as ${walkable ? 'walkable' : 'blocked'}`);
+    refresh();
+  }
+
   function applyGridOrigin(): void {
     const x = Number(gridXInput.value.trim());
     const y = Number(gridYInput.value.trim());
@@ -945,7 +1016,7 @@ export function mountMapEditor(host: HTMLElement): void {
       refresh();
       return;
     }
-    if (cell?.open) {
+    if (cell?.panel) {
       event.preventDefault();
       handlePanelClick(cell, event);
       return;
@@ -1021,7 +1092,7 @@ export function mountMapEditor(host: HTMLElement): void {
         for (let y = 0; y < draft.height; y++) {
           for (let x = 0; x < draft.width; x++) {
             const tile = draft.tileAt(x, y);
-            if (!tile || !isOpenPanel(tile)) continue;
+            if (!tile || !isPanelTile(tile)) continue;
             const center = projectPoint(x, y, tile.elevation);
             if (center.x < left || center.x > right || center.y < top || center.y > bottom) continue;
             selectedCells.set(cellKey(x, y), { x, y });
@@ -1067,7 +1138,7 @@ export function mountMapEditor(host: HTMLElement): void {
     if (hoverCell) {
       const suffix = hoverCell.open
         ? `panel z${hoverCell.tile.elevation} ${hoverCell.tile.material}`
-        : 'empty cell';
+        : hoverCell.panel ? `blocked panel z${hoverCell.tile.elevation} ${hoverCell.tile.material}` : 'empty cell';
       pieces.push(`Hover (${hoverCell.x},${hoverCell.y}) — ${suffix}`);
     }
     if (selectedCells.size > 0) pieces.push(`Selected ${selectedCells.size} panel(s)`);
@@ -1107,6 +1178,7 @@ export function mountMapEditor(host: HTMLElement): void {
     refresh();
   });
   applyElevationButton.addEventListener('click', applyElevation);
+  applyWalkableButton.addEventListener('click', applyWalkable);
   elevationInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
       event.preventDefault();
@@ -1266,6 +1338,7 @@ export function mountMapEditor(host: HTMLElement): void {
       : `Selected ${selectedCells.size} panel(s): ${[...selectedCells.values()].slice(0, 6).map((cell) => `(${cell.x},${cell.y})`).join(' ')}${selectedCells.size > 6 ? '…' : ''}`;
     clearSelectionButton.disabled = selectedCells.size === 0;
     applyElevationButton.disabled = selectedCells.size === 0;
+    applyWalkableButton.disabled = selectedCells.size === 0;
     removePanelsButton.disabled = selectedCells.size === 0;
     if (document.activeElement !== elevationInput) {
       if (selectedCells.size > 0) {

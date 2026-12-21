@@ -65,6 +65,10 @@ export const cellKey = (x: number, y: number): string => `${x},${y}`;
 
 export const cloneJson = <T>(value: T): T => structuredClone(value);
 
+export function isPanelTile(tile: RawTile | undefined): tile is RawTile {
+  return tile !== undefined && tile.material !== 'void';
+}
+
 export function isOpenPanel(tile: RawTile | undefined): tile is RawTile {
   return tile !== undefined && !tile.blocked && tile.material !== 'void';
 }
@@ -136,7 +140,7 @@ export class MapDraft {
     for (let y = 0; y < this.height; y++) {
       for (let x = 0; x < this.width; x++) {
         const tile = this.cells[y]![x]!;
-        if (isOpenPanel(tile)) panels.push({ x, y, elevation: tile.elevation, material: tile.material });
+        if (isPanelTile(tile)) panels.push({ x, y, elevation: tile.elevation, material: tile.material });
       }
     }
     return panels;
@@ -146,8 +150,17 @@ export class MapDraft {
     if (!isInteger(elevation)) return 'Elevation must be a non-negative integer';
     for (const cell of cells) {
       const tile = this.tileAt(cell.x, cell.y);
-      if (!isOpenPanel(tile)) continue;
+      if (!isPanelTile(tile)) continue;
       tile.elevation = elevation;
+    }
+    return null;
+  }
+
+  setWalkable(cells: readonly CellPosition[], walkable: boolean): string | null {
+    for (const cell of cells) {
+      const tile = this.tileAt(cell.x, cell.y);
+      if (!isPanelTile(tile)) continue;
+      tile.blocked = !walkable;
     }
     return null;
   }
@@ -172,11 +185,11 @@ export class MapDraft {
     const unique = new Map<string, CellPosition>();
     for (const cell of cells) {
       if (!isInteger(cell.x) || !isInteger(cell.y) || cell.x >= this.width || cell.y >= this.height) continue;
-      if (!this.isOpen(cell.x, cell.y)) continue;
+      if (!isPanelTile(this.tileAt(cell.x, cell.y))) continue;
       unique.set(cellKey(cell.x, cell.y), cell);
     }
     const sources = [...unique.values()];
-    if (sources.length === 0) return 'No open panels selected';
+    if (sources.length === 0) return 'No panel selected';
     const sourceKeys = new Set(sources.map((cell) => cellKey(cell.x, cell.y)));
     const destinations: { from: CellPosition; to: CellPosition; tile: RawTile }[] = [];
     for (const cell of sources) {
@@ -185,7 +198,7 @@ export class MapDraft {
         return `Destination (${to.x},${to.y}) is outside the map grid`;
       }
       const existing = this.tileAt(to.x, to.y);
-      if (isOpenPanel(existing) && !sourceKeys.has(cellKey(to.x, to.y))) {
+      if (isPanelTile(existing) && !sourceKeys.has(cellKey(to.x, to.y))) {
         return `Destination (${to.x},${to.y}) already has a panel`;
       }
       destinations.push({ from: cell, to, tile: cloneJson(this.tileAt(cell.x, cell.y)!) });

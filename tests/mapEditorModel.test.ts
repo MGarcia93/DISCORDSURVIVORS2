@@ -98,6 +98,18 @@ test('validateMapDraft reports a map whose prop panel was removed', () => {
   expect(validateMapDraft(draft).join('\n')).toMatch(/props/);
 });
 
+test('MapDraft toggles panel walkability without losing the panel tile', () => {
+  const raw = load<RawMap>('data/maps/c2/captains-alley.json');
+  const draft = new MapDraft(raw);
+  expect(draft.isOpen(11, 14)).toBe(true);
+  expect(draft.setWalkable([{ x: 11, y: 14 }], false)).toBeNull();
+  expect(draft.tileAt(11, 14)).toMatchObject({ material: 'road', blocked: true });
+  expect(draft.isOpen(11, 14)).toBe(false);
+  expect(validateMapDraft(draft)).toEqual([]);
+  expect(draft.setWalkable([{ x: 11, y: 14 }], true)).toBeNull();
+  expect(draft.isOpen(11, 14)).toBe(true);
+});
+
 test('MapDraft moves the whole panel grid by changing imageMap.origin while keeping cells and projection valid', () => {
   const raw = load<RawMap>('data/maps/c2/captains-alley.json');
   const draft = new MapDraft(raw);

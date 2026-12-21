@@ -81,8 +81,8 @@
         "side": "ally",
         "position": 0,
         "cell": {
-          "x": 2,
-          "y": 12
+          "x": 1,
+          "y": 11
         },
         "elevation": 0
       },
@@ -92,8 +92,8 @@
         "side": "ally",
         "position": 1,
         "cell": {
-          "x": 1,
-          "y": 11
+          "x": 2,
+          "y": 10
         },
         "elevation": 0
       },
@@ -115,7 +115,7 @@
         "position": 3,
         "cell": {
           "x": 3,
-          "y": 12
+          "y": 11
         },
         "elevation": 0
       },
