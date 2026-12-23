@@ -50,6 +50,7 @@ interface Point {
 
 type EditorMode =
   | { kind: 'select' }
+  | { kind: 'pan' }
   | { kind: 'move-grid' }
   | { kind: 'add-panel' }
   | { kind: 'move-panels'; anchor: CellPosition }
@@ -104,6 +105,23 @@ export function mountMapEditor(host: HTMLElement): void {
   canvas.dataset.testid = 'editor-canvas';
   canvasWrap.append(canvas);
 
+  const zoomRow = element('div', 'editor-zoom');
+  const zoomOutButton = element('button', undefined, '−');
+  zoomOutButton.dataset.testid = 'editor-zoom-out';
+  zoomOutButton.title = 'Zoom out (Ctrl+wheel down)';
+  const zoomInButton = element('button', undefined, '+');
+  zoomInButton.dataset.testid = 'editor-zoom-in';
+  zoomInButton.title = 'Zoom in (Ctrl+wheel up)';
+  const zoomFitButton = element('button', undefined, 'Fit');
+  zoomFitButton.dataset.testid = 'editor-zoom-fit';
+  zoomFitButton.title = 'Fit the whole map in the viewport';
+  const zoomLabel = element('span', 'note', '100%');
+  zoomLabel.dataset.testid = 'editor-zoom-label';
+  zoomRow.append(
+    element('span', 'note', 'Zoom'), zoomOutButton, zoomInButton, zoomFitButton, zoomLabel,
+    element('span', 'note', '· Pan: middle-drag or Pan mode · Zoom: Ctrl+wheel'),
+  );
+
   const worldSelect = element('select');
   worldSelect.dataset.testid = 'editor-world';
   for (const source of mapSources) {
@@ -157,13 +175,16 @@ export function mountMapEditor(host: HTMLElement): void {
   const modeRow = element('div', 'editor-modes');
   const selectModeButton = element('button', undefined, 'Select');
   selectModeButton.dataset.testid = 'editor-mode-select';
+  const panModeButton = element('button', undefined, 'Pan');
+  panModeButton.dataset.testid = 'editor-mode-pan';
+  panModeButton.title = 'Drag to pan the map view (also middle-mouse drag in any mode)';
   const addPanelButton = element('button', undefined, 'Add panel');
   addPanelButton.dataset.testid = 'editor-mode-add';
   const movePanelsButton = element('button', undefined, 'Move selected');
   movePanelsButton.dataset.testid = 'editor-mode-move';
   const moveGridButton = element('button', undefined, 'Move all panels');
   moveGridButton.dataset.testid = 'editor-mode-move-grid';
-  modeRow.append(selectModeButton, addPanelButton, movePanelsButton, moveGridButton);
+  modeRow.append(selectModeButton, panModeButton, addPanelButton, movePanelsButton, moveGridButton);
   const selectionLine = element('div', 'editor-inline');
   const selectionText = element('span', 'note', 'No panels selected');
   selectionText.dataset.testid = 'editor-selection';
@@ -201,6 +222,13 @@ export function mountMapEditor(host: HTMLElement): void {
     materialSelect.append(option);
   }
   materialRow.append(element('span', 'note', 'New panel material'), materialSelect);
+  const fillAllButton = element('button', undefined, 'Fill all z0');
+  fillAllButton.dataset.testid = 'editor-fill-all';
+  fillAllButton.title = 'Fill every grid cell with this material at elevation 0 and flatten existing panels';
+  const fillImageButton = element('button', undefined, 'Fill full image z0');
+  fillImageButton.dataset.testid = 'editor-fill-image';
+  fillImageButton.title = 'Grow the grid to cover the whole image and fill every cell at elevation 0';
+  materialRow.append(fillAllButton, fillImageButton);
   const gridRow = element('div', 'editor-inline');
   const gridXInput = element('input');
   gridXInput.type = 'number';
@@ -260,7 +288,7 @@ export function mountMapEditor(host: HTMLElement): void {
   errorsPanel.append(errorsList);
 
   side.append(panelsPanel, unitsPanel, errorsPanel);
-  stage.append(canvasWrap, status);
+  stage.append(zoomRow, canvasWrap, status);
   layout.append(side, stage);
   root.append(topControls, flash, layout);
   host.append(root);
@@ -287,7 +315,13 @@ export function mountMapEditor(host: HTMLElement): void {
   let undoStack: UndoSnapshot[] = [];
   let unitDrag: { index: number; start: Point; last: Point; moved: boolean; pointerId: number } | null = null;
   let gridDrag: { start: Point; initialX: number; initialY: number; snapshot: UndoSnapshot; pointerId: number; moved: boolean } | null = null;
+  let panDrag: { startX: number; startY: number; startPanX: number; startPanY: number; pointerId: number } | null = null;
   let marquee: { start: Point; current: Point; additive: boolean } | null = null;
+  const MIN_ZOOM = 0.25;
+  const MAX_ZOOM = 8;
+  let viewZoom = 1;
+  let viewPanX = 0;
+  let viewPanY = 0;
 
   const images = new Map<string, HTMLImageElement>();
   const imageOf = (src: string): HTMLImageElement => {
@@ -396,9 +430,85 @@ export function mountMapEditor(host: HTMLElement): void {
     return 'grass';
   }
 
+  const clampZoom = (zoom: number): number => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom));
+
+  interface ViewState {
+    readonly cssW: number;
+    readonly cssH: number;
+    readonly baseFit: number;
+    readonly fitCss: number;
+    readonly offX: number;
+    readonly offY: number;
+  }
+
+  /**
+   * Battle-style camera: the map image is fitted (contain) in the fixed canvas viewport, and
+   * zoom / pan transform the map inside the canvas instead of resizing the canvas element.
+   */
+  function viewState(cssW?: number, cssH?: number): ViewState {
+    const w = Math.max(1, cssW ?? canvas.clientWidth);
+    const h = Math.max(1, cssH ?? canvas.clientHeight);
+    const baseFit = Math.min(w / canvas.width, h / canvas.height);
+    const fitCss = baseFit * viewZoom;
+    return {
+      cssW: w,
+      cssH: h,
+      baseFit,
+      fitCss,
+      offX: (w - canvas.width * fitCss) / 2 + viewPanX,
+      offY: (h - canvas.height * fitCss) / 2 + viewPanY,
+    };
+  }
+
+  function clampPan(): void {
+    const bounds = canvas.getBoundingClientRect();
+    const maxX = Math.max(0, bounds.width * (viewZoom - 1) / 2);
+    const maxY = Math.max(0, bounds.height * (viewZoom - 1) / 2);
+    viewPanX = Math.min(maxX, Math.max(-maxX, viewPanX));
+    viewPanY = Math.min(maxY, Math.max(-maxY, viewPanY));
+  }
+
+  function applyZoom(): void {
+    zoomLabel.textContent = `${Math.round(viewZoom * 100)}%`;
+    zoomOutButton.disabled = viewZoom <= MIN_ZOOM + 1e-6;
+    zoomInButton.disabled = viewZoom >= MAX_ZOOM - 1e-6;
+    canvasWrap.dataset.zoom = viewZoom.toFixed(4);
+    canvasWrap.dataset.panX = viewPanX.toFixed(2);
+    canvasWrap.dataset.panY = viewPanY.toFixed(2);
+  }
+
+  function setViewZoom(next: number, anchor?: { clientX: number; clientY: number }): void {
+    const clamped = clampZoom(next);
+    if (Math.abs(clamped - viewZoom) < 1e-6) return;
+    const bounds = canvas.getBoundingClientRect();
+    const before = viewState(bounds.width, bounds.height);
+    const cssX = anchor ? anchor.clientX - bounds.left : before.cssW / 2;
+    const cssY = anchor ? anchor.clientY - bounds.top : before.cssH / 2;
+    const baseX = (cssX - before.offX) / before.fitCss;
+    const baseY = (cssY - before.offY) / before.fitCss;
+    viewZoom = clamped;
+    const fitNew = before.baseFit * viewZoom;
+    viewPanX = cssX - (before.cssW - canvas.width * fitNew) / 2 - baseX * fitNew;
+    viewPanY = cssY - (before.cssH - canvas.height * fitNew) / 2 - baseY * fitNew;
+    clampPan();
+    applyZoom();
+  }
+
+  function fitView(): void {
+    viewZoom = 1;
+    viewPanX = 0;
+    viewPanY = 0;
+    applyZoom();
+  }
+
+  function resetView(): void {
+    fitView();
+  }
+
   function configureCanvas(): void {
     canvas.width = currentImageMap().reference.width * 8;
     canvas.height = currentImageMap().reference.height * 8;
+    applyZoom();
     const background = imageOf(storyImageUrl(currentImageMap().image));
     background.addEventListener('load', () => renderCanvas());
   }
@@ -445,7 +555,10 @@ export function mountMapEditor(host: HTMLElement): void {
     hoverUnitIndex = null;
     gridDrag = null;
     unitDrag = null;
+    panDrag = null;
     marquee = null;
+    canvasWrap.classList.remove('panning');
+    resetView();
     mode = { kind: 'select' };
     statusText = '';
     undoStack = [];
@@ -504,9 +617,14 @@ export function mountMapEditor(host: HTMLElement): void {
   function renderCanvas(): void {
     const frame = Math.floor(performance.now() / 200);
     const im = currentImageMap();
+    context!.setTransform(1, 0, 0, 1, 0, 0);
     context!.clearRect(0, 0, canvas.width, canvas.height);
     context!.fillStyle = '#0b0712';
     context!.fillRect(0, 0, canvas.width, canvas.height);
+    const view = viewState();
+    const scaleX = view.fitCss * canvas.width / view.cssW;
+    const scaleY = view.fitCss * canvas.height / view.cssH;
+    context!.setTransform(scaleX, 0, 0, scaleY, view.offX * canvas.width / view.cssW, view.offY * canvas.height / view.cssH);
     const background = imageOf(storyImageUrl(im.image));
     if (background.complete) context!.drawImage(background, 0, 0, canvas.width, canvas.height);
 
@@ -702,9 +820,10 @@ export function mountMapEditor(host: HTMLElement): void {
   // ---------------------------------------------------------------------------
   function canvasPoint(event: PointerEvent | MouseEvent): Point {
     const bounds = canvas.getBoundingClientRect();
+    const view = viewState(bounds.width, bounds.height);
     return {
-      x: (event.clientX - bounds.left) * canvas.width / Math.max(1, bounds.width),
-      y: (event.clientY - bounds.top) * canvas.height / Math.max(1, bounds.height),
+      x: (event.clientX - bounds.left - view.offX) / view.fitCss,
+      y: (event.clientY - bounds.top - view.offY) / view.fitCss,
     };
   }
 
@@ -826,6 +945,18 @@ export function mountMapEditor(host: HTMLElement): void {
     refresh();
   }
 
+  function latticeCellAt(point: Point, elevation: number): CellPosition {
+    const im = currentImageMap();
+    const scale = canvasScale();
+    const refX = point.x / scale;
+    const refY = point.y / scale;
+    const halfW = im.diamond.width / 2;
+    const halfH = im.diamond.height / 2;
+    const u = (refX - im.origin.x) / halfW;
+    const v = (refY - im.origin.y + elevation * (im.heightStep ?? 0)) / halfH;
+    return { x: Math.round((u + v) / 2), y: Math.round((v - u) / 2) };
+  }
+
   function handleAddPanelClick(cell: CellHit): void {
     if (cell.panel) {
       statusMessage(`Cell (${cell.x},${cell.y}) already has a panel`);
@@ -833,14 +964,64 @@ export function mountMapEditor(host: HTMLElement): void {
     }
     const elevation = currentElevationInput();
     const material = materialSelect.value;
+    const target = cell;
     const snap = snapshot();
-    const error = draft.addPanel(cell.x, cell.y, material, elevation);
-    if (error) {
-      statusMessage(error);
+    const result = draft.addPanelExpanding(target.x, target.y, material, elevation);
+    if (typeof result === 'string') {
+      statusMessage(result);
       return;
     }
     pushUndo(snap);
-    statusMessage(`Added ${material} panel at (${cell.x},${cell.y}) z${elevation}`);
+    if (result.dx !== 0 || result.dy !== 0) {
+      for (const file of encounterFiles) {
+        for (const encounter of file.working) {
+          if (encounter.mapId !== mapSource.id) continue;
+          for (const combatant of encounter.combatants) {
+            combatant.cell.x += result.dx;
+            combatant.cell.y += result.dy;
+          }
+        }
+      }
+      selectedCells.clear();
+      selectedUnitIndex = null;
+      hoverCell = null;
+      hoverUnitIndex = null;
+    }
+    const label = result.dx !== 0 || result.dy !== 0
+      ? ` · grid expanded to ${draft.width}×${draft.height}` : '';
+    statusMessage(`Added ${material} panel at (${target.x + result.dx},${target.y + result.dy}) z${elevation}${label}`);
+    refresh();
+  }
+
+  function addPanelOutsideBoard(point: Point): void {
+    const elevation = currentElevationInput();
+    const material = materialSelect.value;
+    const target = latticeCellAt(point, elevation);
+    if (target.x >= 0 && target.y >= 0 && target.x < draft.width && target.y < draft.height) {
+      handleAddPanelClick({ x: target.x, y: target.y, tile: draft.tileAt(target.x, target.y)!, open: false, panel: false });
+      return;
+    }
+    const snap = snapshot();
+    const result = draft.addPanelExpanding(target.x, target.y, material, elevation);
+    if (typeof result === 'string') {
+      statusMessage(result);
+      return;
+    }
+    pushUndo(snap);
+    for (const file of encounterFiles) {
+      for (const encounter of file.working) {
+        if (encounter.mapId !== mapSource.id) continue;
+        for (const combatant of encounter.combatants) {
+          combatant.cell.x += result.dx;
+          combatant.cell.y += result.dy;
+        }
+      }
+    }
+    selectedCells.clear();
+    selectedUnitIndex = null;
+    hoverCell = null;
+    hoverUnitIndex = null;
+    statusMessage(`Added ${material} panel at (${target.x + result.dx},${target.y + result.dy}) z${elevation} · grid expanded to ${draft.width}×${draft.height}`);
     refresh();
   }
 
@@ -944,6 +1125,53 @@ export function mountMapEditor(host: HTMLElement): void {
     refresh();
   }
 
+  function fillAllPanelsZero(): void {
+    const material = materialSelect.value || defaultMaterial();
+    const snap = snapshot();
+    const error = draft.fillAllPanels(material);
+    if (error) {
+      statusMessage(error);
+      return;
+    }
+    pushUndo(snap);
+    const all: CellPosition[] = [];
+    for (let y = 0; y < draft.height; y++) for (let x = 0; x < draft.width; x++) all.push({ x, y });
+    syncAllEncounters(all, 0);
+    selectedCells.clear();
+    selectedUnitIndex = null;
+    hoverCell = null;
+    hoverUnitIndex = null;
+    statusMessage(`Filled whole grid with ${material} panels at z0`);
+    refresh();
+  }
+
+  function fillImagePanelsZero(): void {
+    const material = materialSelect.value || defaultMaterial();
+    const snap = snapshot();
+    const result = draft.fillImagePanels(material);
+    if (typeof result === 'string') {
+      statusMessage(result);
+      return;
+    }
+    pushUndo(snap);
+    for (const file of encounterFiles) {
+      for (const encounter of file.working) {
+        if (encounter.mapId !== mapSource.id) continue;
+        for (const combatant of encounter.combatants) {
+          combatant.cell.x += result.dx;
+          combatant.cell.y += result.dy;
+          combatant.elevation = 0;
+        }
+      }
+    }
+    selectedCells.clear();
+    selectedUnitIndex = null;
+    hoverCell = null;
+    hoverUnitIndex = null;
+    statusMessage(`Filled whole image with ${material} panels at z0`);
+    refresh();
+  }
+
   function applyGridOrigin(): void {
     const x = Number(gridXInput.value.trim());
     const y = Number(gridYInput.value.trim());
@@ -965,6 +1193,19 @@ export function mountMapEditor(host: HTMLElement): void {
   }
 
   canvas.addEventListener('pointerdown', (event) => {
+    if (event.button === 1 || (mode.kind === 'pan' && event.button === 0)) {
+      event.preventDefault();
+      panDrag = {
+        startX: event.clientX,
+        startY: event.clientY,
+        startPanX: viewPanX,
+        startPanY: viewPanY,
+        pointerId: event.pointerId,
+      };
+      canvas.setPointerCapture?.(event.pointerId);
+      canvasWrap.classList.add('panning');
+      return;
+    }
     if (event.button !== 0) return;
     const point = canvasPoint(event);
     const cell = cellAt(point);
@@ -987,6 +1228,7 @@ export function mountMapEditor(host: HTMLElement): void {
     if (mode.kind === 'add-panel') {
       event.preventDefault();
       if (cell) handleAddPanelClick(cell);
+      else addPanelOutsideBoard(point);
       return;
     }
     if (mode.kind === 'move-panels') {
@@ -1030,6 +1272,13 @@ export function mountMapEditor(host: HTMLElement): void {
   });
 
   canvas.addEventListener('pointermove', (event) => {
+    if (panDrag) {
+      viewPanX = panDrag.startPanX + (event.clientX - panDrag.startX);
+      viewPanY = panDrag.startPanY + (event.clientY - panDrag.startY);
+      clampPan();
+      applyZoom();
+      return;
+    }
     const point = canvasPoint(event);
     if (gridDrag) {
       const dx = Math.round(point.x - gridDrag.start.x);
@@ -1057,6 +1306,14 @@ export function mountMapEditor(host: HTMLElement): void {
   });
 
   const finishPointer = (event: PointerEvent): void => {
+    if (panDrag) {
+      const drag = panDrag;
+      panDrag = null;
+      if (canvas.hasPointerCapture?.(drag.pointerId)) canvas.releasePointerCapture(drag.pointerId);
+      canvasWrap.classList.remove('panning');
+      applyZoom();
+      return;
+    }
     const point = canvasPoint(event);
     if (gridDrag) {
       const drag = gridDrag;
@@ -1106,19 +1363,43 @@ export function mountMapEditor(host: HTMLElement): void {
   canvas.addEventListener('pointerup', finishPointer);
   canvas.addEventListener('pointercancel', finishPointer);
   canvas.addEventListener('pointerleave', () => {
-    if (!unitDrag && !marquee) {
+    if (!unitDrag && !marquee && !panDrag) {
       hoverCell = null;
       hoverUnitIndex = null;
       updateStatus();
     }
   });
+  canvas.addEventListener('mousedown', (event) => {
+    if (event.button === 1 || (mode.kind === 'pan' && event.button === 0)) event.preventDefault();
+  });
+  canvas.addEventListener('auxclick', (event) => {
+    if (event.button === 1) event.preventDefault();
+  });
+  canvasWrap.addEventListener('wheel', (event) => {
+    if (!event.ctrlKey && !event.metaKey) return;
+    event.preventDefault();
+    const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
+    setViewZoom(viewZoom * factor, { clientX: event.clientX, clientY: event.clientY });
+  }, { passive: false });
+
+  zoomInButton.addEventListener('click', () => {
+    const rect = canvasWrap.getBoundingClientRect();
+    setViewZoom(viewZoom * 1.25, { clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 });
+  });
+  zoomOutButton.addEventListener('click', () => {
+    const rect = canvasWrap.getBoundingClientRect();
+    setViewZoom(viewZoom / 1.25, { clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 });
+  });
+  zoomFitButton.addEventListener('click', fitView);
 
   // ---------------------------------------------------------------------------
   // DOM controls and status
   // ---------------------------------------------------------------------------
   function updateStatus(): void {
     const pieces: string[] = [];
-    if (mode.kind === 'move-grid') {
+    if (mode.kind === 'pan') {
+      pieces.push('Pan: drag anywhere on the map to move the view. Middle-drag also pans in any mode. Ctrl+wheel zooms. Esc cancels.');
+    } else if (mode.kind === 'move-grid') {
       const offset = gridDrag
         ? ` · offset ${Math.round((draft.imageMap.origin.x - gridDrag.initialX) * 8)}px, ${Math.round((draft.imageMap.origin.y - gridDrag.initialY) * 8)}px`
         : '';
@@ -1153,6 +1434,7 @@ export function mountMapEditor(host: HTMLElement): void {
   }
 
   selectModeButton.addEventListener('click', () => setMode({ kind: 'select' }));
+  panModeButton.addEventListener('click', () => setMode({ kind: 'pan' }));
   addPanelButton.addEventListener('click', () => setMode({ kind: 'add-panel' }));
   movePanelsButton.addEventListener('click', () => {
     if (selectedCells.size === 0) {
@@ -1179,6 +1461,8 @@ export function mountMapEditor(host: HTMLElement): void {
   });
   applyElevationButton.addEventListener('click', applyElevation);
   applyWalkableButton.addEventListener('click', applyWalkable);
+  fillAllButton.addEventListener('click', fillAllPanelsZero);
+  fillImageButton.addEventListener('click', fillImagePanelsZero);
   elevationInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
       event.preventDefault();
@@ -1211,6 +1495,10 @@ export function mountMapEditor(host: HTMLElement): void {
   });
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      if (panDrag) {
+        panDrag = null;
+        canvasWrap.classList.remove('panning');
+      }
       if (gridDrag) {
         draft.setImageOrigin(gridDrag.initialX, gridDrag.initialY);
         gridDrag = null;
@@ -1324,6 +1612,9 @@ export function mountMapEditor(host: HTMLElement): void {
     undoButton.disabled = undoStack.length === 0;
     selectModeButton.classList.toggle('active', mode.kind === 'select');
     selectModeButton.setAttribute('aria-pressed', String(mode.kind === 'select'));
+    panModeButton.classList.toggle('active', mode.kind === 'pan');
+    panModeButton.setAttribute('aria-pressed', String(mode.kind === 'pan'));
+    canvasWrap.classList.toggle('pan-mode', mode.kind === 'pan');
     addPanelButton.classList.toggle('active', mode.kind === 'add-panel');
     addPanelButton.setAttribute('aria-pressed', String(mode.kind === 'add-panel'));
     movePanelsButton.classList.toggle('active', mode.kind === 'move-panels');

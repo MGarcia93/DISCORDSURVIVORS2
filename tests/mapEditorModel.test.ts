@@ -98,6 +98,56 @@ test('validateMapDraft reports a map whose prop panel was removed', () => {
   expect(validateMapDraft(draft).join('\n')).toMatch(/props/);
 });
 
+test('MapDraft addPanelExpanding grows the grid for panels outside the board', () => {
+  const raw = load<RawMap>('data/maps/c2/captains-alley.json');
+  const draft = new MapDraft(raw);
+  const oldWidth = draft.width;
+  const oldHeight = draft.height;
+  const oldOrigin = { ...draft.imageMap.origin };
+  const result = draft.addPanelExpanding(-1, -1, 'stone', 1);
+  expect(result).toEqual({ dx: 1, dy: 1 });
+  expect(draft.width).toBe(oldWidth + 1);
+  expect(draft.height).toBe(oldHeight + 1);
+  expect(draft.tileAt(0, 0)).toMatchObject({ material: 'stone', elevation: 1, blocked: false });
+  expect(draft.imageMap.origin).toEqual({ x: oldOrigin.x, y: oldOrigin.y - 8 });
+  expect(validateMapDraft(draft)).toEqual([]);
+});
+
+test('MapDraft fillImagePanels grows the board to cover the whole image at elevation 0', () => {
+  const raw = load<RawMap>('data/maps/c2/captains-alley.json');
+  const draft = new MapDraft(raw);
+  const result = draft.fillImagePanels('stone');
+  expect(typeof result).toBe('object');
+  const im = draft.imageMap;
+  const halfW = im.diamond.width / 2;
+  const halfH = im.diamond.height / 2;
+  for (const [x, y] of [[0, 0], [im.reference.width, 0], [0, im.reference.height], [im.reference.width, im.reference.height]]) {
+    const u = (x! - im.origin.x) / halfW;
+    const v = (y! - im.origin.y) / halfH;
+    const i = (u + v) / 2;
+    const j = (v - u) / 2;
+    expect(i, `${x},${y}`).toBeGreaterThanOrEqual(-0.6);
+    expect(i, `${x},${y}`).toBeLessThanOrEqual(draft.width - 1 + 0.6);
+    expect(j, `${x},${y}`).toBeGreaterThanOrEqual(-0.6);
+    expect(j, `${x},${y}`).toBeLessThanOrEqual(draft.height - 1 + 0.6);
+  }
+  for (let y = 0; y < draft.height; y++) for (let x = 0; x < draft.width; x++) {
+    expect(draft.tileAt(x, y)).toMatchObject({ material: 'stone', elevation: 0, blocked: false });
+  }
+  expect(validateMapDraft(draft)).toEqual([]);
+});
+
+test('MapDraft fillAllPanels fills every cell at elevation 0 with the chosen material', () => {
+  const raw = load<RawMap>('data/maps/c2/captains-alley.json');
+  const draft = new MapDraft(raw);
+  expect(draft.fillAllPanels('void')).toMatch(/material/);
+  expect(draft.fillAllPanels('road')).toBeNull();
+  for (let y = 0; y < draft.height; y++) for (let x = 0; x < draft.width; x++) {
+    expect(draft.tileAt(x, y), `${x},${y}`).toMatchObject({ material: 'road', elevation: 0, blocked: false });
+  }
+  expect(validateMapDraft(draft)).toEqual([]);
+});
+
 test('MapDraft toggles panel walkability without losing the panel tile', () => {
   const raw = load<RawMap>('data/maps/c2/captains-alley.json');
   const draft = new MapDraft(raw);

@@ -7,24 +7,24 @@
     "amb-cricket-a"
   ],
   "rows": [
-    "0000000000000000000000",
-    "0000000000000003330000",
-    "0000000000000000333110",
-    "0000000000000220333311",
-    "0000000000002222333271",
-    "0000000000022222117272",
-    "0000000000222222017772",
-    "0000000022222222222222",
-    "0001111122222222212220",
-    "0033333722222222222200",
-    "0033333772222222222200",
-    "0033333770222222222000",
-    "0333333772222222200000",
-    "0333330772222222200000",
-    "0033333772222222220000",
-    "0000333722222222220000",
-    "0000001722222222222000",
-    "0000000000000000000000"
+    "000000555aaaaa55500000",
+    "000005555aaa1155411010",
+    "000005555aa111004d1111",
+    "000055daaa110000401a1a",
+    "000055aaa111100330551a",
+    "00004aaa11111102205510",
+    "03cc311111111111114310",
+    "033c200001111111100210",
+    "3333222221111111000011",
+    "0333000111111111100011",
+    "0033300a01111111100011",
+    "0333305551111111111111",
+    "333330555a111111101111",
+    "033332555a111111100111",
+    "033331a431111111111110",
+    "003331a021111111111000",
+    "0001110011001111111000",
+    "0000110001101111111000"
   ],
   "legend": {
     "0": {
@@ -35,14 +35,26 @@
     },
     "1": {
       "material": "road",
-      "elevation": 1,
+      "elevation": 0,
       "blocked": false,
+      "blocksSight": false
+    },
+    "a": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
       "blocksSight": false
     },
     "2": {
       "material": "road",
-      "elevation": 0,
+      "elevation": 1,
       "blocked": false,
+      "blocksSight": false
+    },
+    "b": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": true,
       "blocksSight": false
     },
     "3": {
@@ -51,27 +63,57 @@
       "blocked": false,
       "blocksSight": false
     },
-    "4": {
-      "material": "road",
-      "elevation": 4,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "5": {
-      "material": "road",
-      "elevation": 3,
-      "blocked": false,
-      "blocksSight": false
-    },
-    "6": {
+    "c": {
       "material": "road",
       "elevation": 2,
       "blocked": true,
       "blocksSight": false
     },
+    "4": {
+      "material": "road",
+      "elevation": 3,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "d": {
+      "material": "road",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "5": {
+      "material": "road",
+      "elevation": 4,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "e": {
+      "material": "road",
+      "elevation": 4,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "6": {
+      "material": "road",
+      "elevation": 5,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "f": {
+      "material": "road",
+      "elevation": 5,
+      "blocked": true,
+      "blocksSight": false
+    },
     "7": {
       "material": "road",
-      "elevation": 0,
+      "elevation": 6,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "g": {
+      "material": "road",
+      "elevation": 6,
       "blocked": true,
       "blocksSight": false
     }
@@ -79,7 +121,7 @@
   "props": [],
   "maxStep": 1,
   "imageMap": {
-    "image": "M15-captains-alley.png",
+    "image": "M15-captains-alley.webp",
     "reference": {
       "width": 280,
       "height": 160

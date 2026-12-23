@@ -247,6 +247,18 @@ El paquete externo está en `/home/max/ds2_50_mapas_v3/`. No modificar sus origi
 
 ## Fichas — Capítulo 2
 
+### Ejecución sobre fondos pintados — M11/M12, M13 y M15
+
+Esta revisión de campaña reemplaza las cotas propuestas más abajo para estas tres imágenes. No modifica la escena modular de referencia de Dev. Se conservan los WebP de `web/assets/image-maps/`, la escala de los personajes y las identidades de los cuatro encuentros. La altura corresponde al suelo de apoyo, no a la altura de los edificios.
+
+| Fondo / encuentro | Recorrido y límites | Paneles transitables | Cotas |
+| --- | --- | ---: | --- |
+| `M11-village-street.webp` · `c2-s1-redbrands` / `c2-s1-street` | Entrada inferior izquierda o ramal derecho, cruce escalonado y terraza posterior. La escalera junto a la casa izquierda sube por x=12; el cruce da acceso al nivel superior sin atravesar la casa. | 95 | 0–4 |
+| `M13-street-crossing.webp` · `c2-s2-entry` | Calzada diagonal hacia el comercio. Desde la entrada, el desvío de y=22 alcanza la escalera lateral de y=20 y el rellano detrás del edificio, no la cubierta con cajas. | 81 | 0–5 |
+| `M15-captains-alley.webp` · `c2-s2-cells` | Acceso inferior, patio frente al portón y dos pasos laterales. El paso de y=8 lleva al bancal izquierdo y el de x=16 al derecho, junto al arquero. | 134 | 0–3 |
+
+Comprobación: `tests/chapter2CityMaps.test.ts` recorre cada red ortogonal con paso máximo uno, contrasta las posiciones y cotas iniciales y comprueba los límites y la separación de los rombos. Vista de edición: `/dev/map-editor.html?world=c2.village-street&heights=1` (también `c2.street-crossing` y `c2.captains-alley`). La inspección del editor no equivale a aprobación visual ni a una medición de escala en combate.
+
 ### M11 — Phandalin, Sindicalistas
 - **Silueta jugable:** preservar la red irregular de calles, plazas y accesos existente; no rellenar toda la cuadrícula 12×17 como suelo jugable ni confundir el lienzo con el pueblo transitable.
 - **Volumen y altura ambiental:** casas, escaleras y terrazas conservan su volumen aprobado. Las elevaciones jugables son las superficies de la fuente, no nuevas colinas ni tejados inclinados habilitados.

@@ -70,6 +70,11 @@
         35
       ]
     },
+    "ranged": {
+      "row": 4,
+      "frames": 3,
+      "indices": [36, 37, 38]
+    },
     "death": {
       "row": 5,
       "frames": 6,

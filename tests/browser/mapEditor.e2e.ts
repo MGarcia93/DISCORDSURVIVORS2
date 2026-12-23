@@ -29,10 +29,14 @@ async function clickCell(page: Page, x: number, y: number, elevation: number): P
     return { width: element.width, height: element.height };
   });
   const im = mapSource.imageMap;
-  const scale = dims.width / im.reference.width;
-  const rawX = (im.origin.x + (x - y) * im.diamond.width / 2) * scale;
-  const rawY = (im.origin.y + (x + y) * im.diamond.height / 2 - elevation * (im.heightStep ?? 0)) * scale;
-  await page.mouse.click(box.x + rawX * box.width / dims.width, box.y + rawY * box.height / dims.height);
+  const baseScale = dims.width / im.reference.width;
+  const rawX = (im.origin.x + (x - y) * im.diamond.width / 2) * baseScale;
+  const rawY = (im.origin.y + (x + y) * im.diamond.height / 2 - elevation * (im.heightStep ?? 0)) * baseScale;
+  // The canvas keeps a fixed viewport; the map is fitted (contain) inside it like the battle view.
+  const fit = Math.min(box.width / dims.width, box.height / dims.height);
+  const offsetX = (box.width - dims.width * fit) / 2;
+  const offsetY = (box.height - dims.height * fit) / 2;
+  await page.mouse.click(box.x + offsetX + rawX * fit, box.y + offsetY + rawY * fit);
 }
 
 test('map editor edits panels and characters and saves the JSON files', async ({ page }) => {
@@ -143,6 +147,25 @@ test('map editor edits panels and characters and saves the JSON files', async ({
   expect(errors).toEqual([]);
 });
 
+test('map editor fills the whole grid with z0 panels and undo restores the map', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  await page.goto('/dev/map-editor.html?world=c2.captains-alley&encounter=c2-s2-cells');
+  await expect(page.getByTestId('editor-canvas')).toBeVisible();
+  await page.getByTestId('editor-panel-material').selectOption('stone');
+  await page.getByTestId('editor-fill-all').click();
+  await expect(page.getByTestId('editor-status')).toContainText('Filled whole grid with stone panels at z0');
+  await expect(page.getByTestId('editor-dirty')).toContainText('Unsaved');
+  await expect(page.getByTestId('editor-errors')).toContainText('No validation errors');
+  await page.getByTestId('editor-fill-image').click();
+  await expect(page.getByTestId('editor-status')).toContainText('Filled whole image with stone panels at z0');
+  await expect(page.getByTestId('editor-errors')).toContainText('No validation errors');
+  await page.getByTestId('editor-undo').click();
+  await page.getByTestId('editor-undo').click();
+  await expect(page.getByTestId('editor-dirty')).not.toContainText('Unsaved');
+  expect(errors).toEqual([]);
+});
+
 test('map editor toggles a panel between walkable and blocked', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));
@@ -177,11 +200,16 @@ test('map editor drags the whole panel grid at once and undo restores the origin
   const canvas = page.getByTestId('editor-canvas');
   await canvas.scrollIntoViewIfNeeded();
   const box = (await canvas.boundingBox())!;
+  const dims = await canvas.evaluate((node) => {
+    const element = node as HTMLCanvasElement;
+    return { width: element.width, height: element.height };
+  });
+  const fit = Math.min(box.width / dims.width, box.height / dims.height);
   const startX = box.x + box.width / 2;
   const startY = box.y + box.height / 2;
   await page.mouse.move(startX, startY);
   await page.mouse.down();
-  await page.mouse.move(startX + 32 * box.width / 2240, startY - 16 * box.height / 1280, { steps: 6 });
+  await page.mouse.move(startX + 32 * fit, startY - 16 * fit, { steps: 6 });
   await page.mouse.up();
   await expect(gridX).toHaveValue(String(initialX + 4));
   await expect(gridY).toHaveValue(String(initialY - 2));
@@ -192,5 +220,58 @@ test('map editor drags the whole panel grid at once and undo restores the origin
   await expect(gridX).toHaveValue(String(initialX));
   await expect(gridY).toHaveValue(String(initialY));
   await expect(page.getByTestId('editor-dirty')).toContainText('No unsaved changes');
+  expect(errors).toEqual([]);
+});
+
+test('map editor zooms the canvas and pans the view with pan mode and wheel', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  await page.goto('/dev/map-editor.html?world=c2.captains-alley&encounter=c2-s2-cells');
+  const canvas = page.getByTestId('editor-canvas');
+  await expect(canvas).toBeVisible();
+  const label = page.getByTestId('editor-zoom-label');
+  await expect(label).toHaveText('100%');
+  const initialBox = (await canvas.boundingBox())!;
+
+  await page.getByTestId('editor-zoom-out').click();
+  await expect(label).toHaveText('80%');
+  await page.getByTestId('editor-zoom-fit').click();
+  await expect(label).toHaveText('100%');
+  await page.getByTestId('editor-zoom-in').click();
+  await expect(label).toHaveText('125%');
+  const zoomedBox = (await canvas.boundingBox())!;
+  expect(zoomedBox.width).toBeCloseTo(initialBox.width, 1);
+  expect(zoomedBox.height).toBeCloseTo(initialBox.height, 1);
+  await page.getByTestId('editor-zoom-fit').click();
+  await expect(label).toHaveText('100%');
+
+  await page.getByTestId('editor-zoom-in').click();
+  await page.getByTestId('editor-zoom-in').click();
+  await page.getByTestId('editor-zoom-in').click();
+  await expect(label).toHaveText('195%');
+
+  const wrap = page.locator('.editor-canvas-wrap');
+  await page.getByTestId('editor-mode-pan').click();
+  await expect(page.getByTestId('editor-status')).toContainText('Pan: drag anywhere on the map');
+  const wrapBox = (await wrap.boundingBox())!;
+  const startX = wrapBox.x + wrapBox.width / 2;
+  const startY = wrapBox.y + wrapBox.height / 2;
+  await page.mouse.move(startX, startY);
+  await page.mouse.down();
+  await page.mouse.move(startX - 120, startY - 80, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(async () => Number(await wrap.getAttribute('data-pan-x'))).toBeLessThan(-50);
+  await expect.poll(async () => Number(await wrap.getAttribute('data-pan-y'))).toBeLessThan(-30);
+
+  // Ctrl+wheel zooms in place.
+  await page.getByTestId('editor-mode-select').click();
+  await wrap.evaluate((node) => {
+    node.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, ctrlKey: true, bubbles: true, cancelable: true }));
+  });
+  await expect(label).toHaveText('225%');
+  await page.getByTestId('editor-zoom-fit').click();
+  await expect(label).toHaveText('100%');
+  await expect(wrap).toHaveAttribute('data-pan-x', '0.00');
+  await expect(wrap).toHaveAttribute('data-pan-y', '0.00');
   expect(errors).toEqual([]);
 });

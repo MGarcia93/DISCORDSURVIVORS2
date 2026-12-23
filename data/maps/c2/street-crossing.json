@@ -7,33 +7,33 @@
     "amb-cricket-a"
   ],
   "rows": [
-    "000000000000000",
-    "000000000000100",
-    "000000000000110",
-    "000000000000100",
-    "000000000000100",
-    "000000000001100",
-    "000000020331100",
-    "000000020331100",
-    "000000020331100",
-    "040044423331100",
-    "040044403111100",
-    "044444400111100",
-    "044000000011100",
-    "044055500011100",
-    "044055500011100",
-    "040555500111100",
-    "040055500011100",
-    "044555500311100",
-    "044500000311100",
-    "022230000311100",
-    "002233333311100",
-    "000003333311100",
-    "000000023311100",
-    "000000033111000",
-    "000000033111000",
-    "000000000111000",
-    "000000000000000"
+    "00000000baa100000",
+    "000000555aa110000",
+    "000000555aa111000",
+    "0000004cba0100000",
+    "555500430aa111100",
+    "5555554300a100aa0",
+    "555555dc0a1100aaa",
+    "555550d001110055a",
+    "005550d001110055a",
+    "005555d321110054a",
+    "0055554321110003a",
+    "55055540011000020",
+    "05050040011000011",
+    "555555d00110055a1",
+    "505555dcb11005541",
+    "005555dcba110a031",
+    "505555d0ba110a021",
+    "555555dcba1101a11",
+    "505555dcb11111111",
+    "555005dcb11111101",
+    "055555dc211111100",
+    "0500054c211111100",
+    "00000041111111000",
+    "00000041111111000",
+    "00005541111100000",
+    "00000501111100000",
+    "00000001111100000"
   ],
   "legend": {
     "0": {
@@ -48,16 +48,34 @@
       "blocked": false,
       "blocksSight": false
     },
+    "a": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
+      "blocksSight": false
+    },
     "2": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "b": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "3": {
       "material": "road",
       "elevation": 2,
       "blocked": false,
       "blocksSight": false
     },
-    "3": {
+    "c": {
       "material": "road",
-      "elevation": 1,
-      "blocked": false,
+      "elevation": 2,
+      "blocked": true,
       "blocksSight": false
     },
     "4": {
@@ -66,17 +84,53 @@
       "blocked": false,
       "blocksSight": false
     },
+    "d": {
+      "material": "road",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": false
+    },
     "5": {
       "material": "road",
       "elevation": 4,
       "blocked": false,
+      "blocksSight": false
+    },
+    "e": {
+      "material": "road",
+      "elevation": 4,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "6": {
+      "material": "road",
+      "elevation": 5,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "f": {
+      "material": "road",
+      "elevation": 5,
+      "blocked": true,
+      "blocksSight": false
+    },
+    "7": {
+      "material": "road",
+      "elevation": 6,
+      "blocked": false,
+      "blocksSight": false
+    },
+    "g": {
+      "material": "road",
+      "elevation": 6,
+      "blocked": true,
       "blocksSight": false
     }
   },
   "props": [],
   "maxStep": 1,
   "imageMap": {
-    "image": "M13-street-crossing.png",
+    "image": "M13-street-crossing.webp",
     "reference": {
       "width": 280,
       "height": 160
@@ -86,8 +140,8 @@
       "height": 8
     },
     "origin": {
-      "x": 170.25,
-      "y": -4.375
+      "x": 178.234375,
+      "y": 4
     },
     "heightStep": 4
   }

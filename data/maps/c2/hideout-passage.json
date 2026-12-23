@@ -14,7 +14,7 @@
     "01111110",
     "01111110",
     "00111000",
-    "00011000",
+    "00111000",
     "00111000",
     "00111000",
     "00111000",
@@ -49,7 +49,7 @@
   "props": [],
   "maxStep": 1,
   "imageMap": {
-    "image": "M17-hideout-passage.png",
+    "image": "M17-hideout-passage.webp",
     "reference": {
       "width": 280,
       "height": 160

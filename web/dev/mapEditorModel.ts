@@ -87,12 +87,12 @@ function isText(value: unknown): value is string {
 
 /** Working copy of an authored battle map; every edit is serialized back to rows + legend. */
 export class MapDraft {
-  readonly width: number;
-  readonly height: number;
+  width: number;
+  height: number;
   private readonly source: RawMap;
   private readonly originalLegend: Record<string, RawTile>;
   private readonly legendOrder: string[];
-  private readonly cells: RawTile[][];
+  private cells: RawTile[][];
 
   constructor(raw: RawMap) {
     const rows = raw.rows;
@@ -163,6 +163,98 @@ export class MapDraft {
       tile.blocked = !walkable;
     }
     return null;
+  }
+
+  /** Add a panel even outside the current board, growing the grid and shifting the origin when needed. */
+  addPanelExpanding(x: number, y: number, material: string, elevation: number):
+  { readonly dx: number; readonly dy: number } | string {
+    if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y)) return 'Cell must be an integer lattice position';
+    if (!isText(material) || material === 'void') return 'Panel material is required';
+    if (!isInteger(elevation)) return 'Elevation must be a non-negative integer';
+    if (x >= 0 && y >= 0 && x < this.width && y < this.height) {
+      this.cells[y]![x] = { material, elevation, blocked: false, blocksSight: false };
+      return { dx: 0, dy: 0 };
+    }
+    const minI = Math.min(0, x), maxI = Math.max(this.width - 1, x);
+    const minJ = Math.min(0, y), maxJ = Math.max(this.height - 1, y);
+    const dx = -minI, dy = -minJ;
+    const nextWidth = maxI - minI + 1;
+    const nextHeight = maxJ - minJ + 1;
+    const next: RawTile[][] = Array.from({ length: nextHeight }, () =>
+      Array.from({ length: nextWidth }, () => cloneJson(VOID_TILE)));
+    for (let cy = 0; cy < this.height; cy++) for (let cx = 0; cx < this.width; cx++) {
+      next[cy + dy]![cx + dx] = this.cells[cy]![cx]!;
+    }
+    const im = this.imageMap;
+    im.origin.x += (minI - minJ) * (im.diamond.width / 2);
+    im.origin.y += (minI + minJ) * (im.diamond.height / 2);
+    this.cells = next;
+    this.width = nextWidth;
+    this.height = nextHeight;
+    if (Array.isArray(this.source.props)) {
+      for (const prop of this.source.props) {
+        const cell = (prop as { cell?: { x: number; y: number } }).cell;
+        if (cell && Number.isInteger(cell.x) && Number.isInteger(cell.y)) {
+          cell.x += dx;
+          cell.y += dy;
+        }
+      }
+    }
+    this.cells[y + dy]![x + dx] = { material, elevation, blocked: false, blocksSight: false };
+    return { dx, dy };
+  }
+
+  fillAllPanels(material: string): string | null {
+    if (!isText(material) || material === 'void') return 'Panel material is required';
+    for (const row of this.cells) {
+      for (let x = 0; x < row.length; x++) {
+        row[x] = { material, elevation: 0, blocked: false, blocksSight: false };
+      }
+    }
+    return null;
+  }
+
+  /** Fill every cell needed to cover the whole reference image at elevation 0, growing the board if needed. */
+  fillImagePanels(material: string): { readonly dx: number; readonly dy: number } | string {
+    if (!isText(material) || material === 'void') return 'Panel material is required';
+    const im = this.imageMap;
+    const halfW = im.diamond.width / 2;
+    const halfH = im.diamond.height / 2;
+    let minI = 0, maxI = this.width - 1, minJ = 0, maxJ = this.height - 1;
+    // Cells whose diamond can touch the image rectangle (expanded by one half diamond).
+    for (const x of [-halfW, im.reference.width + halfW]) {
+      for (const y of [-halfH, im.reference.height + halfH]) {
+        const u = (x - im.origin.x) / halfW;
+        const v = (y - im.origin.y) / halfH;
+        const i = (u + v) / 2;
+        const j = (v - u) / 2;
+        minI = Math.min(minI, Math.floor(i));
+        maxI = Math.max(maxI, Math.ceil(i));
+        minJ = Math.min(minJ, Math.floor(j));
+        maxJ = Math.max(maxJ, Math.ceil(j));
+      }
+    }
+    const newWidth = maxI - minI + 1;
+    const newHeight = maxJ - minJ + 1;
+    const tile: RawTile = { material, elevation: 0, blocked: false, blocksSight: false };
+    this.cells = Array.from({ length: newHeight }, () =>
+      Array.from({ length: newWidth }, () => cloneJson(tile)));
+    this.width = newWidth;
+    this.height = newHeight;
+    im.origin.x += (minI - minJ) * halfW;
+    im.origin.y += (minI + minJ) * halfH;
+    const dx = -minI;
+    const dy = -minJ;
+    if (Array.isArray(this.source.props)) {
+      for (const prop of this.source.props) {
+        const cell = (prop as { cell?: { x: number; y: number } }).cell;
+        if (cell && Number.isInteger(cell.x) && Number.isInteger(cell.y)) {
+          cell.x += dx;
+          cell.y += dy;
+        }
+      }
+    }
+    return { dx, dy };
   }
 
   addPanel(x: number, y: number, material: string, elevation: number): string | null {

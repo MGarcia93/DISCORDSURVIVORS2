@@ -10,7 +10,10 @@ describe('sprite-map sheets', () => {
     expect(map.frameWidth).toBe(256);
     expect(map.frameHeight).toBe(224);
     expect(map.columns).toBe(8);
-    expect(map.rows).toBe(6);
+    expect(map.rows).toBe(7);
+    expect(map.animations.ranged).toEqual({
+      row: 6, frames: 8, indices: [48, 49, 50, 51, 52, 53, 54, 55],
+    });
     expect(map.anchorPixels).toEqual({ x: 125, y: 203 });
     expect(map.animations.idle?.indices).toEqual([0, 1, 2, 3, 4, 5]);
     expect(map.animations.walk?.indices).toEqual([8, 9, 10, 11, 12, 13, 14, 15]);
@@ -24,9 +27,12 @@ describe('sprite-map sheets', () => {
     expect(characterSheet('negro').back?.map.anchorPixels).toEqual({ x: 127, y: 202 });
   });
 
-  it('ships the original grid PNG', () => {
+  it('ships a PNG matching the declared grid', () => {
     const png = readFileSync(fileURLToPath(new URL('../web/assets/sprites/negro/sheet.png', import.meta.url)));
     expect(png.subarray(1, 4).toString()).toBe('PNG');
+    const { map } = characterSheet('negro');
+    expect(png.readUInt32BE(16)).toBe(map.frameWidth * map.columns);
+    expect(png.readUInt32BE(20)).toBe(map.frameHeight * map.rows);
   });
 
   it('ships a front and back sheet for every approved character', () => {

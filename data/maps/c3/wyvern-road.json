@@ -18,10 +18,10 @@
     "0000000011110",
     "0000000011100",
     "0000000011100",
-    "0000000111110",
-    "0000101111110",
-    "0000111111110",
-    "0001111111110",
+    "0020000111110",
+    "0222111111110",
+    "0222111111110",
+    "0221111111110",
     "0011111111110",
     "0011111111110",
     "0111111111110",
@@ -47,12 +47,18 @@
       "elevation": 0,
       "blocked": false,
       "blocksSight": false
+    },
+    "2": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": false,
+      "blocksSight": false
     }
   },
   "props": [],
   "maxStep": 1,
   "imageMap": {
-    "image": "M38-wyvern-road.png",
+    "image": "M38-wyvern-road.webp",
     "reference": {
       "width": 280,
       "height": 160

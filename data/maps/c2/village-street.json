@@ -8,32 +8,32 @@
     "amb-leaves-a"
   ],
   "rows": [
-    "0000000000000000000000",
-    "0000000011122000000000",
-    "0000022211102300000000",
-    "0000003011100330000000",
-    "0033333000000330000000",
-    "0033300000004045540000",
-    "0002404000000045600000",
-    "0022454000500007600000",
-    "0022055555550007667700",
-    "0022220005056000777770",
-    "0222223334406000700000",
-    "0222000034406000700000",
-    "0222211100006067700000",
-    "0022011100077766600000",
-    "0002011100777066600000",
-    "0000000000777700000000",
-    "0000000000777700000000",
-    "0000000000777700000000",
-    "0000000000777700000000",
-    "0000000000777000000000",
-    "0000000000777000000000",
-    "0000000000770000000000",
-    "0000000000770000000000",
-    "0000000000070000000000",
-    "0000000000070000000000",
-    "0000000000000000000000"
+    "0000000000000000000000000",
+    "0000000000033300000000000",
+    "0000000000003330000000000",
+    "0000000000777333332110000",
+    "0000000000777733330001000",
+    "0000000000777733330001110",
+    "00000666606ccb03330555511",
+    "00006666655ccb033304a55a1",
+    "0000655554dc32033333a55a1",
+    "00006555433030032222aaaa1",
+    "000065554333333321111a001",
+    "0006655500333222211111a01",
+    "0006650000002222211111111",
+    "0006650777654110001111111",
+    "001665a777644110001110011",
+    "001165a777ac3111000110000",
+    "000115a777a02111111100000",
+    "000111a770111111110100000",
+    "0000111000011111111000000",
+    "0000011100011111111000000",
+    "0000001111111111111000000",
+    "0000000111111111110000000",
+    "0000000011111111110000000",
+    "0000000001111111110000000",
+    "0000000000001111000000000",
+    "0000000000001111000000000"
   ],
   "legend": {
     "0": {
@@ -44,20 +44,38 @@
     },
     "1": {
       "material": "road",
-      "elevation": 6,
+      "elevation": 0,
       "blocked": false,
+      "blocksSight": false
+    },
+    "a": {
+      "material": "road",
+      "elevation": 0,
+      "blocked": true,
       "blocksSight": false
     },
     "2": {
       "material": "road",
-      "elevation": 5,
+      "elevation": 1,
       "blocked": false,
+      "blocksSight": false
+    },
+    "b": {
+      "material": "road",
+      "elevation": 1,
+      "blocked": true,
       "blocksSight": false
     },
     "3": {
       "material": "road",
-      "elevation": 4,
+      "elevation": 2,
       "blocked": false,
+      "blocksSight": false
+    },
+    "c": {
+      "material": "road",
+      "elevation": 2,
+      "blocked": true,
       "blocksSight": false
     },
     "4": {
@@ -66,29 +84,53 @@
       "blocked": false,
       "blocksSight": false
     },
+    "d": {
+      "material": "road",
+      "elevation": 3,
+      "blocked": true,
+      "blocksSight": false
+    },
     "5": {
       "material": "road",
-      "elevation": 2,
+      "elevation": 4,
       "blocked": false,
+      "blocksSight": false
+    },
+    "e": {
+      "material": "road",
+      "elevation": 4,
+      "blocked": true,
       "blocksSight": false
     },
     "6": {
       "material": "road",
-      "elevation": 1,
+      "elevation": 5,
       "blocked": false,
+      "blocksSight": false
+    },
+    "f": {
+      "material": "road",
+      "elevation": 5,
+      "blocked": true,
       "blocksSight": false
     },
     "7": {
       "material": "road",
-      "elevation": 0,
+      "elevation": 6,
       "blocked": false,
+      "blocksSight": false
+    },
+    "g": {
+      "material": "road",
+      "elevation": 6,
+      "blocked": true,
       "blocksSight": false
     }
   },
   "props": [],
   "maxStep": 1,
   "imageMap": {
-    "image": "M11-village-street.png",
+    "image": "M11-village-street.webp",
     "reference": {
       "width": 280,
       "height": 160
@@ -98,8 +140,8 @@
       "height": 8
     },
     "origin": {
-      "x": 124,
-      "y": 0
+      "x": 122,
+      "y": -16
     },
     "heightStep": 4
   }

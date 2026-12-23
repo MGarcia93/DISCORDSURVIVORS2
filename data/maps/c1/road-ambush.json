@@ -15,10 +15,10 @@
     "0000111110000",
     "0000111110000",
     "0011111111100",
-    "0011111020230",
-    "0001111021300",
-    "0004111111100",
-    "0104011111100",
+    "0011111121110",
+    "0331111121400",
+    "0344111111100",
+    "0144011111100",
     "0112211111110",
     "0111111111110",
     "0111111111110",
@@ -51,13 +51,13 @@
     },
     "3": {
       "material": "grass",
-      "elevation": 2,
-      "blocked": false,
+      "elevation": 0,
+      "blocked": true,
       "blocksSight": false
     },
     "4": {
       "material": "grass",
-      "elevation": 3,
+      "elevation": 2,
       "blocked": false,
       "blocksSight": false
     }
@@ -74,7 +74,7 @@
   ],
   "maxStep": 1,
   "imageMap": {
-    "image": "M01-road-ambush.png",
+    "image": "M01-road-ambush.webp",
     "reference": {
       "width": 280,
       "height": 160
