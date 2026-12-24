@@ -40,6 +40,10 @@ vista de frente/3-4 y misma línea de pies.
   obligatorio. Cuando un enemigo tiene dos estilos de ataque (cuerpo a cuerpo y a distancia), la fila
   `attack` lleva el principal; si se quiere cubrir el otro, entregar una hoja variante con el mismo
   cuerpo y otra fila `attack` (se indica en cada ficha como "variante opcional").
+- **Ataque a distancia (`ranged`) y casteo (`cast`):** además de las filas de la tabla, los enemigos
+  con habilidad a distancia o de casteo (alcance > 1) necesitan la fila extra que corresponda:
+  `ranged` en fila 6 (índices 48–55) y/o `cast` en fila 7 (índices 56–63), 8 cuadros cada una.
+  Especificación y lista de enemigos afectados en `../BRIEF_ANIMACIONES_RANGED_Y_CAST.md`.
 - **Variantes:** varios enemigos comparten una base morfológica (lobos, esqueletos, zombis, arañas,
   bugbears, matones humanos, guardias goblin). Se pueden reutilizar cuerpos cambiando paleta, equipo
   y detalles; cada ficha indica la base sugerida.
