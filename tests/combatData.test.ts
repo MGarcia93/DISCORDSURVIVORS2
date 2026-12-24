@@ -65,3 +65,30 @@ test('ability targets, uses and sprite references stay coherent', () => {
     if (sprite) expect(resolveSprite(sprite.sheet), `${actor.id} sprite`).not.toBeNull();
   }
 });
+
+test('every enemy beyond the legacy goblins uses its own delivered front sheet', () => {
+  const legacyGoblins: Readonly<Record<string, string>> = {
+    goblin: 'enemies/goblin-guerrero',
+    'goblin-guard': 'enemies/goblin-guardia',
+  };
+  for (const enemy of enemies) {
+    const id = enemy.id as string;
+    const sheet = enemy.sprite?.sheet as string | undefined;
+    const legacy = legacyGoblins[id];
+    if (legacy) {
+      expect(sheet, id).toBe(legacy);
+      continue;
+    }
+    expect(sheet, id).toBe(`enemies/${id}`);
+    const resolved = resolveSprite(sheet!);
+    expect(resolved, `${id} sheet ${sheet}`).not.toBeNull();
+    expect(resolved!.map.anchorPixels).toEqual({ x: 128, y: 204 });
+    for (const row of ['idle', 'walk', 'dash', 'attack', 'hurt', 'death']) {
+      expect(resolved!.map.animations[row], `${id} ${row}`).toBeDefined();
+    }
+  }
+  expect(resolveSprite('enemies/goblin-archer')?.map.animations.ranged, 'goblin-archer ranged').toBeDefined();
+  const venomfang = resolveSprite('enemies/venomfang')?.map.animations;
+  expect(venomfang?.cast, 'venomfang cast').toBeDefined();
+  expect(venomfang?.ranged, 'venomfang ranged').toBeUndefined();
+});

@@ -69,7 +69,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-arquero"
+        "sheet": "enemies/goblin-archer"
       }
     },
     {
@@ -110,7 +110,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/wolf"
       }
     },
     {
@@ -203,7 +203,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/klarg"
       }
     },
     {
@@ -244,7 +244,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/redbrand"
       }
     },
     {
@@ -285,7 +285,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-arquero"
+        "sheet": "enemies/redbrand-archer"
       }
     },
     {
@@ -337,7 +337,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/redbrand-captain"
       }
     },
     {
@@ -378,7 +378,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/bugbear"
       }
     },
     {
@@ -419,7 +419,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/nothic"
       }
     },
     {
@@ -460,7 +460,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/mage"
       }
     },
     {
@@ -501,7 +501,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/spider"
       }
     },
     {
@@ -553,7 +553,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/glasstaff"
       }
     },
     {
@@ -594,7 +594,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/goblin-veteran"
       }
     },
     {
@@ -635,7 +635,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/bandit"
       }
     },
     {
@@ -676,7 +676,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guardia"
+        "sheet": "enemies/veteran-guard"
       }
     },
     {
@@ -728,7 +728,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/hobgoblin"
       }
     },
     {
@@ -769,7 +769,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/dire-wolf"
       }
     },
     {
@@ -821,7 +821,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/giant-spider"
       }
     },
     {
@@ -862,7 +862,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/cultist"
       }
     },
     {
@@ -892,7 +892,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/zombie"
       }
     },
     {
@@ -933,7 +933,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/orc"
       }
     },
     {
@@ -985,7 +985,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/ogre"
       }
     },
     {
@@ -1026,7 +1026,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/mercenary"
       }
     },
     {
@@ -1078,7 +1078,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/grol"
       }
     },
     {
@@ -1130,7 +1130,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/brughor"
       }
     },
     {
@@ -1182,7 +1182,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/gog"
       }
     },
     {
@@ -1234,7 +1234,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/venomfang"
       }
     },
     {
@@ -1264,7 +1264,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/skeleton"
       }
     },
     {
@@ -1305,7 +1305,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-arquero"
+        "sheet": "enemies/skeleton-archer"
       }
     },
     {
@@ -1346,7 +1346,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/ooze"
       }
     },
     {
@@ -1376,7 +1376,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/stirge"
       }
     },
     {
@@ -1406,7 +1406,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/bat"
       }
     },
     {
@@ -1458,7 +1458,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/bugbear-veteran"
       }
     },
     {
@@ -1499,7 +1499,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/ghoul"
       }
     },
     {
@@ -1540,7 +1540,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/wraith"
       }
     },
     {
@@ -1570,7 +1570,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/mine-zombie"
       }
     },
     {
@@ -1622,7 +1622,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/mine-giant-spider"
       }
     },
     {
@@ -1674,7 +1674,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/mormesk"
       }
     },
     {
@@ -1726,7 +1726,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/spectator"
       }
     },
     {
@@ -1778,7 +1778,7 @@
         }
       ],
       "sprite": {
-        "sheet": "enemies/goblin-guerrero"
+        "sheet": "enemies/nezznar"
       }
     }
   ]

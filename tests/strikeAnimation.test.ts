@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { characterSheet } from '../web/characterSheets.js';
 import { enemySheet } from '../web/enemySheets.js';
+import { resolveSprite } from '../web/tactical/spriteRegistry.js';
 import { STRIKE_MS, strikeClip, strikeFrameIndex } from '../web/tactical/strikeAnimation.js';
 
 describe('strike animation', () => {
@@ -20,6 +21,13 @@ describe('strike animation', () => {
     const enemy = enemySheet(1)?.map;
     expect(enemy).toBeDefined();
     expect(strikeClip(enemy!, true)).toBe(enemy!.animations.attack);
+  });
+
+  it('plays the cast clip for a distance strike when the sheet ships cast instead of ranged', () => {
+    const caster = resolveSprite('enemies/nothic')?.map;
+    expect(caster).toBeDefined();
+    expect(strikeClip(caster!, true)).toBe(caster!.animations.cast);
+    expect(strikeClip(caster!, false)).toBe(caster!.animations.attack);
   });
 
   it('spreads the clip over the whole strike window, even a three-frame one', () => {

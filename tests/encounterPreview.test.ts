@@ -7,10 +7,10 @@ import chapterFour from '../data/encounters/c4-campaign.json' with { type: 'json
 import heroes from '../data/combat/heroes.json' with { type: 'json' };
 import enemies from '../data/combat/enemies.json' with { type: 'json' };
 import { encounterPreview, encountersForMap, type PreviewEncounter } from '../web/dev/encounterPreview.js';
+import { spriteSheetIds } from '../web/tactical/spriteRegistry.js';
 
 const actors = [...heroes.heroes, ...enemies.enemies];
-const sheets = new Set(['negro', 'johnny', 'jhony', 'papafrita', 'papasito', 'maxi', 'warrior', 'solago',
-  'enemies/goblin-guerrero', 'enemies/goblin-arquero', 'enemies/goblin-guardia']);
+const sheets = new Set(spriteSheetIds);
 const encounters = [...stageOne, ...stageTwo, ...chapterTwo, ...chapterThree, ...chapterFour] as readonly PreviewEncounter[];
 
 test('preview preserves real deployments, names and identities without writing source data', () => {
@@ -45,7 +45,7 @@ test('every combatant in every authored encounter resolves to a drawable sprite 
   }
 });
 
-test('borrowed prototype enemy sheets render instead of hiding as placeholder markers', () => {
+test('each enemy draws its own delivered sheet instead of a placeholder marker', () => {
   const encounter: PreviewEncounter = { id: 'art-probe', mapId: 'probe', combatants: [
     { id: 'wolf', actorId: 'wolf', side: 'enemy', cell: { x: 0, y: 0 } },
     { id: 'goblin', actorId: 'goblin-veteran', side: 'enemy', cell: { x: 1, y: 0 } },
@@ -53,8 +53,8 @@ test('borrowed prototype enemy sheets render instead of hiding as placeholder ma
   ] };
   const terrain = encounter.combatants.map((unit) => ({ cell: unit.cell, elevation: 0 }));
   const preview = encounterPreview(encounter, actors, sheets, terrain);
-  expect(preview[0]).toMatchObject({ actorId: 'wolf', artStatus: 'ready', sheetId: 'enemies/goblin-guerrero' });
-  expect(preview[1]).toMatchObject({ artStatus: 'ready', sheetId: 'enemies/goblin-guerrero' });
+  expect(preview[0]).toMatchObject({ actorId: 'wolf', artStatus: 'ready', sheetId: 'enemies/wolf' });
+  expect(preview[1]).toMatchObject({ artStatus: 'ready', sheetId: 'enemies/goblin-veteran' });
   expect(preview[2]).toMatchObject({ artStatus: 'missing', sheetId: null });
   expect(encounterPreview(encounter, actors, new Set(), terrain).every((unit) => unit.sheetId === null)).toBe(true);
 });
