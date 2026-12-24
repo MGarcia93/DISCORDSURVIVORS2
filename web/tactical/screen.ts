@@ -25,6 +25,7 @@ import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { resolveSprite, type ResolvedSprite } from './spriteRegistry.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { facingToward } from './facing.js';
+import { STRIKE_MS, strikeClip, strikeFrameIndex } from './strikeAnimation.js';
 import { BOARD_ZOOM_STEP, clampBoardZoom, createBoardZoomSettings, zoomedMapScale } from './boardZoom.js';
 import { portraitSource } from '../portraits.js';
 import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
@@ -584,7 +585,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const moveAnims = new Map<string, MoveAnim>();
   const facing = new Map<string, 1 | -1>();
   const unitView = new Map<string, 'front' | 'back'>();
-  const attackFx = new Map<string, number>();
+  const attackFx = new Map<string, { readonly start: number; readonly ranged: boolean }>();
   const log: string[] = [];
 
   const isAlly = (id: string): boolean =>
@@ -736,7 +737,6 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       groups.set(key, group);
     }
     for (const group of groups.values()) {
-      if (showDice) attackFx.set(group.actorId, start);
       const actorPoint = project(cellOf(group.actorId));
       const targetPoint = project(cellOf(group.entries[0]?.targetId ?? group.actorId));
       const look = facingToward(actorPoint, targetPoint);
@@ -746,6 +746,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const ability = session.snapshot.content.abilities.find((entry) => entry.id === group.abilityId);
       const color = ABILITY_COLORS[group.abilityId] ?? '#ffb066';
       const ranged = (ability?.tactical?.range ?? 1) > 1;
+      if (showDice) attackFx.set(group.actorId, { start, ranged });
       const wide = (ability?.tactical?.area.length ?? 1) > 1;
       const kind = ranged ? (wide ? 'burst' : 'bolt') : 'slash';
       const from = project(cellOf(group.actorId));
@@ -1593,8 +1594,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           const fallen = actor.status !== 'alive';
           if (fallen && !deadSince.has(unit.id)) deadSince.set(unit.id, now);
           if (!fallen) deadSince.delete(unit.id);
-          const attackStart = attackFx.get(unit.id);
-          const attacking = attackStart !== undefined && now >= attackStart && now - attackStart < 620;
+          const strike = attackFx.get(unit.id);
+          const striking = strike !== undefined && now >= strike.start && now - strike.start < STRIKE_MS;
           let anim = (map.animations.idle ?? Object.values(map.animations)[0])!;
           let frameIndex = 0;
           if (fallen) {
@@ -1604,9 +1605,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
             anim = map.animations.hurt ?? anim;
             const hitStart = hits.find((mark) => mark.unitId === unit.id)?.start ?? now;
             frameIndex = Math.min(anim.frames - 1, Math.floor((now - hitStart) / 90));
-          } else if (attacking) {
-            anim = map.animations.attack ?? anim;
-            frameIndex = Math.min(anim.frames - 1, Math.floor((now - attackStart!) / 80));
+          } else if (striking) {
+            anim = strikeClip(map, strike.ranged) ?? anim;
+            frameIndex = strikeFrameIndex(anim, now - strike.start);
           } else if (walk.moving) {
             anim = map.animations.walk ?? anim;
             frameIndex = Math.min(anim.frames - 1, Math.floor(walk.phase * anim.frames));
@@ -1657,8 +1658,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           const fallen = actor.status !== 'alive';
           if (fallen && !deadSince.has(unit.id)) deadSince.set(unit.id, now);
           if (!fallen) deadSince.delete(unit.id);
-          const attackStart = attackFx.get(unit.id);
-          const attacking = attackStart !== undefined && now >= attackStart && now - attackStart < 620;
+          const strike = attackFx.get(unit.id);
+          const striking = strike !== undefined && now >= strike.start && now - strike.start < STRIKE_MS;
           let anim = (map.animations.idle ?? Object.values(map.animations)[0])!;
           let frameIndex = 0;
           if (fallen) {
@@ -1668,9 +1669,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
             anim = map.animations.hurt ?? anim;
             const hitStart = hits.find((mark) => mark.unitId === unit.id)?.start ?? now;
             frameIndex = Math.min(anim.frames - 1, Math.floor((now - hitStart) / 90));
-          } else if (attacking) {
-            anim = map.animations.attack ?? anim;
-            frameIndex = Math.min(anim.frames - 1, Math.floor((now - attackStart!) / 80));
+          } else if (striking) {
+            anim = strikeClip(map, strike.ranged) ?? anim;
+            frameIndex = strikeFrameIndex(anim, now - strike.start);
           } else if (walk.moving) {
             anim = map.animations.walk ?? anim;
             frameIndex = Math.min(anim.frames - 1, Math.floor(walk.phase * anim.frames));
