@@ -105,7 +105,7 @@ test('opens battle actions from the translucent side menu with nested items', as
   await page.getByRole('button', { name: 'Action', exact: true }).click();
   await expect(page.getByRole('button', { name: /^Bow/ })).toBeVisible();
   await page.getByRole('button', { name: /^Items/ }).click();
-  await expect(page.getByRole('button', { name: /^Potion/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Healing potion/ })).toBeVisible();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Wait', exact: true })).toBeVisible();

@@ -151,22 +151,45 @@ test('shared inventory targets only wounded applied heroes and persists healing 
   await load(page);
   const before = await stored(page);
   await page.getByTestId('party-tab-inventory').click();
-  await page.getByTestId('party-potion-stock').click();
+  await page.getByTestId('party-item-potion').click();
   await expect(page.getByTestId('party-hero-negro')).toBeDisabled();
   await expect(page.getByTestId('party-hero-solago')).toBeDisabled();
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('party-selector')).toHaveCount(0);
   expect(await stored(page)).toBe(before);
-  await page.getByTestId('party-potion-stock').click();
+  await page.getByTestId('party-item-potion').click();
   await page.getByTestId('party-hero-papafrita').click();
   await expect(page.getByTestId('party-notice')).toContainText('HP 10 → 16');
-  await expect(page.getByTestId('party-potion-stock')).toContainText('1');
+  await expect(page.getByTestId('party-item-potion')).toContainText('1');
   const saved = JSON.parse((await stored(page))!);
   expect([saved.resources[0].hp, saved.inventory[0].quantity]).toEqual([16, 1]);
   await load(page);
   await expect(page.getByTestId('party-overview-papafrita')).toContainText('16 / 32');
   await page.getByTestId('party-tab-inventory').click();
-  await expect(page.getByTestId('party-potion-stock')).toContainText('1');
+  await expect(page.getByTestId('party-item-potion')).toContainText('1');
+});
+
+test('shared inventory separates healing consumables from combat-only condition items', async ({ page }) => {
+  await startNew(page);
+  await page.getByTestId('party-close').click();
+  await expect.poll(() => stored(page)).not.toBeNull();
+  await page.evaluate(key => {
+    const save = JSON.parse(localStorage.getItem(key)!);
+    save.resources[0].hp = 10;
+    save.inventory = [{ potionId: 'potion', quantity: 1 }, { potionId: 'antidote', quantity: 1 }];
+    localStorage.setItem(key, JSON.stringify(save));
+  }, KEY);
+  await load(page);
+  await page.getByTestId('party-tab-inventory').click();
+  await expect(page.getByTestId('party-item-antidote')).toContainText('× 1');
+  await page.getByTestId('party-item-antidote').click();
+  await expect(page.getByTestId('party-selector')).toHaveCount(0);
+  await expect(page.getByTestId('party-screen')).toContainText(/combat only/i);
+  await page.getByTestId('party-item-potion').click();
+  await page.getByTestId('party-hero-papafrita').click();
+  await expect(page.getByTestId('party-notice')).toContainText('HP 10 → 16');
+  const saved = JSON.parse((await stored(page))!);
+  expect(saved.inventory).toEqual([{ potionId: 'antidote', quantity: 1 }]);
 });
 
 test('reserves retain HP and spent uses after replacement and reload', async ({ page }) => {
@@ -218,10 +241,10 @@ test('failed Party saves preserve formation, HP, uses, stock and stored bytes', 
   await expect(page.getByTestId('party-current')).not.toContainText('Solago');
   expect(await stored(page)).toBe(before);
   await page.getByTestId('party-tab-inventory').click();
-  await page.getByTestId('party-potion-stock').click();
+  await page.getByTestId('party-item-potion').click();
   await page.getByTestId('party-hero-papafrita').click();
   await expect(page.getByTestId('party-notice')).toContainText('Party save failed');
-  await expect(page.getByTestId('party-potion-stock')).toContainText('2');
+  await expect(page.getByTestId('party-item-potion')).toContainText('2');
   await page.getByTestId('party-tab-summary').click();
   await expect(page.getByTestId('party-overview-papafrita')).toContainText('10 / 32');
   expect(await stored(page)).toBe(before);
@@ -268,10 +291,12 @@ test('fallen members remain inspectable but cannot be removed or healed', async 
         ...hero, hp: index === 0 ? 0 : 20, maxHp: 32, status: index === 0 ? 'dead' : 'alive',
         level: 3, stats: { attack: 5, defense: 13, speed: 8, move: 4 }, abilities: [],
       })),
-      selected: ['papafrita'], applied: ['papafrita'], potions: 2,
+      selected: ['papafrita'], applied: ['papafrita'],
+      consumables: [{ id: 'potion', label: 'Healing potion', description: 'Restores 6 HP to the user. Cannot revive fallen allies.',
+        quantity: 2, healing: 6 }],
       onClose() {},
       onApply() { throw new Error('A fallen member must not be removed'); },
-      onUsePotion() { throw new Error('A fallen member must not be healed'); },
+      onUseItem() { throw new Error('A fallen member must not be healed'); },
     });
   });
   await page.getByTestId('party-tab-characters').click();
@@ -281,7 +306,7 @@ test('fallen members remain inspectable but cannot be removed or healed', async 
   await page.getByTestId('party-tab-formation').click();
   await expect(page.getByTestId('party-hero-papafrita')).toBeDisabled();
   await page.getByTestId('party-tab-inventory').click();
-  await page.getByTestId('party-potion-stock').click();
+  await page.getByTestId('party-item-potion').click();
   await expect(page.getByTestId('party-hero-papafrita')).toBeDisabled();
 });
 

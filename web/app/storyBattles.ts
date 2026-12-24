@@ -28,7 +28,8 @@ import { catalogIds } from '../audio/catalog.js';
 import { audioCatalog } from '../audio/catalogData.js';
 import { resolveAtlasProp } from '../tactical/tileset.js';
 import type { AppFixture } from './fixtureTypes.js';
-import { CHEST_DIFFICULTY, POTION_HEALING, STARTING_POTIONS, STORY_CHESTS } from './storyLoot.js';
+import { CHEST_DIFFICULTY, STARTING_INVENTORY, STORY_CHESTS } from './storyLoot.js';
+import { CONSUMABLE_POTIONS } from '../consumables.js';
 
 const encounters = [...stage1Encounters, ...stage2Encounters, ...c1Stage3, ...c2Campaign, ...c3Campaign, ...c4Campaign];
 const additionalMaps = import.meta.glob('../../data/maps/c[234]/*.json', { eager: true, import: 'default' });
@@ -66,11 +67,11 @@ export const storyBattleSetups: Readonly<Record<string, AppFixture['tactical']>>
     ...(map.maxStep === undefined ? {} : { maxStep: map.maxStep }),
     sightBlockers: map.sightBlockers,
     ...(alarmEvent === null ? {} : { deadline: { afterTurns: 3, onExpire: { event: alarmEvent } } }),
-    potions: [{ id: 'potion', healing: POTION_HEALING, target: 'self', range: 0, maxElevationDelta: 0 }],
-    inventory: [{ potionId: 'potion', quantity: STARTING_POTIONS }],
+    potions: CONSUMABLE_POTIONS,
+    inventory: STARTING_INVENTORY,
     ...(chest ? {
       searches: [{ id: `${map.id}-${chest.label}`, cell: chest.cell, range: chest.range, maxElevationDelta: 1,
-        statistic: 'wisdom', difficulty: CHEST_DIFFICULTY, potionId: 'potion', retryOnFailure: false, attempted: false, found: false }],
+        statistic: 'wisdom', difficulty: CHEST_DIFFICULTY, potionId: chest.potionId, retryOnFailure: false, attempted: false, found: false }],
       checks: [1, 2, 3, 4].map((index) => ({ unitId: `ally-${index}`, statistic: 'wisdom', modifier: 3 })),
     } : {}),
   },

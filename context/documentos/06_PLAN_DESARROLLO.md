@@ -56,7 +56,7 @@ Este bloque agrega experiencia de producto al circuito de desarrollo. No está i
 | 3 | Ítems fuera del combate | Curación explícita desde el mapa, consumo y HP persistidos; rechazos sin modificar recursos; no duplicar consumibles al recargar. |
 | 4 | Configuración, controles y pausa | Definir pantallas y alcance; incluir zoom, animaciones y sonido. Verificar preferencias tras recarga y navegación sin perder el estado de la partida. |
 | 5 | Audio | Comparar reutilización del sistema de DS1 con una biblioteca antes de elegir; definir música, efectos y controles de volumen. No hay biblioteca seleccionada. |
-| 6 | Inventario y equipamiento | Definir el alcance de la pantalla y sus reglas antes de implementarla; no asumir que usar ítems ya cubre equipamiento. |
+| 6 | Inventario de consumibles compartidos | Pociones, antídotos y otros consumibles (no hay equipamiento por personaje). Ampliar el catálogo con sus reglas y efectos; usar ítems no cubre por sí solo el inventario completo. |
 
 Antes de implementar cada unidad, cerrar sus decisiones abiertas y precisar pruebas funcionales y revisión visual en escritorio y móvil. Este bloque es planificación, no autorización para implementar todas las pantallas de una vez.
 

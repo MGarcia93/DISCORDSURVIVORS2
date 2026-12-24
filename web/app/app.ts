@@ -35,7 +35,8 @@ import type { ProductSlot } from './productMenuScreen.js';
 import { openPauseMenu } from './pauseMenu.js';
 import { squadBindings, squadPortraitFor, squadRoster } from './squad.js';
 import { openPartyScreen, type PartyTab } from './partyScreen.js';
-import { POTION_HEALING, STARTING_POTIONS } from './storyLoot.js';
+import { STARTING_INVENTORY } from './storyLoot.js';
+import { CONSUMABLES, consumableById } from '../consumables.js';
 import { squadContent } from '../../src/content/squadEncounters.js';
 import { partyOf, resolveFixtureTactical } from './fixtureTypes.js';
 import { storyCampaignDescriptor, storyCampaignFixture } from './storyCampaign.js';
@@ -174,7 +175,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
     : initializeRunResources(fullContent, encounterId, party);
   if (!resources.ok) throw new Error(resources.error.message);
   const inventory = restored ? restored.snapshot.inventory ?? []
-    : [{ potionId: 'potion', quantity: STARTING_POTIONS }];
+    : STARTING_INVENTORY.map((entry) => ({ ...entry }));
   const storyResultFlags: { current: Record<string, StoryScalar> } = { current: {} };
   const storyBarks: ActiveRun['storyBarks'] = { current: null, pump: null };
   const controller = createEncounterController({ campaign: created.value, resources: resources.value, inventory,
@@ -517,10 +518,10 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       notice,
       selected: active.party.map((binding) => binding.actorDefinitionId),
       applied: active.party.map((binding) => binding.actorDefinitionId),
-      potions: active.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0,
+      consumables: consumedItems(active.inventory),
       onClose() { screen.dispose(); },
       onApply(ids) { screen.dispose(); rebuildWithSquad(active, ids); },
-      onUsePotion(heroId) { screen.dispose(); usePotion(heroId); },
+      onUseItem(heroId, potionId) { screen.dispose(); useItem(heroId, potionId); },
     });
   }
   function rebuildRun(active: ActiveRun, party: readonly ActorBinding[], resources: RunResources,
@@ -580,22 +581,39 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       if (!rebuildRun(active, party, resources, active.inventory, reserves)) showParty('formation', saveError);
     } catch (error) { shell.setMessage(messageOf(error)); }
   }
-  function usePotion(heroId: string): void {
+  function consumedItems(inventory: ActiveRun['inventory']) {
+    const quantities = new Map(inventory.map((entry) => [entry.potionId, entry.quantity]));
+    const known = CONSUMABLES.flatMap((entry) => {
+      const quantity = quantities.get(entry.id) ?? 0;
+      return quantity > 0 ? [{ id: entry.id, label: entry.label, description: entry.description,
+        quantity, healing: entry.potion.healing }] : [];
+    });
+    const extra = inventory.filter((entry) => !consumableById(entry.potionId) && entry.quantity > 0)
+      .map((entry) => ({ id: entry.potionId, label: entry.potionId, description: '', quantity: entry.quantity, healing: 0 }));
+    return [...known, ...extra];
+  }
+  function useItem(heroId: string, potionId: string): void {
     const active = run;
     if (!active) return;
+    const definition = consumableById(potionId);
+    if (!definition || definition.potion.healing <= 0) {
+      shell.setMessage('That item can only be used in combat');
+      showParty('inventory');
+      return;
+    }
     const binding = active.party.find((entry) => entry.actorDefinitionId === heroId);
     const sheet = binding ? active.controller.resources().find((entry) => entry.sheetId === binding.sheetId) : undefined;
-    const stock = active.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0;
+    const stock = active.inventory.find((entry) => entry.potionId === potionId)?.quantity ?? 0;
     if (!binding || !sheet || sheet.status !== 'alive' || sheet.hp >= sheet.maxHp) {
-      shell.setMessage('That ally cannot use a healing potion');
+      shell.setMessage(`That ally cannot use a ${definition.label.toLowerCase()}`);
       showParty();
       return;
     }
-    if (stock < 1) { shell.setMessage('No healing potions left'); showParty(); return; }
+    if (stock < 1) { shell.setMessage(`No ${definition.label.toLowerCase()} left`); showParty(); return; }
     const resources = active.controller.resources().map((entry) => entry.sheetId === sheet.sheetId
-      ? { ...entry, hp: Math.min(entry.maxHp, entry.hp + POTION_HEALING) } : entry);
+      ? { ...entry, hp: Math.min(entry.maxHp, entry.hp + definition.potion.healing) } : entry);
     const inventory = active.inventory
-      .map((entry) => entry.potionId === 'potion' ? { ...entry, quantity: entry.quantity - 1 } : entry)
+      .map((entry) => entry.potionId === potionId ? { ...entry, quantity: entry.quantity - 1 } : entry)
       .filter((entry) => entry.quantity > 0);
     if (!rebuildRun(active, active.party, resources, inventory)) {
       showParty('inventory', saveError);

@@ -168,6 +168,49 @@ export function combatHeal(state: ConditionCombat, targetId: string, amount: num
   return { ok: true, value: { state: result.value, healed } };
 }
 
+export interface ItemEffect {
+  readonly healing: number;
+  readonly cures: readonly ConditionInput['type'][];
+}
+
+/** A shared consumable spends the active turn once to heal and/or remove matching conditions. */
+export function combatConsumeItem(
+  state: ConditionCombat, targetId: string, effect: ItemEffect,
+): ConditionResult<{ state: ConditionCombat; healed: number; cured: readonly ConditionInput['type'][] }> {
+  if (!state.turn || state.turn.acted) return reject('turn', 'Expected an unused active turn', 'invalid-turn');
+  const actorId = state.turn.actorId;
+  const user = state.encounter.combatants.find((actor) => actor.id === actorId);
+  if (!user || user.status !== 'alive') return reject('actorId', 'Expected a living user', 'invalid-target');
+  if (has(state, actorId, 'stunned')) return reject('actorId', 'Stunned actors cannot act', 'incapacitated');
+  if (!effect || typeof effect !== 'object' || Array.isArray(effect)) return reject('effect', 'Expected an item effect');
+  if (!Number.isSafeInteger(effect.healing) || effect.healing < 0) {
+    return reject('healing', 'Expected non-negative safe integer healing', 'invalid-healing');
+  }
+  if (!Array.isArray(effect.cures) || !effect.cures.every((type) => ['stunned', 'prone', 'poisoned'].includes(type))
+    || new Set(effect.cures).size !== effect.cures.length) {
+    return reject('cures', 'Expected unique known condition types', 'invalid-condition');
+  }
+  const target = state.encounter.combatants.find((actor) => actor.id === targetId);
+  if (!target) return reject('targetId', `Unknown combatant: ${String(targetId)}`, 'unknown-combatant');
+  if (target.status !== 'alive') return reject('targetId', 'Items cannot affect downed or dead combatants', 'invalid-target');
+  const cured = state.conditions
+    .filter((entry) => entry.actorId === targetId && effect.cures.includes(entry.type))
+    .map((entry) => entry.type);
+  if (effect.healing === 0 && cured.length === 0) {
+    return reject('targetId', 'Target has no condition this item can cure', 'invalid-target');
+  }
+  const healed = Math.min(effect.healing, target.maxHp - target.hp);
+  const encounter: EncounterState = healed === 0 ? state.encounter : {
+    ...state.encounter,
+    combatants: state.encounter.combatants.map((actor) => actor.id === targetId ? { ...actor, hp: actor.hp + healed } : actor),
+  };
+  const conditions = state.conditions
+    .filter((entry) => !(entry.actorId === targetId && effect.cures.includes(entry.type)));
+  const result = finish({ ...state, encounter, conditions, turn: { actorId, acted: true } });
+  if (!result.ok) return result;
+  return { ok: true, value: { state: result.value, healed, cured } };
+}
+
 /** Base attack/defense are explicit; condition modifiers are applied once at the action boundary. */
 export function combatAttack(state: ConditionCombat, targetId: string, input: AttackInput): ConditionResult<{ state: ConditionCombat; attack: AttackResolution }> {
   if (!state.turn || state.turn.acted) return reject('turn', 'Expected an unused active turn', 'invalid-turn');

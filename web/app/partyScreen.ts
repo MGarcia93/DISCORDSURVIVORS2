@@ -37,16 +37,24 @@ export interface PartyMemberView extends SquadRosterEntry {
 
 export type PartyTab = 'summary' | 'characters' | 'formation' | 'inventory';
 type CharacterPage = 'status' | 'abilities' | 'outfits';
+export interface PartyConsumableView {
+  readonly id: string;
+  readonly label: string;
+  readonly description: string;
+  readonly quantity: number;
+  /** Healing restored outside combat; 0 marks a combat-only consumable. */
+  readonly healing: number;
+}
 export interface PartyScreenOptions {
   readonly roster: readonly PartyMemberView[];
   readonly selected: readonly string[];
   readonly applied: readonly string[];
-  readonly potions: number;
+  readonly consumables: readonly PartyConsumableView[];
   readonly initialTab?: PartyTab;
   readonly notice?: string;
   readonly onApply: (heroIds: readonly string[]) => void;
   readonly onClose: () => void;
-  readonly onUsePotion: (heroId: string) => void;
+  readonly onUseItem: (heroId: string, potionId: string) => void;
 }
 
 const SHEETS: Readonly<Record<string, string>> = {
@@ -81,6 +89,8 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
   let squad = [...options.selected].slice(0, SQUAD_LIMIT);
   let picked: string | null = null;
   let targeting = false;
+  let selectedItem = options.consumables.find((entry) => entry.quantity > 0 && entry.healing > 0)?.id
+    ?? options.consumables[0]?.id ?? '';
   let abilityIndex = 0;
   let notice = options.notice ?? '';
 
@@ -140,8 +150,10 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     return member.level === null ? 'Level —' : `Level ${member.level}`;
   }
   function canHeal(member: PartyMemberView): boolean {
-    return options.applied.includes(member.id) && member.status === 'alive' && member.hp !== null
-      && member.maxHp !== null && member.hp < member.maxHp && options.potions > 0;
+    const item = options.consumables.find((entry) => entry.id === selectedItem);
+    return !!item && item.healing > 0 && item.quantity > 0
+      && options.applied.includes(member.id) && member.status === 'alive' && member.hp !== null
+      && member.maxHp !== null && member.hp < member.maxHp;
   }
 
   const overlay = el('div', 'app-party-overlay party-concepts');
@@ -174,12 +186,12 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
   function characterSelector(targets = false): HTMLElement {
     const selector = el('nav', 'pmenu-selector');
     selector.dataset.testid = 'party-selector';
-    selector.setAttribute('aria-label', targets ? 'Choose a potion recipient' : 'Choose a character');
+    selector.setAttribute('aria-label', targets ? 'Choose an item recipient' : 'Choose a character');
     for (const member of options.roster) {
       const button = control('', `party-hero-${member.id}`, () => {
         focused = member.id;
         abilityIndex = 0;
-        if (targets) { if (canHeal(member)) options.onUsePotion(member.id); return; }
+        if (targets) { if (canHeal(member)) options.onUseItem(member.id, selectedItem); return; }
         render(`party-hero-${member.id}`);
       }, 'pmenu-sprite-choice');
       button.setAttribute('aria-pressed', String(member.id === focused));
@@ -213,10 +225,11 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
       lineup.append(unit);
     }
     const info = el('aside', 'pmenu-group-info');
+    const carried = options.consumables.filter((entry) => entry.quantity > 0);
     info.append(el('h3', '', 'Ready to march'),
       el('p', '', `${applied.length} members in formation`),
       el('p', '', `${options.roster.length - applied.length} members in reserve`),
-      el('p', '', `${options.potions} healing potions carried`),
+      el('p', '', carried.length ? carried.map((entry) => `${entry.label} ×${entry.quantity}`).join(' · ') : 'No consumables carried'),
       control('Change formation', 'party-change-formation', () => changeTab('formation')));
     layout.append(lineup, info);
     overview.append(heading, layout);
@@ -364,19 +377,33 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     const layout = el('section', 'pmenu-inventory');
     const stock = el('div', 'pmenu-stock');
     stock.append(el('h3', '', 'Shared inventory'));
-    const potion = control('', 'party-potion-stock', () => {
-      targeting = !targeting;
-      render(targeting ? `party-hero-${options.roster.find(canHeal)?.id ?? ''}` : 'party-potion-stock');
-    }, 'pmenu-ability');
-    potion.setAttribute('aria-pressed', String(targeting));
-    potion.disabled = options.potions <= 0;
-    potion.append(el('span', '', 'Healing potion'), el('strong', 'pmenu-meta', `× ${options.potions}`));
-    stock.append(potion, el('p', 'pmenu-muted', options.potions ? 'Items are shared by the group.' : 'No healing potions left.'));
+    const items = options.consumables;
+    const selected = items.find((entry) => entry.id === selectedItem) ?? items[0];
+    for (const item of items) {
+      const button = control('', `party-item-${item.id}`, () => {
+        const wasTargeting = targeting && selectedItem === item.id;
+        selectedItem = item.id;
+        targeting = item.healing > 0 && item.quantity > 0 && !wasTargeting;
+        const focus = targeting ? options.roster.find(canHeal)?.id : null;
+        render(targeting && focus ? `party-hero-${focus}` : `party-item-${item.id}`);
+      }, 'pmenu-ability');
+      button.setAttribute('aria-pressed', String(targeting && selectedItem === item.id));
+      button.disabled = item.quantity <= 0;
+      button.append(el('span', '', item.label), el('strong', 'pmenu-meta', `× ${item.quantity}`));
+      stock.append(button);
+    }
+    stock.append(el('p', 'pmenu-muted', items.some((entry) => entry.quantity > 0)
+      ? 'Items are shared by the group.' : 'No consumables left.'));
     const description = el('aside', 'pmenu-description');
-    description.append(el('h3', '', 'Healing potion'), el('p', 'pmenu-meta', 'Consumable · One ally'),
-      el('p', '', 'Restores health to one wounded member of the formation. Cannot revive fallen allies.'));
-    if (targeting) description.append(el('p', '', 'Choose a wounded ally below. Escape cancels without using the item.'));
-    else description.append(el('p', 'pmenu-muted', 'Choose the potion to select its recipient.'));
+    if (!selected) description.append(el('p', 'pmenu-muted', 'No consumables carried.'));
+    else {
+      description.append(el('h3', '', selected.label),
+        el('p', 'pmenu-meta', selected.healing > 0 ? 'Consumable · One ally' : 'Consumable · Combat only'),
+        el('p', '', selected.description));
+      if (selected.healing <= 0) description.append(el('p', 'pmenu-muted', 'This item can only be used during combat.'));
+      else if (targeting && selectedItem === selected.id) description.append(el('p', '', 'Choose a wounded ally below. Escape cancels without using the item.'));
+      else description.append(el('p', 'pmenu-muted', `Choose ${selected.label.toLowerCase()} to select its recipient.`));
+    }
     if (notice) {
       const message = el('p', 'pmenu-notice', notice);
       message.dataset.testid = 'party-notice';
@@ -432,7 +459,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
   frame.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       event.preventDefault(); event.stopPropagation();
-      if (targeting) { targeting = false; render('party-potion-stock'); }
+      if (targeting) { targeting = false; render(`party-item-${selectedItem}`); }
       else if (picked !== null) { picked = null; notice = ''; render(); }
       else if (tab === 'characters' && characterPage !== 'status') { characterPage = 'status'; render('party-character-status'); }
       else if (tab !== 'summary') changeTab('summary');

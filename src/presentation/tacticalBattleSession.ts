@@ -178,7 +178,10 @@ export function performTacticalCommand(
       if (result.value.healed > 0) {
         trace.add({ type: 'healing.applied', actorId: command.targetId, amount: result.value.healed, sourceActorId: actorId });
       }
-      events.push(`${actorId} uses ${command.potionId} on ${command.targetId}: heals ${result.value.healed} HP`);
+      const parts: string[] = [];
+      if (result.value.healed > 0 || result.value.cured.length === 0) parts.push(`heals ${result.value.healed} HP`);
+      if (result.value.cured.length > 0) parts.push(`cures ${result.value.cured.join(', ')}`);
+      events.push(`${actorId} uses ${command.potionId} on ${command.targetId}: ${parts.join('; ')}`);
       break;
     }
     case 'inspect': {

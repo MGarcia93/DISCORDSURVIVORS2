@@ -11,6 +11,8 @@ import type { ConditionResult } from '../../src/combat/conditionCombat.js';
 import type { TacticalSession } from '../../src/combat/tacticalSession.js';
 import { reachableMoves, type ReachableMove } from '../../src/combat/movement.js';
 import { previewTacticalAbility, tacticalTargetableCells } from '../../src/combat/tacticalTurn.js';
+import { potionTargetIds } from '../../src/combat/interaction.js';
+import { consumableById, consumableLabel } from '../consumables.js';
 import { describeAbility } from './abilityInfo.js';
 import type { AbilityDefinition } from '../../src/content/types.js';
 import type { AttackResolution } from '../../src/combat/resolveAttack.js';
@@ -38,7 +40,7 @@ import { projectCell, cellDiamond, drawAtlasFrame, paintTerrainCell } from './bo
 import type { IsoCamera } from './boardPainter.js';
 
 type Snapshot = TacticalSession['snapshot'];
-type Mode = 'idle' | 'move' | 'target' | 'over' | 'busy';
+type Mode = 'idle' | 'move' | 'target' | 'item' | 'over' | 'busy';
 
 export interface TacticalTurnResult {
   readonly view: TacticalBattleView;
@@ -536,6 +538,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
   let mode: Mode = view.phase === 'player' ? 'idle' : view.phase === 'finished' ? 'over' : 'busy';
   let selectedAbility: string | null = null;
+  let pendingItem: string | null = null;
   let menu: 'root' | 'action' | 'items' | 'status' = 'root';
   let cursor = 0;
   let menuButtons: HTMLButtonElement[] = [];
@@ -674,6 +677,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function resetSelection(): void {
     touchAim = null;
     selectedAbility = null;
+    pendingItem = null;
     menu = 'root';
     cursor = 0;
     moves = [];
@@ -799,10 +803,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const search = session.searches.find((entry) => entry.id === match[1]);
     const point = project(search?.cell ?? cellOf(activeId() ?? ''));
     const success = match[3] === 'success';
+    const found = consumableLabel(search?.potionId ?? 'potion');
     marks.push({ kind: 'plate', x: point.x, y: Math.max(DICE_MIN_Y + 30, point.y - DICE_LIFT + 18), roll: 0, bonus: 0, total: 0,
-      label: `d20 ${match[2]}`, result: success ? '+1 POTION' : 'NOTHING',
+      label: `d20 ${match[2]}`, result: success ? `+1 ${found.toUpperCase()}` : 'NOTHING',
       color: success ? '#f0c07a' : '#9d8ab3', start });
-    pushLog(success ? 'Chest: potion found.' : 'Chest: nothing this time.');
+    pushLog(success ? `Chest: ${found.toLowerCase()} found.` : 'Chest: nothing this time.');
   }
 
   function finish(view: TacticalBattleView): void {
@@ -988,10 +993,33 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     renderActions();
   }
 
-  function usePotion(): void {
+  function useItem(potionId: string): void {
     const id = activeId();
     if (!id || !isAlly(id)) return;
-    void act({ type: 'item', potionId: 'potion', targetId: id });
+    void act({ type: 'item', potionId, targetId: id });
+  }
+  function chooseItem(potionId: string): void {
+    const id = activeId();
+    if (!id || !isAlly(id) || mode === 'over' || busy) return;
+    const potion = session.potions.find((entry) => entry.id === potionId);
+    if (!potion) return;
+    if (potion.target === 'self') { useItem(potionId); return; }
+    const targetIds = potionTargetIds(session, potionId);
+    targets = targetIds.flatMap((targetId) => session.snapshot.board.units
+      .find((unit) => unit.id === targetId)?.cell ?? []);
+    if (targets.length === 0) {
+      setMessage(`No ally can use ${consumableLabel(potionId)} right now.`);
+      return;
+    }
+    touchAim = null;
+    selectedAbility = null;
+    pendingItem = potionId;
+    moves = [];
+    area = [];
+    menu = 'root';
+    mode = 'item';
+    setMessage(`Choose a highlighted ally for ${consumableLabel(potionId)}. Right-click or Cancel to abort.`);
+    renderAll();
   }
   function inspect(): void {
     const id = activeId();
@@ -1011,6 +1039,16 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const move = moves.find((entry) => same(entry.cell, cell));
       if (!move) { setMessage('That cell is not reachable with the remaining movement.'); return; }
       void act({ type: 'move', to: cell }, move.path);
+      return;
+    }
+    if (mode === 'item' && pendingItem) {
+      if (!targets.some((entry) => same(entry, cell))) { setMessage('That ally is out of reach for this item.'); return; }
+      const unit = session.snapshot.board.units.find((entry) => same(entry.cell, cell));
+      if (!unit) { setMessage('No ally stands on that cell.'); return; }
+      const potionId = pendingItem;
+      pendingItem = null;
+      targets = [];
+      void act({ type: 'item', potionId, targetId: unit.id });
       return;
     }
     if (mode === 'target' && selectedAbility) {
@@ -1092,7 +1130,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function renderActions(): void {
     hideAbilityInfo();
     renderAbilitySummary();
-    aimControlsEl.hidden = hudHidden || busy || (mode !== 'move' && mode !== 'target');
+    aimControlsEl.hidden = hudHidden || busy || (mode !== 'move' && mode !== 'target' && mode !== 'item');
     confirmTargetEl.hidden = mode !== 'target' || touchAim === null;
     actionsEl.replaceChildren();
     menuButtons = [];
@@ -1102,16 +1140,17 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (!allyTurn) return;
     const actionUsed = session.snapshot.combat.turn?.acted ?? false;
     const remaining = session.snapshot.movement?.remaining ?? 0;
-    const potions = session.inventory.find((entry) => entry.potionId === 'potion')?.quantity ?? 0;
+    const itemsCarried = session.inventory.reduce((total, entry) => total + entry.quantity, 0);
     const chest = session.searches[0];
     const chestSpent = !chest || chest.found || (chest.attempted && !chest.retryOnFailure);
     menuHeadEl.textContent = 'Menu';
     const add = (label: string, onClick: () => void,
       options: { disabled?: boolean; active?: boolean; hint?: string | undefined; title?: string | undefined;
-        abilityId?: string | undefined } = {}) => {
+        abilityId?: string | undefined; potionId?: string | undefined } = {}) => {
       const node = document.createElement('button');
       node.type = 'button';
       if (options.abilityId) node.dataset.abilityId = options.abilityId;
+      if (options.potionId) node.dataset.potionId = options.potionId;
       const cursorEl = document.createElement('span');
       cursorEl.className = 'cursor';
       cursorEl.textContent = '▶';
@@ -1158,12 +1197,17 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           abilityId,
           title: exhausted ? 'No uses left until a rest' : undefined });
       }
-      add('Items', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || potions === 0, hint: String(potions) });
+      add('Items', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || itemsCarried === 0, hint: String(itemsCarried) });
       add('Inspect', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
       add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
     } else if (menu === 'items') {
-      add('Potion', usePotion, { disabled: actionUsed || potions === 0, hint: `x${potions}`,
-        title: 'Heals the acting character and spends the action' });
+      for (const potion of session.potions) {
+        const stock = session.inventory.find((entry) => entry.potionId === potion.id)?.quantity ?? 0;
+        const label = consumableLabel(potion.id);
+        const description = consumableById(potion.id)?.description ?? label;
+        add(label, () => chooseItem(potion.id), { disabled: actionUsed || stock === 0, hint: `x${stock}`,
+          potionId: potion.id, title: `${description} Spends the action.` });
+      }
       add('Back', () => { menu = 'action'; cursor = 0; renderActions(); });
     } else {
       const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
@@ -1184,10 +1228,11 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   }
 
   function cancelMode(): void {
-    if (mode === 'target' || mode === 'move') {
+    if (mode === 'target' || mode === 'move' || mode === 'item') {
       touchAim = null;
       mode = 'idle';
       selectedAbility = null;
+      pendingItem = null;
       moves = [];
       targets = [];
       area = [];

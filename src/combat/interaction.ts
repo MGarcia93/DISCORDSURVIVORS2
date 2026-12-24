@@ -1,5 +1,5 @@
-import { combatHeal, type ConditionResult } from './conditionCombat.js';
-import { createTacticalSession, type TacticalSession, type InventoryEntry } from './tacticalSession.js';
+import { combatConsumeItem, type ConditionResult } from './conditionCombat.js';
+import { createTacticalSession, type PotionCure, type PotionDefinition, type TacticalSession, type InventoryEntry } from './tacticalSession.js';
 import { activeTacticalActor, finishTacticalCommand, tacticalFailure } from './tacticalTurn.js';
 import { tileAt, type Cell } from './board.js';
 import { rollD20 } from './random.js';
@@ -20,16 +20,36 @@ function inReach(session: TacticalSession, actorId: string, cell: Cell, range: n
   return !!to && Math.max(Math.abs(origin.x - cell.x), Math.abs(origin.y - cell.y)) <= range
     && Math.abs(from.elevation - to.elevation) <= maxElevationDelta;
 }
+function hasCurableCondition(session: TacticalSession, targetId: string, cures: readonly PotionCure[]): boolean {
+  return session.snapshot.combat.conditions.some((entry) => entry.actorId === targetId && cures.includes(entry.type));
+}
+
+/** Valid targets for an item on the active turn, in combatant order; empty when unusable right now. */
+export function potionTargetIds(session: TacticalSession, potionId: string): readonly string[] {
+  const checked = createTacticalSession(session);
+  if (!checked.ok) return [];
+  const valid = checked.value;
+  const potion = valid.potions.find((entry) => entry.id === potionId);
+  const actor = activeTacticalActor(valid, true);
+  if (!potion || !actor.ok) return [];
+  return valid.snapshot.combat.encounter.combatants
+    .filter((target) => target.side === 'ally' && target.status === 'alive')
+    .filter((target) => potion.target === 'self' ? target.id === actor.value.id : true)
+    .filter((target) => inReach(valid, actor.value.id, valid.snapshot.board.units.find((unit) => unit.id === target.id)!.cell,
+      potion.range, potion.maxElevationDelta))
+    .filter((target) => potion.healing > 0 || hasCurableCondition(valid, target.id, potion.cures ?? []))
+    .map((target) => target.id);
+}
 
 export function useTacticalPotion(input: TacticalSession, potionId: string, targetId: string): ConditionResult<{
-  readonly state: TacticalSession; readonly healed: number;
+  readonly state: TacticalSession; readonly healed: number; readonly cured: readonly PotionCure[];
 }> {
   const checked = createTacticalSession(input);
   if (!checked.ok) return checked;
   const session = checked.value;
   const actor = activeTacticalActor(session, true);
   if (!actor.ok) return actor;
-  const potion = session.potions.find((entry) => entry.id === potionId);
+  const potion: PotionDefinition | undefined = session.potions.find((entry) => entry.id === potionId);
   const target = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === targetId);
   if (!potion || actor.value.side !== 'ally' || !target || target.side !== 'ally' || (potion.target === 'self' && targetId !== actor.value.id)) {
     return tacticalFailure('targetId', 'Potion requires an eligible party target');
@@ -38,11 +58,13 @@ export function useTacticalPotion(input: TacticalSession, potionId: string, targ
   if (!inReach(session, actor.value.id, cell, potion.range, potion.maxElevationDelta)) return tacticalFailure('targetId', 'Potion target is out of reach');
   const inventory = changeInventory(session, potionId, -1);
   if (!inventory.ok) return inventory;
-  const healed = combatHeal(session.snapshot.combat, targetId, potion.healing);
-  if (!healed.ok) return healed;
+  const applied = combatConsumeItem(session.snapshot.combat, targetId, { healing: potion.healing, cures: potion.cures ?? [] });
+  if (!applied.ok) return applied;
   const finished = finishTacticalCommand({ ...session, inventory: inventory.value,
-    snapshot: { ...session.snapshot, combat: healed.value.state } });
-  return finished.ok ? { ok: true, value: { state: finished.value, healed: healed.value.healed } } : finished;
+    snapshot: { ...session.snapshot, combat: applied.value.state } });
+  return finished.ok
+    ? { ok: true, value: { state: finished.value, healed: applied.value.healed, cured: applied.value.cured } }
+    : finished;
 }
 
 export function inspectTacticalLocation(input: TacticalSession, locationId: string): ConditionResult<{

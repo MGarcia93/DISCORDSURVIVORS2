@@ -3,8 +3,11 @@ import type { DeadlineState } from './deadline.js';
 import { exportTacticalCombatSnapshot, importTacticalCombatSnapshot, type TacticalCombatSnapshot } from './tacticalSnapshot.js';
 import { tileAt, type Cell } from './board.js';
 
+export type PotionCure = 'stunned' | 'prone' | 'poisoned';
+
 export interface PotionDefinition {
-  readonly id: string; readonly healing: number; readonly target: 'self' | 'ally';
+  readonly id: string; readonly healing: number; readonly cures?: readonly PotionCure[];
+  readonly target: 'self' | 'ally';
   readonly range: number; readonly maxElevationDelta: number;
 }
 export interface InventoryEntry { readonly potionId: string; readonly quantity: number }
@@ -74,9 +77,23 @@ function decode(value: unknown): TacticalSession {
     fail('snapshot.movement.allowance', 'Active allowance disagrees with session configuration');
   }
   const potions = list(root.potions, 'potions', (value, path): PotionDefinition => {
-    const row = record(value, path, ['id', 'healing', 'target', 'range', 'maxElevationDelta']);
+    const row = record(value, path);
+    const allowed = ['id', 'healing', 'cures', 'target', 'range', 'maxElevationDelta'];
+    for (const key of Object.keys(row)) if (!allowed.includes(key)) fail(`${path}.${key}`, 'Unknown field');
+    for (const key of allowed) if (key !== 'cures' && !Object.hasOwn(row, key)) fail(`${path}.${key}`, 'Missing field');
     if (row.target !== 'self' && row.target !== 'ally') return fail(`${path}.target`, 'Expected self or ally');
-    return Object.freeze({ id: text(row.id, `${path}.id`), healing: integer(row.healing, `${path}.healing`, 1), target: row.target,
+    const healing = integer(row.healing, `${path}.healing`, 0);
+    let cures: readonly PotionCure[] | undefined;
+    if (Object.hasOwn(row, 'cures')) {
+      if (!Array.isArray(row.cures) || row.cures.length === 0) return fail(`${path}.cures`, 'Expected a non-empty condition list');
+      cures = list(row.cures, `${path}.cures`, (entry, entryPath): PotionCure => {
+        if (entry !== 'stunned' && entry !== 'prone' && entry !== 'poisoned') return fail(entryPath, 'Unknown condition type');
+        return entry;
+      });
+      unique(cures, `${path}.cures`);
+    }
+    if (healing === 0 && !cures) return fail(`${path}.healing`, 'A potion must heal or cure a condition');
+    return Object.freeze({ id: text(row.id, `${path}.id`), healing, ...(cures ? { cures } : {}), target: row.target,
       range: integer(row.range, `${path}.range`), maxElevationDelta: integer(row.maxElevationDelta, `${path}.maxElevationDelta`) });
   });
   unique(potions.map((potion) => potion.id), 'potions');

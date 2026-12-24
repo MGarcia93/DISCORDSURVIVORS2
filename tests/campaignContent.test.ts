@@ -4,7 +4,7 @@ import { storyBattleContent, storyBattleSetups } from '../web/app/storyBattles.j
 import { loadContent } from '../src/content/loadContent.js';
 import { catalogIds } from '../web/audio/catalog.js';
 import { audioCatalog } from '../web/audio/catalogData.js';
-import { STARTING_POTIONS } from '../web/app/storyLoot.js';
+import { STARTING_INVENTORY } from '../web/app/storyLoot.js';
 import { initializeRunResources } from '../src/integration/campaignBattle.js';
 import { prepareTacticalCampaignBattle } from '../src/integration/tacticalCampaignBattle.js';
 import type { StepDefinition } from '../src/campaign/campaignDefinition.js';
@@ -28,7 +28,7 @@ describe('authored campaign combat content', () => {
       expect(resolveFixtureTactical(storyCampaignFixture, step.encounterId), step.id).toBeDefined();
     }
     for (const [id, setup] of Object.entries(storyBattleSetups)) {
-      expect(setup.setup.inventory, id).toEqual([{ potionId: 'potion', quantity: STARTING_POTIONS }]);
+      expect(setup.setup.inventory, id).toEqual(STARTING_INVENTORY);
     }
   });
 

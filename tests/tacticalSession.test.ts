@@ -35,4 +35,21 @@ describe('tactical session persistence', () => {
     expect(createTacticalSession(state)).toMatchObject({ ok: true });
     expect(importTacticalSession('{')).toMatchObject({ ok: false });
   });
+
+  it('accepts optional cure lists and rejects malformed consumable definitions', () => {
+    const state = sessionFixture();
+    const cure = { id: 'antidote', healing: 0, cures: ['poisoned'], target: 'ally', range: 1, maxElevationDelta: 1 };
+    const accepted = createTacticalSession({ ...state, potions: [...state.potions, cure] } as never);
+    expect(accepted).toMatchObject({ ok: true });
+    if (accepted.ok) expect(accepted.value.potions.at(-1)).toEqual(cure);
+    for (const potion of [
+      { id: 'bad', healing: 0, target: 'ally', range: 1, maxElevationDelta: 1 },
+      { id: 'bad', healing: 0, cures: [], target: 'ally', range: 1, maxElevationDelta: 1 },
+      { id: 'bad', healing: 0, cures: ['bleeding'], target: 'ally', range: 1, maxElevationDelta: 1 },
+      { id: 'bad', healing: 0, cures: ['poisoned', 'poisoned'], target: 'ally', range: 1, maxElevationDelta: 1 },
+      { id: 'bad', healing: 1, cures: ['poisoned'], target: 'self', range: 0, maxElevationDelta: 0, extra: true },
+    ]) {
+      expect(createTacticalSession({ ...state, potions: [...state.potions, potion] } as never)).toMatchObject({ ok: false });
+    }
+  });
 });

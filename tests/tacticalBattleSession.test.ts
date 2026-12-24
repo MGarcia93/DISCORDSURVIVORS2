@@ -64,6 +64,21 @@ describe('tactical battle adapter', () => {
     expect(result.facts.some((fact) => fact.type === 'healing.applied')).toBe(false); // full HP
   });
 
+  it('cures a condition, consumes the item and emits status.removed', () => {
+    const raw = JSON.parse(JSON.stringify(value(createDemoSession())));
+    raw.potions.push({ id: 'antidote', healing: 0, cures: ['poisoned'], target: 'ally', range: 1, maxElevationDelta: 1 });
+    raw.inventory.push({ potionId: 'antidote', quantity: 1 });
+    raw.snapshot.combat.conditions.push({ actorId: 'ranger', type: 'poisoned', turns: 2, damage: 2, fresh: false });
+    const traced = openTacticalBattle(value(createTacticalSession(raw)), DEMO_AI_PROFILE);
+    expect(traced.view.session.snapshot.combat.conditions).toHaveLength(1);
+    const result = value(performTacticalCommand(traced.view, { type: 'item', potionId: 'antidote', targetId: 'ranger' }, DEMO_AI_PROFILE));
+    expect(result.view.session.snapshot.combat.conditions).toEqual([]);
+    expect(result.view.session.inventory.find((entry) => entry.potionId === 'antidote')?.quantity).toBe(0);
+    expect(result.facts).toContainEqual(expect.objectContaining({ type: 'status.removed', actorId: 'ranger',
+      cause: 'action', sourceActorId: 'ranger' }));
+    expect(result.view.events.join(' ')).toContain('cures poisoned');
+  });
+
   it('rejects commands outside a player turn without mutating the view', () => {
     const current = opened();
     const waiting = value(performTacticalCommand(current, { type: 'wait' }, DEMO_AI_PROFILE)).view;
