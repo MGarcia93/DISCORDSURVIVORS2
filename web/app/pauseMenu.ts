@@ -34,7 +34,7 @@ export function openPauseMenu(root: HTMLElement, options: PauseMenuOptions): App
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.className = 'app-pause-settings';
-  settings.textContent = 'Audio settings';
+  settings.textContent = 'Settings';
   settings.dataset.testid = 'pause-settings';
   const quit = document.createElement('button');
   quit.type = 'button';

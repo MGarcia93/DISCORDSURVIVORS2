@@ -1,11 +1,14 @@
 import type { AppScreen } from './shell.js';
 import { audioBuses } from '../audio/settings.js';
 import type { AudioBus, AudioLevels } from '../audio/settings.js';
+import { MAX_BOARD_ZOOM, MIN_BOARD_ZOOM } from '../tactical/boardZoom.js';
 
-/** Player-owned mixer controls; every change applies live and persists immediately. */
-export interface AudioSettingsScreenOptions {
+/** Player-owned settings: audio mixer and board zoom; every change applies live and persists. */
+export interface SettingsScreenOptions {
   readonly levels: AudioLevels;
   readonly onChange: (levels: AudioLevels) => void;
+  readonly boardZoom: number;
+  readonly onBoardZoomChange: (zoom: number) => void;
   readonly onClose: () => void;
 }
 
@@ -16,8 +19,8 @@ const labels: Readonly<Record<AudioBus, string>> = Object.freeze({
   effects: 'Effects',
 });
 
-/** Modal mixer: it layers over the title menu or an active pause without unmounting either. */
-export function openAudioSettingsScreen(host: HTMLElement, options: AudioSettingsScreenOptions): AppScreen {
+/** Modal settings screen: it layers over the title menu or an active pause without unmounting either. */
+export function openSettingsScreen(host: HTMLElement, options: SettingsScreenOptions): AppScreen {
   const lifetime = new AbortController();
   let levels = options.levels;
   const overlay = document.createElement('div');
@@ -31,7 +34,10 @@ export function openAudioSettingsScreen(host: HTMLElement, options: AudioSetting
 
   const heading = document.createElement('h2');
   heading.id = 'audio-title';
-  heading.textContent = 'Audio settings';
+  heading.textContent = 'Settings';
+  const audioTitle = document.createElement('h3');
+  audioTitle.className = 'app-settings-section';
+  audioTitle.textContent = 'Audio';
   const intro = document.createElement('p');
   intro.className = 'app-audio-intro';
   intro.textContent = 'Independent buses: master scales music, ambience and effects.';
@@ -70,6 +76,33 @@ export function openAudioSettingsScreen(host: HTMLElement, options: AudioSetting
   }
   update();
 
+  const viewTitle = document.createElement('h3');
+  viewTitle.className = 'app-settings-section';
+  viewTitle.textContent = 'View';
+  const zoomList = document.createElement('div');
+  zoomList.className = 'app-audio-levels';
+  const zoomRow = document.createElement('label');
+  zoomRow.className = 'app-audio-level';
+  const zoomName = document.createElement('span');
+  zoomName.textContent = 'Battle zoom';
+  const zoomInput = document.createElement('input');
+  zoomInput.type = 'range';
+  zoomInput.min = String(Math.round(MIN_BOARD_ZOOM * 100));
+  zoomInput.max = String(Math.round(MAX_BOARD_ZOOM * 100));
+  zoomInput.step = '10';
+  zoomInput.value = String(Math.round(options.boardZoom * 100));
+  zoomInput.dataset.testid = 'board-zoom';
+  const zoomOutput = document.createElement('output');
+  zoomOutput.dataset.testid = 'board-zoom-value';
+  zoomOutput.value = `${Math.round(options.boardZoom * 100)}%`;
+  zoomInput.addEventListener('input', () => {
+    const zoom = Number(zoomInput.value) / 100;
+    zoomOutput.value = `${Math.round(zoom * 100)}%`;
+    options.onBoardZoomChange(zoom);
+  }, { signal: lifetime.signal });
+  zoomRow.append(zoomName, zoomInput, zoomOutput);
+  zoomList.append(zoomRow);
+
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'app-modal-close';
@@ -90,7 +123,7 @@ export function openAudioSettingsScreen(host: HTMLElement, options: AudioSetting
     if (event.key === 'Escape') { event.preventDefault(); close(); }
   }, { signal: lifetime.signal });
 
-  panel.append(heading, intro, list, back);
+  panel.append(heading, audioTitle, intro, list, viewTitle, zoomList, back);
   overlay.append(panel);
   host.append(overlay);
   back.focus();

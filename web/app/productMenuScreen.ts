@@ -22,7 +22,7 @@ type ProductMenuOptions = {
   readonly onSelectSlot?: (slot: CampaignSlot) => void;
   readonly onLoad?: () => void;
   readonly onNewGame: () => void;
-  readonly onAudioSettings: () => void;
+  readonly onSettings: () => void;
 };
 
 /** Product navigation only; the application retains ownership of saves and runs. */
@@ -106,9 +106,9 @@ export function openProductMenuScreen(root: HTMLElement, options: ProductMenuOpt
     section.replaceChildren(heading, intro, list);
     if (mode === 'home') {
       list.append(button('New game', () => render('new')), button('Continue', () => render('continue')));
-      const audio = button('Audio settings', options.onAudioSettings);
-      audio.dataset.testid = 'menu-audio-settings';
-      list.append(audio);
+      const settings = button('Settings', options.onSettings);
+      settings.dataset.testid = 'menu-audio-settings';
+      list.append(settings);
       const note = document.createElement('p');
       note.className = 'app-menu-note';
       note.textContent = 'Playable chapter preview · saves between activities. Party selection is not available yet.';

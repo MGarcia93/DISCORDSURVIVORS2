@@ -25,11 +25,13 @@ import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { resolveSprite, type ResolvedSprite } from './spriteRegistry.js';
 import { enemyFigureArt, ENEMY_FIGURE_VARIANTS } from '../enemies.js';
 import { facingToward } from './facing.js';
+import { BOARD_ZOOM_STEP, clampBoardZoom, createBoardZoomSettings, zoomedMapScale } from './boardZoom.js';
 import { portraitSource } from '../portraits.js';
 import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
 import './screen.css';
 import { planSurface, planWalls, resolveAtlasProp, spritePlacement, tileHash, validateAtlas } from './tileset.js';
 import { sceneryOpacity } from './sceneryOcclusion.js';
+import { clampMapPan, combatMapZoom, imageMapViewport, mapFocusPan, mapFocusTargetY } from './imageMapViewport.js';
 import type { AtlasFrame, BoardAppearance, TerrainCell } from './tileset.js';
 import { projectCell, cellDiamond, drawAtlasFrame, paintTerrainCell } from './boardPainter.js';
 import type { IsoCamera } from './boardPainter.js';
@@ -233,8 +235,13 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   if (options.restart) {
     restartEl.addEventListener('click', () => { if (!disposed) options.restart?.(); }, { signal: lifetime.signal });
   }
-  centerEl.addEventListener('click', () => { panX = 0; panY = 0; }, { signal: lifetime.signal });
+  centerEl.addEventListener('click', () => { centerView(); }, { signal: lifetime.signal });
   function applyAtlasViewport(): void {
+    if (imageMap) {
+      camera = imageProjectionCamera();
+      centerView();
+      return;
+    }
     const viewport = atlasViewport();
     camera = viewport.camera;
     panX = viewport.panX;
@@ -254,8 +261,13 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     hudHidden = !hudHidden;
     mapExitEl.hidden = !hudHidden;
     root.classList.toggle('hud-hidden', hudHidden);
-    camera = hudHidden ? fitCamera() : CAMERA_COVER;
-    panX = 0; panY = 0;
+    if (imageMap) {
+      camera = imageProjectionCamera();
+      centerView();
+    } else {
+      camera = hudHidden ? fitCamera() : CAMERA_COVER;
+      panX = 0; panY = 0;
+    }
     renderAll();
   }
   mapEl.addEventListener('click', toggleHud, { signal: lifetime.signal });
@@ -309,6 +321,18 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const pack = options.appearance?.pack;
   const imageMap = options.appearance?.imageMap;
   const imageMapImage = imageMap ? new Image() : null;
+  /** Reference-pixel bounds of the starting combatants, used to frame the zoomed camera. */
+  const imageFocus = (() => {
+    if (!imageMap) return null;
+    const board = options.initial.session.snapshot.board;
+    const points = board.units.map((unit) => imageCellPoint(unit.cell, tileAt(board, unit.cell)?.elevation ?? 0));
+    if (points.length === 0) {
+      const { width, height } = imageMap.reference;
+      return { minX: width / 2, maxX: width / 2, minY: height / 2, maxY: height / 2 };
+    }
+    const xs = points.map((point) => point.x), ys = points.map((point) => point.y);
+    return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+  })();
   const terrainImage = pack ? new Image() : null;
   const propsImage = pack ? new Image() : null;
   const architectureImage = pack?.architecture && pack.architectureImage &&
@@ -374,13 +398,41 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   function imageViewport(): { scale: number; offsetX: number; offsetY: number; width: number; height: number } {
     if (!imageMap) return { scale: 1, offsetX: 0, offsetY: 0, width: VIEW_W, height: VIEW_H };
     // On desktop keep the painted board clear of the fixed Party/Log panel so every
-    // starting combatant is visible; the Map overview reclaims the full width.
-    const rail = !hudHidden && window.innerWidth >= 1024 ? 274 : 0;
-    const availableWidth = Math.max(1, VIEW_W - rail);
-    const scale = Math.min(availableWidth / imageMap.reference.width, VIEW_H / imageMap.reference.height);
-    const width = imageMap.reference.width * scale;
-    const height = imageMap.reference.height * scale;
-    return { scale, offsetX: (availableWidth - width) / 2, offsetY: (VIEW_H - height) / 2, width, height };
+    // starting combatant is visible; the Map overview reclaims the full width and covers
+    // the canvas so no backdrop border shows around the painted scene.
+    return imageMapViewport(imageMap.reference, VIEW_W, VIEW_H, desktopRail(), hudHidden, imageZoom());
+  }
+  function desktopRail(): number {
+    return !hudHidden && window.innerWidth >= 1024 ? 274 : 0;
+  }
+  let zoomCacheKey = '';
+  let zoomCacheValue = 1;
+  function imageZoom(): number {
+    if (!imageMap || !imageFocus) return 1;
+    const rail = desktopRail();
+    const key = `${VIEW_W}x${VIEW_H}:${rail}:${hudHidden ? 'overview' : 'combat'}`;
+    if (key !== zoomCacheKey) {
+      zoomCacheKey = key;
+      zoomCacheValue = combatMapZoom(imageMap.reference, VIEW_W, VIEW_H, rail, hudHidden, imageFocus);
+    }
+    return zoomedMapScale(zoomCacheValue, boardZoom);
+  }
+  function centerView(): void {
+    if (!imageMap || !imageFocus) { panX = 0; panY = 0; return; }
+    const available = hudHidden ? VIEW_W : Math.max(1, VIEW_W - desktopRail());
+    const view = imageViewport();
+    const focus = { x: (imageFocus.minX + imageFocus.maxX) / 2, y: (imageFocus.minY + imageFocus.maxY) / 2 };
+    const desired = mapFocusPan(view, focus, available / 2, mapFocusTargetY(VIEW_H));
+    const clamped = clampMapPan(desired, view, available, VIEW_H);
+    panX = clamped.x;
+    panY = clamped.y;
+  }
+  function clampPan(): void {
+    if (!imageMap) return;
+    const available = hudHidden ? VIEW_W : Math.max(1, VIEW_W - desktopRail());
+    const clamped = clampMapPan({ x: panX, y: panY }, imageViewport(), available, VIEW_H);
+    panX = clamped.x;
+    panY = clamped.y;
   }
   function imageProjectionCamera(): number {
     return imageMap ? imageViewport().scale * imageMap.diamond.width / TILE_W : CAMERA_COVER;
@@ -498,6 +550,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let lastDrawOrder: readonly { label: string; depth: number }[] = [];
   let unlockTimer: number | null = null;
   let revealTimer: number | null = null;
+  /** Player zoom preference, shared with the Settings screen and the Ctrl+wheel control. */
+  const zoomSettings = createBoardZoomSettings(() => window.localStorage);
+  let boardZoom = zoomSettings.read();
   let panX = 0;
   let panY = 0;
   let camera = CAMERA_COVER;
@@ -513,7 +568,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     canvas.width = VIEW_W * dpr;
     canvas.height = VIEW_H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (pack) applyAtlasViewport();
+    if (pack || imageMap) applyAtlasViewport();
+    clampPan();
     if (hudHidden) camera = fitCamera();
   }
   resizeCanvas();
@@ -1900,13 +1956,30 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }
 
+  /**
+   * Painted maps carry a uniform painted margin. Extend its edge pixels so the scene fills the
+   * canvas instead of letterboxing into a dark band wherever the fitted map leaves a bar.
+   */
+  function fillMapEdges(image: HTMLImageElement, x: number, y: number, width: number, height: number): void {
+    const sw = image.naturalWidth, sh = image.naturalHeight;
+    if (sw < 1 || sh < 1) return;
+    if (y > 0) ctx.drawImage(image, 0, 0, sw, 1, 0, 0, VIEW_W, y);
+    const bottom = y + height;
+    if (bottom < VIEW_H) ctx.drawImage(image, 0, sh - 1, sw, 1, 0, bottom, VIEW_W, VIEW_H - bottom);
+    if (x > 0) ctx.drawImage(image, 0, 0, 1, sh, 0, y, x, height);
+    const right = x + width;
+    if (right < VIEW_W) ctx.drawImage(image, sw - 1, 0, 1, sh, right, y, VIEW_W - right, height);
+  }
+
   function drawBackdrop(): void {
     if (imageMap) {
       ctx.fillStyle = '#0b0712';
       ctx.fillRect(0, 0, VIEW_W, VIEW_H);
       if (imageMapReady && imageMapImage?.complete) {
         const view = imageViewport();
-        ctx.drawImage(imageMapImage, view.offsetX + panX, view.offsetY + panY, view.width, view.height);
+        const x = view.offsetX + panX, y = view.offsetY + panY;
+        fillMapEdges(imageMapImage, x, y, view.width, view.height);
+        ctx.drawImage(imageMapImage, x, y, view.width, view.height);
       }
       return;
     }
@@ -2038,6 +2111,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (event.key === 'ArrowRight') panX -= step;
       if (event.key === 'ArrowUp') panY += step;
       if (event.key === 'ArrowDown') panY -= step;
+      clampPan();
       return;
     }
     if (event.key === 'Escape' && hudHidden) {
@@ -2055,6 +2129,13 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     }
   }, { signal: lifetime.signal });
   canvas.style.cursor = 'grab';
+  // Ctrl+wheel zooms the painted board like the Map editor does; the result is the Settings value.
+  canvas.addEventListener('wheel', (event) => {
+    if (!imageMap || !event.ctrlKey) return;
+    event.preventDefault();
+    const direction = event.deltaY < 0 ? 1 : -1;
+    zoomSettings.write(clampBoardZoom(boardZoom + direction * BOARD_ZOOM_STEP));
+  }, { signal: lifetime.signal, passive: false });
   canvas.addEventListener('contextmenu', (event) => { event.preventDefault(); cancelMode(); }, { signal: lifetime.signal });
   let lastPointerType = 'mouse';
   let drag: { id: number; clientX: number; clientY: number; x: number; y: number; panX: number; panY: number; moved: boolean } | null = null;
@@ -2077,6 +2158,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (drag.moved) {
         panX = drag.panX + dx;
         panY = drag.panY + dy;
+        clampPan();
         if (touchAim) {
           touchAim = null;
           hover = null;
@@ -2160,6 +2242,15 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       dice: marks.filter((mark) => mark.kind === 'dice').map((mark) => mark.start),
       hits: hits.map((hit) => ({ unitId: hit.unitId, start: hit.start })),
     });
+  // The open battle follows the zoom preference as soon as Settings or the wheel changes it.
+  const stopZoom = zoomSettings.subscribe((zoom) => {
+    if (zoom === boardZoom) return;
+    boardZoom = zoom;
+    if (!imageMap) return;
+    camera = imageProjectionCamera();
+    centerView();
+    renderAll();
+  });
   appendEvents(view.events);
   finish(view);
   if (view.phase === 'blocked' && view.error) setMessage(view.error);
@@ -2182,6 +2273,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       disposed = true;
       lifetime.abort();
       canvasObserver.disconnect();
+      stopZoom();
       if (frame) cancelAnimationFrame(frame);
       if (unlockTimer !== null) clearTimeout(unlockTimer);
       if (revealTimer !== null) clearTimeout(revealTimer);

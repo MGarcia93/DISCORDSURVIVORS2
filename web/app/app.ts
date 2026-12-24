@@ -55,7 +55,8 @@ import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import { createGameAudio, gameAudioIds } from '../audio/gameAudio.js';
 import { audioCatalog } from '../audio/catalogData.js';
 import { catalogIds } from '../audio/catalog.js';
-import { openAudioSettingsScreen } from './audioSettingsScreen.js';
+import { openSettingsScreen } from './settingsScreen.js';
+import { createBoardZoomSettings } from '../tactical/boardZoom.js';
 import { musicForChapter } from './chapterMusic.js';
 
 import { openDeathScene } from '../../src/narrative/deathScene.js';
@@ -245,6 +246,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   const shell = createAppShell(root);
   const appLifetime = new AbortController();
   const audio = createGameAudio(() => window.localStorage);
+  const boardZoomSettings = createBoardZoomSettings(() => window.localStorage);
   // Interface sounds are global: menu, HUD and battle overlays all live under the document.
   document.addEventListener('click', (event) => {
     const target = event.target;
@@ -264,7 +266,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   let storySceneToken = 0;
   let prologueToken = 0;
   let pauseScreen: ReturnType<typeof openPauseMenu> | null = null;
-  let audioOverlay: ReturnType<typeof openAudioSettingsScreen> | null = null;
+  let settingsOverlay: ReturnType<typeof openSettingsScreen> | null = null;
 
   /** Overlays above the tactical battle belong to the frame, not the app screen behind it. */
   const overlayLayer = (): HTMLElement => root.closest<HTMLElement>('.game-frame') ?? root;
@@ -313,28 +315,36 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (timer !== null) clearTimeout(timer);
     timer = null;
   }
-  function closeAudioOverlay(): void {
-    audioOverlay?.dispose();
-    audioOverlay = null;
+  function closeSettingsOverlay(): void {
+    settingsOverlay?.dispose();
+    settingsOverlay = null;
   }
   function closePause(): void {
-    closeAudioOverlay();
+    closeSettingsOverlay();
     pauseScreen?.dispose();
     pauseScreen = null;
   }
-  function openAudioOverlay(): void {
-    if (audioOverlay || !run) return;
-    audioOverlay = openAudioSettingsScreen(overlayLayer(), {
+  function settingsOptions(onClose: () => void) {
+    return {
       levels: audio.levels,
-      onChange(levels) {
+      onChange(levels: typeof audio.levels) {
         const saved = audio.setLevels(levels);
         if (!saved.ok) shell.setMessage(saved.message);
       },
-      onClose() {
-        audioOverlay = null;
-        overlayLayer().querySelector<HTMLButtonElement>('[data-testid="pause-settings"]')?.focus();
+      boardZoom: boardZoomSettings.read(),
+      onBoardZoomChange(zoom: number) {
+        const saved = boardZoomSettings.write(zoom);
+        if (!saved.ok) shell.setMessage(saved.message);
       },
-    });
+      onClose,
+    };
+  }
+  function openSettingsOverlay(): void {
+    if (settingsOverlay || !run) return;
+    settingsOverlay = openSettingsScreen(overlayLayer(), settingsOptions(() => {
+      settingsOverlay = null;
+      overlayLayer().querySelector<HTMLButtonElement>('[data-testid="pause-settings"]')?.focus();
+    }));
   }
   function openPause(): void {
     if (disposed || !run || pauseScreen) return;
@@ -342,7 +352,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     // menu to the frame keeps it clickable over the battle and inside the game viewport.
     pauseScreen = openPauseMenu(overlayLayer(), {
       onResume: closePause,
-      onSettings: openAudioOverlay,
+      onSettings: openSettingsOverlay,
       onQuit() { closePause(); void showMenu(); },
     });
   }
@@ -396,19 +406,12 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     }
   }
 
-  function showAudioSettings(): void {
-    if (disposed || audioOverlay) return;
-    audioOverlay = openAudioSettingsScreen(overlayLayer(), {
-      levels: audio.levels,
-      onChange(levels) {
-        const saved = audio.setLevels(levels);
-        if (!saved.ok) shell.setMessage(saved.message);
-      },
-      onClose() {
-        audioOverlay = null;
-        root.querySelector<HTMLButtonElement>('[data-testid="menu-audio-settings"]')?.focus();
-      },
-    });
+  function showSettings(): void {
+    if (disposed || settingsOverlay) return;
+    settingsOverlay = openSettingsScreen(overlayLayer(), settingsOptions(() => {
+      settingsOverlay = null;
+      root.querySelector<HTMLButtonElement>('[data-testid="menu-audio-settings"]')?.focus();
+    }));
   }
 
   async function showMenu(): Promise<void> {
@@ -478,7 +481,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       ? openMenuScreen(shell.content, menuOptions)
       : openProductMenuScreen(shell.content, { ...menuOptions, slots: productSlots,
         onNewGame: () => { void startRun(storyCampaignDescriptor.id); },
-        onAudioSettings: showAudioSettings }), { bar: devFixturesVisible() });
+        onSettings: showSettings }), { bar: devFixturesVisible() });
   }
   function showParty(initialTab: PartyTab = 'summary', notice = ''): void {
     const active = run;

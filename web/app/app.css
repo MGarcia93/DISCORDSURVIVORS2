@@ -671,6 +671,7 @@
 }
 .app-audio-modal h2 { text-align: center; color: #ffe4b3; font-size: 1.4rem; }
 .app-audio-intro { text-align: center; color: var(--ds2-muted); font-size: .88rem; line-height: 1.4; }
+.app-settings-section { margin: 2px 0 -6px; color: #c4acc0; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
 .app-modal-close {
   padding: 10px 14px;
   border: 2px solid #835767;
@@ -743,7 +744,7 @@
 
 /* Audio settings: one ruler per bus inside the modal. */
 .app-audio-levels { display: grid; gap: 12px; margin: 4px 0 6px; }
-.app-audio-level { display: grid; grid-template-columns: 78px minmax(0, 1fr) 44px; align-items: center; gap: 12px; color: #f4e7d2; font-size: .85rem; }
+.app-audio-level { display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; align-items: center; gap: 12px; color: #f4e7d2; font-size: .85rem; }
 .app-audio-level span { text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; color: #c4acc0; }
 .app-audio-level output { font-variant-numeric: tabular-nums; text-align: right; font-size: .8rem; color: #ead8ed; }
 .app-audio-level input[type="range"] { width: 100%; accent-color: var(--gold); }
