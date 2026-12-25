@@ -944,7 +944,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.show({ dispose() { loading.remove(); } });
     try {
       const checks = storyChecks(active, docSceneId);
-      const optionEffects = (await active.fixture.loadOptionEffects?.(docSceneId, checks)) ?? {};
+      const optionEffects = (await active.fixture.loadOptionEffects?.(docSceneId, checks, storyContextOf(active))) ?? {};
       const opened = active.player.open(scene, storyContextOf(active));
       if (!opened.ok) throw new Error(opened.message);
       if (!isCurrent()) return;
@@ -995,7 +995,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
               else await continuation();
             };
             const load = active.fixture.loadChoiceOutcome;
-            if (load) void load(docSceneId, optionId, checks).then(complete).catch(() => void complete(undefined));
+            if (load) void load(docSceneId, optionId, checks, storyContextOf(active)).then(complete).catch(() => void complete(undefined));
             else void complete(undefined);
           }
           return { ok: true, view: next };
@@ -1044,8 +1044,8 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       if (scene.id !== id || scene.oneShot) {
         throw new Error('Authored stage scene must match its presentation binding');
       }
-      const sceneEffects = (await active.fixture.loadSceneEffects?.(id, checks)) ?? {};
-      const optionEffects = (await active.fixture.loadOptionEffects?.(id, checks)) ?? {};
+      const sceneEffects = (await active.fixture.loadSceneEffects?.(id, checks, storyContextOf(active))) ?? {};
+      const optionEffects = (await active.fixture.loadOptionEffects?.(id, checks, storyContextOf(active))) ?? {};
       dialogueSession?.dispose();
       const opened = active.player.open(scene, storyContextOf(active));
       if (!opened.ok) throw new Error(opened.message);
@@ -1102,7 +1102,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
               else await after();
             };
             const load = active.fixture.loadChoiceOutcome;
-            if (load) void load(id, optionId, checks).then(complete).catch(() => void complete(undefined));
+            if (load) void load(id, optionId, checks, storyContextOf(active)).then(complete).catch(() => void complete(undefined));
             else void complete(undefined);
           }
           return { ok: true, view: next };
@@ -1137,7 +1137,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     // Authored before-scene effects ride into the same battle result instead of leaking later.
     const sceneFlags = active.pendingFlags;
     active.pendingFlags = {};
-    active.storyResultFlags.current = { ...sceneFlags, ...((await active.fixture.loadActivityEffects?.(stepId)) ?? {}) };
+    active.storyResultFlags.current = { ...sceneFlags, ...((await active.fixture.loadActivityEffects?.(stepId, undefined, storyContextOf(active))) ?? {}) };
     const triggers = (await active.fixture.loadBattleTriggers?.(stepId)) ?? [];
     if (triggers.length > 0) {
       active.storyBarks.current = createStoryBarks({

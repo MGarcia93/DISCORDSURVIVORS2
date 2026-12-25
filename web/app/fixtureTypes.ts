@@ -31,13 +31,15 @@ export interface AppFixture {
   readonly sceneIds?: readonly string[];
   readonly loadScene?: (id: string, checks?: StoryCheckContext) => Promise<NarrativeScene>;
   /** Story-owned effect readers; the scene contract stays presentation-only. */
-  readonly loadSceneEffects?: (sceneId: string, checks?: StoryCheckContext) => Promise<Readonly<Record<string, StoryScalar>>>;
-  readonly loadActivityEffects?: (stepId: string, checks?: StoryCheckContext) => Promise<Readonly<Record<string, StoryScalar>>>;
-  readonly loadBattleTriggers?: (stepId: string) => Promise<readonly StoryBattleTrigger[]>;
-  readonly loadOptionEffects?: (sceneId: string, checks?: StoryCheckContext) =>
+  loadSceneEffects?: (sceneId: string, checks?: StoryCheckContext, context?: StoryContext) =>
+    Promise<Readonly<Record<string, StoryScalar>>>;
+  loadActivityEffects?: (stepId: string, checks?: StoryCheckContext, context?: StoryContext) =>
+    Promise<Readonly<Record<string, StoryScalar>>>;
+  loadBattleTriggers?: (stepId: string) => Promise<readonly StoryBattleTrigger[]>;
+  loadOptionEffects?: (sceneId: string, checks?: StoryCheckContext, context?: StoryContext) =>
     Promise<Readonly<Record<string, Readonly<Record<string, StoryScalar>>>>>;
   /** Follow-up scene for a chosen option, built from its authored blocks/sequence. */
-  readonly loadChoiceOutcome?: (sceneId: string, optionId: string, checks?: StoryCheckContext) =>
+  loadChoiceOutcome?: (sceneId: string, optionId: string, checks?: StoryCheckContext, context?: StoryContext) =>
     Promise<{ readonly scene: NarrativeScene; readonly effects: Readonly<Record<string, StoryScalar>>;
       readonly startsActivity: boolean } | undefined>;
   /** Authored choice catalog: choice id to its offered option ids, for save validation. */

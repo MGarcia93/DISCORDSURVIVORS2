@@ -5,7 +5,7 @@
  */
 import type { CampaignDefinition, CampaignReferences, StepDefinition } from '../campaign/campaignDefinition.js';
 import type { Condition, Cue, StoryDocument } from '../story/storyDocument.js';
-import type { StoryEvent, StoryPredicate, StoryScalar } from '../story/storyTypes.js';
+import type { StoryEvent, StoryContext, StoryPredicate, StoryScalar } from '../story/storyTypes.js';
 import { createRandomState } from '../combat/random.js';
 import { resolveSkillCheck } from '../combat/skillCheck.js';
 import type { NarrativeChoiceOption, NarrativePredicate, NarrativeScene, NarrativeSpeaker, NarrativeStep } from '../narrative/narrativeScene.js';
@@ -225,6 +225,22 @@ export function storyInventoryFlag(itemId: string): string {
   return `inventory.party.items.${itemId}`;
 }
 
+const EMPTY_STORY_CONTEXT: StoryContext = {
+  flags: {}, actors: {}, members: {}, inventory: {}, history: [], results: {}, consumed: [],
+};
+
+/** Branch predicates run against the live story context plus flags collected so far. */
+function branchMatches(condition: Condition | undefined, context: StoryContext | undefined,
+  flags: Record<string, StoryScalar>, event: StoryEvent): boolean {
+  if (typeof condition !== 'function') return false;
+  const merged: StoryContext = { ...(context ?? EMPTY_STORY_CONTEXT), flags: { ...(context?.flags ?? {}), ...flags } };
+  try {
+    return condition(merged, event) === true;
+  } catch {
+    return false;
+  }
+}
+
 function collectSetFlag(cue: Cue | undefined, into: Record<string, StoryScalar>): void {
   if (!cue || cue.type !== 'effect' || cue.command !== 'setFlag') return;
   const key = cue.parameters.key;
@@ -250,37 +266,48 @@ function collectGrantReward(cue: Cue, into: Record<string, StoryScalar>, options
 }
 
 function collectCueEffects(document: StoryDocument, cueId: string, checks: StoryCheckContext | undefined,
-  flags: Record<string, StoryScalar>, options: StoryEffectOptions = {}): void {
+  flags: Record<string, StoryScalar>, options: StoryEffectOptions = {},
+  context?: StoryContext, event: StoryEvent = { type: 'story.advanced', documentId: '', blockId: '' }): void {
   const cue = document.cues.find((entry) => entry.id === cueId);
   if (!cue) return;
   if (cue.type === 'effect') { collectSetFlag(cue, flags); collectGrantReward(cue, flags, options); return; }
   if (cue.type === 'check') {
     const outcome = cue.outcomes[checkOutcomeIndex(cue, checks)] ?? cue.outcomes[0];
-    for (const nestedId of outcome?.sequence ?? []) collectCueEffects(document, nestedId, checks, flags, options);
+    for (const nestedId of outcome?.sequence ?? []) collectCueEffects(document, nestedId, checks, flags, options, context, event);
+    return;
+  }
+  if (cue.type === 'branch') {
+    if (typeof cue.condition !== 'function') return;
+    const sequence = branchMatches(cue.condition, context, flags, event) ? cue.thenSequence : cue.elseSequence;
+    for (const nestedId of sequence ?? []) collectCueEffects(document, nestedId, checks, flags, options, context, event);
   }
 }
 function optionEffectFlags(document: StoryDocument, optionId: string,
-  checks?: StoryCheckContext, options: StoryEffectOptions = {}): Record<string, StoryScalar> {
+  checks?: StoryCheckContext, options: StoryEffectOptions = {}, context?: StoryContext,
+  event: StoryEvent = { type: 'story.advanced', documentId: '', blockId: '' }): Record<string, StoryScalar> {
   const flags: Record<string, StoryScalar> = {};
   const choices = document.cues.filter((cue): cue is Extract<Cue, { type: 'choice' }> => cue.type === 'choice');
   const option = choices.flatMap((cue) => cue.options).find((entry) => entry.id === optionId);
-  for (const cueId of option?.sequence ?? []) collectCueEffects(document, cueId, checks, flags, options);
+  for (const cueId of option?.sequence ?? []) collectCueEffects(document, cueId, checks, flags, options, context, event);
   return flags;
 }
 
-/** Unconditional scene effects plus the option's sequence effects; branch-scoped effects stay explicit. */
+/** Unconditional scene effects plus the option's sequence effects; branch-scoped effects follow their predicate. */
 function sceneEffectFlags(document: StoryDocument, suffix: string, rest: boolean,
-  checks?: StoryCheckContext, options: StoryEffectOptions = {}, part = 1): Record<string, StoryScalar> {
+  checks?: StoryCheckContext, options: StoryEffectOptions = {}, part = 1,
+  context?: StoryContext): Record<string, StoryScalar> {
   const flags: Record<string, StoryScalar> = {};
   const activityCue = selectedActivity(document, rest, part);
   if (suffix !== 'after' && !rest) {
     for (const cueId of entryCuesForActivity(document, part, activityCue)) {
       if (activityCue && cueId === activityCue.id) continue;
-      collectCueEffects(document, cueId, checks, flags, options);
+      collectCueEffects(document, cueId, checks, flags, options, context);
     }
   }
   if (suffix !== 'before' && activityCue) {
-    for (const cueId of activityCue.outcomes?.[0]?.sequence ?? []) collectCueEffects(document, cueId, checks, flags, options);
+    for (const cueId of activityCue.outcomes?.[0]?.sequence ?? []) {
+      collectCueEffects(document, cueId, checks, flags, options, context);
+    }
   }
   return flags;
 }
@@ -326,32 +353,35 @@ export function createStoryTriggerLoader(catalog: StoryCatalogLoader, options: S
 /** Story-owned effect readers; the scene contract stays presentation-only. */
 export function createStoryEffectLoader(catalog: StoryCatalogLoader, options: StoryEffectOptions = {}) {
   return {
-    async scene(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, StoryScalar>> {
+    async scene(sceneId: string, checks?: StoryCheckContext, context?: StoryContext): Promise<Record<string, StoryScalar>> {
       const parts = splitSceneOwner(sceneId);
       if (parts.rest && parts.owner.split('.').length === 2) return {};
-      return sceneEffectFlags(await catalog.load(parts.owner), parts.suffix, parts.rest, checks, options, parts.part);
+      return sceneEffectFlags(await catalog.load(parts.owner), parts.suffix, parts.rest, checks, options, parts.part, context);
     },
-    async activity(stepId: string, checks?: StoryCheckContext): Promise<Record<string, StoryScalar>> {
+    async activity(stepId: string, checks?: StoryCheckContext, context?: StoryContext): Promise<Record<string, StoryScalar>> {
       const target = baseDocumentId(stepId);
       if (target.rest && target.owner.split('.').length === 2) return {};
       const document = await catalog.load(target.owner);
       const activity = selectedActivity(document, target.rest, target.part);
       const flags: Record<string, StoryScalar> = {};
-      for (const cueId of activity?.outcomes?.[0]?.sequence ?? []) collectCueEffects(document, cueId, checks, flags, options);
+      const event: StoryEvent = { type: 'encounter.completed', encounterId: '', outcome: 'victory' };
+      for (const cueId of activity?.outcomes?.[0]?.sequence ?? []) {
+        collectCueEffects(document, cueId, checks, flags, options, context, event);
+      }
       return flags;
     },
-    async options(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, Record<string, StoryScalar>>> {
+    async options(sceneId: string, checks?: StoryCheckContext, context?: StoryContext): Promise<Record<string, Record<string, StoryScalar>>> {
       const document = await catalog.load(splitSceneOwner(sceneId).owner);
       const choices = document.cues.filter((cue): cue is Extract<Cue, { type: 'choice' }> => cue.type === 'choice');
       return Object.fromEntries(choices.flatMap((choice) => choice.options.map((option) =>
-        [option.id, optionEffectFlags(document, option.id, checks, options)] as const)));
+        [option.id, optionEffectFlags(document, option.id, checks, options, context)] as const)));
     },
   };
 }
 
 /** Follow-up presentation for a chosen option plus its authored effect payload. */
 export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader, options: StoryEffectOptions = {}) {
-  return async function loadOutcome(sceneId: string, optionId: string, checks?: StoryCheckContext):
+  return async function loadOutcome(sceneId: string, optionId: string, checks?: StoryCheckContext, context?: StoryContext):
   Promise<{ readonly scene: NarrativeScene; readonly effects: Record<string, StoryScalar>;
     readonly startsActivity: boolean } | undefined> {
     const document = await catalog.load(splitSceneOwner(sceneId).owner);
@@ -374,7 +404,7 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader, options: 
       }
     };
     collect(option.sequence);
-    const effects = optionEffectFlags(document, optionId, checks, options);
+    const effects = optionEffectFlags(document, optionId, checks, options, context);
     const startsActivity = (cueIds: readonly string[] | undefined): boolean => (cueIds ?? []).some((cueId) => {
       const cue = document.cues.find((entry) => entry.id === cueId);
       if (!cue) return false;
