@@ -3253,8 +3253,8 @@ const document = {
         ],
         "activityType": "combat",
         "binding": {
-          "status": "pending",
-          "issueId": "c3.s3a.step2.issue.encounter-binding"
+          "status": "specified",
+          "key": "c3-s3a-spiders"
         },
         "outcomes": [
           {

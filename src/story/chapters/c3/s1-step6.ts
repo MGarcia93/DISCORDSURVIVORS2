@@ -3945,8 +3945,8 @@ const document = {
         ],
         "activityType": "combat",
         "binding": {
-          "status": "pending",
-          "issueId": "c3.s1.step6.issue.encounter-binding"
+          "status": "specified",
+          "key": "c3-s1-explorers"
         },
         "outcomes": [
           {

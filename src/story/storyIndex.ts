@@ -17,7 +17,7 @@ export interface StoryIndexEntry {
   readonly nextId: string | null;
   readonly choices: Readonly<Record<string, readonly string[]>>;
 }
-export const storyIndexRevision = 'a3e7fea0e6282f3a';
+export const storyIndexRevision = '5bd0c5c2ea6a5441';
 export const storyIndex: readonly StoryIndexEntry[] = [
   {
     "id": "c1.s1.step1",
@@ -935,10 +935,10 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "kind": "step",
     "source": "context/histories/chapter-03-the-spiders-web/stage_01/Step_06_Sendero_de_las_ruinas.md",
     "title": "STEP 6 — EL SENDERO DE LAS RUINAS",
-    "activityType": "exploration",
+    "activityType": "combat",
     "binding": {
-      "status": "pending",
-      "issueId": "c3.s1.step6.issue.exploration-binding"
+      "status": "specified",
+      "key": "c3-s1-explorers"
     },
     "nextId": null,
     "choices": {
@@ -989,12 +989,12 @@ export const storyIndex: readonly StoryIndexEntry[] = [
     "kind": "step",
     "source": "context/histories/chapter-03-the-spiders-web/stage_02/Discord_Survivors_2_C3_Stage_2_El_Castillo_Cragmaw_ACTUALIZADO/01_Las_puertas_del_castillo.md",
     "title": "DISCORD SURVIVORS 2 — LA CAMPAÑA PERDIDA",
-    "activityType": "exploration",
+    "activityType": "combat",
     "binding": {
-      "status": "pending",
-      "issueId": "c3.s2.step1.issue.exploration-binding"
+      "status": "specified",
+      "key": "c3-s2-entry"
     },
-    "nextId": null,
+    "nextId": "c3.s2.step2",
     "choices": {
       "c3.s2.step1.choice.entry": [
         "c3.s2.step1.option.messengers",
@@ -1202,6 +1202,21 @@ export const storyIndex: readonly StoryIndexEntry[] = [
         "c3.s3a.step2.option.skip"
       ]
     }
+  },
+  {
+    "id": "c3.s3a.step2.part2",
+    "chapterId": "c3",
+    "stageId": "c3.s3a",
+    "kind": "step",
+    "source": "context/histories/chapter-03-the-spiders-web/stage_03A/02_step_2_las_ruinas_infestadas.md",
+    "title": "CAPÍTULO 3 — LA TELARAÑA DE LA ARAÑA NEGRA",
+    "activityType": "combat",
+    "binding": {
+      "status": "specified",
+      "key": "c3-s3a-spiders"
+    },
+    "nextId": "c3.s3a.step3",
+    "choices": {}
   },
   {
     "id": "c3.s3a.step3",

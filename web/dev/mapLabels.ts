@@ -54,7 +54,18 @@ export const storyMapLabels: readonly (readonly [number, string, string])[] = [
   [50, 'c4-s3-nezznar', 'Nezznar en el último sector'],
 ];
 
+/** Extra encounters that share a numbered map keep the same story number. */
+export const sharedEncounterAliases: Readonly<Record<string, string>> = {
+  'c3-s1-explorers': 'c3-s1-road',
+  'c3-s2-entry': 'c3-s2-gate',
+  'c3-s3a-spiders': 'c3-s3a-ruins',
+};
+
 const labels = new Map(storyMapLabels.map(([number, id, title]) => [id, { number, title }]));
+for (const [id, base] of Object.entries(sharedEncounterAliases)) {
+  const source = storyMapLabels.find(([, key]) => key === base);
+  if (source) labels.set(id, { number: source[0], title: source[2] });
+}
 const padded = (number: number): string => String(number).padStart(2, '0');
 
 export function encounterLabel(id: string): string {
@@ -75,7 +86,8 @@ export function mapPresentation(mapId: string, encounters: readonly { readonly i
   }).sort((a, b) => a.number - b.number);
   const first = entries[0];
   if (!first) return { label: mapId, order: Infinity };
-  const numbers = entries.map(entry => padded(entry.number)).join(' / ');
+  const numbers = [...new Set(entries.map(entry => entry.number))].sort((a, b) => a - b)
+    .map(entry => padded(entry)).join(' / ');
   const title = mapId === 'c2.village-street' ? 'Phandalin' : first.title;
   return { label: `${numbers} — ${title}${entries.length > 1 ? ' (compartido)' : ''}`, order: first.number };
 }

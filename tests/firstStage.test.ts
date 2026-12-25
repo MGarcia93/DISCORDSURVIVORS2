@@ -26,7 +26,7 @@ test('adapts authored lines exactly, in source order, without inventing choices 
     }
     expect(scene.id).toBe(id);
     expect(validateNarrativeScene(scene).ok, id).toBe(true);
-    const document = (await loaders[id.replace(/(?:\.rest)?\.(event|before|after)$/, '')]!()).default;
+    const document = (await loaders[id.replace(/(?:\.rest|\.part\d+)?\.(event|before|after)$/, '')]!()).default;
     let last = -1;
     for (const step of scene.steps) {
       if (step.kind === 'choice') {

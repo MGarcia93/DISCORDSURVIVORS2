@@ -7,6 +7,7 @@ import { buildStoryCampaign, STORY_CAMPAIGN_ID } from '../../src/story/campaignG
 import { storyIndex } from '../../src/story/storyIndex.js';
 import { createStoryCatalog } from '../../src/story/storyCatalog.js';
 import { createChoiceOutcomeLoader, createStageSceneLoader, createStoryEffectLoader, createStoryTriggerLoader } from '../../src/integration/storyCampaign.js';
+import { CONSUMABLES } from '../consumables.js';
 import { loadFirstDeathScene } from '../../src/integration/firstDeathScene.js';
 import { loaders as c1 } from '../../src/story/chapters/c1/catalog.js';
 import { loaders as c2 } from '../../src/story/chapters/c2/catalog.js';
@@ -23,8 +24,11 @@ const storyCatalog = createStoryCatalog({ ...c1, ...c2, ...c3, ...c4, ...global 
 const graph = buildStoryCampaign();
 const stageSceneIds = [...graph.references.scenes];
 const choices = Object.fromEntries(storyIndex.flatMap((entry) => Object.entries(entry.choices ?? {})));
-const effectLoader = createStoryEffectLoader(storyCatalog);
-const triggerLoader = createStoryTriggerLoader(storyCatalog);
+const consumableRewards = Object.fromEntries(CONSUMABLES.flatMap((entry) =>
+  entry.rewardKey ? [[entry.rewardKey, entry.id] as const] : []));
+const effectOptions = { consumableRewards };
+const effectLoader = createStoryEffectLoader(storyCatalog, effectOptions);
+const triggerLoader = createStoryTriggerLoader(storyCatalog, effectOptions);
 
 function firstEncounterId(): string {
   for (const chapter of graph.definition.chapters) for (const stage of chapter.stages) for (const step of stage.steps) {
@@ -59,7 +63,7 @@ export const storyCampaignFixture: AppFixture = {
   loadActivityEffects: effectLoader.activity,
   loadBattleTriggers: triggerLoader,
   loadOptionEffects: effectLoader.options,
-  loadChoiceOutcome: createChoiceOutcomeLoader(storyCatalog),
+  loadChoiceOutcome: createChoiceOutcomeLoader(storyCatalog, effectOptions),
   choices,
   context: { flags: {}, actors: {}, members: {}, inventory: {}, history: [], results: {}, consumed: [] },
   rests: graph.references.rests,

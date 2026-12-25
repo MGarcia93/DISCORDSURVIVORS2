@@ -17,7 +17,7 @@ const c3Encounters = [
   'c3-s1-road', 'c3-s1-camp', 'c3-s1-negotiated', 'c3-s1-alert', 'c3-s2-gate', 'c3-s2-patrol',
   'c3-s2-hall', 'c3-s2-grol', 'c3-s2-gundren', 'c3-s2-no-alarm', 'c3-s3a-village', 'c3-s3a-ruins',
   'c3-s3a-cultists', 'c3-s3a-venomfang', 'c3-s3b-raiders', 'c3-s3b-camp', 'c3-s3b-brughor-gog',
-  'c3-s4-mercenaries',
+  'c3-s4-mercenaries', 'c3-s1-explorers', 'c3-s2-entry', 'c3-s3a-spiders',
 ] as const;
 const c4Encounters = [
   'c4-s1-galleries', 'c4-s1-entrance', 'c4-s1-guardians', 'c4-s2-south', 'c4-s2-north',

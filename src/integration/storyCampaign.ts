@@ -11,22 +11,72 @@ import { resolveSkillCheck } from '../combat/skillCheck.js';
 import type { NarrativeChoiceOption, NarrativePredicate, NarrativeScene, NarrativeSpeaker, NarrativeStep } from '../narrative/narrativeScene.js';
 
 export type StoryActivityType = 'combat' | 'boss' | 'rest' | 'shop' | 'exploration';
+type ActivityCue = Extract<Cue, { type: 'activity' }>;
 
-function activity(doc: StoryDocument): Extract<Cue, { type: 'activity' }> | undefined {
-  return doc.cues.find((cue): cue is Extract<Cue, { type: 'activity' }> => cue.type === 'activity');
+/** Non-exploration activity cues keep authored order; exploration cues are narrative markers only. */
+function mainActivities(doc: StoryDocument): ActivityCue[] {
+  const activities = doc.cues.filter((cue): cue is ActivityCue => cue.type === 'activity');
+  const main = activities.filter((cue) => cue.activityType !== 'exploration');
+  return main.length > 0 ? main : activities;
 }
-/** Stage-ending rests embedded in a step document are derived as `<documentId>.rest` steps/scenes. */
-function splitSceneOwner(id: string): { readonly owner: string; readonly suffix: string; readonly rest: boolean } {
-  const suffix = id.slice(id.lastIndexOf('.') + 1);
-  const base = id.slice(0, id.lastIndexOf('.'));
-  return base.endsWith('.rest')
-    ? { owner: base.slice(0, -'.rest'.length), suffix, rest: true }
-    : { owner: base, suffix, rest: false };
+function activity(doc: StoryDocument): ActivityCue | undefined {
+  return mainActivities(doc)[0];
 }
-function selectedActivity(doc: StoryDocument, rest: boolean): Extract<Cue, { type: 'activity' }> | undefined {
+/** Sequential activities embedded in `entry` become continuation steps (`<doc>.part2`, ...). */
+function embeddedParts(doc: StoryDocument): readonly { readonly id: string; readonly activity: ActivityCue; readonly part: number }[] {
+  const primary = activity(doc);
+  if (doc.kind !== 'step' || !primary) return [];
+  const parts: { id: string; activity: ActivityCue; part: number }[] = [];
+  let index = 2;
+  for (const cueId of doc.entry ?? []) {
+    const cue = doc.cues.find((entry) => entry.id === cueId);
+    if (!cue || cue.type !== 'activity' || cue === primary) continue;
+    if (cue.activityType === 'exploration' || cue.activityType === 'rest') continue;
+    parts.push({ id: `${doc.id}.part${index}`, activity: cue, part: index });
+    index += 1;
+  }
+  return parts;
+}
+interface SceneOwner { readonly owner: string; readonly suffix: string; readonly rest: boolean; readonly part: number }
+function splitSceneOwner(id: string): SceneOwner {
+  const segments = id.split('.');
+  const suffix = segments.pop() ?? '';
+  let rest = false;
+  let part = 1;
+  if (segments.at(-1) === 'rest') { segments.pop(); rest = true; }
+  const match = segments.at(-1) ? /^part(\d+)$/.exec(segments.at(-1)!) : null;
+  if (match) { segments.pop(); part = Number(match[1]); }
+  return { owner: segments.join('.'), suffix, rest, part };
+}
+function baseDocumentId(stepId: string): { readonly owner: string; readonly rest: boolean; readonly part: number } {
+  const segments = stepId.split('.');
+  let rest = false;
+  let part = 1;
+  if (segments.at(-1) === 'rest') { segments.pop(); rest = true; }
+  const match = segments.at(-1) ? /^part(\d+)$/.exec(segments.at(-1)!) : null;
+  if (match) { segments.pop(); part = Number(match[1]); }
+  return { owner: segments.join('.'), rest, part };
+}
+function selectedActivity(doc: StoryDocument, rest: boolean, part = 1): ActivityCue | undefined {
   return rest
-    ? doc.cues.find((cue): cue is Extract<Cue, { type: 'activity' }> => cue.type === 'activity' && cue.activityType === 'rest')
-    : activity(doc);
+    ? doc.cues.find((cue): cue is ActivityCue => cue.type === 'activity' && cue.activityType === 'rest')
+    : mainActivities(doc)[part - 1];
+}
+/** Entry cues rendered/collected around one sequential activity: before it, after the previous one. */
+function entryCuesForActivity(document: StoryDocument, part: number, target: ActivityCue | undefined): readonly string[] {
+  const entry = document.entry ?? [];
+  if (!target) return entry;
+  const index = entry.indexOf(target.id);
+  if (index < 0) return entry;
+  // Only documents with sequential entry activities bound the before-scene window.
+  if (embeddedParts(document).length === 0) return entry;
+  let start = 0;
+  if (part > 1) {
+    const previous = selectedActivity(document, false, part - 1);
+    const previousIndex = previous ? entry.indexOf(previous.id) : -1;
+    start = previousIndex >= 0 ? previousIndex + 1 : 0;
+  }
+  return entry.slice(start, index);
 }
 
 /**
@@ -37,20 +87,23 @@ function selectedActivity(doc: StoryDocument, rest: boolean): Extract<Cue, { typ
 export function deriveStageSteps(
   documents: readonly StoryDocument[], options: { readonly nextStageStepId?: string | null } = {},
 ): readonly StepDefinition[] {
-  const steps = documents.filter((doc) => doc.kind === 'step');
-  return steps.map((doc, index) => {
-    const next = steps[index + 1]?.id ?? options.nextStageStepId ?? null;
-    const routes: StepDefinition['routes'] = [{ id: `${doc.id}.next`,
+  const expanded: { readonly doc: StoryDocument; readonly id: string; readonly activity: ActivityCue | undefined }[] = [];
+  for (const doc of documents.filter((entry) => entry.kind === 'step')) {
+    expanded.push({ doc, id: doc.id, activity: activity(doc) });
+    for (const part of embeddedParts(doc)) expanded.push({ doc, id: part.id, activity: part.activity });
+  }
+  return expanded.map((entry, index) => {
+    const next = expanded[index + 1]?.id ?? options.nextStageStepId ?? null;
+    const routes: StepDefinition['routes'] = [{ id: `${entry.id}.next`,
       target: next ? { kind: 'step' as const, id: next } : { kind: 'end' as const } }];
-    const completed = activity(doc);
-    const type = completed?.activityType;
+    const type = entry.activity?.activityType;
     const presentation = type === undefined || type === 'exploration'
-      ? {} : { beforeSceneId: `${doc.id}.before`, afterSceneId: `${doc.id}.after` };
+      ? {} : { beforeSceneId: `${entry.id}.before`, afterSceneId: `${entry.id}.after` };
     // A specified authored binding names the content entry; a pending one falls back to the step id.
-    const key = completed?.binding.status === 'specified' ? completed.binding.key : doc.id;
-    if (type === 'combat' || type === 'boss') return { id: doc.id, type, encounterId: key, ...presentation, routes };
-    if (type === 'rest') return { id: doc.id, type: 'rest', restId: key, ...presentation, routes };
-    return { id: doc.id, type: 'event', eventId: `${doc.id}.event`, routes };
+    const key = entry.activity?.binding.status === 'specified' ? entry.activity.binding.key : entry.id;
+    if (type === 'combat' || type === 'boss') return { id: entry.id, type, encounterId: key, ...presentation, routes };
+    if (type === 'rest') return { id: entry.id, type: 'rest', restId: key, ...presentation, routes };
+    return { id: entry.id, type: 'event', eventId: `${entry.id}.event`, routes };
   });
 }
 
@@ -88,9 +141,10 @@ export function deriveStageDefinition(input: StageDefinitionInput): {
 /** Scene ids an authored step document renders: an event scene, or before/after activity scenes. */
 export function deriveStageSceneIds(documents: readonly StoryDocument[]): readonly string[] {
   return documents.filter((doc) => doc.kind === 'step').flatMap((doc) => {
-    const type = activity(doc)?.activityType;
-    return type === undefined || type === 'exploration'
-      ? [`${doc.id}.event`] : [`${doc.id}.before`, `${doc.id}.after`];
+    const entries = [{ id: doc.id, type: activity(doc)?.activityType },
+      ...embeddedParts(doc).map((part) => ({ id: part.id, type: part.activity.activityType }))];
+    return entries.flatMap((entry) => entry.type === undefined || entry.type === 'exploration'
+      ? [`${entry.id}.event`] : [`${entry.id}.before`, `${entry.id}.after`]);
   });
 }
 
@@ -161,6 +215,16 @@ function checkOutcomeIndex(cue: Extract<Cue, { type: 'check' }>, context?: Story
   return resolved.ok && resolved.value.success ? 0 : 1;
 }
 
+export interface StoryEffectOptions {
+  /** Maps a `grantReward` parameter key (for example `potionOfVitality`) to a shared consumable id. */
+  readonly consumableRewards?: Readonly<Record<string, string>>;
+}
+
+/** Story inventory facts live in persisted campaign flags under one generic namespace. */
+export function storyInventoryFlag(itemId: string): string {
+  return `inventory.party.items.${itemId}`;
+}
+
 function collectSetFlag(cue: Cue | undefined, into: Record<string, StoryScalar>): void {
   if (!cue || cue.type !== 'effect' || cue.command !== 'setFlag') return;
   const key = cue.parameters.key;
@@ -171,38 +235,52 @@ function collectSetFlag(cue: Cue | undefined, into: Record<string, StoryScalar>)
   into[key] = value;
 }
 
+function collectGrantReward(cue: Cue, into: Record<string, StoryScalar>, options: StoryEffectOptions): void {
+  if (cue.type !== 'effect' || cue.command !== 'grantReward') return;
+  const itemId = cue.parameters.itemId;
+  const quantity = cue.parameters.quantity;
+  const amount = typeof quantity === 'number' && Number.isSafeInteger(quantity) && quantity > 0 ? quantity : 1;
+  if (typeof itemId === 'string' && itemId.trim()) into[storyInventoryFlag(itemId)] = amount;
+  const rewards = options.consumableRewards ?? {};
+  for (const [key, value] of Object.entries(cue.parameters)) {
+    const consumableId = rewards[key];
+    if (!consumableId || typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0) continue;
+    into[storyInventoryFlag(consumableId)] = value;
+  }
+}
+
 function collectCueEffects(document: StoryDocument, cueId: string, checks: StoryCheckContext | undefined,
-  flags: Record<string, StoryScalar>): void {
+  flags: Record<string, StoryScalar>, options: StoryEffectOptions = {}): void {
   const cue = document.cues.find((entry) => entry.id === cueId);
   if (!cue) return;
-  if (cue.type === 'effect') { collectSetFlag(cue, flags); return; }
+  if (cue.type === 'effect') { collectSetFlag(cue, flags); collectGrantReward(cue, flags, options); return; }
   if (cue.type === 'check') {
     const outcome = cue.outcomes[checkOutcomeIndex(cue, checks)] ?? cue.outcomes[0];
-    for (const nestedId of outcome?.sequence ?? []) collectCueEffects(document, nestedId, checks, flags);
+    for (const nestedId of outcome?.sequence ?? []) collectCueEffects(document, nestedId, checks, flags, options);
   }
 }
 function optionEffectFlags(document: StoryDocument, optionId: string,
-  checks?: StoryCheckContext): Record<string, StoryScalar> {
+  checks?: StoryCheckContext, options: StoryEffectOptions = {}): Record<string, StoryScalar> {
   const flags: Record<string, StoryScalar> = {};
   const choices = document.cues.filter((cue): cue is Extract<Cue, { type: 'choice' }> => cue.type === 'choice');
   const option = choices.flatMap((cue) => cue.options).find((entry) => entry.id === optionId);
-  for (const cueId of option?.sequence ?? []) collectCueEffects(document, cueId, checks, flags);
+  for (const cueId of option?.sequence ?? []) collectCueEffects(document, cueId, checks, flags, options);
   return flags;
 }
 
 /** Unconditional scene effects plus the option's sequence effects; branch-scoped effects stay explicit. */
 function sceneEffectFlags(document: StoryDocument, suffix: string, rest: boolean,
-  checks?: StoryCheckContext): Record<string, StoryScalar> {
+  checks?: StoryCheckContext, options: StoryEffectOptions = {}, part = 1): Record<string, StoryScalar> {
   const flags: Record<string, StoryScalar> = {};
-  const activityCue = selectedActivity(document, rest);
+  const activityCue = selectedActivity(document, rest, part);
   if (suffix !== 'after' && !rest) {
-    for (const cueId of document.entry ?? []) {
+    for (const cueId of entryCuesForActivity(document, part, activityCue)) {
       if (activityCue && cueId === activityCue.id) continue;
-      collectCueEffects(document, cueId, checks, flags);
+      collectCueEffects(document, cueId, checks, flags, options);
     }
   }
   if (suffix !== 'before' && activityCue) {
-    for (const cueId of activityCue.outcomes?.[0]?.sequence ?? []) collectCueEffects(document, cueId, checks, flags);
+    for (const cueId of activityCue.outcomes?.[0]?.sequence ?? []) collectCueEffects(document, cueId, checks, flags, options);
   }
   return flags;
 }
@@ -222,9 +300,9 @@ export interface StoryBattleTrigger {
   readonly effects: Readonly<Record<string, StoryScalar>>;
 }
 /** Story-owned bark listener input: authored trigger lines and their live predicates. */
-export function createStoryTriggerLoader(catalog: StoryCatalogLoader) {
+export function createStoryTriggerLoader(catalog: StoryCatalogLoader, options: StoryEffectOptions = {}) {
   return async function loadTriggers(stepId: string): Promise<readonly StoryBattleTrigger[]> {
-    const document = await catalog.load(stepId);
+    const document = await catalog.load(baseDocumentId(stepId).owner);
     const triggers: StoryBattleTrigger[] = [];
     for (const cue of document.cues) {
       if (cue.type !== 'trigger' || typeof cue.condition !== 'function') continue;
@@ -236,7 +314,7 @@ export function createStoryTriggerLoader(catalog: StoryCatalogLoader) {
       }));
       if (lines.length > 0) {
         const effects: Record<string, StoryScalar> = {};
-        for (const cueId of cue.sequence ?? []) collectCueEffects(document, cueId, undefined, effects);
+        for (const cueId of cue.sequence ?? []) collectCueEffects(document, cueId, undefined, effects, options);
         triggers.push({ id: cue.id, event: cue.event, condition: cue.condition, lines, once: cue.once,
           effects });
       }
@@ -246,37 +324,37 @@ export function createStoryTriggerLoader(catalog: StoryCatalogLoader) {
 }
 
 /** Story-owned effect readers; the scene contract stays presentation-only. */
-export function createStoryEffectLoader(catalog: StoryCatalogLoader) {
+export function createStoryEffectLoader(catalog: StoryCatalogLoader, options: StoryEffectOptions = {}) {
   return {
     async scene(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, StoryScalar>> {
       const parts = splitSceneOwner(sceneId);
       if (parts.rest && parts.owner.split('.').length === 2) return {};
-      return sceneEffectFlags(await catalog.load(parts.owner), parts.suffix, parts.rest, checks);
+      return sceneEffectFlags(await catalog.load(parts.owner), parts.suffix, parts.rest, checks, options, parts.part);
     },
     async activity(stepId: string, checks?: StoryCheckContext): Promise<Record<string, StoryScalar>> {
-      const rest = stepId.endsWith('.rest');
-      if (rest && stepId.slice(0, -'.rest'.length).split('.').length === 2) return {};
-      const document = await catalog.load(rest ? stepId.slice(0, -'.rest'.length) : stepId);
-      const activity = selectedActivity(document, rest);
+      const target = baseDocumentId(stepId);
+      if (target.rest && target.owner.split('.').length === 2) return {};
+      const document = await catalog.load(target.owner);
+      const activity = selectedActivity(document, target.rest, target.part);
       const flags: Record<string, StoryScalar> = {};
-      for (const cueId of activity?.outcomes?.[0]?.sequence ?? []) collectCueEffects(document, cueId, checks, flags);
+      for (const cueId of activity?.outcomes?.[0]?.sequence ?? []) collectCueEffects(document, cueId, checks, flags, options);
       return flags;
     },
     async options(sceneId: string, checks?: StoryCheckContext): Promise<Record<string, Record<string, StoryScalar>>> {
-      const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));
+      const document = await catalog.load(splitSceneOwner(sceneId).owner);
       const choices = document.cues.filter((cue): cue is Extract<Cue, { type: 'choice' }> => cue.type === 'choice');
       return Object.fromEntries(choices.flatMap((choice) => choice.options.map((option) =>
-        [option.id, optionEffectFlags(document, option.id, checks)] as const)));
+        [option.id, optionEffectFlags(document, option.id, checks, options)] as const)));
     },
   };
 }
 
 /** Follow-up presentation for a chosen option plus its authored effect payload. */
-export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
+export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader, options: StoryEffectOptions = {}) {
   return async function loadOutcome(sceneId: string, optionId: string, checks?: StoryCheckContext):
   Promise<{ readonly scene: NarrativeScene; readonly effects: Record<string, StoryScalar>;
     readonly startsActivity: boolean } | undefined> {
-    const document = await catalog.load(sceneId.slice(0, sceneId.lastIndexOf('.')));
+    const document = await catalog.load(splitSceneOwner(sceneId).owner);
     const choices = document.cues.filter((cue): cue is Extract<Cue, { type: 'choice' }> => cue.type === 'choice');
     const option = choices.flatMap((cue) => cue.options).find((entry) => entry.id === optionId);
     if (!option) return undefined;
@@ -296,7 +374,7 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
       }
     };
     collect(option.sequence);
-    const effects = optionEffectFlags(document, optionId, checks);
+    const effects = optionEffectFlags(document, optionId, checks, options);
     const startsActivity = (cueIds: readonly string[] | undefined): boolean => (cueIds ?? []).some((cueId) => {
       const cue = document.cues.find((entry) => entry.id === cueId);
       if (!cue) return false;
@@ -320,7 +398,11 @@ export function createChoiceOutcomeLoader(catalog: StoryCatalogLoader) {
       });
       steps.push({ kind: 'choice', id: choice.id, choiceId: choice.id, options });
     }
-    if (steps.length === 0) return undefined;
+    if (steps.length === 0) {
+      // A silent option still carries its routed effects and whether it starts an activity.
+      return { scene: { schemaVersion: 1, id: `${sceneId}.${optionId}.outcome`, title: document.title, oneShot: false,
+        cast: [{ id: 'system', label: 'SISTEMA' }], steps: [] }, effects, startsActivity: startsActivity(option.sequence) };
+    }
     return { scene: { schemaVersion: 1, id: `${sceneId}.${optionId}.outcome`, title: document.title, oneShot: false,
       cast: lines.cast.length > 0 ? lines.cast : [{ id: 'system', label: 'SISTEMA' }], steps },
       effects, startsActivity: startsActivity(option.sequence) };
@@ -373,10 +455,10 @@ export function createStageSceneLoader(catalog: StoryCatalogLoader, sceneIds: re
         choices.push({ cue, ...(when === undefined ? {} : { when }) });
       }
     };
-    const activityCue = selectedActivity(document, parts.rest);
+    const activityCue = selectedActivity(document, parts.rest, parts.part);
     if (suffix !== 'after') {
       if (parts.rest) pushBlocks(activityCue?.sourceBlocks ?? []);
-      else for (const cueId of document.entry ?? []) {
+      else for (const cueId of entryCuesForActivity(document, parts.part, activityCue)) {
         if (activityCue && cueId === activityCue.id) continue;
         const cue = document.cues.find((entry) => entry.id === cueId);
         if (cue) collectCue(cue);

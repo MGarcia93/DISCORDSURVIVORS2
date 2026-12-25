@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { encounterLabel, encounterOrder, mapPresentation, storyMapLabels } from '../web/dev/mapLabels.js';
+import { encounterLabel, encounterOrder, mapPresentation, sharedEncounterAliases, storyMapLabels } from '../web/dev/mapLabels.js';
 
 test('all 50 story numbers match the briefs and existing encounter identities', () => {
   const brief = readFileSync('odd/design/story-map-layouts.md', 'utf8');
@@ -10,7 +10,7 @@ test('all 50 story numbers match the briefs and existing encounter identities', 
   expect(storyMapLabels.map(([number]) => number)).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
   const encounters = readdirSync('data/encounters').filter(file => file.endsWith('.json'))
     .flatMap(file => JSON.parse(readFileSync(`data/encounters/${file}`, 'utf8')) as { id: string }[]);
-  expect(storyMapLabels.map(([, id]) => id).sort())
+  expect([...storyMapLabels.map(([, id]) => id), ...Object.keys(sharedEncounterAliases)].sort())
     .toEqual(encounters.filter(entry => /^c\d+-/.test(entry.id)).map(entry => entry.id).sort());
 });
 

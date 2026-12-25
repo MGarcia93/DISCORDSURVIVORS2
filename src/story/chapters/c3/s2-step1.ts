@@ -2592,7 +2592,10 @@ const document = {
           },
           {
             "id": "c3.s2.step1.outcome.failure",
-            "blocks": []
+            "blocks": [],
+            "sequence": [
+              "c3.s2.step1.activity.combat"
+            ]
           }
         ]
       },
@@ -2621,7 +2624,10 @@ const document = {
           },
           {
             "id": "c3.s2.step1.outcome.failure",
-            "blocks": []
+            "blocks": [],
+            "sequence": [
+              "c3.s2.step1.activity.combat"
+            ]
           }
         ]
       },
@@ -2651,7 +2657,10 @@ const document = {
           },
           {
             "id": "c3.s2.step1.outcome.failure",
-            "blocks": []
+            "blocks": [],
+            "sequence": [
+              "c3.s2.step1.activity.combat"
+            ]
           }
         ]
       },
@@ -2665,8 +2674,8 @@ const document = {
         ],
         "activityType": "combat",
         "binding": {
-          "status": "pending",
-          "issueId": "c3.s2.step1.issue.encounter-binding"
+          "status": "specified",
+          "key": "c3-s2-entry"
         },
         "outcomes": [
           {

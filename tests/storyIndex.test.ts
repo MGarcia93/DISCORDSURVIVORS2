@@ -22,7 +22,8 @@ describe('generated story index', () => {
     for (const chapter of chapters) {
       for (const entry of chapter.documents) {
         const document = (await chapter.loaders[entry.id]!()).default;
-        const activity = document.cues.find((cue) => cue.type === 'activity');
+        const activityCues = (document.cues ?? []).filter((cue) => cue.type === 'activity');
+        const activity = activityCues.find((cue) => cue.activityType !== 'exploration') ?? activityCues[0];
         const choices: Record<string, readonly string[]> = {};
         for (const cue of document.cues) if (cue.type === 'choice') choices[cue.id] = cue.options.map((option) => option.id);
         let nextId: string | null = null;
@@ -41,20 +42,40 @@ describe('generated story index', () => {
           nextId,
           choices,
         });
-        if (document.kind === 'step') for (const cue of document.cues) {
-          if (cue.type !== 'activity' || cue === activity || cue.activityType !== 'rest') continue;
-          rows.push({
-            id: `${entry.id}.rest`,
-            chapterId: chapter.name,
-            stageId: chapter.name === 'global' ? 'global' : entry.id.split('.').slice(0, 2).join('.'),
-            kind: 'step',
-            source: document.source.path,
-            title: document.title,
-            activityType: 'rest',
-            binding: cue.binding ?? null,
-            nextId: cue.outcomes?.find((outcome) => outcome.next?.kind === 'step')?.next?.id ?? null,
-            choices: {},
+        if (document.kind === 'step') {
+          const extras = (document.entry ?? [])
+            .map((id) => (document.cues ?? []).find((cue) => cue.id === id))
+            .filter((cue) => cue && cue.type === 'activity' && cue !== activity
+              && cue.activityType !== 'exploration' && cue.activityType !== 'rest');
+          extras.forEach((cue, index) => {
+            rows.push({
+              id: `${entry.id}.part${index + 2}`,
+              chapterId: chapter.name,
+              stageId: chapter.name === 'global' ? 'global' : entry.id.split('.').slice(0, 2).join('.'),
+              kind: 'step',
+              source: document.source.path,
+              title: document.title,
+              activityType: cue.activityType,
+              binding: cue.binding ?? null,
+              nextId: cue.outcomes?.find((outcome) => outcome.next?.kind === 'step')?.next?.id ?? null,
+              choices: {},
+            });
           });
+          for (const cue of document.cues) {
+            if (cue.type !== 'activity' || cue === activity || cue.activityType !== 'rest') continue;
+            rows.push({
+              id: `${entry.id}.rest`,
+              chapterId: chapter.name,
+              stageId: chapter.name === 'global' ? 'global' : entry.id.split('.').slice(0, 2).join('.'),
+              kind: 'step',
+              source: document.source.path,
+              title: document.title,
+              activityType: 'rest',
+              binding: cue.binding ?? null,
+              nextId: cue.outcomes?.find((outcome) => outcome.next?.kind === 'step')?.next?.id ?? null,
+              choices: {},
+            });
+          }
         }
       }
     }
@@ -81,7 +102,7 @@ describe('generated story index', () => {
   });
 
   it('covers every authored step and exposes its activity type', () => {
-    expect(storyIndex.filter((entry) => entry.kind === 'step')).toHaveLength(87);
+    expect(storyIndex.filter((entry) => entry.kind === 'step')).toHaveLength(88);
     expect(storyIndex.filter((entry) => entry.kind === 'stage-index')).toHaveLength(15);
     expect(storyIndex.filter((entry) => entry.id.endsWith('.rest')).map((entry) => entry.id)).toEqual([
       'c3.s1.rest', 'c3.s2.step7.rest', 'c3.s3a.step4.rest', 'c3.s3b.step3.rest', 'c4.s2.step5.rest',
@@ -90,5 +111,10 @@ describe('generated story index', () => {
     expect(storyIndex.find((entry) => entry.id === 'c1.s1.step3')?.activityType).toBe('combat');
     expect(storyIndex.find((entry) => entry.id === 'c1.s1.step3')?.binding).toEqual({ status: 'specified', key: 'c1-s1-patrol' });
     expect(storyIndex.find((entry) => entry.id === 'c1.s2.step2')?.binding).toEqual({ status: 'specified', key: 'c1-s2-sentinels' });
+    expect(storyIndex.find((entry) => entry.id === 'c3.s1.step6')?.activityType).toBe('combat');
+    expect(storyIndex.find((entry) => entry.id === 'c3.s2.step1')?.activityType).toBe('combat');
+    expect(storyIndex.find((entry) => entry.id === 'c3.s3a.step2.part2')).toMatchObject({
+      activityType: 'combat', binding: { status: 'specified', key: 'c3-s3a-spiders' },
+    });
   });
 });

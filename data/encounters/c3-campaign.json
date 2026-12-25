@@ -962,7 +962,7 @@
       },
       {
         "id": "enemy-1",
-        "actorId": "giant-spider",
+        "actorId": "zombie",
         "side": "enemy",
         "position": 0,
         "cell": {
@@ -973,7 +973,7 @@
       },
       {
         "id": "enemy-2",
-        "actorId": "spider",
+        "actorId": "zombie",
         "side": "enemy",
         "position": 1,
         "cell": {
@@ -984,7 +984,7 @@
       },
       {
         "id": "enemy-3",
-        "actorId": "cultist",
+        "actorId": "zombie",
         "side": "enemy",
         "position": 2,
         "cell": {
@@ -1477,6 +1477,244 @@
         "cell": {
           "x": 10,
           "y": 4
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c3-s1-explorers",
+    "mapId": "c3.north-road",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 2,
+          "y": 21
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 2,
+          "y": 20
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 1,
+          "y": 19
+        },
+        "elevation": 1
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 2,
+          "y": 19
+        },
+        "elevation": 1
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "goblin",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 12,
+          "y": 2
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "goblin-archer",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 11,
+          "y": 1
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "goblin-veteran",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 13,
+          "y": 3
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c3-s2-entry",
+    "mapId": "c3.castle-entry",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 15,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 14,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 14,
+          "y": 6
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 15,
+          "y": 7
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "goblin-guard",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 4,
+          "y": 5
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "goblin-guard",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 3,
+          "y": 4
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-3",
+        "actorId": "goblin-archer",
+        "side": "enemy",
+        "position": 2,
+        "cell": {
+          "x": 5,
+          "y": 6
+        },
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "id": "c3-s3a-spiders",
+    "mapId": "c3.thundertree-crossing",
+    "combatants": [
+      {
+        "id": "ally-1",
+        "actorId": "papafrita",
+        "side": "ally",
+        "position": 0,
+        "cell": {
+          "x": 11,
+          "y": 21
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-2",
+        "actorId": "negro",
+        "side": "ally",
+        "position": 1,
+        "cell": {
+          "x": 10,
+          "y": 20
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-3",
+        "actorId": "papasito",
+        "side": "ally",
+        "position": 2,
+        "cell": {
+          "x": 10,
+          "y": 21
+        },
+        "elevation": 0
+      },
+      {
+        "id": "ally-4",
+        "actorId": "johnny",
+        "side": "ally",
+        "position": 3,
+        "cell": {
+          "x": 11,
+          "y": 20
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-1",
+        "actorId": "giant-spider",
+        "side": "enemy",
+        "position": 0,
+        "cell": {
+          "x": 3,
+          "y": 2
+        },
+        "elevation": 0
+      },
+      {
+        "id": "enemy-2",
+        "actorId": "giant-spider",
+        "side": "enemy",
+        "position": 1,
+        "cell": {
+          "x": 2,
+          "y": 1
         },
         "elevation": 0
       }

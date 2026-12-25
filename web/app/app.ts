@@ -765,6 +765,14 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     storySceneToken++;
     const active = run;
     if (disposed || !active) { void showMenu(); return; }
+    // Effects queued by scenes around an activity must never leak into a later step.
+    active.pendingFlags = {};
+    const view = active.campaign.view();
+    const continuation = view.availableStepId;
+    if (view.phase === 'ready' && continuation && /\.part\d+$/.test(continuation)) {
+      void startNode(continuation);
+      return;
+    }
     const chapterId = active.campaign.view().chapterId;
     const chapter = active.fixture.definition.chapters.find((entry) => entry.id === chapterId);
     audio.setMusic(musicForChapter(chapterId, chapter?.music));
@@ -834,6 +842,19 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     });
     return true;
   }
+  /** Consumable rewards arrive as generic story inventory flags; add them to the shared bag once per transition. */
+  function grantStoryConsumables(active: ActiveRun, flags: Readonly<Record<string, StoryScalar>>): void {
+    const grants: { potionId: string; quantity: number }[] = [];
+    for (const [key, value] of Object.entries(flags)) {
+      if (typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0) continue;
+      const match = /^inventory\.[^.]+\.items\.([^.]+)$/.exec(key);
+      if (!match) continue;
+      const potionId = match[1]!;
+      if (!consumableById(potionId)) continue;
+      grants.push({ potionId, quantity: value });
+    }
+    if (grants.length > 0) active.controller.addInventory(grants);
+  }
   async function resolveActivity(active: ActiveRun, method: 'completed' | 'escaped',
     flags: Readonly<Record<string, StoryScalar>>): Promise<string | null> {
     const view = active.campaign.view();
@@ -844,6 +865,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       payload: { activityInstanceId: view.activeActivity.id, method,
         ...(Object.keys(flags).length > 0 ? { flags } : {}) } });
     if (!result.ok) return result.message;
+    grantStoryConsumables(active, flags);
     autosave(active);
     return null;
   }
@@ -969,7 +991,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
               active.pendingFlags = { ...active.pendingFlags, ...(outcome?.effects ?? {}) };
               session.dispose();
               if (dialogueSession === session) dialogueSession = null;
-              if (outcome) await playOutcomeScene(active, gen, outcome.scene, docSceneId, continuation);
+              if (outcome && outcome.scene.steps.length > 0) await playOutcomeScene(active, gen, outcome.scene, docSceneId, continuation);
               else await continuation();
             };
             const load = active.fixture.loadChoiceOutcome;
@@ -1076,7 +1098,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
               const after = combat && outcome && !outcome.startsActivity
                 ? () => finishEscaped(active)
                 : continuation;
-              if (outcome) await playOutcomeScene(active, gen, outcome.scene, id, after);
+              if (outcome && outcome.scene.steps.length > 0) await playOutcomeScene(active, gen, outcome.scene, id, after);
               else await after();
             };
             const load = active.fixture.loadChoiceOutcome;
@@ -1112,7 +1134,10 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   }
   async function openBattle(active: ActiveRun, gen: number): Promise<void> {
     const stepId = active.campaign.view().currentStepId;
-    active.storyResultFlags.current = (await active.fixture.loadActivityEffects?.(stepId)) ?? {};
+    // Authored before-scene effects ride into the same battle result instead of leaking later.
+    const sceneFlags = active.pendingFlags;
+    active.pendingFlags = {};
+    active.storyResultFlags.current = { ...sceneFlags, ...((await active.fixture.loadActivityEffects?.(stepId)) ?? {}) };
     const triggers = (await active.fixture.loadBattleTriggers?.(stepId)) ?? [];
     if (triggers.length > 0) {
       active.storyBarks.current = createStoryBarks({
@@ -1147,7 +1172,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       shell.setMessage('This encounter requires the tactical board');
       return;
     }
-    if (battle.phase === 'finished') { active.dialogue?.consumer.end(); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); return; }
+    if (battle.phase === 'finished') { active.dialogue?.consumer.end(); grantStoryConsumables(active, active.storyResultFlags.current); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); return; }
     const presentation = resolveFixtureTactical(active.fixture, battle.snapshot.combat.encounter.encounterId);
     if (!presentation) { shell.setMessage('This encounter has no tactical map'); return; }
     battleHost.dataset.active = 'true';
@@ -1189,6 +1214,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const view = active.campaign.view();
     const activity = view.activeActivity;
     if (!activity || activity.kind !== 'rest') { shell.setMessage('No current rest'); return; }
+    active.pendingFlags = {};
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
     audio.setMusic(gameAudioIds.restMusic);
@@ -1252,7 +1278,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!result.ok) return failure(result.message, result.code);
     const view = active.controller.view()?.battle;
     if (!view) return failure('No active battle');
-    if (view.phase === 'finished') { awardFinishedEncounter(active); autosave(active); scheduleResult(gen); }
+    if (view.phase === 'finished') { grantStoryConsumables(active, active.storyResultFlags.current); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); }
     if (!('kind' in view) || view.kind !== 'tactical') return failure('The encounter is no longer tactical');
     return { ok: true, value: { view, facts } };
   }

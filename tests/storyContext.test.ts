@@ -29,3 +29,14 @@ test('builds narrative members and actors from the saved run state', () => {
   expect(context.actors['papafrita']).toMatchObject({ status: 'alive', hp: 10, maxHp: 32, active: true });
   expect(context.actors['johnny']).toMatchObject({ status: 'dead', hp: 0, active: false });
 });
+
+test('derives story inventory from persisted flags without mutating the base bags', () => {
+  const context = buildStoryContext({ base: { ...base, inventory: { party: { gold: 5, items: { coin: 2 } } } },
+    view: { flags: { 'inventory.party.items.llave_redbrands': 1, 'inventory.party.gold': 10, idle: true },
+      resolutions: [] }, party, resources, reserves, consumed: [] });
+  expect(context.inventory).toEqual({
+    party: { gold: 15, items: { coin: 2, llave_redbrands: 1 } },
+  });
+  const plain = buildStoryContext({ base, view: { flags: {}, resolutions: [] }, party, resources, reserves, consumed: [] });
+  expect(plain.inventory).toEqual({});
+});

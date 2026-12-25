@@ -18,7 +18,9 @@ for (const chapter of chapters) {
   for (const entry of entries) {
     const module = await import(pathToFileURL(join(root, 'src/story/chapters', chapter, `${entry.file}.ts`)).href);
     const document = module.default;
-    const activity = (document.cues ?? []).find((cue) => cue.type === 'activity');
+    const activityCues = (document.cues ?? []).filter((cue) => cue.type === 'activity');
+    // Primary activity skips exploration markers; sequential authored activities become part steps.
+    const activity = activityCues.find((cue) => cue.activityType !== 'exploration') ?? activityCues[0];
     const nextId = activity?.outcomes?.find((outcome) => outcome.next?.kind === 'step')?.next?.id ?? null;
     const choices = {};
     for (const cue of document.cues ?? []) if (cue.type === 'choice') choices[cue.id] = cue.options.map((option) => option.id);
@@ -35,8 +37,26 @@ for (const chapter of chapters) {
       nextId,
       choices,
     });
-    // A stage-ending rest authored inside the step document becomes its own rest step node.
     if (document.kind === 'step') {
+      const extras = (document.entry ?? [])
+        .map((id) => (document.cues ?? []).find((cue) => cue.id === id))
+        .filter((cue) => cue && cue.type === 'activity' && cue !== activity
+          && cue.activityType !== 'exploration' && cue.activityType !== 'rest');
+      extras.forEach((cue, index) => {
+        rows.push({
+          id: `${entry.id}.part${index + 2}`,
+          chapterId: chapter,
+          stageId,
+          kind: 'step',
+          source: document.source.path,
+          title: document.title,
+          activityType: cue.activityType,
+          binding: cue.binding ?? null,
+          nextId: cue.outcomes?.find((outcome) => outcome.next?.kind === 'step')?.next?.id ?? null,
+          choices: {},
+        });
+      });
+      // A stage-ending rest authored inside the step document becomes its own rest step node.
       for (const cue of document.cues ?? []) {
         if (cue.type !== 'activity' || cue === activity || cue.activityType !== 'rest') continue;
         rows.push({

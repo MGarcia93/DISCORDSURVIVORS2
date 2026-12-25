@@ -21,7 +21,7 @@ const resources = initializeRunResources(content, storyCampaignFixture.encounter
 
 describe('authored campaign combat content', () => {
   it('gives every combat and boss step an authored encounter and map', () => {
-    expect(fights).toHaveLength(50);
+    expect(fights).toHaveLength(53);
     for (const step of fights) {
       expect(storyBattleSetups[step.encounterId], step.id).toBeDefined();
       expect(storyCampaignFixture.unavailableSteps?.[step.id], step.id).toBeUndefined();

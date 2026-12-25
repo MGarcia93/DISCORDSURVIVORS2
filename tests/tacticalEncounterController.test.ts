@@ -254,3 +254,21 @@ it('lets the story make the turn limit a defeat', async () => {
   expect(campaign.view()).toMatchObject({ phase: 'defeated', pendingDialogue: { reason: 'defeat' } });
   expect(campaign.view().nodes['tac.fight']).toBe('failed');
 });
+
+it('adds granted story consumables to the carried inventory without touching local stock', () => {
+  const content = value(loadContent(JSON.stringify(source)));
+  const definition = { schemaVersion: 1, id: 'grant', contentRevision: '1', entryStepId: 'one',
+    chapters: [{ id: 'chapter', title: 'Grant', stages: [{ id: 'stage', title: 'Grant', steps: [
+      { id: 'one', type: 'event', eventId: 'one.event', routes: [{ id: 'end', target: { kind: 'end' } }] },
+    ] }] }] } as const satisfies CampaignDefinition;
+  const references: CampaignReferences = { encounters: new Set(), events: new Set(['one.event']), rests: new Set(), specials: new Set(), scenes: new Set() };
+  const carried = wire(content, definition, references, [{ potionId: 'potion', quantity: 1 }]);
+  carried.controller.addInventory([{ potionId: 'vitality-potion', quantity: 1 }]);
+  carried.controller.addInventory([{ potionId: 'vitality-potion', quantity: 2 }, { potionId: 'potion', quantity: 1 }]);
+  expect(carried.controller.inventory()).toEqual([
+    { potionId: 'potion', quantity: 2 }, { potionId: 'vitality-potion', quantity: 3 },
+  ]);
+  const local = wire(content, definition, references);
+  local.controller.addInventory([{ potionId: 'vitality-potion', quantity: 1 }]);
+  expect(local.controller.inventory()).toEqual([]);
+});

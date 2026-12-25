@@ -174,7 +174,20 @@ export function createEncounterController(options: {
       } };
     },
   };
+  /** Add granted consumables to the run bag outside an active battle; ignored for local stock fixtures. */
+  function addInventory(entries: readonly { readonly potionId: string; readonly quantity: number }[]): void {
+    if (inventory === undefined || entries.length === 0) return;
+    const next = inventory.map((entry) => ({ potionId: entry.potionId, quantity: entry.quantity }));
+    for (const entry of entries) {
+      if (!entry || typeof entry.potionId !== 'string' || !entry.potionId.trim()
+        || !Number.isSafeInteger(entry.quantity) || entry.quantity <= 0) continue;
+      const existing = next.find((candidate) => candidate.potionId === entry.potionId);
+      if (existing) existing.quantity += entry.quantity;
+      else next.push({ potionId: entry.potionId, quantity: entry.quantity });
+    }
+    inventory = isolated(next);
+  }
   return { startHandler, openHandler, actionHandler, restHandler, view: () => state, resources: () => resources,
-    inventory: () => inventory ?? [],
+    inventory: () => inventory ?? [], addInventory,
     dispose() { disposed = true; } };
 }

@@ -8,6 +8,8 @@ export interface ConsumableDefinition {
   readonly id: string;
   readonly label: string;
   readonly description: string;
+  /** `grantReward` parameter key mapped to this consumable by authored story effects. */
+  readonly rewardKey?: string;
   readonly potion: PotionDefinition;
 }
 
@@ -21,6 +23,7 @@ export const CONSUMABLES: readonly ConsumableDefinition[] = Object.freeze([
     potion: Object.freeze({ id: 'potion', healing: POTION_HEALING, target: 'self' as const, range: 0, maxElevationDelta: 0 }) },
   { id: 'vitality-potion', label: 'Vitality potion',
     description: `Restores ${VITALITY_HEALING} HP to the user. Cannot revive fallen allies.`,
+    rewardKey: 'potionOfVitality',
     potion: Object.freeze({ id: 'vitality-potion', healing: VITALITY_HEALING, target: 'self' as const, range: 0, maxElevationDelta: 0 }) },
   { id: 'antidote', label: 'Antidote',
     description: 'Cures poison on one ally in reach. Combat only.',

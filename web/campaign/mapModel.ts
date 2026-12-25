@@ -99,10 +99,12 @@ export function projectCampaignMap(definition: CampaignDefinition, view: Campaig
   if (!stage) throw new Error(`Unknown campaign location: ${view.chapterId}/${view.stageId}`);
 
   const isSentinel = (step: StepDefinition): boolean => step.id.startsWith('story.gap.');
+  const isPart = (step: StepDefinition): boolean => /\.part\d+$/.test(step.id);
+  const isInternal = (step: StepDefinition): boolean => isSentinel(step) || isPart(step);
   const stages: readonly MapStage[] = chapter.stages.map((entry, index) => {
     // A stage whose nodes were all skipped by an earlier route choice is bypassed,
     // including stages ahead of the current one; it is never "upcoming".
-    const skippedOnly = entry.steps.filter((step) => !isSentinel(step))
+    const skippedOnly = entry.steps.filter((step) => !isInternal(step))
       .every((step) => (view.nodes[step.id] ?? 'pending') === 'skipped');
     const state: MapStageState = view.completedStageIds.includes(entry.id) ? 'cleared'
       : entry.id === stage.id ? 'current'
@@ -121,21 +123,26 @@ export function projectCampaignMap(definition: CampaignDefinition, view: Campaig
     };
   };
   // Internal route sentinels stay out of the map unless they are the current/offered step.
-  const displayedSteps = stage.steps.filter((step) => !isSentinel(step)
-    || step.id === view.currentStepId || step.id === view.availableStepId);
+  const displayedSteps = stage.steps.filter((step) => !isPart(step)
+    && (!isSentinel(step) || step.id === view.currentStepId || step.id === view.availableStepId));
   const nodes: MapNode[] = displayedSteps.map((step, index) => projectNode(step, index));
-  const graphNodes = chapter.stages.flatMap((entry, stageIndex) => entry.steps.map((step, index) => ({
-    ...projectNode(step, index), stageId: entry.id, stageTitle: entry.title, stagePosition: stageIndex + 1,
-  })));
+  const graphNodes = chapter.stages.flatMap((entry, stageIndex) => entry.steps
+    .filter((step) => !isPart(step))
+    .map((step, index) => ({
+      ...projectNode(step, index), stageId: entry.id, stageTitle: entry.title, stagePosition: stageIndex + 1,
+    })));
   const graphIds = new Set(graphNodes.map((node) => node.id));
   const edges: MapConnection[] = [];
-  for (const entry of chapter.stages) for (const step of entry.steps) for (const route of step.routes) {
-    if (route.target.kind !== 'step' || !graphIds.has(route.target.id)) continue;
-    const targetId = route.target.id;
-    const existing = edges.findIndex((edge) => edge.from === step.id && edge.to === targetId);
-    const connection = { from: step.id, to: targetId, conditional: route.when !== undefined };
-    if (existing < 0) edges.push(connection);
-    else if (!connection.conditional) edges[existing] = connection;
+  for (const entry of chapter.stages) for (const step of entry.steps) {
+    if (isPart(step)) continue;
+    for (const route of step.routes) {
+      if (route.target.kind !== 'step' || !graphIds.has(route.target.id)) continue;
+      const targetId = route.target.id;
+      const existing = edges.findIndex((edge) => edge.from === step.id && edge.to === targetId);
+      const connection = { from: step.id, to: targetId, conditional: route.when !== undefined };
+      if (existing < 0) edges.push(connection);
+      else if (!connection.conditional) edges[existing] = connection;
+    }
   }
 
   const counts = nodes.reduce<Record<NodeStatus, number>>((total, node) => {
@@ -143,7 +150,7 @@ export function projectCampaignMap(definition: CampaignDefinition, view: Campaig
     return total;
   }, { pending: 0, available: 0, active: 0, resolved: 0, skipped: 0, failed: 0 });
 
-  const authoredSteps = stage.steps.filter((step) => !isSentinel(step));
+  const authoredSteps = stage.steps.filter((step) => !isInternal(step));
   const currentIndex = authoredSteps.findIndex((step) => step.id === view.currentStepId);
   const chapters: readonly MapChapter[] = definition.chapters.map((entry, index) => {
     const cleared = entry.stages.length > 0

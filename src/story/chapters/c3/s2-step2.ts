@@ -2072,7 +2072,10 @@ const document = {
           },
           {
             "id": "c3.s2.step2.outcome.failure",
-            "blocks": []
+            "blocks": [],
+            "sequence": [
+              "c3.s2.step2.activity.skirmish"
+            ]
           }
         ]
       },
@@ -2307,7 +2310,10 @@ const document = {
           },
           {
             "id": "c3.s2.step2.outcome.failure",
-            "blocks": []
+            "blocks": [],
+            "sequence": [
+              "c3.s2.step2.activity.combat"
+            ]
           }
         ]
       },
@@ -2319,8 +2325,8 @@ const document = {
         ],
         "activityType": "combat",
         "binding": {
-          "status": "pending",
-          "issueId": "c3.s2.step2.issue.encounter-binding"
+          "status": "specified",
+          "key": "c3-s2-gate"
         },
         "outcomes": [
           {
