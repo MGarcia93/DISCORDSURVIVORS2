@@ -1,38 +1,37 @@
-# Decisiones abiertas — confirmar con el usuario y Tomi
+# Decisiones de diseño — estado actualizado
 
-**No resolverlas silenciosamente como si fueran canon.** Para prototipos se pueden crear datos `MOCK`, claramente señalados.
+**Actualizado:** 24 de diciembre de 2026.
 
-## Historia / mundo
+Este documento reemplaza la lista original de decisiones abiertas (noviembre de 2026). Varias preguntas ya quedaron resueltas por el contenido autorado y el juego implementado; abajo se distingue **cerrado (con fuente)** de **pendiente real**.
 
-- ¿Quién o qué envía al grupo al mundo de D&D justo cuando van a salir del 1?
-- ¿En qué escena se descubre que Tomi estaba dentro del Discord y reprogramó el mundo?
-- ¿Cuánto se conserva del Lost Mine of Phandelver real que el grupo jugó en Roll20?
-- ¿Cuáles son los NPC, lugares, eventos y líneas de Tomi que sí se quieren recrear?
-- ¿Cómo y cuándo termina la campaña? ¿Regreso a Discord, alternativas según resultados?
-- ¿Cómo canonizar las consecuencias de fichas muertas dentro del mundo virtual?
+## Cerrado (definido en el contenido o el juego)
 
-## Reglas
+### Historia / mundo
+- **Causa del transporte a D&D:** se revela una sola vez, al principio, en el prólogo (`context/histories/prologo/01_portal_de_salida.md` y `02_un_mundo_diferente.md`): Tomi estaba en el Discord sin que el grupo lo viera, tomó el mundo D&D que Maxi Blanco dejó sin terminar, lo terminó/reprogramó y el portal de salida redirige al grupo hacia ese mundo para jugar la campaña pendiente. Después del prólogo no se explica más: conservar el misterio.
+- **Tomi como DM:** definido en el prólogo (`context/histories/prologo/03_creacion_solago_y_warrior.md` y `04_skill_agente_ia.md`); no es villano.
+- **Phandalin / Lost Mine:** campaña adaptada a Phandelver con contenido propio del grupo en `context/histories/` y `src/story/chapters/` (4 capítulos, 50 combates).
+- **Final y regreso a Discord:** escrito e integrado en `c4.s3.step3` — "El fin de la campaña" (`context/histories/chapter-04-wave-echo-cave/stage-03/03_step_3_el_fin_de_la_campana.md`).
+- **Muerte permanente, reemplazos y consecuencias:** regla narrativa en `src/story/chapters/global/global-first-death.ts`: Tomy bloqueó la capacidad de crear/modificar personajes; la muerte es permanente (la ficha no combate ni usa habilidades), no hay reemplazo ni resurrección, y el integrante del Discord sigue apareciendo y hablando en escenas/diálogos de toda la campaña. Derrota total = derrota terminal de la run.
 
-- ¿Reglas exactas de dados: d20 tradicional, sistema simplificado o híbrido?
-- ¿Cómo se calculan iniciativa, precisión, daño, defensa, estados y curación?
-- ¿Se puede cambiar de posición? ¿Cuántos objetivos por habilidad? ¿Reorganizar al campamento?
-- ¿Cómo se reemplazan fichas fallecidas? ¿Puede un mismo jugador crear otra ficha y con qué costo/progreso?
-- ¿Qué sucede ante una derrota total? ¿Se permite reintentar una expedición con nuevas fichas?
-- ¿Hay sistema de estrés, descansos, consumibles, magia, oro y/o reputación?
-- ¿Cuánta agencia tiene el jugador sobre decisiones narrativas?
+### Reglas
+- **Dados:** d20; 1 natural falla y 20 natural critica (`src/combat/resolveAttack.ts`, README).
+- **Iniciativa/turnos:** línea temporal por velocidad con umbral de 100 puntos (`src/combat/timeline.ts`).
+- **Daño/defensa/curación/estados:** implementados (`src/combat/`, `13_PLAN_COMBATE_TACTICO.md`, `19_PANTALLA_TACTICA.md`); valores provisionales sujetos a balance.
+- **Movimiento, alturas, alcances y áreas:** tablero táctico isométrico con reglas T1–T17 (`13_PLAN_COMBATE_TACTICO.md`).
+- **Descansos:** recuperación completa al confirmar el descanso de cierre de stage (`02_GDD_MECANICAS.md`, `src/rest/`); no revive muertos ni repone consumibles gastados.
+- **Consumibles compartidos:** poción de curación, poción de vitalidad, antídoto y estimulante (`web/consumables.ts`; curación/estados en `src/combat/`).
+- **Reorganizar el grupo:** permitido en el mapa (`web/app/partyScreen.ts`); no restaura recursos.
+- **Agencia narrativa:** elecciones y ramas condicionales implementadas (T14, `odd/tasks/narrative-choices-branches.md`).
+- **Plataforma:** web con TypeScript + Vite y tablero Canvas 2D (`05_TECNOLOGIA_ARQUITECTURA.md`, `package.json`); Phaser quedó como preferencia no usada.
+- **Permisos de publicación:** fuera de alcance; proyecto interno sin fines de lucro para amigos.
 
-## Personajes
+### Personajes (clases y kits)
+Definidos en `context/discord_survivors_2_habilidades.md`: Maxi Blanco (7R41D0R), Negro (Broferatus), Papafrita (Maximliano, Quebrantahuesos), Jhony (monje humano), Papasito (Rowan, aasimar bardo), Solago (paladín de Devoción) y Warrior (druida del Círculo de las Esporas). Solago y Warrior ya están integrados al juego.
 
-- **Clases de D&D reales y nombres de las fichas**, porque las hojas IA no bastan.
-- Maxi autognome: ¿nombre A-17? ¿Se usa su trasfondo de conciencia/forja? ¿protagonista o aparición?
-- Negro kenku: ¿clase real o kit propio? ¿qué máscara, arma y equipamiento lleva?
-- Jhony: confirmar raza/clase original frente a hoja generada de bárbaro.
-- Papafrita: confirmar clase, armas y forma de aprovechar la voz en D&D.
-- Papasito: elegir instrumento y lista de habilidades del bardo aasimar.
-- ¿Cuándo y cómo se integran Solago/Warrior u otros?
+## Pendiente real (no bloquea jugar)
 
-## Producción
-
-- ¿Primera plataforma web, PC o ambas? (influye en empaquetado y save).
-- ¿Resolución interna, tamaño sprite y peso objetivo del juego?
-- ¿Permisos para publicar imágenes/personajes basados en amigos y para usar marcas/logos/fuentes de D&D?
+- **Detalles finos de fichas** listados en la sección "Pendientes" de `context/discord_survivors_2_habilidades.md`: subclase de Negro y Tradición Monástica de Jhony, patrón/invocaciones de Maxi, versión de aasimar de Papasito, selección de spells de nivel 5, *Blessed Warrior* de Solago, coste de "Hongos curativos" de Warrior, equilibrio de "Doble jugada"/"¿Y sabés qué más?" y nombres provisionales; cotejo con Roll20.
+- **Economía (oro/tienda/reputación):** el guion existe (pago de 10 oro por Barthen, negociación/tienda en `c2.s1.step2`, pago de Sildar, descuento por reputación) y `StoryContext.inventory` tiene `gold`, pero no hay mecánica implementada: no hay oro persistido, tienda ni ejecución de recompensas de monedas.
+- **Estrés:** no está definido ni forma parte del alcance actual.
+- **Arte:** animaciones de ataque a distancia/casteo de héroes (encargo en curso; ver `context/referencias/spitre/BRIEF_ANIMACIONES_RANGED_Y_CAST.md`).
+- **Balance (T16):** primer pase automático; falta playtest humano.

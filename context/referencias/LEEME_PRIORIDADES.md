@@ -6,7 +6,7 @@ Orden de referencia: **correcciones del usuario > foto real > sprite DS1 > ficha
 
 - `Maxi/`: programador, autognomo de D&D, concepto de reimaginación (no es El Negro).
 - `Negro/`: foto, pixel DS1, kenku, concepto híbrido. Rostro humano reconocible, anteojos, gordito, barba casi inexistente, ojos al frente, postura relajada.
-- `Jhony/`: foto, retrato estilo cómic, D&D tatuado, concepto bárbaro; clase pendiente de confirmar en esta documentación.
+- `Jhony/`: foto, retrato estilo cómic, D&D tatuado, concepto bárbaro; clase definida como **monje humano** en `context/discord_survivors_2_habilidades.md` (subclase/Tradición Monástica pendiente).
 - `Papafrita/`: foto, pixel, enano bostero con Boca y gorra blanca, concepto con hacha.
 - `Papasito/`: foto y chaleco DS1, referencia D&D rubia, hoja actual aasimar bardo con ojos blancos; preservar **cara real de Papasito** y rol de trovador.
 - `Solago/`: sprite DS1, concepto DS2 de **goblin paladín (Juramento de Devoción)**. Muy petiso, dientes delanteros enormes, orejas puntiagudas, armadura, espada y escudo. Mantener su sonrisa burlona y expresión característica. La **jermu con tijeras** aparece como manifestación mágica violeta durante habilidades especiales. Debe seguir siendo reconocible como Solago, no convertirse en un goblin genérico.

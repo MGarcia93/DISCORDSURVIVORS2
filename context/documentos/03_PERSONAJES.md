@@ -19,14 +19,14 @@
 - **Ficha D&D conocida:** **kenku**; adaptación visual expresamente acordada: **kenku híbrido con cara reconocible de El Negro** (no cabeza completamente de ave).
 - **Rasgos visuales no negociables:** **contextura ancha y pancita**, anteojos rectangulares, **ojos abiertos mirando al frente** con expresión normal/relajada, pelo recogido, piercings, **barba muy poca** (no barba tupida), buzo amarillo de referencia. Inspirarse primero en la foto y sprite enviados.
 - **Detalles kenku:** capa/hombros de plumas oscuras, antebrazos con plumaje, patas de ave con garras, máscara de pico colgada que no tape la cara. Mantener pose relajada, manos cerca de los bolsillos, no posar como atleta marcial. Esta hibridación es una licencia estética deliberada.
-- **Habilidades del primer juego (no trasladar automáticamente):** «Modo Otaku» y «Me da paja», que enfatizan su vagancia y afinidad otaku. La clase «pícaro/explorador» apareció en las imágenes IA, pero **no se confirmó como ficha original de D&D**.
+- **Habilidades del primer juego (no trasladar automáticamente):** «Modo Otaku» y «Me da paja», que enfatizan su vagancia y afinidad otaku. Clase definida en `context/discord_survivors_2_habilidades.md`: **kenku pícaro** (arco y daga); subclase pendiente.
 - **Arte clave:** `referencias/Negro/`.
 
 ## 3. Jhony
 
 - **Rasgos sociales:** metalero, tryhard con más de 2.000 horas en Project Zomboid, consulta guías, toma/fuma, se calienta fácil, discute con El Negro; odia League of Legends pero borracho propone jugarlo. Humor agresivo, no charlas heroicas solemnes.
 - **Imagen real:** pelo largo, anteojos, barba **concentrada en el mentón** en foto, piercing de labio inferior. El usuario dio fotos e imagen estilizada.
-- **D&D proporcionado:** aventurero musculoso, tatuajes en pecho y brazos, trenzas hacia atrás, barba, fondo de montañas nevadas. La hoja IA posterior lo llamó «humano bárbaro/superviviente»: **estética/rol propuesto a validar con su ficha real**.
+- **D&D proporcionado:** aventurero musculoso, tatuajes en pecho y brazos, trenzas hacia atrás, barba, fondo de montañas nevadas. La hoja IA posterior lo llamó «humano bárbaro/superviviente»; la **clase definida es monje humano** (`context/discord_survivors_2_habilidades.md`), con la estética bárbara como apariencia y la Tradición Monástica aún pendiente.
 - **Visual DS2:** tatuajes visibles, físico corpulento/fuerte, cuero y pieles, vendas, hacha; retener similitud facial en retrato (no crear un bárbaro totalmente anónimo). Fumar/beber en accesorios puede servir para humor, sin definir consumibles aún.
 - **Arte clave:** `referencias/Jhony/`.
 

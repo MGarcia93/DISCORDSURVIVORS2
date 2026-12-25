@@ -65,9 +65,11 @@ Las habilidades deben ser **datos + ejecutor común**, no 50 implementaciones de
 - **Cinemáticas:** las fichas muertas siguen apareciendo, hablando y realizando las acciones de escena escritas durante toda la campaña. No se requieren variantes por muerte para esas escenas. La explicación del final no inicia esa presencia ni las devuelve al combate; el registro de muerte permanece intacto. Esto no habilita habilidades de combate ni pruebas jugables reservadas a héroes vivos.
 - No permitir que la UI o una escena recargada cree una copia del personaje fallecido por defecto.
 - Tener versión de esquema de guardado (`saveVersion`) y mecanismo de migraciones; proteger datos contra corrupción.
-- Determinar con Tomi cómo funcionan **nuevas fichas/reemplazos**, derrotas totales, sacerdotes, resurrecciones mágicas y partidas nuevas. No habilitar resurrecciones ni reset por conveniencia sin decisión explícita.
+- **Muerte permanente:** decidido (ver `src/story/chapters/global/global-first-death.ts`): la ficha muerta no combate ni usa habilidades y no hay reemplazos, sacerdotes ni resurrecciones mágicas; el integrante del Discord sigue presente hablando en las escenas. Derrota total = derrota terminal de la run.
 - Un archivo guardado **no es antifraude**: el objetivo es respetar mecánicamente la muerte, no evitar manipulaciones externas.
 
-## Reglas y contenido aún abiertos
+## Reglas y contenido (actualizado 2026-12-24)
 
-Iniciativa fija o tirada; d20 real vs simplificado; puntos de magia/recursos; 4 o más ranuras a lo largo del juego; duración, curación y balance de descansos y campamento (el reinicio de usos solo al descansar ya está definido arriba); clases originales de las fichas; reclutamiento; dificultad; qué pasa cuando mueren todos; líneas alternativas de historia.
+Definidos e implementados: d20 (1 natural falla, 20 natural critica), iniciativa por velocidad (línea temporal), daño/defensa/curación, estados (`poisoned`/`stunned`/`prone`), usos por habilidad, movimiento/alturas/áreas, descansos de stage y consumibles compartidos (ver `README.md`, `13_PLAN_COMBATE_TACTICO.md`, `19_PANTALLA_TACTICA.md`, `web/consumables.ts`). Las clases de los personajes están en `context/discord_survivors_2_habilidades.md`.
+
+Sigue pendiente (no bloquea jugar): detalles finos de fichas (sección "Pendientes" de `context/discord_survivors_2_habilidades.md`), economía (oro/tienda/reputación authorada sin mecánica), estrés (no definido / fuera de alcance) y balance final (T16).

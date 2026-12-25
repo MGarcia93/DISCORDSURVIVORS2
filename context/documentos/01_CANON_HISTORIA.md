@@ -22,7 +22,7 @@ Cuando vencen al Administrador, aparece **Maxi, el programador** y explica que h
 4. Aprovecha el mundo descartado, **lo modifica/reprograma** y lo convierte en su campaña de D&D para conseguir que la jueguen de una vez.
 5. **No es un villano malvado**: es el Dungeon Master; puede enojarse con las boludeces de los jugadores, pero su motivación es terminar la aventura.
 6. **Conexión directa entre juegos:** al final del 1, cuando todos creen que ya van a salir del sistema, **de golpe aparecen transportados al mundo D&D**. Esta llegada es el comienzo del 2.
-7. **NO se decidió todavía qué o quién los envía**, ni si Tomi es responsable directo de ese salto. Preservar el misterio.
+7. **Causa del transporte (definida en el prólogo, actualizado 2026-12-24):** se revela una sola vez al comienzo, en `context/histories/prologo/01_portal_de_salida.md` y `02_un_mundo_diferente.md`: Tomi estaba en el Discord sin que el grupo lo viera, tomó el mundo D&D que Maxi había dejado sin terminar, lo terminó/reprogramó y el portal de salida redirige al grupo hacia ese mundo para jugar su campaña pendiente. Después del prólogo no se explica más; preservar el misterio fuera de esa revelación inicial.
 
 ## El tono
 
@@ -36,8 +36,8 @@ Cuando vencen al Administrador, aparece **Maxi, el programador** y explica que h
 
 **Prólogo:** se interrumpe la salida del primer juego y el grupo aparece en un entorno D&D; se descubre que ahora hay dados/fichas/reglas.  
 **Aventura:** una versión adaptada de *Lost Mine of Phandelver* con la trama propia del grupo; exploración, encuentros, decisiones, descansos.  
-**Tomi DM:** presenta situaciones, interpreta PNJ, protesta cuando le desarman la campaña; revelación de su intervención en la construcción del mundo en un momento que él y el usuario acuerden.  
-**Cierre:** completar o alterar la campaña y resolver el regreso al Discord. **NO fijar un final sin Tomi.**
+**Tomi DM:** presenta situaciones, interpreta PNJ, protesta cuando le desarman la campaña; su intervención en la construcción del mundo se revela en el prólogo (`context/histories/prologo/`).
+**Cierre:** completar o alterar la campaña y resolver el regreso al Discord. **Definido** en `c4.s3.step3` — "El fin de la campaña" (`context/histories/chapter-04-wave-echo-cave/stage-03/03_step_3_el_fin_de_la_campana.md`).
 
 ## No volver a suposiciones anteriores
 

@@ -1,8 +1,9 @@
 # Discord Survivors 2 — Paquete de trabajo para agentes
 
 **Nombre provisorio:** Discord Survivors 2: La Campaña Perdida  
-**Actualizado:** 11 de noviembre de 2026  
-**Objetivo:** transferir el estado del diseño al agente que va a desarrollar el juego; **NO es un juego terminado ni un repositorio ejecutable**.
+**Actualizado:** 11 de noviembre de 2026 (notas de estado: 24 de diciembre de 2026).
+
+**Objetivo:** transferir el estado del diseño al agente que va a desarrollar el juego; **el repositorio ya es jugable** (ver `README.md` de la raíz). Las decisiones cerradas y los pendientes reales están en `documentos/07_DECISIONES_ABIERTAS.md` (actualizado 2026-12-24): varias preguntas originales quedaron resueltas por el contenido autorado y el juego implementado.
 
 ## Por dónde empezar
 
@@ -13,7 +14,7 @@
 3. Leer **`documentos/02_GDD_MECANICAS.md`** y **`documentos/04_ARTE_Y_ANIMACION.md`** antes de programar combate.
 4. Usar **`documentos/05_TECNOLOGIA_ARQUITECTURA.md`** para preparar Phaser + TypeScript.
 5. Trabajar por entregas verificables, siguiendo **`documentos/06_PLAN_DESARROLLO.md`**.
-6. No tratar los ítems de **`documentos/07_DECISIONES_ABIERTAS.md`** como hechos confirmados.
+6. Las decisiones de diseño y su estado actual están en **`documentos/07_DECISIONES_ABIERTAS.md`** (actualizado 2026-12-24): leerlo antes de asumir que algo sigue abierto.
 
 ## Qué incluye
 
@@ -38,9 +39,8 @@
 
 ## Estado de aprobación
 
-**Confirmado:** transición al mundo D&D, Tomi como DM, Darkest Dungeon como referencia jugable, pixel art detallado, muerte permanente, mundo creado y abandonado por Maxi, Tomi escondido durante DS1, y el concepto de los personajes indicados como confirmado.  
-**Preferencia técnica actual (no compromiso irreversible):** Phaser 4 + TypeScript, por trabajo predominante con agentes y juego 2D estilo web.  
-**Propuesta:** estructura exacta de turnos, cantidad inicial de habilidades, números de balance, estructura de guardado, sistema de exploración.  
-**Pendiente con Tomi:** campaña adaptada, clases y reglas exactas, final, causa del transporte inicial, sustitución de fichas muertas.
+**Confirmado y ya definido en contenido/juego (2026-12-24):** transición al mundo D&D y su causa inicial (prólogo), Tomi como DM, mundo creado y abandonado por Maxi, muerte permanente sin reemplazo (el integrante sigue en escenas), final y regreso al Discord (C4 Stage 3), campaña adaptada de Phandelver (4 capítulos, 50 combates), clases de los personajes (`documentos/03_PERSONAJES.md`, `discord_survivors_2_habilidades.md`), reglas implementadas (d20, línea temporal por velocidad, tablero táctico con alturas, descansos y consumibles), stack web TypeScript + Vite con Canvas 2D.
 
-La prioridad del agente es un prototipo jugable, coherente y revisable; **no hacer toda la campaña sin una aprobación intermedia**.
+**Pendiente real (no bloquea jugar):** detalles finos de fichas (sección "Pendientes" de `discord_survivors_2_habilidades.md`), mecánica de economía (oro/tienda/reputación autorada sin implementar), estrés (no definido / fuera de alcance), balance final (T16) y arte de animaciones de héroe en curso. Ver `documentos/07_DECISIONES_ABIERTAS.md`.
+
+La prioridad del agente sigue siendo entregas jugables verificables; el repositorio actual ya es jugable (ver `README.md` de la raíz).
