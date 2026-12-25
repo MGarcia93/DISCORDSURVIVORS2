@@ -30,7 +30,7 @@ Definidos en `context/discord_survivors_2_habilidades.md`: Maxi Blanco (7R41D0R)
 
 ## Pendiente real (no bloquea jugar)
 
-- **Detalles finos de fichas** listados en la sección "Pendientes" de `context/discord_survivors_2_habilidades.md`: subclase de Negro y Tradición Monástica de Jhony, patrón/invocaciones de Maxi, versión de aasimar de Papasito, selección de spells de nivel 5, *Blessed Warrior* de Solago, coste de "Hongos curativos" de Warrior, equilibrio de "Doble jugada"/"¿Y sabés qué más?" y nombres provisionales; cotejo con Roll20.
+- **Detalles finos de fichas:** definidos en `context/discord_survivors_2_habilidades.md` (subclases, pacto, aasimar, spells, Blessed Warrior, coste de curación y balance de las dos técnicas DS2); solo se revisan si aparece una ficha real de Roll20 que contradiga algo o si el usuario corrige un nombre.
 - **Economía (oro/tienda/reputación):** el guion existe (pago de 10 oro por Barthen, negociación/tienda en `c2.s1.step2`, pago de Sildar, descuento por reputación) y `StoryContext.inventory` tiene `gold`, pero no hay mecánica implementada: no hay oro persistido, tienda ni ejecución de recompensas de monedas.
 - **Estrés:** no está definido ni forma parte del alcance actual.
 - **Arte:** animaciones de ataque a distancia/casteo de héroes (encargo en curso; ver `context/referencias/spitre/BRIEF_ANIMACIONES_RANGED_Y_CAST.md`).

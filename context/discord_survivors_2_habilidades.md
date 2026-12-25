@@ -4,7 +4,7 @@
 **Reglas base:** D&D 5e 2014 · Niveles 1–5  
 **Criterio:** nombres y estética de Discord Survivors; mecánicas de D&D como base, con adaptaciones identificadas.
 
-> **Estado:** los cinco personajes originales tienen elecciones de Roll20 (subclases, spells, invocaciones) pendientes de verificar. Solago y Warrior son personajes diseñados para DS2. Esta lista contiene propuestas, no una transcripción de fichas confirmadas.
+> **Estado (2026-12-25):** las elecciones que antes estaban pendientes quedaron definidas en este documento como canon de DS2, priorizando que las habilidades se apeguen a las bromas del Discord. Si algún día aparece una ficha real de Roll20 que contradiga una elección, se prioriza la ficha real y se actualiza este documento.
 
 ## Leyenda de usos
 
@@ -45,7 +45,7 @@
 | 3–4 | 2 | 2 | Descanso corto o largo |
 | 5 | 2 | 3 | Descanso corto o largo |
 
-Al nivel 5 conoce 3 cantrips de clase y 6 spells. **Pendientes:** patrón, Don del Pacto, invocaciones y selección real de Roll20.
+Al nivel 5 conoce 3 cantrips de clase y 6 spells. **Definido (DS2):** Patrón **El Servidor** (la entidad que corre el mundo; misteriosa, no villana). Don del Pacto: **Pacto del Tomo** ("el manual de la vida", grimorio digital) → 3 cantrips extra: **Autoguardado** (*Spare the Dying*), **Limpieza de código** (*Prestidigitation*) y **Una manito del copiloto** (*Guidance*). Invocaciones al nivel 5: **Optimizado** (*Agonizing Blast*), **Ctrl+Z** (*Repelling Blast*) y **Modo desarrollador** (*Devil's Sight*). *Mirror Image* se conserva como técnica DS2 aprobada por Tomy ("No quiero morir"), fuera de la lista básica.
 
 ---
 
@@ -68,7 +68,7 @@ Al nivel 5 conoce 3 cantrips de clase y 6 spells. **Pendientes:** patrón, Don d
 
 **Ataque Furtivo:** 1d6 en nivel 1, 2d6 en nivel 3, 3d6 en nivel 5. Funciona con arco y daga si reúne sus condiciones. La referencia «2.000 horas al pedo» **es de Jhony, no del Negro**.
 
-**Pendiente:** arquetipo de pícaro en Roll20. Si eligió Tramposo Arcano, también obtendrá conjuros y cantrips.
+**Definido (DS2):** arquetipo **Tramposo Arcano**. *Mage Hand Legerdemain* → **"Control remoto"** (mano invisible). Cantrips: **"Control remoto"** (*Mage Hand*) y **"Pone el audio"** (*Prestidigitation*). Spell de nivel 1: **"Modo incógnito"** (*Disguise Self*). A nivel 5 puede preparar hasta 4 spells de nivel 1 (2 de ellos de encantamiento/ilusión), sin cambiar sus habilidades marciales.
 
 ---
 
@@ -89,6 +89,10 @@ Al nivel 5 conoce 3 cantrips de clase y 6 spells. **Pendientes:** patrón, Don d
 | Salió una edición coleccionista | Fast Movement | Pasiva | Siempre bajo condiciones | 5 |
 
 **Frenesí (2014):** permite un ataque cuerpo a cuerpo con arma como acción adicional en turnos posteriores mientras dure la Furia; al terminar, causa un nivel de agotamiento. Atacar con la segunda hacha y atacar mediante Frenesí compiten por la misma acción adicional. La bebida puede aparecer en la animación, pero **la derrota de Boca es el chiste principal**.
+
+**Balance definido (DS2):**
+- **¿Y sabés qué más?** — acción, 1 vez por turno, requiere Furia activa: onda sonora en cruz de 5 casillas (centro + 4 adyacentes) a rango 1, **4 de daño fijo**. No gasta Furias extra ni escala con nivel; el daño extra de la Furia ya viene por el arma. No se puede usar el mismo turno que Frenesí.
+- **Doble jugada (Negro)** — acción adicional, 1 vez por turno: intercambia arco↔daga y mueve **1 casilla** gratis; no hace daño ni permite un ataque extra ese turno. Sirve para reposicionarse y cambiar de rango sin gastar la acción.
 
 ---
 
@@ -116,7 +120,7 @@ Al nivel 5 conoce 3 cantrips de clase y 6 spells. **Pendientes:** patrón, Don d
 | 4 | 4 | Descanso corto o largo |
 | 5 | 5 | Descanso corto o largo |
 
-La recuperación de ki requiere el descanso pertinente y al menos 30 minutos de meditación. **Pendiente:** Tradición Monástica real de Roll20.
+La recuperación de ki requiere el descanso pertinente y al menos 30 minutos de meditación. **Definido (DS2):** Tradición Monástica **Vía de la Mano Abierta**. Técnica de Mano Abierta (nivel 3, al usar *Flurry of Blows*): **"Pisotón accidental"** (derriba *prone*), **"Empujón de 2.000 horas"** (empuja 1 casilla) y **"Ni te muevas"** (sin reacción hasta su próximo turno). Al nivel 5, *Stunning Strike* (**"La concha de tu madre"**) sigue costando 1 ki por intento.
 
 ---
 
@@ -128,6 +132,7 @@ La recuperación de ki requiere el descanso pertinente y al menos 30 minutos de 
 |---|---|---|---|---|
 | ¡Callate la boca! | Vicious Mockery | Cantrip | ∞ | 1 |
 | Paraguayo trucho | Minor Illusion | Cantrip | ∞ | 1 |
+| Chisme | Message | Cantrip | ∞ | 4 |
 | Chaleco reflectante | Light (aasimar de *Monsters of the Multiverse*) | Cantrip racial | ∞ | 1 |
 | Chipá calentito | Healing Word | Spell 1 | Slots | 1 |
 | ¡UUUUYYYY, HIJO DE PUTA! | Heroism | Spell 1 | Slots | 1 |
@@ -143,7 +148,7 @@ La recuperación de ki requiere el descanso pertinente y al menos 30 minutos de 
 | El peor concierto | Hypnotic Pattern | Spell 3 | Slots | 5 |
 | No te me mueras, ura | Mass Healing Word | Spell 3 | Slots | 5 |
 
-**Importante:** hay **9 spells candidatos** en la tabla y el bardo de nivel 5 conoce **8**; hay que elegir cuáles se quedan. La versión racial de Rowan está pendiente de confirmar; *Light* corresponde a la variante citada. «Anamencua» es una broma de los demás, no una muletilla propia de Papasito.
+**Importante:** hay **9 spells candidatos** en la tabla y el bardo de nivel 5 conoce **8**. **Definido (DS2):** se queda **"Anamencua"** (*Dissonant Whispers*) fuera porque es una broma de los demás y no una muletilla propia de Papasito; los otros 8 forman la lista preparada al nivel 5. **Versión racial definida:** **Aasimar Protector** (rasgos de *Monsters of the Multiverse*): *Light* (**Chaleco reflectante**), *Healing Hands* (**Sopa paraguaya**) y *Celestial Revelation: Radiant Soul* (**"Ojos blancos"** al nivel 3). **Colegio Bárdico definido:** **Colegio de la Elocuencia** (los insultos de *¡Callate la boca!* encajan con su forma de bardear; *Silver Tongue* y *Unsettling Words* son sus rasgos de nivel 3).
 
 | Nivel | Slots nivel 1 | Slots nivel 2 | Slots nivel 3 |
 |---|---:|---:|---:|
@@ -153,7 +158,7 @@ La recuperación de ki requiere el descanso pertinente y al menos 30 minutos de 
 | 4 | 4 | 3 | — |
 | 5 | 4 | 3 | 2 |
 
-Los slots vuelven con descanso largo; desde nivel 5 la Inspiración Bárdica también se recupera con descanso corto (Font of Inspiration). **Pendiente:** Colegio Bárdico y selección real de Roll20.
+Los slots vuelven con descanso largo; desde nivel 5 la Inspiración Bárdica también se recupera con descanso corto (Font of Inspiration). La lista queda en 8 spells, 3 cantrips de clase y 1 cantrip racial.
 
 ---
 
@@ -174,8 +179,10 @@ Los slots vuelven con descanso largo; desde nivel 5 la Inspiración Bárdica tam
 | La Doncella | Sacred Weapon | Channel Divinity | 1 uso compartido/descanso corto o largo | 3 |
 | Fuera, murganeos | Turn the Unholy | Channel Divinity | Misma reserva | 3 |
 | No era mi elo | Lesser Restoration (Juramento) | Spell 2 | Slots | 5 |
+| Campanita | Toll the Dead (Blessed Warrior) | Cantrip | ∞ | 2 |
+| Aguantá un toque | Spare the Dying (Blessed Warrior) | Cantrip | ∞ | 2 |
 
-Otros spells de juramento pendientes de renombrar: *Protection from Evil and Good* (nivel 3) y *Zone of Truth* (nivel 5). *Lesser Restoration* también es spell de juramento. **Mordida Sagrada y los spells gastan la misma reserva de slots.**
+Spells de juramento renombrados (DS2): *Protection from Evil and Good* (nivel 3) → **Escudo de la jermu**; *Zone of Truth* (nivel 5) → **Palabra de Tomy**; *Lesser Restoration* (nivel 5) → **No era mi elo**. **Mordida Sagrada y los spells gastan la misma reserva de slots.**
 
 | Nivel | Slots nivel 1 | Slots nivel 2 |
 |---|---:|---:|
@@ -184,7 +191,7 @@ Otros spells de juramento pendientes de renombrar: *Protection from Evil and Goo
 | 3–4 | 3 | — |
 | 5 | 4 | 2 |
 
-Solago no obtiene cantrips de paladín por defecto. Opción: estilo de combate *Blessed Warrior* (de *Tasha's Cauldron of Everything*) para 2 cantrips de clérigo.
+**Definido (DS2):** Solago usa el estilo de combate **Blessed Warrior** (*Tasha's Cauldron of Everything*): dos cantrips de clérigo, **Campanita** (*Toll the Dead*) y **Aguantá un toque** (*Spare the Dying*), que se lanzan con Carisma. No recibe otros cantrips de paladín.
 
 ---
 
@@ -205,13 +212,13 @@ Solago no obtiene cantrips de paladín por defecto. Opción: estilo de combate *
 | Desapareció Warrior | Wild Shape | Habilidad de clase | 2/descanso corto o largo | 2 |
 | Humo de segunda mano | Halo of Spores | Reacción | Una reacción disponible | 2 |
 | Modo Re Loco | Symbiotic Entity | Especial | Consume un uso de Wild Shape | 2 |
-| Hongos curativos | Curación adaptada por Tomy | **Técnica DS2** | Pendiente de definir | 2 (propuesto) |
+| Hongos curativos | Curación adaptada por Tomy | **Técnica DS2** | 1/descanso corto o largo; reacción; cura fija 10 PV a un aliado a 4 casillas | 2 (propuesto) |
 | La pálida | Blindness/Deafness (Esporas) | Spell 2 | Slots | 3 |
 | Hongo gigante | Moonbeam | Spell 2 | Slots | 3 |
 | No te morís, ura | Lesser Restoration | Spell 2 | Slots | 3 |
 | Tormenta de Jujuy | Call Lightning | Spell 3 | Slots | 5 |
 
-Spells del Círculo pendientes de renombrar: *Gentle Repose* (nivel 3), *Animate Dead* y *Gaseous Form* (nivel 5). Los hechizos preparados se rigen por nivel de druida + modificador de Sabiduría; los del círculo están siempre preparados.
+Spells del Círculo renombrados (DS2): *Gentle Repose* (nivel 3) → **Todavía no, ura**; *Animate Dead* (nivel 5) → **Los pibes del jardín**; *Gaseous Form* (nivel 5) → **Humo de primera**. Los hechizos preparados se rigen por nivel de druida + modificador de Sabiduría; los del círculo están siempre preparados.
 
 | Nivel | Slots nivel 1 | Slots nivel 2 | Slots nivel 3 |
 |---|---:|---:|---:|
@@ -221,7 +228,7 @@ Spells del Círculo pendientes de renombrar: *Gentle Repose* (nivel 3), *Animate
 | 4 | 4 | 3 | — |
 | 5 | 4 | 3 | 2 |
 
-Los slots se recuperan con descanso largo; Wild Shape con descanso corto o largo. La habilidad especial de curación aún necesita coste y efecto definidos.
+Los slots se recuperan con descanso largo; Wild Shape con descanso corto o largo. **Coste y efecto definidos de «Hongos curativos»:** reacción cuando un aliado a 4 casillas recibe daño; cura fija **10 PV** (≈1d6 + Sabiduría) y **no consume Wild Shape**; 1 uso por descanso corto o largo. La versión jugable simplificada usa el valor fijo sin tirada.
 
 ---
 
@@ -233,11 +240,11 @@ Los slots se recuperan con descanso largo; Wild Shape con descanso corto o largo
 | Negro | 0 (salvo subclase) | Sin reserva general | — |
 | Papafrita | 0 | 3 Furias | Largo |
 | Jhony | 0 | 5 ki | Corto/largo |
-| Papasito | 2 de clase + Light racial* | Slots 4/3/2; Inspiración | Largo; Inspiración también corto desde nivel 5 |
-| Solago | 0 (2 opcionales por Blessed Warrior) | Slots 4/2; Lay on Hands | Largo |
+| Papasito | 3 de clase + Light racial* | Slots 4/3/2; Inspiración | Largo; Inspiración también corto desde nivel 5 |
+| Solago | 2 (Blessed Warrior) | Slots 4/2; Lay on Hands | Largo |
 | Warrior | 4 (incluye Chill Touch de Esporas) | Slots 4/3/2; 2 Wild Shape | Largo; Wild Shape corto/largo |
 
-*Depende de la versión de aasimar empleada.*
+*Aasimar Protector con rasgos de Monsters of the Multiverse (incluye Light racial).*
 
 ## Principios de diseño para el combate
 
@@ -249,17 +256,17 @@ Los slots se recuperan con descanso largo; Wild Shape con descanso corto o largo
 6. **Técnicas DS2:** pueden ampliar la variedad, pero deben explicitar acción, objetivo, daño, restricciones y coste antes de implementarse.
 7. **Interfaz:** separar habilidades activas, reacciones, pasivas y conjuros para evitar llenar la barra con efectos que se ejecutan automáticamente.
 
-## Pendientes
+## Pendientes (cerrados para DS2 — 2026-12-25)
 
-- [ ] Comprobar subclases, cantrips, spells y competencias de los cinco originales con Roll20.
-- [ ] Definir patrón, Don del Pacto e invocaciones de Maxi Blanco.
-- [ ] Confirmar la versión de aasimar de Papasito.
-- [ ] Elegir las ocho opciones de spells de Papasito al nivel 5.
-- [ ] Determinar la subclase de Negro, la Tradición Monástica de Jhony y las habilidades de subclase faltantes.
-- [ ] Definir si Solago usa *Blessed Warrior*.
-- [ ] Establecer el coste de «Hongos curativos» de Warrior.
-- [ ] Equilibrar «Doble jugada» del Negro y «¿Y sabés qué más?» de Papafrita.
-- [ ] Afinar nombres provisionales que todavía no remiten claramente a anécdotas del Discord.
+- [x] Comprobar con Roll20: se define todo como canon de DS2; si aparece una ficha real que contradiga una elección, se prioriza la ficha real.
+- [x] Patrón, Don del Pacto e invocaciones de Maxi Blanco: **El Servidor / Pacto del Tomo / Optimizado, Ctrl+Z, Modo desarrollador**.
+- [x] Versión de aasimar de Papasito: **Protector (MotM)**.
+- [x] Spells de Papasito nivel 5: 8 elegidos; se descarta **Anamencua**; Colegio de la Elocuencia.
+- [x] Subclase de Negro y Tradición de Jhony: **Tramposo Arcano** y **Vía de la Mano Abierta**.
+- [x] Solago usa **Blessed Warrior** (**Campanita**, **Aguantá un toque**).
+- [x] Coste de «Hongos curativos» de Warrior: reacción, 1/descanso corto o largo, 10 PV a 4 casillas, sin gastar Wild Shape.
+- [x] Equilibrio de «Doble jugada» y «¿Y sabés qué más?»: definidos arriba (acción adicional 1/turno, 1 casilla; y acción 1/turno en Furia, cruz de 5 a 4 de daño).
+- [x] Nombres provisionales: renombrados los spells de solago/druida y las técnicas de subclase con nombres de broma del grupo; los que quedan se toman como definitivos salvo corrección del usuario.
 
 ## Referencias de reglas
 

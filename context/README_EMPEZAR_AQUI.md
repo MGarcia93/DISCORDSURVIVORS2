@@ -41,6 +41,6 @@
 
 **Confirmado y ya definido en contenido/juego (2026-12-24):** transición al mundo D&D y su causa inicial (prólogo), Tomi como DM, mundo creado y abandonado por Maxi, muerte permanente sin reemplazo (el integrante sigue en escenas), final y regreso al Discord (C4 Stage 3), campaña adaptada de Phandelver (4 capítulos, 50 combates), clases de los personajes (`documentos/03_PERSONAJES.md`, `discord_survivors_2_habilidades.md`), reglas implementadas (d20, línea temporal por velocidad, tablero táctico con alturas, descansos y consumibles), stack web TypeScript + Vite con Canvas 2D.
 
-**Pendiente real (no bloquea jugar):** detalles finos de fichas (sección "Pendientes" de `discord_survivors_2_habilidades.md`), mecánica de economía (oro/tienda/reputación autorada sin implementar), estrés (no definido / fuera de alcance), balance final (T16) y arte de animaciones de héroe en curso. Ver `documentos/07_DECISIONES_ABIERTAS.md`.
+**Pendiente real (no bloquea jugar):** economía (oro/tienda/reputación autorada sin implementar), estrés (no definido / fuera de alcance), balance final (T16) y arte de animaciones de héroe en curso. Las fichas quedaron definidas en `discord_survivors_2_habilidades.md`. Ver `documentos/07_DECISIONES_ABIERTAS.md`.
 
 La prioridad del agente sigue siendo entregas jugables verificables; el repositorio actual ya es jugable (ver `README.md` de la raíz).
