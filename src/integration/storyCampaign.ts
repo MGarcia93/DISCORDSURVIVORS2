@@ -251,6 +251,11 @@ function collectSetFlag(cue: Cue | undefined, into: Record<string, StoryScalar>)
   into[key] = value;
 }
 
+export const GOLD_REWARD_FLAG = 'reward.gold';
+const CURRENCY_COPPER: Readonly<Record<string, number>> = {
+  copper: 1, silver: 10, electrum: 50, gold: 100, platinum: 1000,
+};
+
 function collectGrantReward(cue: Cue, into: Record<string, StoryScalar>, options: StoryEffectOptions): void {
   if (cue.type !== 'effect' || cue.command !== 'grantReward') return;
   const itemId = cue.parameters.itemId;
@@ -258,10 +263,20 @@ function collectGrantReward(cue: Cue, into: Record<string, StoryScalar>, options
   const amount = typeof quantity === 'number' && Number.isSafeInteger(quantity) && quantity > 0 ? quantity : 1;
   if (typeof itemId === 'string' && itemId.trim()) into[storyInventoryFlag(itemId)] = amount;
   const rewards = options.consumableRewards ?? {};
+  let goldCents = 0;
   for (const [key, value] of Object.entries(cue.parameters)) {
     const consumableId = rewards[key];
-    if (!consumableId || typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0) continue;
-    into[storyInventoryFlag(consumableId)] = value;
+    if (consumableId && typeof value === 'number' && Number.isSafeInteger(value) && value > 0) {
+      into[storyInventoryFlag(consumableId)] = value;
+    }
+    const rate = CURRENCY_COPPER[key];
+    if (rate !== undefined && typeof value === 'number' && Number.isSafeInteger(value) && value > 0) {
+      goldCents += value * rate;
+    }
+  }
+  if (goldCents > 0) {
+    const current = typeof into[GOLD_REWARD_FLAG] === 'number' ? (into[GOLD_REWARD_FLAG] as number) : 0;
+    into[GOLD_REWARD_FLAG] = Math.round(current * 100 + goldCents) / 100;
   }
 }
 

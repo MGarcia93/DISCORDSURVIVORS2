@@ -1584,10 +1584,10 @@ const document = {
 
 
 
-    "entry": ["c2.s1.step2.provisions", "c2.s1.step2.shop", "c2.s1.step2.lot", "c2.s1.step2.tavern", "c2.s1.step2.sildarReward", "c2.s1.step2.rumors", "c2.s1.step2.close"],
+    "entry": ["c2.s1.step2.provisions", "c2.s1.step2.shop", "c2.s1.step2.lot", "c2.s1.step2.tavern", "c2.s1.step2.sildarReward", "c2.s1.step2.rumors", "c2.s1.step2.close", "c2.s1.step2.reward"],
     "cues": [
       { "id": "c2.s1.step2.provisions", "type": "scene", "sourceBlocks": ["c2.s1.step2.b0004"], "blocks": ["c2.s1.step2.b0004", "c2.s1.step2.b0006", "c2.s1.step2.b0008", "c2.s1.step2.b0010", "c2.s1.step2.b0012", "c2.s1.step2.b0014", "c2.s1.step2.b0016", "c2.s1.step2.b0018", "c2.s1.step2.b0020", "c2.s1.step2.b0022", "c2.s1.step2.b0024", "c2.s1.step2.b0026", "c2.s1.step2.b0028", "c2.s1.step2.b0030", "c2.s1.step2.b0032"] },
-      { "id": "c2.s1.step2.reward", "type": "effect", "sourceBlocks": ["c2.s1.step2.b0014"], "command": "grantReward", "parameters": {}, "binding": { "status": "pending", "issueId": "c2.s1.step2.i.reward" } },
+      { "id": "c2.s1.step2.reward", "type": "effect", "sourceBlocks": ["c2.s1.step2.b0014"], "command": "grantReward", "parameters": { "gold": 40 }, "binding": { "status": "pending", "issueId": "c2.s1.step2.i.reward" } },
       { "id": "c2.s1.step2.shop", "type": "activity", "sourceBlocks": ["c2.s1.step2.b0034"], "activityType": "shop", "binding": { "status": "pending", "issueId": "c2.s1.step2.i.shop" }, "outcomes": [{ "id": "c2.s1.step2.shopDone", "blocks": ["c2.s1.step2.b0034"], "next": { "kind": "block", "id": "c2.s1.step2.b0074" } }] },
       { "id": "c2.s1.step2.lot", "type": "choice", "sourceBlocks": ["c2.s1.step2.b0042"], "options": [
         { "id": "c2.s1.step2.lotNegotiate", "label": "Negociar un lote de provisiones", "blocks": ["c2.s1.step2.b0044", "c2.s1.step2.b0046"], "next": { "kind": "pending", "issueId": "c2.s1.step2.i.negotiation" }, "sequence": ["c2.s1.step2.negotiation"] },

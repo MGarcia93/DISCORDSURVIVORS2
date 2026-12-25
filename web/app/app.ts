@@ -16,7 +16,7 @@ import { createEncounterController } from '../../src/application/encounters/enco
 import type { EncounterCommands, EncounterEvents } from '../../src/application/encounters/encounterController.js';
 import { initializeRunResources } from '../../src/integration/campaignBattle.js';
 import type { ActorBinding, RunResources } from '../../src/integration/campaignBattle.js';
-import { EmptyAuthoredScene } from '../../src/integration/storyCampaign.js';
+import { EmptyAuthoredScene, GOLD_REWARD_FLAG } from '../../src/integration/storyCampaign.js';
 import { createNarrativePlayer, createNarrativeSession } from '../../src/narrative/narrativeSession.js';
 import type { NarrativePlayer, NarrativeSession } from '../../src/narrative/narrativeSession.js';
 import { projectCampaignMap } from '../campaign/mapModel.js';
@@ -85,6 +85,8 @@ interface ActiveRun {
   readonly party: readonly ActorBinding[];
   readonly inventory: readonly { readonly potionId: string; readonly quantity: number }[];
   readonly reserves: NonNullable<CampaignSnapshot['reserves']>;
+  /** Gold earned through authored story rewards; spending/shops are not implemented. */
+  gold: number;
   readonly factBuffer: Map<string, BattleFact[]>;
   /** Authored scene effects waiting for the next activity result transition. */
   pendingFlags: Readonly<Record<string, StoryScalar>>;
@@ -237,7 +239,7 @@ function createRun(fixture: AppFixture, generation: number, slot: CampaignSlot, 
     player: createNarrativePlayer({ consumed: restored?.snapshot.consumedScenes ?? [] }),
     content, fullContent, rosterState, progression, lastReward: null,
     resources: resources.value, party, get inventory() { return controller.inventory(); },
-    reserves: restored?.snapshot.reserves ?? [], factBuffer, pendingFlags: {}, storyResultFlags, storyBarks,
+    reserves: restored?.snapshot.reserves ?? [], gold: restored?.snapshot.gold ?? 0, factBuffer, pendingFlags: {}, storyResultFlags, storyBarks,
     partyPrompted: !!restored,
     sequence: 0, selectedMapStageId: null, dialogue };
 }
@@ -280,6 +282,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       const bytes = encodeCampaignSnapshot({ saveVersion: 2, fixtureId: active.fixture.id, campaign: checkpoint,
         party: active.party, resources: active.controller.resources(), consumedScenes: active.player.consumedScenes(),
         inventory: active.inventory, reserves: active.reserves,
+        ...(active.gold > 0 ? { gold: active.gold } : {}),
         ...(active.progression.characters.length > 0 ? { progression: active.progression } : {}) }, saveContext);
       const result = storage.write(active.slot, bytes, active.savedBytes);
       if (!result.ok) throw new Error(result.message);
@@ -519,6 +522,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       selected: active.party.map((binding) => binding.actorDefinitionId),
       applied: active.party.map((binding) => binding.actorDefinitionId),
       consumables: consumedItems(active.inventory),
+      gold: active.gold,
       onClose() { screen.dispose(); },
       onApply(ids) { screen.dispose(); rebuildWithSquad(active, ids); },
       onUseItem(heroId, potionId) { screen.dispose(); useItem(heroId, potionId); },
@@ -536,6 +540,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       if (!created.ok) throw new Error(created.error.message);
       const snapshot: CampaignSnapshot = { saveVersion: 2, fixtureId: active.fixture.id,
         campaign: checkpoint, party, resources, consumedScenes: active.player.consumedScenes(), inventory, reserves,
+        ...(active.gold > 0 ? { gold: active.gold } : {}),
         ...(active.progression.characters.length > 0 ? { progression: active.progression } : {}) };
       candidate = createRun(active.fixture, generation + 1, active.slot, active.savedBytes,
         { snapshot, owner: created.value },
@@ -842,8 +847,12 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     });
     return true;
   }
-  /** Consumable rewards arrive as generic story inventory flags; add them to the shared bag once per transition. */
-  function grantStoryConsumables(active: ActiveRun, flags: Readonly<Record<string, StoryScalar>>): void {
+  /** Authored rewards arrive as generic flags; add consumables to the bag and gold to the wallet once per transition. */
+  function applyStoryRewards(active: ActiveRun, flags: Readonly<Record<string, StoryScalar>>): void {
+    const gold = flags[GOLD_REWARD_FLAG];
+    if (typeof gold === 'number' && Number.isFinite(gold) && gold > 0) {
+      active.gold = Math.round((active.gold + gold) * 100) / 100;
+    }
     const grants: { potionId: string; quantity: number }[] = [];
     for (const [key, value] of Object.entries(flags)) {
       if (typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0) continue;
@@ -865,7 +874,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       payload: { activityInstanceId: view.activeActivity.id, method,
         ...(Object.keys(flags).length > 0 ? { flags } : {}) } });
     if (!result.ok) return result.message;
-    grantStoryConsumables(active, flags);
+    applyStoryRewards(active, flags);
     autosave(active);
     return null;
   }
@@ -1172,7 +1181,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       shell.setMessage('This encounter requires the tactical board');
       return;
     }
-    if (battle.phase === 'finished') { active.dialogue?.consumer.end(); grantStoryConsumables(active, active.storyResultFlags.current); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); return; }
+    if (battle.phase === 'finished') { active.dialogue?.consumer.end(); applyStoryRewards(active, active.storyResultFlags.current); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); return; }
     const presentation = resolveFixtureTactical(active.fixture, battle.snapshot.combat.encounter.encounterId);
     if (!presentation) { shell.setMessage('This encounter has no tactical map'); return; }
     battleHost.dataset.active = 'true';
@@ -1278,7 +1287,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!result.ok) return failure(result.message, result.code);
     const view = active.controller.view()?.battle;
     if (!view) return failure('No active battle');
-    if (view.phase === 'finished') { grantStoryConsumables(active, active.storyResultFlags.current); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); }
+    if (view.phase === 'finished') { applyStoryRewards(active, active.storyResultFlags.current); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); }
     if (!('kind' in view) || view.kind !== 'tactical') return failure('The encounter is no longer tactical');
     return { ok: true, value: { view, facts } };
   }

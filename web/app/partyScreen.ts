@@ -50,6 +50,8 @@ export interface PartyScreenOptions {
   readonly selected: readonly string[];
   readonly applied: readonly string[];
   readonly consumables: readonly PartyConsumableView[];
+  /** Gold earned from story rewards; spending is not available. */
+  readonly gold?: number;
   readonly initialTab?: PartyTab;
   readonly notice?: string;
   readonly onApply: (heroIds: readonly string[]) => void;
@@ -226,9 +228,12 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     }
     const info = el('aside', 'pmenu-group-info');
     const carried = options.consumables.filter((entry) => entry.quantity > 0);
+    const gold = options.gold ?? 0;
+    const goldText = Number.isInteger(gold) ? String(gold) : gold.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
     info.append(el('h3', '', 'Ready to march'),
       el('p', '', `${applied.length} members in formation`),
       el('p', '', `${options.roster.length - applied.length} members in reserve`),
+      el('p', 'party-gold', `Gold: ${goldText}`),
       el('p', '', carried.length ? carried.map((entry) => `${entry.label} ×${entry.quantity}`).join(' · ') : 'No consumables carried'),
       control('Change formation', 'party-change-formation', () => changeTab('formation')));
     layout.append(lineup, info);

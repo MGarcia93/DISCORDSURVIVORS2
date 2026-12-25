@@ -21,6 +21,8 @@ export interface CampaignSnapshot {
   /** Character XP, levels and learned abilities; absent in older saves, which start at level one. */
   readonly progression?: ProgressionState;
   readonly reserves?: ReserveResources;
+  /** Gold earned from authored story rewards; absent in older saves, which start at zero. */
+  readonly gold?: number;
 }
 export interface CampaignSaveContext {
   readonly definition: CampaignDefinition;
@@ -47,10 +49,14 @@ export function decodeCampaignSnapshot(raw: string, resolve: CampaignSaveResolve
     const optionalInventory = Object.hasOwn(value, 'inventory');
     const optionalProgression = Object.hasOwn(value, 'progression');
     const optionalReserves = Object.hasOwn(value, 'reserves');
+    const optionalGold = Object.hasOwn(value, 'gold');
     const saveKeys = ['saveVersion', 'fixtureId', 'campaign', 'party', 'resources', 'consumedScenes',
       ...(optionalInventory ? ['inventory'] : []), ...(optionalProgression ? ['progression'] : []),
-      ...(optionalReserves ? ['reserves'] : [])];
+      ...(optionalReserves ? ['reserves'] : []), ...(optionalGold ? ['gold'] : [])];
     if (!keys(value, saveKeys) || typeof value.fixtureId !== 'string') return invalid('Invalid campaign save fields');
+    if (optionalGold && (typeof value.gold !== 'number' || !Number.isFinite(value.gold) || value.gold < 0)) {
+      return invalid('Invalid gold');
+    }
     if (optionalProgression) {
       const progression = value.progression;
       if (!record(progression) || !keys(progression, ['characters', 'awardedSteps'])

@@ -72,4 +72,4 @@ Las habilidades deben ser **datos + ejecutor común**, no 50 implementaciones de
 
 Definidos e implementados: d20 (1 natural falla, 20 natural critica), iniciativa por velocidad (línea temporal), daño/defensa/curación, estados (`poisoned`/`stunned`/`prone`), usos por habilidad, movimiento/alturas/áreas, descansos de stage y consumibles compartidos (ver `README.md`, `13_PLAN_COMBATE_TACTICO.md`, `19_PANTALLA_TACTICA.md`, `web/consumables.ts`). Las clases de los personajes están en `context/discord_survivors_2_habilidades.md`.
 
-Sigue pendiente (no bloquea jugar): economía (oro/tienda/reputación authorada sin mecánica), estrés (no definido / fuera de alcance), balance final (T16) y revisión de fichas solo si aparece una ficha real de Roll20 que contradiga lo definido en `context/discord_survivors_2_habilidades.md`.
+Sigue pendiente (no bloquea jugar): estrés (no definido / fuera de alcance), balance final (T16) y revisión de fichas solo si aparece una ficha real de Roll20 que contradiga lo definido en `context/discord_survivors_2_habilidades.md`. La economía quedó decidida: solo se gana oro de la historia (persistido y visible), sin tienda ni compras.

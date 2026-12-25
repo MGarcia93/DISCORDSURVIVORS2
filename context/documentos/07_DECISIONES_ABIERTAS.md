@@ -24,6 +24,7 @@ Este documento reemplaza la lista original de decisiones abiertas (noviembre de 
 - **Agencia narrativa:** elecciones y ramas condicionales implementadas (T14, `odd/tasks/narrative-choices-branches.md`).
 - **Plataforma:** web con TypeScript + Vite y tablero Canvas 2D (`05_TECNOLOGIA_ARQUITECTURA.md`, `package.json`); Phaser quedó como preferencia no usada.
 - **Permisos de publicación:** fuera de alcance; proyecto interno sin fines de lucro para amigos.
+- **Economía:** decidido (2026-12-25): solo se **gana oro** desde recompensas autoradas de la historia (monedas de `grantReward` convertidas a oro; pago de Barthen 40, cofre de C4 129, botín de veteranos 6.65), persistido en el guardado y visible en el panel de grupo. **Sin tienda ni compras**: `exchangeInventory`/soborno, reputación y estrés quedan fuera de alcance.
 
 ### Personajes (clases y kits)
 Definidos en `context/discord_survivors_2_habilidades.md`: Maxi Blanco (7R41D0R), Negro (Broferatus), Papafrita (Maximliano, Quebrantahuesos), Jhony (monje humano), Papasito (Rowan, aasimar bardo), Solago (paladín de Devoción) y Warrior (druida del Círculo de las Esporas). Solago y Warrior ya están integrados al juego.
@@ -31,7 +32,7 @@ Definidos en `context/discord_survivors_2_habilidades.md`: Maxi Blanco (7R41D0R)
 ## Pendiente real (no bloquea jugar)
 
 - **Detalles finos de fichas:** definidos en `context/discord_survivors_2_habilidades.md` (subclases, pacto, aasimar, spells, Blessed Warrior, coste de curación y balance de las dos técnicas DS2); solo se revisan si aparece una ficha real de Roll20 que contradiga algo o si el usuario corrige un nombre.
-- **Economía (oro/tienda/reputación):** el guion existe (pago de 10 oro por Barthen, negociación/tienda en `c2.s1.step2`, pago de Sildar, descuento por reputación) y `StoryContext.inventory` tiene `gold`, pero no hay mecánica implementada: no hay oro persistido, tienda ni ejecución de recompensas de monedas.
+- **Economía de gasto (tienda/soborno/reputación):** fuera de alcance por decisión del usuario: solo se gana oro de la historia, no se compra nada. El oro ganado ya se persiste y se muestra en el panel de grupo.
 - **Estrés:** no está definido ni forma parte del alcance actual.
 - **Arte:** animaciones de ataque a distancia/casteo de héroes (encargo en curso; ver `context/referencias/spitre/BRIEF_ANIMACIONES_RANGED_Y_CAST.md`).
 - **Balance (T16):** primer pase automático; falta playtest humano.

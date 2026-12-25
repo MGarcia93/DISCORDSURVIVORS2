@@ -69,6 +69,23 @@ test('optional inventory preserves legacy bytes and rejects malformed stock', ()
     expect(JSON.stringify(snapshot)).toBe(legacy);
   }
 });
+test('optional gold round trips and rejects malformed values', () => {
+  const snapshot = setup().snapshot();
+  const legacy = JSON.stringify(snapshot);
+  const decoded = decodeCampaignSnapshot(legacy, resolve);
+  expect(decoded.ok && Object.hasOwn(decoded.snapshot, 'gold')).toBe(false);
+  for (const gold of [0, 12.5, 129]) {
+    const raw = encodeCampaignSnapshot({ ...snapshot, gold }, resolve);
+    const restored = decodeCampaignSnapshot(raw, resolve);
+    expect(restored.ok && restored.snapshot.gold).toBe(gold);
+  }
+  for (const gold of [null, '5', -1, true, {}, []]) {
+    const raw = JSON.stringify({ ...snapshot, gold });
+    expect(decodeCampaignSnapshot(raw, resolve)).toEqual({ ok: false, code: 'invalid', message: 'Invalid gold' });
+    expect(() => encodeCampaignSnapshot(JSON.parse(raw), resolve)).toThrow('Invalid gold');
+  }
+});
+
 function setup() {
   const created = createCampaign(fixture.definition, fixture.references, { instanceId: 'run' });
   if (!created.ok) throw new Error(created.error.message);

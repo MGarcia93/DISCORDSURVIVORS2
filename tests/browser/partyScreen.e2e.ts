@@ -145,10 +145,12 @@ test('shared inventory targets only wounded applied heroes and persists healing 
   await page.evaluate(key => {
     const save = JSON.parse(localStorage.getItem(key)!);
     save.resources[0].hp = 10;
+    save.gold = 12.5;
     save.inventory = [{ potionId: 'potion', quantity: 2 }];
     localStorage.setItem(key, JSON.stringify(save));
   }, KEY);
   await load(page);
+  await expect(page.locator('.party-gold')).toHaveText('Gold: 12.5');
   const before = await stored(page);
   await page.getByTestId('party-tab-inventory').click();
   await page.getByTestId('party-item-potion').click();
@@ -162,7 +164,7 @@ test('shared inventory targets only wounded applied heroes and persists healing 
   await expect(page.getByTestId('party-notice')).toContainText('HP 10 → 16');
   await expect(page.getByTestId('party-item-potion')).toContainText('1');
   const saved = JSON.parse((await stored(page))!);
-  expect([saved.resources[0].hp, saved.inventory[0].quantity]).toEqual([16, 1]);
+  expect([saved.resources[0].hp, saved.inventory[0].quantity, saved.gold]).toEqual([16, 1, 12.5]);
   await load(page);
   await expect(page.getByTestId('party-overview-papafrita')).toContainText('16 / 32');
   await page.getByTestId('party-tab-inventory').click();

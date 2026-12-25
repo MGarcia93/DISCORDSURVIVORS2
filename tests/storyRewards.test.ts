@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
 import { storyCampaignFixture } from '../web/app/fixtures.js';
+import { GOLD_REWARD_FLAG, storyInventoryFlag } from '../src/integration/storyCampaign.js';
 import { storyInventoryFromFlags } from '../web/app/storyContext.js';
 import { createStoryCatalog } from '../src/story/storyCatalog.js';
 import { loaders as c2 } from '../src/story/chapters/c2/catalog.js';
-import { storyInventoryFlag } from '../src/integration/storyCampaign.js';
 
 const emptyContext = {
   flags: {}, actors: {}, members: {}, inventory: {}, history: [], results: {}, consumed: [],
@@ -32,6 +32,16 @@ test('story inventory facts are derived from persisted flags and drive the Redbr
     expect(branch.condition(keyed, event), sceneId).toBe(true);
     expect(branch.condition(missing, event), sceneId).toBe(false);
   }
+});
+
+test('authored currency rewards become gold without a shop', async () => {
+  const veteran = await storyCampaignFixture.loadSceneEffects!('c4.s2.step2.before');
+  expect(veteran[GOLD_REWARD_FLAG]).toBe(6.65);
+  const chest = await storyCampaignFixture.loadOptionEffects!('c4.s1.step5.event', undefined, emptyContext);
+  expect(chest['c4.s1.step5.try-open']?.[GOLD_REWARD_FLAG]).toBe(129);
+  const barthen = await storyCampaignFixture.loadSceneEffects!('c2.s1.step2.event', undefined,
+    { ...emptyContext, flags: { sildar_resultado: 'muerto' } });
+  expect(barthen[GOLD_REWARD_FLAG]).toBe(40);
 });
 
 test('the Redbrand key flag is readable from either giver step once persisted', async () => {
