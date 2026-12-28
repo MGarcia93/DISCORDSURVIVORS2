@@ -64,6 +64,18 @@
 
 **Jhony:** Noooo, otra vez esa mierda.
 
+**Negro:** Che, ¿y por qué no hiciste un juego de esos que avanzás y le pegás a todos y listo?
+
+**Tomy:** ¿Un beat 'em up?
+
+**Negro:** ¡ESO! ¡SI ME ENTENDISTE! ¡¿POR QUÉ NO LO HICISTE?! ¡Y PODRÍA SER MULTIJUGADOR!
+
+**Jhony:** Y multijugador.
+
+**Tomy:** ¡PORQUE YA PREPARÉ ESTO, PELOTUDOS!
+
+**Negro:** Bueno, era una idea.
+
 **Tomy:** ¡PAGUÉ 20 DÓLARES Y ME TOMÉ EL TIEMPO DE PREPARAR TODO PARA QUE DESPUÉS NO JUEGUEN!
 
 **Papafrita:** JAJAJAJA.

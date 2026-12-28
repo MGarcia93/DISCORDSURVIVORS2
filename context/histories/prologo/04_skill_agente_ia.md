@@ -58,6 +58,12 @@
 >
 > Adaptando objetos y diálogos a las personalidades registradas...
 >
+> Queja registrada: ¿por qué no hiciste un juego de esos que avanzás y le pegás a todos?
+>
+> Traducción: reclamo por beat 'em up multijugador.
+>
+> Estado de la queja: pendiente.
+>
 > Contexto actualizado.
 >
 > **Skill discord-survivors: ACTIVA.**

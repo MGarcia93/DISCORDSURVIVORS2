@@ -20,6 +20,18 @@
 
 **Maxi Blanco:** Ahí está. Crucen.
 
+**Negro:** Che, Maxi. ¿Por qué no hiciste un juego de esos que avanzás y le pegás a un montón de tipos que te salen al cruce?
+
+**Maxi Blanco:** ¿Un beat 'em up?
+
+**Negro:** ¡ESO! ¡SI ME ENTENDISTE! ¡¿POR QUÉ NO LO HICISTE?! ¡Y PODRÍA SER MULTIJUGADOR!
+
+**Jhony:** Y multijugador.
+
+**Maxi Blanco:** Crucen el portal, pelotudos.
+
+**Negro:** Estaba preguntando nomás.
+
 *El grupo comienza a acercarse al portal.*
 
 **SISTEMA:**

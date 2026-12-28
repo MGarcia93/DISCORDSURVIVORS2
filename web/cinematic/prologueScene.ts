@@ -55,6 +55,12 @@ export const prologueSceneOne = {
         { speaker: 'papasito', expression: 'neutral', text: 'Bueno, vamos, que ya es hora.' },
         { speaker: 'solago', expression: 'neutral', text: 'Dale, activá esa mierda.' },
         { speaker: 'maxi', expression: 'neutral', text: 'Ahí está. Crucen.' },
+        { speaker: 'negro', expression: 'neutral', text: 'Che, Maxi. ¿Por qué no hiciste un juego de esos que avanzás y le pegás a un montón de tipos que te salen al cruce?' },
+        { speaker: 'maxi', expression: 'neutral', text: '¿Un beat \'em up?' },
+        { speaker: 'negro', expression: 'neutral', text: '¡ESO! ¡SI ME ENTENDISTE! ¡¿POR QUÉ NO LO HICISTE?! ¡Y PODRÍA SER MULTIJUGADOR!' },
+        { speaker: 'jhony', expression: 'neutral', text: 'Y multijugador.' },
+        { speaker: 'maxi', expression: 'neutral', text: 'Crucen el portal, pelotudos.' },
+        { speaker: 'negro', expression: 'neutral', text: 'Estaba preguntando nomás.' },
       ],
     },
     {

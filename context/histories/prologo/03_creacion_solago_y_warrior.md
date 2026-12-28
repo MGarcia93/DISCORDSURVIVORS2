@@ -144,6 +144,18 @@
 
 **Jhony:** Dale, antes de que aparezca otro boludo.
 
+**Negro:** Che, Tomy. Antes de arrancar... ¿por qué no hiciste un juego de esos que avanzás y le pegás a un montón de tipos?
+
+**Tomy:** ¿Un beat 'em up?
+
+**Negro:** ¡ESO! ¡SI ME ENTENDISTE! ¡¿POR QUÉ NO LO HICISTE?! ¡Y PODRÍA SER MULTIJUGADOR!
+
+**Jhony:** Y multijugador.
+
+**Tomy:** ¡SE SIENTAN Y JUEGAN LA CAMPAÑA!
+
+**Negro:** Bueno, bueno.
+
 **Tomy:** Bueno. Como les decía...
 
 *La pantalla comienza a oscurecerse mientras se escucha el sonido de un dado rodando.*

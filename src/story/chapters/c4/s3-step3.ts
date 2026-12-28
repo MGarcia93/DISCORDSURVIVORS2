@@ -9,8 +9,8 @@ const document = {
     "title": "CAPÍTULO 4 — LA CUEVA DEL ECO DE LAS OLAS",
     "source": {
       "path": "context/histories/chapter-04-wave-echo-cave/stage-03/03_step_3_el_fin_de_la_campana.md",
-      "sha256": "c111b5e6504a040cd3edbfaceabb691dc3cd610da2b351ca5b92d1e4480169ca",
-      "lineCount": 324
+      "sha256": "7af41052195bfacc81581e914f8b0e6bcc5419f8ebd6e2ecde75c6515e47ee5a",
+      "lineCount": 388
     },
     "blocks": [
       {
@@ -64,7 +64,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0007",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 7,
         "lines": [
           "**Estado:** Versión rediseñada con corrección final del diálogo de Maxi y Tomy."
@@ -73,7 +72,8 @@ const document = {
           "id": "speaker.estado",
           "label": "Estado"
         },
-        "text": "Versión rediseñada con corrección final del diálogo de Maxi y Tomy."
+        "text": "Versión rediseñada con corrección final del diálogo de Maxi y Tomy.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0008",
@@ -134,7 +134,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0015",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 15,
         "lines": [
           "**Tomy:** Bueno, después de todo lo que pasaron, finalmente pueden abandonar la mina. Los túneles que antes parecían interminables ahora están en silencio."
@@ -143,7 +142,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Bueno, después de todo lo que pasaron, finalmente pueden abandonar la mina. Los túneles que antes parecían interminables ahora están en silencio."
+        "text": "Bueno, después de todo lo que pasaron, finalmente pueden abandonar la mina. Los túneles que antes parecían interminables ahora están en silencio.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0016",
@@ -172,7 +172,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0019",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 19,
         "lines": [
           "**Tomy:** Nundro está bastante debilitado, pero consigue acompañarlos hasta la entrada."
@@ -181,7 +180,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Nundro está bastante debilitado, pero consigue acompañarlos hasta la entrada."
+        "text": "Nundro está bastante debilitado, pero consigue acompañarlos hasta la entrada.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0020",
@@ -194,7 +194,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0021",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 21,
         "lines": [
           "**Nundro:** Pensé que nunca iba a salir de ese lugar."
@@ -203,7 +202,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "Pensé que nunca iba a salir de ese lugar."
+        "text": "Pensé que nunca iba a salir de ese lugar.",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0022",
@@ -216,7 +216,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0023",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 23,
         "lines": [
           "**Papasito:** Por suerte conseguimos encontrarlo."
@@ -225,7 +224,8 @@ const document = {
           "id": "member.papasito",
           "label": "Papasito"
         },
-        "text": "Por suerte conseguimos encontrarlo."
+        "text": "Por suerte conseguimos encontrarlo.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0024",
@@ -238,7 +238,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0025",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 25,
         "lines": [
           "**Nundro:** Mis hermanos y yo pasamos años buscando esta mina. Nunca imaginamos que terminaríamos así."
@@ -247,7 +246,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "Mis hermanos y yo pasamos años buscando esta mina. Nunca imaginamos que terminaríamos así."
+        "text": "Mis hermanos y yo pasamos años buscando esta mina. Nunca imaginamos que terminaríamos así.",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0026",
@@ -276,7 +276,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0029",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 29,
         "lines": [
           "**Tomy:** Reconoce el lugar donde murió Tharden."
@@ -285,7 +284,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Reconoce el lugar donde murió Tharden."
+        "text": "Reconoce el lugar donde murió Tharden.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0030",
@@ -298,7 +298,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0031",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 31,
         "lines": [
           "**Nundro:** Tharden..."
@@ -307,7 +306,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "Tharden..."
+        "text": "Tharden...",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0032",
@@ -336,7 +336,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0035",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 35,
         "lines": [
           "**Nundro:** Tenemos que llevarlo a casa."
@@ -345,7 +344,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "Tenemos que llevarlo a casa."
+        "text": "Tenemos que llevarlo a casa.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0036",
@@ -358,7 +358,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0037",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 37,
         "lines": [
           "**Tomy:** El grupo ayuda a Nundro a recuperar los restos de Tharden y finalmente abandona Wave Echo Cave."
@@ -367,7 +366,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "El grupo ayuda a Nundro a recuperar los restos de Tharden y finalmente abandona Wave Echo Cave."
+        "text": "El grupo ayuda a Nundro a recuperar los restos de Tharden y finalmente abandona Wave Echo Cave.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0038",
@@ -444,7 +444,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0047",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 47,
         "lines": [
           "**Tomy:** Cuando Gundren ve llegar a su hermano, corre inmediatamente hacia él."
@@ -453,7 +452,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Cuando Gundren ve llegar a su hermano, corre inmediatamente hacia él."
+        "text": "Cuando Gundren ve llegar a su hermano, corre inmediatamente hacia él.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0048",
@@ -466,7 +466,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0049",
         "kind": "dialogue",
-        "expression": "shouting",
         "startLine": 49,
         "lines": [
           "**Gundren:** ¡NUNDRO!"
@@ -475,7 +474,8 @@ const document = {
           "id": "speaker.gundren",
           "label": "Gundren"
         },
-        "text": "¡NUNDRO!"
+        "text": "¡NUNDRO!",
+        "expression": "shouting"
       },
       {
         "id": "c4.s3.step3.b0050",
@@ -504,7 +504,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0053",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 53,
         "lines": [
           "**Gundren:** ¡Sabía que tenían que encontrarte!"
@@ -513,7 +512,8 @@ const document = {
           "id": "speaker.gundren",
           "label": "Gundren"
         },
-        "text": "¡Sabía que tenían que encontrarte!"
+        "text": "¡Sabía que tenían que encontrarte!",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0054",
@@ -526,7 +526,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0055",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 55,
         "lines": [
           "**Nundro:** No habría salido de ahí sin ellos."
@@ -535,7 +534,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "No habría salido de ahí sin ellos."
+        "text": "No habría salido de ahí sin ellos.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0056",
@@ -564,7 +564,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0059",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 59,
         "lines": [
           "**Gundren:** ¿Y nuestro hermano?"
@@ -573,7 +572,8 @@ const document = {
           "id": "speaker.gundren",
           "label": "Gundren"
         },
-        "text": "¿Y nuestro hermano?"
+        "text": "¿Y nuestro hermano?",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0060",
@@ -586,7 +586,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0061",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 61,
         "lines": [
           "**Nundro:** No sobrevivió."
@@ -595,7 +594,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "No sobrevivió."
+        "text": "No sobrevivió.",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0062",
@@ -624,7 +624,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0065",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 65,
         "lines": [
           "**Tomy:** Aunque perdieron a Tharden, los dos hermanos supervivientes finalmente vuelven a estar juntos."
@@ -633,7 +632,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Aunque perdieron a Tharden, los dos hermanos supervivientes finalmente vuelven a estar juntos."
+        "text": "Aunque perdieron a Tharden, los dos hermanos supervivientes finalmente vuelven a estar juntos.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0066",
@@ -646,7 +646,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0067",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 67,
         "lines": [
           "**Gundren:** Vamos a recuperar esa mina. Por Tharden."
@@ -655,7 +654,8 @@ const document = {
           "id": "speaker.gundren",
           "label": "Gundren"
         },
-        "text": "Vamos a recuperar esa mina. Por Tharden."
+        "text": "Vamos a recuperar esa mina. Por Tharden.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0068",
@@ -668,7 +668,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0069",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 69,
         "lines": [
           "**Nundro:** Por los tres."
@@ -677,7 +676,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "Por los tres."
+        "text": "Por los tres.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0070",
@@ -738,7 +738,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0077",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 77,
         "lines": [
           "**Tomy:** Nundro reúne las pertenencias de sus dos hermanos. Ya conoce lo que ocurrió con Gundren y acaba de recuperar los restos de Tharden."
@@ -747,7 +746,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Nundro reúne las pertenencias de sus dos hermanos. Ya conoce lo que ocurrió con Gundren y acaba de recuperar los restos de Tharden."
+        "text": "Nundro reúne las pertenencias de sus dos hermanos. Ya conoce lo que ocurrió con Gundren y acaba de recuperar los restos de Tharden.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0078",
@@ -760,7 +760,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0079",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 79,
         "lines": [
           "**Nundro:** Los tres empezamos esta búsqueda juntos."
@@ -769,7 +768,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "Los tres empezamos esta búsqueda juntos."
+        "text": "Los tres empezamos esta búsqueda juntos.",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0080",
@@ -798,7 +798,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0083",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 83,
         "lines": [
           "**Nundro:** Y ahora soy el único que queda."
@@ -807,7 +806,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "Y ahora soy el único que queda."
+        "text": "Y ahora soy el único que queda.",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0084",
@@ -820,7 +820,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0085",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 85,
         "lines": [
           "**Papasito:** Por lo menos encontramos la mina. Lo que ellos querían conseguir."
@@ -829,7 +828,8 @@ const document = {
           "id": "member.papasito",
           "label": "Papasito"
         },
-        "text": "Por lo menos encontramos la mina. Lo que ellos querían conseguir."
+        "text": "Por lo menos encontramos la mina. Lo que ellos querían conseguir.",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0086",
@@ -842,7 +842,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0087",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 87,
         "lines": [
           "**Nundro:** Sí. Y no pienso abandonarla."
@@ -851,7 +850,8 @@ const document = {
           "id": "speaker.nundro",
           "label": "Nundro"
         },
-        "text": "Sí. Y no pienso abandonarla."
+        "text": "Sí. Y no pienso abandonarla.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0088",
@@ -864,7 +864,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0089",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 89,
         "lines": [
           "**Tomy:** Nundro decide continuar el proyecto de sus hermanos. Será difícil, pero intentará recuperar la mina en nombre de los tres."
@@ -873,7 +872,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Nundro decide continuar el proyecto de sus hermanos. Será difícil, pero intentará recuperar la mina en nombre de los tres."
+        "text": "Nundro decide continuar el proyecto de sus hermanos. Será difícil, pero intentará recuperar la mina en nombre de los tres.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0090",
@@ -934,7 +934,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0097",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 97,
         "lines": [
           "**Tomy:** Con la Araña Negra derrotada, la amenaza que había perseguido a los Rockseeker finalmente termina."
@@ -943,7 +942,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Con la Araña Negra derrotada, la amenaza que había perseguido a los Rockseeker finalmente termina."
+        "text": "Con la Araña Negra derrotada, la amenaza que había perseguido a los Rockseeker finalmente termina.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0098",
@@ -956,7 +956,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0099",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 99,
         "lines": [
           "**Tomy:** La noticia del descubrimiento de Wave Echo Cave empieza a extenderse. Los comerciantes y habitantes del pueblo ven una oportunidad para recuperar la prosperidad que alguna vez tuvo la región."
@@ -965,7 +964,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "La noticia del descubrimiento de Wave Echo Cave empieza a extenderse. Los comerciantes y habitantes del pueblo ven una oportunidad para recuperar la prosperidad que alguna vez tuvo la región."
+        "text": "La noticia del descubrimiento de Wave Echo Cave empieza a extenderse. Los comerciantes y habitantes del pueblo ven una oportunidad para recuperar la prosperidad que alguna vez tuvo la región.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0100",
@@ -1010,7 +1010,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0105",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 105,
         "lines": [
           "**Tomy:** Gundren y Nundro comienzan a organizar la reconstrucción de la mina y la recuperación de los túneles derrumbados."
@@ -1019,7 +1018,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Gundren y Nundro comienzan a organizar la reconstrucción de la mina y la recuperación de los túneles derrumbados."
+        "text": "Gundren y Nundro comienzan a organizar la reconstrucción de la mina y la recuperación de los túneles derrumbados.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0106",
@@ -1048,7 +1048,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0109",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 109,
         "lines": [
           "**Tomy:** Nundro comienza a buscar ayuda para recuperar la mina y continuar el trabajo de sus hermanos."
@@ -1057,7 +1056,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Nundro comienza a buscar ayuda para recuperar la mina y continuar el trabajo de sus hermanos."
+        "text": "Nundro comienza a buscar ayuda para recuperar la mina y continuar el trabajo de sus hermanos.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0110",
@@ -1086,7 +1086,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0113",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 113,
         "lines": [
           "**Tomy:** Nezznar queda bajo custodia para responder por sus crímenes."
@@ -1095,7 +1094,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Nezznar queda bajo custodia para responder por sus crímenes."
+        "text": "Nezznar queda bajo custodia para responder por sus crímenes.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0114",
@@ -1124,7 +1124,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0117",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 117,
         "lines": [
           "**Tomy:** La Araña Negra murió en el enfrentamiento final. Sus planes terminaron definitivamente."
@@ -1133,7 +1132,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "La Araña Negra murió en el enfrentamiento final. Sus planes terminaron definitivamente."
+        "text": "La Araña Negra murió en el enfrentamiento final. Sus planes terminaron definitivamente.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0118",
@@ -1162,7 +1162,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0121",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 121,
         "lines": [
           "**Tomy:** La Forja de los Hechizos todavía conserva a su antiguo guardián. Los Rockseeker tendrán que resolver esa situación antes de poder volver a utilizarla."
@@ -1171,7 +1170,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "La Forja de los Hechizos todavía conserva a su antiguo guardián. Los Rockseeker tendrán que resolver esa situación antes de poder volver a utilizarla."
+        "text": "La Forja de los Hechizos todavía conserva a su antiguo guardián. Los Rockseeker tendrán que resolver esa situación antes de poder volver a utilizarla.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0122",
@@ -1200,7 +1200,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0125",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 125,
         "lines": [
           "**Tomy:** La Forja ya está libre de su guardián, aunque todavía será necesario restaurar buena parte de las instalaciones."
@@ -1209,7 +1208,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "La Forja ya está libre de su guardián, aunque todavía será necesario restaurar buena parte de las instalaciones."
+        "text": "La Forja ya está libre de su guardián, aunque todavía será necesario restaurar buena parte de las instalaciones.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0126",
@@ -1270,7 +1270,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0133",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 133,
         "lines": [
           "**Tomy:** Harbin Wester les entrega la recompensa prometida por acabar con los saqueadores de Wyvern Tor."
@@ -1279,7 +1278,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Harbin Wester les entrega la recompensa prometida por acabar con los saqueadores de Wyvern Tor."
+        "text": "Harbin Wester les entrega la recompensa prometida por acabar con los saqueadores de Wyvern Tor.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0134",
@@ -1292,7 +1292,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0135",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 135,
         "lines": [
           "**Jhony:** Bueno, por fin cobramos esto también."
@@ -1301,7 +1300,8 @@ const document = {
           "id": "member.jhony",
           "label": "Jhony"
         },
-        "text": "Bueno, por fin cobramos esto también."
+        "text": "Bueno, por fin cobramos esto también.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0136",
@@ -1442,7 +1442,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0153",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 153,
         "lines": [
           "**Tomy:** Y bueno, muchachos… hasta acá llegamos."
@@ -1451,7 +1450,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Y bueno, muchachos… hasta acá llegamos."
+        "text": "Y bueno, muchachos… hasta acá llegamos.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0154",
@@ -1464,7 +1464,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0155",
         "kind": "dialogue",
-        "expression": "thinking",
         "startLine": 155,
         "lines": [
           "**Jhony:** ¿Ahora sí podemos volver?"
@@ -1473,7 +1472,8 @@ const document = {
           "id": "member.jhony",
           "label": "Jhony"
         },
-        "text": "¿Ahora sí podemos volver?"
+        "text": "¿Ahora sí podemos volver?",
+        "expression": "thinking"
       },
       {
         "id": "c4.s3.step3.b0156",
@@ -1486,7 +1486,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0157",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 157,
         "lines": [
           "**Tomy:** Sí."
@@ -1495,7 +1494,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Sí."
+        "text": "Sí.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0158",
@@ -1508,7 +1508,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0159",
         "kind": "dialogue",
-        "expression": "smug",
         "startLine": 159,
         "lines": [
           "**Negro:** No le preguntes más, por las dudas."
@@ -1517,7 +1516,8 @@ const document = {
           "id": "member.negro",
           "label": "Negro"
         },
-        "text": "No le preguntes más, por las dudas."
+        "text": "No le preguntes más, por las dudas.",
+        "expression": "smug"
       },
       {
         "id": "c4.s3.step3.b0160",
@@ -1530,7 +1530,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0161",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 161,
         "lines": [
           "**Maxi Blanco:** Bueno, Tomi. Al final nos hiciste terminar la puta campaña."
@@ -1539,7 +1538,8 @@ const document = {
           "id": "member.maxi",
           "label": "Maxi Blanco"
         },
-        "text": "Bueno, Tomi. Al final nos hiciste terminar la puta campaña."
+        "text": "Bueno, Tomi. Al final nos hiciste terminar la puta campaña.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0162",
@@ -1552,7 +1552,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0163",
         "kind": "dialogue",
-        "expression": "uncomfortable",
         "startLine": 163,
         "lines": [
           "**Tomy:** Y sí. La otra vez me la dejaron tirada."
@@ -1561,7 +1560,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Y sí. La otra vez me la dejaron tirada."
+        "text": "Y sí. La otra vez me la dejaron tirada.",
+        "expression": "uncomfortable"
       },
       {
         "id": "c4.s3.step3.b0164",
@@ -1574,7 +1574,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0165",
         "kind": "dialogue",
-        "expression": "smug",
         "startLine": 165,
         "lines": [
           "**Papafrita:** Esta vez no podés decir que no jugamos."
@@ -1583,7 +1582,8 @@ const document = {
           "id": "member.papafrita",
           "label": "Papafrita"
         },
-        "text": "Esta vez no podés decir que no jugamos."
+        "text": "Esta vez no podés decir que no jugamos.",
+        "expression": "smug"
       },
       {
         "id": "c4.s3.step3.b0166",
@@ -1596,7 +1596,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0167",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 167,
         "lines": [
           "**Tomy:** No. Esta vez no."
@@ -1605,7 +1604,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "No. Esta vez no."
+        "text": "No. Esta vez no.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0168",
@@ -1634,7 +1634,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0171",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 171,
         "lines": [
           "**Tomy:** Yo había preparado esa campaña hace años. Siempre me quedó pendiente terminarla con ustedes."
@@ -1643,7 +1642,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Yo había preparado esa campaña hace años. Siempre me quedó pendiente terminarla con ustedes."
+        "text": "Yo había preparado esa campaña hace años. Siempre me quedó pendiente terminarla con ustedes.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0172",
@@ -1656,7 +1656,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0173",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 173,
         "lines": [
           "**Tomy:** Así que… gracias por jugarla."
@@ -1665,7 +1664,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Así que… gracias por jugarla."
+        "text": "Así que… gracias por jugarla.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0174",
@@ -1694,7 +1694,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0177",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 177,
         "lines": [
           "**Papasito:** Estuvo buena, Tomi."
@@ -1703,7 +1702,8 @@ const document = {
           "id": "member.papasito",
           "label": "Papasito"
         },
-        "text": "Estuvo buena, Tomi."
+        "text": "Estuvo buena, Tomi.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0178",
@@ -1964,7 +1964,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0210",
         "kind": "dialogue",
-        "expression": "surprised",
         "startLine": 210,
         "lines": [
           "**Solago:** Che, se está borrando todo."
@@ -1973,7 +1972,8 @@ const document = {
           "id": "member.solago",
           "label": "Solago"
         },
-        "text": "Che, se está borrando todo."
+        "text": "Che, se está borrando todo.",
+        "expression": "surprised"
       },
       {
         "id": "c4.s3.step3.b0211",
@@ -1986,7 +1986,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0212",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 212,
         "lines": [
           "**Tomy:** Sí. Estoy cerrando el mundo."
@@ -1995,7 +1994,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Sí. Estoy cerrando el mundo."
+        "text": "Sí. Estoy cerrando el mundo.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0213",
@@ -2008,7 +2008,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0214",
         "kind": "dialogue",
-        "expression": "angry",
         "startLine": 214,
         "lines": [
           "**Jhony:** Sacanos antes de cerrar."
@@ -2017,7 +2016,8 @@ const document = {
           "id": "member.jhony",
           "label": "Jhony"
         },
-        "text": "Sacanos antes de cerrar."
+        "text": "Sacanos antes de cerrar.",
+        "expression": "angry"
       },
       {
         "id": "c4.s3.step3.b0215",
@@ -2030,7 +2030,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0216",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 216,
         "lines": [
           "**Tomy:** Sí, Jhony. Ya los saco."
@@ -2039,7 +2038,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Sí, Jhony. Ya los saco."
+        "text": "Sí, Jhony. Ya los saco.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0217",
@@ -2052,7 +2052,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0218",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 218,
         "lines": [
           "**Maxi Blanco:** Che, Tomi, igual tengo que reconocerte algo."
@@ -2061,7 +2060,8 @@ const document = {
           "id": "member.maxi",
           "label": "Maxi Blanco"
         },
-        "text": "Che, Tomi, igual tengo que reconocerte algo."
+        "text": "Che, Tomi, igual tengo que reconocerte algo.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0219",
@@ -2074,7 +2074,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0220",
         "kind": "dialogue",
-        "expression": "thinking",
         "startLine": 220,
         "lines": [
           "**Tomy:** ¿Qué cosa?"
@@ -2083,7 +2082,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "¿Qué cosa?"
+        "text": "¿Qué cosa?",
+        "expression": "thinking"
       },
       {
         "id": "c4.s3.step3.b0221",
@@ -2096,7 +2096,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0222",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 222,
         "lines": [
           "**Maxi Blanco:** Agarraste un mundo que yo había dejado tirado y terminaste haciendo un juego entero."
@@ -2105,7 +2104,8 @@ const document = {
           "id": "member.maxi",
           "label": "Maxi Blanco"
         },
-        "text": "Agarraste un mundo que yo había dejado tirado y terminaste haciendo un juego entero."
+        "text": "Agarraste un mundo que yo había dejado tirado y terminaste haciendo un juego entero.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0223",
@@ -2118,7 +2118,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0224",
         "kind": "dialogue",
-        "expression": "smug",
         "startLine": 224,
         "lines": [
           "**Tomy:** Y bueno, alguien lo tenía que terminar."
@@ -2127,7 +2126,8 @@ const document = {
           "id": "narrator.tomi",
           "label": "Tomy"
         },
-        "text": "Y bueno, alguien lo tenía que terminar."
+        "text": "Y bueno, alguien lo tenía que terminar.",
+        "expression": "smug"
       },
       {
         "id": "c4.s3.step3.b0225",
@@ -2140,7 +2140,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0226",
         "kind": "dialogue",
-        "expression": "laughing",
         "startLine": 226,
         "lines": [
           "**Maxi Blanco:** ¡JAJAJA, LA CONCHA DE TU MADRE!"
@@ -2149,7 +2148,8 @@ const document = {
           "id": "member.maxi",
           "label": "Maxi Blanco"
         },
-        "text": "¡JAJAJA, LA CONCHA DE TU MADRE!"
+        "text": "¡JAJAJA, LA CONCHA DE TU MADRE!",
+        "expression": "laughing"
       },
       {
         "id": "c4.s3.step3.b0227",
@@ -2274,7 +2274,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0242",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 242,
         "lines": [
           "**Jhony:** ¿Hola? ¿Me escuchan?"
@@ -2283,7 +2282,8 @@ const document = {
           "id": "member.jhony",
           "label": "Jhony"
         },
-        "text": "¿Hola? ¿Me escuchan?"
+        "text": "¿Hola? ¿Me escuchan?",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0243",
@@ -2296,7 +2296,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0244",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 244,
         "lines": [
           "**Papasito:** Sí, ahí se escucha."
@@ -2305,7 +2304,8 @@ const document = {
           "id": "member.papasito",
           "label": "Papasito"
         },
-        "text": "Sí, ahí se escucha."
+        "text": "Sí, ahí se escucha.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0245",
@@ -2318,7 +2318,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0246",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 246,
         "lines": [
           "**Maxi Blanco:** Estamos todos."
@@ -2327,7 +2326,8 @@ const document = {
           "id": "member.maxi",
           "label": "Maxi Blanco"
         },
-        "text": "Estamos todos."
+        "text": "Estamos todos.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0247",
@@ -2356,7 +2356,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0250",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 250,
         "lines": [
           "**Negro:** Bueno, ¿qué jugamos?"
@@ -2365,7 +2364,8 @@ const document = {
           "id": "member.negro",
           "label": "Negro"
         },
-        "text": "Bueno, ¿qué jugamos?"
+        "text": "Bueno, ¿qué jugamos?",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0251",
@@ -2378,7 +2378,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0252",
         "kind": "dialogue",
-        "expression": "thinking",
         "startLine": 252,
         "lines": [
           "**Maxi Blanco:** ¿Ya estás buscando otro juego?"
@@ -2387,7 +2386,8 @@ const document = {
           "id": "member.maxi",
           "label": "Maxi Blanco"
         },
-        "text": "¿Ya estás buscando otro juego?"
+        "text": "¿Ya estás buscando otro juego?",
+        "expression": "thinking"
       },
       {
         "id": "c4.s3.step3.b0253",
@@ -2400,7 +2400,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0254",
         "kind": "dialogue",
-        "expression": "neutral",
         "startLine": 254,
         "lines": [
           "**Negro:** Y sí."
@@ -2409,7 +2408,8 @@ const document = {
           "id": "member.negro",
           "label": "Negro"
         },
-        "text": "Y sí."
+        "text": "Y sí.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0255",
@@ -2422,7 +2422,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0256",
         "kind": "dialogue",
-        "expression": "confused",
         "startLine": 256,
         "lines": [
           "**Jhony:** Te pasaste todo el camino pidiendo salir."
@@ -2431,7 +2430,8 @@ const document = {
           "id": "member.jhony",
           "label": "Jhony"
         },
-        "text": "Te pasaste todo el camino pidiendo salir."
+        "text": "Te pasaste todo el camino pidiendo salir.",
+        "expression": "confused"
       },
       {
         "id": "c4.s3.step3.b0257",
@@ -2444,7 +2444,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0258",
         "kind": "dialogue",
-        "expression": "smug",
         "startLine": 258,
         "lines": [
           "**Negro:** Porque quería jugar otra cosa."
@@ -2453,7 +2452,8 @@ const document = {
           "id": "member.negro",
           "label": "Negro"
         },
-        "text": "Porque quería jugar otra cosa."
+        "text": "Porque quería jugar otra cosa.",
+        "expression": "smug"
       },
       {
         "id": "c4.s3.step3.b0259",
@@ -2466,7 +2466,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0260",
         "kind": "dialogue",
-        "expression": "smug",
         "startLine": 260,
         "lines": [
           "**Maxi Blanco:** Ah, no querías dejar de jugar. Querías cambiar de juego."
@@ -2475,7 +2474,8 @@ const document = {
           "id": "member.maxi",
           "label": "Maxi Blanco"
         },
-        "text": "Ah, no querías dejar de jugar. Querías cambiar de juego."
+        "text": "Ah, no querías dejar de jugar. Querías cambiar de juego.",
+        "expression": "smug"
       },
       {
         "id": "c4.s3.step3.b0261",
@@ -2488,7 +2488,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0262",
         "kind": "dialogue",
-        "expression": "shouting",
         "startLine": 262,
         "lines": [
           "**Negro:** ¡Y SÍ! ¿Para qué te pensás que pregunté?"
@@ -2497,7 +2496,8 @@ const document = {
           "id": "member.negro",
           "label": "Negro"
         },
-        "text": "¡Y SÍ! ¿Para qué te pensás que pregunté?"
+        "text": "¡Y SÍ! ¿Para qué te pensás que pregunté?",
+        "expression": "shouting"
       },
       {
         "id": "c4.s3.step3.b0263",
@@ -2510,7 +2510,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0264",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 264,
         "lines": [
           "**Papafrita:** Yo tengo uno que podríamos probar…"
@@ -2519,7 +2518,8 @@ const document = {
           "id": "member.papafrita",
           "label": "Papafrita"
         },
-        "text": "Yo tengo uno que podríamos probar…"
+        "text": "Yo tengo uno que podríamos probar…",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0265",
@@ -2532,7 +2532,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0266",
         "kind": "dialogue",
-        "expression": "smug",
         "startLine": 266,
         "lines": [
           "**Negro:** No, ese no."
@@ -2541,7 +2540,8 @@ const document = {
           "id": "member.negro",
           "label": "Negro"
         },
-        "text": "No, ese no."
+        "text": "No, ese no.",
+        "expression": "smug"
       },
       {
         "id": "c4.s3.step3.b0267",
@@ -2554,7 +2554,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0268",
         "kind": "dialogue",
-        "expression": "surprised",
         "startLine": 268,
         "lines": [
           "**Papafrita:** ¡Pero si no te dije cuál!"
@@ -2563,7 +2562,8 @@ const document = {
           "id": "member.papafrita",
           "label": "Papafrita"
         },
-        "text": "¡Pero si no te dije cuál!"
+        "text": "¡Pero si no te dije cuál!",
+        "expression": "surprised"
       },
       {
         "id": "c4.s3.step3.b0269",
@@ -2576,7 +2576,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0270",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 270,
         "lines": [
           "**Negro:** Bueno, decí."
@@ -2585,7 +2584,8 @@ const document = {
           "id": "member.negro",
           "label": "Negro"
         },
-        "text": "Bueno, decí."
+        "text": "Bueno, decí.",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0271",
@@ -2598,7 +2598,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0272",
         "kind": "dialogue",
-        "expression": "talking",
         "startLine": 272,
         "lines": [
           "**Papafrita:** Es uno que salió hace poco. Tiene un sistema de progresión que al principio parece medio complicado, pero cuando entendés cómo funcionan las distintas…"
@@ -2607,7 +2606,8 @@ const document = {
           "id": "member.papafrita",
           "label": "Papafrita"
         },
-        "text": "Es uno que salió hace poco. Tiene un sistema de progresión que al principio parece medio complicado, pero cuando entendés cómo funcionan las distintas…"
+        "text": "Es uno que salió hace poco. Tiene un sistema de progresión que al principio parece medio complicado, pero cuando entendés cómo funcionan las distintas…",
+        "expression": "talking"
       },
       {
         "id": "c4.s3.step3.b0273",
@@ -2620,7 +2620,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0274",
         "kind": "dialogue",
-        "expression": "bored",
         "startLine": 274,
         "lines": [
           "**Jhony:** Ya me arrepentí de preguntar."
@@ -2629,7 +2628,8 @@ const document = {
           "id": "member.jhony",
           "label": "Jhony"
         },
-        "text": "Ya me arrepentí de preguntar."
+        "text": "Ya me arrepentí de preguntar.",
+        "expression": "bored"
       },
       {
         "id": "c4.s3.step3.b0275",
@@ -2642,7 +2642,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0276",
         "kind": "dialogue",
-        "expression": "smug",
         "startLine": 276,
         "lines": [
           "**Maxi Blanco:** Vos no preguntaste."
@@ -2651,7 +2650,8 @@ const document = {
           "id": "member.maxi",
           "label": "Maxi Blanco"
         },
-        "text": "Vos no preguntaste."
+        "text": "Vos no preguntaste.",
+        "expression": "smug"
       },
       {
         "id": "c4.s3.step3.b0277",
@@ -2664,7 +2664,6 @@ const document = {
       {
         "id": "c4.s3.step3.b0278",
         "kind": "dialogue",
-        "expression": "bored",
         "startLine": 278,
         "lines": [
           "**Jhony:** Peor."
@@ -2673,7 +2672,8 @@ const document = {
           "id": "member.jhony",
           "label": "Jhony"
         },
-        "text": "Peor."
+        "text": "Peor.",
+        "expression": "bored"
       },
       {
         "id": "c4.s3.step3.b0279",
@@ -2949,10 +2949,10 @@ const document = {
       },
       {
         "id": "c4.s3.step3.b0313",
-        "kind": "separator",
+        "kind": "heading",
         "startLine": 313,
         "lines": [
-          "---"
+          "### EASTER EGG — LA QUEJA LLEGÓ A DESTINO"
         ]
       },
       {
@@ -2965,10 +2965,10 @@ const document = {
       },
       {
         "id": "c4.s3.step3.b0315",
-        "kind": "heading",
+        "kind": "direction",
         "startLine": 315,
         "lines": [
-          "### NOTAS DE IMPLEMENTACIÓN"
+          "*La pantalla sigue negra. Pero la notificación del servidor vuelve a sonar.*"
         ]
       },
       {
@@ -2981,64 +2981,690 @@ const document = {
       },
       {
         "id": "c4.s3.step3.b0317",
-        "kind": "text",
+        "kind": "dialogue",
         "startLine": 317,
         "lines": [
-          "- Las fichas muertas siguen apareciendo y actuando en todas las cinemáticas de la campaña, no solo en el cierre. La explicación del final no inicia esa presencia ni implica una resurrección para el combate."
-        ]
+          "**Negro:** Che, antes de irnos."
+        ],
+        "speaker": {
+          "id": "member.negro",
+          "label": "Negro"
+        },
+        "text": "Che, antes de irnos.",
+        "expression": "neutral"
       },
       {
         "id": "c4.s3.step3.b0318",
-        "kind": "text",
+        "kind": "blank",
         "startLine": 318,
         "lines": [
-          "- No se agrega una escena especial para justificar esa representación ni se oscurecen retratos en el cierre."
+          ""
         ]
       },
       {
         "id": "c4.s3.step3.b0319",
-        "kind": "text",
+        "kind": "dialogue",
         "startLine": 319,
         "lines": [
-          "- En las cinemáticas, las fichas muertas pueden conversar y realizar las acciones de escena escritas, sin exigir variantes por muerte. Esto no las habilita para combatir, usar habilidades de combate ni realizar pruebas o acciones jugables reservadas a héroes vivos."
-        ]
+          "**Jhony:** ¿Ahora qué?"
+        ],
+        "speaker": {
+          "id": "member.jhony",
+          "label": "Jhony"
+        },
+        "text": "¿Ahora qué?",
+        "expression": "bored"
       },
       {
         "id": "c4.s3.step3.b0320",
-        "kind": "text",
+        "kind": "blank",
         "startLine": 320,
         "lines": [
-          "- El descanso final no devuelve fichas al combate ni borra las muertes registradas. Las condiciones por muerte aplicables a los combates y sus recompensas se conservan."
+          ""
         ]
       },
       {
         "id": "c4.s3.step3.b0321",
-        "kind": "text",
+        "kind": "dialogue",
         "startLine": 321,
         "lines": [
-          "- Los eventos de Gundren, Nezznar y el espectador se resuelven según las decisiones anteriores."
-        ]
+          "**Negro:** ¿Por qué nunca hicieron un juego de esos que avanzás y le pegás a un montón de tipos? Un «bit em ap», ¿o cómo era?"
+        ],
+        "speaker": {
+          "id": "member.negro",
+          "label": "Negro"
+        },
+        "text": "¿Por qué nunca hicieron un juego de esos que avanzás y le pegás a un montón de tipos? Un «bit em ap», ¿o cómo era?",
+        "expression": "smug"
       },
       {
         "id": "c4.s3.step3.b0322",
-        "kind": "text",
+        "kind": "blank",
         "startLine": 322,
         "lines": [
-          "- No hay combates adicionales después de Nezznar."
+          ""
         ]
       },
       {
         "id": "c4.s3.step3.b0323",
-        "kind": "text",
+        "kind": "dialogue",
         "startLine": 323,
         "lines": [
-          "- El descanso obligatorio se aplica al completar el Stage 3, antes del regreso definitivo al Discord."
-        ]
+          "**Jhony:** ¿Cuál?"
+        ],
+        "speaker": {
+          "id": "member.jhony",
+          "label": "Jhony"
+        },
+        "text": "¿Cuál?",
+        "expression": "confused"
       },
       {
         "id": "c4.s3.step3.b0324",
         "kind": "blank",
         "startLine": 324,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0325",
+        "kind": "dialogue",
+        "startLine": 325,
+        "lines": [
+          "**Negro:** Ese, como el de las Tortugas Ninja. El «bit em ap» ese."
+        ],
+        "speaker": {
+          "id": "member.negro",
+          "label": "Negro"
+        },
+        "text": "Ese, como el de las Tortugas Ninja. El «bit em ap» ese.",
+        "expression": "smug"
+      },
+      {
+        "id": "c4.s3.step3.b0326",
+        "kind": "blank",
+        "startLine": 326,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0327",
+        "kind": "dialogue",
+        "startLine": 327,
+        "lines": [
+          "**Jhony:** ¿Un beat 'em up? ¡Negro de mierda! ¿Y multijugador?"
+        ],
+        "speaker": {
+          "id": "member.jhony",
+          "label": "Jhony"
+        },
+        "text": "¿Un beat 'em up? ¡Negro de mierda! ¿Y multijugador?",
+        "expression": "angry"
+      },
+      {
+        "id": "c4.s3.step3.b0328",
+        "kind": "blank",
+        "startLine": 328,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0329",
+        "kind": "dialogue",
+        "startLine": 329,
+        "lines": [
+          "**Negro:** ¡ESO! ¡SI ME ENTENDISTE! ¡¿POR QUÉ NUNCA LO HICIERON?! ¡Y MULTIJUGADOR, PELOTUDO!"
+        ],
+        "speaker": {
+          "id": "member.negro",
+          "label": "Negro"
+        },
+        "text": "¡ESO! ¡SI ME ENTENDISTE! ¡¿POR QUÉ NUNCA LO HICIERON?! ¡Y MULTIJUGADOR, PELOTUDO!",
+        "expression": "angry"
+      },
+      {
+        "id": "c4.s3.step3.b0330",
+        "kind": "blank",
+        "startLine": 330,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0331",
+        "kind": "dialogue",
+        "startLine": 331,
+        "lines": [
+          "**Maxi Blanco:** ¿Otra vez con el beat 'em up? Lo vienen pidiendo desde el primer juego."
+        ],
+        "speaker": {
+          "id": "member.maxi",
+          "label": "Maxi Blanco"
+        },
+        "text": "¿Otra vez con el beat 'em up? Lo vienen pidiendo desde el primer juego.",
+        "expression": "bored"
+      },
+      {
+        "id": "c4.s3.step3.b0332",
+        "kind": "blank",
+        "startLine": 332,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0333",
+        "kind": "dialogue",
+        "startLine": 333,
+        "lines": [
+          "**Negro:** Y nunca nos dieron bola. Se lo pedí como cincuenta veces."
+        ],
+        "speaker": {
+          "id": "member.negro",
+          "label": "Negro"
+        },
+        "text": "Y nunca nos dieron bola. Se lo pedí como cincuenta veces.",
+        "expression": "angry"
+      },
+      {
+        "id": "c4.s3.step3.b0334",
+        "kind": "blank",
+        "startLine": 334,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0335",
+        "kind": "dialogue",
+        "startLine": 335,
+        "lines": [
+          "**Papafrita:** En realidad un beat 'em up tiene un sistema de combate por posiciones, con combos, y si es multijugador habría que sincronizar..."
+        ],
+        "speaker": {
+          "id": "member.papafrita",
+          "label": "Papafrita"
+        },
+        "text": "En realidad un beat 'em up tiene un sistema de combate por posiciones, con combos, y si es multijugador habría que sincronizar...",
+        "expression": "talking"
+      },
+      {
+        "id": "c4.s3.step3.b0336",
+        "kind": "blank",
+        "startLine": 336,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0337",
+        "kind": "dialogue",
+        "startLine": 337,
+        "lines": [
+          "**Jhony:** Callate, Papafrita."
+        ],
+        "speaker": {
+          "id": "member.jhony",
+          "label": "Jhony"
+        },
+        "text": "Callate, Papafrita.",
+        "expression": "angry"
+      },
+      {
+        "id": "c4.s3.step3.b0338",
+        "kind": "blank",
+        "startLine": 338,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0339",
+        "kind": "dialogue",
+        "startLine": 339,
+        "lines": [
+          "**Maxi Blanco:** Ya me tienen podrido con el beat 'em up."
+        ],
+        "speaker": {
+          "id": "member.maxi",
+          "label": "Maxi Blanco"
+        },
+        "text": "Ya me tienen podrido con el beat 'em up.",
+        "expression": "angry"
+      },
+      {
+        "id": "c4.s3.step3.b0340",
+        "kind": "blank",
+        "startLine": 340,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0341",
+        "kind": "system",
+        "startLine": 341,
+        "lines": [
+          "**SISTEMA:**"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0342",
+        "kind": "blank",
+        "startLine": 342,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0343",
+        "kind": "system",
+        "startLine": 343,
+        "lines": [
+          "> AGENTE DE IA: interpretando quejas del usuario Negro..."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0344",
+        "kind": "system",
+        "startLine": 344,
+        "lines": [
+          ">"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0345",
+        "kind": "system",
+        "startLine": 345,
+        "lines": [
+          "> Pedido recurrente: ¿por qué nunca hicieron un juego de esos que avanzás y le pegás a todos? (traducción: beat 'em up)."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0346",
+        "kind": "system",
+        "startLine": 346,
+        "lines": [
+          ">"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0347",
+        "kind": "system",
+        "startLine": 347,
+        "lines": [
+          "> Modalidad solicitada: multijugador."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0348",
+        "kind": "system",
+        "startLine": 348,
+        "lines": [
+          ">"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0349",
+        "kind": "system",
+        "startLine": 349,
+        "lines": [
+          "> Repeticiones detectadas: demasiadas."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0350",
+        "kind": "system",
+        "startLine": 350,
+        "lines": [
+          ">"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0351",
+        "kind": "system",
+        "startLine": 351,
+        "lines": [
+          "> La insistencia fue interpretada como pedido formal."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0352",
+        "kind": "system",
+        "startLine": 352,
+        "lines": [
+          ">"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0353",
+        "kind": "system",
+        "startLine": 353,
+        "lines": [
+          "> Pedido aprobado."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0354",
+        "kind": "system",
+        "startLine": 354,
+        "lines": [
+          ">"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0355",
+        "kind": "system",
+        "startLine": 355,
+        "lines": [
+          "> Regreso al Discord cancelado."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0356",
+        "kind": "system",
+        "startLine": 356,
+        "lines": [
+          ">"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0357",
+        "kind": "system",
+        "startLine": 357,
+        "lines": [
+          "> El grupo no ha vuelto al mundo."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0358",
+        "kind": "system",
+        "startLine": 358,
+        "lines": [
+          ">"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0359",
+        "kind": "system",
+        "startLine": 359,
+        "lines": [
+          "> Cargando siguiente juego... BEAT 'EM UP (MULTIJUGADOR)."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0360",
+        "kind": "blank",
+        "startLine": 360,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0361",
+        "kind": "dialogue",
+        "startLine": 361,
+        "lines": [
+          "**Negro:** ¡JAJAJAJA! ¡LA CONCHA DE TU MADRE! ¡FUNCIONÓ!"
+        ],
+        "speaker": {
+          "id": "member.negro",
+          "label": "Negro"
+        },
+        "text": "¡JAJAJAJA! ¡LA CONCHA DE TU MADRE! ¡FUNCIONÓ!",
+        "expression": "laughing"
+      },
+      {
+        "id": "c4.s3.step3.b0362",
+        "kind": "blank",
+        "startLine": 362,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0363",
+        "kind": "dialogue",
+        "startLine": 363,
+        "lines": [
+          "**Jhony:** ¿Qué? ¡¿QUÉ HICISTE, NEGRO?!"
+        ],
+        "speaker": {
+          "id": "member.jhony",
+          "label": "Jhony"
+        },
+        "text": "¿Qué? ¡¿QUÉ HICISTE, NEGRO?!",
+        "expression": "shouting"
+      },
+      {
+        "id": "c4.s3.step3.b0364",
+        "kind": "blank",
+        "startLine": 364,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0365",
+        "kind": "dialogue",
+        "startLine": 365,
+        "lines": [
+          "**Maxi Blanco:** Se lo tomó literal."
+        ],
+        "speaker": {
+          "id": "member.maxi",
+          "label": "Maxi Blanco"
+        },
+        "text": "Se lo tomó literal.",
+        "expression": "smug"
+      },
+      {
+        "id": "c4.s3.step3.b0366",
+        "kind": "blank",
+        "startLine": 366,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0367",
+        "kind": "dialogue",
+        "startLine": 367,
+        "lines": [
+          "**Tomy:** Dijo «interpretar», no «hacer»..."
+        ],
+        "speaker": {
+          "id": "narrator.tomi",
+          "label": "Tomy"
+        },
+        "text": "Dijo «interpretar», no «hacer»...",
+        "expression": "confused"
+      },
+      {
+        "id": "c4.s3.step3.b0368",
+        "kind": "blank",
+        "startLine": 368,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0369",
+        "kind": "dialogue",
+        "startLine": 369,
+        "lines": [
+          "**Solago:** ¿Y ahora qué hacemos?"
+        ],
+        "speaker": {
+          "id": "member.solago",
+          "label": "Solago"
+        },
+        "text": "¿Y ahora qué hacemos?",
+        "expression": "confused"
+      },
+      {
+        "id": "c4.s3.step3.b0370",
+        "kind": "blank",
+        "startLine": 370,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0371",
+        "kind": "dialogue",
+        "startLine": 371,
+        "lines": [
+          "**Jhony:** ¿Y POR QUÉ A MÍ ME METIERON EN ESTO?"
+        ],
+        "speaker": {
+          "id": "member.jhony",
+          "label": "Jhony"
+        },
+        "text": "¿Y POR QUÉ A MÍ ME METIERON EN ESTO?",
+        "expression": "shouting"
+      },
+      {
+        "id": "c4.s3.step3.b0372",
+        "kind": "blank",
+        "startLine": 372,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0373",
+        "kind": "dialogue",
+        "startLine": 373,
+        "lines": [
+          "**Negro:** Porque dijiste «multijugador». Ahora te aguantás."
+        ],
+        "speaker": {
+          "id": "member.negro",
+          "label": "Negro"
+        },
+        "text": "Porque dijiste «multijugador». Ahora te aguantás.",
+        "expression": "smug"
+      },
+      {
+        "id": "c4.s3.step3.b0374",
+        "kind": "blank",
+        "startLine": 374,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0375",
+        "kind": "direction",
+        "startLine": 375,
+        "lines": [
+          "*La pantalla se pone en blanco. Se escucha un golpe y una voz que grita «¡K.O.!».*"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0376",
+        "kind": "blank",
+        "startLine": 376,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0377",
+        "kind": "separator",
+        "startLine": 377,
+        "lines": [
+          "---"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0378",
+        "kind": "blank",
+        "startLine": 378,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0379",
+        "kind": "heading",
+        "startLine": 379,
+        "lines": [
+          "### NOTAS DE IMPLEMENTACIÓN"
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0380",
+        "kind": "blank",
+        "startLine": 380,
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0381",
+        "kind": "text",
+        "startLine": 381,
+        "lines": [
+          "- Las fichas muertas siguen apareciendo y actuando en todas las cinemáticas de la campaña, no solo en el cierre. La explicación del final no inicia esa presencia ni implica una resurrección para el combate."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0382",
+        "kind": "text",
+        "startLine": 382,
+        "lines": [
+          "- No se agrega una escena especial para justificar esa representación ni se oscurecen retratos en el cierre."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0383",
+        "kind": "text",
+        "startLine": 383,
+        "lines": [
+          "- En las cinemáticas, las fichas muertas pueden conversar y realizar las acciones de escena escritas, sin exigir variantes por muerte. Esto no las habilita para combatir, usar habilidades de combate ni realizar pruebas o acciones jugables reservadas a héroes vivos."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0384",
+        "kind": "text",
+        "startLine": 384,
+        "lines": [
+          "- El descanso final no devuelve fichas al combate ni borra las muertes registradas. Las condiciones por muerte aplicables a los combates y sus recompensas se conservan."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0385",
+        "kind": "text",
+        "startLine": 385,
+        "lines": [
+          "- Los eventos de Gundren, Nezznar y el espectador se resuelven según las decisiones anteriores."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0386",
+        "kind": "text",
+        "startLine": 386,
+        "lines": [
+          "- No hay combates adicionales después de Nezznar."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0387",
+        "kind": "text",
+        "startLine": 387,
+        "lines": [
+          "- El descanso obligatorio se aplica al completar el Stage 3, antes del regreso definitivo al Discord."
+        ]
+      },
+      {
+        "id": "c4.s3.step3.b0388",
+        "kind": "blank",
+        "startLine": 388,
         "lines": [
           ""
         ]
@@ -3427,7 +4053,71 @@ const document = {
           "c4.s3.step3.b0306",
           "c4.s3.step3.b0307",
           "c4.s3.step3.b0309",
-          "c4.s3.step3.b0311"
+          "c4.s3.step3.b0311",
+          "c4.s3.step3.b0313",
+          "c4.s3.step3.b0314",
+          "c4.s3.step3.b0315",
+          "c4.s3.step3.b0316",
+          "c4.s3.step3.b0317",
+          "c4.s3.step3.b0318",
+          "c4.s3.step3.b0319",
+          "c4.s3.step3.b0320",
+          "c4.s3.step3.b0321",
+          "c4.s3.step3.b0322",
+          "c4.s3.step3.b0327",
+          "c4.s3.step3.b0328",
+          "c4.s3.step3.b0329",
+          "c4.s3.step3.b0330",
+          "c4.s3.step3.b0331",
+          "c4.s3.step3.b0332",
+          "c4.s3.step3.b0333",
+          "c4.s3.step3.b0334",
+          "c4.s3.step3.b0335",
+          "c4.s3.step3.b0336",
+          "c4.s3.step3.b0337",
+          "c4.s3.step3.b0338",
+          "c4.s3.step3.b0339",
+          "c4.s3.step3.b0340",
+          "c4.s3.step3.b0341",
+          "c4.s3.step3.b0342",
+          "c4.s3.step3.b0343",
+          "c4.s3.step3.b0344",
+          "c4.s3.step3.b0345",
+          "c4.s3.step3.b0346",
+          "c4.s3.step3.b0347",
+          "c4.s3.step3.b0348",
+          "c4.s3.step3.b0349",
+          "c4.s3.step3.b0350",
+          "c4.s3.step3.b0351",
+          "c4.s3.step3.b0352",
+          "c4.s3.step3.b0353",
+          "c4.s3.step3.b0354",
+          "c4.s3.step3.b0355",
+          "c4.s3.step3.b0356",
+          "c4.s3.step3.b0357",
+          "c4.s3.step3.b0358",
+          "c4.s3.step3.b0359",
+          "c4.s3.step3.b0360",
+          "c4.s3.step3.b0361",
+          "c4.s3.step3.b0362",
+          "c4.s3.step3.b0363",
+          "c4.s3.step3.b0364",
+          "c4.s3.step3.b0365",
+          "c4.s3.step3.b0366",
+          "c4.s3.step3.b0367",
+          "c4.s3.step3.b0368",
+          "c4.s3.step3.b0369",
+          "c4.s3.step3.b0370",
+          "c4.s3.step3.b0371",
+          "c4.s3.step3.b0372",
+          "c4.s3.step3.b0373",
+          "c4.s3.step3.b0374",
+          "c4.s3.step3.b0375",
+          "c4.s3.step3.b0376",
+          "c4.s3.step3.b0323",
+          "c4.s3.step3.b0324",
+          "c4.s3.step3.b0325",
+          "c4.s3.step3.b0326"
         ],
         "sourceBlocks": [
           "c4.s3.step3.b0286",

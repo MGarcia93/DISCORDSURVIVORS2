@@ -11,10 +11,10 @@ async function loadAll() {
 }
 
 describe('Chapter 4 authored dialogue expressions', () => {
-  it('explicitly annotates all 874 dialogue blocks, including the DM and creatures', async () => {
+  it('explicitly annotates all 893 dialogue blocks, including the DM and creatures', async () => {
     const loaded = await loadAll();
     const dialogue = loaded.flatMap((document) => document.blocks).filter((block) => block.kind === 'dialogue');
-    expect(dialogue).toHaveLength(874);
+    expect(dialogue).toHaveLength(893);
     for (const block of dialogue) {
       expect(block, block.id).toHaveProperty('expression');
       expect(DIALOGUE_EXPRESSIONS, block.id).toContain(block.expression);

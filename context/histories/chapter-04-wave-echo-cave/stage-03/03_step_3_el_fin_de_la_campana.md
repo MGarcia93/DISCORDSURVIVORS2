@@ -310,6 +310,70 @@
 
 **FIN.**
 
+### EASTER EGG — LA QUEJA LLEGÓ A DESTINO
+
+*La pantalla sigue negra. Pero la notificación del servidor vuelve a sonar.*
+
+**Negro:** Che, antes de irnos.
+
+**Jhony:** ¿Ahora qué?
+
+**Negro:** ¿Por qué nunca hicieron un juego de esos que avanzás y le pegás a un montón de tipos? Un «bit em ap», ¿o cómo era?
+
+**Jhony:** ¿Cuál?
+
+**Negro:** Ese, como el de las Tortugas Ninja. El «bit em ap» ese.
+
+**Jhony:** ¿Un beat 'em up? ¡Negro de mierda! ¿Y multijugador?
+
+**Negro:** ¡ESO! ¡SI ME ENTENDISTE! ¡¿POR QUÉ NUNCA LO HICIERON?! ¡Y MULTIJUGADOR, PELOTUDO!
+
+**Maxi Blanco:** ¿Otra vez con el beat 'em up? Lo vienen pidiendo desde el primer juego.
+
+**Negro:** Y nunca nos dieron bola. Se lo pedí como cincuenta veces.
+
+**Papafrita:** En realidad un beat 'em up tiene un sistema de combate por posiciones, con combos, y si es multijugador habría que sincronizar...
+
+**Jhony:** Callate, Papafrita.
+
+**Maxi Blanco:** Ya me tienen podrido con el beat 'em up.
+
+**SISTEMA:**
+
+> AGENTE DE IA: interpretando quejas del usuario Negro...
+>
+> Pedido recurrente: ¿por qué nunca hicieron un juego de esos que avanzás y le pegás a todos? (traducción: beat 'em up).
+>
+> Modalidad solicitada: multijugador.
+>
+> Repeticiones detectadas: demasiadas.
+>
+> La insistencia fue interpretada como pedido formal.
+>
+> Pedido aprobado.
+>
+> Regreso al Discord cancelado.
+>
+> El grupo no ha vuelto al mundo.
+>
+> Cargando siguiente juego... BEAT 'EM UP (MULTIJUGADOR).
+
+**Negro:** ¡JAJAJAJA! ¡LA CONCHA DE TU MADRE! ¡FUNCIONÓ!
+
+**Jhony:** ¿Qué? ¡¿QUÉ HICISTE, NEGRO?!
+
+**Maxi Blanco:** Se lo tomó literal.
+
+**Tomy:** Dijo «interpretar», no «hacer»...
+
+**Solago:** ¿Y ahora qué hacemos?
+
+**Jhony:** ¿Y POR QUÉ A MÍ ME METIERON EN ESTO?
+
+**Negro:** Porque dijiste «multijugador». Ahora te aguantás.
+
+*La pantalla se pone en blanco. Se escucha un golpe y una voz que grita «¡K.O.!».*
+
 ---
 
 ### NOTAS DE IMPLEMENTACIÓN
