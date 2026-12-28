@@ -10,6 +10,16 @@ test('discovers every datasheet folder and resolves by id', () => {
   expect(resolveSprite('missing/sheet')).toBeNull();
 });
 
+test('every hero datasheet resolves its rear view, while enemies keep the front view', () => {
+  for (const id of ['negro', 'papasito', 'papafrita', 'maxi', 'johnny', 'solago', 'warrior']) {
+    const sheet = resolveSprite(id);
+    expect(sheet, id).not.toBeNull();
+    expect(sheet?.back?.image, `${id} back image`).toContain('back-sheet.png');
+    expect(sheet?.back?.map.animations.walk?.indices, `${id} back walk`).toHaveLength(8);
+  }
+  expect(resolveSprite('enemies/guerrero')?.back).toBeUndefined();
+});
+
 test('content accepts a sprite reference on actors and abilities and rejects bad shapes', () => {
   const base = {
     schemaVersion: 2,

@@ -19,7 +19,7 @@ import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import { battleOutcomeText } from '../../src/presentation/battleOutcomeText.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
-import { ALLY_CHARACTERS, characterAt, portraitArt } from '../characters.js';
+import { ALLY_CHARACTERS, characterAt } from '../characters.js';
 import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
 import { characterSheet, frameRect } from '../characterSheets.js';
 import { BOARD_THEMES, type BoardProp, type BoardThemeName } from './themes.js';
@@ -30,6 +30,7 @@ import { facingToward } from './facing.js';
 import { STRIKE_MS, strikeClip, strikeFrameIndex } from './strikeAnimation.js';
 import { BOARD_ZOOM_STEP, clampBoardZoom, createBoardZoomSettings, zoomedMapScale } from './boardZoom.js';
 import { portraitSource } from '../portraits.js';
+import { heroPortrait } from '../heroPortraits.js';
 import { clientToFrame, elementBoxInFrame, frameToClient } from '../gameViewport.js';
 import './screen.css';
 import { planSurface, planWalls, resolveAtlasProp, spritePlacement, tileHash, validateAtlas } from './tileset.js';
@@ -100,11 +101,6 @@ interface TacticalAnimationProbe {
 }
 
 // Forest atlas: 128×64 top diamond and 32 pixels per elevation level.
-/** Authored hero ids that have a legacy portrait; others keep the position fallback. */
-const HERO_PORTRAITS: Readonly<Record<string, 'negro' | 'jhony' | 'papasito' | 'papafrita'>> = {
-  negro: 'negro', johnny: 'jhony', papasito: 'papasito', papafrita: 'papafrita',
-};
-
 const TILE_W = 128;
 const TILE_H = 64;
 const LEVEL_H = 32;
@@ -309,7 +305,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     image.src = enemyFigureArt(index);
     return image;
   });
-  const actorSprites = new Map<string, { readonly sprite: ResolvedSprite; readonly image: HTMLImageElement }>();
+  const actorSprites = new Map<string, {
+    readonly sprite: ResolvedSprite; readonly image: HTMLImageElement; readonly backImage?: HTMLImageElement | undefined;
+  }>();
   const abilitySprites = new Map<string, { readonly sprite: ResolvedSprite; readonly image: HTMLImageElement }>();
   const enemySheetImages = new Map<number, HTMLImageElement>();
   for (let variant = 0; variant < ENEMY_SHEET_VARIANTS; variant++) {
@@ -534,7 +532,12 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (!sprite) continue;
     const image = new Image();
     image.src = sprite.image;
-    actorSprites.set(actor.sprite.sheet, { sprite, image });
+    let backImage: HTMLImageElement | undefined;
+    if (sprite.back) {
+      backImage = new Image();
+      backImage.src = sprite.back.image;
+    }
+    actorSprites.set(actor.sprite.sheet, { sprite, image, backImage });
   }
   let mode: Mode = view.phase === 'player' ? 'idle' : view.phase === 'finished' ? 'over' : 'busy';
   let selectedAbility: string | null = null;
@@ -1251,8 +1254,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       unitMoveEl.textContent = `${session.snapshot.movement?.remaining ?? 0}`;
       unitActedEl.textContent = session.snapshot.combat.turn?.acted ? 'used' : 'ready';
       const definition = session.snapshot.content.actors.find((entry) => entry.id === activeActor.actorId);
-      const portraitHero = definition ? HERO_PORTRAITS[definition.id] : undefined;
-      const art = portraitHero ? portraitArt(portraitHero) : portraitSource(activeActor.side, activeActor.position);
+      const art = (definition ? heroPortrait(definition.id) : undefined)
+        ?? portraitSource(activeActor.side, activeActor.position);
       if (unitPortraitEl.getAttribute('src') !== art) unitPortraitEl.setAttribute('src', art);
       unitPortraitEl.alt = `${actorName(activeActor.id)} portrait`;
     }
@@ -1689,14 +1692,19 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const active = activeId() === unit.id && mode !== 'over';
         const definition = session.snapshot.content.actors.find((entry) => entry.id === actor.actorId);
         const declared = definition?.sprite ? actorSprites.get(definition.sprite.sheet) : undefined;
-        const sheet = declared ? { image: declared.image, map: declared.sprite.map } : characterSheet(character);
+        const characterView = declared ? undefined : characterSheet(character);
+        const sheet = declared
+          ? { image: declared.image, map: declared.sprite.map, back: declared.sprite.back }
+          : characterView;
         if (sheet) {
-          const back = !declared && 'back' in sheet ? sheet.back : undefined;
+          const back = sheet.back;
           // A hit no longer forces the front sheet: when the unit turned toward its attacker it must
           // show the back hurt frame instead of snapping back to the camera.
-          const useBack = !declared && !dead && unitView.get(unit.id) === 'back';
+          const useBack = !dead && unitView.get(unit.id) === 'back';
           const layer = useBack && back ? back : sheet;
-          const sheetImage = declared ? declared.image : (useBack && back ? backSheetImages : sheetImages).get(character);
+          const sheetImage = useBack && back
+            ? (declared ? declared.backImage : backSheetImages.get(character))
+            : (declared ? declared.image : sheetImages.get(character));
           if (!sheetImage?.complete) { /* keep the traced fallback */ }
           else {
           const map = layer.map;

@@ -8,13 +8,7 @@ import johnnySheet from '../assets/sprites/johnny/sheet.png';
 import papasitoSheet from '../assets/sprites/papasito/sheet.png';
 import solagoSheet from '../assets/sprites/solago/sheet.png';
 import warriorSheet from '../assets/sprites/warrior/sheet.png';
-import solagoPortrait from '../../context/discord_survivors_2_retratos_128/solago.png';
-import warriorPortrait from '../../context/discord_survivors_2_retratos_128/warrior.png';
-import maxiPortrait from '../../context/discord_survivors_2_retratos_128/maxi.png';
-import papafritaPortrait from '../../context/discord_survivors_2_retratos_128/papafrita.png';
-import negroPortrait from '../../context/discord_survivors_2_retratos_128/negro.png';
-import papasitoPortrait from '../../context/discord_survivors_2_retratos_128/papasito.png';
-import johnnyPortrait from '../../context/discord_survivors_2_retratos_128/jhony.png';
+import { HERO_PORTRAITS } from '../heroPortraits.js';
 
 export interface PartyAbilityView {
   readonly name: string;
@@ -63,10 +57,6 @@ const SHEETS: Readonly<Record<string, string>> = {
   papafrita: papafritaSheet, negro: negroSheet, maxi: maxiSheet, johnny: johnnySheet,
   papasito: papasitoSheet, solago: solagoSheet, warrior: warriorSheet,
 };
-const SUPPLIED_PORTRAITS: Readonly<Record<string, string>> = {
-  papafrita: papafritaPortrait, negro: negroPortrait, papasito: papasitoPortrait, johnny: johnnyPortrait,
-  solago: solagoPortrait, warrior: warriorPortrait, maxi: maxiPortrait,
-};
 const TABS: readonly [PartyTab, string][] = [
   ['summary', 'Overview'], ['characters', 'Characters'], ['formation', 'Formation'], ['inventory', 'Inventory'],
 ];
@@ -111,7 +101,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
   }
   function portrait(member: PartyMemberView, className: string): HTMLElement {
     const box = el('span', `pmenu-portrait ${className}`);
-    const source = SUPPLIED_PORTRAITS[member.id];
+    const source = HERO_PORTRAITS[member.id];
     if (source) {
       const image = el('img', '');
       image.src = source;
