@@ -1,6 +1,6 @@
 import type { ConditionResult } from './conditionCombat.js';
 import type { DeadlineState } from './deadline.js';
-import { exportTacticalCombatSnapshot, importTacticalCombatSnapshot, type TacticalCombatSnapshot } from './tacticalSnapshot.js';
+import { validateTacticalCombatSnapshot, type TacticalCombatSnapshot } from './tacticalSnapshot.js';
 import { tileAt, type Cell } from './board.js';
 
 export type PotionCure = 'stunned' | 'prone' | 'poisoned';
@@ -65,9 +65,7 @@ function unique(values: readonly string[], path: string): void {
 function decode(value: unknown): TacticalSession {
   const root = record(value, '$', ['schemaVersion', 'snapshot', 'allowances', 'potions', 'inventory', 'searches', 'checks', 'deadline']);
   if (root.schemaVersion !== 1) fail('schemaVersion', 'Only tactical session version 1 is supported');
-  const encoded = exportTacticalCombatSnapshot(root.snapshot as TacticalCombatSnapshot);
-  if (!encoded.ok) throw new SessionFailure(`snapshot.${encoded.error.path}`, encoded.error.message, encoded.error.code);
-  const loaded = importTacticalCombatSnapshot(encoded.value);
+  const loaded = validateTacticalCombatSnapshot(root.snapshot as TacticalCombatSnapshot);
   if (!loaded.ok) throw new SessionFailure(`snapshot.${loaded.error.path}`, loaded.error.message, loaded.error.code);
   const snapshot = loaded.value;
   const ids = snapshot.combat.encounter.combatants.map((actor) => actor.id);
