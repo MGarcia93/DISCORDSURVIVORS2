@@ -1,43 +1,41 @@
-# Discord Survivors 2 — motor de combate
+# Discord Survivors 2 — La Campaña Perdida
 
-Motor de combate modular, jugable por navegador y consola con datos de prueba 4 contra 2. **Pantalla visual: `npm run dev`. Consola: `npm run play -- --seed 2`.** Incluye acciones, turnos por velocidad, IA configurable y guardado/carga del combate por consola. No incluye campaña ni habilidades o arte definitivos de personajes.
+Juego de rol táctico por turnos para navegador, en TypeScript + Vite + Canvas 2D: la campaña de Phandelver adaptada al grupo, con prólogo cinemático, 4 capítulos de historia con elecciones y ramas, 53 combates sobre tablero isométrico, descansos, consumibles y oro ganado en la historia. Incluye 7 héroes jugables, 41 enemigos, 82 habilidades y hojas de sprite propias para héroes, enemigos y efectos de habilidad.
+
+**Jugar: `npm run dev`** y abrir la URL que muestra Vite (por ejemplo `http://127.0.0.1:5173/`). El motor de combate y la consola siguen disponibles (`npm run play -- --seed 2`); las APIs del dominio y sus pruebas están más abajo.
 
 ## Menú de inicio
 
-La entrada `/` muestra **New game** y **Continue**. Ambas opciones permiten elegir entre tres espacios de guardado: una partida nueva usa el espacio elegido y pide confirmación si está ocupado; continuar solo se habilita para un guardado válido. **Back** vuelve al inicio sin modificar datos. Se guarda entre actividades, no durante ellas.
+La entrada `/` muestra **New game** y **Continue** con tres tarjetas de guardado. Ambas opciones usan el espacio seleccionado: una partida nueva pide confirmación si ese espacio está ocupado; continuar solo se habilita con un guardado válido y muestra capítulo, etapa y grupo guardados. **Back** vuelve al inicio sin modificar datos. Se guarda en `localStorage` (`ds2.campaign.slot.1..3`) entre actividades, nunca durante ellas.
 
-Esta entrada inicia el tramo de campaña integrado, todavía incompleto. La selección del grupo sigue pendiente; el volumen se ajusta desde **Audio settings**. El banco de pruebas se conserva en `/shell.html?fixtures=dev`.
+**New game** reproduce las cinemáticas del prólogo y entra al mapa de campaña; en la primera entrada al mapa se abre el panel de grupo. **Settings** (también disponible desde la pausa) ajusta el volumen por bus (master, música, ambiente, efectos) y el zoom del tablero, se aplica en vivo y se conserva. El banco de pruebas de desarrollo queda aparte, en `/shell.html?fixtures=dev`.
 
 Verificación: `npm run test:browser -- tests/browser/productMenu.e2e.ts`.
 
+## Cómo se juega
+
+El recorrido es mapa de capítulos → etapa → ruta de pasos → actividad. El texto y la estructura de la historia viven en `context/histories/` y `src/story/chapters/` (prólogo + 4 capítulos; 104 entradas entre pasos, índices de etapa y escena global en `src/story/storyIndex.ts`); los combates, mapas y encuentros autorados están en `data/maps/` y `data/encounters/`.
+
+- **Combate táctico:** tablero isométrico con alturas y cobertura, movimiento, acción, objetos, inspección y espera; turnos por velocidad, tiradas de d20 (1 natural falla, 20 natural critica), estados con duración, rescate y muerte permanente de fichas.
+- **Narrativa:** escenas de diálogo con elecciones y ramas condicionales, barks de combate, la escena de primera muerte y el final de campaña.
+- **Recursos:** consumibles compartidos y oro que solo se gana con recompensas autoradas de la historia (sin tienda comprable). El descanso de cierre de etapa recupera vida completa y repone usos, sin revivir muertos.
+- **Panel de grupo:** estado, habilidades, apariencia, formación e inventario compartido.
+
+## Estado del proyecto y pendientes
+
+El estado de diseño y los pendientes reales están en `context/documentos/07_DECISIONES_ABIERTAS.md`. No bloquea jugar la campaña: quedan el pase de balance con playtest humano (T16), el arte de animaciones de héroe que se está terminando y detalles finos de fichas (solo si una ficha real contradice lo definido). Estrés y economía de gasto (tienda, soborno, reputación) están fuera de alcance. El historial de entregas y verificaciones por área vive en `odd/tasks/`.
+
 ## Herramientas de desarrollo
 
-`/dev/` reúne todo el contenido real del juego para inspeccionarlo sin jugar la campaña: todos los mapas autorados en el sandbox de mundo, las cinemáticas del prólogo, cualquier escena de diálogo de la historia, las barks de combate, todos los héroes y enemigos con su kit, las 82 habilidades con su sonido y el catálogo de audio. Los enlaces finales abren las vistas existentes de retratos, sprites y audio. Nada de lo que muestra dev inventa contenido: lee los mismos módulos y datos que el juego. `/dev/audio.html` filtra por rol y `/audio-preview.html` sigue siendo la página mínima de audio.
+`/dev/` reúne todo el contenido real del juego para inspeccionarlo sin jugar la campaña: todos los mapas autorados en el sandbox de mundo, las cinemáticas del prólogo, cualquier escena de diálogo de la historia, las barks de combate, todos los héroes y enemigos con su kit y sus hojas, las 82 habilidades con su sonido y el catálogo de audio. Los enlaces finales abren las vistas existentes de retratos, sprites y audio. Nada de lo que muestra dev inventa contenido: lee los mismos módulos y datos que el juego. `/dev/audio.html` filtra por rol y `/audio-preview.html` sigue siendo la página mínima de audio.
 
-## Pantalla visual de combate
+## Pantalla de combate
 
-```sh
-npm run dev
-# Abrir la URL local que muestra Vite; por ejemplo http://127.0.0.1:5173/?seed=2
-```
+La pantalla usa Canvas 2D y el mismo motor que prueba la consola. En el combate de campaña cada unidad muestra su hoja de sprites (frente y espalda según hacia dónde mire) y las habilidades a distancia o de casteo reproducen su clip `ranged`/`cast`; las habilidades con hoja de efecto propia (`windup`/`travel`/`impact`) la dibujan sobre el tablero. Los retratos de héroe y la tira de orden de turno arriba son los autorados del grupo.
 
-La pantalla usa Canvas 2D y el mismo motor probado por consola, sin cambiar el balance. Los cuatro aliados y dos enemigos son figuras genéricas creadas para este prototipo, no arte ni kits canónicos.
+El tablero permite mover, elegir acción e ítem, inspeccionar y esperar; cada habilidad declara a quién puede apuntar (`enemy`, `ally`, `self` o `any`) y el motor rechaza objetivos inválidos antes de gastar la acción, los usos o la tirada. El HUD muestra vida, ataque, defensa, velocidad, condiciones activas y usos restantes; también hay registro de combate, barks, resultados de tirada y zoom configurable. La UI está en inglés y en el combate se juega en horizontal en pantallas móviles.
 
-1. Elegir una habilidad: se muestran sus efectos y usos disponibles.
-2. Elegir objetivo mediante la figura o la tarjeta de HP.
-3. Confirmar con **Use…**. Los enemigos actúan automáticamente y se muestra el siguiente turno aliado.
-
-También hay rescate, pasar turno, estados con duración, previsión de diez turnos bajo las velocidades actuales y registro de acciones/resultado. Los botones admiten teclado; los actos inválidos no gastan turno ni azar. Al finalizar se deshabilitan las acciones. **New battle** inicia otra pelea deliberadamente: no conserva esta sesión ni revive fichas dentro de la misma pelea.
-
-La composición sigue la referencia visual suministrada: escenario dominante, retratos de turnos arriba, vida bajo las figuras y un HUD inferior de personaje activo, menú, iconos y descripción. El fondo del escenario cubre todo el lienzo en cualquier tamaño de ventana (sin franjas vacías alrededor) y cada combatiente tiene una variante genérica propia de silueta, paleta, arma y retrato para distinguirlo de sus compañeros; no son kits canónicos. El registro completo se abre con **Combat log**, sin sustituir el escenario por una tabla lateral. Los retratos/iconos y el fondo son genéricos y locales; no se publica ni se usa la captura como un fondo con botones o estadísticas falsas.
-
-El HUD muestra solo datos reales del contenido y del estado del combate: vida, ataque, defensa, velocidad, condiciones activas y usos restantes de cada habilidad.
-
-La UI está en inglés y se adapta a pantallas estrechas. **Attack** selecciona una habilidad de daño disponible; la ejecución siempre requiere elegir objetivo y confirmar. Cada habilidad declara a quién puede apuntar (`enemy`, `ally`, `self` o `any`): la pantalla deshabilita las figuras ilegales y el motor rechaza el objetivo antes de gastar la acción, los usos o la tirada.
-
-Las habilidades con `uses` son **spells** con esa cantidad de cargas por combate; las que lo omiten son **cantrips** ilimitados. Las cargas se muestran como puntos bajo el icono y se agotan hasta el próximo combate. **Defend** e **Items** están deshabilitados porque todavía no existen en el motor; no simulan acciones. Se conservan rescate, curación y pasar turno. La referencia no incorpora por sí sola maná, rondas globales ni sus habilidades ilustradas.
-
-No incluye animación compleja, campaña, ajuste de balance ni guardado automático del navegador; guardar/cargar archivos sigue disponible por consola. La previsión no anticipa acciones futuras ni expiraciones de estados. Si los datos requieren más de 1.000 transiciones automáticas sin volver al jugador, la pantalla informa un bloqueo en lugar de colgarse.
+Las habilidades con `uses` son **spells** con esa cantidad de cargas por combate; las que lo omiten son **cantrips** ilimitados. Las cargas se muestran como puntos bajo el icono y se agotan hasta el próximo descanso que las reponga. La previsión de diez turnos no anticipa acciones futuras ni expiraciones de estados. Si los datos requieren más de 1.000 transiciones automáticas sin volver al jugador, la pantalla informa un bloqueo en lugar de colgarse.
 
 ### Compilar y verificar la pantalla
 
@@ -47,7 +45,7 @@ npm run build:web
 npm run preview:web
 ```
 
-La salida web va a `dist-web/`; no sustituye `dist/` ni el comando de consola. `npm test`, `npm run typecheck` y `npm run build` conservan sus funciones anteriores. Vite avisa por el tamaño del paquete de Phaser (~1,4 MB minificado, ~369 KB comprimido); no se considera un error de compilación ni se oculta el aviso.
+La salida web va a `dist-web/`; no sustituye `dist/` ni el comando de consola. `npm test`, `npm run typecheck` y `npm run build` conservan sus funciones anteriores.
 
 Pruebas de navegador, en un contexto nuevo y sin usar el perfil personal:
 
@@ -90,7 +88,7 @@ Las habilidades son repetibles por defecto. `createAbilityUses(encounter, [{ abi
 
 `useAttackAbility(combat, uses, abilityId, targetId, attackInput)` comprueba que el actor tenga la habilidad y cargas disponibles, luego reutiliza `combatAttack`. Devuelve `{ combat, uses, attack }`; conservar ambos estados devueltos. Una tirada fallida consume acción y uso; un rechazo (objetivo inválido, aturdimiento, parámetros incorrectos o falta de cargas) no modifica HP, RNG, turno ni contadores. Las habilidades repetibles también consumen la acción del turno.
 
-**Crear el registro una sola vez para el grupo y conservarlo entre peleas.** No reinicializarlo al crear cada encuentro. Las claves son IDs de instancias estables, no IDs de definiciones. La campaña todavía no asigna ni traduce esas identidades. `restoreAbilityUses(uses, encounter)` es el punto explícito de recuperación que usará el descanso de la historia: repone solo a aliados vivos presentes; no cura, revive ni repone a caídos, muertos o enemigos. No hay recuperación automática al comenzar/terminar turnos o peleas.
+**Crear el registro una sola vez para el grupo y conservarlo entre peleas.** No reinicializarlo al crear cada encuentro. Las claves son IDs de instancias estables, no IDs de definiciones. La integración de campaña construye ese registro una vez por partida y lo conserva entre peleas (`src/integration/campaignBattle.ts`). `restoreAbilityUses(uses, encounter)` es el punto explícito de recuperación que usa el descanso de la historia: repone solo a aliados vivos presentes; no cura, revive ni repone a caídos, muertos o enemigos. No hay recuperación automática al comenzar/terminar turnos o peleas.
 
 Esta capa integra límites con ataques. Todavía recibe estadísticas de ataque explícitas; no interpreta los efectos de habilidades del JSON ni agrega maná, enfriamientos, política de descanso o guardado. Las funciones anteriores siguen siendo primitivas sin control de cargas: un adaptador que use límites debe ejecutar sus ataques con `useAttackAbility`, no saltarse esta capa llamando directamente a `combatAttack`.
 
@@ -205,7 +203,7 @@ Se guardan HP, caídos y muertos, condiciones y su duración/frescura, reloj y p
 
 El cargador rechaza JSON corrupto, versiones no soportadas, campos desconocidos, IDs duplicados, referencias rotas y contradicciones entre HP/estado, condiciones/velocidad, actores vivos/línea temporal o límites/cargas. Un rechazo no modifica la partida activa. El contenido restaurado queda congelado y las instancias son independientes de las originales y de otras cargas. Los registros de usos de integrantes ausentes se conservan; cada habilidad equipada en el encuentro debe tener su registro.
 
-Esta es la **capa de dominio**: produce y consume JSON, sin escribir ni sobrescribir archivos. El adaptador de persistencia lo guarda entre ejecuciones. El guardado completo de campaña incluirá también dónde quedó la historia cuando exista ese sistema; no se simula ese progreso ahora. No hay migración de partidas antiguas: es el primer formato.
+Esta es la **capa de dominio**: produce y consume JSON, sin escribir ni sobrescribir archivos. El adaptador de persistencia lo guarda entre ejecuciones. El guardado de campaña (posición en la historia, grupo, recursos, oro, inventario y progresión) es un formato aparte en `src/persistence/campaignSnapshot.ts` y `web/persistence/campaignStorage.ts`. No hay migración de partidas antiguas: es el primer formato.
 
 Prueba focalizada: `npm test -- tests/snapshot.test.ts`. Comprueba continuación determinista con guardados repetidos, cargas gastadas, estados, rescates, muertes y datos corruptos.
 
@@ -300,7 +298,7 @@ Los errores de órdenes conservan el turno. Los enemigos actúan automáticament
 
 Opciones: `--content <json-path>`, `--encounter <id>`, `--seed <1..4294967295>`, `--help`. Por defecto usa `data/prototype/console.json`, `test-4v2` y semilla 1. El ejemplo independiente incorpora el perfil enemigo mediante datos; no altera el fixture histórico `content.json`. También acepta órdenes por entrada estándar, para reproducir la misma pelea sin interacción.
 
-La UI y la IA comparten `useContentAbility(content, combat, uses, { abilityId, targetId })`; el dominio no importa la consola. La campaña sigue fuera de alcance.
+La UI y la IA comparten `useContentAbility(content, combat, uses, { abilityId, targetId })`; el dominio no importa la consola. La campaña usa estas mismas APIs desde `web/app/` y `src/integration/`.
 
 Pruebas: `npm test -- tests/console.test.ts tests/consoleCli.test.ts`.
 
@@ -316,7 +314,7 @@ npm run play -- --load partida-1.json --save partida-2.json
 
 `--save <new-path>` escribe al salir, incluso si la sesión informa un error de configuración. **Nunca sobrescribe** un archivo, directorio o enlace existente: elegí otro nombre para el siguiente guardado. Primero valida el snapshot y escribe un temporal privado junto al destino; publica el archivo completo mediante un enlace exclusivo y limpia el temporal. Si el sistema de archivos no soporta esa operación, falla sin recurrir a una escritura destructiva. No crea carpetas faltantes ni guarda automáticamente sin la opción. No garantiza recuperación tras corte de energía del directorio.
 
-Los archivos corruptos o incompatibles se rechazan antes de iniciar la sesión. Un error de lectura/escritura produce salida no cero y un mensaje; no se informa un guardado exitoso si falla. El formato continúa en versión 1; no hay migraciones ni campaña.
+Los archivos corruptos o incompatibles se rechazan antes de iniciar la sesión. Un error de lectura/escritura produce salida no cero y un mensaje; no se informa un guardado exitoso si falla. El formato continúa en versión 1 y no tiene migraciones; el guardado de campaña que usa el navegador es otro formato.
 
 Pruebas: `npm test -- tests/combatFiles.test.ts tests/consoleCli.test.ts`.
 
@@ -339,9 +337,9 @@ TypeScript realiza comprobaciones estáticas estrictas; Vitest ejecuta pruebas d
 
 `createEncounter(content, encounterId)` recibe definiciones devueltas por `loadContent` y crea instancias mutables independientes de combatientes. **No carga partidas guardadas**: no usarla para restaurar una batalla ni resucitar un personaje muerto. Para restaurar una pelea, usar `importCombatSnapshot`.
 
-Esquema de contenido actual (`schemaVersion: 1`):
+Esquema de contenido (`schemaVersion: 1` y `2`):
 
-- `abilities`: `id` único, `name` visible y `effects` no vacío con `{ type: "damage" | "heal", amount }`. Las cantidades son enteros seguros positivos. Son definiciones; la ejecución de efectos todavía no existe.
+- `abilities`: `id` único, `name` visible y `effects` no vacío con `{ type: "damage" | "heal", amount }`. Las cantidades son enteros seguros positivos. El esquema acepta `schemaVersion` 1 (proto) y 2 (agrega datos tácticos `tactical`); el contenido jugable real vive en `data/combat/` (`abilities`, `heroes`, `enemies`, cada archivo con su envoltorio versión 1 que `mergeCombatContent` fusiona y valida como schema v2) y se ejecuta con los adaptadores de contenido descritos abajo.
 - `actors`: `id` único, `name`, `maxHp` y velocidad base `speed` como enteros seguros positivos, y `abilityIds` no vacío, sin repetidos y con referencias existentes al catálogo.
 - `encounters`: `id` único y `combatants` no vacío; cada entrada tiene `id` de instancia único, `actorId` existente, `side` (`ally` o `enemy`) y `position` entera de 0 a 3. Se requiere al menos un combatiente por lado; dos integrantes del mismo lado no pueden ocupar la misma posición.
 - Los IDs usan kebab-case en minúsculas y comienzan con una letra. Los nombres visibles son independientes. El orden de las claves de los objetos JSON no importa.
@@ -363,21 +361,24 @@ Cada actor necesita 100 puntos de preparación; gana tantos puntos por unidad de
 
 La aceleración no reinicia la espera: con 50 puntos acumulados, cambiar de velocidad 10 a 20 reduce la espera restante de 5 a 2,5 unidades virtuales. No hay temporizadores ni esperas reales.
 
-Las instantáneas y sus actores son inmutables. La previsión supone velocidades actuales constantes y no simula decisiones futuras. La interfaz deberá consultarla después de avanzar o cambiar velocidades. La duración de efectos y la retirada/reincorporación de caídos se integrarán en T3/T4; T2 programa todos los actores recibidos y no interpreta estados de combate.
+Las instantáneas y sus actores son inmutables. La previsión supone velocidades actuales constantes y no simula decisiones futuras. La interfaz la consulta después de avanzar o cambiar velocidades. La duración de efectos y la retirada/reincorporación de caídos se modelan en las capas de condiciones y combate; la línea temporal programa a los actores recibidos y no interpreta estados de combate.
 
-El reloj usa números de JavaScript y no redondea a turnos enteros. Solo corrige desviaciones aritméticas junto al umbral de 100 puntos (`8 * Number.EPSILON * 100`). Si la siguiente espera no se puede representar, se rechaza con `time-overflow` en lugar de generar turnos gratuitos o tiempo infinito. `TimelineState` es un contrato interno tipado; la validación de archivos guardados pertenece a T5.
+El reloj usa números de JavaScript y no redondea a turnos enteros. Solo corrige desviaciones aritméticas junto al umbral de 100 puntos (`8 * Number.EPSILON * 100`). Si la siguiente espera no se puede representar, se rechaza con `time-overflow` en lugar de generar turnos gratuitos o tiempo infinito. `TimelineState` es un contrato interno tipado; la validación de archivos guardados vive en la capa de persistencia.
 
 Prueba focalizada: `npm test -- tests/timeline.test.ts`. La suite comprueba empates, frecuencia, aceleración y ralentización, previsión sin mutación y rechazo de valores inválidos.
 
 ## Responsabilidades y próximos pasos
 
-- `src/content/`: valida definiciones externas; no realiza entrada/salida ni presentación.
-- `src/combat/`: instancias, turnos, acciones, cargas, estados, rescate, resultado y selección/ejecución enemiga.
+- `src/content/`: valida definiciones externas y contenido de combate autorado; no realiza entrada/salida ni presentación.
+- `src/combat/`: instancias, turnos, acciones, cargas, estados, rescate, resultado, IA y combate táctico.
+- `src/campaign/`, `src/story/`, `src/narrative/`, `src/application/`, `src/integration/`: campaña, grafo e índice de la historia, narrativa/elecciones, despacho de eventos y encuadre de combates autorados.
+- `src/progression/`, `src/rest/`, `src/tactical/`: niveles y XP, recuperación de descanso y demo táctico.
 - `src/console/`: entrada/salida textual y orquestación; sin fórmulas de combate.
-- `src/persistence/`: lectura/escritura local de snapshots; sin decisiones de combate.
-- `src/index.ts`: API pública utilizada por pruebas y futuros adaptadores.
+- `src/persistence/`: snapshots de combate y de campaña; sin decisiones de combate.
+- `web/`: presentación (shell de la app, mapa, diálogo, cinemáticas, pantalla táctica, audio, herramientas dev).
+- `src/index.ts`: API pública del dominio utilizada por pruebas y adaptadores.
 
-El dominio usa RNG explícito con semilla; no contiene reloj real, estado global mutable, importaciones de Phaser ni acceso a archivos. No crear módulos especulativos de campaña. Ejecutar pruebas focalizadas antes de ampliar el motor y mantener separados definiciones, instancias y estado guardado.
+El dominio usa RNG explícito con semilla; no contiene reloj real, estado global mutable ni acceso a archivos. Ejecutar pruebas focalizadas antes de ampliar el motor y mantener separados definiciones, instancias y estado guardado.
 
 ## Resolución de ataques con d20
 
@@ -390,7 +391,7 @@ El dominio usa RNG explícito con semilla; no contiene reloj real, estado global
 
 `createRandomState(seed)` acepta enteros de 1 a 4294967295. El algoritmo está identificado como `xorshift32-v1`: genera dados reproducibles para el juego, **no es un generador criptográfico**. El muestreo descarta el extremo superior que no forma grupos completos de veinte para evitar sesgo al convertir los valores a caras del dado. `rollD20(random)` expone esta misma operación por separado.
 
-Las funciones no modifican sus entradas. Para continuar la secuencia se debe conservar el `random` devuelto; reutilizar el anterior repite la misma tirada. Los ataques inválidos no devuelven un estado aleatorio avanzado. Los snapshots y el adaptador de archivos conservan el RNG; el progreso de campaña sigue pendiente.
+Las funciones no modifican sus entradas. Para continuar la secuencia se debe conservar el `random` devuelto; reutilizar el anterior repite la misma tirada. Los ataques inválidos no devuelven un estado aleatorio avanzado. Los snapshots de combate y el guardado de campaña conservan el RNG.
 
 Ejemplo con valores exclusivamente de prueba, después de `npm run build`:
 
@@ -404,7 +405,7 @@ if (!result.ok) throw new Error(result.error.message);
 console.log(result.value);
 ```
 
-Prueba focalizada: `npm test -- tests/attack.test.ts`. Esta entrega calcula resultados; **no resta HP, valida objetivos, gasta recursos, avanza turnos ni aplica condiciones**. Esa integración pertenece al resto de T3/T4. La carga de contenido de T1 permanece sin cambios; no agregar estos parámetros como campos nuevos de sus JSON hasta implementar su integración explícita.
+Prueba focalizada: `npm test -- tests/attack.test.ts`. Esta función solo calcula resultados; **no resta HP, valida objetivos, gasta recursos, avanza turnos ni aplica condiciones**. Esa integración vive en las capas de combate y contenido descritas arriba.
 
 ## Aplicación de daño
 
@@ -414,10 +415,10 @@ Prueba focalizada: `npm test -- tests/attack.test.ts`. Esta entrega calcula resu
 - Un **aliado** que llega a 0 HP queda `downed`; no muere en ese instante.
 - Un **enemigo** que llega a 0 HP queda `dead`.
 - `amount` debe ser un entero seguro no negativo; `0` es un no-op válido para un objetivo vivo, útil cuando la tirada falla.
-- Solo se puede dañar a un combatiente `alive`. Volver a dañar a un `downed` o `dead` se rechaza con `invalid-target`; las reglas de rescate y de remate pertenecen a T4.
+- Solo se puede dañar a un combatiente `alive`. Volver a dañar a un `downed` o `dead` se rechaza con `invalid-target`; el rescate y el remate al cerrar combate están descritos más arriba.
 - Un ID inexistente devuelve `unknown-combatant` y un encuentro malformado `invalid-damage`, sin modificar la entrada.
 
-La función no elige objetivos, no tira dados, no gasta recursos, no aplica condiciones y no decide victoria ni derrota. El estado devuelto es una copia: mutar el resultado no altera la entrada. `status: 'dead'` todavía no retira al combatiente de la línea temporal; quién puede actuar es parte de T4.
+La función no elige objetivos, no tira dados, no gasta recursos, no aplica condiciones y no decide victoria ni derrota. El estado devuelto es una copia: mutar el resultado no altera la entrada. `status: 'dead'` no retira al combatiente de la línea temporal; quién puede actuar lo decide la capa de turnos descrita arriba.
 
 Prueba focalizada: `npm test -- tests/damage.test.ts`.
 
