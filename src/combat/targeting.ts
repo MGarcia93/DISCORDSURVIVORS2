@@ -69,7 +69,7 @@ export function createTargeting(input: TargetingInput): TargetingResult<Targetin
 }
 
 /** Center-to-center supercover: scenery touched at a corner also occludes; units never do. */
-function clearSight(from: Cell, to: Cell, blockers: ReadonlySet<string>): boolean {
+export function hasClearSight(from: Cell, to: Cell, blockers: ReadonlySet<string>): boolean {
   let x = from.x;
   let y = from.y;
   const dx = Math.abs(to.x - x);
@@ -102,7 +102,7 @@ export function targetableCells(state: TargetingInput): readonly Cell[] {
   return Object.freeze(state.board.tiles.filter((tile) =>
     Math.max(Math.abs(tile.cell.x - actor.cell.x), Math.abs(tile.cell.y - actor.cell.y)) <= state.rules.range
     && Math.abs(tile.elevation - origin.elevation) <= state.rules.maxElevationDelta
-    && clearSight(actor.cell, tile.cell, blockers),
+    && hasClearSight(actor.cell, tile.cell, blockers),
   ).map((tile) => tile.cell));
 }
 
