@@ -591,7 +591,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   const moveAnims = new Map<string, MoveAnim>();
   const facing = new Map<string, 1 | -1>();
   const unitView = new Map<string, 'front' | 'back'>();
-  const attackFx = new Map<string, { readonly start: number; readonly ranged: boolean }>();
+  const attackFx = new Map<string, { readonly start: number; readonly ranged: boolean;
+    readonly preference?: 'ranged' | 'cast' | undefined }>();
   const log: string[] = [];
 
   const isAlly = (id: string): boolean =>
@@ -727,6 +728,14 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       if (action.kind === 'heal') {
         const point = project(cellOf(action.targetId));
         if (showVfx) {
+          // A heal with its own sheet plays the same windup/travel/impact clip as an attack, from the
+          // caster to the healed ally; the procedural sparkle and +N plate still confirm the heal.
+          const ability = session.snapshot.content.abilities.find((entry) => entry.id === action.abilityId);
+          const sheetId = ability?.sprite && abilitySprites.has(ability.sprite.sheet) ? ability.sprite.sheet : undefined;
+          if (sheetId) {
+            vfx.push({ kind: 'sheet', sheetId, from: project(cellOf(fact.actorId)), to: point,
+              start, duration: anim(900), color: '#7fe0a8' });
+          }
           vfx.push({ kind: 'heal', from: null, to: point, start, duration: anim(620), color: '#7fe0a8' });
           marks.push({ kind: 'plate', x: point.x, y: Math.max(DICE_MIN_Y + 30, point.y - DICE_LIFT + 18), roll: 0, bonus: 0, total: 0,
             label: `+${action.healed}`, result: 'CURED', color: '#7fe0a8', start: start + anim(120) });
@@ -753,7 +762,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const ability = session.snapshot.content.abilities.find((entry) => entry.id === group.abilityId);
       const color = ABILITY_COLORS[group.abilityId] ?? '#ffb066';
       const ranged = (ability?.tactical?.range ?? 1) > 1;
-      if (showDice) attackFx.set(group.actorId, { start, ranged });
+      if (showDice) attackFx.set(group.actorId, { start, ranged, preference: ability?.strikeAnimation });
       const wide = (ability?.tactical?.area.length ?? 1) > 1;
       const kind = ranged ? (wide ? 'burst' : 'bolt') : 'slash';
       const from = project(cellOf(group.actorId));
@@ -771,7 +780,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const anchor = { x: averageX + (index - (group.entries.length - 1) / 2) * 124,
           y: Math.max(DICE_MIN_Y, highestY - DICE_LIFT) };
         const delay = start + index * anim(70);
-        const sheetId = kind === 'bolt' && ability?.sprite && abilitySprites.has(ability.sprite.sheet)
+        const sheetId = ranged && ability?.sprite && abilitySprites.has(ability.sprite.sheet)
           ? ability.sprite.sheet : undefined;
         if (showVfx) {
           vfx.push({ kind: sheetId ? 'sheet' : kind, ...(sheetId ? { sheetId } : {}),
@@ -1654,7 +1663,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
             const hitStart = hits.find((mark) => mark.unitId === unit.id)?.start ?? now;
             frameIndex = Math.min(anim.frames - 1, Math.floor((now - hitStart) / 90));
           } else if (striking) {
-            anim = strikeClip(map, strike.ranged) ?? anim;
+            anim = strikeClip(map, strike.ranged, strike.preference) ?? anim;
             frameIndex = strikeFrameIndex(anim, now - strike.start);
           } else if (walk.moving) {
             anim = map.animations.walk ?? anim;
@@ -1723,7 +1732,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
             const hitStart = hits.find((mark) => mark.unitId === unit.id)?.start ?? now;
             frameIndex = Math.min(anim.frames - 1, Math.floor((now - hitStart) / 90));
           } else if (striking) {
-            anim = strikeClip(map, strike.ranged) ?? anim;
+            anim = strikeClip(map, strike.ranged, strike.preference) ?? anim;
             frameIndex = strikeFrameIndex(anim, now - strike.start);
           } else if (walk.moving) {
             anim = map.animations.walk ?? anim;

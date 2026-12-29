@@ -2,9 +2,9 @@
 
 W8 adds a playable isometric screen driven by the real domain. The screen is a reusable component
 (`web/tactical/screen.ts`) that receives a host element, an initial `TacticalBattleView` and a submit
-callback, so the standalone page and the campaign shell share the same presentation.
+callback, so the campaign shell owns the only battle presentation.
 
-Open `http://127.0.0.1:5173/tactical-battle.html` with `npm run dev` for the demo page.
+Development fixtures load through `shell.html?fixtures=dev` with `npm run dev`.
 
 ## What is real
 

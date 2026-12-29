@@ -36,7 +36,7 @@ climbing. Use reachable step-by-step heights for the intended units. Multiple pr
 may share an anchor cell; maps still own no actors or deployment positions.
 
 Check decoder, asset and legacy compatibility with
-`npx vitest run tests/architectureProps.test.ts tests/storyBattleMaps.test.ts tests/tilesetPacks.test.ts`.
+`npx vitest run tests/architectureProps.test.ts tests/storyBattleMaps.test.ts tests/tilesetDomainParity.test.ts`.
 
 ## Ownership
 

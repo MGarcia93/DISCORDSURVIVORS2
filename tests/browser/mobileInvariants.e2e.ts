@@ -44,24 +44,3 @@ test('campaign navigation fits asymmetric safe areas and survives rotation witho
   await expect(page.getByTestId('rotate-device')).toBeHidden();
   expect(await stateHash(page)).toBe(before);
 });
-
-test('off-board taps, cancelled previews and map toggles preserve tactical state', async ({ page }) => {
-  await page.goto('/tactical-battle.html');
-  await expect(page.locator('#turn')).toBeVisible();
-  const before = await stateHash(page);
-  await page.getByRole('button', { name: 'Action', exact: true }).tap();
-  await page.getByRole('button', { name: /^Bow/ }).tap();
-  const box = await page.locator('#board').boundingBox();
-  if (!box) throw new Error('Missing board');
-  await page.touchscreen.tap(box.x + 2, box.y + 2);
-  await expect(page.getByRole('button', { name: 'Confirm target', exact: true })).toBeHidden();
-  expect(await stateHash(page)).toBe(before);
-  const target = await page.evaluate(() => (window as any).__tacticalProject({ x: 5, y: 1 }));
-  await page.touchscreen.tap(box.x + target.x, box.y + target.y);
-  await expect(page.getByRole('button', { name: 'Confirm target', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Cancel', exact: true }).tap();
-  expect(await stateHash(page)).toBe(before);
-  await page.getByRole('button', { name: 'Map', exact: true }).tap();
-  await page.getByRole('button', { name: 'Return to battle', exact: true }).tap();
-  expect(await stateHash(page)).toBe(before);
-});

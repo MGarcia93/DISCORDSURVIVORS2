@@ -1,6 +1,6 @@
 # Use a tactical environment atlas
 
-Run `npm run dev`, then open `/tactical-battle.html?scene=forest` for the forest acceptance board. The ordinary `/tactical-battle.html` remains the original procedural demo. Use `?environment=forest` to render that original board with the atlas, without changing its layout.
+Environment atlases render through `TacticalScreenOptions.appearance`. The campaign development fixture (`app-tactical`) uses the forest pack on its first stage board.
 
 ## Try the walkable building
 
@@ -10,9 +10,7 @@ Cross the wooden roof to `(4,5)` and take the west steps down to `(3,10)`, then
 left to `(2,10)`. The status reports the current cell and height; feet follow
 the actual surface rather than a fixed drawing offset.
 
-Select **Play rooftop battle (4 vs 2)** to use the real tactical controls, or open
-`/tactical-battle.html?scene=climbable-building`. Four existing heroes face two
-goblins using their authored kits. Ordinary demo routes are unchanged.
+The map sandbox displays the exterior roofs and stairs only; the combat board remains the campaign encounter.
 
 This is a non-canonical, exterior-only terrain slice, not another campaign fight.
 The roof is 16 walkable cells at height 6 with two step-by-step access routes;
@@ -37,34 +35,23 @@ they are no longer imported by the active scene.
 
 Run `npm test -- tests/climbableBuilding.test.ts` for route/compatibility checks,
 and `npm run test:browser -- tests/browser/climbableBuilding.e2e.ts` for the Dev
-walk, sprite grounding and linked 4v2 battle.
-The browser check captures both stair runs, the rooftop, the real battle after
-moving, and a narrower viewport. Inspect those captures: passing movement tests
-alone does not establish that the environment reads correctly.
+walk and sprite grounding.
 `npm test -- tests/buildingKitV4.test.ts tests/climbableBuildingVisuals.test.ts`
 checks source checksums, piece mapping, image bounds, anchors and unchanged
 height/collision layout.
 
-## Try the forest
-
-1. Select **Move** and climb from `(1,5)` through `(1,4)` to `(1,3)` (heights 0 → 1 → 2).
-2. Restart and move through `(2,3)`, `(2,4)`, `(3,4)` to pass behind and in front of the central tree.
-3. Use **Map** to hide the panels and fit the board on a narrow viewport. Drag the board to pan; **Center** resets panning.
-
 ## Available environments
 
-| Environment | Open | Default ground |
-| --- | --- | --- |
-| Forest | `/tactical-battle.html?scene=forest` | grass |
-| Cave | `/tactical-battle.html?scene=cave` | stone |
-| Dungeon | `/tactical-battle.html?scene=dungeon` | flagstone |
-| Mine | `/tactical-battle.html?scene=mine` | stone |
-| Ruins | `/tactical-battle.html?scene=ruins` | grass |
-| Village | `/tactical-battle.html?scene=village` | grass |
+| Environment | Default ground |
+| --- | --- |
+| Forest | grass |
+| Cave | stone |
+| Dungeon | flagstone |
+| Mine | stone |
+| Ruins | grass |
+| Village | grass |
 
-Every pack shares the supplied 128×64 top surface, 128×96 atlas cell and 32 px elevation step. `?environment=<id>` renders the existing demo board with a pack's atlas instead of its own scene. Unknown ids fall back to the procedural board rather than replacing it silently. Cave, dungeon and mine use the stone backdrop palette; forest, ruins and village keep the forest one.
-
-The acceptance fixture reproduces the board layouts embedded in the supplied preview pages (`atlasBoards.ts`): heights, per-cell terrain frames and prop placements are the author's. A new tileset needs assets, a registry entry, and optionally its own preview layout.
+Every pack shares the supplied 128×64 top surface, 128×96 atlas cell and 32 px elevation step. Unknown ids fall back to the procedural board rather than replacing it silently. Cave, dungeon and mine use the stone backdrop palette; forest, ruins and village keep the forest one. A new tileset needs assets and a registry entry.
 
 ## Add another environment
 
@@ -82,7 +69,7 @@ Define a `TilesetPack` in `environments.ts` with image imports, unchanged JSON a
 | Gameplay | Atlas `walkable`, `blocksMovement`, cover, sight and footprints are not applied to combat. The domain board remains authoritative. Fixture obstacles are authored explicitly. |
 | Missing artwork | Existing horse/wreck/arrows decorations retain their old rendering: the supplied pack has no equivalent. A failed configured atlas is reported explicitly, not replaced with generated terrain. |
 
-The forest campaign development fixture (`app-tactical`) uses the same pack. Story campaign layouts, combat logic, sprites and animations are unchanged. The isolated forest scene reuses the existing demo combatants and provisional names; it is not a new canonical encounter.
+The forest campaign development fixture (`app-tactical`) uses the same pack. Story campaign layouts, combat logic, sprites and animations are unchanged.
 
 ## Shared architecture
 
@@ -106,4 +93,4 @@ approximate footprint hints into implicit combat obstacles.
 
 ## Verify
 
-`npx vitest run tests/tileset.test.ts tests/forestDemo.test.ts` checks layout decisions and fixture/domain invariants. `npx playwright test tests/browser/tileset.e2e.ts --reporter=line` exercises loaded and failed textures, movement, elevations, prop ordering, and desktop/narrow screenshots. Screenshots are written to Playwright's external output directory, not into source assets.
+`npx vitest run tests/tileset.test.ts tests/tilesetDomainParity.test.ts` checks layout decisions and domain invariants.

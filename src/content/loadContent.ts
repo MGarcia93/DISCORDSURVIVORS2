@@ -212,7 +212,7 @@ function decode(value: unknown, audioIds?: ReadonlySet<string>): Content {
   const version = root.schemaVersion;
   const abilities = list(root.abilities, 'abilities', (value, path) => {
     const row = record(value, path, ['id', 'name', 'description', 'effects', 'onHit', 'target', 'uses', 'sprite', 'audio',
-      ...(version === 2 ? ['tactical'] : [])]);
+      'strikeAnimation', ...(version === 2 ? ['tactical'] : [])]);
     const abilityId = id(row.id, `${path}.id`);
     const name = text(row.name, `${path}.name`);
     const effects = list(row.effects, `${path}.effects`, effect);
@@ -222,6 +222,11 @@ function decode(value: unknown, audioIds?: ReadonlySet<string>): Content {
     const tactical = Object.hasOwn(row, 'tactical') ? tacticalAbility(row.tactical, `${path}.tactical`) : undefined;
     const audio = Object.hasOwn(row, 'audio') ? abilityAudio(row.audio, `${path}.audio`, audioIds) : undefined;
     const description = Object.hasOwn(row, 'description') ? text(row.description, `${path}.description`) : undefined;
+    const strikeAnimation = Object.hasOwn(row, 'strikeAnimation')
+      ? (['ranged', 'cast'].includes(String(row.strikeAnimation))
+        ? row.strikeAnimation as 'ranged' | 'cast'
+        : fail(`${path}.strikeAnimation`, 'Expected ranged or cast'))
+      : undefined;
     if (onHit && effects.some((entry) => entry.type !== 'damage')) {
       fail(`${path}.onHit`, 'On-hit conditions require only damage effects');
     }
@@ -235,6 +240,7 @@ function decode(value: unknown, audioIds?: ReadonlySet<string>): Content {
       ...(uses === undefined ? {} : { uses }),
       ...(tactical === undefined ? {} : { tactical }),
       ...(audio === undefined ? {} : { audio }),
+      ...(strikeAnimation === undefined ? {} : { strikeAnimation }),
       ...(Object.hasOwn(row, 'sprite') ? { sprite: spriteReference(row.sprite, `${path}.sprite`) } : {}),
     });
   });

@@ -16,8 +16,6 @@ describe('strike animation', () => {
   });
 
   it('falls back to the attack clip when the sheet ships no ranged clip', () => {
-    const ally = characterSheet('jhony').map;
-    expect(strikeClip(ally, true)).toBe(ally.animations.attack);
     const enemy = enemySheet(1)?.map;
     expect(enemy).toBeDefined();
     expect(strikeClip(enemy!, true)).toBe(enemy!.animations.attack);
@@ -28,6 +26,17 @@ describe('strike animation', () => {
     expect(caster).toBeDefined();
     expect(strikeClip(caster!, true)).toBe(caster!.animations.cast);
     expect(strikeClip(caster!, false)).toBe(caster!.animations.attack);
+  });
+
+  it('uses the cast clip when the ability requests it, even at melee range, and falls back when absent', () => {
+    const maxi = resolveSprite('maxi')?.map;
+    expect(maxi?.animations.cast).toBeDefined();
+    expect(strikeClip(maxi!, true, 'cast')).toBe(maxi!.animations.cast);
+    expect(strikeClip(maxi!, false, 'cast')).toBe(maxi!.animations.cast);
+    expect(strikeClip(maxi!, false)).toBe(maxi!.animations.attack);
+    const negro = characterSheet('negro').map;
+    expect(strikeClip(negro, true, 'cast')).toBe(negro.animations.ranged);
+    expect(strikeClip(negro, false, 'cast')).toBe(negro.animations.attack);
   });
 
   it('spreads the clip over the whole strike window, even a three-frame one', () => {

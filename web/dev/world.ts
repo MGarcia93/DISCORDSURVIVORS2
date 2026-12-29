@@ -129,9 +129,6 @@ export function mountWorld(host: HTMLElement): void {
   panelsLabel.htmlFor = panelsToggle.id;
   const manualControls = element('span', 'filters');
   manualControls.append(element('span', 'note', 'Actor'), actorSelect, castWrap);
-  const playBuilding = element('a', 'note', 'Play rooftop battle (4 vs 2)');
-  playBuilding.href = '/tactical-battle.html?scene=climbable-building';
-  playBuilding.dataset.testid = 'play-climbable-building';
   const openEditor = element('a', 'note', 'Open map editor');
   openEditor.dataset.testid = 'open-map-editor';
   openEditor.href = '/dev/map-editor.html';
@@ -139,7 +136,7 @@ export function mountWorld(host: HTMLElement): void {
     'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit;';
   controls.append(element('span', 'note', 'World'), worldSelect,
     element('span', 'note', 'Encounter'), encounterSelect, previewToggle, previewLabel,
-    panelsToggle, panelsLabel, manualControls, openEditor, playBuilding);
+    panelsToggle, panelsLabel, manualControls, openEditor);
   const canvas = element('canvas');
   canvas.style.cssText = 'width: 100%; max-width: 1040px; border: 1px solid #3a2c46; border-radius: 6px; background: #0d0b12; image-rendering: pixelated; touch-action: none; cursor: pointer;';
   const status = element('p', 'note', 'Move with WASD or the arrow keys.');
@@ -219,7 +216,6 @@ export function mountWorld(host: HTMLElement): void {
       .sort((a, b) => encounterOrder(a.id) - encounterOrder(b.id) || a.id.localeCompare(b.id));
     const chosen = choices.find((encounter) => encounter.id === requestedId) ?? choices[0] ?? null;
     state.encounterId = chosen?.id ?? null;
-    playBuilding.hidden = state.world.id !== CLIMBABLE_BUILDING_MAP.id;
     encounterSelect.replaceChildren(...choices.map((encounter) => {
       const option = element('option', undefined, encounterLabel(encounter.id));
       option.title = encounter.id;

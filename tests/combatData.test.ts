@@ -66,6 +66,101 @@ test('ability targets, uses and sprite references stay coherent', () => {
   }
 });
 
+test('Papasito abilities all cast their spells, cantrips and bard songs', () => {
+  const papasito = heroes.find((hero) => hero.id === 'papasito')!;
+  const ids = [...new Set(Object.values(papasito.abilitiesByLevel).flat())];
+  expect(ids.length).toBeGreaterThan(0);
+  for (const id of ids) expect(abilities.find((ability) => ability.id === id)?.strikeAnimation, id).toBe('cast');
+});
+
+test('Maxi abilities choose the matching strike clip: blast ranged, spells cast, pickaxe melee', () => {
+  const maxi = heroes.find((hero) => hero.id === 'maxi')!;
+  const ids = [...new Set(Object.values(maxi.abilitiesByLevel).flat())];
+  const expected: Readonly<Record<string, 'ranged' | 'cast' | 'attack'>> = {
+    'pickaxe-strike': 'attack',
+    'eldritch-blast': 'ranged',
+    'maxi-object-study': 'cast',
+    'maxi-involuntary-response': 'cast',
+    'maxi-need-touch': 'cast',
+    'maxi-is-this-real': 'cast',
+    'maxi-survival-instinct': 'cast',
+  };
+  expect(new Set(ids)).toEqual(new Set(Object.keys(expected)));
+  for (const id of ids) {
+    const ability = abilities.find((entry) => entry.id === id)!;
+    if (expected[id] === 'attack') expect(ability.strikeAnimation, id).toBeUndefined();
+    else expect(ability.strikeAnimation, id).toBe(expected[id]);
+  }
+});
+
+test('Negro abilities use ranged clips for distance attacks and melee for the dagger', () => {
+  const negro = heroes.find((hero) => hero.id === 'negro')!;
+  const ids = [...new Set(Object.values(negro.abilitiesByLevel).flat())];
+  const expected: Readonly<Record<string, 'ranged' | 'attack'>> = {
+    'bow-shot': 'ranged',
+    'negro-lazy': 'ranged',
+    'negro-drift': 'ranged',
+    'negro-otaku': 'ranged',
+    'negro-vulture': 'ranged',
+    'negro-perfect-shot': 'ranged',
+    'dagger-strike': 'attack',
+  };
+  expect(new Set(ids)).toEqual(new Set(Object.keys(expected)));
+  for (const id of ids) {
+    const ability = abilities.find((entry) => entry.id === id)!;
+    if (expected[id] === 'attack') expect(ability.strikeAnimation, id).toBeUndefined();
+    else expect(ability.strikeAnimation, id).toBe(expected[id]);
+  }
+});
+
+test('Solago abilities choose cast for jermu heals and spells, melee for weapon and shield', () => {
+  const solago = heroes.find((hero) => hero.id === 'solago')!;
+  const ids = [...new Set(Object.values(solago.abilitiesByLevel).flat())];
+  const expected: Readonly<Record<string, 'cast' | 'attack'>> = {
+    'weapon-strike': 'attack',
+    'solago-bite': 'attack',
+    'shield-bash': 'attack',
+    'solago-devotion': 'cast',
+    'solago-smite': 'cast',
+    'solago-scissors': 'cast',
+    'solago-protection': 'cast',
+  };
+  expect(new Set(ids)).toEqual(new Set(Object.keys(expected)));
+  for (const id of ids) {
+    const ability = abilities.find((entry) => entry.id === id)!;
+    if (expected[id] === 'attack') expect(ability.strikeAnimation, id).toBeUndefined();
+    else expect(ability.strikeAnimation, id).toBe(expected[id]);
+  }
+});
+
+test('Warrior abilities choose ranged for spores and understood, cast for support and smoke', () => {
+  const warrior = heroes.find((hero) => hero.id === 'warrior')!;
+  const ids = [...new Set(Object.values(warrior.abilitiesByLevel).flat())];
+  const expected: Readonly<Record<string, 'ranged' | 'cast'>> = {
+    'warrior-spores': 'ranged',
+    'warrior-understood': 'ranged',
+    'warrior-smoke': 'cast',
+    'warrior-mushrooms': 'cast',
+    'warrior-pachamama': 'cast',
+    'warrior-circle': 'cast',
+  };
+  expect(new Set(ids)).toEqual(new Set(Object.keys(expected)));
+  for (const id of ids) {
+    const ability = abilities.find((entry) => entry.id === id)!;
+    expect(ability.strikeAnimation, id).toBe(expected[id]);
+  }
+});
+
+test('Johnny and Papafrita kits stay on melee clips', () => {
+  for (const heroId of ['johnny', 'papafrita']) {
+    const hero = heroes.find((entry) => entry.id === heroId)!;
+    const ids = [...new Set(Object.values(hero.abilitiesByLevel).flat())];
+    for (const id of ids) {
+      expect(abilities.find((entry) => entry.id === id)?.strikeAnimation, id).toBeUndefined();
+    }
+  }
+});
+
 test('every enemy beyond the legacy goblins uses its own delivered front sheet', () => {
   const legacyGoblins: Readonly<Record<string, string>> = {
     goblin: 'enemies/goblin-guerrero',

@@ -46,6 +46,8 @@ export interface AbilityDefinition {
   readonly tactical?: TacticalAbilityDefinition;
   readonly sprite?: SpriteReference;
   readonly audio?: AbilityAudio;
+  /** Overrides which distance clip a ranged strike plays; cast falls back to ranged when absent. */
+  readonly strikeAnimation?: 'ranged' | 'cast';
 }
 
 export type EnemyActionCondition =

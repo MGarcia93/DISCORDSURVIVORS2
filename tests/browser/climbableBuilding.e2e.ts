@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import papafrita from '../../web/assets/sprites/papafrita/map.json' with { type: 'json' };
-import { clickTacticalCell } from './tacticalPlay.js';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(({ anchor }) => {
@@ -38,7 +37,6 @@ test('the manual walker keeps its target cell after the step animation', async (
 
 test('Dev walking climbs, crosses and descends with feet on each actual surface', async ({ page }, info) => {
   await page.goto('/dev/maps.html?world=dev.climbable-building&actor=papafrita&preview=0');
-  await expect(page.getByTestId('play-climbable-building')).toHaveAttribute('href', '/tactical-battle.html?scene=climbable-building');
   await expect(page.getByTestId('world-status')).toContainText('(9, 9), height 0');
   await expect.poll(() => page.evaluate(() => (window as any).__v4GroundCenter ?? null)).not.toBeNull();
   const ground = await page.evaluate(() => ({ point: (window as any).__v4GroundCenter,
@@ -69,29 +67,4 @@ test('Dev walking climbs, crosses and descends with feet on each actual surface'
     }
   }
   await page.screenshot({ path: info.outputPath('after-descent.png'), fullPage: true });
-});
-
-test('the linked rooftop battle is 4v2 and ordinary demo routes stay 2v2', async ({ page }, info) => {
-  await page.goto('/dev/maps.html?world=dev.climbable-building');
-  await expect(page.getByTestId('encounter-roster').locator('li')).toHaveCount(6);
-  await page.getByTestId('play-climbable-building').click();
-  await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
-  await expect(page.locator('#vitals [data-unit]')).toHaveCount(6);
-  await expect(page.locator('#vitals [data-unit="enemy-1"]')).toHaveAttribute('data-elevation', '6');
-  await page.screenshot({ path: info.outputPath('rooftop-battle-4v2.png') });
-  await expect(page.locator('#turn')).toContainText('Johnny');
-  await page.getByRole('button', { name: /^Move/ }).click();
-  await clickTacticalCell(page, { x: 9, y: 5 });
-  await expect(page.locator('#vitals [data-unit="ally-4"]')).toHaveAttribute('data-cell', '9,5');
-  await expect(page.locator('#vitals [data-unit="ally-4"]')).toHaveAttribute('data-elevation', '4');
-  await page.screenshot({ path: info.outputPath('battle-on-stairs.png') });
-  await page.setViewportSize({ width: 1000, height: 800 });
-  await expect(page.locator('.tactical-screen')).toHaveAttribute('data-atlas', 'ready');
-  await page.screenshot({ path: info.outputPath('battle-narrow.png') });
-  await page.getByRole('button', { name: 'Map', exact: true }).click();
-  await page.screenshot({ path: info.outputPath('battle-narrow-overview.png') });
-  for (const url of ['/tactical-battle.html', '/tactical-battle.html?scene=forest']) {
-    await page.goto(url);
-    await expect(page.locator('#vitals [data-unit]')).toHaveCount(4);
-  }
 });

@@ -56,7 +56,7 @@
         ]
       },
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/bow-shot",
         "states": [
           "windup",
           "travel",
@@ -67,7 +67,8 @@
         "cast": "sfx-bow",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "dagger-strike",
@@ -247,7 +248,7 @@
         ]
       },
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/arcane-bolt",
         "states": [
           "windup",
           "travel",
@@ -328,7 +329,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/web-shot",
         "states": [
           "windup",
           "travel",
@@ -477,7 +478,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/life-drain",
         "states": [
           "windup",
           "travel",
@@ -522,7 +523,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/poison-spit",
         "states": [
           "windup",
           "travel",
@@ -576,7 +577,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/arcane-burst",
         "states": [
           "windup",
           "travel",
@@ -642,7 +643,7 @@
         ]
       },
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/veteran-shot",
         "states": [
           "windup",
           "travel",
@@ -790,7 +791,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/acid-splash",
         "states": [
           "windup",
           "travel",
@@ -909,7 +910,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/fire-burst",
         "states": [
           "windup",
           "travel",
@@ -977,7 +978,7 @@
         ]
       },
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/eldritch-blast",
         "states": [
           "windup",
           "travel",
@@ -988,7 +989,8 @@
         "cast": "sfx-spell",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "maxi-object-study",
@@ -1016,7 +1018,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/maxi-object-study",
         "states": [
           "windup",
           "travel",
@@ -1027,7 +1029,8 @@
         "cast": "sfx-swing",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "maxi-involuntary-response",
@@ -1061,7 +1064,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/maxi-involuntary-response",
         "states": [
           "windup",
           "travel",
@@ -1072,7 +1075,8 @@
         "cast": "sfx-spell",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "maxi-need-touch",
@@ -1103,7 +1107,8 @@
         "cast": "sfx-spell",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "maxi-is-this-real",
@@ -1147,7 +1152,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/maxi-is-this-real",
         "states": [
           "windup",
           "travel",
@@ -1158,7 +1163,8 @@
         "cast": "sfx-spell",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "maxi-survival-instinct",
@@ -1186,7 +1192,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/maxi-survival-instinct",
         "states": [
           "windup",
           "travel",
@@ -1197,7 +1203,8 @@
         "cast": "sfx-spell",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "negro-lazy",
@@ -1225,7 +1232,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/negro-lazy",
         "states": [
           "windup",
           "travel",
@@ -1236,7 +1243,8 @@
         "cast": "sfx-swing",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "negro-drift",
@@ -1270,7 +1278,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/negro-drift",
         "states": [
           "windup",
           "travel",
@@ -1281,7 +1289,8 @@
         "cast": "sfx-bow",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "negro-otaku",
@@ -1309,7 +1318,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/negro-otaku",
         "states": [
           "windup",
           "travel",
@@ -1320,7 +1329,8 @@
         "cast": "sfx-bow",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "negro-vulture",
@@ -1364,7 +1374,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/negro-vulture",
         "states": [
           "windup",
           "travel",
@@ -1375,7 +1385,8 @@
         "cast": "sfx-bow",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "negro-perfect-shot",
@@ -1403,7 +1414,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/negro-perfect-shot",
         "states": [
           "windup",
           "travel",
@@ -1414,7 +1425,8 @@
         "cast": "sfx-bow",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "papafrita-axes",
@@ -1519,7 +1531,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/papafrita-podcast",
         "states": [
           "windup",
           "travel",
@@ -1885,7 +1897,7 @@
         ]
       },
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/papasito-shut-up",
         "states": [
           "windup",
           "travel",
@@ -1896,7 +1908,8 @@
         "cast": "sfx-swing",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "papasito-chipa",
@@ -1924,7 +1937,7 @@
       },
       "uses": 3,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/papasito-chipa",
         "states": [
           "windup",
           "travel",
@@ -1933,7 +1946,8 @@
       },
       "audio": {
         "cast": "sfx-heal"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "papasito-uuuuy",
@@ -1967,7 +1981,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/papasito-uuuuy",
         "states": [
           "windup",
           "travel",
@@ -1978,7 +1992,8 @@
         "cast": "sfx-fist",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "papasito-song",
@@ -2022,7 +2037,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/papasito-song",
         "states": [
           "windup",
           "travel",
@@ -2031,7 +2046,8 @@
       },
       "audio": {
         "cast": "sfx-heal"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "papasito-fake",
@@ -2059,7 +2075,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/papasito-fake",
         "states": [
           "windup",
           "travel",
@@ -2070,7 +2086,8 @@
         "cast": "sfx-fist",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "papasito-feast",
@@ -2114,7 +2131,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/papasito-feast",
         "states": [
           "windup",
           "travel",
@@ -2123,7 +2140,8 @@
       },
       "audio": {
         "cast": "sfx-heal"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "solago-bite",
@@ -2182,7 +2200,8 @@
       "uses": 3,
       "audio": {
         "cast": "sfx-heal"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "solago-smite",
@@ -2213,7 +2232,8 @@
         "cast": "sfx-spell",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "solago-scissors",
@@ -2260,7 +2280,8 @@
         "cast": "sfx-swing",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "solago-protection",
@@ -2288,7 +2309,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/solago-protection",
         "states": [
           "windup",
           "travel",
@@ -2297,7 +2318,8 @@
       },
       "audio": {
         "cast": "sfx-heal"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "warrior-spores",
@@ -2324,7 +2346,7 @@
         ]
       },
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/warrior-spores",
         "states": [
           "windup",
           "travel",
@@ -2335,7 +2357,8 @@
         "cast": "sfx-swing",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "warrior-mushrooms",
@@ -2363,7 +2386,7 @@
       },
       "uses": 3,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/warrior-mushrooms",
         "states": [
           "windup",
           "travel",
@@ -2372,7 +2395,8 @@
       },
       "audio": {
         "cast": "sfx-heal"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "warrior-smoke",
@@ -2423,7 +2447,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/warrior-smoke",
         "states": [
           "windup",
           "travel",
@@ -2434,7 +2458,8 @@
         "cast": "sfx-spell",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "warrior-pachamama",
@@ -2478,7 +2503,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/warrior-pachamama",
         "states": [
           "windup",
           "travel",
@@ -2487,7 +2512,8 @@
       },
       "audio": {
         "cast": "sfx-heal"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "warrior-understood",
@@ -2537,7 +2563,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/warrior-understood",
         "states": [
           "windup",
           "travel",
@@ -2548,7 +2574,8 @@
         "cast": "sfx-swing",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "ranged"
     },
     {
       "id": "warrior-circle",
@@ -2592,7 +2619,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/warrior-circle",
         "states": [
           "windup",
           "travel",
@@ -2601,7 +2628,8 @@
       },
       "audio": {
         "cast": "sfx-heal"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "klarg-crush",
@@ -2717,7 +2745,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/nothic-gaze",
         "states": [
           "windup",
           "travel",
@@ -2755,7 +2783,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/glasstaff-blast",
         "states": [
           "windup",
           "travel",
@@ -2937,7 +2965,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/dragon-breath",
         "states": [
           "windup",
           "travel",
@@ -3034,7 +3062,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/mormesk-curse",
         "states": [
           "windup",
           "travel",
@@ -3071,7 +3099,7 @@
         ]
       },
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/spectator-ray",
         "states": [
           "windup",
           "travel",
@@ -3115,7 +3143,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/spectator-paralysis",
         "states": [
           "windup",
           "travel",
@@ -3152,7 +3180,7 @@
         ]
       },
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/nezznar-bolt",
         "states": [
           "windup",
           "travel",
@@ -3212,7 +3240,7 @@
         }
       ],
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/nezznar-web",
         "states": [
           "windup",
           "travel",
@@ -3266,7 +3294,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/nezznar-darkness",
         "states": [
           "windup",
           "travel",
@@ -3304,7 +3332,7 @@
       },
       "uses": 2,
       "sprite": {
-        "sheet": "abilities/ranged-generic",
+        "sheet": "abilities/spectator-wound",
         "states": [
           "windup",
           "travel",

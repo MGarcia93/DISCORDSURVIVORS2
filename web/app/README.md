@@ -8,14 +8,13 @@ animation frames and timers; it never reads game rules or document-wide element 
   returns a `TacticalBattleView` plus optional facts. Rendering never authorizes a result.
 - `update(view)` replaces the read model; a disposed screen ignores it.
 - `dispose()` aborts listeners, cancels RAF/timers and removes its own subtree.
-- The same component serves the standalone demo page (`web/tactical-battle.html`) and the campaign
-  shell, which mounts it in `#battle-view`.
+- The campaign shell mounts it in `#battle-view`; there is no standalone battle page.
 
 The legacy slot battle screen, its Phaser scene, its standalone page and their browser tests were
 removed once every campaign fixture moved to content schema v2 and the tactical board. The slot
 combat domain and the console harness remain for the domain layer.
 
-Browser proof: `npm run test:browser -- tests/browser/tacticalBattle.e2e.ts tests/browser/tacticalCampaign.e2e.ts`.
+Browser proof: `npm run test:browser -- tests/browser/tacticalCampaign.e2e.ts`.
 Campaign flows drive the board through `tests/browser/tacticalPlay.ts`.
 
 ## Application shell (T15)

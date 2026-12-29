@@ -18,7 +18,6 @@ export default defineConfig({
         map: resolve(import.meta.dirname, 'web/map.html'),
         dialogue: resolve(import.meta.dirname, 'web/dialogue.html'),
         cinematic: resolve(import.meta.dirname, 'web/cinematic.html'),
-        tacticalBattle: resolve(import.meta.dirname, 'web/tactical-battle.html'),
       },
     },
   },
