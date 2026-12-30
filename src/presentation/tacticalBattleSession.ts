@@ -7,7 +7,8 @@
 import type { CombatSnapshot } from '../combat/combatSnapshot.js';
 import type { ConditionResult } from '../combat/conditionCombat.js';
 import type { Cell } from '../combat/board.js';
-import { beginTacticalTurn, endTacticalTurn, moveTacticalUnit, confirmTacticalAbility } from '../combat/tacticalTurn.js';
+import { beginTacticalTurn, endTacticalTurn, moveTacticalUnit, confirmTacticalAbility, finishTacticalCommand } from '../combat/tacticalTurn.js';
+import { rescueAlly } from '../combat/conditionCombat.js';
 import { useTacticalPotion, inspectTacticalLocation } from '../combat/interaction.js';
 import { chooseEnemyPlan, executeEnemyPlan, type TacticalAiProfile } from '../combat/planEnemyTurn.js';
 import { createTacticalSession, type TacticalSession } from '../combat/tacticalSession.js';
@@ -35,6 +36,7 @@ export type TacticalCommand =
   | { readonly type: 'ability'; readonly abilityId: string; readonly aim: Cell }
   | { readonly type: 'item'; readonly potionId: string; readonly targetId: string }
   | { readonly type: 'inspect'; readonly locationId: string }
+  | { readonly type: 'rescue'; readonly targetId: string }
   | { readonly type: 'wait' };
 
 export function projectTacticalSnapshot(session: TacticalSession): CombatSnapshot {
@@ -189,6 +191,17 @@ export function performTacticalCommand(
       if (!result.ok) return result;
       session = result.value.state;
       events.push(`${actorId} inspects ${command.locationId}: d20 ${result.value.total} ${result.value.success ? 'success' : 'failure'}`);
+      break;
+    }
+    case 'rescue': {
+      const result = rescueAlly(session.snapshot.combat, command.targetId);
+      if (!result.ok) return result;
+      const finished = finishTacticalCommand({ ...session,
+        snapshot: { ...session.snapshot, combat: result.value } });
+      if (!finished.ok) return finished;
+      session = finished.value;
+      trace.add({ type: 'action.resolved', actorId, action: { kind: 'rescue', targetId: command.targetId } });
+      events.push(`${actorId} rescues ${command.targetId}`);
       break;
     }
     case 'wait': {

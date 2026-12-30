@@ -27,6 +27,7 @@ export interface AllyAiWeights {
   readonly approach: number;
   readonly approachThreat: number;
   readonly inspectValue: number;
+  readonly rescue: number;
   /** How strongly the AI avoids ending a turn where incoming burst could down the actor. */
   readonly deathAvoidance: number;
 }
@@ -46,6 +47,7 @@ export const DEFAULT_ALLY_AI_WEIGHTS: AllyAiWeights = Object.freeze({
   approach: 3,
   approachThreat: 0.15,
   inspectValue: 2.5,
+  rescue: 45,
   deathAvoidance: 45,
 });
 
@@ -77,6 +79,7 @@ type Action =
   | { readonly kind: 'ability'; readonly abilityId: string; readonly aim: Cell }
   | { readonly kind: 'item'; readonly potionId: string; readonly targetId: string }
   | { readonly kind: 'inspect'; readonly locationId: string }
+  | { readonly kind: 'rescue'; readonly targetId: string }
   | { readonly kind: 'move' }
   | { readonly kind: 'wait' };
 
@@ -894,6 +897,18 @@ function enumerateActivePlans(ctx: Context, ordered: readonly Destination[]): Pl
       if (better(plan, best)) best = plan;
     }
   }
+  // Rescue: spend the action to lift a downed ally before combat closure kills it.
+  if (!ctx.session.snapshot.combat.rescuedBy.includes(ctx.actorId)) {
+    for (const target of ctx.session.snapshot.combat.encounter.combatants) {
+      if (target.side !== 'ally' || target.status !== 'downed') continue;
+      const utility = ctx.weights.rescue + target.maxHp * 0.5;
+      const destination = ordered[0]!;
+      const score = planScore(ctx, destination, utility, 0);
+      const plan: Plan = { destination: destination.cell, cost: destination.cost,
+        action: { kind: 'rescue', targetId: target.id }, score, utility };
+      if (better(plan, best)) best = plan;
+    }
+  }
   return best;
 }
 
@@ -969,6 +984,7 @@ function commandFor(ctx: Context, plan: Plan): TacticalCommand {
     case 'ability': return { type: 'ability', abilityId: plan.action.abilityId, aim: plan.action.aim };
     case 'item': return { type: 'item', potionId: plan.action.potionId, targetId: plan.action.targetId };
     case 'inspect': return { type: 'inspect', locationId: plan.action.locationId };
+    case 'rescue': return { type: 'rescue', targetId: plan.action.targetId };
     case 'move':
     case 'wait': return { type: 'wait' };
   }
