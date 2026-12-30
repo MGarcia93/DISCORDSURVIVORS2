@@ -542,7 +542,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
   let mode: Mode = view.phase === 'player' ? 'idle' : view.phase === 'finished' ? 'over' : 'busy';
   let selectedAbility: string | null = null;
   let pendingItem: string | null = null;
-  let menu: 'root' | 'action' | 'items' | 'status' = 'root';
+  let menu: 'root' | 'action' | 'items' | 'rescue' | 'status' = 'root';
   let cursor = 0;
   let menuButtons: HTMLButtonElement[] = [];
   let hover: Cell | null = null;
@@ -1211,7 +1211,27 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       }
       add('Items', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || itemsCarried === 0, hint: String(itemsCarried) });
       add('Inspect', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
+      const downedAllies = session.snapshot.combat.encounter.combatants
+        .filter((entry) => entry.side === 'ally' && entry.status === 'downed');
+      const alreadyRescued = id !== null && session.snapshot.combat.rescuedBy.includes(id);
+      add('Rescue', () => { menu = 'rescue'; cursor = 0; renderActions(); }, {
+        disabled: actionUsed || alreadyRescued || downedAllies.length === 0,
+        hint: downedAllies.length > 0 ? String(downedAllies.length) : '—',
+        title: alreadyRescued ? 'This combatant already rescued someone this combat'
+          : 'Spend the action to lift a downed ally at 25% max HP',
+      });
       add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
+    } else if (menu === 'rescue') {
+      const downedAllies = session.snapshot.combat.encounter.combatants
+        .filter((entry) => entry.side === 'ally' && entry.status === 'downed');
+      for (const target of downedAllies) {
+        add(actorName(target.id), () => {
+          menu = 'root';
+          cursor = 0;
+          void act({ type: 'rescue', targetId: target.id });
+        }, { title: 'Spend the action to lift this ally at 25% max HP' });
+      }
+      add('Back', () => { menu = 'action'; cursor = 0; renderActions(); });
     } else if (menu === 'items') {
       for (const potion of session.potions) {
         const stock = session.inventory.find((entry) => entry.potionId === potion.id)?.quantity ?? 0;
@@ -2185,6 +2205,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (event.key === 'Escape' || event.key === 'Backspace') {
       event.preventDefault();
       if (!battleMenuEl.hidden && menu === 'items') { menu = 'action'; cursor = 0; renderActions(); return; }
+      if (!battleMenuEl.hidden && menu === 'rescue') { menu = 'action'; cursor = 0; renderActions(); return; }
       if (!battleMenuEl.hidden && menu === 'status') { menu = 'root'; cursor = 0; renderActions(); return; }
       if (!battleMenuEl.hidden && menu === 'action') { menu = 'root'; cursor = 0; renderActions(); return; }
       if (mode === 'target' || mode === 'move') { cancelMode(); return; }

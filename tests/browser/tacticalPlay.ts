@@ -71,7 +71,7 @@ async function waitForMenu(page: Page): Promise<boolean> {
 async function strike(page: Page, cell: { x: number; y: number }, elevation: number): Promise<'acted' | 'done' | 'rejected'> {
   await page.getByRole('button', { name: 'Action', exact: true }).click();
   const ability = page.locator('.tactical-actions button')
-    .filter({ hasNotText: /^(Items|Inspect|Back)/ }).first();
+    .filter({ hasNotText: /^(Items|Inspect|Rescue|Back)/ }).first();
   await ability.click();
   await clickTacticalCell(page, cell, elevation);
   for (let attempt = 0; attempt < 250; attempt++) {
