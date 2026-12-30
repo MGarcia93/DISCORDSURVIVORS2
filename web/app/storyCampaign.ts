@@ -75,5 +75,4 @@ export const storyCampaignFixture: AppFixture = {
   encounterId: firstEncounterId(),
   tactical: storyBattleSetups[firstEncounterId()]!,
   tacticalEncounters: storyBattleSetups,
-  notice: 'Campaña derivada de los documentos autorados; los combates sin contenido quedan bloqueados.',
 };

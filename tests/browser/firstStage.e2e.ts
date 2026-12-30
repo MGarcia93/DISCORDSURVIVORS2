@@ -27,6 +27,36 @@ async function reachMap(page: Page): Promise<void> {
   await expect(page.getByTestId('campaign-map')).toBeVisible();
 }
 
+test('story campaign hides internal notices and offers optional Spanish combat help', async ({ page }, testInfo) => {
+  await page.goto('/shell.html?fixtures=dev');
+  await page.getByTestId('menu-start-story-campaign').click();
+  await reachMap(page);
+  await expect.soft(page.getByText(/Campaña derivada de los documentos autorados/)).toHaveCount(0, { timeout: 1000 });
+  await enterCurrentStage(page);
+  await page.locator('[data-node-id="c1.s1.step1"]').click();
+  await readScene(page);
+  await page.locator('[data-node-id="c1.s1.step2"]').click();
+  await readScene(page);
+  await expect(page.locator('#board')).toBeVisible();
+  await expect(page.locator('#vitals')).not.toBeEmpty();
+
+  const help = page.getByText('Cómo jugar', { exact: true });
+  const instructions = page.getByText(/Puedes moverte antes o después de actuar/);
+  await expect(help).toBeVisible({ timeout: 1000 });
+  await expect(instructions).toBeHidden();
+  await page.screenshot({ path: testInfo.outputPath('combat-help-closed-desktop.png') });
+  await help.click();
+  await expect(instructions).toBeVisible();
+  await help.focus();
+  await help.press('Enter');
+  await expect(instructions).toBeHidden();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await help.click();
+  await expect(instructions).toBeInViewport();
+  await page.screenshot({ path: testInfo.outputPath('combat-help-open-narrow.png') });
+});
+
 test('real first stage preserves boundary saves, plays authored scenes and unlocks next stage only after rest', async ({ page }, testInfo) => {
   test.setTimeout(240_000);
   await page.goto('/shell.html?fixtures=dev');

@@ -142,7 +142,10 @@
 .tactical-logbox { margin-top: 12px; border-top: 1px solid #4a335e; padding-top: 10px; }
 .tactical-logbox h2 { margin-bottom: 6px; }
 .tactical-log { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: #bda9d0; }
-.tactical-hint { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #9d8ab3; }
+.tactical-help { margin-top: 10px; font-size: 12px; line-height: 1.5; color: #bda9d0; }
+.tactical-help summary { pointer-events: auto; cursor: pointer; color: var(--tactical-gold); padding: 4px 0; }
+.tactical-help ul { margin: 6px 0 0; padding-left: 16px; }
+.tactical-help li + li { margin-top: 4px; }
 @container game-frame (max-width: 900px) {
   .tactical-panel { position: fixed; top: 60px; right: 8px; width: min(258px, calc(100 * var(--game-vw, 1vw) - 16px)); max-height: calc(40 * var(--game-vh, 1vh)); }
 }

@@ -168,13 +168,20 @@ const MARKUP = `
       </div>
     </div>
     <aside class="tactical-panel" data-ref="panel">
-      <h2>Party</h2>
+      <h2>Combatientes</h2>
       <ul class="tactical-vitals" id="vitals" data-ref="vitals"></ul>
       <div class="tactical-logbox">
-        <h2>Log</h2>
+        <h2>Registro</h2>
         <ol class="tactical-log" id="log" data-ref="log"></ol>
       </div>
-      <p class="tactical-hint">Move any time before or after acting. Click a highlighted cell. Hover an action to preview its reach, then hover a highlighted cell to preview its area. Dead units keep their cell: you can cross it, not stop on it.</p>
+      <details class="tactical-help" lang="es">
+        <summary>Cómo jugar</summary>
+        <ul>
+          <li>Puedes moverte antes o después de actuar. Para moverte, elige una casilla resaltada.</li>
+          <li>Pasa el cursor por una acción para ver su alcance y por una casilla resaltada para ver su área de efecto.</li>
+          <li>Puedes atravesar la casilla de un combatiente caído, pero no detenerte en ella.</li>
+        </ul>
+      </details>
     </aside>
   </div>
 </div>`;
@@ -2172,6 +2179,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   window.addEventListener('keydown', (event) => {
     if (disposed) return;
+    if (event.target instanceof HTMLElement && event.target.closest('.tactical-help')) return;
     if (!battleMenuEl.hidden) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
