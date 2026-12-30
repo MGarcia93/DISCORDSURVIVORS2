@@ -59,6 +59,9 @@ import { catalogIds } from '../audio/catalog.js';
 import { openSettingsScreen } from './settingsScreen.js';
 import { createBoardZoomSettings } from '../tactical/boardZoom.js';
 import { musicForChapter } from './chapterMusic.js';
+import { awaitAssets } from '../assets/loadingOverlay.js';
+import { battleAssetUrls, coreAssetUrls, dialogueAssetUrls, partyAssetUrls } from '../assets/manifest.js';
+import { mapLandscapeUrl } from '../campaign/mapLandscape.js';
 
 import { openDeathScene } from '../../src/narrative/deathScene.js';
 
@@ -257,6 +260,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   }, { signal: appLifetime.signal });
   let run: ActiveRun | null = null;
   let generation = 0;
+  let mapToken = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let tacticalScreen: TacticalScreen | null = null;
   let dialogueOverlay: ReturnType<typeof openBattleDialogueOverlay> | null = null;
@@ -364,6 +368,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     deathSceneToken++;
     storySceneToken++;
     prologueToken++;
+    mapToken++;
     closePause();
     clearTimer();
     dialogueOverlay?.dispose();
@@ -487,9 +492,12 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         onNewGame: () => { void startRun(storyCampaignDescriptor.id); },
         onSettings: showSettings }), { bar: devFixturesVisible() });
   }
-  function showParty(initialTab: PartyTab = 'summary', notice = ''): void {
+  async function showParty(initialTab: PartyTab = 'summary', notice = ''): Promise<void> {
     const active = run;
     if (disposed || !active || active.fixture.id !== storyCampaignDescriptor.id) return;
+    const partyGeneration = generation;
+    await awaitAssets('Cargando party…', partyAssetUrls());
+    if (disposed || run !== active || generation !== partyGeneration) return;
     const sheets = active.controller.resources();
     const roster = squadRoster().map((hero) => {
       const sheet = sheets.find((entry) => entry.actorDefinitionId === hero.id)
@@ -715,12 +723,14 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMenuVisible(false);
     shell.setMessage(saveError);
     audio.setMusic(gameAudioIds.prologueMusic);
-    const playNarrative = (
+    const playNarrative = async (
       scene: Parameters<typeof createNarrativeSession>[0],
       done: (result: 'completed' | 'skipped' | 'failed') => void,
-    ): { readonly dispose: () => void } => {
+    ): Promise<{ readonly dispose: () => void } | null> => {
+      await awaitAssets('Cargando historia…', dialogueAssetUrls(scene.cast, { stagePlan: cinematicStages[scene.id] }));
+      if (!isCurrent()) return null;
       const opened = createNarrativeSession(scene, storyContextOf(active));
-      if (!opened.ok) { done('failed'); return { dispose() {} }; }
+      if (!opened.ok) { done('failed'); return null; }
       const session = opened.value;
       let finished = false;
       const screen = openDialogueScreen(shell.content, session.view(), {
@@ -742,7 +752,10 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       });
       return { dispose() { finished = true; session.dispose(); screen.dispose(); } };
     };
-    const playlist = [
+    type PrologueScreen = { readonly dispose: () => void };
+    type PrologueStep = (root: HTMLElement, done: (result: 'completed' | 'skipped' | 'failed') => void) =>
+      PrologueScreen | Promise<PrologueScreen | null> | null;
+    const playlist: readonly PrologueStep[] = [
       (root: HTMLElement, done: (result: 'completed' | 'skipped' | 'failed') => void) =>
         openCinematicScreen(root, prologueSceneOne, { onFinish: done }),
       (root: HTMLElement, done: (result: 'completed' | 'skipped' | 'failed') => void) =>
@@ -756,16 +769,24 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       if (!isCurrent()) return;
       const step = playlist[index];
       if (!step) { continuation(); return; }
-      const screen = step(shell.content, (result) => {
+      void Promise.resolve(step(shell.content, (result) => {
         if (!isCurrent()) return;
         if (result === 'failed') shell.setMessage('Prologue cinematic failed; continuing to the campaign.');
         playAt(index + 1);
+      })).then((screen) => {
+        if (!screen) return;
+        if (!isCurrent()) { screen.dispose(); return; }
+        shell.show({ dispose() { screen.dispose(); } });
+      }).catch((error) => {
+        if (!isCurrent()) return;
+        shell.setMessage(`Unable to play the prologue. ${messageOf(error)}`);
+        playAt(index + 1);
       });
-      shell.show({ dispose() { screen.dispose(); } });
     };
     playAt(0);
   }
-  function showMap(): void {
+  async function showMap(): Promise<void> {
+    const token = ++mapToken;
     deathSceneToken++;
     storySceneToken++;
     const active = run;
@@ -778,28 +799,35 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       void startNode(continuation);
       return;
     }
-    const chapterId = active.campaign.view().chapterId;
+    const chapterId = view.chapterId;
     const chapter = active.fixture.definition.chapters.find((entry) => entry.id === chapterId);
+    const selectedStage = active.selectedMapStageId;
+    if (active.selectedMapStageId !== view.stageId) active.selectedMapStageId = null;
+    const initialLevel = active.selectedMapStageId ? 'stage' : selectedStage !== null ? 'overview' : 'world';
+    const backgroundKey = initialLevel === 'world' ? 'global' : initialLevel === 'overview' ? view.chapterId : view.stageId;
+    const backgroundUrl = mapLandscapeUrl(backgroundKey);
+    if (backgroundUrl) {
+      await awaitAssets('Cargando mapa…', [backgroundUrl]);
+      if (disposed || run !== active || token !== mapToken) return;
+    }
     audio.setMusic(musicForChapter(chapterId, chapter?.music));
     shell.setTitle(active.fixture.label);
     shell.setMenuVisible(true);
     shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
-    const selectedStage = active.selectedMapStageId;
-    if (active.selectedMapStageId !== active.campaign.view().stageId) active.selectedMapStageId = null;
     const screen = openCampaignMap(shell.content, {
       // Fresh/loaded runs open on the world map; a same-stage return keeps the route; a stage change shows the chapter map.
-      initialLevel: active.selectedMapStageId ? 'stage' : selectedStage !== null ? 'overview' : 'world',
+      initialLevel,
       onLevelChange(_level, stageId) {
         if (!disposed && run === active && active.generation === generation) active.selectedMapStageId = stageId;
       },
       onStart(nodeId) { void startNode(nodeId); },
-      onParty: () => showParty(),
+      onParty: () => { void showParty(); },
     });
     screen.present(projectCampaignMap(active.fixture.definition, active.campaign.view()));
     shell.show(screen);
     if (!devFixturesVisible() && active.fixture.id === storyCampaignDescriptor.id && !active.partyPrompted) {
       active.partyPrompted = true;
-      showParty();
+      void showParty();
     }
   }
   function showDeathScene(active: ActiveRun, continuation: () => void): boolean {
@@ -1184,6 +1212,9 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (battle.phase === 'finished') { active.dialogue?.consumer.end(); applyStoryRewards(active, active.storyResultFlags.current); awardFinishedEncounter(active); autosave(active); scheduleResult(gen); return; }
     const presentation = resolveFixtureTactical(active.fixture, battle.snapshot.combat.encounter.encounterId);
     if (!presentation) { shell.setMessage('This encounter has no tactical map'); return; }
+    await awaitAssets('Cargando batalla…', battleAssetUrls(
+      battle.snapshot.content, battle.snapshot.combat.encounter.combatants, presentation));
+    if (disposed || gen !== generation || run !== active) return;
     battleHost.dataset.active = 'true';
     battleHost.classList.add('is-tactical');
     const campaignView = active.campaign.view();
@@ -1361,7 +1392,10 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   }
 
   shell.onMenu(() => { if (run) openPause(); else void showMenu(); });
-  void showMenu();
+  void (async () => {
+    await awaitAssets('Cargando recursos…', coreAssetUrls());
+    if (!disposed) await showMenu();
+  })();
 
   return {
     dispose() {

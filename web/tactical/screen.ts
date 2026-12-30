@@ -19,9 +19,10 @@ import type { AttackResolution } from '../../src/combat/resolveAttack.js';
 import type { BattleFact } from '../../src/presentation/battleFacts.js';
 import { battleOutcomeText } from '../../src/presentation/battleOutcomeText.js';
 import type { TacticalBattleView, TacticalCommand } from '../../src/presentation/tacticalBattleSession.js';
-import { ALLY_CHARACTERS, characterAt } from '../characters.js';
-import { CHARACTER_SPRITE_STATES, characterSprite, type CharacterSpriteState } from '../characterSprites.js';
+import { type CharacterId, characterAt } from '../characters.js';
+import { characterSprite, type CharacterSpriteState } from '../characterSprites.js';
 import { characterSheet, frameRect } from '../characterSheets.js';
+import { cachedImage, preloadImage } from '../assets/imageCache.js';
 import { BOARD_THEMES, type BoardProp, type BoardThemeName } from './themes.js';
 import { enemySheet, ENEMY_SHEET_VARIANTS } from '../enemySheets.js';
 import { resolveSprite, type ResolvedSprite } from './spriteRegistry.js';
@@ -277,51 +278,75 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     if (cell) clickCell(cell);
   }, { signal: lifetime.signal });
 
-  const allySprites = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
-  const sheetImages = new Map<string, HTMLImageElement>();
-  const backSheetImages = new Map<string, HTMLImageElement>();
-  for (const character of ALLY_CHARACTERS) {
-    const states = new Map<CharacterSpriteState, HTMLImageElement>();
-    for (const state of CHARACTER_SPRITE_STATES) {
-      const image = new Image();
-      image.src = characterSprite(character, state);
-      states.set(state, image);
-    }
-    allySprites.set(character, states);
-    const sheet = characterSheet(character);
-    if (sheet) {
-      const image = new Image();
-      image.src = sheet.image;
-      sheetImages.set(character, image);
-      if (sheet.back) {
-        const back = new Image();
-        back.src = sheet.back.image;
-        backSheetImages.set(character, back);
-      }
-    }
-  }
-  const enemySprites = Array.from({ length: ENEMY_FIGURE_VARIANTS }, (_unused, index) => {
-    const image = new Image();
-    image.src = enemyFigureArt(index);
-    return image;
-  });
-  const actorSprites = new Map<string, {
+  // Shared caches stay lazy: a battle only materializes the sheets its combatants and equipped
+  // abilities use. Preloading fills them before the screen opens, so no fallback frame paints.
+  const actorSpriteCache = new Map<string, {
     readonly sprite: ResolvedSprite; readonly image: HTMLImageElement; readonly backImage?: HTMLImageElement | undefined;
   }>();
-  const abilitySprites = new Map<string, { readonly sprite: ResolvedSprite; readonly image: HTMLImageElement }>();
-  const enemySheetImages = new Map<number, HTMLImageElement>();
-  for (let variant = 0; variant < ENEMY_SHEET_VARIANTS; variant++) {
-    const sheet = enemySheet(variant);
-    if (!sheet) continue;
-    const image = new Image();
-    image.src = sheet.image;
-    enemySheetImages.set(variant, image);
+  const abilitySpriteCache = new Map<string, { readonly sprite: ResolvedSprite; readonly image: HTMLImageElement }>();
+  const enemyFigureImages = new Map<number, HTMLImageElement>();
+  const enemySheetImageMap = new Map<number, HTMLImageElement>();
+  const allyStateImages = new Map<string, Map<CharacterSpriteState, HTMLImageElement>>();
+  const characterSheetImageMap = new Map<string, HTMLImageElement>();
+  function actorSprite(sheetId: string) {
+    let entry = actorSpriteCache.get(sheetId);
+    if (!entry) {
+      const sprite = resolveSprite(sheetId);
+      if (!sprite) return undefined;
+      entry = { sprite, image: cachedImage(sprite.image),
+        ...(sprite.back ? { backImage: cachedImage(sprite.back.image) } : {}) };
+      actorSpriteCache.set(sheetId, entry);
+    }
+    return entry;
+  }
+  function abilitySprite(sheetId: string) {
+    let entry = abilitySpriteCache.get(sheetId);
+    if (!entry) {
+      const sprite = resolveSprite(sheetId);
+      if (!sprite) return undefined;
+      entry = { sprite, image: cachedImage(sprite.image) };
+      abilitySpriteCache.set(sheetId, entry);
+    }
+    return entry;
+  }
+  function enemyFigureImage(position: number): HTMLImageElement {
+    const index = Math.abs(position) % ENEMY_FIGURE_VARIANTS;
+    let image = enemyFigureImages.get(index);
+    if (!image) { image = cachedImage(enemyFigureArt(index)); enemyFigureImages.set(index, image); }
+    return image;
+  }
+  function enemySheetImageFor(position: number): HTMLImageElement | null {
+    const index = Math.abs(position) % ENEMY_SHEET_VARIANTS;
+    let image = enemySheetImageMap.get(index);
+    if (!image) {
+      const sheet = enemySheet(index);
+      if (!sheet) return null;
+      image = cachedImage(sheet.image);
+      enemySheetImageMap.set(index, image);
+    }
+    return image;
+  }
+  function allyStateImage(character: CharacterId, state: CharacterSpriteState): HTMLImageElement {
+    let states = allyStateImages.get(character);
+    if (!states) { states = new Map(); allyStateImages.set(character, states); }
+    let image = states.get(state);
+    if (!image) { image = cachedImage(characterSprite(character, state)); states.set(state, image); }
+    return image;
+  }
+  function characterSheetImage(character: CharacterId, back: boolean): HTMLImageElement | undefined {
+    const sheet = characterSheet(character);
+    const view = back ? sheet.back : sheet;
+    if (!view) return undefined;
+    const key = `${character}:${back ? 'back' : 'front'}`;
+    let image = characterSheetImageMap.get(key);
+    if (!image) { image = cachedImage(view.image); characterSheetImageMap.set(key, image); }
+    return image;
   }
   const theme = BOARD_THEMES[options.theme ?? 'stone'];
   const roadSet = new Set((options.road ?? []).map((cell) => `${cell.x},${cell.y}`));
   const pack = options.appearance?.pack;
   const imageMap = options.appearance?.imageMap;
-  const imageMapImage = imageMap ? new Image() : null;
+  const imageMapImage = imageMap ? cachedImage(imageMap.image) : null;
   /** Reference-pixel bounds of the starting combatants, used to frame the zoomed camera. */
   const imageFocus = (() => {
     if (!imageMap) return null;
@@ -334,10 +359,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const xs = points.map((point) => point.x), ys = points.map((point) => point.y);
     return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
   })();
-  const terrainImage = pack ? new Image() : null;
-  const propsImage = pack ? new Image() : null;
+  const terrainImage = pack ? cachedImage(pack.terrainImage) : null;
+  const propsImage = pack ? cachedImage(pack.propsImage) : null;
   const architectureImage = pack?.architecture && pack.architectureImage &&
-    options.props?.some((prop) => prop.atlas === 'architecture') ? new Image() : null;
+    options.props?.some((prop) => prop.atlas === 'architecture') ? cachedImage(pack.architectureImage) : null;
   let architectureReady = false;
   let imageMapReady = false;
   let atlasReady = false;
@@ -345,11 +370,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     root.dataset.environment = pack.id;
     root.dataset.atlas = 'loading';
     const errors = [...validateAtlas(pack.terrain), ...validateAtlas(pack.props)];
-    const load = (image: HTMLImageElement, url: string, width: number, height: number) => new Promise<void>((resolve, reject) => {
-      image.onload = () => image.naturalWidth === width && image.naturalHeight === height ? resolve() : reject();
-      image.onerror = () => reject();
-      image.src = url;
-    });
+    const load = async (image: HTMLImageElement, url: string, width: number, height: number): Promise<void> => {
+      const loaded = await preloadImage(url);
+      if (!loaded || image.naturalWidth !== width || image.naturalHeight !== height) throw new Error('Invalid atlas image');
+    };
     if (architectureImage && pack.architecture && pack.architectureImage) {
       root.dataset.architecture = 'loading';
       void (validateAtlas(pack.architecture).length ? Promise.reject() :
@@ -367,10 +391,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     void (errors.length ? Promise.reject() : Promise.all([
       load(terrainImage, pack.terrainImage, pack.terrain.meta.size.w, pack.terrain.meta.size.h),
       load(propsImage, pack.propsImage, pack.props.meta.size.w, pack.props.meta.size.h),
-      ...(imageMap && imageMapImage ? [new Promise<void>((resolve, reject) => {
-        imageMapImage.onload = () => resolve();
-        imageMapImage.onerror = () => reject();
-        imageMapImage.src = imageMap.image;
+      ...(imageMap && imageMapImage ? [preloadImage(imageMap.image).then((loaded) => {
+        if (!loaded) throw new Error('Invalid map image');
       })] : []),
     ])).then(() => {
       if (disposed) return;
@@ -518,27 +540,6 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
 
   let view: TacticalBattleView = options.initial;
   let session: TacticalSession = options.initial.session;
-  for (const ability of session.snapshot.content.abilities) {
-    if (!ability.sprite || abilitySprites.has(ability.sprite.sheet)) continue;
-    const sprite = resolveSprite(ability.sprite.sheet);
-    if (!sprite) continue;
-    const image = new Image();
-    image.src = sprite.image;
-    abilitySprites.set(ability.sprite.sheet, { sprite, image });
-  }
-  for (const actor of session.snapshot.content.actors) {
-    if (!actor.sprite || actorSprites.has(actor.sprite.sheet)) continue;
-    const sprite = resolveSprite(actor.sprite.sheet);
-    if (!sprite) continue;
-    const image = new Image();
-    image.src = sprite.image;
-    let backImage: HTMLImageElement | undefined;
-    if (sprite.back) {
-      backImage = new Image();
-      backImage.src = sprite.back.image;
-    }
-    actorSprites.set(actor.sprite.sheet, { sprite, image, backImage });
-  }
   let mode: Mode = view.phase === 'player' ? 'idle' : view.phase === 'finished' ? 'over' : 'busy';
   let selectedAbility: string | null = null;
   let pendingItem: string | null = null;
@@ -731,7 +732,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           // A heal with its own sheet plays the same windup/travel/impact clip as an attack, from the
           // caster to the healed ally; the procedural sparkle and +N plate still confirm the heal.
           const ability = session.snapshot.content.abilities.find((entry) => entry.id === action.abilityId);
-          const sheetId = ability?.sprite && abilitySprites.has(ability.sprite.sheet) ? ability.sprite.sheet : undefined;
+          const sheetId = ability?.sprite && abilitySprite(ability.sprite.sheet) ? ability.sprite.sheet : undefined;
           if (sheetId) {
             vfx.push({ kind: 'sheet', sheetId, from: project(cellOf(fact.actorId)), to: point,
               start, duration: anim(900), color: '#7fe0a8' });
@@ -780,7 +781,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const anchor = { x: averageX + (index - (group.entries.length - 1) / 2) * 124,
           y: Math.max(DICE_MIN_Y, highestY - DICE_LIFT) };
         const delay = start + index * anim(70);
-        const sheetId = ranged && ability?.sprite && abilitySprites.has(ability.sprite.sheet)
+        const sheetId = ranged && ability?.sprite && abilitySprite(ability.sprite.sheet)
           ? ability.sprite.sheet : undefined;
         if (showVfx) {
           vfx.push({ kind: sheetId ? 'sheet' : kind, ...(sheetId ? { sheetId } : {}),
@@ -1642,11 +1643,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       const alpha = dead ? deathAlpha(unit.id, now) : 1;
       if (actor.side === 'enemy') {
         const definition = session.snapshot.content.actors.find((entry) => entry.id === actor.actorId);
-        const declared = definition?.sprite ? actorSprites.get(definition.sprite.sheet) : undefined;
+        const declared = definition?.sprite ? actorSprite(definition.sprite.sheet) : undefined;
         const sheet = declared?.sprite ?? enemySheet(actor.position);
-        const sheetImage = declared?.image
-          ?? (sheet ? enemySheetImages.get(Math.abs(actor.position) % ENEMY_SHEET_VARIANTS) : null);
-        if (sheet && sheetImage?.complete) {
+        const sheetImage = declared?.image ?? (sheet ? enemySheetImageFor(actor.position) : null);
+        if (sheet && sheetImage?.complete && sheetImage.naturalWidth > 0) {
           const map = sheet.map;
           const fallen = actor.status !== 'alive';
           if (fallen && !deadSince.has(unit.id)) deadSince.set(unit.id, now);
@@ -1686,8 +1686,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
             -Math.round(anchorX), -Math.round(anchorY), Math.round(rect.w * scale), Math.round(rect.h * scale));
           ctx.restore();
         } else {
-          const image = enemySprites[Math.abs(actor.position) % enemySprites.length];
-          if (image?.complete) {
+          const image = enemyFigureImage(actor.position);
+          if (image.complete && image.naturalWidth > 0) {
             drawShadow(center, gait);
             drawFigure(image, feet, ENEMY_FIGURE_H, alpha, dead ? -1.15 : tilt);
           } else {
@@ -1700,7 +1700,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         const character = characterAt(actor.position);
         const active = activeId() === unit.id && mode !== 'over';
         const definition = session.snapshot.content.actors.find((entry) => entry.id === actor.actorId);
-        const declared = definition?.sprite ? actorSprites.get(definition.sprite.sheet) : undefined;
+        const declared = definition?.sprite ? actorSprite(definition.sprite.sheet) : undefined;
         const characterView = declared ? undefined : characterSheet(character);
         const sheet = declared
           ? { image: declared.image, map: declared.sprite.map, back: declared.sprite.back }
@@ -1712,9 +1712,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           const useBack = !dead && unitView.get(unit.id) === 'back';
           const layer = useBack && back ? back : sheet;
           const sheetImage = useBack && back
-            ? (declared ? declared.backImage : backSheetImages.get(character))
-            : (declared ? declared.image : sheetImages.get(character));
-          if (!sheetImage?.complete) { /* keep the traced fallback */ }
+            ? (declared ? declared.backImage : characterSheetImage(character, true))
+            : (declared ? declared.image : characterSheetImage(character, false));
+          if (!sheetImage?.complete || sheetImage.naturalWidth === 0) { /* keep the traced fallback */ }
           else {
           const map = layer.map;
           const fallen = actor.status !== 'alive';
@@ -1764,10 +1764,9 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           ctx.restore();
           }
         } else {
-          const states = allySprites.get(character);
           const state: CharacterSpriteState = dead ? 'idle' : hit ? 'hurt' : active ? 'selected' : 'idle';
-          const image = states?.get(state);
-          if (image?.complete) {
+          const image = allyStateImage(character, state);
+          if (image.complete && image.naturalWidth > 0) {
             drawShadow(center, gait);
             drawFigure(image, { x: feet.x, y: feet.y + FIGURE_FEET_OFFSET }, FIGURE_H, alpha, dead ? -1.15 : tilt * 0.4);
           }
@@ -1873,8 +1872,8 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         ctx.shadowColor = effect.color; ctx.shadowBlur = 14;
         ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
       } else if (effect.kind === 'sheet' && effect.from && effect.sheetId) {
-        const entry = abilitySprites.get(effect.sheetId);
-        if (!entry || !entry.image.complete) continue;
+        const entry = abilitySprite(effect.sheetId);
+        if (!entry || !entry.image.complete || entry.image.naturalWidth === 0) continue;
         const map = entry.sprite.map;
         const fromPoint = { x: effect.from.x, y: effect.from.y - 22 };
         const toPoint = { x: effect.to.x, y: effect.to.y - 22 };

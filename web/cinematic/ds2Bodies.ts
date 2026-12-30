@@ -41,6 +41,17 @@ function sheetFor(id: BodyId): { image: string; map: SpriteSheetMap } {
   return { image: base.image, map: base.map };
 }
 
+export const BODY_IDS: readonly BodyId[] = ['negro', 'jhony', 'papasito', 'papafrita', 'maxi', 'solago', 'warrior', 'tomy'];
+
+export function bodySheetUrl(id: BodyId): string {
+  return sheetFor(id).image;
+}
+
+/** Every body sheet the cinematic scenes can paint, deduplicated. */
+export function bodyAssetUrls(): readonly string[] {
+  return [...new Set(BODY_IDS.map(bodySheetUrl))];
+}
+
 export function drawBody(ctx: CanvasRenderingContext2D, id: BodyId, x: number, y: number,
   options: { readonly time: number; readonly facing?: 1 | -1; readonly moving?: boolean; readonly scale?: number }): void {
   const sheet = sheetFor(id);

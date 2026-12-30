@@ -17,6 +17,21 @@ combat domain and the console harness remain for the domain layer.
 Browser proof: `npm run test:browser -- tests/browser/tacticalCampaign.e2e.ts`.
 Campaign flows drive the board through `tests/browser/tacticalPlay.ts`.
 
+### Asset preloading and loading gate
+
+Presentation images load through `web/assets/imageCache.ts`, which keeps one decoded
+`HTMLImageElement` per URL. `web/assets/manifest.ts` lists the images each screen
+needs: a small core set at boot (menu art, portraits, cinematic sheets), the map
+background before the map opens, party and prologue sheets before their screens,
+and one battle's painted map, atlas, combatant sheets and equipped ability sheets.
+Unrelated catalog sprite libraries are never requested when a battle opens.
+
+`awaitAssets` in `web/assets/loadingOverlay.ts` shows a full-screen progress gate only
+while a required image is still loading or decoding; ready assets skip it. Screen
+openers await their manifest before mounting so fallback art never flashes during a
+transition. Unit coverage lives in `tests/assetPreload.test.ts`; the browser gate is
+covered by `tests/browser/assetPreloading.e2e.ts`.
+
 ## Application shell (T15)
 
 `web/shell.html` boots a development-only composition root; `web/app/*` owns it:

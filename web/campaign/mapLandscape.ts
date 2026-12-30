@@ -11,6 +11,11 @@ const LANDSCAPE_IMAGES: ReadonlyMap<string, string> = new Map(
   Object.entries(textures).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.png'.length), url]),
 );
 
+/** Resolved background URL for a chapter/stage key, when authored art exists. */
+export function mapLandscapeUrl(key: string): string | undefined {
+  return LANDSCAPE_IMAGES.get(key);
+}
+
 /** Generic cartography, not canonical geography. Sites share the route's actual coordinates. */
 export function mapLandscape(
   positions: ReadonlyMap<string, { readonly x: number; readonly y: number }>, overview: boolean, backgroundKey?: string,
@@ -22,6 +27,7 @@ export function mapLandscape(
     image.dataset.testid = 'map-landscape';
     image.dataset.background = backgroundKey!;
     image.alt = '';
+    image.decoding = 'sync';
     image.src = texture;
     return image;
   }

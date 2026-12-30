@@ -1,13 +1,7 @@
 import type { AppScreen } from './shell.js';
 import './partyScreen.css';
 import { SQUAD_LIMIT, type SquadRosterEntry } from './squad.js';
-import papafritaSheet from '../assets/sprites/papafrita/sheet.png';
-import negroSheet from '../assets/sprites/negro/sheet.png';
-import maxiSheet from '../assets/sprites/maxi/sheet.png';
-import johnnySheet from '../assets/sprites/johnny/sheet.png';
-import papasitoSheet from '../assets/sprites/papasito/sheet.png';
-import solagoSheet from '../assets/sprites/solago/sheet.png';
-import warriorSheet from '../assets/sprites/warrior/sheet.png';
+import { PARTY_SHEETS } from './partyArt.js';
 import { HERO_PORTRAITS } from '../heroPortraits.js';
 
 export interface PartyAbilityView {
@@ -53,10 +47,7 @@ export interface PartyScreenOptions {
   readonly onUseItem: (heroId: string, potionId: string) => void;
 }
 
-const SHEETS: Readonly<Record<string, string>> = {
-  papafrita: papafritaSheet, negro: negroSheet, maxi: maxiSheet, johnny: johnnySheet,
-  papasito: papasitoSheet, solago: solagoSheet, warrior: warriorSheet,
-};
+const SHEETS = PARTY_SHEETS;
 const TABS: readonly [PartyTab, string][] = [
   ['summary', 'Overview'], ['characters', 'Characters'], ['formation', 'Formation'], ['inventory', 'Inventory'],
 ];

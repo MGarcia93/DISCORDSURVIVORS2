@@ -3,7 +3,8 @@ import type { CampaignMapView, MapChapter, MapConnection, MapGraphNode, MapNode,
 import { nodeIcon } from './mapIcons.js';
 import { currentStageId, projectStageOverview, projectStageRoute } from './mapNavigation.js';
 import type { MapLevel, StageLandmark } from './mapNavigation.js';
-import { mapLandscape } from './mapLandscape.js';
+import { mapLandscape, mapLandscapeUrl } from './mapLandscape.js';
+import { isImageReady, preloadImage } from '../assets/imageCache.js';
 import { MAP_ASPECT_RATIO, fixedPositions, stagePositions } from './mapPoints.js';
 
 /**
@@ -143,6 +144,7 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
   let disposed = false;
   let current: CampaignMapView | null = null;
   let pendingNodeId: string | null = null;
+  let navigationToken = 0;
   let level: MapLevel = options.initialLevel ?? 'overview';
 
   const resizeObserver = typeof ResizeObserver === 'undefined' ? null
@@ -355,13 +357,31 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
     if (!(target instanceof Element)) return;
     const navigation = target.closest('button[data-stage-id], button[data-chapter-id], button[data-testid="map-back-overview"], button[data-testid="map-back-world"]');
     if (navigation instanceof HTMLButtonElement && section.contains(navigation) && current && !pendingNodeId) {
-      if (level === 'world' && navigation.dataset.chapterId === current.chapter.id) level = 'overview';
-      else if (level === 'overview' && navigation.dataset.stageId === currentStageId(current)) level = 'stage';
-      else if (level === 'stage' && navigation.dataset.testid === 'map-back-overview') level = 'overview';
-      else if (level === 'overview' && navigation.dataset.testid === 'map-back-world') level = 'world';
-      else return;
-      options.onLevelChange?.(level, level === 'stage' ? currentStageId(current) : null);
-      render(current, true);
+      let nextLevel: MapLevel | null = null;
+      if (level === 'world' && navigation.dataset.chapterId === current.chapter.id) nextLevel = 'overview';
+      else if (level === 'overview' && navigation.dataset.stageId === currentStageId(current)) nextLevel = 'stage';
+      else if (level === 'stage' && navigation.dataset.testid === 'map-back-overview') nextLevel = 'overview';
+      else if (level === 'overview' && navigation.dataset.testid === 'map-back-world') nextLevel = 'world';
+      if (!nextLevel) return;
+      const map = current;
+      const next = nextLevel;
+      const apply = (): void => {
+        level = next;
+        options.onLevelChange?.(level, level === 'stage' ? currentStageId(map) : null);
+        render(map, true);
+      };
+      const key = next === 'world' ? 'global' : next === 'overview' ? map.chapter.id : currentStageId(map) ?? map.stage.id;
+      const url = mapLandscapeUrl(key);
+      if (!url || isImageReady(url)) { apply(); return; }
+      const token = ++navigationToken;
+      section.dataset.loading = 'true';
+      section.setAttribute('aria-busy', 'true');
+      void preloadImage(url).then(() => {
+        if (disposed || token !== navigationToken || current !== map) return;
+        delete section.dataset.loading;
+        section.removeAttribute('aria-busy');
+        apply();
+      });
       return;
     }
     if (level !== 'stage') return;
@@ -399,6 +419,9 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
 
   function render(map: CampaignMapView, focus = false) {
       if (disposed) return;
+      navigationToken++;
+      delete section.dataset.loading;
+      section.removeAttribute('aria-busy');
       const activeId = focusedNodeId();
       if (current && level !== 'world' && currentStageId(current) !== currentStageId(map)) level = 'overview';
       current = map;
@@ -428,6 +451,7 @@ export function openCampaignMap(root: HTMLElement, options: CampaignMapOptions):
     dispose() {
       if (disposed) return;
       disposed = true;
+      navigationToken++;
       resizeObserver?.disconnect();
       lifetime.abort();
       current = null;
