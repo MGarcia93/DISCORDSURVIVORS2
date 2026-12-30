@@ -6,6 +6,7 @@ import { audioCatalog } from '../audio/catalogData.js';
 import { findAudio } from '../audio/catalog.js';
 import type { AudioRole } from '../audio/catalog.js';
 import { cinematic } from '../cinematic/play.js';
+import { cinematicStages } from '../cinematic/prologueStage.js';
 import { mountWorld } from './world.js';
 import { mountMapEditor } from './mapEditor.js';
 import { element, extras, mountNav, pages, playButton, player, row } from './shared.js';
@@ -126,6 +127,30 @@ function renderCinematics(): HTMLElement {
   const count = element('span', 'note', `${cinematic.scenes.length} scenes available — open the list to pick another`);
   controls.append(element('span', 'note', 'Scene'), select, open);
   block.append(controls, count);
+
+  const stageEntries = Object.entries(cinematicStages)
+    .flatMap(([id, plan]) => plan.startsAtLineId ? [[id, plan.startsAtLineId] as const] : []);
+  if (stageEntries.length > 0) {
+    block.append(element('h2', undefined, 'Campaign cinematics'),
+      element('p', 'note', 'Stage choreography registered for a campaign dialogue scene; opens it at its first staged line.'));
+    const stageControls = element('div', 'filters');
+    const stageSelect = styledSelect();
+    stageSelect.dataset.testid = 'stage-scene';
+    for (const [id, line] of stageEntries) {
+      const option = element('option', undefined, `${id} · from ${line}`);
+      option.value = id;
+      stageSelect.append(option);
+    }
+    const stageOpen = element('a', 'button', '▶ Play cinematic');
+    const syncStage = (): void => {
+      const line = stageEntries.find(([id]) => id === stageSelect.value)?.[1] ?? '';
+      stageOpen.href = `/dev/dialogues.html?scene=${encodeURIComponent(stageSelect.value)}&line=${encodeURIComponent(line)}`;
+    };
+    stageSelect.addEventListener('change', syncStage);
+    syncStage();
+    stageControls.append(element('span', 'note', 'Scene'), stageSelect, stageOpen);
+    block.append(stageControls, element('span', 'note', `${stageEntries.length} staged campaign scenes available`));
+  }
 
   block.append(element('h2', undefined, 'Story dialogues'),
     element('p', 'note', 'Every authored story scene the campaign declares, ready to play on its own page.'));

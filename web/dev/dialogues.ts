@@ -26,6 +26,10 @@ select.dataset.testid = 'story-scene';
 select.style.cssText = 'font: inherit; font-size: .8rem; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a2c46; background: #191426; color: inherit; max-width: 420px;';
 const restart = element('button', undefined, 'Restart');
 restart.type = 'button';
+const jump = element('button', undefined, '▶ Jump to cinematic');
+jump.type = 'button';
+jump.dataset.testid = 'jump-cinematic';
+jump.hidden = true;
 const status = element('p', 'note', 'Indexing the authored scenes…');
 status.dataset.testid = 'dialogue-status';
 const host = element('div', 'dialogue-dev-host');
@@ -70,6 +74,7 @@ function openScene(scene: NarrativeScene, documentScene: string, label: string, 
   advanceToLine(session, startLine ?? null);
   activeDocumentScene = documentScene;
   const stagePlan = cinematicStages[scene.id];
+  jump.hidden = !stagePlan?.startsAtLineId;
   const screen = openDialogueScreen(host, session.view(), {
     theme: 'stone',
     ...(stagePlan ? { stagePlan } : {}),
@@ -140,7 +145,7 @@ async function start(): Promise<void> {
     return;
   }
   fillSelect();
-  controls.append(element('span', 'note', 'Scene'), select, restart);
+  controls.append(element('span', 'note', 'Scene'), select, restart, jump);
   const requested = new URLSearchParams(location.search).get('scene');
   const selected = entries.find((entry) => entry.id === requested) ?? entries[0]!;
   select.value = selected.id;
@@ -150,6 +155,10 @@ async function start(): Promise<void> {
     void play(id);
   });
   restart.addEventListener('click', () => { if (select.value) void play(select.value); });
+  jump.addEventListener('click', () => {
+    const line = cinematicStages[select.value]?.startsAtLineId;
+    if (line) void play(select.value, line);
+  });
   status.textContent = `${entries.length} authored scenes with presentation.`;
   const requestedLine = requested === selected.id ? new URLSearchParams(location.search).get('line') : null;
   await play(selected.id, requestedLine);

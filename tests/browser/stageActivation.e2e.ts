@@ -49,3 +49,21 @@ test('a mixed scene keeps the dialogue look until its authored stage line', asyn
   expect(observed.after.portraits).toBe(1);
   expect(errors).toEqual([]);
 });
+
+test('dev cinematics page lists every staged campaign scene with its direct start line', async ({ page }) => {
+  await page.goto('/dev/cinematics.html');
+  const select = page.locator('select[data-testid="stage-scene"]');
+  await expect(select.locator('option')).toHaveCount(2);
+  const open = page.getByRole('link', { name: '▶ Play cinematic' });
+  await expect(select.locator('option').nth(0)).toContainText('c4.s1.step5.before');
+  await expect(open).toHaveAttribute('href', '/dev/dialogues.html?scene=c4.s1.step5.before&line=c4.s1.step5.b0246');
+  await select.selectOption('c4.s2.step5.before');
+  await expect(open).toHaveAttribute('href', '/dev/dialogues.html?scene=c4.s2.step5.before&line=c4.s2.step5.b0344');
+});
+
+test('dev dialogue page jumps from a staged scene to its first cinematic line', async ({ page }) => {
+  await page.goto('/dev/dialogues.html?scene=c4.s2.step5.before');
+  await expect(page.getByTestId('jump-cinematic')).toBeVisible();
+  await page.getByTestId('jump-cinematic').click();
+  await expect(page.getByTestId('dialogue-line')).toContainText('La cámara se aleja de la Forja');
+});
