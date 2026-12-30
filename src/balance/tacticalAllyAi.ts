@@ -45,7 +45,7 @@ export const DEFAULT_ALLY_AI_WEIGHTS: AllyAiWeights = Object.freeze({
   formation: 2.5,
   approach: 3,
   approachThreat: 0.15,
-  inspectValue: 0.5,
+  inspectValue: 2.5,
   deathAvoidance: 45,
 });
 
@@ -558,9 +558,9 @@ function healValue(ctx: Context, targetId: string, healed: number): number {
 }
 
 function conditionCureValue(ctx: Context, targetId: string, entry: { readonly type: ConditionDefinition['type']; readonly turns: number; readonly damage?: number }): number {
-  if (entry.type === 'poisoned') return (entry.damage ?? 0) * entry.turns * 0.8;
-  if (entry.type === 'stunned') return allyOutputThreat(ctx, targetId) * 0.9;
-  return 1;
+  if (entry.type === 'poisoned') return (entry.damage ?? 0) * entry.turns + 4;
+  if (entry.type === 'stunned') return allyOutputThreat(ctx, targetId) + 3;
+  return 2;
 }
 
 interface AbilityPlanInput {
@@ -633,8 +633,8 @@ function chestObjectives(ctx: Context): readonly ChestObjective[] {
     const potion = ctx.session.potions.find((entry) => entry.id === point.potionId);
     if (!potion) continue;
     const success = skillSuccessProbability(check.modifier, point.difficulty);
-    let worth = Math.min(potion.healing, 12) * ctx.weights.inspectValue;
-    if (potion.cures && potion.cures.length) worth += 2;
+    const baseWorth = potion.healing > 0 ? Math.min(potion.healing, 16) : 6;
+    let worth = baseWorth * ctx.weights.inspectValue;
     if (potion.healing > 0 && stock === 0) worth *= 1.5;
     const utility = success * worth;
     if (utility > 0) objectives.push({ point, utility });
@@ -830,11 +830,12 @@ function enumerateActivePlans(ctx: Context, ordered: readonly Destination[]): Pl
     }
   }
 
-  // Map chests: spend an action to roll the configured inspection check.
+  // Map chests: inspect when in reach, otherwise spend movement advancing toward the chest.
   for (const objective of chestObjectives(ctx)) {
     const { point, utility } = objective;
     const pointTile = tileOf(ctx, point.cell);
     if (!pointTile) continue;
+    let inspected = false;
     for (const destination of ordered) {
       if (chebyshev(destination.cell, point.cell) > point.range) continue;
       const fromTile = tileOf(ctx, destination.cell);
@@ -844,10 +845,45 @@ function enumerateActivePlans(ctx: Context, ordered: readonly Destination[]): Pl
       const plan: Plan = { destination: destination.cell, cost: destination.cost,
         action: { kind: 'inspect', locationId: point.id }, score, utility };
       if (better(plan, best)) best = plan;
+      inspected = true;
       break;
+    }
+    if (inspected) continue;
+    const distances = pathDistancesToTargets(ctx, chestReachCells(ctx, point));
+    const originKey = cellKey(cellOf(ctx, ctx.actorId));
+    const originDistance = distances.get(originKey)
+      ?? Math.max(0, chebyshev(cellOf(ctx, ctx.actorId), point.cell) - point.range);
+    let bestDestination: Destination | null = null;
+    let bestDistance = originDistance;
+    for (const destination of ordered) {
+      if (destination.cost === 0) continue;
+      const distance = distances.get(destination.key)
+        ?? Math.max(0, chebyshev(destination.cell, point.cell) - point.range);
+      if (distance >= bestDistance) continue;
+      bestDistance = distance;
+      bestDestination = destination;
+    }
+    if (bestDestination) {
+      const plan: Plan = { destination: bestDestination.cell, cost: bestDestination.cost,
+        action: { kind: 'move' }, score: planScore(ctx, bestDestination, utility, 0), utility };
+      if (better(plan, best)) best = plan;
     }
   }
   return best;
+}
+
+/** Cells from which the actor's reach/elevation rules allow inspecting a search point. */
+function chestReachCells(ctx: Context, point: NonNullable<TacticalSession['searches'][number]>): Cell[] {
+  const pointTile = tileOf(ctx, point.cell);
+  if (!pointTile) return [];
+  const cells: Cell[] = [];
+  for (const tile of ctx.board.tiles) {
+    if (tile.blocked) continue;
+    if (chebyshev(tile.cell, point.cell) > point.range) continue;
+    if (Math.abs(tile.elevation - pointTile.elevation) > point.maxElevationDelta) continue;
+    cells.push(tile.cell);
+  }
+  return cells;
 }
 
 function aimFromKey(key: string): Cell {
@@ -858,16 +894,7 @@ function aimFromKey(key: string): Cell {
 function approachPlan(ctx: Context, destinations: readonly Destination[]): Plan | null {
   const enemyDistances = ctx.enemyDistance;
   const chests = chestObjectives(ctx).map((objective) => {
-    const pointTile = tileOf(ctx, objective.point.cell);
-    const reachCells: Cell[] = [];
-    if (pointTile) {
-      for (const tile of ctx.board.tiles) {
-        if (tile.blocked) continue;
-        if (chebyshev(tile.cell, objective.point.cell) > objective.point.range) continue;
-        if (Math.abs(tile.elevation - pointTile.elevation) > objective.point.maxElevationDelta) continue;
-        reachCells.push(tile.cell);
-      }
-    }
+    const reachCells = chestReachCells(ctx, objective.point);
     return { objective, distances: reachCells.length ? pathDistancesToTargets(ctx, reachCells) : new Map<string, number>() };
   });
   if (!ctx.enemyIds.length && !chests.length) return null;
