@@ -718,6 +718,43 @@
 /* The tactical component owns the battle host exclusively. */
 #battle-view.is-tactical { overflow: hidden; }
 
+/* Full-screen asset loading gate shown before a screen paints unloaded art. */
+.asset-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 20%, #241735 0%, #0b0712 64%, #050309 100%);
+  color: #f5ead9;
+  font-family: system-ui, sans-serif;
+}
+.asset-loading-card { width: min(420px, 100%); display: grid; gap: 12px; text-align: center; }
+.asset-loading-eyebrow {
+  margin: 0; font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: #c8a776;
+}
+.asset-loading-label {
+  margin: 0; font-family: Georgia, serif; font-weight: 700;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem); line-height: 1.2; color: #f7e6c6;
+}
+.asset-loading-track {
+  height: 10px; border: 1px solid #835767; border-radius: 999px;
+  background: #120c1c; overflow: hidden;
+}
+.asset-loading-fill {
+  width: 0; height: 100%;
+  background: linear-gradient(90deg, #b98268, #f0c07a);
+  transition: width 120ms ease-out;
+}
+.asset-loading-detail {
+  margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: #b9a3d4; font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asset-loading-fill { transition: none; }
+}
+
 @container game-frame (max-width: 720px) {
   .app-bar { min-height: 52px; padding: 8px 10px; gap: 8px; }
   .app-content { padding: 0; }

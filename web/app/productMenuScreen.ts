@@ -1,7 +1,6 @@
 import type { AppScreen } from './shell.js';
 import type { CampaignSlot } from '../persistence/campaignStorage.js';
-
-const MENU_LOGO = new URL('../../context/ds2_logo_transparente.png', import.meta.url).href;
+import { MENU_LOGO } from './menuArt.js';
 
 /** Presentation-safe summary: no fixture ids, phases or other internal names. */
 export interface ProductSlot {
