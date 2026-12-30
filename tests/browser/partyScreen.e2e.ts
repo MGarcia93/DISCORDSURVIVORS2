@@ -43,21 +43,26 @@ test('Party overview shows one sprite frame at desktop and narrow sizes', async 
   }
 });
 
-test('Party Status shows a distinct first-game biography for all seven heroes', async ({ page }) => {
+test('Party Status shows a distinct first-game biography in Spanish for all seven heroes', async ({ page }) => {
   await startNew(page);
   await page.getByTestId('party-tab-characters').click();
   const biography = page.getByTestId('party-character').locator('.pmenu-biography p');
   for (const [id, detail] of [
-    ['papafrita', 'Monster Hunter'], ['negro', 'anime'], ['papasito', 'Paraguay'],
-    ['johnny', 'Project Zomboid'], ['solago', 'household chores'], ['warrior', 'Jujuy'], ['maxi', 'programmed'],
+    ['papafrita', 'fanático de Monster Hunter'], ['negro', 'sentarse a ver anime'], ['papasito', 'amigo paraguayo'],
+    ['johnny', 'metalero de mecha corta'], ['solago', 'tareas de la casa'], ['warrior', 'chamán de Jujuy'],
+    ['maxi', 'programó el primer juego'],
   ] as const) {
     await page.getByTestId(`party-hero-${id}`).click();
-    await expect.soft(biography).toContainText(detail);
+    await expect(biography).toContainText(detail);
   }
 });
 
 test('approved concepts separate group overview from individual records', async ({ page }) => {
   await startNew(page);
+  const party = page.getByRole('dialog', { name: 'Grupo' });
+  await expect(party.getByRole('navigation', { name: 'Secciones del grupo' }).getByRole('button'))
+    .toHaveText(['Resumen', 'Personajes', 'Formación', 'Inventario']);
+  await expect(party.getByTestId('party-close')).toHaveText('Volver al mapa');
   await expect(page.getByTestId('party-tab-summary')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('party-overview').locator('button[data-testid^="party-overview-"]')).toHaveCount(4);
   await expect(page.getByTestId('party-current')).toContainText('4 / 4');
@@ -68,18 +73,19 @@ test('approved concepts separate group overview from individual records', async 
   await expect(page.getByTestId('party-selector').locator('button')).toHaveCount(7);
   await page.getByTestId('party-hero-warrior').click();
   await expect(page.getByTestId('party-character')).toContainText('Warrior');
-  await expect(page.getByTestId('party-character')).toContainText('Level');
+  await expect(page.getByTestId('party-character')).toContainText('Nivel');
+  await expect(page.getByTestId('party-character')).toContainText('Descripción del personaje');
   await expect(page.getByTestId('party-character')).toContainText('Jujuy');
   await page.getByTestId('party-character-abilities').click();
   const description = await page.getByTestId('party-ability-description').innerText();
   await page.getByTestId('party-ability-1').click();
   await expect(page.getByTestId('party-ability-description')).not.toHaveText(description);
-  await expect(page.getByTestId('party-ability-description')).toContainText('Unlock level');
+  await expect(page.getByTestId('party-ability-description')).toContainText('Nivel de desbloqueo');
   await page.getByTestId('party-hero-papafrita').click();
   await expect(page.getByTestId('party-ability-0')).toContainText('∞');
   await page.getByTestId('party-character-outfits').click();
-  await expect(page.getByTestId('party-outfits')).toContainText('Current appearance');
-  await expect(page.getByTestId('party-outfits')).toContainText('No alternate outfits');
+  await expect(page.getByTestId('party-outfits')).toContainText('Apariencia actual');
+  await expect(page.getByTestId('party-outfits')).toContainText('No hay atuendos alternativos');
   await page.getByTestId('party-current-negro').click();
   await expect(page.getByTestId('party-character-status')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('party-character')).toContainText('Broferatus');
@@ -175,7 +181,7 @@ test('shared inventory targets only wounded applied heroes and persists healing 
     localStorage.setItem(key, JSON.stringify(save));
   }, KEY);
   await load(page);
-  await expect(page.locator('.party-gold')).toHaveText('Gold: 12.5');
+  await expect(page.locator('.party-gold')).toHaveText('Oro: 12.5');
   const before = await stored(page);
   await page.getByTestId('party-tab-inventory').click();
   await page.getByTestId('party-item-potion').click();
@@ -211,7 +217,8 @@ test('shared inventory separates healing consumables from combat-only condition 
   await expect(page.getByTestId('party-item-antidote')).toContainText('× 1');
   await page.getByTestId('party-item-antidote').click();
   await expect(page.getByTestId('party-selector')).toHaveCount(0);
-  await expect(page.getByTestId('party-screen')).toContainText(/combat only/i);
+  await expect(page.getByTestId('party-screen')).toContainText('Solo en combate');
+  await expect(page.getByTestId('party-item-antidote')).toContainText('Antídoto');
   await page.getByTestId('party-item-potion').click();
   await page.getByTestId('party-hero-papafrita').click();
   await expect(page.getByTestId('party-notice')).toContainText('HP 10 → 16');
@@ -270,7 +277,7 @@ test('failed Party saves preserve formation, HP, uses, stock and stored bytes', 
   await page.getByTestId('party-tab-inventory').click();
   await page.getByTestId('party-item-potion').click();
   await page.getByTestId('party-hero-papafrita').click();
-  await expect(page.getByTestId('party-notice')).toContainText('Party save failed');
+  await expect(page.getByTestId('party-notice')).toContainText('No se pudo guardar el grupo');
   await expect(page.getByTestId('party-item-potion')).toContainText('2');
   await page.getByTestId('party-tab-summary').click();
   await expect(page.getByTestId('party-overview-papafrita')).toContainText('10 / 32');
@@ -328,8 +335,8 @@ test('fallen members remain inspectable but cannot be removed or healed', async 
   });
   await page.getByTestId('party-tab-characters').click();
   await page.getByTestId('party-hero-papafrita').click();
-  await expect(page.getByTestId('party-character')).toContainText('Fallen');
-  await expect(page.getByTestId('party-character')).toContainText('Level 3');
+  await expect(page.getByTestId('party-character')).toContainText('Caído');
+  await expect(page.getByTestId('party-character')).toContainText('Nivel 3');
   await page.getByTestId('party-tab-formation').click();
   await expect(page.getByTestId('party-hero-papafrita')).toBeDisabled();
   await page.getByTestId('party-tab-inventory').click();

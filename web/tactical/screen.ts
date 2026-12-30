@@ -148,7 +148,7 @@ const MARKUP = `
     <div class="tactical-board-wrap">
       <canvas id="board" data-ref="board" aria-label="Isometric tactical battle board"></canvas>
       <div class="tactical-menu" id="battle-menu" data-ref="battle-menu" hidden>
-        <header class="tactical-menu-head" id="menu-head" data-ref="menu-head">Menu</header>
+        <header class="tactical-menu-head" id="menu-head" data-ref="menu-head">Menú</header>
         <div class="tactical-actions" id="actions" data-ref="actions"></div>
         <div class="tactical-ability-info" id="ability-info" data-ref="ability-info" role="tooltip" hidden></div>
       </div>
@@ -1163,7 +1163,7 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
     const itemsCarried = session.inventory.reduce((total, entry) => total + entry.quantity, 0);
     const chest = session.searches[0];
     const chestSpent = !chest || chest.found || (chest.attempted && !chest.retryOnFailure);
-    menuHeadEl.textContent = 'Menu';
+    menuHeadEl.textContent = 'Menú';
     const add = (label: string, onClick: () => void,
       options: { disabled?: boolean; active?: boolean; hint?: string | undefined; title?: string | undefined;
         abilityId?: string | undefined; potionId?: string | undefined } = {}) => {
@@ -1201,10 +1201,10 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
       menuButtons.push(node);
     };
     if (menu === 'root') {
-      add('Move', chooseMove, { disabled: remaining === 0, active: mode === 'move', hint: `${remaining}` });
-      add('Action', () => { menu = 'action'; cursor = 0; renderActions(); }, { disabled: actionUsed, active: mode === 'target' });
-      add('Wait', endTurn, { title: 'Ends the turn; forfeits the remaining action' });
-      add('Status', () => { menu = 'status'; cursor = 0; renderActions(); });
+      add('Mover', chooseMove, { disabled: remaining === 0, active: mode === 'move', hint: `${remaining}` });
+      add('Acción', () => { menu = 'action'; cursor = 0; renderActions(); }, { disabled: actionUsed, active: mode === 'target' });
+      add('Esperar', endTurn, { title: 'Termina el turno y pierdes la acción restante' });
+      add('Estado', () => { menu = 'status'; cursor = 0; renderActions(); });
     } else if (menu === 'action') {
       const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
       for (const abilityId of actor?.abilityIds ?? []) {
@@ -1215,20 +1215,20 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
         add(ability.name, () => chooseAbility(abilityId), { disabled: actionUsed || exhausted,
           active: selectedAbility === abilityId, hint: uses === undefined || uses === null ? undefined : String(uses),
           abilityId,
-          title: exhausted ? 'No uses left until a rest' : undefined });
+          title: exhausted ? 'Sin usos hasta descansar' : undefined });
       }
-      add('Items', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || itemsCarried === 0, hint: String(itemsCarried) });
-      add('Inspect', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
+      add('Objetos', () => { menu = 'items'; cursor = 0; renderActions(); }, { disabled: actionUsed || itemsCarried === 0, hint: String(itemsCarried) });
+      add('Inspeccionar', inspect, { disabled: actionUsed || chestSpent, hint: chest?.found ? '—' : 'd20' });
       const downedAllies = session.snapshot.combat.encounter.combatants
         .filter((entry) => entry.side === 'ally' && entry.status === 'downed');
       const alreadyRescued = id !== null && session.snapshot.combat.rescuedBy.includes(id);
-      add('Rescue', () => { menu = 'rescue'; cursor = 0; renderActions(); }, {
+      add('Rescatar', () => { menu = 'rescue'; cursor = 0; renderActions(); }, {
         disabled: actionUsed || alreadyRescued || downedAllies.length === 0,
         hint: downedAllies.length > 0 ? String(downedAllies.length) : '—',
-        title: alreadyRescued ? 'This combatant already rescued someone this combat'
-          : 'Spend the action to lift a downed ally at 25% max HP',
+        title: alreadyRescued ? 'Este combatiente ya rescató a alguien en este combate'
+          : 'Gasta la acción para levantar a un aliado caído con 25 % de su vida máxima',
       });
-      add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
+      add('Volver', () => { menu = 'root'; cursor = 0; renderActions(); });
     } else if (menu === 'rescue') {
       const downedAllies = session.snapshot.combat.encounter.combatants
         .filter((entry) => entry.side === 'ally' && entry.status === 'downed');
@@ -1237,24 +1237,24 @@ export function createTacticalBattleScreen(options: TacticalScreenOptions): Tact
           menu = 'root';
           cursor = 0;
           void act({ type: 'rescue', targetId: target.id });
-        }, { title: 'Spend the action to lift this ally at 25% max HP' });
+        }, { title: 'Gasta la acción para levantar a este aliado con 25 % de su vida máxima' });
       }
-      add('Back', () => { menu = 'action'; cursor = 0; renderActions(); });
+      add('Volver', () => { menu = 'action'; cursor = 0; renderActions(); });
     } else if (menu === 'items') {
       for (const potion of session.potions) {
         const stock = session.inventory.find((entry) => entry.potionId === potion.id)?.quantity ?? 0;
         const label = consumableLabel(potion.id);
         const description = consumableById(potion.id)?.description ?? label;
         add(label, () => chooseItem(potion.id), { disabled: actionUsed || stock === 0, hint: `x${stock}`,
-          potionId: potion.id, title: `${description} Spends the action.` });
+          potionId: potion.id, title: `${description} Gasta la acción.` });
       }
-      add('Back', () => { menu = 'action'; cursor = 0; renderActions(); });
+      add('Volver', () => { menu = 'action'; cursor = 0; renderActions(); });
     } else {
       const actor = session.snapshot.combat.encounter.combatants.find((entry) => entry.id === id);
       add('HP', () => {}, { hint: `${actor?.hp ?? 0}/${actor?.maxHp ?? 0}`, disabled: true });
-      add('Move', () => {}, { hint: `${remaining}`, disabled: true });
-      add('Action', () => {}, { hint: actionUsed ? 'used' : 'ready', disabled: true });
-      add('Back', () => { menu = 'root'; cursor = 0; renderActions(); });
+      add('Mover', () => {}, { hint: `${remaining}`, disabled: true });
+      add('Acción', () => {}, { hint: actionUsed ? 'usada' : 'disponible', disabled: true });
+      add('Volver', () => { menu = 'root'; cursor = 0; renderActions(); });
     }
     cursor = Math.max(0, Math.min(cursor, menuButtons.length - 1));
     paintCursor();

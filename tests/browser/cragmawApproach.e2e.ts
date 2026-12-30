@@ -43,7 +43,7 @@ test('Cragmaw extended deployment, real battle and grounded lateral climb reach 
   await page.getByRole('button', { name: 'Map', exact: true }).click();
   await page.screenshot({ path: info.outputPath('battle-overview.png'), fullPage: true });
   await page.getByRole('button', { name: 'Return to battle', exact: true }).click();
-  await page.getByRole('button', { name: /^Move/ }).click();
+  await page.getByRole('button', { name: /^Mover/ }).click();
   // The fixed battle camera may put the lower approach beneath the HUD. Use
   // the existing public camera controls while choosing a move, not a test hook.
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');

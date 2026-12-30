@@ -5,19 +5,19 @@ import type { CinematicCharacter } from '../cinematicPortraits.js';
 /** The first four are the default squad. Biographies adapt the original game's character dossiers. */
 export const SQUAD_HEROES: readonly (SquadHeroEntry & { readonly description: string })[] = Object.freeze([
   { id: 'papafrita', name: 'Maximliano, Quebrantahuesos',
-    description: 'Papafrita can turn a question about a build into a twenty-minute monologue. A Monster Hunter fan and relentless completionist, he buys games he has already finished just to play them again on another platform.' },
+    description: 'Papafrita puede convertir una pregunta sobre cómo armar un personaje en un monólogo de veinte minutos. Es fanático de Monster Hunter y, como buen completista, compra juegos que ya terminó para volver a jugarlos en otra plataforma.' },
   { id: 'negro', name: 'Broferatus',
-    description: 'Maxi Negro would rather sit down and watch anime than get up for anything. His friends tease him for it, but when monsters show up, he is usually the hardest one to take down.' },
+    description: 'Maxi Negro prefiere sentarse a ver anime antes que levantarse para hacer cualquier otra cosa. Sus amigos se burlan de eso, pero cuando aparecen los monstruos, suele ser el más difícil de derribar.' },
   { id: 'papasito', name: 'Rowan',
-    description: 'Papasito is the friend from Paraguay who keeps getting asked how the construction job is going, even though he has never been a bricklayer. After a scam involving a deposit, even a call from an unknown number can send him running.' },
+    description: 'Papasito es el amigo paraguayo al que siempre le preguntan cómo va la obra, aunque nunca fue albañil. Desde que lo estafaron con una seña, una llamada de un número desconocido basta para que salga corriendo.' },
   { id: 'johnny', name: 'Johnny',
-    description: 'A metalhead with a short fuse and thousands of hours in Project Zomboid, Johnny reads guides while everyone else is still figuring out the controls. He keeps swearing off League of Legends, then somehow ends up suggesting another match.' },
+    description: 'Johnny es un metalero de mecha corta con miles de horas en Project Zomboid. Lee guías mientras los demás todavía están aprendiendo los controles. Siempre jura que no va a volver a jugar League of Legends, pero termina proponiendo otra partida.' },
   { id: 'solago', name: 'Solago',
-    description: 'Solago can face a horde without blinking, but the household chores have to be done before he gets near the PC or Xbox. When things get really ugly, La Patrona shows up with her scissors.' },
+    description: 'Solago puede enfrentarse a una horda sin pestañear, pero antes de tocar la PC o la Xbox tiene que terminar las tareas de la casa. Cuando la cosa se pone fea de verdad, aparece La Patrona con sus tijeras.' },
   { id: 'warrior', name: 'Warrior',
-    description: 'The shaman from Jujuy is rarely seen without a cloud of smoke or a handful of mushrooms. When trouble comes, Warrior has a knack for disappearing without a trace.' },
+    description: 'Al chamán de Jujuy casi siempre se lo ve entre nubes de humo o con un puñado de hongos. Cuando hay problemas, Warrior tiene un talento especial para desaparecer sin dejar rastro.' },
   { id: 'maxi', name: '7R41D0R',
-    description: 'Maxi Blanco programmed the first game because his friends could not agree on what to play. Back then he was behind the scenes; this time he is part of the party.' },
+    description: 'Maxi Blanco programó el primer juego porque sus amigos no se ponían de acuerdo sobre qué jugar. Aquella vez estuvo detrás de escena; esta vez forma parte del grupo.' },
 ]);
 
 export const SQUAD_LIMIT = 4;

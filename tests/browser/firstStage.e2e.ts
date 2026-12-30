@@ -39,6 +39,16 @@ test('story campaign hides internal notices and offers optional Spanish combat h
   await readScene(page);
   await expect(page.locator('#board')).toBeVisible();
   await expect(page.locator('#vitals')).not.toBeEmpty();
+  await expect(page.locator('#menu-head')).toHaveText('Menú');
+  await expect(page.getByRole('button', { name: /^Mover/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Acción', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Esperar', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Estado', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Acción', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Objetos/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Inspeccionar/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Rescatar/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Volver', exact: true }).click();
 
   const help = page.getByText('Cómo jugar', { exact: true });
   const instructions = page.getByText(/Puedes moverte antes o después de actuar/);

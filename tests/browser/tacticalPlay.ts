@@ -69,9 +69,9 @@ async function waitForMenu(page: Page): Promise<boolean> {
 }
 
 async function strike(page: Page, cell: { x: number; y: number }, elevation: number): Promise<'acted' | 'done' | 'rejected'> {
-  await page.getByRole('button', { name: 'Action', exact: true }).click();
+  await page.getByRole('button', { name: 'Acción', exact: true }).click();
   const ability = page.locator('.tactical-actions button')
-    .filter({ hasNotText: /^(Items|Inspect|Rescue|Back)/ }).first();
+    .filter({ hasNotText: /^(Objetos|Inspeccionar|Rescatar|Volver)/ }).first();
   await ability.click();
   await clickTacticalCell(page, cell, elevation);
   for (let attempt = 0; attempt < 250; attempt++) {
@@ -96,9 +96,9 @@ async function strike(page: Page, cell: { x: number; y: number }, elevation: num
   return 'rejected';
 }
 
-/** Click Move and a destination, then wait for the walk to hand control back. */
+/** Click Mover and a destination, then wait for the walk to hand control back. */
 async function walkTo(page: Page, cell: { x: number; y: number }): Promise<boolean> {
-  await page.getByRole('button', { name: /^Move/ }).click();
+  await page.getByRole('button', { name: /^Mover/ }).click();
   await clickTacticalCell(page, cell, 0);
   for (let attempt = 0; attempt < 250; attempt++) {
     if (await battleFinished(page)) return false;
@@ -114,7 +114,7 @@ async function walkTo(page: Page, cell: { x: number; y: number }): Promise<boole
 }
 
 async function endTurn(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Wait', exact: true }).click();
+  await page.getByRole('button', { name: 'Esperar', exact: true }).click();
 }
 
 /**

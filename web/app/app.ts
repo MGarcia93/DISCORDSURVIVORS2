@@ -498,7 +498,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const active = run;
     if (disposed || !active || active.fixture.id !== storyCampaignDescriptor.id) return;
     const partyGeneration = generation;
-    await awaitAssets('Cargando party…', partyAssetUrls());
+    await awaitAssets('Cargando grupo…', partyAssetUrls());
     if (disposed || run !== active || generation !== partyGeneration) return;
     const sheets = active.controller.resources();
     const roster = squadRoster().map((hero) => {
@@ -542,7 +542,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     inventory: ActiveRun['inventory'], reserves = active.reserves): boolean {
     if (disposed || run !== active) return false;
     const checkpoint = active.campaign.checkpoint();
-    if (!checkpoint) { saveError = 'Party changes need a saved map boundary'; shell.setMessage(saveError); return false; }
+    if (!checkpoint) { saveError = 'Vuelve al mapa y guarda la partida antes de cambiar el grupo'; shell.setMessage(saveError); return false; }
     let candidate: ActiveRun | undefined;
     try {
       const created = createCampaign(active.fixture.definition, active.fixture.references,
@@ -572,7 +572,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       candidate?.dialogue?.consumer.dispose();
       candidate?.controller.dispose();
       candidate?.bus.dispose();
-      saveError = `Party save failed: ${messageOf(error)}`;
+      saveError = `No se pudo guardar el grupo: ${messageOf(error)}`;
       shell.setMessage(saveError);
       return false;
     }
@@ -598,10 +598,20 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
   }
   function consumedItems(inventory: ActiveRun['inventory']) {
     const quantities = new Map(inventory.map((entry) => [entry.potionId, entry.quantity]));
+    const labels: Readonly<Record<string, string>> = {
+      potion: 'Poción curativa', 'vitality-potion': 'Poción de vitalidad', antidote: 'Antídoto', stimulant: 'Estimulante',
+    };
+    const conditionDescriptions: Readonly<Record<string, string>> = {
+      antidote: 'Cura el envenenamiento de un aliado al alcance. Solo en combate.',
+      stimulant: 'Elimina el aturdimiento de un aliado al alcance. Solo en combate.',
+    };
     const known = CONSUMABLES.flatMap((entry) => {
       const quantity = quantities.get(entry.id) ?? 0;
-      return quantity > 0 ? [{ id: entry.id, label: entry.label, description: entry.description,
-        quantity, healing: entry.potion.healing }] : [];
+      if (quantity <= 0) return [];
+      const healing = entry.potion.healing;
+      const description = healing > 0 ? `Recupera ${healing} HP. No revive a los aliados caídos.`
+        : conditionDescriptions[entry.id] ?? entry.description;
+      return [{ id: entry.id, label: labels[entry.id] ?? entry.label, description, quantity, healing }];
     });
     const extra = inventory.filter((entry) => !consumableById(entry.potionId) && entry.quantity > 0)
       .map((entry) => ({ id: entry.potionId, label: entry.potionId, description: '', quantity: entry.quantity, healing: 0 }));
@@ -612,7 +622,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     if (!active) return;
     const definition = consumableById(potionId);
     if (!definition || definition.potion.healing <= 0) {
-      shell.setMessage('That item can only be used in combat');
+      shell.setMessage('Ese objeto solo se puede usar en combate');
       showParty('inventory');
       return;
     }
@@ -620,11 +630,11 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     const sheet = binding ? active.controller.resources().find((entry) => entry.sheetId === binding.sheetId) : undefined;
     const stock = active.inventory.find((entry) => entry.potionId === potionId)?.quantity ?? 0;
     if (!binding || !sheet || sheet.status !== 'alive' || sheet.hp >= sheet.maxHp) {
-      shell.setMessage(`That ally cannot use a ${definition.label.toLowerCase()}`);
+      shell.setMessage('Ese aliado no puede usar este objeto');
       showParty();
       return;
     }
-    if (stock < 1) { shell.setMessage(`No ${definition.label.toLowerCase()} left`); showParty(); return; }
+    if (stock < 1) { shell.setMessage('No quedan unidades de ese objeto'); showParty(); return; }
     const resources = active.controller.resources().map((entry) => entry.sheetId === sheet.sheetId
       ? { ...entry, hp: Math.min(entry.maxHp, entry.hp + definition.potion.healing) } : entry);
     const inventory = active.inventory

@@ -48,10 +48,10 @@ export interface PartyScreenOptions {
 
 const SHEETS = PARTY_SHEETS;
 const TABS: readonly [PartyTab, string][] = [
-  ['summary', 'Overview'], ['characters', 'Characters'], ['formation', 'Formation'], ['inventory', 'Inventory'],
+  ['summary', 'Resumen'], ['characters', 'Personajes'], ['formation', 'Formación'], ['inventory', 'Inventario'],
 ];
 const CHARACTER_PAGES: readonly [CharacterPage, string][] = [
-  ['status', 'Status'], ['abilities', 'Abilities'], ['outfits', 'Outfits'],
+  ['status', 'Estado'], ['abilities', 'Habilidades'], ['outfits', 'Atuendos'],
 ];
 const NUMERALS = ['I', 'II', 'III', 'IV'];
 
@@ -112,7 +112,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     return art;
   }
   function hpText(member: PartyMemberView): string {
-    return member.status === 'dead' ? 'Fallen' : member.hp === null ? 'Reserve' : `${member.hp} / ${member.maxHp}`;
+    return member.status === 'dead' ? 'Caído' : member.hp === null ? 'Reserva' : `${member.hp} / ${member.maxHp}`;
   }
   function health(member: PartyMemberView): HTMLElement {
     const wrap = el('div', 'pmenu-health');
@@ -129,7 +129,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     return wrap;
   }
   function levelText(member: PartyMemberView): string {
-    return member.level === null ? 'Level —' : `Level ${member.level}`;
+    return member.level === null ? 'Nivel —' : `Nivel ${member.level}`;
   }
   function canHeal(member: PartyMemberView): boolean {
     const item = options.consumables.find((entry) => entry.id === selectedItem);
@@ -145,15 +145,15 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
   overlay.setAttribute('aria-labelledby', 'party-title');
   const frame = el('section', 'pmenu');
   const head = el('header', 'pmenu-head');
-  const title = el('h2', 'pmenu-plaque', 'Party');
+  const title = el('h2', 'pmenu-plaque', 'Grupo');
   title.id = 'party-title';
   const tabs = el('nav', 'pmenu-tabs');
-  tabs.setAttribute('aria-label', 'Party sections');
+  tabs.setAttribute('aria-label', 'Secciones del grupo');
   head.append(title, tabs);
   const body = el('div', 'pmenu-body');
   const current = el('aside', 'pmenu-current');
   current.dataset.testid = 'party-current';
-  current.setAttribute('aria-label', 'Current combat party');
+  current.setAttribute('aria-label', 'Grupo de combate actual');
   const footer = el('footer', 'pmenu-foot');
   frame.append(head, body, current, footer);
   overlay.append(frame);
@@ -168,7 +168,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
   function characterSelector(targets = false): HTMLElement {
     const selector = el('nav', 'pmenu-selector');
     selector.dataset.testid = 'party-selector';
-    selector.setAttribute('aria-label', targets ? 'Choose an item recipient' : 'Choose a character');
+    selector.setAttribute('aria-label', targets ? 'Elegir quién recibe el objeto' : 'Elegir un personaje');
     for (const member of options.roster) {
       const button = control('', `party-hero-${member.id}`, () => {
         focused = member.id;
@@ -190,7 +190,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     const overview = el('section', 'pmenu-overview');
     overview.dataset.testid = 'party-overview';
     const heading = el('div', 'pmenu-section-heading');
-    heading.append(el('h3', '', 'Your company'), el('p', '', 'Current formation · Shared party overview'));
+    heading.append(el('h3', '', 'Tu compañía'), el('p', '', 'Formación actual · Resumen del grupo'));
     const layout = el('div', 'pmenu-overview-layout');
     const lineup = el('div', 'pmenu-lineup');
     for (const [index, member] of applied.entries()) {
@@ -210,12 +210,12 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     const carried = options.consumables.filter((entry) => entry.quantity > 0);
     const gold = options.gold ?? 0;
     const goldText = Number.isInteger(gold) ? String(gold) : gold.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
-    info.append(el('h3', '', 'Ready to march'),
-      el('p', '', `${applied.length} members in formation`),
-      el('p', '', `${options.roster.length - applied.length} members in reserve`),
-      el('p', 'party-gold', `Gold: ${goldText}`),
-      el('p', '', carried.length ? carried.map((entry) => `${entry.label} ×${entry.quantity}`).join(' · ') : 'No consumables carried'),
-      control('Change formation', 'party-change-formation', () => changeTab('formation')));
+    info.append(el('h3', '', 'Todo listo para marchar'),
+      el('p', '', `En formación: ${applied.length}`),
+      el('p', '', `En reserva: ${options.roster.length - applied.length}`),
+      el('p', 'party-gold', `Oro: ${goldText}`),
+      el('p', '', carried.length ? carried.map((entry) => `${entry.label} ×${entry.quantity}`).join(' · ') : 'No hay consumibles'),
+      control('Cambiar formación', 'party-change-formation', () => changeTab('formation')));
     layout.append(lineup, info);
     overview.append(heading, layout);
     body.append(overview);
@@ -225,30 +225,30 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     sheet.append(portrait(member, 'pmenu-face-large'));
     const info = el('div', 'pmenu-status-info');
     info.append(el('h3', '', member.name), el('p', 'pmenu-role', `${levelText(member)} · ${
-      member.status === 'dead' ? 'Fallen' : options.applied.includes(member.id) ? 'Marching' : 'Reserve'}`), health(member));
+      member.status === 'dead' ? 'Caído' : options.applied.includes(member.id) ? 'En formación' : 'En reserva'}`), health(member));
     const stats = el('dl', 'pmenu-stats');
-    for (const [label, value] of [['Attack', member.stats.attack], ['Defense', member.stats.defense],
-      ['Speed', member.stats.speed], ['Move', member.stats.move], ['Max HP', member.maxHp ?? '—'],
-      ['Abilities', member.abilities.length]] as const) {
+    for (const [label, value] of [['Ataque', member.stats.attack], ['Defensa', member.stats.defense],
+      ['Velocidad', member.stats.speed], ['Movimiento', member.stats.move], ['HP máx.', member.maxHp ?? '—'],
+      ['Habilidades', member.abilities.length]] as const) {
       const row = el('div', '');
       row.append(el('dt', '', label), el('dd', '', String(value)));
       stats.append(row);
     }
     info.append(stats);
     const description = el('aside', 'pmenu-biography');
-    description.append(el('h4', '', 'Character description'),
-      el('p', '', member.description || 'No character description has been authored yet.'));
-    if (member.level === null) description.append(el('small', '', 'Current level has not been supplied by this run.'));
+    description.append(el('h4', '', 'Descripción del personaje'),
+      el('p', '', member.description || 'No hay una descripción para este personaje.'));
+    if (member.level === null) description.append(el('small', '', 'El nivel no está disponible en esta partida.'));
     sheet.append(info, description);
     return sheet;
   }
   function renderAbilityDescription(member: PartyMemberView, panel: HTMLElement): void {
     const ability = member.abilities[abilityIndex];
     panel.replaceChildren();
-    panel.append(el('h3', '', ability?.name ?? 'No abilities'),
-      el('p', 'pmenu-meta', ability ? `${ability.healing ? 'Healing' : 'Attack'} · Uses ${ability.uses}` : ''),
-      el('p', '', ability?.description || 'No description available.'));
-    if (ability?.unlockLevel !== undefined) panel.append(el('small', 'pmenu-meta', `Unlock level ${ability.unlockLevel}`));
+    panel.append(el('h3', '', ability?.name ?? 'Sin habilidades'),
+      el('p', 'pmenu-meta', ability ? `${ability.healing ? 'Curación' : 'Ataque'} · Usos: ${ability.uses}` : ''),
+      el('p', '', ability?.description || 'No hay descripción disponible.'));
+    if (ability?.unlockLevel !== undefined) panel.append(el('small', 'pmenu-meta', `Nivel de desbloqueo: ${ability.unlockLevel}`));
   }
   function characterAbilities(member: PartyMemberView): HTMLElement {
     const layout = el('section', 'pmenu-character-abilities');
@@ -279,8 +279,8 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     const stage = el('div', 'pmenu-outfit-stage');
     stage.append(sprite(member), el('span', 'pmenu-base'));
     const info = el('div', '');
-    info.append(el('small', 'pmenu-meta', 'CURRENT'), el('h3', '', member.name),
-      el('p', '', 'Current appearance'), el('p', '', 'No alternate outfits are available yet. Outfits change appearance only, not attributes.'));
+    info.append(el('small', 'pmenu-meta', 'ACTUAL'), el('h3', '', member.name),
+      el('p', '', 'Apariencia actual'), el('p', '', 'No hay atuendos alternativos por ahora. Los atuendos solo cambian la apariencia, no los atributos.'));
     panel.append(stage, info);
     return panel;
   }
@@ -291,7 +291,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     const panel = el('section', 'pmenu-character');
     panel.dataset.testid = 'party-character';
     const subnav = el('nav', 'pmenu-character-nav');
-    subnav.setAttribute('aria-label', 'Character sections');
+    subnav.setAttribute('aria-label', 'Secciones del personaje');
     subnav.append(el('strong', 'pmenu-character-name', member.name));
     for (const [id, label] of CHARACTER_PAGES) {
       const button = control(label, `party-character-${id}`, () => {
@@ -307,8 +307,8 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
   }
   function renderFormation(): void {
     const formation = el('section', 'pmenu-formation');
-    formation.append(el('h3', 'pmenu-formation-title', 'Choose your marching order'),
-      el('p', 'pmenu-formation-help', 'Select a marching member, then another hero to swap or replace them.'));
+    formation.append(el('h3', 'pmenu-formation-title', 'Orden de marcha'),
+      el('p', 'pmenu-formation-help', 'Selecciona un integrante del grupo y luego otro personaje para cambiarlo de posición o reemplazarlo.'));
     const field = el('div', 'pmenu-field');
     for (const member of options.roster) {
       const slot = squad.indexOf(member.id);
@@ -325,7 +325,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
           squad[origin] = member.id;
           picked = null;
         } else if (squad.length < SQUAD_LIMIT) squad.push(member.id);
-        else { notice = 'Choose a marching member to replace first.'; render(`party-hero-${member.id}`); return; }
+        else { notice = 'Primero selecciona a un integrante del grupo para reemplazarlo.'; render(`party-hero-${member.id}`); return; }
         notice = '';
         render(`party-hero-${member.id}`);
       }, 'pmenu-formation-unit');
@@ -334,22 +334,22 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
       button.setAttribute('aria-pressed', String(picked === member.id));
       button.disabled = member.status === 'dead';
       button.append(sprite(member), el('span', 'pmenu-base'), el('strong', '', member.name),
-        el('small', '', `${slot < 0 ? 'Reserve' : `Position ${NUMERALS[slot]}`} · ${levelText(member)}`));
+        el('small', '', `${slot < 0 ? 'Reserva' : `Posición ${NUMERALS[slot]}`} · ${levelText(member)}`));
       field.append(button);
     }
     const selection = el('div', 'pmenu-order');
     selection.dataset.testid = 'party-draft';
-    selection.append(el('strong', '', picked ? `Selected: ${members.get(picked)?.name}` : `${squad.length} / ${SQUAD_LIMIT} selected`));
+    selection.append(el('strong', '', picked ? `Selección: ${members.get(picked)?.name}` : `Selección: ${squad.length} / ${SQUAD_LIMIT}`));
     const order = el('span', 'pmenu-draft-order', squad.map((id, index) => `${NUMERALS[index]} ${members.get(id)?.name}`).join(' · '));
     selection.append(order);
-    if (picked !== null) selection.append(control('Move to reserve', 'party-vacate', () => {
+    if (picked !== null) selection.append(control('Pasar a reserva', 'party-vacate', () => {
       const member = members.get(picked!);
       if (member?.status === 'dead') return;
       squad = squad.filter(id => id !== picked);
       picked = null;
       render('party-apply');
     }));
-    const apply = control('Confirm formation', 'party-apply', () => {
+    const apply = control('Confirmar formación', 'party-apply', () => {
       if (squad.length > 0) options.onApply([...squad]);
     });
     apply.disabled = squad.length === 0;
@@ -361,7 +361,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
   function renderInventory(): void {
     const layout = el('section', 'pmenu-inventory');
     const stock = el('div', 'pmenu-stock');
-    stock.append(el('h3', '', 'Shared inventory'));
+    stock.append(el('h3', '', 'Inventario compartido'));
     const items = options.consumables;
     const selected = items.find((entry) => entry.id === selectedItem) ?? items[0];
     for (const item of items) {
@@ -378,16 +378,16 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
       stock.append(button);
     }
     stock.append(el('p', 'pmenu-muted', items.some((entry) => entry.quantity > 0)
-      ? 'Items are shared by the group.' : 'No consumables left.'));
+      ? 'Los objetos son de todo el grupo.' : 'No quedan consumibles.'));
     const description = el('aside', 'pmenu-description');
-    if (!selected) description.append(el('p', 'pmenu-muted', 'No consumables carried.'));
+    if (!selected) description.append(el('p', 'pmenu-muted', 'No hay consumibles.'));
     else {
       description.append(el('h3', '', selected.label),
-        el('p', 'pmenu-meta', selected.healing > 0 ? 'Consumable · One ally' : 'Consumable · Combat only'),
+        el('p', 'pmenu-meta', selected.healing > 0 ? 'Consumible · Un aliado' : 'Consumible · Solo en combate'),
         el('p', '', selected.description));
-      if (selected.healing <= 0) description.append(el('p', 'pmenu-muted', 'This item can only be used during combat.'));
-      else if (targeting && selectedItem === selected.id) description.append(el('p', '', 'Choose a wounded ally below. Escape cancels without using the item.'));
-      else description.append(el('p', 'pmenu-muted', `Choose ${selected.label.toLowerCase()} to select its recipient.`));
+      if (selected.healing <= 0) description.append(el('p', 'pmenu-muted', 'Este objeto solo se puede usar durante el combate.'));
+      else if (targeting && selectedItem === selected.id) description.append(el('p', '', 'Elige un aliado herido. Pulsa Esc para cancelar sin usar el objeto.'));
+      else description.append(el('p', 'pmenu-muted', 'Selecciona el objeto para elegir quién lo recibe.'));
     }
     if (notice) {
       const message = el('p', 'pmenu-notice', notice);
@@ -416,7 +416,7 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
     else if (tab === 'characters') renderCharacters();
     else if (tab === 'formation') renderFormation();
     else renderInventory();
-    current.append(el('strong', 'pmenu-current-label', `Current party · ${applied.length} / ${SQUAD_LIMIT}`));
+    current.append(el('strong', 'pmenu-current-label', `Grupo actual · ${applied.length} / ${SQUAD_LIMIT}`));
     for (const member of applied) {
       const button = control('', `party-current-${member.id}`, () => {
         focused = member.id;
@@ -427,12 +427,12 @@ export function openPartyScreen(root: HTMLElement, options: PartyScreenOptions):
       button.append(portrait(member, ''), el('span', '', member.name));
       current.append(button);
     }
-    const hint = el('p', 'pmenu-hint', targeting ? 'Choose a wounded ally · Escape cancels'
-      : tab === 'summary' ? 'Party overview · Choose a section to manage your company'
-        : tab === 'characters' ? 'Choose a character · Inspect their record'
-          : tab === 'formation' ? 'Choose a member → choose a position' : 'Choose item → choose recipient');
+    const hint = el('p', 'pmenu-hint', targeting ? 'Elige un aliado herido · Esc para cancelar'
+      : tab === 'summary' ? 'Elige una sección para gestionar tu grupo'
+        : tab === 'characters' ? 'Elige un personaje para consultar su ficha'
+          : tab === 'formation' ? 'Elige un integrante y luego una posición' : 'Elige un objeto y luego quién lo recibe');
     hint.dataset.testid = 'party-hint';
-    footer.append(hint, control('Return to map', 'party-close', options.onClose, 'pmenu-return'));
+    footer.append(hint, control('Volver al mapa', 'party-close', options.onClose, 'pmenu-return'));
     const wanted = requestedFocus ?? active;
     const button = [...frame.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
       .find(node => node.dataset.testid === wanted);

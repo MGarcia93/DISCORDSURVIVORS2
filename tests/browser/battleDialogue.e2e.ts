@@ -24,7 +24,7 @@ test('opening comments buffer before mount; pausing comments never blocks combat
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByTestId('battle-comments-pause').click();
   await expect(page.getByTestId('battle-comments-state')).toHaveText('Comments paused; combat continues.');
-  await page.getByRole('button', { name: 'Action', exact: true }).click();
+  await page.getByRole('button', { name: 'Acción', exact: true }).click();
   await page.getByRole('button', { name: /^Test Strike/ }).click();
   await clickTacticalCell(page, { x: 3, y: 1 });
   await expect(page.getByTestId('battle-comment-text')).toHaveText('Ready when you are.');
