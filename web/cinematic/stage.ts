@@ -32,6 +32,8 @@ export interface StagePlan {
   readonly map: StageMap;
   /** Actions before an explicitly named speech line, never inferred from its text. */
   readonly cues: Readonly<Record<string, readonly StageAction[]>>;
+  /** Scene-mixed plans show the stage from this authored line onward; earlier lines keep the static backdrop. */
+  readonly startsAtLineId?: string;
 }
 export interface StageFrame {
   readonly actors: Record<string, { character: string; x: number; y: number; facing: number; animation: string; variant: string }>;

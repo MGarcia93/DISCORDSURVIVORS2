@@ -76,6 +76,9 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
   const bodyCanvas = el('canvas', 'dialogue-body-canvas');
   bodyCanvas.setAttribute('aria-hidden', 'true');
   const stage = cinematic && options.stagePlan ? createStage(options.stagePlan) : null;
+  /** Mixed scenes keep the regular dialogue backdrop until their authored stage line. */
+  const stageStartsAt = options.stagePlan?.startsAtLineId;
+  let stageActive = stageStartsAt === undefined;
   let showingAction = false;
   let stageTime = 0;
   let lastStageTime: number | null = null;
@@ -144,13 +147,13 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     const ordered: { readonly character: CinematicCharacter; readonly label: string }[] = [];
     const seen = new Set<string>();
     for (const member of members) {
-      if (stage?.frame.actors[member.id]?.variant === 'hidden') continue;
+      if (stageActive && stage?.frame.actors[member.id]?.variant === 'hidden') continue;
       const character = cinematicCharacterFor(member.label);
       if (!character || seen.has(character)) continue;
       seen.add(character);
       ordered.push({ character, label: member.label });
     }
-    if (options.stagePlan) {
+    if (options.stagePlan && stageActive) {
       const position = (label: string): number => {
         const member = members.find((entry) => entry.label === label);
         return member ? options.stagePlan!.map.points[member.id]?.[0] ?? Number.MAX_SAFE_INTEGER : Number.MAX_SAFE_INTEGER;
@@ -178,7 +181,7 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     const stageEl = el('div', 'dialogue-stage');
     if (cinematic) stageEl.append(backdrop);
     if (cinematic && motion !== 'none') stageEl.append(motionCanvas);
-    if (cinematic && (options.stageBodies?.length || stage)) stageEl.append(bodyCanvas);
+    if (cinematic && stageActive && (options.stageBodies?.length || stage)) stageEl.append(bodyCanvas);
     if (showingAction) {
       const skipAction = el('button', 'dialogue-action-skip', 'Skip action');
       skipAction.type = 'button';
@@ -365,7 +368,8 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     view = next;
     message = '';
     busy = false;
-    if (next.line) stage?.atLine(next.line.id);
+    if (next.line && stageStartsAt !== undefined && next.line.id === stageStartsAt) stageActive = true;
+    if (next.line && stageActive) stage?.atLine(next.line.id);
     showingAction = stage?.active ?? false;
     section.dataset.beat = showingAction ? 'action' : 'dialogue';
     if (options.stagePlan) section.dataset.stageMap = options.stagePlan.map.id;
@@ -404,6 +408,11 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     const bodies = options.stageBodies;
     if (disposed || (!bodies?.length && !stage)) return;
     if (stage && options.stagePlan) {
+      if (!stageActive) {
+        lastStageTime = null;
+        bodyFrame = requestAnimationFrame(drawBodies);
+        return;
+      }
       const dt = lastStageTime === null ? 0 : Math.min(0.05, Math.max(0, (now - lastStageTime) / 1000));
       lastStageTime = now;
       stageTime += dt;

@@ -1,5 +1,6 @@
 import { characterSheet, frameRect } from '../characterSheets';
 import type { SpriteSheetMap } from '../characterSheets';
+import { resolveSprite } from '../tactical/spriteRegistry.js';
 import maxiSheet from '../assets/sprites/maxi/sheet.png';
 import maxiMap from '../assets/sprites/maxi/map.json' with { type: 'json' };
 import solagoSheet from '../assets/sprites/solago/sheet.png';
@@ -68,4 +69,29 @@ export function drawBody(ctx: CanvasRenderingContext2D, id: BodyId, x: number, y
   ctx.drawImage(image, rect.x, rect.y, rect.w, rect.h,
     -sheet.map.anchorPixels.x, -sheet.map.anchorPixels.y, rect.w, rect.h);
   ctx.restore();
+}
+
+/**
+ * Draw any discovered datasheet, such as `enemies/ghoul`, with the same anchor,
+ * idle/walk animation and facing rules as the party bodies. Returns false when the
+ * id has no sheet, so callers keep their existing fallback.
+ */
+export function drawSheetBody(ctx: CanvasRenderingContext2D, id: string, x: number, y: number,
+  options: { readonly time: number; readonly facing?: 1 | -1; readonly moving?: boolean; readonly scale?: number }): boolean {
+  const sprite = resolveSprite(id);
+  if (!sprite) return false;
+  const image = imageFor(sprite.image);
+  if (!image.complete || image.naturalWidth === 0) return false;
+  const animation = sprite.map.animations[options.moving ? 'walk' : 'idle'] ?? sprite.map.animations.idle;
+  if (!animation) return false;
+  const index = animation.indices[Math.floor(options.time * (options.moving ? 9 : 5)) % animation.indices.length] ?? 0;
+  const rect = frameRect(sprite.map, index);
+  const scale = options.scale ?? 0.55;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale * (options.facing ?? 1), scale);
+  ctx.drawImage(image, rect.x, rect.y, rect.w, rect.h,
+    -sprite.map.anchorPixels.x, -sprite.map.anchorPixels.y, rect.w, rect.h);
+  ctx.restore();
+  return true;
 }

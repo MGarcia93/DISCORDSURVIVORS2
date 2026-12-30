@@ -1,4 +1,5 @@
 import type { StageAction, StageMap, StagePlan } from './stage.js';
+import { campaignStages } from './campaignStages.js';
 
 /** The dark technological interstitial is a stage layout, not a campaign world.
  * Coordinates are world pixels. Positions and paths are data, never screen percentages.
@@ -105,4 +106,5 @@ export const prologueCreationStage: StagePlan = {
 export const cinematicStages: Readonly<Record<string, StagePlan>> = {
   'prologue.dnd.a': prologueArrivalStage,
   'prologue.dnd.b': prologueCreationStage,
+  ...campaignStages,
 };

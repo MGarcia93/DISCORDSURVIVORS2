@@ -15,6 +15,11 @@ registered movement, camera, appearance and prop commands behind it.
    should appear **after** its actions. Do not key actions to text or array offsets.
 3. Pass the plan through `openDialogueScreen({ stagePlan, ... })`. The prologue
    uses the `cinematicStages` scene registry in `prologueStage.ts`.
+4. Set `startsAtLineId` when only part of a mixed scene is staged: the stage
+   replaces the static backdrop and portrait row from that authored line onward,
+   and earlier lines keep the ordinary dialogue look. Campaign closing stingers
+   are registered in `campaignStages.ts`. Stage actors with an `enemies/...`
+   datasheet id (for example `enemies/ghoul`) paint through the battle sprites.
 
 ```ts
 const cue = {

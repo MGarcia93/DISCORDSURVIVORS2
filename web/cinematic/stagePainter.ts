@@ -1,10 +1,12 @@
 import { art } from './ds1/paint';
 import { prologueDrawers } from './cast';
-import { drawBody } from './ds2Bodies';
+import { drawBody, drawSheetBody } from './ds2Bodies';
 import type { BodyId } from './ds2Bodies';
 import type { StageFrame, StageMap } from './stage';
 import creatorDesk from './ds1/creator-desk';
 import { paintIntermediateServer } from './maps/intermediateServer';
+import { paintMineTunnels } from './maps/mineTunnels';
+import { paintSpiderChamber } from './maps/spiderChamber';
 
 const VIEW = { width: 1440, height: 748 };
 /** Add a painter here for another authored location; playback is independent of it. */
@@ -12,6 +14,8 @@ export const stageMapPainters: Readonly<Record<string, (ctx: CanvasRenderingCont
   void(ctx, size) { ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, size.width, size.height); },
   'creator-desk': creatorDesk.draw,
   'intermediate-server': paintIntermediateServer,
+  'mine-tunnels': paintMineTunnels,
+  'spider-chamber': paintSpiderChamber,
 };
 
 /** Named props painted on DS1's snapped pixel grid; no generated character art. */
@@ -115,9 +119,14 @@ export function paintStage(canvas: HTMLCanvasElement, map: StageMap, frame: Stag
         scale: 2, facing: actor.facing, moving: actor.animation === 'walk', time,
       });
     } else {
-      drawBody(ctx, actor.character as BodyId, actor.x, actor.y, {
-        scale: 0.7, facing: actor.facing < 0 ? -1 : 1, moving: actor.animation === 'walk', time,
-      });
+      const bodyOptions = { scale: 0.7, facing: actor.facing < 0 ? -1 : 1,
+        moving: actor.animation === 'walk', time } as const;
+      // Enemy datasheets (`enemies/ghoul`) reuse the battle sprites on the same stage grid.
+      if (actor.character.includes('/')) {
+        drawSheetBody(ctx, actor.character, actor.x, actor.y, bodyOptions);
+      } else {
+        drawBody(ctx, actor.character as BodyId, actor.x, actor.y, bodyOptions);
+      }
     }
     for (const prop of Object.values(frame.props)) {
       if (prop.kind === 'hand-terminal' && prop.owner === actorId) {

@@ -1088,6 +1088,11 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       const checks = storyChecks(active, id);
       const scene = await active.fixture.loadScene!(id, checks);
       if (!isCurrent()) return;
+      const stagePlan = cinematicStages[id];
+      if (stagePlan) {
+        await awaitAssets('Cargando historia…', dialogueAssetUrls(scene.cast, { stagePlan }));
+        if (!isCurrent()) return;
+      }
       const music = sceneMusic(active, id);
       if (music) audio.setMusic(music);
       if (scene.id !== id || scene.oneShot) {
@@ -1105,6 +1110,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
       const screen = openDialogueScreen(shell.content, session.view(), {
         theme: active.fixture.tactical.theme,
+        ...(stagePlan ? { stagePlan } : {}),
         async advance() {
           if (!isCurrent() || finished) return { ok: false, message: 'Story scene replaced' };
           const result = session.advance();

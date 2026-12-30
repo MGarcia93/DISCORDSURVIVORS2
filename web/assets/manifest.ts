@@ -60,12 +60,16 @@ export function partyAssetUrls(): readonly string[] {
   return [...urls];
 }
 
-/** Full-body cinematic sheets for every supplied body or stage actor. */
+/** Full-body cinematic sheets for every supplied body or stage actor, including enemy datasheets. */
 export function bodyUrlsFor(ids: Iterable<string>): readonly string[] {
   const known = new Set<string>(BODY_IDS);
   const urls = new Set<string>();
   for (const id of ids) {
-    if (known.has(id)) urls.add(bodySheetUrl(id as BodyId));
+    if (known.has(id)) { urls.add(bodySheetUrl(id as BodyId)); continue; }
+    const sprite = resolveSprite(id);
+    if (!sprite) continue;
+    urls.add(sprite.image);
+    if (sprite.back) urls.add(sprite.back.image);
   }
   return [...urls];
 }
