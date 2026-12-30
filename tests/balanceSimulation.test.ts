@@ -42,7 +42,8 @@ function traceObserver(encounterId: string | undefined) {
 
 function fightLine(fight: FightBalanceReport): string {
   return `${fight.stepId} ${fight.encounterId} L${fight.level} ${fight.outcome} turns=${fight.turns} `
-    + `hp=${fight.allyHpStart}->${fight.allyHpEnd} potions=${fight.potionsUsed} chests=${fight.chestsFound}`
+    + `hp=${fight.allyHpStart}->${fight.allyHpEnd} potions=${fight.potionsUsed}`
+    + ` chests=${fight.chestsFound}/${fight.chestsAttempted}`
     + `${fight.deadAllies.length ? ` dead=${fight.deadAllies.join(',')}` : ''}`
     + `${fight.error ? ` error=${fight.error}` : ''}`;
 }
@@ -85,6 +86,11 @@ test('a tactical ally AI wins at least 90% of isolated fights on both authored r
     expect(report.fights.length, route).toBe(expectedFights);
     for (const fight of report.fights) {
       expect(fight.outcome, `${route} ${fight.stepId} ${fight.encounterId}`).not.toBe('blocked');
+    }
+    for (const stepId of ['c1.s1.step2', 'c1.s1.step3', 'c1.s1.step4']) {
+      const fight = report.fights.find((entry) => entry.stepId === stepId);
+      expect(fight, `${route} ${stepId}`).toBeDefined();
+      expect(fight!.chestsAttempted, `${route} ${stepId} chest attempted`).toBe(1);
     }
     const victories = report.fights.filter((fight) => fight.outcome === 'victory').length;
     expect(victories, `${route} victories:\n${isolatedSummary(route, report)}`)

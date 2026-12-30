@@ -64,6 +64,7 @@ export interface FightBalanceReport {
   readonly turns: number;
   readonly commands: number;
   readonly potionsUsed: number;
+  readonly chestsAttempted: number;
   readonly chestsFound: number;
   readonly allyHpStart: number;
   readonly allyHpEnd: number;
@@ -225,7 +226,7 @@ function playFight(
   initialFacts: readonly BattleFact[],
   options: CampaignBalanceOptions,
   enemyProfile: TacticalAiProfile,
-): { readonly view: TacticalBattleView; readonly turns: number; readonly commands: number; readonly potionsUsed: number; readonly chestsFound: number } {
+): { readonly view: TacticalBattleView; readonly turns: number; readonly commands: number; readonly potionsUsed: number; readonly chestsAttempted: number; readonly chestsFound: number } {
   let current = view;
   let turns = countFacts(initialFacts, 'turn.started');
   let commands = 0;
@@ -247,8 +248,9 @@ function playFight(
     turns += countFacts(result.value.facts, 'turn.started');
     options.trace?.(current.session.snapshot.combat.encounter.encounterId, command, current);
   }
+  const chestsAttempted = current.session.searches.filter((point) => point.attempted).length;
   const chestsFound = current.session.searches.filter((point) => point.found).length;
-  return { view: current, turns, commands, potionsUsed, chestsFound };
+  return { view: current, turns, commands, potionsUsed, chestsAttempted, chestsFound };
 }
 
 /**
@@ -323,6 +325,7 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
       turns: played.turns,
       commands: played.commands,
       potionsUsed: played.potionsUsed,
+      chestsAttempted: played.chestsAttempted,
       chestsFound: played.chestsFound,
       allyHpStart,
       allyHpEnd,
@@ -427,6 +430,7 @@ export function simulateIsolatedFights(options: IsolatedBalanceOptions): Isolate
       turns: played.turns,
       commands: played.commands,
       potionsUsed: played.potionsUsed,
+      chestsAttempted: played.chestsAttempted,
       chestsFound: played.chestsFound,
       allyHpStart,
       allyHpEnd,
