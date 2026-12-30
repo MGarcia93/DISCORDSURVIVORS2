@@ -31,6 +31,31 @@ async function load(page: Page): Promise<void> {
   await page.getByTestId('map-party').click();
 }
 
+test('Party overview shows one sprite frame at desktop and narrow sizes', async ({ page }, info) => {
+  await startNew(page);
+  const overview = page.getByTestId('party-overview');
+  for (const width of [1280, 844]) {
+    await page.setViewportSize({ width, height: width === 1280 ? 720 : 390 });
+    await overview.screenshot({ path: info.outputPath(`party-overview-${width}.png`) });
+    const sprites = overview.locator('.pmenu-sprite');
+    await expect(sprites).toHaveCount(4);
+    for (const sprite of await sprites.all()) await expect.soft(sprite).toHaveCSS('background-size', '800% 800%');
+  }
+});
+
+test('Party Status shows a distinct first-game biography for all seven heroes', async ({ page }) => {
+  await startNew(page);
+  await page.getByTestId('party-tab-characters').click();
+  const biography = page.getByTestId('party-character').locator('.pmenu-biography p');
+  for (const [id, detail] of [
+    ['papafrita', 'Monster Hunter'], ['negro', 'anime'], ['papasito', 'Paraguay'],
+    ['johnny', 'Project Zomboid'], ['solago', 'household chores'], ['warrior', 'Jujuy'], ['maxi', 'programmed'],
+  ] as const) {
+    await page.getByTestId(`party-hero-${id}`).click();
+    await expect.soft(biography).toContainText(detail);
+  }
+});
+
 test('approved concepts separate group overview from individual records', async ({ page }) => {
   await startNew(page);
   await expect(page.getByTestId('party-tab-summary')).toHaveAttribute('aria-pressed', 'true');
@@ -44,7 +69,7 @@ test('approved concepts separate group overview from individual records', async 
   await page.getByTestId('party-hero-warrior').click();
   await expect(page.getByTestId('party-character')).toContainText('Warrior');
   await expect(page.getByTestId('party-character')).toContainText('Level');
-  await expect(page.getByTestId('party-character')).toContainText('No character description has been authored');
+  await expect(page.getByTestId('party-character')).toContainText('Jujuy');
   await page.getByTestId('party-character-abilities').click();
   const description = await page.getByTestId('party-ability-description').innerText();
   await page.getByTestId('party-ability-1').click();

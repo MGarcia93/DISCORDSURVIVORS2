@@ -137,7 +137,8 @@
   aspect-ratio: 256 / 224;
   max-width: 100%;
   margin-inline: auto;
-  background-size: 800% 600%;
+  /* Party sheets have eight columns and eight rows; show only the first idle frame. */
+  background-size: 800% 800%;
   background-position: 0 0;
   background-repeat: no-repeat;
   image-rendering: pixelated;

@@ -18,7 +18,6 @@ export interface PartyMemberView extends SquadRosterEntry {
   readonly status: 'alive' | 'dead' | 'reserve';
   /** Null means the run has not supplied a current level; never infer it from unlocked abilities. */
   readonly level: number | null;
-  readonly description?: string;
   readonly stats: { readonly attack: number; readonly defense: number; readonly speed: number; readonly move: number };
   readonly abilities: readonly PartyAbilityView[];
 }
