@@ -7,6 +7,7 @@
  */
 import type { Content } from '../content/types.js';
 import type { HeroRecord } from '../content/combatFiles.js';
+import { squadContent } from '../content/squadEncounters.js';
 import type { ActorBinding, RunResources, SheetResources } from '../integration/campaignBattle.js';
 import { initializeRunResources } from '../integration/campaignBattle.js';
 import { prepareTacticalCampaignBattle } from '../integration/tacticalCampaignBattle.js';
@@ -17,10 +18,9 @@ import type { BattleFact } from '../presentation/battleFacts.js';
 import { DEFAULT_TACTICAL_AI_PROFILE } from '../combat/planEnemyTurn.js';
 import type { TacticalAiProfile } from '../combat/planEnemyTurn.js';
 import type { InventoryEntry } from '../combat/tacticalSession.js';
-import type { CampaignDeath } from '../campaign/campaignState.js';
-import { awardEncounter, encounterXp, initialProgression, progressionContent } from '../progression/progression.js';
+import { awardEncounter, encounterXp, initialProgression, learnedAt, normalizeProgression, progressionContent } from '../progression/progression.js';
 import type { ProgressionState } from '../progression/progression.js';
-import { prepareRestRecovery } from '../rest/restRecovery.js';
+import type { AbilityUse } from '../combat/abilityUses.js';
 import { storyIndex } from '../story/storyIndex.js';
 import { exclusiveRouteOptions, exclusiveRoutes } from '../story/campaign.js';
 import { chooseAllyCommand } from './tacticalAllyAi.js';
@@ -77,9 +77,17 @@ export interface CampaignBalanceReport {
   readonly completed: boolean;
   readonly fights: readonly FightBalanceReport[];
   readonly finalLevel: number;
-  /** Permanent deaths recorded during the run, by sheet ID. */
+  /** Permanent deaths recorded during the run, by hero ID. */
   readonly deaths: readonly string[];
   readonly stopReason?: string;
+}
+
+interface RosterHero {
+  readonly actorDefinitionId: string;
+  readonly hp: number;
+  readonly maxHp: number;
+  readonly status: 'alive' | 'dead';
+  readonly uses: readonly Omit<AbilityUse, 'actorId'>[];
 }
 
 export interface IsolatedBalanceOptions {
@@ -173,7 +181,7 @@ function countFacts(facts: readonly BattleFact[], type: BattleFact['type']): num
 }
 
 function currentLevel(progression: ProgressionState): number {
-  return progression.characters[0]?.level ?? 1;
+  return Math.max(1, ...progression.characters.map((character) => character.level));
 }
 
 interface MutableInventoryEntry {
@@ -194,44 +202,116 @@ function addInventory(inventory: MutableInventoryEntry[], entries: readonly Stor
   }
 }
 
-/** Mirror the controller's post-battle sheet carry, tolerating a dead hero's missing slot. */
-function carryResources(
-  resources: RunResources,
-  party: readonly ActorBinding[],
-  sessionCombatants: readonly { readonly id: string; readonly hp: number; readonly status: 'alive' | 'downed' | 'dead' }[],
-  sessionUses: readonly { readonly actorId: string; readonly abilityId: string; readonly maxUses: number | null; readonly remaining: number | null }[],
-): RunResources {
-  return resources.map((sheet) => {
-    const binding = party.find((candidate) => candidate.sheetId === sheet.sheetId);
-    if (!binding) return sheet;
-    const actor = sessionCombatants.find((candidate) => candidate.id === binding.actorInstanceId);
-    if (!actor) return sheet;
-    if (actor.status === 'downed') throw new Error('Cannot carry an unclosed downed sheet');
-    const fought = sessionUses.filter((use) => use.actorId === actor.id)
-      .map(({ actorId: _id, ...use }) => use);
-    const uses = sheet.uses.map((use) => fought.find((entry) => entry.abilityId === use.abilityId) ?? use);
-    for (const use of fought) if (!uses.some((entry) => entry.abilityId === use.abilityId)) uses.push(use);
-    return { ...sheet, hp: actor.hp, status: actor.status, uses } satisfies SheetResources;
+function bindingsFor(heroIds: readonly string[]): readonly ActorBinding[] {
+  return heroIds.map((actorDefinitionId, index) => ({
+    actorInstanceId: `ally-${index + 1}`,
+    actorDefinitionId,
+    sheetId: `sheet-${index + 1}`,
+    memberId: `member-${index + 1}`,
+  }));
+}
+
+/** Build full, fresh sheets for every playable hero, mirroring the app's reserve initialization. */
+function buildRoster(options: CampaignBalanceOptions, firstEncounterId: string): Map<string, RosterHero> {
+  const roster = new Map<string, RosterHero>();
+  for (const hero of options.heroes) {
+    const singleContent = squadContent(options.content, [hero.id]);
+    const ally = singleContent.encounters
+      .find((encounter) => encounter.id === firstEncounterId)?.combatants
+      .find((combatant) => combatant.side === 'ally');
+    if (!ally) throw new Error(`No ally slot for roster hero ${hero.id}`);
+    const binding: ActorBinding = { actorInstanceId: ally.id, actorDefinitionId: hero.id,
+      sheetId: `sheet-${hero.id}`, memberId: `member-${hero.id}` };
+    const initialized = initializeRunResources(singleContent, firstEncounterId, [binding]);
+    if (!initialized.ok) throw new Error(initialized.error.message);
+    const sheet = initialized.value[0]!;
+    roster.set(hero.id, { actorDefinitionId: hero.id, hp: sheet.hp, maxHp: sheet.maxHp,
+      status: sheet.status, uses: sheet.uses });
+  }
+  return roster;
+}
+
+function partyResources(roster: ReadonlyMap<string, RosterHero>, bindings: readonly ActorBinding[]): RunResources {
+  return bindings.map((binding) => {
+    const hero = roster.get(binding.actorDefinitionId);
+    if (!hero) throw new Error(`Missing roster sheet for ${binding.actorDefinitionId}`);
+    return { ...hero, sheetId: binding.sheetId, memberId: binding.memberId } satisfies SheetResources;
   });
 }
 
-/** The party screen lets a player drink healing potions between activities without spending a turn. */
-function healBetweenFights(
-  resources: RunResources,
+function heroCombatScore(
+  heroId: string, progression: ProgressionState, roster: RosterHero,
+  options: CampaignBalanceOptions, abilitiesById: ReadonlyMap<string, Content['abilities'][number]>,
+): number {
+  const record = options.heroes.find((entry) => entry.id === heroId);
+  if (!record) return 0;
+  const character = progression.characters.find((entry) => entry.actorDefinitionId === heroId);
+  const level = character?.level ?? 1;
+  const learned = character?.learnedAbilityIds ?? learnedAt(record, level);
+  const actor = options.content.actors.find((entry) => entry.id === heroId);
+  let power = 0;
+  let healer = false;
+  let limitedRemaining = 0;
+  let limitedMax = 0;
+  for (const abilityId of learned) {
+    const ability = abilitiesById.get(abilityId);
+    if (!ability) continue;
+    for (const effect of ability.effects) {
+      if (effect.type === 'damage') power += effect.amount * (ability.uses === undefined ? 0.9 : 0.65);
+      else {
+        power += effect.amount * 0.55;
+        healer = true;
+      }
+    }
+    if (ability.onHit?.length) power += 2;
+    if (ability.uses !== undefined) {
+      const use = roster.uses.find((entry) => entry.abilityId === abilityId);
+      if (use && use.maxUses !== null && use.remaining !== null) {
+        limitedMax += use.maxUses;
+        limitedRemaining += use.remaining;
+      }
+    }
+  }
+  const chargeRatio = limitedMax > 0 ? limitedRemaining / limitedMax : 1;
+  const hpRatio = roster.hp / Math.max(1, roster.maxHp);
+  const base = (actor?.maxHp ?? record.maxHp) * 0.35 + (actor?.defense ?? record.defense) * 0.6
+    + (actor?.attackBonus ?? record.attackBonus) * 0.8 + level * 3.5
+    + (actor?.movement?.allowance ?? record.movement.allowance) * 0.15 + power * 0.35
+    + (healer ? 2 : 0);
+  return base * (0.35 + 0.65 * hpRatio) * (0.75 + 0.25 * chargeRatio);
+}
+
+/** Pick up to four alive heroes by current combat value (level, kit, health and charges). */
+function selectPartyHeroes(
+  roster: ReadonlyMap<string, RosterHero>, progression: ProgressionState, options: CampaignBalanceOptions,
+): readonly string[] {
+  const abilitiesById = new Map(options.content.abilities.map((ability) => [ability.id, ability]));
+  return [...roster.values()]
+    .filter((hero) => hero.status === 'alive')
+    .map((hero, order) => ({ hero, order, score: heroCombatScore(hero.actorDefinitionId, progression, hero, options, abilitiesById) }))
+    .sort((left, right) => right.score - left.score || left.order - right.order)
+    .slice(0, 4)
+    .map((entry) => entry.hero.actorDefinitionId);
+}
+
+/** Between-fight potions can only target heroes currently in the active party, like the party screen. */
+function healPartyBetweenFights(
+  roster: Map<string, RosterHero>,
+  partyHeroIds: readonly string[],
   inventory: MutableInventoryEntry[],
   potions: NonNullable<TacticalBattleSetup['potions']>,
   threshold: number,
-): RunResources {
-  let current = resources;
+): void {
   for (let guard = 0; guard < 64; guard += 1) {
-    const wounded = current
-      .filter((sheet) => sheet.status === 'alive' && sheet.hp < sheet.maxHp
+    const wounded = partyHeroIds
+      .map((id) => roster.get(id))
+      .filter((sheet): sheet is RosterHero => !!sheet && sheet.status === 'alive' && sheet.hp < sheet.maxHp
         && sheet.hp / Math.max(1, sheet.maxHp) <= threshold)
       .sort((left, right) => left.hp / left.maxHp - right.hp / right.maxHp);
     const target = wounded[0];
     if (!target) break;
     const missing = target.maxHp - target.hp;
-    let choice: { readonly id: string; readonly healing: number; readonly quantity: number } | null = null;
+    let choice: { readonly id: string; readonly healing: number } | null = null;
     for (const entry of inventory) {
       if (entry.quantity <= 0) continue;
       const potion = potions.find((candidate) => candidate.id === entry.potionId);
@@ -239,29 +319,56 @@ function healBetweenFights(
       const effective = Math.min(missing, potion.healing);
       if (!choice || effective > Math.min(missing, choice.healing)
         || (effective === Math.min(missing, choice.healing) && potion.healing < choice.healing)) {
-        choice = { id: potion.id, healing: potion.healing, quantity: entry.quantity };
+        choice = { id: potion.id, healing: potion.healing };
       }
     }
     if (!choice) break;
     const entry = inventory.find((candidate) => candidate.potionId === choice.id)!;
     entry.quantity -= 1;
-    const healed = Math.min(missing, choice.healing);
-    current = current.map((sheet) => sheet.sheetId === target.sheetId ? { ...sheet, hp: sheet.hp + healed } : sheet);
+    roster.set(target.actorDefinitionId, {
+      ...target, hp: Math.min(target.maxHp, target.hp + choice.healing),
+    });
   }
-  return current;
 }
 
-function noteDeaths(
-  sessionCombatants: readonly { readonly id: string; readonly status: string }[],
-  party: readonly ActorBinding[],
-  encounterId: string,
-  deaths: CampaignDeath[],
+/** A rest heals and refills only the active party; the AI may rotate up to four beneficiaries. */
+function restRoster(
+  roster: Map<string, RosterHero>, progression: ProgressionState, options: CampaignBalanceOptions,
 ): void {
-  for (const binding of party) {
+  const abilitiesById = new Map(options.content.abilities.map((ability) => [ability.id, ability]));
+  const candidates = [...roster.values()].filter((hero) => hero.status === 'alive').map((hero, order) => {
+    const missingHp = hero.maxHp - hero.hp;
+    let missingCharges = 0;
+    for (const use of hero.uses) {
+      if (use.maxUses !== null && use.remaining !== null) missingCharges += use.maxUses - use.remaining;
+    }
+    const character = progression.characters.find((entry) => entry.actorDefinitionId === hero.actorDefinitionId);
+    const power = heroCombatScore(hero.actorDefinitionId, progression, hero, options, abilitiesById);
+    return { hero, order, score: missingHp + missingCharges * 6 + power * 0.2 + (character?.level ?? 1) };
+  }).sort((left, right) => right.score - left.score || left.order - right.order);
+  for (const entry of candidates.slice(0, 4)) {
+    const { hero } = entry;
+    roster.set(hero.actorDefinitionId, {
+      ...hero, hp: hero.maxHp,
+      uses: hero.uses.map((use) => use.maxUses === null ? use : { ...use, remaining: use.maxUses }),
+    });
+  }
+}
+
+function carryBattleToRoster(
+  roster: Map<string, RosterHero>, bindings: readonly ActorBinding[],
+  sessionCombatants: readonly { readonly id: string; readonly hp: number; readonly status: 'alive' | 'downed' | 'dead' }[],
+  sessionUses: readonly { readonly actorId: string; readonly abilityId: string; readonly maxUses: number | null; readonly remaining: number | null }[],
+): void {
+  for (const binding of bindings) {
     const actor = sessionCombatants.find((candidate) => candidate.id === binding.actorInstanceId);
-    if (actor?.status !== 'dead') continue;
-    if (deaths.some((death) => death.sheetId === binding.sheetId)) continue;
-    deaths.push({ memberId: binding.memberId, sheetId: binding.sheetId, encounterId });
+    const sheet = roster.get(binding.actorDefinitionId);
+    if (!actor || !sheet) continue;
+    if (actor.status === 'downed') throw new Error('Cannot carry an unclosed downed sheet');
+    const fought = sessionUses.filter((use) => use.actorId === actor.id).map(({ actorId: _id, ...use }) => use);
+    const uses = sheet.uses.map((use) => fought.find((entry) => entry.abilityId === use.abilityId) ?? use);
+    for (const use of fought) if (!uses.some((entry) => entry.abilityId === use.abilityId)) uses.push(use);
+    roster.set(binding.actorDefinitionId, { ...sheet, hp: actor.hp, status: actor.status, uses });
   }
 }
 
@@ -309,12 +416,12 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
   if (!firstStep?.binding?.key) throw new Error('The authored campaign has no combat encounter');
   const firstEncounterId = firstStep.binding.key;
 
-  let progression = initialProgression(options.party, options.heroes);
-  const initialResources = initializeRunResources(options.content, firstEncounterId, options.party);
-  if (!initialResources.ok) throw new Error(initialResources.error.message);
-  let resources: RunResources = initialResources.value;
+  const roster = buildRoster(options, firstEncounterId);
+  const emptyProgression: ProgressionState = { characters: [], awardedSteps: [] };
+  const startingHeroes = selectPartyHeroes(roster, emptyProgression, options);
+  if (!startingHeroes.length) throw new Error('No eligible starting party');
+  let progression = initialProgression(bindingsFor(startingHeroes), options.heroes);
   let inventory = inventoryCopy(options.startingInventory);
-  const deaths: CampaignDeath[] = [];
   const fights: FightBalanceReport[] = [];
   let completed = true;
   let stopReason: string | undefined;
@@ -324,9 +431,7 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
   for (const step of storyIndex) {
     if (step.kind !== 'step' || !includedInRoute(step.stageId, options.route)) continue;
     if (step.activityType === 'rest') {
-      const recovered = prepareRestRecovery(resources, deaths);
-      if (!recovered.ok) throw new Error(recovered.error.message);
-      resources = recovered.value;
+      restRoster(roster, progression, options);
       continue;
     }
     if (step.activityType !== 'combat' && step.activityType !== 'boss') continue;
@@ -334,20 +439,29 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
     if (!encounterId) throw new Error(`${step.id} has no encounter binding`);
     const setup = options.setups[encounterId];
     if (!setup) throw new Error(`${step.id} has no tactical setup for ${encounterId}`);
+    const meta = lookahead.get(step.id);
+    const selectedHeroes = selectPartyHeroes(roster, progression, options);
+    if (!selectedHeroes.length) {
+      completed = false;
+      stopReason = `${step.id}: no living heroes`;
+      break;
+    }
+    const party = bindingsFor(selectedHeroes);
+    progression = normalizeProgression(progression, party, options.heroes);
     const content = progressionContent(options.content, progression);
     const authored = setup;
     const baseThreshold = options.betweenFightHealThreshold ?? 0.6;
-    const meta = lookahead.get(step.id);
     const threshold = meta?.isBoss ? Math.max(baseThreshold, 0.75) : baseThreshold;
     if (threshold > 0) {
-      resources = healBetweenFights(resources, inventory, authored.potions ?? [], threshold);
+      healPartyBetweenFights(roster, selectedHeroes, inventory, authored.potions ?? [], threshold);
     }
+    const resources = partyResources(roster, party);
     const battleSetup: TacticalBattleSetup = {
       ...authored,
       inventory: inventory.filter((entry) => authored.potions?.some((potion) => potion.id === entry.potionId)),
     };
     const prepared = prepareTacticalCampaignBattle(
-      content, encounterId, seedForFight(options.seed, fightIndex), options.party, resources, deaths, battleSetup,
+      content, encounterId, seedForFight(options.seed, fightIndex), party, resources, [], battleSetup,
     );
     if (!prepared.ok) throw new Error(`${step.id}: ${prepared.error.message}`);
     const preparedSession = prepared.value.session;
@@ -390,8 +504,7 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
       break;
     }
 
-    noteDeaths(session.snapshot.combat.encounter.combatants, options.party, `${step.id}.encounter`, deaths);
-    resources = carryResources(resources, options.party, session.snapshot.combat.encounter.combatants, session.snapshot.uses);
+    carryBattleToRoster(roster, party, session.snapshot.combat.encounter.combatants, session.snapshot.uses);
     inventory = inventoryCopy(session.inventory);
 
     if (outcome === 'defeat') {
@@ -401,7 +514,7 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
     }
     const xp = encounterXp(encounterId);
     if (xp > 0) {
-      const reward = awardEncounter(progression, { stepId: step.id, party: options.party, xp, heroes: options.heroes });
+      const reward = awardEncounter(progression, { stepId: step.id, party, xp, heroes: options.heroes });
       progression = reward.state;
     }
     const rewardItems = options.storyInventory?.[step.id];
@@ -413,7 +526,8 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
     completed,
     fights,
     finalLevel: currentLevel(progression),
-    deaths: deaths.map((death) => death.sheetId),
+    deaths: [...roster.values()].filter((hero) => hero.status === 'dead')
+      .map((hero) => hero.actorDefinitionId),
     ...(stopReason === undefined ? {} : { stopReason }),
   };
 }
