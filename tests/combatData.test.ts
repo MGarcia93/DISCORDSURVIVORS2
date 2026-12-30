@@ -151,13 +151,15 @@ test('Warrior abilities choose ranged for spores and understood, cast for suppor
   }
 });
 
-test('Johnny and Papafrita kits stay on melee clips', () => {
-  for (const heroId of ['johnny', 'papafrita']) {
-    const hero = heroes.find((entry) => entry.id === heroId)!;
-    const ids = [...new Set(Object.values(hero.abilitiesByLevel).flat())];
-    for (const id of ids) {
-      expect(abilities.find((entry) => entry.id === id)?.strikeAnimation, id).toBeUndefined();
-    }
+test('Johnny stays on melee clips and Papafrita casts its podcast', () => {
+  const johnny = heroes.find((entry) => entry.id === 'johnny')!;
+  for (const id of [...new Set(Object.values(johnny.abilitiesByLevel).flat())]) {
+    expect(abilities.find((entry) => entry.id === id)?.strikeAnimation, id).toBeUndefined();
+  }
+  const papafrita = heroes.find((entry) => entry.id === 'papafrita')!;
+  for (const id of [...new Set(Object.values(papafrita.abilitiesByLevel).flat())]) {
+    const expected = id === 'papafrita-podcast' ? 'cast' : undefined;
+    expect(abilities.find((entry) => entry.id === id)?.strikeAnimation, id).toBe(expected);
   }
 });
 

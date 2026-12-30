@@ -34,18 +34,20 @@ describe('strike animation', () => {
     expect(strikeClip(maxi!, true, 'cast')).toBe(maxi!.animations.cast);
     expect(strikeClip(maxi!, false, 'cast')).toBe(maxi!.animations.cast);
     expect(strikeClip(maxi!, false)).toBe(maxi!.animations.attack);
-    const negro = characterSheet('negro').map;
-    expect(strikeClip(negro, true, 'cast')).toBe(negro.animations.ranged);
-    expect(strikeClip(negro, false, 'cast')).toBe(negro.animations.attack);
+    const archer = resolveSprite('enemies/goblin-archer')?.map;
+    expect(archer?.animations.ranged).toBeDefined();
+    expect(archer?.animations.cast).toBeUndefined();
+    expect(strikeClip(archer!, true, 'cast')).toBe(archer!.animations.ranged);
+    expect(strikeClip(archer!, false, 'cast')).toBe(archer!.animations.attack);
   });
 
   it('spreads the clip over the whole strike window, even a three-frame one', () => {
     const front = characterSheet('negro').map.animations.ranged!;
     expect(strikeFrameIndex(front, 0)).toBe(0);
     expect(strikeFrameIndex(front, STRIKE_MS - 1)).toBe(front.frames - 1);
-    const back = characterSheet('negro').back!.map.animations.ranged!;
-    expect(back.frames).toBe(3);
-    expect(strikeFrameIndex(back, 300)).toBe(1);
-    expect(strikeFrameIndex(back, STRIKE_MS - 1)).toBe(2);
+    const short = { row: 0, frames: 3, indices: [0, 1, 2] };
+    expect(strikeFrameIndex(short, 0)).toBe(0);
+    expect(strikeFrameIndex(short, 300)).toBe(1);
+    expect(strikeFrameIndex(short, STRIKE_MS - 1)).toBe(2);
   });
 });

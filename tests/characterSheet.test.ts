@@ -10,9 +10,12 @@ describe('sprite-map sheets', () => {
     expect(map.frameWidth).toBe(256);
     expect(map.frameHeight).toBe(224);
     expect(map.columns).toBe(8);
-    expect(map.rows).toBe(7);
+    expect(map.rows).toBe(8);
     expect(map.animations.ranged).toEqual({
       row: 6, frames: 8, indices: [48, 49, 50, 51, 52, 53, 54, 55],
+    });
+    expect(map.animations.cast).toEqual({
+      row: 7, frames: 8, indices: [56, 57, 58, 59, 60, 61, 62, 63],
     });
     expect(map.anchorPixels).toEqual({ x: 125, y: 203 });
     expect(map.animations.idle?.indices).toEqual([0, 1, 2, 3, 4, 5]);
@@ -24,6 +27,9 @@ describe('sprite-map sheets', () => {
     expect(frameRect(map, 45)).toEqual({ x: 1280, y: 1120, w: 256, h: 224 });
     expect(characterSheet('negro').back?.map.animations.walk?.indices).toHaveLength(8);
     expect(characterSheet('negro').back?.map.animations.idle?.indices).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(characterSheet('negro').back?.map.rows).toBe(8);
+    expect(characterSheet('negro').back?.map.animations.ranged?.indices).toEqual([48, 49, 50, 51, 52, 53, 54, 55]);
+    expect(characterSheet('negro').back?.map.animations.cast?.indices).toEqual([56, 57, 58, 59, 60, 61, 62, 63]);
     expect(characterSheet('negro').back?.map.anchorPixels).toEqual({ x: 127, y: 202 });
   });
 

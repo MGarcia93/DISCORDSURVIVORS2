@@ -11,9 +11,10 @@ En el juego, las acciones se separan en tres canales según la habilidad:
   (telaraña, escupitajo, salpicadura).
 - **Casteo** (`cast`): magia, rayos, aliento, canalización y curaciones/apoyo a distancia.
 
-Hoy solo la hoja **frontal de Negro** tiene `ranged` aprobada; la espalda quedó con un borrador de
-3 cuadros. Ninguna hoja tiene `cast` todavía. Cuando una hoja no tiene la fila que corresponde, el
-juego sigue usando `attack` como respaldo (no se rompe; se puede entregar de a poco).
+**Estado (2026-12-29):** las siete hojas de héroe (frente y espalda) ya traen `ranged` (fila 6) y
+`cast` (fila 7); Negro espalda completó el clip de 8 cuadros y Papafrita sumó ambas filas. Cuando una
+hoja no tiene la fila que corresponde, el juego sigue usando `attack` como respaldo (no se rompe; se
+puede entregar de a poco). Las tablas de abajo quedan como registro de lo pedido originalmente.
 
 ## Especificación técnica común
 
