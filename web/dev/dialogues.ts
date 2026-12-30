@@ -5,6 +5,7 @@ import { createNarrativeSession } from '../../src/narrative/narrativeSession.js'
 import type { NarrativeSession } from '../../src/narrative/narrativeSession.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
 import type { DialogueScreen } from '../narrative/dialogueScreen.js';
+import { cinematicStages } from '../cinematic/prologueStage.js';
 import { EmptyAuthoredScene } from '../../src/integration/storyCampaign.js';
 import { element, mountNav } from './shared.js';
 import { emptyStoryContext, groupStoryScenes, loadStoryChoiceOutcome, loadStoryScene, playableStoryScenes, storySceneLabel } from './storyScenes.js';
@@ -46,17 +47,32 @@ function writeSelection(id: string): void {
   select.value = id;
   const next = new URLSearchParams(location.search);
   next.set('scene', id);
+  next.delete('line');
   history.replaceState(null, '', `${location.pathname}?${next.toString()}`);
 }
 
-function openScene(scene: NarrativeScene, documentScene: string, label: string): void {
+/** Optional dev jump: fast-forward a long scene to the requested authored line (or cue). */
+function advanceToLine(session: NarrativeSession, lineId: string | null): void {
+  if (!lineId) return;
+  for (let step = 0; step < 500; step++) {
+    const view = session.view();
+    if (view.phase !== 'active' || view.choice || view.line?.id === lineId) return;
+    const result = session.advance();
+    if (!result.ok) return;
+  }
+}
+
+function openScene(scene: NarrativeScene, documentScene: string, label: string, startLine?: string | null): void {
   disposeCurrent();
   const opened = createNarrativeSession(scene, emptyStoryContext);
   if (!opened.ok) { status.textContent = opened.message; return; }
   const session = opened.value;
+  advanceToLine(session, startLine ?? null);
   activeDocumentScene = documentScene;
+  const stagePlan = cinematicStages[scene.id];
   const screen = openDialogueScreen(host, session.view(), {
     theme: 'stone',
+    ...(stagePlan ? { stagePlan } : {}),
     advance() {
       if (!current || current.session !== session) return { ok: false, message: 'Scene replaced' };
       const result = session.advance();
@@ -86,13 +102,13 @@ function openScene(scene: NarrativeScene, documentScene: string, label: string):
   status.textContent = `${scene.title} · ${scene.steps.length} beats · ${label}`;
 }
 
-async function play(id: string): Promise<void> {
+async function play(id: string, startLine?: string | null): Promise<void> {
   disposeCurrent();
   status.textContent = `Loading ${id}…`;
   try {
     const scene = await loadStoryScene(id);
     if (disposed) return;
-    openScene(scene, id, id);
+    openScene(scene, id, id, startLine);
   } catch (error) {
     if (error instanceof EmptyAuthoredScene) {
       status.textContent = `${id} declares no presentation lines.`;
@@ -135,7 +151,8 @@ async function start(): Promise<void> {
   });
   restart.addEventListener('click', () => { if (select.value) void play(select.value); });
   status.textContent = `${entries.length} authored scenes with presentation.`;
-  await play(selected.id);
+  const requestedLine = requested === selected.id ? new URLSearchParams(location.search).get('line') : null;
+  await play(selected.id, requestedLine);
 }
 
 void start();
