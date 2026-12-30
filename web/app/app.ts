@@ -23,6 +23,8 @@ import { projectCampaignMap } from '../campaign/mapModel.js';
 import { openCampaignMap } from '../campaign/mapScreen.js';
 import { openDialogueScreen } from '../narrative/dialogueScreen.js';
 import { openCinematicScreen } from '../cinematic/screen.js';
+import { finaleCast, finaleScene, finaleStepId } from '../cinematic/finaleScene.js';
+import { claimFirstFinale, nextGameDestination, openFinaleTransfer } from '../cinematic/finaleHandoff.js';
 import { prologueSceneOne } from '../cinematic/prologueScene.js';
 import { openWorldTransfer } from '../cinematic/worldTransfer.js';
 import { prologueDndSceneA, prologueDndSceneB } from '../cinematic/prologueDndScenes.js';
@@ -1219,6 +1221,41 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       },
     });
   }
+  function playFinale(active: ActiveRun, gen: number): void {
+    const token = ++storySceneToken;
+    const isCurrent = () => !disposed && run === active && gen === generation && token === storySceneToken;
+    let firstClear = true;
+    let markerSaved = false;
+    try {
+      if (!saveError) {
+        firstClear = claimFirstFinale(window.localStorage);
+        markerSaved = firstClear;
+      }
+    } catch { /* Play the first-clear ending without leaving an unsaved run. */ }
+
+    const destination = markerSaved && !saveError ? nextGameDestination(import.meta.env.VITE_NEXT_GAME_URL) : null;
+    shell.setTitle(`${active.fixture.label} · Final`);
+    shell.setMenuVisible(false);
+    audio.setMusic(gameAudioIds.prologueMusic);
+    const finish = () => {
+      if (!isCurrent()) return;
+      if (!firstClear) { showMap(); return; }
+      audio.setMusic(undefined);
+      shell.show(openFinaleTransfer(shell.content, destination, () => { if (isCurrent()) showMap(); }));
+    };
+    try {
+      shell.show(openCinematicScreen(shell.content, finaleScene(firstClear), {
+        cast: finaleCast, presentation: 'finale', onFinish: (status) => {
+          if (status === 'failed') showMap();
+          else finish();
+        },
+      }));
+    } catch (error) {
+      showMap();
+      shell.setMessage(`Unable to play the finale. ${messageOf(error)}`);
+    }
+  }
+
   function openRest(active: ActiveRun, gen: number): void {
     const view = active.campaign.view();
     const activity = view.activeActivity;
@@ -1237,6 +1274,11 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
         if (disposed || gen !== generation || run !== active) return { ok: false, message: 'Run replaced' };
         if (!result.ok) return { ok: false, message: result.message };
         autosave(active);
+        if (active.fixture.id === storyCampaignDescriptor.id && view.currentStepId === finaleStepId
+          && active.campaign.view().phase === 'completed') {
+          playFinale(active, gen);
+          return { ok: true };
+        }
         const afterScene = resolvedAfterScene(active);
         if (afterScene && active.fixture.loadScene) void playStoryScene(active, gen, afterScene, showMap);
         else showMap();

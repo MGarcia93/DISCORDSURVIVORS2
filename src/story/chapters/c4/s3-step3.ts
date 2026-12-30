@@ -3891,6 +3891,17 @@ const document = {
         "id": "c4.s3.step3.stage-rest",
         "type": "activity",
         "activityType": "rest",
+        "outcomes": [
+          {
+            "id": "c4.s3.step3.rested",
+            "blocks": [],
+            "sequence": [
+              "c4.s3.step3.world-cinematic",
+              "c4.s3.step3.discord-cinematic",
+              "c4.s3.step3.final-portraits"
+            ]
+          }
+        ],
         "binding": {
           "status": "pending",
           "issueId": "c4.s3.step3.stage3-rest"
@@ -4211,9 +4222,6 @@ const document = {
       "c4.s3.step3.confirm-rest",
       "c4.s3.step3.stage-summary",
       "c4.s3.step3.complete-stage",
-      "c4.s3.step3.world-cinematic",
-      "c4.s3.step3.discord-cinematic",
-      "c4.s3.step3.final-portraits",
       "c4.s3.step3.complete-campaign"
     ]
   } satisfies StoryDocument;

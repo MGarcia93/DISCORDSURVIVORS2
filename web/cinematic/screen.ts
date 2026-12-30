@@ -13,6 +13,7 @@ export interface CinematicScreenOptions {
   readonly onFinish?: (status: 'completed' | 'skipped' | 'failed') => void;
   /** Authored cast for this scene; defaults to the prologue cast. */
   readonly cast?: CinematicCast;
+  readonly presentation?: 'finale';
 }
 
 export interface CinematicScreen {
@@ -68,7 +69,7 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
   const cast = options.cast ?? prologueCinematicCast;
   const section = el('section', 'cinematic-screen');
   section.dataset.testid = 'cinematic-screen';
-  section.setAttribute('aria-label', 'Prologue cinematic');
+  section.setAttribute('aria-label', options.presentation === 'finale' ? 'Cinemática final' : 'Prologue cinematic');
   const canvas = el('canvas', 'cinematic-canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.width = VIEW.width;
@@ -92,6 +93,7 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
     error: string | null;
     time: number;
     fade: number;
+    flash?: unknown;
     camera: { x: number; y: number; zoom: number };
     stageSize: { width: number; height: number };
     actors: Record<string, { character: string; x: number; y: number; facing: number;
@@ -205,7 +207,7 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
       const portraits = el('div', 'cinematic-portraits');
       portraits.dataset.testid = 'cinematic-portraits';
       portraits.style.setProperty('--portrait-count', String(Math.max(1, portraitSlots.length)));
-      for (const slot of portraitSlots) {
+      for (const slot of options.presentation === 'finale' ? [] : portraitSlots) {
         const entry = cast.entries.find((item) => item.id === slot.id);
         if (!entry) continue;
         const figure = el('figure', 'cinematic-portrait');
@@ -224,7 +226,8 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
       text.dataset.testid = 'cinematic-line';
       actions.append(nextButton, skip);
       box.append(speaker, text, actions);
-      panel.append(portraits, box);
+      if (options.presentation === 'finale') panel.append(box);
+      else panel.append(portraits, box);
       return;
     }
     panel.append(skip);
@@ -299,6 +302,10 @@ export function openCinematicScreen(root: HTMLElement, scene: unknown,
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, VIEW.width, VIEW.height);
       ctx.restore();
+    }
+    if (options.presentation === 'finale' && player.flash && !endBlack) {
+      ctx.fillStyle = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '#ffffff22' : '#ffffff';
+      ctx.fillRect(0, 0, VIEW.width, VIEW.height);
     }
   }
 

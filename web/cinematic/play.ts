@@ -9,6 +9,7 @@ import { prologueSceneOne } from './prologueScene.js';
 import { cinematicStages } from './prologueStage.js';
 import { openCinematicScreen } from './screen.js';
 import { openWorldTransfer } from './worldTransfer.js';
+import { finaleCast, finaleScene, firstFinaleId, replayFinaleId } from './finaleScene.js';
 
 /**
  * Single entry point for authored scenes: `cinematic.play(id, root)`.
@@ -26,7 +27,7 @@ export interface PlaybackOptions {
 
 export type AuthoredScene =
   | { readonly id: string; readonly label: string; readonly kind: 'cinematic';
-      readonly scene: unknown; readonly cast: CinematicCast }
+      readonly scene: unknown; readonly cast: CinematicCast; readonly presentation?: 'finale' }
   | { readonly id: string; readonly label: string; readonly kind: 'transfer' }
   | { readonly id: string; readonly label: string; readonly kind: 'narrative';
       readonly scene: NarrativeScene; readonly stage: string };
@@ -43,6 +44,10 @@ export const authoredScenes: readonly AuthoredScene[] = Object.freeze([
     scene: prologueDndSceneA, stage: 'prologue.dnd.a' },
   { id: 'prologue.dnd.b', label: 'Prólogo 3 — Creación y agente', kind: 'narrative',
     scene: prologueDndSceneB, stage: 'prologue.dnd.b' },
+  { id: firstFinaleId, label: 'Final — Primera victoria', kind: 'cinematic',
+    scene: finaleScene(true), cast: finaleCast, presentation: 'finale' },
+  { id: replayFinaleId, label: 'Final — Regreso al Discord', kind: 'cinematic',
+    scene: finaleScene(false), cast: finaleCast, presentation: 'finale' },
 ]);
 
 export function resolveScene(id: string | null | undefined): AuthoredScene {
@@ -55,7 +60,8 @@ export function playScene(id: string | null | undefined, root: HTMLElement,
   const finish = options.onFinish ?? (() => {});
 
   if (entry.kind === 'cinematic') {
-    const screen = openCinematicScreen(root, entry.scene, { cast: entry.cast, onFinish: finish });
+    const screen = openCinematicScreen(root, entry.scene, { cast: entry.cast, onFinish: finish,
+      ...(entry.presentation ? { presentation: entry.presentation } : {}) });
     return { dispose: () => screen.dispose() };
   }
 
