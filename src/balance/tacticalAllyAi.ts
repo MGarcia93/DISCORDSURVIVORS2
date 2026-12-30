@@ -122,6 +122,7 @@ interface Context {
   readonly riskCache: Map<string, number>;
   readonly hitRatesCache: Map<string, HitRates>;
   readonly enemyStrikes: readonly EnemyStrike[];
+  readonly chestLooters: ReadonlyMap<string, string>;
   readonly enemyDistance: ReadonlyMap<string, number>;
   readonly partyFront: number;
   readonly referenceDefense: number;
@@ -279,6 +280,24 @@ function buildContext(session: TacticalSession, weights: AllyAiWeights): Context
   const cellById = new Map(board.units.map((unit) => [unit.id, unit.cell]));
   const enemyCells = enemies.map((enemy) => cellById.get(enemy.id)).filter((cell): cell is Cell => cell !== undefined);
   const enemyDistance = walkDistances(tiles, actorMaxStep, enemyCells);
+  const chestLooters = new Map<string, string>();
+  for (const point of session.searches) {
+    if (point.found || (point.attempted && !point.retryOnFailure)) continue;
+    let looterId: string | undefined;
+    let bestDistance = Number.POSITIVE_INFINITY;
+    for (const ally of allies) {
+      const hasCheck = session.checks.some((entry) => entry.unitId === ally.id && entry.statistic === point.statistic);
+      if (!hasCheck) continue;
+      const cell = cellById.get(ally.id);
+      if (!cell) continue;
+      const distance = Math.max(0, chebyshev(cell, point.cell) - point.range);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        looterId = ally.id;
+      }
+    }
+    if (looterId) chestLooters.set(point.id, looterId);
+  }
   const otherAllies = allies.filter((ally) => ally.id !== actor.id);
   const fallbackEnemyDistance = (cell: Cell): number => enemyCells.length
     ? Math.min(...enemyCells.map((enemyCell) => chebyshev(cell, enemyCell))) : 0;
@@ -301,6 +320,8 @@ function buildContext(session: TacticalSession, weights: AllyAiWeights): Context
       if (!ability) continue;
       const effect = ability.effects.length === 1 ? ability.effects[0] : undefined;
       if (!effect || effect.type !== 'damage') continue;
+      const ledger = session.snapshot.uses.find((entry) => entry.actorId === enemy.id && entry.abilityId === abilityId);
+      if (ability.uses !== undefined && ledger?.remaining === 0) continue;
       const profile = hitProfile(definition.attackBonus ?? 0, actorDefense, effect.amount);
       const expected = profile.expectedDamage;
       if (best && expected <= best.baseDamage * (best.normal + best.crit * 2)) continue;
@@ -334,6 +355,7 @@ function buildContext(session: TacticalSession, weights: AllyAiWeights): Context
     riskCache: new Map(),
     hitRatesCache: new Map(),
     enemyStrikes,
+    chestLooters,
     enemyDistance,
     partyFront,
     referenceDefense: averageDefense(allies),
@@ -628,6 +650,7 @@ function chestObjectives(ctx: Context): readonly ChestObjective[] {
   const objectives: ChestObjective[] = [];
   for (const point of ctx.session.searches) {
     if (point.found || (point.attempted && !point.retryOnFailure)) continue;
+    if (ctx.chestLooters.get(point.id) !== ctx.actorId) continue;
     const check = ctx.session.checks.find((entry) => entry.unitId === ctx.actorId && entry.statistic === point.statistic);
     if (!check) continue;
     const potion = ctx.session.potions.find((entry) => entry.id === point.potionId);
@@ -841,7 +864,8 @@ function enumerateActivePlans(ctx: Context, ordered: readonly Destination[]): Pl
       const fromTile = tileOf(ctx, destination.cell);
       if (!fromTile) continue;
       if (Math.abs(fromTile.elevation - pointTile.elevation) > point.maxElevationDelta) continue;
-      const score = planScore(ctx, destination, utility, 0);
+      const commit = ctx.actorCombatant.hp * 2 > ctx.actorCombatant.maxHp ? 30 : 0;
+      const score = planScore(ctx, destination, utility, 0) + commit;
       const plan: Plan = { destination: destination.cell, cost: destination.cost,
         action: { kind: 'inspect', locationId: point.id }, score, utility };
       if (better(plan, best)) best = plan;
@@ -864,8 +888,9 @@ function enumerateActivePlans(ctx: Context, ordered: readonly Destination[]): Pl
       bestDestination = destination;
     }
     if (bestDestination) {
+      const commit = ctx.actorCombatant.hp * 2 > ctx.actorCombatant.maxHp ? 30 : 0;
       const plan: Plan = { destination: bestDestination.cell, cost: bestDestination.cost,
-        action: { kind: 'move' }, score: planScore(ctx, bestDestination, utility, 0), utility };
+        action: { kind: 'move' }, score: planScore(ctx, bestDestination, utility, 0) + commit, utility };
       if (better(plan, best)) best = plan;
     }
   }

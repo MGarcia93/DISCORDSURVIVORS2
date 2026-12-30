@@ -117,6 +117,50 @@ function includedInRoute(stageId: string, route: string | undefined): boolean {
   return true;
 }
 
+interface FightLookahead {
+  readonly fightsUntilRest: number;
+  readonly isBoss: boolean;
+  readonly bossBeforeRest: boolean;
+}
+
+/** Stage-level foresight: the balance AI may "cheat" and know what stays before the next rest. */
+function fightLookahead(route: string | undefined): ReadonlyMap<string, FightLookahead> {
+  const steps = storyIndex.filter((step) => step.kind === 'step' && includedInRoute(step.stageId, route));
+  const result = new Map<string, FightLookahead>();
+  for (let index = 0; index < steps.length; index += 1) {
+    const step = steps[index]!;
+    if (step.activityType !== 'combat' && step.activityType !== 'boss') continue;
+    let fightsUntilRest = 0;
+    let bossBeforeRest = false;
+    for (let next = index; next < steps.length; next += 1) {
+      const candidate = steps[next]!;
+      if (candidate.activityType === 'rest') break;
+      if (candidate.activityType !== 'combat' && candidate.activityType !== 'boss') continue;
+      fightsUntilRest += 1;
+      if (next > index && candidate.activityType === 'boss') bossBeforeRest = true;
+    }
+    result.set(step.id, { fightsUntilRest, isBoss: step.activityType === 'boss', bossBeforeRest });
+  }
+  return result;
+}
+
+/** Spend freer on bosses and the last fight before rest; conserve when a boss is still ahead. */
+function foresightAllyOptions(base: AllyAiOptions | undefined, lookahead: FightLookahead | undefined): AllyAiOptions {
+  if (!base && !lookahead) return {};
+  let overrides: Partial<AllyAiOptions['weights']> = {};
+  if (lookahead) {
+    if (lookahead.isBoss || lookahead.fightsUntilRest <= 1) {
+      overrides = { useReserve: 0.4, healReserve: 0.2, itemReserve: 0.8 };
+    } else if (lookahead.bossBeforeRest) {
+      overrides = { useReserve: 5.5, healReserve: 1.6, itemReserve: 2.6 };
+    } else if (lookahead.fightsUntilRest >= 3) {
+      overrides = { useReserve: 3.8, healReserve: 1.1, itemReserve: 2.0 };
+    }
+  }
+  const weights = { ...overrides, ...(base?.weights ?? {}) };
+  return Object.keys(weights).length ? { ...base, weights } : { ...base };
+}
+
 function seedForFight(base: number, index: number): number {
   const max = 0xfffffffe;
   return 1 + ((base - 1 + index * 2654435761) % max);
@@ -224,8 +268,9 @@ function noteDeaths(
 function playFight(
   view: TacticalBattleView,
   initialFacts: readonly BattleFact[],
-  options: CampaignBalanceOptions,
+  options: CampaignBalanceOptions | IsolatedBalanceOptions,
   enemyProfile: TacticalAiProfile,
+  allyAi: AllyAiOptions = options.allyAi ?? {},
 ): { readonly view: TacticalBattleView; readonly turns: number; readonly commands: number; readonly potionsUsed: number; readonly chestsAttempted: number; readonly chestsFound: number } {
   let current = view;
   let turns = countFacts(initialFacts, 'turn.started');
@@ -236,7 +281,7 @@ function playFight(
     if (commands >= limit) {
       throw new Error(`Tactical AI exceeded ${limit} commands in ${current.session.snapshot.combat.encounter.encounterId}`);
     }
-    const command = chooseAllyCommand(current.session, options.allyAi ?? {});
+    const command = chooseAllyCommand(current.session, allyAi);
     if (!command) throw new Error('Ally AI found no command for an active player turn');
     if (command.type === 'item') potionsUsed += 1;
     const result = performTacticalCommand(current, command, enemyProfile);
@@ -274,6 +319,7 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
   let completed = true;
   let stopReason: string | undefined;
   let fightIndex = 0;
+  const lookahead = fightLookahead(options.route);
 
   for (const step of storyIndex) {
     if (step.kind !== 'step' || !includedInRoute(step.stageId, options.route)) continue;
@@ -290,7 +336,9 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
     if (!setup) throw new Error(`${step.id} has no tactical setup for ${encounterId}`);
     const content = progressionContent(options.content, progression);
     const authored = setup;
-    const threshold = options.betweenFightHealThreshold ?? 0.6;
+    const baseThreshold = options.betweenFightHealThreshold ?? 0.6;
+    const meta = lookahead.get(step.id);
+    const threshold = meta?.isBoss ? Math.max(baseThreshold, 0.75) : baseThreshold;
     if (threshold > 0) {
       resources = healBetweenFights(resources, inventory, authored.potions ?? [], threshold);
     }
@@ -307,7 +355,8 @@ export function simulateCampaignBalance(options: CampaignBalanceOptions): Campai
     const allyHpStart = preparedSession.snapshot.combat.encounter.combatants
       .filter((actor) => actor.side === 'ally').reduce((sum, actor) => sum + actor.hp, 0);
     const opened = openTacticalBattle(preparedSession, encounterProfile);
-    const played = playFight(opened.view, opened.facts, options, encounterProfile);
+    const played = playFight(opened.view, opened.facts, options, encounterProfile,
+      foresightAllyOptions(options.allyAi, meta));
     const session = played.view.session;
     const outcome: FightBalanceReport['outcome'] = played.view.phase === 'finished' && played.view.outcome !== 'ongoing'
       ? played.view.outcome : 'blocked';
