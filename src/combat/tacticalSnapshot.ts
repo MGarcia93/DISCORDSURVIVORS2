@@ -117,6 +117,11 @@ function decode(value: unknown): TacticalCombatSnapshot {
     board, movement, sightBlockers: Object.freeze(sightBlockers) };
 }
 
+/** Validate a typed snapshot object directly; serialization boundaries still use export/import. */
+export function validateTacticalCombatSnapshot(snapshot: unknown): SnapshotResult<TacticalCombatSnapshot> {
+  return attempt(() => decode(snapshot));
+}
+
 /** Pure serialization only: never overwrite an original save or advance gameplay. */
 export function exportTacticalCombatSnapshot(snapshot: TacticalCombatSnapshot): SnapshotResult<string> {
   return attempt(() => JSON.stringify(decode(snapshot)));

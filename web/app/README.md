@@ -22,7 +22,7 @@ Campaign flows drive the board through `tests/browser/tacticalPlay.ts`.
 Presentation images load through `web/assets/imageCache.ts`, which keeps one decoded
 `HTMLImageElement` per URL. `web/assets/manifest.ts` lists the images each screen
 needs: a small core set at boot (menu art, portraits, cinematic sheets), the map
-background before the map opens, party and prologue sheets before their screens,
+background before the map opens, party/prologue/finale sheets before their screens,
 and one battle's painted map, atlas, combatant sheets and equipped ability sheets.
 Unrelated catalog sprite libraries are never requested when a battle opens.
 

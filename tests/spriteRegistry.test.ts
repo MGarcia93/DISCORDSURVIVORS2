@@ -10,8 +10,8 @@ test('discovers every datasheet folder and resolves by id', () => {
   expect(resolveSprite('missing/sheet')).toBeNull();
 });
 
-test('johnny, maxi, papasito, warrior and solago ship the added ranged and cast rows on both views', () => {
-  for (const id of ['johnny', 'maxi', 'papasito', 'warrior', 'solago']) {
+test('every hero ships the added ranged and cast rows on both views', () => {
+  for (const id of ['negro', 'johnny', 'maxi', 'papasito', 'warrior', 'solago', 'papafrita']) {
     const sheet = resolveSprite(id);
     expect(sheet, id).not.toBeNull();
     expect(sheet?.map.rows, `${id} front rows`).toBe(8);

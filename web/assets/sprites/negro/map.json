@@ -2,7 +2,7 @@
   "frameWidth": 256,
   "frameHeight": 224,
   "columns": 8,
-  "rows": 7,
+  "rows": 8,
   "anchorPixels": {
     "x": 125,
     "y": 203
@@ -70,11 +70,6 @@
         35
       ]
     },
-    "ranged": {
-      "row": 6,
-      "frames": 8,
-      "indices": [48, 49, 50, 51, 52, 53, 54, 55]
-    },
     "death": {
       "row": 5,
       "frames": 6,
@@ -85,6 +80,34 @@
         43,
         44,
         45
+      ]
+    },
+    "ranged": {
+      "row": 6,
+      "frames": 8,
+      "indices": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    "cast": {
+      "row": 7,
+      "frames": 8,
+      "indices": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
       ]
     }
   }

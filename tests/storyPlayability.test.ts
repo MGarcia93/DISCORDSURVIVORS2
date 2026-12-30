@@ -6,6 +6,15 @@ import { storyCampaignFixture } from '../web/app/fixtures.js';
 const allSteps = storyCampaignGraph.definition.chapters.flatMap((chapter) =>
   chapter.stages.flatMap((stage) => stage.steps));
 
+test('the final rest introduction keeps the two endings for after the rest', async () => {
+  const scene = await storyCampaignFixture.loadScene!('c4.s3.step3.before');
+  const ids = scene.steps.map((step) => step.id);
+  expect(ids).toContain('c4.s3.step3.b0031');
+  expect(ids).not.toContain('c4.s3.step3.b0210');
+  expect(ids).not.toContain('c4.s3.step3.b0242');
+  expect(ids).not.toContain('c4.s3.step3.b0355');
+});
+
 async function sceneProblem(stepId: string, sceneId: string): Promise<string | null> {
   try {
     await storyCampaignFixture.loadScene!(sceneId);

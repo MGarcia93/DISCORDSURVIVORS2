@@ -1542,7 +1542,8 @@
         "cast": "sfx-spell",
         "hit": "sfx-hit",
         "miss": "sfx-miss"
-      }
+      },
+      "strikeAnimation": "cast"
     },
     {
       "id": "papafrita-no-farm",

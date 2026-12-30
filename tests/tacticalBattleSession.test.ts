@@ -56,6 +56,28 @@ describe('tactical battle adapter', () => {
     expect(result.view.snapshot.uses).toEqual(result.view.session.snapshot.uses);
   });
 
+  it('rescues a downed ally during the battle and restores it at 25% HP', () => {
+    const raw = JSON.parse(JSON.stringify(value(createDemoSession())));
+    const ranger = raw.snapshot.combat.encounter.combatants.find((actor: { id: string }) => actor.id === 'ranger');
+    ranger.hp = 0;
+    ranger.status = 'downed';
+    raw.snapshot.combat.timeline.actors = raw.snapshot.combat.timeline.actors
+      .filter((actor: { id: string }) => actor.id !== 'ranger');
+    const traced = openTacticalBattle(value(createTacticalSession(raw)), DEMO_AI_PROFILE);
+    expect(traced.view.session.snapshot.combat.turn?.actorId).toBe('hero');
+    const result = value(performTacticalCommand(traced.view, { type: 'rescue', targetId: 'ranger' }, DEMO_AI_PROFILE));
+    const revived = result.view.session.snapshot.combat.encounter.combatants.find((actor) => actor.id === 'ranger')!;
+    expect(revived.status).toBe('alive');
+    expect(revived.hp).toBe(5);
+    expect(result.view.session.snapshot.combat.rescuedBy).toContain('hero');
+    expect(result.view.session.snapshot.combat.turn?.acted).toBe(true);
+    expect(result.facts).toContainEqual({ type: 'action.resolved', actorId: 'hero',
+      action: { kind: 'rescue', targetId: 'ranger' } });
+    expect(result.facts).toContainEqual(expect.objectContaining({ type: 'healing.applied', actorId: 'ranger',
+      amount: 5, sourceActorId: 'hero' }));
+    expect(result.view.events.join(' ')).toContain('hero rescues ranger');
+  });
+
   it('uses a shared potion and emits healing only when it restores HP', () => {
     const current = opened();
     const result = value(performTacticalCommand(current, { type: 'item', potionId: 'potion', targetId: 'ranger' }, DEMO_AI_PROFILE));

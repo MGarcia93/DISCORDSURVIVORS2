@@ -49,3 +49,7 @@ for the map, bodies and props; actor art comes from the existing sprite registri
 The prologue registers arrival/transformation, Maxi's route to creation, separate
 Solago/Warrior summoning, Solago's accidental effect, and the agent interface.
 Visual approval remains separate from functional verification.
+# Campaign finale
+
+- Preview the first clear at `/cinematic.html?scene=ending.first-clear` and the return at `/cinematic.html?scene=ending.return`. Previews neither change save data nor navigate.
+- Set `VITE_NEXT_GAME_URL` to the next game's absolute HTTP(S) URL. After the first clear in a browser, the campaign saves and the loader forwards to that URL with `from=discord-survivors-2`. With no destination, the loader offers a way back to the completed campaign instead.

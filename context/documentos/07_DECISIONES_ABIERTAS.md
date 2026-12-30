@@ -35,4 +35,4 @@ Definidos en `context/discord_survivors_2_habilidades.md`: Maxi Blanco (7R41D0R)
 - **Economía de gasto (tienda/soborno/reputación):** fuera de alcance por decisión del usuario: solo se gana oro de la historia, no se compra nada. El oro ganado ya se persiste y se muestra en el panel de grupo.
 - **Estrés:** no está definido ni forma parte del alcance actual.
 - **Arte:** animaciones de ataque a distancia/casteo de héroes (encargo en curso; ver `context/referencias/spitre/BRIEF_ANIMACIONES_RANGED_Y_CAST.md`).
-- **Balance (T16):** primer pase automático; falta playtest humano.
+- **Balance (T16):** primer pase automático y simulación táctica reproducible (`tests/balanceSimulation.test.ts`, hallazgos en `odd/tasks/balance-simulation.md`); falta decisión de ajustes sobre los outliers detectados y playtest humano.

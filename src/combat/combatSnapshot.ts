@@ -99,12 +99,37 @@ function activeCondition(value: unknown, path: string, actors: readonly Combatan
   return fail(`${path}.type`, 'Unknown condition');
 }
 
+const CONTENT_CACHE_LIMIT = 8;
+const contentCache = new Map<string, Content>();
+const validatedContents = new WeakSet<object>();
+
+/** Content is deeply frozen; reusing a validated copy avoids re-parsing the same roster every step. */
+function loadValidatedContent(source: string): ReturnType<typeof loadContent> {
+  const cached = contentCache.get(source);
+  if (cached) return { ok: true, value: cached };
+  const loaded = loadContent(source);
+  if (loaded.ok) {
+    validatedContents.add(loaded.value);
+    if (contentCache.size >= CONTENT_CACHE_LIMIT) {
+      const oldest = contentCache.keys().next().value;
+      if (oldest !== undefined) contentCache.delete(oldest);
+    }
+    contentCache.set(source, loaded.value);
+  }
+  return loaded;
+}
+
 function decode(value: unknown): CombatSnapshot {
   const root = record(value, '$', ['schemaVersion', 'content', 'combat', 'uses']);
   if (root.schemaVersion !== 1) throw new SnapshotFailure('schemaVersion', 'Only combat snapshot version 1 is supported', 'unsupported-snapshot-version');
-  const loaded = loadContent(JSON.stringify(root.content));
-  if (!loaded.ok) return fail(`content.${loaded.error.path}`, loaded.error.message);
-  const content = loaded.value;
+  let content: Content;
+  if (isRecord(root.content) && validatedContents.has(root.content)) {
+    content = root.content as unknown as Content;
+  } else {
+    const loaded = loadValidatedContent(JSON.stringify(root.content));
+    if (!loaded.ok) return fail(`content.${loaded.error.path}`, loaded.error.message);
+    content = loaded.value;
+  }
   const row = record(root.combat, 'combat', ['encounter', 'random', 'timeline', 'conditions', 'turn', 'rescuedBy']);
   const rawEncounter = record(row.encounter, 'combat.encounter', ['encounterId', 'combatants']);
   const encounterId = text(rawEncounter.encounterId, 'combat.encounter.encounterId');
