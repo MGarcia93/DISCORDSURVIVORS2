@@ -251,7 +251,6 @@
 
 /* Shade the portrait row while keeping the skyline legible. */
 .dialogue-scene[data-location] {
-  container: location / inline-size;
   --shade: linear-gradient(transparent, #10091926 25%, #100919bf 75%, #100919e6);
 
   & .dialogue-landscape, &[data-location="phandalin-market"] .dialogue-stage::before {
@@ -277,11 +276,28 @@
     background: var(--sheet) var(--cell) / 300% 300%;
   }
   & .dialogue-landscape::after { content: ""; position: absolute; inset: 0; background: var(--shade); }
-  & .dialogue-backdrop, & .dialogue-eyebrow { display: none; }
+  & .dialogue-backdrop { display: none; }
+}
+
+.dialogue-scene.dialogue-compact {
+  container: dialogue / inline-size;
+  & .dialogue-eyebrow { display: none; }
   & .dialogue-panel { padding: 10px 16px; gap: 6px 16px; }
   & .dialogue-head { padding: 0; border: 0; }
   & .dialogue-title { font-size: .88rem; letter-spacing: .08em; color: var(--bronze); }
   & .dialogue-line-block { padding: 6px 12px; gap: 3px; }
+  /* Reserve the same space on every beat; only the speech scrolls. */
+  & .dialogue-line {
+    block-size: 3lh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--bronze) transparent;
+    scrollbar-width: thin;
+    /* The local cover hides the bottom cue once the last line is visible. */
+    background:
+      linear-gradient(#1b1225, #1b1225) bottom / 100% 8px no-repeat local,
+      radial-gradient(ellipse at bottom, #ffbc6080, transparent 70%) bottom / 100% 6px no-repeat scroll;
+  }
   & .dialogue-footer { align-self: center; }
   & .dialogue-message:empty { display: none; }
   & .dialogue-portrait-sheet {
@@ -294,7 +310,8 @@
   & .dialogue-cast-member[data-speaking="false"] .dialogue-portrait-sheet {
     filter: brightness(.66) drop-shadow(0 5px 8px #090413);
   }
-  @container location (min-width: 760px) {
+  @container dialogue (min-width: 760px) {
+    & .dialogue-line { block-size: 2lh; }
     & .dialogue-panel:not(:has(.dialogue-choice)) { grid-template-columns: minmax(0, 1fr) auto; }
     & .dialogue-panel:not(:has(.dialogue-choice)) .dialogue-footer { grid-area: 1 / 2 / 3 / 3; }
   }

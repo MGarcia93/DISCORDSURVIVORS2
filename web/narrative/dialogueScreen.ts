@@ -184,6 +184,7 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
       ? dialogueLocation(view.sceneId, view.line?.id) : undefined;
     if (scenery) section.dataset.location = scenery.location;
     else delete section.dataset.location;
+    section.classList.toggle('dialogue-compact', Boolean(scenery) || (cinematic && view.sceneId === 'global.first-death'));
     if (scenery?.frame) {
       const landscape = el('div', 'dialogue-landscape');
       landscape.style.setProperty('--sheet', `url("${scenery.frame.url}")`);
