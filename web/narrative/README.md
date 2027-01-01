@@ -33,3 +33,13 @@ Browser proof:
 ```sh
 npm run test:browser -- tests/browser/dialogue.e2e.ts tests/browser/campaignMap.e2e.ts tests/browser/battle.e2e.ts tests/browser/battleLifecycle.e2e.ts
 ```
+
+## Campaign scenery
+
+Open `/dev/dialogues.html?scene=c3.s3a.step4.before` to preview the dragon tower.
+`dialogueLocations.ts` maps story steps (including rest and choice variants) to
+named cells in 3×3 sheets under `web/assets/dialogue/`. Cells run left to right,
+top to bottom. Use source beat IDs for location changes within a conversation.
+The Phandalin market retains its standalone image. The scene clips a single cell
+to cover the frame; the gradient and filter never apply to portraits or controls.
+Docked dialogue, void scenes and active stage plans retain their own presentation.

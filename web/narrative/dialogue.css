@@ -248,3 +248,54 @@
   filter: drop-shadow(0 8px 14px #000000b0) drop-shadow(0 0 16px rgba(255, 214, 140, .28));
   pointer-events: none;
 }
+
+/* Shade the portrait row while keeping the skyline legible. */
+.dialogue-scene[data-location] {
+  container: location / inline-size;
+  --shade: linear-gradient(transparent, #10091926 25%, #100919bf 75%, #100919e6);
+
+  & .dialogue-landscape, &[data-location="phandalin-market"] .dialogue-stage::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    filter: blur(.6px) saturate(.62) brightness(.68);
+  }
+  &[data-location="phandalin-market"] .dialogue-stage::before {
+    background: var(--shade), url('../assets/phandalin-market.png') center 22% / cover;
+  }
+  & .dialogue-landscape { container-type: size; overflow: hidden; }
+  & .dialogue-landscape::before {
+    content: "";
+    position: absolute;
+    /* Cover the viewport with one 16:9 cell, cropping the sheet seams. */
+    width: max(104cqw, 185cqh);
+    aspect-ratio: 16 / 9;
+    left: 50%;
+    top: 22%;
+    transform: translate(-50%, -22%);
+    background: var(--sheet) var(--cell) / 300% 300%;
+  }
+  & .dialogue-landscape::after { content: ""; position: absolute; inset: 0; background: var(--shade); }
+  & .dialogue-backdrop, & .dialogue-eyebrow { display: none; }
+  & .dialogue-panel { padding: 10px 16px; gap: 6px 16px; }
+  & .dialogue-head { padding: 0; border: 0; }
+  & .dialogue-title { font-size: .88rem; letter-spacing: .08em; color: var(--bronze); }
+  & .dialogue-line-block { padding: 6px 12px; gap: 3px; }
+  & .dialogue-footer { align-self: center; }
+  & .dialogue-message:empty { display: none; }
+  & .dialogue-portrait-sheet {
+    --portrait-size: min(clamp(148px, calc(26 * var(--game-vh, 1svh)), 280px),
+      calc(100cqw / var(--cast-count) - 8px));
+  }
+  & .dialogue-cast-member[data-speaking="true"] .dialogue-portrait-sheet {
+    filter: contrast(1.08) brightness(1.06) drop-shadow(0 0 10px #ffd78966);
+  }
+  & .dialogue-cast-member[data-speaking="false"] .dialogue-portrait-sheet {
+    filter: brightness(.66) drop-shadow(0 5px 8px #090413);
+  }
+  @container location (min-width: 760px) {
+    & .dialogue-panel:not(:has(.dialogue-choice)) { grid-template-columns: minmax(0, 1fr) auto; }
+    & .dialogue-panel:not(:has(.dialogue-choice)) .dialogue-footer { grid-area: 1 / 2 / 3 / 3; }
+  }
+}

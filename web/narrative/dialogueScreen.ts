@@ -4,6 +4,7 @@ import {
 } from '../cinematicPortraits.js';
 import type { CinematicCharacter, CinematicExpression, CinematicFrame } from '../cinematicPortraits.js';
 import { paintSceneBackdrop } from './sceneBackdrop.js';
+import { dialogueLocation } from './dialogueLocations.js';
 import { drawBody } from '../cinematic/ds2Bodies.js';
 import type { BodyId } from '../cinematic/ds2Bodies.js';
 import { createStage } from '../cinematic/stage.js';
@@ -102,7 +103,7 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
   const backdrop = el('canvas', 'dialogue-backdrop');
   backdrop.setAttribute('aria-hidden', 'true');
   const paintBackdrop = (): void => {
-    if (disposed || !cinematic) return;
+    if (disposed || !cinematic || section.dataset.location) return;
     if (options.backdrop !== 'void') {
       paintSceneBackdrop(backdrop, options.theme ?? 'stone');
       return;
@@ -179,6 +180,16 @@ export function openDialogueScreen(root: HTMLElement, initial: NarrativeView,
     const previous = document.activeElement;
     const previousAction = previous instanceof HTMLElement && section.contains(previous) ? previous.dataset.action : undefined;
     const stageEl = el('div', 'dialogue-stage');
+    const scenery = cinematic && options.backdrop !== 'void' && !(stage && stageActive)
+      ? dialogueLocation(view.sceneId, view.line?.id) : undefined;
+    if (scenery) section.dataset.location = scenery.location;
+    else delete section.dataset.location;
+    if (scenery?.frame) {
+      const landscape = el('div', 'dialogue-landscape');
+      landscape.style.setProperty('--sheet', `url("${scenery.frame.url}")`);
+      landscape.style.setProperty('--cell', scenery.frame.position);
+      stageEl.append(landscape);
+    }
     if (cinematic) stageEl.append(backdrop);
     if (cinematic && motion !== 'none') stageEl.append(motionCanvas);
     if (cinematic && stageActive && (options.stageBodies?.length || stage)) stageEl.append(bodyCanvas);
