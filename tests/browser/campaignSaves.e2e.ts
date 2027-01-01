@@ -19,7 +19,7 @@ test('three slots save at boundaries and restore across an actual reload', async
   expect(saved).not.toBe(initial);
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await expect(page.locator('[data-node-id="app-a.skirmish"]')).toHaveAttribute('data-available', 'true');
   await leaveRunToTitle(page);
   await page.getByTestId('save-slot').nth(1).click();
@@ -132,7 +132,7 @@ test('loaded wounds and exhausted uses survive real battle closure and terminal 
   await page.reload();
   await page.getByTestId('menu-load').click();
   const before = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await page.locator('[data-node-id="app-a.skirmish"]').click();
   for (let i = 0; i < 80; i++) {
     const raw = await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'));
@@ -148,7 +148,7 @@ test('loaded wounds and exhausted uses survive real battle closure and terminal 
   expect(saved.resources.every((sheet: { hp: number; status: string }) => sheet.hp === 0 && sheet.status === 'dead')).toBe(true);
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await expect(page.locator('[data-node-id="app-a.skirmish"]')).toHaveAttribute('data-status', 'failed');
   expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBe(raw);
 });

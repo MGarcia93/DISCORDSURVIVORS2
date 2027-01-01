@@ -16,7 +16,7 @@ async function startWounded(page: Page, all = true) {
   }, all);
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await page.locator('[data-node-id="app-rest.skirmish"]').click();
 }
 
@@ -47,7 +47,7 @@ test('confirmed first death precedes result, interrupted playback returns and co
   });
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await page.locator('[data-node-id="app-rest.skirmish"]').click();
   for (let i = 0; i < 80; i++) {
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('ds2.campaign.slot.1')!));
@@ -83,7 +83,7 @@ test('confirmed first death precedes result, interrupted playback returns and co
   await page.reload();
   await page.getByTestId('menu-load').click();
   await expect(page.getByTestId('dialogue-continue')).toHaveCount(0);
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await expect(page.locator('[data-node-id="app-rest.skirmish"]')).toHaveAttribute('data-status', 'failed');
   expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.1'))).toBe(finished);
 });

@@ -83,6 +83,9 @@ test('new game and continue choose a slot without changing other saves', async (
   await page.screenshot({ path: testInfo.outputPath('slot-cards-desktop.png') });
   await page.getByTestId('menu-load').click();
   await expect(page.getByTestId('app-menu-screen')).toHaveCount(0);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
+  const stepId = JSON.parse(saved!).campaign.view.availableStepId;
+  await expect(page.locator('button[data-node-id][data-available="true"]')).toHaveAttribute('data-node-id', stepId);
   expect(await page.evaluate(() => localStorage.getItem('ds2.campaign.slot.2'))).toBe(saved);
   await page.reload();
   await page.getByRole('button', { name: 'New game', exact: true }).click();

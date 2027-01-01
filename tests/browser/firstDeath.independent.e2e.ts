@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import { enterCurrentStage } from './mapNavigation.js';
 import { passTurn, readTacticalUnits, winTacticalBattle } from './tacticalPlay.js';
 import type { Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
@@ -15,7 +14,7 @@ async function closeWithOneDeath(page: Page) {
     localStorage.setItem(key, JSON.stringify(save));
   }, key);
   await page.reload(); await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await page.locator('[data-node-id="app-rest.skirmish"]').click();
   for (let i=0;i<60;i++) {
     const units = await readTacticalUnits(page);
@@ -43,7 +42,7 @@ test('S2/S3: failed lazy load preserves checkpoint, retry consumes then unrelate
   expect(consumed.consumedScenes).toEqual(['global.first-death']);
   expect(consumed.campaign).toEqual(JSON.parse(closed).campaign);
   expect(consumed.resources).toEqual(JSON.parse(closed).resources);
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await page.locator('[data-node-id="app-rest.rest"]').click();
   await page.getByTestId('rest-confirm').click();
   const rested = await bytes(page);
@@ -53,7 +52,7 @@ test('S2/S3: failed lazy load preserves checkpoint, retry consumes then unrelate
   expect(hash(await bytes(page))).toBe(hash(rested));
   await page.reload(); await page.getByTestId('menu-load').click();
   await expect(page.getByTestId('dialogue-scene')).toHaveCount(0);
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await expect(page.locator('[data-node-id="app-rest.next-battle"]')).toHaveAttribute('data-available','true');
   expect(hash(await bytes(page))).toBe(hash(rested));
 });

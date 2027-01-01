@@ -62,14 +62,12 @@ test('loaded and replaced runs reject detached map controls', async ({ page }) =
   const before = await read();
   await leaveRunToTitle(page);
   await page.getByTestId('menu-load').click();
-  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'world');
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await step!.evaluate((element) => (element as HTMLButtonElement).click());
   await back!.evaluate((element) => (element as HTMLButtonElement).click());
   expect(await read()).toEqual(before);
   await expect(page.locator('canvas')).toHaveCount(0);
-  await expect(page.locator('button[data-node-id]')).toHaveCount(0);
-  await page.getByTestId('map-enter-chapter').click();
-  await page.getByTestId('map-enter-stage').click();
+  await expect(page.locator('[data-node-id="app-rest.skirmish"]')).toHaveAttribute('data-available', 'true');
   await leaveRunToTitle(page);
   await page.getByTestId('menu-start-app-rest').click();
   await page.getByTestId('save-overwrite-confirm').click();

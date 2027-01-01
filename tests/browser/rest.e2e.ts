@@ -35,7 +35,7 @@ test('stage-ending rest confirms full recovery once and next stage reloads recov
   expect(await readSave(page)).toBe(after);
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await expect(page.getByTestId('map-stage')).toContainText('Next stage');
   await expect(page.getByTestId('rest-screen')).toHaveCount(0);
   expect(await readSave(page)).toBe(after);
@@ -57,12 +57,12 @@ test('cancel and reload before confirmation retain wounded checkpoint and offer 
   await staleConfirm!.evaluate((element) => (element as HTMLElement).click());
   expect(await readSave(page)).toBe(before);
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await expect(page.locator('[data-node-id="app-rest.rest"]')).toHaveAttribute('data-available', 'true');
   await page.locator('[data-node-id="app-rest.rest"]').click();
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   expect(await readSave(page)).toBe(before);
   await expect(page.locator('[data-node-id="app-rest.rest"]')).toHaveAttribute('data-available', 'true');
 });
@@ -90,7 +90,7 @@ test('rest preserves loaded permanent death and recharges spent uses; failed sav
   });
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   const before = await readSave(page);
   const dead = JSON.parse(before!).resources[0];
   await page.locator('[data-node-id="app-rest.rest"]').click();
@@ -106,7 +106,7 @@ test('rest preserves loaded permanent death and recharges spent uses; failed sav
   await page.evaluate((raw) => localStorage.setItem('ds2.campaign.slot.1', raw!), before);
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('Quota exceeded'); }; });
   await page.locator('[data-node-id="app-rest.rest"]').click();
   await page.getByTestId('rest-confirm').click();
@@ -124,7 +124,7 @@ test('rest preserves loaded permanent death and recharges spent uses; failed sav
   }
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await expect(page.locator('[data-node-id="app-rest.rest"]')).toHaveAttribute('data-available', 'true');
   expect(await readSave(page)).toBe(before);
 });

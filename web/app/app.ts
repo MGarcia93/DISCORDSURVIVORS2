@@ -666,6 +666,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
       disposeRun();
       run = candidate;
       saveError = '';
+      candidate.selectedMapStageId = candidate.campaign.view().stageId;
       if (!showDeathScene(candidate, showMap)) showMap();
     } catch (error) { shell.setMessage(messageOf(error)); }
   }
@@ -827,7 +828,7 @@ export function startApplication(root: HTMLElement, battleHost: HTMLElement): { 
     shell.setMenuVisible(true);
     shell.setMessage([saveError, active.fixture.notice].filter(Boolean).join(' · '));
     const screen = openCampaignMap(shell.content, {
-      // Fresh/loaded runs open on the world map; a same-stage return keeps the route; a stage change shows the chapter map.
+      // New runs open on the world map; loads resume the saved route; a same-stage return keeps the route; a stage change shows the chapter map.
       initialLevel,
       onLevelChange(_level, stageId) {
         if (!disposed && run === active && active.generation === generation) active.selectedMapStageId = stageId;

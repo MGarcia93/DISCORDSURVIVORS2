@@ -117,7 +117,7 @@ test('real first stage preserves boundary saves, plays authored scenes and unloc
   await page.getByTestId('rest-cancel').click();
   expect(await saved(page)).toBe(beforeRest);
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   await page.locator('[data-node-id="c1.s1.step6"]').click();
   await readScene(page);
   await page.getByTestId('rest-confirm').click();
@@ -136,7 +136,7 @@ test('real first stage preserves boundary saves, plays authored scenes and unloc
   expect(await saved(page)).not.toBe(afterRest);
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'world');
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   expect(await saved(page)).toBe(afterRest);
 });
 
@@ -157,7 +157,7 @@ test('story loads only its own stage and never mutates a save when switching run
   const initial = await saved(page);
   await page.reload();
   await page.getByTestId('menu-load').click();
-  await enterCurrentStage(page);
+  await expect(page.getByTestId('campaign-map')).toHaveAttribute('data-level', 'stage');
   expect(stepRequests().every((url) => /\/chapters\/c1\/s1-step\d\.ts/.test(url))).toBe(true);
   await leaveRunToTitle(page);
   await page.getByTestId('save-slot').nth(1).click();

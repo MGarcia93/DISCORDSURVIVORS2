@@ -15,7 +15,8 @@ Resolved steps cannot be replayed. Entering and going back never start an activi
 
 The shell remembers the selected stage only in memory: same-stage activity returns
 keep the step route, reaching a different stage shows the chapter overview, and fresh
-runs or loads start at the world map. No navigation fields are added to saved
+runs start at the world map. Continue opens the saved stage with the current step
+in view, without starting it. No navigation fields are added to saved
 snapshots.
 
 Node centers come from `campaign-map-points.json` (`mapPoints.ts`): fixed chapter and
